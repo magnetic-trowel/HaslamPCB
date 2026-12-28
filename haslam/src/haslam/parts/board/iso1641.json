@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1641",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO1641(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1641.pdf",
+   "revision": "SLLSFC2D, December 2020, revised September 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "cba68d7fd459a3dfd59ffdbb70cbcd47f95aeb134498b9104c1929686c1a936c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0085,
+   "cond": "computed: ICC1 4.6 mA (p. 15) + ICC2 3.9 mA, all lines low, 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 16, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0052,
+   "cond": "computed: ICC1 2.4 mA (p. 15) + ICC2 2.8 mA, all lines high, 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 16, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0113,
+   "cond": "computed: ICC1 6.1 mA (p. 15) + ICC2 5.2 mA, all lines low, 3.3 V, maxima",
+   "src": "ds",
+   "loc": "p. 16, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. All lines high 5.2 mA, all lines low 8.5 mA typ, at 3.3 V; the bus pull-up currents are not in it.",
+   "used": "all lines low as nominal and maximum, all lines high as the low end."
+  }
+ ]
+}

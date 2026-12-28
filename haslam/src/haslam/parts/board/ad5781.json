@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD5781",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD5781",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/65097574aaca44750556e2e145b6265a.pdf",
+   "revision": "Rev. E, April 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "cbe28e70467f539a5ad88bfdf50d8f2dfe15f69550dd4b49aa5dfa899abd60af"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 12.5,
+   "max": 16.5,
+   "cond": "VDD of the specification table, with VSS -16.5 to -12.5 V; 7.5 V min, 33 V max between VDD and VSS",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.0042,
+   "cond": "VDD, outputs unloaded",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.0052,
+   "cond": "VDD, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "VSS returns 4 mA typ, 4.9 max; VCC takes 0.6 mA typ and IOVCC 52 uA.",
+   "used": "the VDD pin"
+  }
+ ]
+}

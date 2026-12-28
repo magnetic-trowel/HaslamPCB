@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC1774/76/77/78/85/86/87/88",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC17[78][4-8]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC178X_7X.pdf",
+   "revision": "Rev. 5.5 — 26 April 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "fbf5e7396f5089f7c075533547a3d441c23b1409513ce11cbba9caa91d30ab3d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "active mode, while(1) from Flash, 120 MHz, PLL on, all peripherals enabled: typ 100 mA",
+   "src": "ds",
+   "loc": "p. 71, static characteristics table, IDD(REG)(3V3)"
+  },
+  "supply_min_A": {
+   "typ": 0.051,
+   "cond": "active mode, while(1) from Flash, 120 MHz, PLL on, all peripherals disabled: typ 51 mA",
+   "src": "ds",
+   "loc": "p. 71, static characteristics table, IDD(REG)(3V3)"
+  },
+  "supply_max_A": {
+   "typ": 0.1,
+   "cond": "active mode, while(1) from Flash, 120 MHz, PLL on, all peripherals enabled; the sheet prints no maximum: typ 100 mA",
+   "src": "ds",
+   "loc": "p. 71, static characteristics table, IDD(REG)(3V3)"
+  },
+  "supply_V": {
+   "min": 2.4,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD(REG)(3V3) regulator supply voltage: min 2.4 V, typ 3.3 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 71, static characteristics table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock and the enabled peripherals; at 12 MHz about a seventh. The sheet prints typical values only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled as the low end, the state with all peripherals enabled as nominal value and as the high end, all typical values at 120 MHz."
+  }
+ ],
+ "notes": [
+  "The current of the regulator pins VDD(REG)(3V3), which feed the core through the on-chip regulator; the pins VDD(3V3) supply the I/O rail and are not included."
+ ]
+}

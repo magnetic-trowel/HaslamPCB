@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Teseo-LIV3FL",
+ "manufacturer": "STMicroelectronics",
+ "class": "module",
+ "status": "board record",
+ "match": "TESEO-LIV3FL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a8745e54af8c0e07f85a619b122c1e0f.pdf?productCode=C5177182",
+   "revision": "DS13881 Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "b5c5584676398823955e17ccf4ea37e381b7f5b86de89360b1e1f596aec8739d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0364,
+   "cond": "computed: tracking, GPS and GLONASS, 120 mW at 3.3 V",
+   "src": "ds",
+   "loc": "p. 20, current consumption, table 8",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0288,
+   "cond": "computed: tracking, GPS only, 95 mW at 3.3 V",
+   "src": "ds",
+   "loc": "p. 20, current consumption, table 8",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0444,
+   "cond": "computed: tracking, GPS and GLONASS, 80 mW at 1.8 V",
+   "src": "ds",
+   "loc": "p. 20, current consumption, table 8",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power: tracking at 3.3 V 120 mW with GPS and GLONASS, 95 mW with GPS only; at 1.8 V 80 and 65 mW, which is a higher current. Standby 11 to 20 uA. The LIV3F and LIV3R have sheets of their own, not read.",
+   "used": "the power at 3.3 V divided by that voltage: two systems as nominal, GPS only as the low end, two systems at 1.8 V as the high end."
+  }
+ ]
+}

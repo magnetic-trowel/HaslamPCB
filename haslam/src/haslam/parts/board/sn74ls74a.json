@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS74A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS74A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls74a.pdf",
+   "revision": "SDLS119, December 1983, revised March 1988",
+   "retrieved": "2026-12-24",
+   "sha256": "b5372b6a0e55424fc629f0064139253ff8013b37297aba45eab55a73c77579b2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions, SN74LS column"
+  },
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "ICC (total, both flip-flops), VCC = MAX, outputs open, Q and Q-bar high in turn, clock grounded: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics, SN74LS column"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "ICC (total, both flip-flops), VCC = MAX, outputs open, Q and Q-bar high in turn, clock grounded: max 8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics, SN74LS column"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the static supply current of the whole package only, no switching-current figure. ",
+   "used": "the typical value as nominal and the maximum as the high end; the evaluator takes the low end as a third of the nominal value"
+  }
+ ]
+}

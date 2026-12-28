@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5000-3MTCX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5000-3MTCX: 3.1-40 V input step-up, flyback or forward converter with integrated 80 V 160 mohm switch, 2 A switch current limit, 300 or 700 kHz by a pin, 1.259 V reference, external compensation and soft start, TSSOP-16 (PW0016A).",
+ "family": "LM5000-3 (300 and 700 kHz)",
+ "variants": [
+  {
+   "mpn": "LM5000-3MTCX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5000.pdf",
+   "revision": "SNVS176D - MAY 2004 - REVISED MARCH 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "a4f1a1ab505e2e7e49b12868661534f41118851c661ca011b812428bb4f35cec"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.1,
+   "max": 40.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 80.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.233,
+   "typ": 1.259,
+   "max": 1.284,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.35,
+   "typ": 2.0,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 2500.0,
+   "cond": "not switching, FS at 0 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 18.0,
+   "max": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 150.0,
+   "typ": 410.0,
+   "max": 750.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "cond": "FS at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 240.0,
+   "typ": 300.0,
+   "max": 360.0,
+   "cond": "FS at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_high_kHz": {
+   "min": 550.0,
+   "typ": 700.0,
+   "max": 840.0,
+   "cond": "FS open",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 700.0,
+   "cond": "typical values of the two settings of FS",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 160.0,
+   "max": 445.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.74,
+   "typ": 2.92,
+   "max": 3.1,
+   "cond": "on threshold",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "typ": 11.0,
+   "max": 14.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "TSSOP, package only",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FS at ground: 300 kHz; FS open: 700 kHz",
+   "src": "ds",
+   "loc": "p. 2 pin descriptions, p. 4",
+   "set_by": "pin",
+   "check": "300 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 1944 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.259 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "V_OUT 48 V with R_FB2 10 kohm: R_FB1 = 371.3 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "SHDN",
+   "4": "AGND",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "SW",
+   "10": "SW",
+   "11": "SW",
+   "12": "BYP",
+   "13": "VIN",
+   "14": "SS",
+   "15": "FS",
+   "16": "TEST"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 PW0016A land pattern"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1509",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "SX1509",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/583f59ab1b9b4d6b9c1e165702d3bfa3.pdf?productCode=C128430",
+   "revision": "Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "aa692272d2d0916bab5a6aaee44f2306dee74e89edc419cf466e10fb0788e025"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000365,
+   "max": 0.00046,
+   "cond": "IDDM, internal oscillator 2 MHz, I2C inactive: typ 365 uA",
+   "src": "ds",
+   "loc": "p. 7, table 5"
+  },
+  "supply_min_A": {
+   "typ": 1e-06,
+   "max": 5e-06,
+   "cond": "IDDM, oscillator off, I2C inactive: typ 1 uA",
+   "src": "ds",
+   "loc": "p. 7, table 5"
+  },
+  "supply_max_A": {
+   "max": 0.00046,
+   "cond": "IDDM, internal oscillator 2 MHz, I2C inactive: max 460 uA",
+   "src": "ds",
+   "loc": "p. 7, table 5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With the bus idle and no loads: oscillator off 1 uA typ, 5 uA max, external 32 kHz clock 10 uA, internal 2 MHz oscillator for LED and keypad functions 365 uA typ, 460 uA max; each I/O bank 1 uA more. Bus traffic is not printed.",
+   "used": "the internal oscillator on as nominal and maximum, off as the low end."
+  }
+ ]
+}

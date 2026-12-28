@@ -1,0 +1,746 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UPB160808T-221Y-N",
+ "manufacturer": "Chilisin",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Chilisin UPB multilayer chip ferrite bead, 220 ohm at 100 MHz, 2.5 A, 40 mohm maximum, 0603 (1608 metric)",
+ "family": "Chilisin UPB multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/673/DOC012673330.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "2c14e9cb467c0ca3871a6e580501210a78745c2fabc88cc088cc54664874781d",
+   "revision": "Chilisin \"SMD Multilayer Ferrite Chip Beads\", UPB series, 8 pages, no revision printed (file of 2012-10)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.6625,
+    0,
+    0.575,
+    0.7
+   ],
+   [
+    2,
+    0.6625,
+    0,
+    0.575,
+    0.7
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, type 160808; Recommended Pattern: gap A 0.7 to 0.8, overall B 1.8 to 2, width C 0.6 to 0.8 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 165.0,
+   "typ": 220.0,
+   "max": 275.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 table, row UPB160808T-221Y-N"
+  },
+  "dcr_mohm": {
+   "max": 40.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 table, row UPB160808T-221Y-N",
+   "same_as": "UPB160805T-221Y-N"
+  },
+  "rated_current_A": {
+   "max": 2.5,
+   "cond": "DC; temperature rise at most 30 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 table, row UPB160808T-221Y-N and note Rate Current",
+   "same_as": "UPB160805T-221Y-N"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 4 note Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 4 note Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 262.0,
+   "cond": "frequency of the largest |Z|, 284 ohm",
+   "src": "sheet",
+   "loc": "p. 4 figure UPB160808T-221Y-N, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 160808"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 160808"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 160808"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     2.534,
+     13.0
+    ],
+    [
+     3.443,
+     15.7
+    ],
+    [
+     4.098,
+     20.8
+    ],
+    [
+     5.023,
+     23.5
+    ],
+    [
+     6.174,
+     31.4
+    ],
+    [
+     6.63,
+     31.4
+    ],
+    [
+     7.592,
+     39.2
+    ],
+    [
+     8.124,
+     39.2
+    ],
+    [
+     8.723,
+     41.7
+    ],
+    [
+     9.334,
+     47.1
+    ],
+    [
+     11.08,
+     52.2
+    ],
+    [
+     12.28,
+     60.0
+    ],
+    [
+     13.62,
+     62.7
+    ],
+    [
+     15.64,
+     73.0
+    ],
+    [
+     17.92,
+     78.2
+    ],
+    [
+     19.86,
+     86.0
+    ],
+    [
+     21.33,
+     88.7
+    ],
+    [
+     22.82,
+     96.6
+    ],
+    [
+     25.31,
+     104.0
+    ],
+    [
+     28.06,
+     110.0
+    ],
+    [
+     32.14,
+     123.0
+    ],
+    [
+     34.5,
+     125.0
+    ],
+    [
+     35.63,
+     130.0
+    ],
+    [
+     38.25,
+     136.0
+    ],
+    [
+     42.42,
+     149.0
+    ],
+    [
+     46.88,
+     154.0
+    ],
+    [
+     51.99,
+     167.0
+    ],
+    [
+     59.72,
+     177.0
+    ],
+    [
+     66.22,
+     190.0
+    ],
+    [
+     75.83,
+     201.0
+    ],
+    [
+     84.09,
+     214.0
+    ],
+    [
+     96.61,
+     225.0
+    ],
+    [
+     107.1,
+     237.0
+    ],
+    [
+     118.8,
+     243.0
+    ],
+    [
+     141.0,
+     261.0
+    ],
+    [
+     150.8,
+     263.0
+    ],
+    [
+     179.5,
+     277.0
+    ],
+    [
+     213.0,
+     282.0
+    ],
+    [
+     262.0,
+     284.0
+    ],
+    [
+     280.3,
+     282.0
+    ],
+    [
+     344.7,
+     269.0
+    ],
+    [
+     357.1,
+     263.0
+    ],
+    [
+     409.0,
+     253.0
+    ],
+    [
+     469.8,
+     232.0
+    ],
+    [
+     502.8,
+     227.0
+    ],
+    [
+     538.1,
+     217.0
+    ],
+    [
+     557.6,
+     209.0
+    ],
+    [
+     596.7,
+     198.0
+    ],
+    [
+     640.5,
+     193.0
+    ],
+    [
+     685.4,
+     183.0
+    ],
+    [
+     708.0,
+     175.0
+    ],
+    [
+     760.0,
+     164.0
+    ],
+    [
+     813.3,
+     159.0
+    ],
+    [
+     870.3,
+     149.0
+    ],
+    [
+     901.8,
+     146.0
+    ],
+    [
+     982.4,
+     133.0
+    ],
+    [
+     1000.0,
+     123.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure UPB160808T-221Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-3 ohm (1 % of the axis)",
+   "same_as": "BBUP00160808221Y00"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     10.72,
+     13.0
+    ],
+    [
+     14.11,
+     20.8
+    ],
+    [
+     15.1,
+     26.0
+    ],
+    [
+     17.92,
+     31.4
+    ],
+    [
+     19.86,
+     39.2
+    ],
+    [
+     22.03,
+     41.7
+    ],
+    [
+     25.31,
+     52.2
+    ],
+    [
+     28.06,
+     57.3
+    ],
+    [
+     30.03,
+     65.2
+    ],
+    [
+     34.5,
+     73.0
+    ],
+    [
+     35.63,
+     78.2
+    ],
+    [
+     38.25,
+     83.6
+    ],
+    [
+     42.42,
+     96.6
+    ],
+    [
+     46.88,
+     104.0
+    ],
+    [
+     50.33,
+     115.0
+    ],
+    [
+     57.65,
+     128.0
+    ],
+    [
+     68.62,
+     154.0
+    ],
+    [
+     73.43,
+     159.0
+    ],
+    [
+     87.13,
+     185.0
+    ],
+    [
+     93.24,
+     190.0
+    ],
+    [
+     101.7,
+     206.0
+    ],
+    [
+     111.0,
+     219.0
+    ],
+    [
+     118.8,
+     225.0
+    ],
+    [
+     141.0,
+     250.0
+    ],
+    [
+     156.3,
+     258.0
+    ],
+    [
+     167.3,
+     269.0
+    ],
+    [
+     205.6,
+     282.0
+    ],
+    [
+     236.2,
+     284.0
+    ],
+    [
+     252.8,
+     282.0
+    ],
+    [
+     310.8,
+     266.0
+    ],
+    [
+     344.7,
+     250.0
+    ],
+    [
+     368.8,
+     235.0
+    ],
+    [
+     409.0,
+     222.0
+    ],
+    [
+     423.8,
+     214.0
+    ],
+    [
+     437.6,
+     203.0
+    ],
+    [
+     469.8,
+     188.0
+    ],
+    [
+     502.8,
+     180.0
+    ],
+    [
+     577.6,
+     149.0
+    ],
+    [
+     596.7,
+     144.0
+    ],
+    [
+     640.5,
+     136.0
+    ],
+    [
+     661.6,
+     128.0
+    ],
+    [
+     685.4,
+     123.0
+    ],
+    [
+     708.0,
+     115.0
+    ],
+    [
+     760.0,
+     104.0
+    ],
+    [
+     813.3,
+     99.3
+    ],
+    [
+     934.5,
+     78.2
+    ],
+    [
+     965.1,
+     75.7
+    ],
+    [
+     982.4,
+     73.0
+    ],
+    [
+     1000.0,
+     65.2
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure UPB160808T-221Y-N, curve R",
+   "method": "digitized",
+   "uncertainty": "+-3 ohm (1 % of the axis)",
+   "same_as": "BBUP00160808221Y00"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     2.534,
+     13.0
+    ],
+    [
+     3.443,
+     15.7
+    ],
+    [
+     4.098,
+     20.8
+    ],
+    [
+     5.023,
+     23.5
+    ],
+    [
+     6.174,
+     31.4
+    ],
+    [
+     6.63,
+     31.4
+    ],
+    [
+     8.418,
+     41.7
+    ],
+    [
+     10.35,
+     47.1
+    ],
+    [
+     12.28,
+     57.3
+    ],
+    [
+     13.18,
+     57.3
+    ],
+    [
+     15.64,
+     67.9
+    ],
+    [
+     16.74,
+     67.9
+    ],
+    [
+     18.56,
+     75.7
+    ],
+    [
+     22.03,
+     80.9
+    ],
+    [
+     24.42,
+     88.7
+    ],
+    [
+     28.98,
+     93.9
+    ],
+    [
+     32.14,
+     102.0
+    ],
+    [
+     34.5,
+     102.0
+    ],
+    [
+     36.92,
+     104.0
+    ],
+    [
+     39.51,
+     110.0
+    ],
+    [
+     45.39,
+     112.0
+    ],
+    [
+     46.88,
+     115.0
+    ],
+    [
+     66.22,
+     120.0
+    ],
+    [
+     68.62,
+     117.0
+    ],
+    [
+     78.58,
+     117.0
+    ],
+    [
+     93.24,
+     110.0
+    ],
+    [
+     96.61,
+     110.0
+    ],
+    [
+     107.1,
+     102.0
+    ],
+    [
+     111.0,
+     96.6
+    ],
+    [
+     123.1,
+     91.4
+    ],
+    [
+     141.0,
+     70.3
+    ],
+    [
+     153.5,
+     62.6
+    ],
+    [
+     161.9,
+     54.9
+    ],
+    [
+     167.3,
+     47.1
+    ],
+    [
+     173.3,
+     41.7
+    ],
+    [
+     179.5,
+     33.8
+    ],
+    [
+     192.1,
+     26.0
+    ],
+    [
+     199.1,
+     18.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure UPB160808T-221Y-N, curve X",
+   "method": "digitized",
+   "uncertainty": "+-3 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R.",
+   "same_as": "BBUP00160808221Y00"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_current_vs_temperature",
+   "reason": "the sheet gives no derating of the rated current"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Equal to the table of another maker: impedance_vs_frequency, resistance_vs_frequency, reactance_vs_frequency as BBUP00160808221Y00 (Yageo). One of them took it over, or both sell one chip: it is one piece of evidence (shared_as, same_as).",
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

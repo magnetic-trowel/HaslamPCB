@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC6SLX45",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "X[CA]6SLX45(?![T\\d])",
+ "summary": "FPGA, 1.2 V core, 2.5 or 3.3 V auxiliary",
+ "family": "AMD Spartan-6",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a6cb86dacbae4396a0c3a11f3fd0874d.pdf",
+   "revision": "DS162 (v1.1) August 26, 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "58851e71486879b8ff3180bff01674fcb68374ddc8382f75298854d00ce0ee80"
+  },
+  {
+   "id": "ds2",
+   "kind": "other",
+   "url": "https://download.kamami.pl/p180135-digilent_410_178_Atlys_rm.pdf",
+   "revision": "Revision: October 28, 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "91dad3b4b573aa7d9d1be4791f63180201ae637daf2b50f1547ba7c80dabbd58"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.8,
+   "max": 1.8,
+   "cond": "core rail of the Digilent Atlys (XC6SLX45), typical range printed by the board maker for medium size and speed designs",
+   "src": "ds2",
+   "loc": "p. 7, power supply table",
+   "type": "range over designs"
+  },
+  "supply_vccint_static_A": {
+   "typ": 0.018,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 25 C junction, nominal voltage: typ 18.0 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 4, ICCINTQ, speed grade -2"
+  },
+  "supply_vcco_static_A": {
+   "typ": 0.003,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 25 C junction, nominal voltage: typ 3.0 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 4, ICCOQ, speed grade -2"
+  },
+  "supply_vccaux_static_A": {
+   "typ": 0.005,
+   "cond": "typical, blank configured device, no output loads, all I/O floating, 25 C junction, nominal voltage: typ 5.0 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 4, ICCAUXQ, speed grade -2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "used": "The current of the rail that feeds the core alone; auxiliary and I/O rails are not included.",
+   "says": "The range is that of one board (Digilent Atlys (XC6SLX45)), not a limit of the part: its maker states that the current depends strongly on the configuration. The rail also feeds the core of the Ethernet PHY."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AC7541",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AC7541(?![0-9])",
+ "summary": "SN74AC7541: octal buffer with Schmitt-trigger inputs, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ac7541.pdf",
+   "revision": "SCAS961A - NOVEMBER 2023 - REVISED MARCH 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "2c4bf3cc57676aa04ee77bbaf935766ce6b2b86322087da9d63feeb5c537616e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 9.0,
+   "cond": "CI, VI = VCC or GND, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 60.0,
+   "cond": "CPD, per channel, VCC = 5 V, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "output_low_V": {
+   "max": 0.5,
+   "cond": "VOL at VCC = 4.5 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 67.7,
+   "max": 126.2,
+   "cond": "junction to ambient, by package: DGS 123.5, PW 126.2, RKS 67.7",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

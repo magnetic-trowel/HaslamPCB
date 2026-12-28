@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP382HD05AAR2G",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP382HD05AAR2G: 2.5 to 5.5 V, two 80 mOhm P-channel power switches with fixed current limit of 0.5 A each, enabled by a high level, SOIC-8 (case 751).",
+ "family": "onsemi NCP382, USB power switch",
+ "variants": [
+  {
+   "mpn": "NCP382HD05AAR2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP382HD10AAR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP382HD15AAR2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp382-d.pdf",
+   "revision": "February, 2025 - Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "d5c9aaa2a0beb6ebb4d17a3b944fc0b7cef1bed9b2285df1250b6376cd13dbeb"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (case 751)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.75,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "2",
+    -2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "3",
+    -2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "4",
+    -2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "5",
+    2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "6",
+    2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "7",
+    2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "8",
+    2.75,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "EN1",
+   "4": "EN2",
+   "5": "FLAG2",
+   "6": "OUT2",
+   "7": "OUT1",
+   "8": "FLAG1"
+  },
+  "src": "ds",
+  "loc": "p. 11 soldering footprint: 7.0 over the rows, 4.0 between them, lands 1.52 x 0.6, pitch 1.270 mm; body middle of the limits, height the upper one"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "single input, dual outputs",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, OUT, EN, FLAG; -7 to 7 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "lowest current limit, which the sheet calls the maximum DC output current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 80.0,
+   "max": 110.0,
+   "cond": "VIN 3.6 to 5 V, TJ 25 C, one switch",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 95.0,
+   "cond": "both on, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "VIN 5 V, off, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "typ": 0.6,
+   "max": 0.7,
+   "cond": "VIN 5 V, each switch",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 300.0,
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "VIN 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "VOUT 5 V, VIN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "typ": 25.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 210.0,
+   "cond": "depends on the board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 140.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 1000.0,
+   "max": 3000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 6.0,
+   "typ": 8.0,
+   "max": 12.0,
+   "cond": "FLAG, overcurrent",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.0,
+   "typ": 2.35,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 25.0,
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet has no figures of characteristics."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The sheet has no figures of characteristics."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

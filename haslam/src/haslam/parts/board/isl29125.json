@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL29125",
+ "manufacturer": "Renesas (Intersil)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ISL29125(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl29125-datasheet",
+   "revision": "Rev.3.00, Jan 13, 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "612e612320ffc89c1c21560dbf314b682f7372001e6d8dc5fd553410a98ef373"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.6e-05,
+   "max": 8.5e-05,
+   "cond": "IDD: typ 56 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 8.5e-05,
+   "cond": "IDD: max 85 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 56 uA typ, 85 uA max, standby 29 uA; powered down 0.5 uA.",
+   "used": "measuring as nominal, standby as the low end."
+  }
+ ]
+}

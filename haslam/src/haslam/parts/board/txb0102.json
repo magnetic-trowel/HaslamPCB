@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXB0102",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXB0102(?![0-9])",
+ "summary": "TXB0102: 2-bit push-pull level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txb0102.pdf",
+   "revision": "SCES641E - MAY 2007 - REVISED OCTOBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "087ff078abad8dd61e486e0d5ab998aaa63bfae5ce926a45fa40ec9e8233b140"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA = 1.4 to 3.6 V, VCCB = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "Ci of OE, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage VCCA; VCCB: 6.5 V",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

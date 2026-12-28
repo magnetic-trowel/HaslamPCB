@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CM108B",
+ "manufacturer": "C-Media",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CM108[AB]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/92a695346383fe6151557ab91936577a.pdf",
+   "revision": "CM108B data sheet",
+   "retrieved": "2026-12-25",
+   "sha256": "8333e33a42e9692e854d836fe5cd4fa89e90e40d9136afed03f1468fe005cdd0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "analog and digital supply voltage",
+   "src": "ds",
+   "loc": "p. 20, 8.2 Operation conditions"
+  },
+  "supply_A": {
+   "typ": 0.03725,
+   "cond": "total power consumption (printed in mA): 37.25 mA typ",
+   "src": "ds",
+   "loc": "p. 20, 8.3 Electrical parameters"
+  },
+  "supply_max_A": {
+   "typ": 0.03725,
+   "cond": "the nominal state again: total power consumption, the only figure; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 20, 8.3 Electrical parameters",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The sheet prints one typical value, without a headphone load, and declares 100 mA to the USB host.",
+   "used": "the typical value."
+  }
+ ]
+}

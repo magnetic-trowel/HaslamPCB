@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3A5018",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3A5018(?![0-9])",
+ "summary": "TS3A5018: quad SPDT analog switch, 10 ohm.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3a5018.pdf",
+   "revision": "SCDS189H - JANUARY 2005 - REVISED MAY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "f7080d4193c6227fbbf1783181e1ecc00bf786fc70bc7ccb5444c9675721296b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 2.5,
+   "max": 7.0,
+   "cond": "I+, static, V+ = 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "CI of the digital inputs, 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 4.5,
+   "cond": "CNC(OFF), CNO(OFF), 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 16.0,
+   "cond": "CNC(ON), CNO(ON), 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_on_ohm": {
+   "typ": 7.0,
+   "max": 10.0,
+   "cond": "ron, V+ = 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 51.0,
+   "max": 184.0,
+   "cond": "junction to ambient, by package: D 73, DBQ 90, DGV 120, PW 108, RGY 51, RSV 184",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DIR9001",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)DIR9001",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dir9001.pdf",
+   "revision": "SLES198A, December 2006, revised May 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1bc070342ac478b4636a7cfc471ade728c437ef64d0ac8a268dea1def9550f3f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC, VDD",
+   "src": "ds",
+   "loc": "p. 6, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "fS = 96 kHz, PLL locked: IDD 9 mA + ICC 6 mA (p. 7)",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0207,
+   "cond": "same state, maximum: IDD 12.4 mA + ICC 8.3 mA (p. 7)",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supply pins, VDD and VCC.",
+   "used": "the sum of both supplies in one state; the parts sit on two rails"
+  }
+ ]
+}

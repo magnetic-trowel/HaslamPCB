@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC2G17",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC2G17(?![0-9])",
+ "summary": "SN74LVC2G17: dual Schmitt-trigger buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf",
+   "revision": "SCES381O - JANUARY 2002 - REVISED NOVEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "84c73b7b93df5604133b04189d2e1a88b27508630be10daea51508ae2d438cc5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = 5.5 V or GND, IO = 0, VCC = 1.65 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 19.0,
+   "cond": "Cpd, f = 10 MHz, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 2.2,
+   "max": 5.4,
+   "cond": "tpd, A to Y, VCC = 3.3 V, CL = 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 123.0,
+   "max": 300.0,
+   "cond": "junction to ambient, by package: DBV 225.5, DCK 254.1, YZP 123, DRY 234, DSF 300",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1623ASNT1G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1623ASNT1G: power factor controller for a critical-conduction boost with an external MOSFET, valley-synchronized frequency foldback, lower output voltage at low line, TSOP-6.",
+ "family": "NCP1623",
+ "variants": [
+  {
+   "mpn": "NCP1623ASNT1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP1623ADR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1623CDR2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1623-d.pdf",
+   "revision": "Rev. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "5471603b53e5fcfb97f56d6af1739a766b0322338a46e93ca7b15ea05be7309d"
+  }
+ ],
+ "package": {
+  "name": "TSOP-6",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.125,
+    -0.95,
+    0.95,
+    0.6
+   ],
+   [
+    2,
+    -1.125,
+    -0.0,
+    0.95,
+    0.6
+   ],
+   [
+    3,
+    -1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    4,
+    1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    5,
+    1.125,
+    -0.0,
+    0.95,
+    0.6
+   ],
+   [
+    6,
+    1.125,
+    -0.95,
+    0.95,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VCTRL",
+   "2": "GND",
+   "3": "CS/ZCD",
+   "4": "DRV",
+   "5": "VCC",
+   "6": "FB"
+  },
+  "src": "ds",
+  "loc": "p. 17 mounting footprint, case 318G, numbers in the drawing"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.56,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 100.0,
+   "typ": 180.0,
+   "max": 250.0,
+   "cond": "low line",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating ranges",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 230.0,
+   "cond": "100 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 9.75,
+   "typ": 10.5,
+   "max": 11.25,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.5,
+   "typ": 9.0,
+   "max": 9.5,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 20.0,
+   "max": 50.0,
+   "cond": "VCC 7 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "50 kHz, no load at DRV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "min": 15.0,
+   "typ": 30.0,
+   "max": 90.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 7.0,
+   "max": 15.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 10.0,
+   "typ": 12.0,
+   "max": 14.0,
+   "cond": "clamp, VCC 30 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_light_load_min_kHz": {
+   "min": 24.0,
+   "typ": 28.0,
+   "max": 32.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 110.0,
+   "typ": 200.0,
+   "max": 290.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 320.0,
+   "typ": 400.0,
+   "max": 460.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 40.0,
+   "max": 200.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 675.0,
+   "typ": 750.0,
+   "max": 825.0,
+   "cond": "over-stress",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 80.0,
+   "typ": 200.0,
+   "max": 320.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 50.0,
+   "cond": "VCC 18.5 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 10.8,
+   "typ": 12.5,
+   "max": 14.2,
+   "cond": "low line",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "28 kHz is the lowest frequency.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1550 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "notes": [
+  "At low line the feedback pin sources 25 uA (p. 6), which lowers the output below the value of equations.output_setting."
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 30 V."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

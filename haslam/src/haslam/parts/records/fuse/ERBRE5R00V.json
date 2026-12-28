@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ERBRE5R00V",
+ "manufacturer": "Panasonic",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "ERBRE5R00V: fuse, fast acting, thin film chip, 5 A, 32 V, 0603.",
+ "family": "Panasonic ERBR, micro chip fuse",
+ "variants": [
+  {
+   "mpn": "ERBRD1R00X",
+   "note": "own record"
+  },
+  {
+   "mpn": "ERBRD2R00X",
+   "note": "own record"
+  },
+  {
+   "mpn": "ERBRE1R00V",
+   "note": "own record"
+  },
+  {
+   "mpn": "ERBRE2R00V",
+   "note": "own record"
+  },
+  {
+   "mpn": "ERBRE5R00V",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6ae75aaf757361da30645b0c4f6054e9.pdf?productCode=C424347",
+   "revision": "Jan. 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "64e488f3c0200875fb7801649aee6a1a8ce6ad6ac65eaf4b65f92f44ae8359f5",
+   "note": "copy of the maker's sheet kept by LCSC under C424347"
+  }
+ ],
+ "package": {
+  "name": "0603",
+  "body_mm": [
+   1.75,
+   0.95,
+   0.64
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions, largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 32.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50.0,
+   "cond": "DC, 32 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "max": 19.0,
+   "cond": "cold, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_s": {
+   "max": 5.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives no melting integral."
+  },
+  {
+   "key": "time_vs_current",
+   "reason": "The curves of this size could not be read from the figure."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives ranges for the pads (p. 3: gap 0.7 to 0.9, outside 2.0 to 2.2, width 0.8 to 1.0 mm), no pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

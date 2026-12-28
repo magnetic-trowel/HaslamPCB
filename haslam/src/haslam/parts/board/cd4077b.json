@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4077B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4077B?(?![0-9AU])",
+ "summary": "CD4077B: quad 2-input exclusive-NOR gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4070b.pdf",
+   "revision": "SCHS055E CMOS Quad Exclusive-OR January 1998 - Revised September 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "2c6477df1a6cc4c1418346099d389479030f76cfaf70e3274a830f96eb059cec"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "max": 0.25,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 140.0,
+   "max": 280.0,
+   "cond": "tPHL, tPLH, any input to output, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

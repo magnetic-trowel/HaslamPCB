@@ -1,0 +1,263 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SL2310",
+ "manufacturer": "Slkor",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "60 V N-channel MOSFET in SOT-23; 78 / 105 mohm typ/max at VGS 10 V, Qg 6 nC at 4.5 V, VGS max 20 V, 3 A continuous.",
+ "family": "Slkor SL series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/de341271048eef2951832d648b5172f3.pdf?productCode=C400798",
+   "revision": "undated (the sheet prints no revision)",
+   "retrieved": "2026-12-25",
+   "sha256": "fc52638abfc2200afbcecdd6720ddbb41ab610320b84680bdc273a88c99f2be9"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Slkor)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.15
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "loc": "p. 6 outline SOT-23: middles of D 2.80-3.00, E 1.20-1.40, height A is the 1.15 maximum; pins from the view on p. 1",
+  "src": "ds"
+ },
+ "params": {
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.3,
+   "max": 2.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 78.0,
+   "max": 105.0,
+   "cond": "VGS 10 V, ID 3 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 95.0,
+   "max": 125.0,
+   "cond": "VGS 4.5 V, ID 3 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 3.0,
+   "cond": "VDS 15 V, ID 2 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 247.0,
+   "cond": "VDS 30 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 34.0,
+   "cond": "VDS 30 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 19.5,
+   "cond": "VDS 30 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 6.0,
+   "cond": "VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 15.0,
+   "cond": "VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 15.0,
+   "cond": "VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 10.0,
+   "cond": "VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 6.0,
+   "cond": "VDS 30 V, ID 3 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.0,
+   "cond": "VDS 30 V, ID 3 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 1.3,
+   "cond": "VDS 30 V, ID 3 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 3.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 73.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 3.0,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 10.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 1.7,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "typ": 65.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 60 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 3 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The transfer figure on p. 4 is a picture, not a drawing; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is a picture, not a drawing; not read."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (undated (the sheet prints no revision)); the maker may have issued a later one."
+ ]
+}

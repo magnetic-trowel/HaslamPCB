@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CB3Q3251",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CB3Q3251(?![0-9])",
+ "summary": "SN74CB3Q3251: 8-to-1 bus switch, high bandwidth.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cb3q3251.pdf",
+   "revision": "SCDS173B - AUGUST 2004 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "c17910e9e247dc0565a20b39f63a977c111ff087db1a0aaa9c2a9761cb672b1d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "ICC, VCC = 3.6 V, switch on or off, typical at 3.3 V and 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "ICC, VCC = 3.6 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "max": 4.5,
+   "cond": "input capacitance, control inputs, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 3.5,
+   "max": 8.0,
+   "cond": "on-resistance, VCC = 3 V, VI = 0, IO = 30 mA",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 15.0,
+   "max": 19.0,
+   "cond": "switch on, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ }
+}

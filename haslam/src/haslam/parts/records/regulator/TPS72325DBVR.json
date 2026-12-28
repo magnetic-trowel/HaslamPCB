@@ -1,0 +1,367 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS72325DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "TPS72325DBVR: 200 mA low-noise negative low-dropout regulator with enable, -2.5 V fixed output, 2.7-10 V input, all negative, SOT-23-5 (DBV0005A).",
+ "family": "TPS723",
+ "variants": [
+  {
+   "mpn": "TPS72301DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS72325DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps723.pdf",
+   "revision": "SLVS346E - SEPTEMBER 2003 - REVISED MARCH 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "016c5537015a56f9ad16e1fd74210651e77ad4a085c609e7f66b12a922819ed9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 10.0,
+   "cond": "magnitude, input voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 11.0,
+   "cond": "magnitude, IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 2.0,
+   "cond": "EN from -0.4 to 0.4 V, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 60.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 2.5 V, 200 mA, 10 nF at NR, 1 uF at the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.385,
+   "max": 0.485,
+   "cond": "output at 85 %, new chip; 800 mA max for the legacy chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 153.7,
+   "cond": "DBV, new chip",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 73.4,
+   "cond": "DBV, new chip, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "max": 100.0,
+   "cond": "recommended operating conditions; the text accepts half of it as effective value",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 500.0,
+   "cond": "new chip",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "positive enable; a negative one of -1.5 V or beyond works too",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "positive side; disabled down to -0.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.46,
+   "typ": 2.5,
+   "max": 2.54,
+   "cond": "magnitude, 10 uA to 200 mA, VIN from 10 V to VOUT + 0.5 V in magnitude, TJ -40 to 125 C, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.6% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.075,
+   "cond": "VIN from 3.0 to 10 V in magnitude, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.003/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 2.5,
+   "cond": "0 to 200 mA, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.0001/ %/mA; times 1e4*V"
+  },
+  "dropout_mV": {
+   "typ": 140.0,
+   "max": 245.0,
+   "cond": "new chip, output at 96 %; 280 typ, 500 max for the legacy chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 55.0,
+   "cond": "new chip; 130 typ, 200 max for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "200 mA, 10 uF at input and output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     0.2,
+     450.0
+    ]
+   ],
+   "cond": "0: new chip; 130 typ, 200 max for the legacy chip; 0.2: new chip; 350 typ, 500 max for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS72301DBVR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     65.0
+    ],
+    [
+     10000.0,
+     48.0
+    ]
+   ],
+   "cond": "200 mA, 10 uF at input and output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS72301DBVR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2,
+     123.0
+    ]
+   ],
+   "cond": "25 C, new chip",
+   "src": "ds",
+   "loc": "p. 8 Figure 5-8 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 mV; a straight line",
+   "same_as": "TPS72301DBVR"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.2,
+     290.0
+    ]
+   ],
+   "cond": "0: new chip; 130 typ, 200 max for the legacy chip; 0.2: new chip; 350 typ, 500 max for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS72301DBVR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     28.0
+    ],
+    [
+     0.002,
+     60.0
+    ],
+    [
+     0.01,
+     87.0
+    ],
+    [
+     0.025,
+     115.0
+    ],
+    [
+     0.05,
+     145.0
+    ],
+    [
+     0.1,
+     200.0
+    ],
+    [
+     0.14,
+     237.0
+    ],
+    [
+     0.15,
+     250.0
+    ],
+    [
+     0.2,
+     292.0
+    ]
+   ],
+   "cond": "25 C, new chip",
+   "src": "ds",
+   "loc": "p. 9 Figure 5-15 ground current vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 5 uA",
+   "same_as": "TPS72301DBVR"
+  }
+ },
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign.",
+  "TI ships two chips under this number. The record holds the new-chip rows where the sheet tells them apart.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 30, figure 28; 0.2: table 290, figure 292. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "EN",
+   "4": "NR",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 42 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RLB0712-221KL",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±10 % unshielded ferrite drum core radial leaded inductor (Bourns RLB0712), 6.7 × 6.7 × 11 mm (height max), DCR 900 mΩ max, Irms at 20 °C rise 0.24 A; table values only.",
+ "family": "Bourns RLB0712, RLB series radial lead inductors, ferrite drum core with shrink tube",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://izoteh.perm.ru/GoodsRes/105750_1876.pdf",
+   "revision": "Bourns RLB series data sheet, REV. 08/17, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "d8c966c31ad1130e855cce225688be2d907b8f5044d1e0d9c820a7b465988556"
+  }
+ ],
+ "package": {
+  "name": "radial (6.7 mm diameter, RLB0712)",
+  "body_mm": [
+   6.7,
+   6.7,
+   11.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions, RLB0712: radial leaded, diameter 6.7 mm nominal, height 11.0 mm max, lead pitch 3.0 mm (body_mm: diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 900.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, RDC max",
+   "cond": "measuring temperature not stated"
+  },
+  "irms_A": {
+   "max": 0.24,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, IDC",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 20.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, Q",
+   "cond": "at 796 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 796.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, Test Freq.",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 3.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, SRF min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "irms_20K_rise_A": {
+   "max": 0.24,
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, IDC",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row RLB0712-221KL, IDC"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current for this size, defined by 20 °C temperature rise, and no saturation current."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STUSB4500",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "STUSB4500(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/544b1f3e32c1f05aafa0220c5ab5d05f.pdf?productCode=C2678061",
+   "revision": "DS12499 Rev 5",
+   "retrieved": "2026-12-24",
+   "sha256": "42c29d31fff30e889c7244a27de96456d66007caa8f84804954487a15b339c3b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00016,
+   "cond": "IDD(SNK), sink, idle, VDD = 5 V: typ 160 uA",
+   "src": "ds",
+   "loc": "p. 29, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00021,
+   "cond": "IDD(SNK), sink, idle, VDD = 5 V: max 210 uA",
+   "src": "ds",
+   "loc": "p. 29, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The chip runs from VDD (the USB supply) or from VSYS; 20 uA more from VDD.",
+   "used": "supplied from VDD at 5 V while sinking."
+  }
+ ]
+}

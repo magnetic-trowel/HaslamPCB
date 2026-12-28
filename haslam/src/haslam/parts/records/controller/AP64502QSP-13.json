@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP64502QSP-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP64502QSP-13: 3.8 to 40 V input, 5 A synchronous buck, 45/20 mohm switches, 100 kHz to 2.2 MHz by a resistor, peak current-mode control, SO-8EP.",
+ "family": "AP64502Q",
+ "variants": [
+  {
+   "mpn": "AP64502QSP-13",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4ac46ee4fce51d7e43761e5ac7db460a.pdf",
+   "revision": "Rev. 2 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "6338cbc3eef1afe8297869e2328801f22480e6fd42b14ad82535c6e1ae5acf58",
+   "note": "copy of the maker's sheet kept by LCSC under C3192342"
+  }
+ ],
+ "package": {
+  "name": "SO-8EP, exposed pad (ground)",
+  "loc": "pins from p. 3; body (greatest height) and lands from the drawing on p. 20",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.4975,
+    -1.905,
+    1.505,
+    0.802
+   ],
+   [
+    2,
+    -2.4975,
+    -0.635,
+    1.505,
+    0.802
+   ],
+   [
+    3,
+    -2.4975,
+    0.635,
+    1.505,
+    0.802
+   ],
+   [
+    4,
+    -2.4975,
+    1.905,
+    1.505,
+    0.802
+   ],
+   [
+    5,
+    2.4975,
+    1.905,
+    1.505,
+    0.802
+   ],
+   [
+    6,
+    2.4975,
+    0.635,
+    1.505,
+    0.802
+   ],
+   [
+    7,
+    2.4975,
+    -0.635,
+    1.505,
+    0.802
+   ],
+   [
+    8,
+    2.4975,
+    -1.905,
+    1.505,
+    0.802
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.613,
+    3.502
+   ]
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "VIN",
+   "3": "EN",
+   "4": "RT/CLK",
+   "5": "FB",
+   "6": "SS",
+   "7": "GND",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 40.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 160.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.5,
+   "max": 3.7,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 430.0,
+   "typ": 500.0,
+   "max": 570.0,
+   "cond": "200 kohm at RT/CLK",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.1,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "10 nF at SS",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 45.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 20.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 6.8,
+   "typ": 8.0,
+   "max": 9.2,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "typ": 9.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "typ": 1.18,
+   "max": 1.25,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_falling_V": {
+   "min": 1.03,
+   "typ": 1.09,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2200.0,
+   "cond": "resistor at RT/CLK",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.5,
+   "cond": "SW, 20 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 2.0,
+   "cond": "SW, 20 ns, above the input",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT[kohm] = 100000/f_SW[kHz], RT from RT/CLK to GND",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "computed: 200 kohm: 500 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 52.3 kohm, R2 10 kohm: 4.984 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

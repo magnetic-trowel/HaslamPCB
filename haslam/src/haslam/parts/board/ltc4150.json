@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC4150",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LTC4150",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e468d179bf694ea89eda3e15b630d7a1.pdf",
+   "revision": "4150f (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "1900047c9be4ceaf32a1275f24263b080fc7b677bc8158aad9f59b3c73274632"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 8.5,
+   "cond": "VDD, range of the tables",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 0.000115,
+   "cond": "VDD = 8.5 V, operating",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_max_A": {
+   "max": 0.00014,
+   "cond": "VDD = 8.5 V, operating, whole temperature range, maximum",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_min_A": {
+   "max": 1e-05,
+   "cond": "VDD = 8.5 V, shut down, maximum only",
+   "src": "ds",
+   "loc": "p. 2, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "At 2.7 V: 80 uA typ, 100 max.",
+   "used": "8.5 V, the highest row"
+  }
+ ]
+}

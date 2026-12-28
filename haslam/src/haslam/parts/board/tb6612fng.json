@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TB6612FNG",
+ "manufacturer": "Toshiba",
+ "class": "ic",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "TB6612(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf",
+   "revision": "TB6612FNG data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "928865fade9c7c18bd11ae5c4d3ac68a56ead028239669d5e5e9d6b087f716de"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "Vcc small signal supply",
+   "src": "ds",
+   "loc": "p. 2, pin functions"
+  },
+  "supply_A": {
+   "typ": 0.0011,
+   "cond": "Icc(3V), STBY = Vcc = 3 V, VM = 5 V: typ 1.1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0022,
+   "cond": "Icc(5.5V), STBY = Vcc = 5.5 V, VM = 5 V: max 2.2 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "This is the logic supply pin only; the current of the VM pins is the motor current and the sheet gives it only in standby.",
+   "used": "the 3 V typical value as nominal and the 5.5 V maximum as the high end; state the motor current as a load of its own."
+  }
+ ]
+}

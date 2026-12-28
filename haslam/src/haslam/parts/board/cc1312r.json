@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1312R",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?<!LAUNCHXL-)CC1312R",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1312r.pdf",
+   "revision": "SWRS210H",
+   "retrieved": "2026-12-25",
+   "sha256": "689d403ac4fea4c861ff9d990ade36db09ae06990b3f3ddc53622baebefb5618"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0058,
+   "cond": "radio receiving at 868 MHz, VDDS = 3.6 V, DC-DC converter on: typ 5.8 mA",
+   "src": "ds",
+   "loc": "p. 13, power consumption, radio modes"
+  },
+  "supply_min_A": {
+   "typ": 0.00289,
+   "cond": "processor active, CoreMark at 48 MHz, radio off: typ 2.89 mA",
+   "src": "ds",
+   "loc": "p. 12, power consumption, power modes"
+  },
+  "supply_max_A": {
+   "typ": 0.0249,
+   "cond": "transmitting at +14 dBm, boost mode, 868 MHz: typ 24.9 mA",
+   "src": "ds",
+   "loc": "p. 13, power consumption, radio modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Transmitting takes 14.3 mA at +10 dBm. The sheet says that the radio currents include the relevant core and peripheral currents, so the processor is not added. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Processor alone as the low end, receiver on as the nominal value, transmission at +14 dBm as the high end."
+  }
+ ],
+ "notes": [
+  "An on-chip DC-DC converter with an external inductor on DCDC_SW makes VDDR."
+ ]
+}

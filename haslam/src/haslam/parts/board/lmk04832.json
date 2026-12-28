@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK04832",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK04832",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk04832.pdf",
+   "revision": "SNAS688C, Februray 2017, revised May 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "ff1e23f71837db8268693221382e8f1b70531792323e0bcee0c1cc70ce9ea9df"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.78,
+   "max": 0.94,
+   "cond": "ICC, JESD204B, SYSREF low: typ 780 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.12,
+   "cond": "ICC, JESD204B synchronization: max 1120 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Typical JESD204B set-up of the sheet, running with SYSREF low 780 mA typ, 940 mA max, during synchronization 930 mA typ, 1120 mA max; powered down 1.5 mA. The emitter resistors are included.",
+   "used": "the running state as nominal, synchronization as the high end."
+  }
+ ]
+}

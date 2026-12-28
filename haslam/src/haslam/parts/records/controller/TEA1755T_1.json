@@ -1,0 +1,333 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA1755T/1",
+ "manufacturer": "NXP Semiconductors",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TEA1755T/1: controller for a quasi-resonant flyback converter and a boundary-conduction power factor boost before it, two gate drivers, 650 V start-up source, frequency reduction and burst mode at light load, SO16 (SOT109-1).",
+ "family": "TEA1755T",
+ "variants": [
+  {
+   "mpn": "TEA1755T/1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA1755T.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "b7d1a0d70f3644d967bde78e03835b8c403a1efd7442fbbcdb921728575bd642"
+  }
+ ],
+ "package": {
+  "name": "SO16 (SOT109-1)",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "GND",
+   "3": "FBCTRL",
+   "4": "FBAUX",
+   "5": "LATCH",
+   "6": "PFCCOMP",
+   "7": "VINSENSE",
+   "8": "PFCAUX",
+   "9": "VOSENSE",
+   "10": "FBSENSE",
+   "11": "PFCSENSE",
+   "12": "PFCDRIVER",
+   "13": "FBDRIVER",
+   "14": "PFCTIMER",
+   "15": "HVS",
+   "16": "HV"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 31"
+ },
+ "params": {
+  "on_time_min_ns": {
+   "min": 280.0,
+   "typ": 340.0,
+   "max": 400.0,
+   "cond": "FBCTRL 3 V, FBSENSE 0.75 V",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 127.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 22 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 38.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 21 ratings"
+  },
+  "hv_abs_max_V": {
+   "min": -0.4,
+   "max": 650.0,
+   "cond": "HV pin",
+   "src": "ds",
+   "loc": "p. 21 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 155.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 21 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 36.0,
+   "cond": "JEDEC board, junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 22 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 21.3,
+   "typ": 22.3,
+   "max": 23.3,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 12.4,
+   "typ": 13.4,
+   "max": 14.4,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 8.3,
+   "typ": 8.9,
+   "max": 9.5,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "supply_mA": {
+   "min": 2.45,
+   "typ": 2.7,
+   "max": 2.95,
+   "cond": "no load at the drivers, both at 100 kHz",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "pfc_reference_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.525,
+   "cond": "VOSENSE",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "pfc_ovp_threshold_V": {
+   "min": 2.59,
+   "typ": 2.62,
+   "max": 2.65,
+   "cond": "VOSENSE",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "pfc_sense_threshold_mV": {
+   "min": 465.0,
+   "typ": 495.0,
+   "max": 525.0,
+   "cond": "0 V/us",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "pfc_sense_delay_ns": {
+   "typ": 50.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "pfc_blanking_ns": {
+   "min": 230.0,
+   "typ": 290.0,
+   "max": 350.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "pfc_clock_max_kHz": {
+   "min": 119.0,
+   "typ": 139.0,
+   "max": 159.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "pfc_off_time_min_ns": {
+   "min": 1250.0,
+   "typ": 1550.0,
+   "max": 1850.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.86,
+   "typ": 0.89,
+   "max": 0.92,
+   "cond": "VINSENSE",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 1.12,
+   "typ": 1.16,
+   "max": 1.2,
+   "cond": "VINSENSE",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 32.5,
+   "typ": 38.5,
+   "max": 44.5,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "pfc_source_current_A": {
+   "typ": 0.5,
+   "cond": "PFCDRIVER at 2 V",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "pfc_sink_current_A": {
+   "typ": 0.7,
+   "cond": "PFCDRIVER at 2.5 V",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 110.0,
+   "typ": 130.0,
+   "max": 150.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 525.0,
+   "typ": 545.0,
+   "max": 565.0,
+   "cond": "0 V/us",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 80.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.5,
+   "cond": "FBDRIVER at 2 V",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 0.7,
+   "cond": "FBDRIVER at 2.5 V",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "gate_high_V": {
+   "min": 10.0,
+   "typ": 11.0,
+   "max": 12.0,
+   "cond": "highest",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 145.0,
+   "max": 155.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: quasi-resonant, the switch turns on in a valley of its voltage, so the clock follows the load and the input",
+   "src": "ds",
+   "loc": "p. 26",
+   "method": "text",
+   "check": "The table limits it to 130 kHz.",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.545 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.09 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load and the input: the switch turns on in a valley of its voltage."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The flyback part gets its feedback through an optocoupler; the reference of the PFC part is pfc_reference_V."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 38 V."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the operating current is given (supply_mA)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.545 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

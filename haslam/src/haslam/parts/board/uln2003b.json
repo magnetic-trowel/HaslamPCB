@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ULN2003B",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "logic",
+ "status": "board record",
+ "match": "ULN2003B(?![0-9])",
+ "summary": "ULN2003B: seven Darlington low-side drivers with clamp diodes, 50 V, low leakage.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uln2003b.pdf",
+   "revision": "SLRS064B - JUNE 2014 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "67de9d2264849b51e678aa3049e305211e0c72e4d03bb57caf86f273a32a58da"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "absolute maximum collector current of one channel, peak",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 50.0,
+   "cond": "absolute maximum collector-emitter voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "vce_sat_V": {
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VCE(sat), II = 350 uA, IC = 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "Ci, VI = 0, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 49.6,
+   "max": 105.5,
+   "cond": "junction to ambient, by package: PW 105.5, D 81.2, N 49.6",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "notes": [
+  "The part has no supply pin: its loss is the saturation voltage times the load current."
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VIPER26LN",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "VIPER26LN: offline switcher with an 800 V, 7 ohm MOSFET and a 0.7 A peak limit, 60 kHz, 3.3 V feedback for outputs without isolation, DIP-7.",
+ "family": "VIPER26",
+ "variants": [
+  {
+   "mpn": "VIPER26LN",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f0e04f394c2f4b119990330b0181a83a.pdf",
+   "revision": "Rev 2",
+   "retrieved": "2026-12-24",
+   "sha256": "f54dba321ed6fc57464f11cb16ed9355808abf7685104592b4a7d1a2de3cb138",
+   "note": "copy of the maker's sheet kept by LCSC under C134483"
+  }
+ ],
+ "package": {
+  "name": "DIP-7",
+  "loc": "pins from p. 4; body (greatest height) from the drawing on p. 20",
+  "body_mm": [
+   9.27,
+   6.35,
+   5.33
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VDD",
+   "3": "LIM",
+   "4": "FB",
+   "5": "COMP",
+   "7": "DRAIN",
+   "8": "DRAIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 11.5,
+   "max": 23.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_V": {
+   "max": 800.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 80.0,
+   "cond": "DIP-7, 100 mm2 of copper",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_junction_pin_K_W": {
+   "max": 35.0,
+   "cond": "DIP-7",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "switch_mohm": {
+   "max": 7000.0,
+   "cond": "0.2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 12.0,
+   "typ": 13.0,
+   "max": 14.0,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "max": 600.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "supply_mA": {
+   "max": 2.5,
+   "cond": "60 kHz, drain at 120 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ea_gm_uS": {
+   "typ": 2000.0,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "min": 0.66,
+   "typ": 0.7,
+   "max": 0.74,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7",
+   "type": "peak"
+  },
+  "soft_start_ms": {
+   "typ": 8.5,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "max": 480.0,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "min": 54.0,
+   "typ": 60.0,
+   "max": 66.0,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "max": 80.0,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TJ -25 to 125 C, VDD 14 V",
+   "src": "ds",
+   "loc": "p. 7"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 60 kHz fixed",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "check": "The VIPER26HN runs at 115 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V*(1 + R_H/R_L) without isolation, R_H from the output to FB, R_L from FB to GND; with isolation through COMP",
+   "src": "ds",
+   "loc": "p. 15 Figure 23",
+   "check": "computed: 26.1 kohm, 10 kohm: 11.9 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

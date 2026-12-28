@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AUP1G74",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74AUP1G74[DY]\\w\\w))74AUP1G74(?!\\d)",
+ "summary": "SN74AUP1G74: single D flip-flop with preset and clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74aup1g74.pdf",
+   "revision": "SCES644D - MARCH 2006 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "5506a216652e25b36590905a048c6dd8bd776d670103ac7708e72840fce5b7d0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 20.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 0.5,
+   "cond": "ICC, static, VCC = 0.8 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 2.6,
+   "cond": "VOH at VCC = 3 V, IOH = -4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.44,
+   "cond": "VOL at VCC = 3 V, IOL = 4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 102.0,
+   "max": 261.0,
+   "cond": "junction to ambient, by package: DCU 227, DQE 261, RSE 253, YFP 102",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

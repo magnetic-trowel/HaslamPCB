@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "APT2012LSECK/J3-PRV",
+ "manufacturer": "Kingbright",
+ "class": "led",
+ "chips": {
+  "red": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "APT2012LSECK/J3-PRV: LED, hyper red, AlGaInP, for low currents, 0805 (2012 metric).",
+ "family": "Kingbright APT2012, 0805 chip LED",
+ "variants": [
+  {
+   "mpn": "APT2012LSECK/J3-PRV",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.kingbrightusa.com/images/catalog/SPEC/APT2012LSECK-J3-PRV.pdf",
+   "revision": "Rev No: V.8A Date: 03/14/2025",
+   "retrieved": "2026-12-25",
+   "sha256": "b9998cbf2a52889a7b0311d152b125c6d110aa4fa7254e2fe101035a77a547a4"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.85
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.175,
+    0,
+    1.25,
+    1.1
+   ],
+   [
+    2,
+    1.175,
+    0,
+    1.25,
+    1.1
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 recommended pads, length, width and gap 1.25 1.1 1.1 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "min": 1.5,
+   "typ": 1.8,
+   "max": 2.1,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 2.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 150.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -2.0,
+   "cond": "IF = 2 mA, -10 to 85 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.084,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 380.0,
+   "cond": "FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 140.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 625.0,
+   "cond": "dominant, 2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 640.0,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 115.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_js_K_W": {
+   "max": 280.0,
+   "cond": "junction to solder point, FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "intensity_mcd": {
+   "min": 20.0,
+   "typ": 40.0,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     7.995e-05,
+     1.704
+    ],
+    [
+     0.0002285,
+     1.711
+    ],
+    [
+     0.0004885,
+     1.724
+    ],
+    [
+     0.0008186,
+     1.744
+    ],
+    [
+     0.001393,
+     1.774
+    ],
+    [
+     0.002249,
+     1.809
+    ],
+    [
+     0.003265,
+     1.849
+    ],
+    [
+     0.004069,
+     1.876
+    ],
+    [
+     0.005504,
+     1.913
+    ],
+    [
+     0.007767,
+     1.958
+    ],
+    [
+     0.00999,
+     2.0
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current vs. Forward Voltage",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.5% of the frame width; reading error about 0.5 % of full scale",
+   "same_as": "APT1608LSECK/J3-PRV"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     0.1475,
+     29.93
+    ],
+    [
+     25.16,
+     29.93
+    ],
+    [
+     50.09,
+     20.08
+    ],
+    [
+     75.1,
+     9.918
+    ],
+    [
+     85.0,
+     6.43
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current Derating Curve",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet prints two rows of intensity; the starred one, traceable to CIE 127-2007, is taken."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

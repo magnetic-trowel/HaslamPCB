@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL16C550D",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TL16C550D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl16c550d.pdf",
+   "revision": "SLLS597E, April 2004, revised December 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "a49ab32dac5b1c131cc20cdd6d7ab29987f202b6d7c3c42fa21d110d88adced8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.008,
+   "cond": "ICC, 3.6 V, 4 MHz clock, 50 kbit/s: max 8 mA",
+   "src": "ds",
+   "loc": "p. 15, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, 5.5 V, 4 MHz clock, 50 kbit/s: max 10 mA",
+   "src": "ds",
+   "loc": "p. 15, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed, with a 4 MHz clock and 50 kbit/s: 8 mA at 3.6 V, 10 mA at 5.5 V. The clock may go to 20 or 24 MHz; the current there is not printed.",
+   "used": "the 3.3 V maximum; the 5.5 V maximum as the high end."
+  }
+ ]
+}

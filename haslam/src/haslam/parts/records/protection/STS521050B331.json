@@ -1,0 +1,188 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STS521050B331",
+ "manufacturer": "Eaton",
+ "class": "protection",
+ "status": "research record",
+ "summary": "STS521050B331: one-line 5.0 V, 33 pF bidirectional ESD and surge protection diode in SOD-523; stand-off 5 V, clamps at 12 V typical at 20 A (8/20 us pulse), 33 pF.",
+ "family": "Eaton STS521",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0520bc9e2432631451667d8c37cee543.pdf?productCode=C3713018",
+   "revision": "STS521XXXBXXX, Technical Data 11153, Effective September 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "e20a242dc559adaf42e0b6f5842dcd078885d50c515dbe30ea66d23d9ad75425"
+  }
+ ],
+ "package": {
+  "name": "SOD-523 (Eaton)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.4,
+    0.4
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.4,
+    0.4
+   ]
+  ],
+  "loc": "p. 4 \"Land Pattern\": pads 0.40 mm square, 1.80 mm over both; body middles of the table, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 33.0,
+   "max": 75.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 20.0,
+   "cond": "8/20 us; the highest current with a clamping voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "typ": 7.5,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "max": 9.0
+  },
+  "vclamp_V": {
+   "typ": 12.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "max": 18.0
+  },
+  "vclamp_at_A": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     7.5
+    ],
+    [
+     20.0,
+     12.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

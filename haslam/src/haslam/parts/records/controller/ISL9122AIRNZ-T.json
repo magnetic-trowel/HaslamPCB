@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL9122AIRNZ-T",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL9122AIRNZ-T: 1.8 to 5.5 V input, buck-boost with four switches of about 50 mohm, 0.5 A, 1.8 to 5.375 V output set over I2C, 3.3 V at start, hysteretic control centred at 2.5 MHz, 1.3 uA quiescent current, bypass mode, DFN-8 2 x 3 mm.",
+ "family": "ISL9122A",
+ "variants": [
+  {
+   "mpn": "ISL9122AIRNZ-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl9122a-datasheet",
+   "revision": "Rev.1.03",
+   "retrieved": "2026-12-25",
+   "sha256": "686f82b57c8b81c12f8361af9f1ea674b8837ab37510ef0ca3ce94dc711a8a15",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN-8 2 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   2.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    2,
+    -1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    -1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    4,
+    -1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    5,
+    1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    6,
+    1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    7,
+    1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    8,
+    1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.8,
+    1.65
+   ]
+  ],
+  "loc": "p. 27: nominal body, greatest height (0.90 plus 0.10); \"Typical Recommended Land Pattern\": pads 0.60 x 0.25, rows 2.80 apart, 0.50 pitch, pad 1.80 x 1.65. Pins from p. 4",
+  "pins": {
+   "1": "LX1",
+   "2": "GND",
+   "3": "LX2",
+   "4": "VOUT",
+   "5": "EN",
+   "6": "SDA",
+   "7": "SCL",
+   "8": "VIN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "LX1, LX2",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.375,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "typ": 72.0,
+   "cond": "DFN",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 21.0,
+   "cond": "DFN, case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "max": 1.79,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.04,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 1.3,
+   "max": 1.8,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.008,
+   "max": 0.45,
+   "cond": "EN at ground",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "output_discharge_ohm": {
+   "typ": 160.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 52.0,
+   "cond": "buck P-channel, 54 at the boost one",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 51.0,
+   "cond": "buck N-channel, 51 at the boost one",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "typ": 2.5,
+   "cond": "inductor peak, VIN 2.5 to 5.5 V, in proportion to VIN below",
+   "src": "ds",
+   "loc": "p. 7",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "VOUT 1.8 V, 1 mA, forced PWM",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "hiccup_off_ms": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "typ": 130.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "max": 0.36,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.0,
+   "max": 8.0,
+   "cond": "LX, below 10 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: hysteretic control, the frequency centred at 2.5 MHz",
+   "src": "ds",
+   "loc": "p. 19, p. 7",
+   "check": "Typical only; it varies with input, output and load.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = VSET*0.025 V, VSET the register 0x11 over I2C, 72 to 215; 3.3 V at start",
+   "src": "ds",
+   "loc": "p. 24 eq. 1",
+   "check": "VSET 132: 3.3 V."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set by a register (p. 24); the sheet names no reference voltage."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 125 C as the greatest junction temperature among the ratings."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si5340",
+ "manufacturer": "Skyworks (Silicon Labs)",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI5340",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ca70372027a39ec31fca5e051b591a4a.pdf?productCode=C3610076",
+   "revision": "Rev. 1.1, November 30, 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a3f57dfa26cfac63c44024a24c0d587964a666e8e809cf0109431dc7b9fde6b8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.295,
+   "cond": "computed: IDD 115 mA + IDDA 120 mA + 4 x 15 mA, LVDS outputs at 156.25 MHz, typical",
+   "src": "ds",
+   "loc": "p. 18, table 5.2",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.48,
+   "cond": "computed: IDD 230 mA + IDDA 130 mA + 4 x 30 mA, 3.3 V LVCMOS outputs at 156.25 MHz, maxima",
+   "src": "ds",
+   "loc": "p. 18, table 5.2",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core supplies of 1.8 V and 3.3 V 115 and 120 mA typ, 230 and 130 mA max, and one output supply per output: LVDS 15 mA typ, 3.3 V LVCMOS 22 mA typ, 30 mA max at 156.25 MHz. The values are sums over all rails with 4 outputs on.",
+   "used": "all outputs as LVDS, typical, as nominal; the maxima with all outputs as 3.3 V LVCMOS as the high end."
+  }
+ ]
+}

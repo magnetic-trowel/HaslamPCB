@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV425",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DRV425(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv425.pdf",
+   "revision": "SBOS729B, October 2015, revised October 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "cfe5595bbacd527e8d8469af136166fc37a1badc6f40e2468d9b614d2e59839f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "max": 0.01,
+   "cond": "quiescent current, IDRV = 0, 4.5 to 5.5 V: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "quiescent current, IDRV = 0, 4.5 to 5.5 V: max 10 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 4.5 to 5.5 V 7 mA typ, 10 mA max, at 3.0 to 3.6 V 6 mA typ, 8 mA max, without compensation current. The current through the compensation coil comes on top and follows the field.",
+   "used": "the 5 V range as nominal and maximum."
+  }
+ ]
+}

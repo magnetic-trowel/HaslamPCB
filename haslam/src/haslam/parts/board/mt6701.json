@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT6701",
+ "manufacturer": "MagnTek",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MT6701",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/935357a86952b28e12ac9bd3d186d5d1.pdf?productCode=C3003196",
+   "revision": "Rev. 1.9, 2024.05",
+   "retrieved": "2026-12-25",
+   "sha256": "2e22f871b5963864916e44a6b264027b7d57db3b6de8d16374ac6aefb51021b8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "max": 0.014,
+   "cond": "Idd, operating current: typ 10.0 mA",
+   "src": "ds",
+   "loc": "p. 7, section 5"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "Idd, operating current: max 14.0 mA",
+   "src": "ds",
+   "loc": "p. 7, section 5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "10 mA typ, 14 mA max. Chinese edition of the sheet.",
+   "used": "the operating current."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB1046-DCI",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB1046(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1046-dci.pdf",
+   "revision": "SLLSEW2E, August 2016, revised January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "b9a40e3cb857911eb901aa8a98fdf64d651f2f18966b0fb606be8640f5b255ae"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC main power supply",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.1015,
+   "cond": "computed: PCC(ACTIVE-USB) typ 335 mW / 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, power supply characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.2,
+   "cond": "computed: PCC(ACTIVE-DP) typ 660 mW / 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, power supply characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed as power: USB only 335 mW, USB with two DisplayPort lanes 634 mW, four DisplayPort lanes 660 mW, no connection 2.4 mW; typical values.",
+   "used": "USB only as nominal, four DisplayPort lanes as the high end, each divided by 3.3 V."
+  }
+ ]
+}

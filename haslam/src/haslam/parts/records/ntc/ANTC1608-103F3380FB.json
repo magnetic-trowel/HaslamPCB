@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ANTC1608-103F3380FB",
+ "manufacturer": "APV",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "ANTC1608-103F3380FB: NTC thermistor for sensing, chip, 10 kohm, B 3380 K, 0603.",
+ "family": "APV ANTC, chip NTC thermistor",
+ "variants": [
+  {
+   "mpn": "ANTC1608-103F3380FB",
+   "note": "this record"
+  },
+  {
+   "mpn": "ANTC1608-103F3950FB",
+   "note": "own record"
+  },
+  {
+   "mpn": "ANTC1005-104F4250FB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6ed0b0dd27af91ba4b300e68c299cca1.pdf?productCode=C52155402",
+   "revision": "2026-06-21",
+   "retrieved": "2026-12-25",
+   "sha256": "2724b55d0f971c0e5c2fc1480f2e1091b227bc280bb0094dc96f219a3e2d2822",
+   "note": "copy of the maker's sheet kept by LCSC under C52155402"
+  }
+ ],
+ "package": {
+  "name": "0603",
+  "body_mm": [
+   1.75,
+   0.95,
+   0.95
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.675,
+    0,
+    0.65,
+    0.7
+   ],
+   [
+    2,
+    0.675,
+    0,
+    0.65,
+    0.7
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The sheet gives ranges, 0.6-0.7, 0.6-0.8 and 0.6-0.8 mm; these are their middles.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended pads, length, width and gap 0.65 0.7 0.7 mm; body p. 2, largest body"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 10000.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "25 C, code F",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "b25_50_K": {
+   "typ": 3380.0,
+   "cond": "25 to 50 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "b25_85_K": {
+   "typ": 3435.0,
+   "cond": "25 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "b25_50_K",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "time_constant_s": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "resistance_vs_temperature": {
+   "x": "T_C",
+   "y": "resistance_kohm",
+   "points": [
+    [
+     -40.0,
+     197.39
+    ],
+    [
+     -35.0,
+     149.39
+    ],
+    [
+     -30.0,
+     114.34
+    ],
+    [
+     -25.0,
+     88.381
+    ],
+    [
+     -20.0,
+     68.915
+    ],
+    [
+     -15.0,
+     54.166
+    ],
+    [
+     -10.0,
+     42.889
+    ],
+    [
+     -5.0,
+     34.196
+    ],
+    [
+     0.0,
+     27.445
+    ],
+    [
+     5.0,
+     22.165
+    ],
+    [
+     10.0,
+     18.01
+    ],
+    [
+     15.0,
+     14.72
+    ],
+    [
+     20.0,
+     12.099
+    ],
+    [
+     25.0,
+     10.0
+    ],
+    [
+     30.0,
+     8.309
+    ],
+    [
+     35.0,
+     6.939
+    ],
+    [
+     40.0,
+     5.824
+    ],
+    [
+     45.0,
+     4.911
+    ],
+    [
+     50.0,
+     4.16
+    ],
+    [
+     55.0,
+     3.539
+    ],
+    [
+     60.0,
+     3.024
+    ],
+    [
+     65.0,
+     2.593
+    ],
+    [
+     70.0,
+     2.233
+    ],
+    [
+     75.0,
+     1.929
+    ],
+    [
+     80.0,
+     1.673
+    ],
+    [
+     85.0,
+     1.455
+    ],
+    [
+     90.0,
+     1.27
+    ],
+    [
+     95.0,
+     1.112
+    ],
+    [
+     100.0,
+     0.976
+    ],
+    [
+     105.0,
+     0.86
+    ],
+    [
+     110.0,
+     0.759
+    ],
+    [
+     115.0,
+     0.673
+    ],
+    [
+     120.0,
+     0.598
+    ],
+    [
+     125.0,
+     0.532
+    ]
+   ],
+   "cond": "zero power, centre value",
+   "method": "table",
+   "loc": "p. 10 resistance-temperature table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

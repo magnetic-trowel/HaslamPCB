@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVT125",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVT125(?![0-9])",
+ "summary": "SN74LVT125: quad buffer, 3-state, enable low, BiCMOS.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvt125.pdf",
+   "revision": "SCBS133F - MAY 1992 - REVISED OCTOBER 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "ba1ddb7ee128ef8afc943e3f1d85340d341004b3b840fdcca63638304d4dcd64"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "max": 0.007,
+   "cond": "ICC, outputs low, VCC = 3.6 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 0.0045,
+   "max": 0.007,
+   "cond": "ICC, outputs low, VCC = 3.6 V, IO = 0, the busiest state of the sheet",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 0.00012,
+   "max": 0.00019,
+   "cond": "ICC, outputs high or disabled, VCC = 3.6 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "typ": 2.7,
+   "max": 4.0,
+   "cond": "tPLH, A to Y, VCC = 3.3 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 76.0,
+   "max": 113.0,
+   "cond": "junction to ambient, by package: D 86, DB 96, NS 76, PW 113",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

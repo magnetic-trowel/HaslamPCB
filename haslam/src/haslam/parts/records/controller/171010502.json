@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "171010502",
+ "manufacturer": "Wuerth Elektronik",
+ "class": "controller",
+ "status": "research record",
+ "summary": "171010502: 2.5 to 5.5 V input, 1 A synchronous buck module with inductor and input capacitor inside, 4 MHz, constant on-time control, 25 uA quiescent current, selectable light-load mode, LGA-6 3.2 x 2.5 x 1.55 mm.",
+ "family": "MagI3C VDMM",
+ "variants": [
+  {
+   "mpn": "171010502",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/f1e1/A700000007123774.pdf",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "99b3257b637fa7637dd5dba2e40d46955941f0c1d70d2b19b19a9b5caedfba0a",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "LGA-6EP 3.2 x 2.5 mm, module, four pads underneath",
+  "body_mm": [
+   3.2,
+   2.5,
+   1.75
+  ],
+  "loc": "p. 33: nominal body, greatest height; p. 34 gives an example footprint. Pins from p. 2",
+  "pins": {
+   "1": "VOUT",
+   "2": "MODE",
+   "3": "FB",
+   "4": "VIN",
+   "5": "EN",
+   "6": "PGND",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "one-layer board, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 2.3,
+   "max": 3.0,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 3600.0,
+   "typ": 4000.0,
+   "max": 4400.0,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 2.0,
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.17,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 5 V, VOUT 1.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 0.128,
+   "cond": "to 95 % of VOUT",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "3.6 to 4.4 MHz; an on-time control, lower at light load with MODE low.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), the table: 3.3 V",
+   "src": "ds",
+   "loc": "p. 20",
+   "check": "computed: R1 100 kohm, R2 32.4 kohm: 3.269 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 34); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

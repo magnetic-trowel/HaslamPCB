@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX811",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)MAX81[12](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d29cd964ff4d49198e09550f9959aba1.pdf",
+   "revision": "19-0411; Rev 5; 6/15",
+   "retrieved": "2026-12-25",
+   "sha256": "07d226ae9e0b7d3ea47da5e60275dbdd72a24c7ffda1a57037f542280ed92c32"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1,
+   "max": 5.5,
+   "cond": "VCC, 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 6e-06,
+   "cond": "L and M versions, VCC = 5.5 V, no load",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "L and M versions, VCC = 5.5 V, no load, maximum",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "R, S and T versions at 3.6 V: 2.7 uA typ, 10 max.",
+   "used": "the L and M row"
+  }
+ ]
+}

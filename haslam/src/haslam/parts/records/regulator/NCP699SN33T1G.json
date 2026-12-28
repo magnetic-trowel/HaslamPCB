@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP699SN33T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP699SN33T1G: 150 mA low-dropout regulator with enable, 3.3 V fixed output, 2.1-6 V input, 40 uA quiescent current, SOT-23-5 (TSOP-5, case 483).",
+ "family": "NCP699",
+ "variants": [
+  {
+   "mpn": "NCP699SN18T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP699SN29T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP699SN30T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP699SN33T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP699SN34T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP699SN50T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp699-d.pdf",
+   "revision": "February, 2026 - Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "beab020a0abf3212256f89aef28008979b42b8b2bd5a27a08cdc4480a119f826"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.1,
+   "max": 6.0,
+   "cond": "maximum ratings table, which gives a range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "Vin",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 300.0,
+   "max": 800.0,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 90.0,
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.03,
+   "max": 1.0,
+   "cond": "enable at 0 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.15,
+   "typ": 0.24,
+   "cond": "VIN 2 V above the output, or 6 V from 4 V output on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.15,
+   "typ": 0.3,
+   "max": 0.6,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 100.0,
+   "cond": "rms, 100 Hz to 100 kHz, 30 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "100 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum rating; the limits hold at 25 C, some from -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "en_high_V": {
+   "min": 0.95,
+   "cond": "output on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "output off",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.201,
+   "typ": 3.3,
+   "max": 3.399,
+   "cond": "10 mA, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "VIN from VOUT + 1 V to 6 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 50.0,
+   "cond": "15 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 320.0,
+   "max": 360.0,
+   "cond": "output 3 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     40.0
+    ],
+    [
+     0.15,
+     40.0
+    ]
+   ],
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP699SN18T1G"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     90.0
+    ],
+    [
+     0.15,
+     90.0
+    ]
+   ],
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP699SN18T1G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     55.0
+    ],
+    [
+     1000.0,
+     50.0
+    ]
+   ],
+   "cond": "15 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP699SN18T1G"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 10 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "no minimum is stated; the table holds for 1 uF (p. 3)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

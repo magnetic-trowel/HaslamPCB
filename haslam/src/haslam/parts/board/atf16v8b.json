@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATF16V8B",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATF16V8(B|[^A-Z0-9]|$)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.rcscomponents.kiev.ua/datasheets/ATF16V8B.pdf",
+   "revision": "0364E-07/98",
+   "retrieved": "2026-12-25",
+   "sha256": "3bc25db4c562509890ec758c1cf0d379b7efa81f9657354fb554b6c82202ba56"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.055,
+   "cond": "clocked at 15 MHz, outputs open, commercial grade B-15 and B-25: typ 55 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, ICC2"
+  },
+  "supply_min_A": {
+   "typ": 0.02,
+   "cond": "clocked at 15 MHz, outputs open, commercial quarter-power grade BQL-15 and BQL-25: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, ICC2"
+  },
+  "supply_max_A": {
+   "max": 0.09,
+   "cond": "clocked at 15 MHz, outputs open, commercial grades B-7 and B-10: max 90 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, ICC2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the speed and power grade, which board texts seldom carry; the values are of commercial parts, and the industrial ones are listed up to 10 mA higher.",
+   "used": "The slow standard grade as the nominal value, the typical value of the low-power grade as the low end, the maximum of the fast grades as the high end."
+  }
+ ]
+}

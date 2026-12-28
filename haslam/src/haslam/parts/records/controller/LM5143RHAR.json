@@ -1,0 +1,573 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5143RHAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5143RHAR: 3.5-65 V input dual synchronous step-down controller for external N-channel transistors, two outputs or two interleaved phases, 100 kHz to 2.2 MHz by a resistor, 3.3 V, 5 V or 0.6 to 55 V by a divider, peak current mode control, 73 mV current limit threshold, gate drivers with separate source and sink pins, VQFN-40 (RHA0040P).",
+ "family": "LM5143",
+ "variants": [
+  {
+   "mpn": "LM5143RHAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5143.pdf",
+   "revision": "SNVSC09 - MARCH 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "687567c06979fae72a141d57ca832bedd84d7fa89c796ad97b9df15186fd8f1f"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 55.0,
+   "cond": "FB1 and FB2 with a divider",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 24.0,
+   "cond": "standby, channel 1 on at 3.3 V, no load, not switching",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.5,
+   "max": 7.0,
+   "cond": "EN1 and EN2 at 0 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 66.0,
+   "typ": 73.0,
+   "max": 82.0,
+   "cond": "CS to VOUT",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "output_3v3_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.335,
+   "cond": "FB at VDDA, VIN 3.5 to 65 V",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "output_5v_V": {
+   "min": 4.95,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "FB at ground, VIN 5.5 to 65 V",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 16.0,
+   "typ": 21.0,
+   "max": 28.0,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "clock_kHz": {
+   "min": 195.0,
+   "typ": 220.0,
+   "max": 245.0,
+   "cond": "RT 100 kohm; 100 typ at 220 kohm",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "clock_10k_kHz": {
+   "typ": 2200.0,
+   "cond": "RT 10 kohm",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 38.0,
+   "max": 80.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 2200,
+   "cond": "programmable",
+   "src": "ds",
+   "loc": "p. 18 and p. 21",
+   "method": "text"
+  },
+  "vin_V": {
+   "min": 3.5,
+   "max": 65,
+   "cond": "test range of the 3.3 V output; the recommended table prints -0.3 to 65 V",
+   "src": "ds",
+   "loc": "p. 10 output voltage setpoint",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 22/f_SW kohm (f_SW in MHz) from RT to AGND",
+   "src": "ds",
+   "loc": "p. 21 eq. 1",
+   "set_by": "resistor",
+   "check": "220 kHz: 100 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "FB at VDDA: 3.3 V; FB at ground: 5 V; with a divider R_FB1 = (V_OUT/0.6 V - 1)*R_FB2, R_FB1 from the output to FB, R_FB2 (10 to 20 kohm) from FB to ground",
+   "src": "ds",
+   "loc": "p. 23 eq. 5",
+   "check": "V_OUT 12 V, R_FB2 10 kohm: 190 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak inductor current = 73 mV/R_S between CS and VOUT",
+   "src": "ds",
+   "loc": "p. 25",
+   "check": "7 mohm: 10.4 A (computed)"
+  },
+  "soft_start": {
+   "expr": "C_SS (nF) = 35*t_SS (ms), from SS to ground",
+   "src": "ds",
+   "loc": "p. 23 eq. 4",
+   "check": "2 ms: 70 nF (computed; the examples take 68 nF)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-40 (RHA0040P)",
+  "body_mm": [
+   6,
+   6,
+   1
+  ],
+  "pins": {
+   "1": "SS2",
+   "2": "COMP2",
+   "3": "FB2",
+   "4": "CS2",
+   "5": "VOUT2",
+   "6": "VCCX",
+   "7": "PG2",
+   "8": "HOL2",
+   "9": "HO2",
+   "10": "SW2",
+   "11": "HB2",
+   "12": "LOL2",
+   "13": "LO2",
+   "14": "PGND2",
+   "15": "VCC",
+   "16": "VCC",
+   "17": "PGND1",
+   "18": "LO1",
+   "19": "LOL1",
+   "20": "HB1",
+   "21": "SW1",
+   "22": "HO1",
+   "23": "HOL1",
+   "24": "PG1",
+   "25": "VIN",
+   "26": "VOUT1",
+   "27": "CS1",
+   "28": "FB1",
+   "29": "COMP1",
+   "30": "SS1",
+   "31": "EN1",
+   "32": "RES",
+   "33": "DEMB",
+   "34": "MODE",
+   "35": "AGND",
+   "36": "VDDA",
+   "37": "RT",
+   "38": "DITH",
+   "39": "SYNCOUT",
+   "40": "EN2",
+   "41": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -2.9,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -2.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -2.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -2.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -2.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -2.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -2.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -2.9,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -2.9,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    -2.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    -1.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    -1.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    -0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "16",
+    0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "17",
+    0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "18",
+    1.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "19",
+    1.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    2.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    2.9,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "22",
+    2.9,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "23",
+    2.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "24",
+    2.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "25",
+    2.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "26",
+    2.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "27",
+    2.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "28",
+    2.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "29",
+    2.9,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "30",
+    2.9,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "31",
+    2.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "32",
+    1.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "33",
+    1.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "34",
+    0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "35",
+    0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "36",
+    -0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "37",
+    -0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "38",
+    -1.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "39",
+    -1.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "40",
+    -2.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "41",
+    0,
+    0,
+    3.3,
+    3.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 68 RHA0040P land pattern"
+ }
+}

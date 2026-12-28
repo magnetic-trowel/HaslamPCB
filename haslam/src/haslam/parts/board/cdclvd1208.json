@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCLVD1208",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCLVD1208(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdclvd1208.pdf",
+   "revision": "SCAS899A, August 2010, revised October 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "66aef596b66ebcee8327e648d97c13e61261d73ad7284ed691f4e09209acb7d4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.062,
+   "cond": "ICC100, all outputs, RL = 100 ohm, 100 MHz: typ 62 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.017,
+   "cond": "ICCSTAT, outputs unterminated, 0 Hz: typ 17 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.111,
+   "cond": "ICC800, all outputs, RL = 100 ohm, 800 MHz: max 111 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "All outputs into 100 ohm: 62 mA typ, 84 mA max at 100 MHz, 87 and 111 mA at 800 MHz; static without loads 17 mA.",
+   "used": "100 MHz as nominal, the maximum at 800 MHz as the high end, static without load as the low end."
+  }
+ ]
+}

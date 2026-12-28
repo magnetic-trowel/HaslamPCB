@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1002",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1002(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1002-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "ec394f0030ab2a992427c9cba6c94d14f895eee2f8c9f26082676d6f747d08d3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "ICC, inputs driven: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.007,
+   "cond": "ICC, inputs driven: max 7 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

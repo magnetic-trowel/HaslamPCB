@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI330",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI330(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi330-ds000.pdf",
+   "revision": "BST-BMI330-DS000-03",
+   "retrieved": "2026-12-25",
+   "sha256": "3e7683712be90ff1d49b1475bdf810a36e1989d11888b9466a499e4546abb658"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.63,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00069,
+   "cond": "IDD, accelerometer and gyroscope in normal mode: typ 690 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00039,
+   "cond": "IDD, accelerometer and gyroscope in low power mode, 25 Hz: typ 390 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00079,
+   "cond": "IDD, accelerometer and gyroscope in high performance mode: typ 790 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Both sensors in normal mode 690 uA typ, high performance 790 uA, low power at 25 Hz 390 uA; only typical values are read.",
+   "used": "normal mode as nominal, low power as the low end, high performance as the high end."
+  }
+ ]
+}

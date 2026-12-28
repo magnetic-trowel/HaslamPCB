@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE9251V",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TLE9251V",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a0f569ba242234bac59fd8ddb4601d4b.pdf?productCode=C189937",
+   "revision": "Rev. 1.0, 2017-08-09",
+   "retrieved": "2026-12-25",
+   "sha256": "89a32023984080a991942d2496b4e4aaa2a837a4beee401bf482983ce72fa935"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.038,
+   "cond": "ICC_D, dominant: typ 38 mA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "ICC_D, dominant: max 60 mA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "max": 0.004,
+   "cond": "ICC_R, recessive: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Dominant 38 mA typ, 60 mA max, recessive 2 mA typ; the logic supply takes 0.8 mA more.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

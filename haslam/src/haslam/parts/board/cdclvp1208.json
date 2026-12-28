@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCLVP1208",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCLVP1208(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdclvp1208.pdf",
+   "revision": "SCAS890E, October 2009, revised November 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4269363789a5c51f0a40099959cf4c6f0b637553ce7b377223bb4e8c9f2deb2e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.325,
+   "cond": "IEE and ICC, all outputs terminated, 50 ohm to VCC - 2 V: max 325 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.355,
+   "cond": "ICC, all outputs terminated, 50 ohm to VCC - 2 V, higher board temperature: max 355 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: 73 mA for the core with open outputs, 325 mA with all outputs into 50 ohm to VCC - 2 V (355 mA at the higher board temperature).",
+   "used": "the terminated maximum, that of the higher board temperature as the high end."
+  }
+ ]
+}

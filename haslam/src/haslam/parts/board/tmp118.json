@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP118",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP118(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp118.pdf",
+   "revision": "SNIS237A, December 2024, revised April 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "fc651c8f5e787b68b00632b9a9f82cc4d9f99c5384d00719859688f67029346f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.5e-05,
+   "max": 0.0001,
+   "cond": "IDD, active conversion, serial bus idle: typ 55 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 7.5e-07,
+   "max": 3e-06,
+   "cond": "IDD_SB, standby between conversions: typ 0.75 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "IDD, active conversion, serial bus idle: max 100 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Converting 55 uA typ, 100 uA max, waiting between conversions 0.75 uA; averaged over a 1 Hz cycle 1.4 uA without and 4.8 uA with 8 averages.",
+   "used": "a conversion as nominal and maximum, waiting as the low end."
+  }
+ ]
+}

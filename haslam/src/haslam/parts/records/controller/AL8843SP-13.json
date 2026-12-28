@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AL8843SP-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AL8843SP-13: 4.5-40 V input LED-driver buck with an integrated 0.2 ohm low-side switch, 3 A, hysteretic control, 0.1 V high-side sense, PWM and analog dimming, SO-8EP.",
+ "family": "AL8843",
+ "variants": [
+  {
+   "mpn": "AL8843SP-13",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/13018f4bdc00b64682dc50c5d0a78002.pdf?productCode=C507866",
+   "revision": "August 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "b544c47b8437fba05dac0de630be98799aa8788772d5a1f77be155822cf4b3f1",
+   "note": "copy of the maker's sheet kept by LCSC under C507866"
+  }
+ ],
+ "package": {
+  "name": "SO-8EP",
+  "body_mm": [
+   4.9,
+   3.85,
+   1.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.4975,
+    -1.905,
+    1.505,
+    0.802
+   ],
+   [
+    2,
+    -2.4975,
+    -0.635,
+    1.505,
+    0.802
+   ],
+   [
+    3,
+    -2.4975,
+    0.635,
+    1.505,
+    0.802
+   ],
+   [
+    4,
+    -2.4975,
+    1.905,
+    1.505,
+    0.802
+   ],
+   [
+    5,
+    2.4975,
+    1.905,
+    1.505,
+    0.802
+   ],
+   [
+    6,
+    2.4975,
+    0.635,
+    1.505,
+    0.802
+   ],
+   [
+    7,
+    2.4975,
+    -0.635,
+    1.505,
+    0.802
+   ],
+   [
+    8,
+    2.4975,
+    -1.905,
+    1.505,
+    0.802
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.613,
+    3.502
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "3": "SET",
+   "4": "NC",
+   "5": "CTRL",
+   "6": "VIN",
+   "7": "SW",
+   "8": "SW",
+   "EP": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pins from p. 1, body and land pattern p. 15"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.096,
+   "typ": 0.1,
+   "max": 0.104,
+   "cond": "LED current sense, VIN - SET",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 350.0,
+   "cond": "CTRL open",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 56.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "clock_max_kHz": {
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 11.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.9,
+   "cond": "VIN 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "VIN 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_rising_V": {
+   "typ": 0.45,
+   "cond": "CTRL",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_falling_V": {
+   "typ": 0.4,
+   "cond": "CTRL",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 1.5,
+   "cond": "1 nF at CTRL",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "comparator to switch",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "VIN 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VIN 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the comparator with hysteresis turns the switch on and off at the two edges of the current ripple, so the clock follows the inductor, the hysteresis, the input and the LED voltage",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "The test point of the table is 250 kHz.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.1 V/R_S, R_S from VIN to the sense pin; less with analog dimming",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "computed: 0.04 ohm: 2.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the inductor, the input and the LED voltage."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sense resistor sets the current; the table gives no limit of its own."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table recommends at least 500 ns for 4 % accuracy and gives no shortest on time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VL53L5CX",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VL53L5CX",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eabdf0c84b3cefeb8d7ceaa028c3fe81.pdf?productCode=C3178303",
+   "revision": "DS13754 Rev 8",
+   "retrieved": "2026-12-25",
+   "sha256": "6ae2ad09412e46fc558a0d39b23e1de742831103edff3c8457706a645c540f92"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.095,
+   "cond": "computed: 45 mA + 50 mA, AVDD + IOVDD, active ranging, average, typical",
+   "src": "ds",
+   "loc": "p. 16, table 12",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.15,
+   "cond": "computed: 50 mA + 80 mA + 10 mA + 10 mA, AVDD + IOVDD, active ranging, maxima, with the peak of each supply",
+   "src": "ds",
+   "loc": "p. 16, table 12",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, AVDD and IOVDD; the values are the sum of both. While ranging 95 mA typ, 130 mA max on average, each supply peaks 10 mA above its average; idle 4.1 mA in the high-power and 45 uA in the low-power state.",
+   "used": "the average while ranging as nominal, the maxima with both peaks as the high end."
+  }
+ ]
+}

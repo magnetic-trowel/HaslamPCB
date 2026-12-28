@@ -58,9 +58,15 @@
   "tj_max_C": {
    "min": 0.0,
    "max": 125.0,
-   "cond": "range over which the limits hold",
+   "cond": "operating range: the limits of the table hold over it",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 maximum ratings"
   },
   "vin_V": {
    "min": 14.5,
@@ -121,6 +127,12 @@
   "theta_jc_K_W": {
    "typ": 1.5,
    "cond": "KTT, case bottom; 45.6 at the top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.6,
+   "cond": "KTT, case top",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },

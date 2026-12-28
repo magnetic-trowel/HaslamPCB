@@ -1,0 +1,387 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28910DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28910DR: Mains flyback switcher with an integrated 10.5 ohm, 600 mA peak, 700 V power FET and start-up current source, primary-side regulated (no optocoupler), constant voltage and constant current output, discontinuous conduction with valley switching, 0.42 to 115 kHz moved by the control law, up to 7.5 W from 90 to 265 V AC in an open frame, SOIC-7 (D0007A, pin 7 missing).",
+ "family": "UCC28910 (600 mA peak) and UCC28911 (700 mA peak)",
+ "variants": [
+  {
+   "mpn": "UCC28910DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28911DR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28910.pdf",
+   "revision": "SLUS769D - JULY 2013 - REVISED DECEMBER 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "cdddf8860e8cc978a6a5fae90259d6a551a5d7d2643d21fdb275e83c39a29845"
+  }
+ ],
+ "params": {
+  "sw_abs_max_V": {
+   "max": 700.0,
+   "cond": "DRAIN; the pin also feeds the start-up source",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 102.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 39.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 54.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 54.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "min": 9.0,
+   "typ": 9.5,
+   "max": 10.0,
+   "cond": "VDD turn-on",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 6.0,
+   "typ": 6.5,
+   "max": 7.0,
+   "cond": "VDD turn-off",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vdd_clamp_V": {
+   "min": 26.0,
+   "typ": 28.0,
+   "max": 30.0,
+   "cond": "VDD clamp, 2 mA",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "reference_V": {
+   "min": 4.01,
+   "typ": 4.05,
+   "max": 4.09,
+   "cond": "regulating level at VS, no load, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "fb_bias_nA": {
+   "min": -250.0,
+   "typ": 0.0,
+   "max": 250.0,
+   "cond": "VS 4 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "ovp_V": {
+   "min": 4.45,
+   "typ": 4.6,
+   "max": 4.75,
+   "cond": "at VS, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "vs_run_current_uA": {
+   "min": 175.0,
+   "typ": 215.0,
+   "max": 260.0,
+   "cond": "out of VS, rising; sets the mains turn-on",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "vs_stop_current_uA": {
+   "min": 60.0,
+   "typ": 75.0,
+   "max": 100.0,
+   "cond": "out of VS, falling",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "on_time_max_us": {
+   "min": 13.0,
+   "typ": 18.0,
+   "max": 24.0,
+   "cond": "at high load",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_leakage_uA": {
+   "max": 10.0,
+   "cond": "400 V and 700 V, TJ 25 C; 20 at 400 V, 125 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_kHz": {
+   "min": 105.0,
+   "typ": 115.0,
+   "max": 125.0,
+   "cond": "maximum",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "50 C hysteresis",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.582,
+   "typ": 0.6,
+   "max": 0.618,
+   "cond": "maximum drain peak, IPK shorted to GND, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications",
+   "type": "peak"
+  },
+  "switch_low_side_mohm": {
+   "typ": 10500.0,
+   "max": 12000.0,
+   "cond": "power FET, 150 mA, TJ 25 C; 18.4/21.5 ohm typ/max at 125 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 1900.0,
+   "typ": 2350.0,
+   "max": 2800.0,
+   "cond": "VS 3.9 V, not switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_wait_uA": {
+   "typ": 200.0,
+   "max": 280.0,
+   "cond": "wait state, not switching, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "startup_current_uA": {
+   "typ": 65.0,
+   "max": 90.0,
+   "cond": "before start",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_drain_ocp_A": {
+   "min": 0.725,
+   "typ": 0.85,
+   "max": 0.925,
+   "cond": "drain overcurrent, IPK shorted to GND",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "current_sense_equivalent_V": {
+   "min": 532.0,
+   "typ": 540.0,
+   "max": 548.0,
+   "cond": "V_CSTE(max), the peak drain current times R_IPK",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 390.0,
+   "cond": "IPK 0.85 V",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "clock_min_kHz": {
+   "min": 0.36,
+   "typ": 0.42,
+   "max": 0.49,
+   "cond": "VS above 4.1 V",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "drain_peak_max_A": {
+   "typ": 0.6,
+   "cond": "recommended maximum drain peak current, printed under NOM",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_current_abs_max_A": {
+   "max": 0.95,
+   "cond": "pulsed drain current",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "vin_V": {
+   "min": 7,
+   "max": 26,
+   "cond": "VDD bias supply, recommended from the turn-off threshold to the clamp voltage; taken here as the highest turn-off (7 V) and the lowest clamp (26 V); the converter runs from the rectified mains",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions, p. 8 and 9",
+   "method": "table"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed limits, 0.42 to 115 kHz: the control law moves the frequency between its minimum and maximum with the load; the transformer sets where full load sits",
+   "src": "ds",
+   "loc": "p. 10 switching characteristics",
+   "method": "text",
+   "check": "115 kHz: period 8696 ns (computed)",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R_S2 = 4.05 V*R_S1*N_PA/((V_OUT + V_F)*N_PS - 4.05 V*N_PA), R_S1 from the auxiliary winding to VS, R_S2 from VS to ground; R_S1 = V_RMS_EN*1.414/(N_PA*210 uA) comes first",
+   "src": "ds",
+   "loc": "p. 5 eq. 1 and 2",
+   "check": "R_S1 100 kohm, N_PS 15, N_PA 4, 5 V + 0.3 V: R_S2 = 25.6 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_D_PK(max) = V_CSTE(max)/R_IPK, V_CSTE(max) in current_sense_equivalent_V; IPK shorted to GND (below 200 ohm) gives the maximum; R_IPK at least 900 ohm",
+   "src": "ds",
+   "loc": "p. 6 eq. 3 and p. 10",
+   "check": "900 ohm, 540 V: 0.6 A for the UCC28910 (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the transformer outside sets it"
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "printed as internally limited: VDD is clamped, 10 mA into the clamp"
+  },
+  {
+   "key": "iout_max_A",
+   "reason": "given as an output power, 6 to 12 W by part, mains range and enclosure (p. 3)"
+  },
+  {
+   "key": "shutdown_uA",
+   "reason": "no enable pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no PSpice model"
+  }
+ ],
+ "package": {
+  "name": "SOIC-7 (D0007A, pin 7 missing)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "3": "GND",
+   "4": "IPK",
+   "5": "VS",
+   "6": "VDD",
+   "8": "DRAIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 54 D0007A land pattern"
+ }
+}

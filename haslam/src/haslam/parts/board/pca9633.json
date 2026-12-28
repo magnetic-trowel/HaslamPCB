@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9633",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)PCA9633",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9633.pdf",
+   "revision": "Rev. 6.0, 19 January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "f706acf1f5cc1f14d3235690f6d551a3a8d8a9ba7d9617fa818c33afaf0b8cb3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0025,
+   "cond": "IDD, operating mode, no load, fSCL = 1 MHz, VDD = 3.3 V",
+   "src": "ds",
+   "loc": "p. 24, Table 19. Static characteristics...continued"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "IDD, same condition, maximum",
+   "src": "ds",
+   "loc": "p. 24, Table 19. Static characteristics...continued"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current (25 mA per output, 100 mA in all) flows into the outputs from the LED rail and is not in these numbers.",
+   "used": "IDD of the chip alone"
+  }
+ ]
+}

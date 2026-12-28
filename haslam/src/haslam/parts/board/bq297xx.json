@@ -1,0 +1,32 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ2970, BQ2971, BQ2972, BQ2973",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ297(0|1|2|3|xx)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+   "revision": "SLUSBU9I, March 2014, revised August 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "011527de4b541f4ce5170c7621b383cb5fcc5e2e01fee9caeaaaaa54cc495e56"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4e-06,
+   "cond": "INORMAL, NORMAL mode, BAT = 3.8 V, V- = 0 V: typ 4 uA",
+   "src": "ds",
+   "loc": "p. 5, dc characteristics"
+  },
+  "supply_max_A": {
+   "max": 5.5e-06,
+   "cond": "INORMAL, same state: max 5.5 uA",
+   "src": "ds",
+   "loc": "p. 5, dc characteristics"
+  }
+ }
+}

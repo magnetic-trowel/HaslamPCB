@@ -1,0 +1,366 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA2231814GSP#HA0",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA2231814GSP#HA0: offline flyback switcher with a 900 V, 10 ohm MOSFET, fixed clock set by a resistor and doubled at heavy load for a set time, valley switching, burst mode, line over-voltage switch-off of the bulk capacitor, SOIC-16 outline, 13 pins (M13.15).",
+ "family": "RAA223181",
+ "variants": [
+  {
+   "mpn": "RAA2231814GSP#HA0",
+   "note": "this record"
+  },
+  {
+   "mpn": "RAA2231814GSP#MA0",
+   "note": "reel of 250"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa223181-datasheet",
+   "revision": "Rev.1.00",
+   "retrieved": "2026-12-25",
+   "sha256": "344ae94b8c2c0bbd2a12c271b60a1d8dfbca76fb28946c8f37464c5f234e6ab5"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 outline, 13 pins (M13.15)",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -4.445,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -3.175,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    -2.6,
+    4.445,
+    2.2,
+    0.6
+   ],
+   [
+    "9",
+    2.6,
+    4.445,
+    2.2,
+    0.6
+   ],
+   [
+    "10",
+    2.6,
+    3.175,
+    2.2,
+    0.6
+   ],
+   [
+    "12",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "13",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "14",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "16",
+    2.6,
+    -4.445,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FSET",
+   "2": "FB",
+   "3": "VCC",
+   "4": "GND",
+   "5": "VDET",
+   "6": "S",
+   "8": "D",
+   "9": "D",
+   "10": "D",
+   "12": "CDRV",
+   "13": "PRO",
+   "14": "OVL",
+   "16": "HV"
+  },
+  "src": "ds",
+  "loc": "p. 20 typical recommended land pattern (read on the drawing); the pads carry the numbers of the pin table (p. 4), which counts the missing places"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 42.5,
+   "typ": 49.0,
+   "max": 55.0,
+   "cond": "187 kohm at FSET",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 465.0,
+   "max": 685.0,
+   "cond": "not switching, FB 0.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 27.4,
+   "cond": "165 mm2 of 2 oz copper at pins 8, 9 and 10",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 900.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "HV pin",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 31.0,
+   "cond": "package top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "typ": 1000.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 10000.0,
+   "max": 13000.0,
+   "cond": "300 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 47.0,
+   "cond": "25 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.0,
+   "typ": 5.5,
+   "max": 6.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 18.0,
+   "typ": 20.6,
+   "max": 23.5,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 0.66,
+   "max": 0.81,
+   "cond": "50 kHz, duty cycle 0.48",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 425.0,
+   "typ": 500.0,
+   "max": 570.0,
+   "cond": "FB 4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 300.0,
+   "typ": 350.0,
+   "max": 570.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fb_overload_V": {
+   "min": 3.6,
+   "typ": 4.0,
+   "max": 4.8,
+   "cond": "VCC 12 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_double_kHz": {
+   "min": 86.0,
+   "typ": 93.0,
+   "max": 98.5,
+   "cond": "heavy load, 187 kohm at FSET",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 42.0,
+   "typ": 48.0,
+   "max": 54.0,
+   "cond": "50 kHz",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FSET = 3.72*V_FSET/f_SW*1e6 kohm, V_FSET = 2.5 V, f_SW in Hz",
+   "src": "ds",
+   "loc": "p. 16 eq. 8",
+   "method": "text",
+   "check": "computed: 50 kHz: 186 kohm, the table has 187 kohm",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "R_SENSE = 0.9*0.5 V/I_PKFL, I_PKFL the peak current at full load, R_SENSE from S to GND",
+   "src": "ds",
+   "loc": "p. 16 eq. 7",
+   "method": "text",
+   "check": "computed: 0.45 A: 1 ohm"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_ref*(1 + R1/R2) at a shunt regulator on the secondary side, whose optocoupler pulls the FB pin",
+   "src": "ds",
+   "loc": "p. 1 typical application",
+   "method": "text",
+   "check": "The part has no output divider of its own."
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page recommends 50 to 100 kHz; no row in the table."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is regulated on the secondary side through an optocoupler."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the rating is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

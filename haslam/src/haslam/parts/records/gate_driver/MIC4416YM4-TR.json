@@ -1,0 +1,263 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC4416YM4-TR",
+ "manufacturer": "Microchip Technology",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "MIC4416YM4-TR: single 1.2 A non-inverting low-side gate driver in a four-lead package, 4.5 to 18 V, no undervoltage lockout, SOT-143-4.",
+ "family": "Microchip (Micrel) MIC4416, MIC4417, single low-side driver",
+ "variants": [
+  {
+   "mpn": "MIC4416YM4-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC4417YM4-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0799a341d5a08a5e296839bf3f3074a4.pdf?productCode=C515508",
+   "revision": "DS20006077A",
+   "retrieved": "2026-12-25",
+   "sha256": "2b8621a06864138ebfa4d4888333e0b178e32c955a1827ba2438284cc591328d",
+   "note": "copy of the maker's sheet kept by LCSC under C515508"
+  }
+ ],
+ "package": {
+  "name": "SOT-143-4",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.75,
+    1.1,
+    1.2,
+    1.44
+   ],
+   [
+    2,
+    0.95,
+    1.1,
+    1.0,
+    1.44
+   ],
+   [
+    3,
+    0.95,
+    -1.1,
+    1.0,
+    1.44
+   ],
+   [
+    4,
+    -0.95,
+    -1.1,
+    1.0,
+    1.44
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "G",
+   "3": "VS",
+   "4": "CTL"
+  },
+  "src": "ds",
+  "loc": "p. 16 outline and land pattern: rows 2.20 mm apart, pads 1.44 mm long, the one of pin 1 1.20 mm wide, the others 1.00 mm; middles 1.70 and 1.90 mm apart; height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 1 package types",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.2,
+   "cond": "nominal peak",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "sink_current_A": {
+   "typ": 1.2,
+   "cond": "nominal peak",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "rout_high_ohm": {
+   "typ": 3.5,
+   "max": 10.0,
+   "cond": "10 mA, VS 18 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 3.5,
+   "max": 10.0,
+   "cond": "10 mA, VS 18 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 33.0,
+   "max": 60.0,
+   "cond": "VS 18 V, 1 nF, CTL rising, to the output rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 23.0,
+   "max": 40.0,
+   "cond": "VS 18 V, 1 nF, CTL falling, to the output falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 14.0,
+   "max": 40.0,
+   "cond": "VS 18 V, 1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 16.0,
+   "max": 40.0,
+   "cond": "VS 18 V, 1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 18.0,
+   "cond": "VS of the switching times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 200.0,
+   "cond": "CTL at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range, temperature specifications; the absolute maximum table prints 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "soldered to 0.25 square inch of copper",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_abs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "CTL",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_high_V": {
+   "min": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_high_5V_ohm": {
+   "typ": 7.6,
+   "cond": "10 mA, VS 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_low_5V_ohm": {
+   "typ": 7.8,
+   "cond": "10 mA, VS 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_5V_ns": {
+   "typ": 24.0,
+   "cond": "VS 5 V, 1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_5V_ns": {
+   "typ": 28.0,
+   "cond": "VS 5 V, 1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_on_uA": {
+   "typ": 370.0,
+   "max": 1500.0,
+   "cond": "CTL at 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "notes": [
+  "No undervoltage lockout: below 4.5 V the output follows the input with less and less drive, and the transistor may be left half on."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

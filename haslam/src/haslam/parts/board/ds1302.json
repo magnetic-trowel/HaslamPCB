@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1302",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS1302(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3ddeeecdf3d3489ab60800ec91eb7eae.pdf?productCode=C8959",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "ec78e7f03e52d32cd5be0e4c0d7f9c50757a3e75d9b0b86d6b5811d28345f851"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 8.1e-05,
+   "cond": "ICC2T, timekeeping, VCC2 = 5 V: max 81 uA",
+   "src": "ds",
+   "loc": "p. 10, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00128,
+   "cond": "ICC2A, interface active, VCC2 = 5 V: max 1.28 mA",
+   "src": "ds",
+   "loc": "p. 10, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "On the main supply VCC2, all maxima: keeping time 81 uA at 5 V and 25.3 uA at 2 V, interface active 1.28 mA at 5 V and 2 MHz; on the battery input VCC1 0.2 uA typ at 2 V, 0.45 uA typ at 5 V.",
+   "used": "keeping time from VCC2 at 5 V as nominal, the interface active as the high end."
+  }
+ ]
+}

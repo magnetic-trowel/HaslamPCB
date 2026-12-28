@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC2809DTR-1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC2809DTR-1: primary-side PWM controller for one external MOSFET in isolated supplies, starts at 10 V, current sense, feedback and slope compensation added at one pin, clock and largest duty cycle by two resistors and a capacitor, SOIC-8 (D0008A).",
+ "family": "UCC2809-1, UCC2809-2",
+ "variants": [
+  {
+   "mpn": "UCC2809DTR-1",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC2809PW-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc2809-1.pdf",
+   "revision": "SLUS166B - NOVEMBER 1999 - REVISED NOVEMBER 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "762332cb9345f4be5ce7bed4c801fde567ecfb7e27b7fc28deaec889783c40db"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "SS",
+   "3": "RT1",
+   "4": "RT2",
+   "5": "GND",
+   "6": "OUT",
+   "7": "VDD",
+   "8": "REF"
+  },
+  "src": "ds",
+  "loc": "p. 19 D0008A land pattern"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "10 kohm at RT1, 4.32 kohm at RT2, 820 pF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 900.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 19.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "gate_abs_max_A": {
+   "min": -0.4,
+   "max": 0.8,
+   "cond": "1 us, duty cycle below 10 %",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vcc_zener_V": {
+   "min": 16.0,
+   "typ": 17.5,
+   "max": 19.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "REF pin",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 950.0,
+   "max": 1000.0,
+   "cond": "FB, the sum of current sense and feedback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 4.9,
+   "typ": 7.0,
+   "max": 9.1,
+   "cond": "VDD 16 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 70.0,
+   "cond": "VDD 12 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 35.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 18.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.4,
+   "max": 10.4,
+   "cond": "VDD 12 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.65,
+   "cond": "VDD 12 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 110.0,
+   "max": 125.0,
+   "cond": "0.3 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 1/(0.74*(C_T + 27 pF)*(R_T1 + R_T2)), the switch can be on while C_T charges through R_T1",
+   "src": "ds",
+   "loc": "p. 3 pins RT1 and RT2",
+   "method": "text",
+   "check": "computed: 820 pF, 10 kohm, 4.32 kohm: 111 kHz, the table names 100 kHz; duty cycle 70 %",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.95 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.9 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "A shunt regulator holds VDD at 17.5 V; the table gives the start threshold and its hysteresis."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The table gives the hysteresis only."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a least duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.95 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet refers to the packaging databook."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

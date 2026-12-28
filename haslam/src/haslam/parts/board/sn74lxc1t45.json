@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LXC1T45",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LXC1T45(?![0-9])",
+ "summary": "SN74LXC1T45: single level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lxc1t45.pdf",
+   "revision": "SCES934A - SEPTEMBER 2021 - REVISED DECEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "57e74006e70a5472c2fd62594731986ef3b69051dc557d035a2bbe486617173a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.2,
+   "cond": "Ci, VI = 3.3 V or GND 3.3 V, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 3.8,
+   "cond": "VOH at VCC = 4.5 V, IOH = -32 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 4.5 V, IOL = 32 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 3.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 1.1 to 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

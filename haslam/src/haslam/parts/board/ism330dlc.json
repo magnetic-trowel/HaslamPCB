@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISM330DLC",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ISM330DLC",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a9746ee5798a03e846105d7952fe500d.pdf?productCode=C2943126",
+   "revision": "DS12171 Rev 3, November 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "d1ea4d0108fe5497a4df0507e7b803e5bf431848148d224dd680f1f8b48f27b7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00075,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 0.75 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 8.5e-05,
+   "cond": "accelerometer alone, normal mode, 208 Hz: typ 85 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00075,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 0.75 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Gyroscope and accelerometer on: high performance 0.75 mA, normal mode at 208 Hz 0.5 mA; accelerometer alone 85 uA in normal mode, 208 Hz; all typical.",
+   "used": "high performance with both on as nominal and maximum, the accelerometer alone as the low end."
+  }
+ ]
+}

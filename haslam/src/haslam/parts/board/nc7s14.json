@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NC7S14",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NC7S14(?![0-9])",
+ "summary": "NC7S14: single inverter, Schmitt-trigger input.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7s14-d.pdf",
+   "revision": "August, 2024 - Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "d458c8053415bf1da2701797f5a9a11bd6a6fd0d18d4ebf5a673e20405c3dbec"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "typ": 8.5,
+   "max": 20.0,
+   "cond": "tPLH, tPHL, input to output, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "min": 154.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-74A 320, SC-88A 377, MicroPak 154",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

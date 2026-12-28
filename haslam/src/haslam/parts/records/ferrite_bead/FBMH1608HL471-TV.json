@@ -1,0 +1,451 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FBMH1608HL471-TV",
+ "manufacturer": "Taiyo Yuden",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Taiyo Yuden FBMH chip bead for power lines, 470 ohm at 100 MHz, 0.6 A, 350 mohm maximum, 0603 (1608 metric)",
+ "family": "Taiyo Yuden FB series M type chip bead for power lines, FBMH, material HL",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ae371c50a977fe05dd38f2651b631d38.pdf?productCode=C515365",
+   "retrieved": "2026-12-24",
+   "sha256": "114d376d1fa60467ccd35764628b61a3f669d59a85c41328c107bbf22f07d9c3",
+   "revision": "Taiyo Yuden catalogue section \"Chip bead inductors for power lines (FB series M type)\", hq_chipbeads_e-E07R01"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.9
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.0,
+    1.0
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.0,
+    1.0
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 recommended land patterns, row FB MH1608: pads A 1 long and C 1 wide, gap B 1 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 352.5,
+   "typ": 470.0,
+   "max": 587.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MH1608HL471-TV"
+  },
+  "dcr_mohm": {
+   "max": 350.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MH1608HL471-TV"
+  },
+  "rated_current_A": {
+   "max": 0.6,
+   "cond": "DC, current that heats the bead by 40 °C; ambient up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MH1608HL471-TV, and the note under the table; p. 9 derating chart"
+  },
+  "rated_current_125C_A": {
+   "max": 0.3,
+   "cond": "DC, ambient temperature 125 °C; the chart ends there at 50 % of the rated current",
+   "src": "sheet",
+   "loc": "p. 9 \"Derating of rated current\"",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, self-heating included; the operating environment is limited to 85 °C on the same page",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "srf_MHz": {
+   "typ": 692.0,
+   "cond": "frequency of the largest |Z|, 1830 ohm",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH1608HL471-TV, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "min": 900.0,
+   "typ": 1500.0,
+   "max": 2100.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 part number table, row FB MH1608HL471-TV"
+  },
+  "body_length_mm": {
+   "min": 1.5,
+   "typ": 1.6,
+   "max": 1.7,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MH1608"
+  },
+  "body_width_mm": {
+   "min": 0.7,
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MH1608"
+  },
+  "body_thickness_mm": {
+   "min": 0.7,
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MH1608"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     18.48,
+     82.1
+    ],
+    [
+     28.4,
+     126.0
+    ],
+    [
+     44.33,
+     200.0
+    ],
+    [
+     63.1,
+     288.0
+    ],
+    [
+     80.66,
+     374.0
+    ],
+    [
+     113.1,
+     549.0
+    ],
+    [
+     135.9,
+     689.0
+    ],
+    [
+     158.5,
+     810.0
+    ],
+    [
+     184.8,
+     927.0
+    ],
+    [
+     236.2,
+     1090.0
+    ],
+    [
+     311.4,
+     1300.0
+    ],
+    [
+     410.5,
+     1530.0
+    ],
+    [
+     493.6,
+     1680.0
+    ],
+    [
+     593.4,
+     1790.0
+    ],
+    [
+     670.9,
+     1820.0
+    ],
+    [
+     735.6,
+     1820.0
+    ],
+    [
+     831.8,
+     1780.0
+    ],
+    [
+     912.0,
+     1730.0
+    ],
+    [
+     1063.0,
+     1610.0
+    ],
+    [
+     1240.0,
+     1460.0
+    ],
+    [
+     1445.0,
+     1290.0
+    ],
+    [
+     1738.0,
+     1100.0
+    ],
+    [
+     1905.0,
+     1020.0
+    ],
+    [
+     2154.0,
+     904.0
+    ],
+    [
+     2436.0,
+     805.0
+    ],
+    [
+     2840.0,
+     694.0
+    ],
+    [
+     3020.0,
+     661.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 80 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH1608HL471-TV, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 ohm (0.5% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     102.4,
+     87.7
+    ],
+    [
+     125.1,
+     152.0
+    ],
+    [
+     143.0,
+     228.0
+    ],
+    [
+     170.3,
+     378.0
+    ],
+    [
+     192.9,
+     494.0
+    ],
+    [
+     244.3,
+     722.0
+    ],
+    [
+     309.3,
+     973.0
+    ],
+    [
+     397.9,
+     1300.0
+    ],
+    [
+     478.5,
+     1540.0
+    ],
+    [
+     533.2,
+     1670.0
+    ],
+    [
+     590.5,
+     1770.0
+    ],
+    [
+     652.6,
+     1820.0
+    ],
+    [
+     722.8,
+     1820.0
+    ],
+    [
+     805.6,
+     1760.0
+    ],
+    [
+     907.2,
+     1630.0
+    ],
+    [
+     942.3,
+     1570.0
+    ],
+    [
+     1036.0,
+     1430.0
+    ],
+    [
+     1126.0,
+     1290.0
+    ],
+    [
+     1209.0,
+     1170.0
+    ],
+    [
+     1353.0,
+     990.0
+    ],
+    [
+     1560.0,
+     784.0
+    ],
+    [
+     1758.0,
+     635.0
+    ],
+    [
+     2016.0,
+     493.0
+    ],
+    [
+     2300.0,
+     382.0
+    ],
+    [
+     2670.0,
+     282.0
+    ],
+    [
+     3013.0,
+     228.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 80 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH1608HL471-TV, curve R",
+   "method": "digitized",
+   "uncertainty": "+-10 ohm (0.5% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     19.3,
+     85.4
+    ],
+    [
+     36.13,
+     161.0
+    ],
+    [
+     63.34,
+     285.0
+    ],
+    [
+     94.12,
+     435.0
+    ],
+    [
+     134.4,
+     650.0
+    ],
+    [
+     163.2,
+     764.0
+    ],
+    [
+     198.9,
+     826.0
+    ],
+    [
+     258.2,
+     853.0
+    ],
+    [
+     333.7,
+     834.0
+    ],
+    [
+     360.4,
+     811.0
+    ],
+    [
+     411.3,
+     738.0
+    ],
+    [
+     440.5,
+     672.0
+    ],
+    [
+     498.7,
+     530.0
+    ],
+    [
+     565.3,
+     343.0
+    ],
+    [
+     594.7,
+     249.0
+    ],
+    [
+     625.7,
+     154.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 80 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH1608HL471-TV, curve X",
+   "method": "digitized",
+   "uncertainty": "+-10 ohm (0.5% of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue section has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_taiyo_bead.py."
+ ]
+}

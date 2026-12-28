@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RV-3028-C7",
+ "manufacturer": "Micro Crystal",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "RV-?3028(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.microcrystal.com/fileadmin/Media/Products/RTC/Datasheet/RV-3028-C7.pdf",
+   "revision": "RV-3028-C7 product sheet, 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "fb5a01874b3e02a088c3043dabe87bf5f0c6760ce2700d33c36ad3c4d02f12fc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.5e-08,
+   "cond": "time keeping, I2C bus inactive, VDD = 3 V: typ 45 nA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 6e-08,
+   "cond": "time keeping, I2C bus inactive, VDD = 3 V: max 60 nA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The value holds while the bus is silent; reading the clock takes more for that time, which this two-page sheet does not give.",
+   "used": "time keeping."
+  }
+ ]
+}

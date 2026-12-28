@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT40A256M16LY",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT40A256M16LY",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3a9800ab0970b8d7f57f617a4fa2ae9a.pdf?productCode=C504879",
+   "revision": "table 150, die revision F",
+   "retrieved": "2026-12-25",
+   "sha256": "88ee537e72353abb9e598fce7c36711082b8ce679e1be77cb876e58ff6dfa32a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.25,
+   "cond": "IDD4W write burst, x16, DDR4-3200: max 250 mA",
+   "src": "ds",
+   "loc": "p. 337, IDD current limits, die revision F"
+  },
+  "supply_max_A": {
+   "max": 0.27,
+   "cond": "IDD7 bank interleave read, x16, DDR4-3200: max 270 mA",
+   "src": "ds",
+   "loc": "p. 338, IDD current limits, die revision F"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16, DDR4-3200, 1.2 V supply: write burst 250 mA, all banks interleaved 270 mA; DDR4-2400: 199 and 243 mA. The 2.5 V supply takes a few mA more.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

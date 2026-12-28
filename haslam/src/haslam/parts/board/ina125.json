@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA125",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA125(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina125.pdf",
+   "revision": "PDS-1361B (SBOS060), February 1998",
+   "retrieved": "2026-12-25",
+   "sha256": "1b5f35fb0b06a5efa16be8ae2410edf7c015efa6cb8ede5990ceb4acdcea3293"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00046,
+   "cond": "quiescent current 460 uA typ, IO = IREF = 0 mA, VS = +5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, SPECIFICATIONS: VS = +5V"
+  },
+  "supply_max_A": {
+   "max": 0.000525,
+   "cond": "quiescent current 525 uA max, IO = IREF = 0 mA, VS = +5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, SPECIFICATIONS: VS = +5V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The bridge that the reference output feeds is not in this number; sleep mode draws 1 uA typ, 25 uA max.",
+   "used": "no load on output and reference."
+  }
+ ],
+ "notes": [
+  "The sheet read is an old edition; the maker may have a newer one. 1998."
+ ]
+}

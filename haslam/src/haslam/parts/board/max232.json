@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX232",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX232(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/max232.pdf",
+   "revision": "SLLS047N, February 1989, revised February 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "47d45fefa0db5981246ce9e8cc336cbb19ba1b369b09e4335bc75ded732d0345"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0136,
+   "cond": "computed: ICC typ 8 mA with open outputs plus the output current of both drivers into a receiver of 5 kohm typ at 7 V typ, taken twice from VCC as the charge pump doubles the supply voltage",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics, device (8 mA) and driver (7 V); receiver input resistance 5 kohm: 8 mA + 2 x 2 x 7 V / 5 kohm",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0193,
+   "cond": "computed: ICC max 10 mA with open outputs plus the output current of both drivers into the smallest receiver resistance, 3 kohm, at 7 V typ, taken twice from VCC",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics, device (10 mA) and driver (7 V at 3 kohm): 10 mA + 2 x 2 x 7 V / 3 kohm",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.008,
+   "cond": "ICC supply current, VCC = 5.5 V, all outputs open, 25 C: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics, device"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current with open outputs only: 8 mA typ, 10 mA max at VCC = 5.5 V. A connected receiver (3 to 7 kohm, 5 kohm typ) loads each driver output at +-7 V typ, idle or not, and the charge pump, which makes VS+ and VS- from VCC, draws at least twice that current from VCC. The charging of the cable capacitance comes on top; the sheet does not give it.",
+   "used": "open outputs as the low end, two 5 kohm receivers as the nominal value and the maximum open-output current with two 3 kohm receivers as the high end."
+  }
+ ]
+}

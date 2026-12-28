@@ -1,0 +1,130 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PYBE30-Q48-D15",
+ "manufacturer": "CUI Inc",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)PYBE30-Q48-D15(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 30 W, 4:1 input, 2 x 1 inch",
+ "family": "CUI PYBE30",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/power-supplies/PYBE30.pdf",
+   "revision": "11/10/2023",
+   "retrieved": "2026-12-25",
+   "sha256": "f01c3871b2084cd8f05ccba2d7dd90171d7109d0e1db3e1a934b8f53da873a67"
+  }
+ ],
+ "params": {
+  "vin_nominal_V": {
+   "typ": 48.0,
+   "cond": "nominal input",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vin_min_V": {
+   "min": 18.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vin_max_V": {
+   "max": 75.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vout_V": {
+   "typ": 15.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "iout_min_A": {
+   "min": 0.0,
+   "cond": "least load for the stated performance: min 0 mA",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "ripple_mV": {
+   "max": 150.0,
+   "cond": "peak to peak, nominal input, 5 to 100 % load, 20 MHz bandwidth, 10 uF tantalum and 1 uF ceramic capacitor at the output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 88.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "clock_kHz": {
+   "typ": 300.0,
+   "cond": "full load; falls below half load",
+   "src": "ds",
+   "loc": "p. 3, Output"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, input to output, 1 minute: min 1500 V",
+   "src": "ds",
+   "loc": "p. 3, Safety and Compliance"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 2000.0,
+   "cond": "input to output, 100 kHz",
+   "src": "ds",
+   "loc": "p. 3, Safety and Compliance"
+  },
+  "ambient_max_C": {
+   "max": 80.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 4, Environmental"
+  },
+  "quiescent_uA": {
+   "max": 10000.0,
+   "cond": "no load, nominal input: max 10 mA",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "cout_max_uF": {
+   "max": 680.0,
+   "cond": "largest capacitive load of each output",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "vout_negative_V": {
+   "typ": 15.0,
+   "cond": "magnitude of the second, negative output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  }
+ },
+ "package": {
+  "name": "DIP6 (2 x 1 inch) 50.8x25.4x11.8mm",
+  "body_mm": [
+   50.8,
+   25.4,
+   11.8
+  ],
+  "pins": {
+   "1": "VIN+",
+   "2": "VIN-",
+   "3": "CTRL",
+   "4": "VOUT-",
+   "5": "COM",
+   "6": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 5, Mechanical"
+ }
+}

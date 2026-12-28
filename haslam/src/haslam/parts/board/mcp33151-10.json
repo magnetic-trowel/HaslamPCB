@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP33151-10",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MCP33151(?!D|-05)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/326339d61421ed432f55370494de3c0d.pdf",
+   "revision": "DS20006220A, 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "e4cf1ff6180a22bcbb20477c418d62e3587c8ca9004b9cdcfbc8fdc023fdffa1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "typ": 1.8,
+   "max": 1.9,
+   "cond": "AVDD; DVIO 1.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.00066,
+   "cond": "AVDD, converting at 1 Msps",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.0009,
+   "cond": "AVDD, converting at 1 Msps, maximum",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_min_A": {
+   "typ": 1.5e-06,
+   "cond": "AVDD, standby",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "AVDD pin while converting; DVIO and the reference input have rails of their own.",
+   "used": "the AVDD pin"
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM2036-1.8YN5G/TR",
+ "manufacturer": "SG Micro",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "SGM2036-1.8YN5G: 300 mA CMOS low-dropout regulator with enable, noise bypass pin and output discharge, 1.8 V fixed output, 1.6-5.5 V input, SOT-23-5.",
+ "family": "SGM2036",
+ "variants": [
+  {
+   "mpn": "SGM2036-0.8YN5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-1.2YN5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-1.8YN5G/TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "SGM2036-2.5YN5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-2.8YN5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-3.3YN5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-5.0YN5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-ADJYN5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-1.8YC5G/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2036-3.3YC5G/TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7de4685d26e06801888ee0b5ed176e3a.pdf?productCode=C92402",
+   "revision": "NOVEMBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "feaa29d27bbbbc7164e49bdb9c3d55490b1c084c8b35571e7aefc007f7103dc2",
+   "note": "copy of the maker's sheet kept by LCSC under C92402"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum input voltage, from the application note",
+   "src": "ds",
+   "loc": "p. 14 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "maximum output current, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.36,
+   "typ": 0.56,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.2,
+   "cond": "output shorted, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 26.0,
+   "cond": "no load, EN at VIN, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "EN low, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 75.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 1.8 V, 30 mA, bypass 0.01 uF; 200 without it",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "discharge_ohm": {
+   "typ": 50.0,
+   "cond": "EN low, VIN 4.0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 285.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "vout_V": {
+   "min": 1.755,
+   "typ": 1.8,
+   "max": 1.845,
+   "cond": "0.1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.5% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.18,
+   "max": 1.08,
+   "cond": "1 mA, VIN from VOUT + 0.5 V to 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.06 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.01,
+   "max": 133.4,
+   "cond": "0.1 to 300 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /12/40 mV; times 1/.2999"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "30 mA, VIN = VOUT + 1 V, 1 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 320.0,
+   "max": 420.0,
+   "cond": "output 100 mV low, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     217.0,
+     80.0
+    ],
+    [
+     1000.0,
+     75.0
+    ]
+   ],
+   "cond": "30 mA, VIN = VOUT + 1 V, 1 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "SGM2036-0.8YN5G/TR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     305.0
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 12 Dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 4 mV",
+   "same_as": "SGM2036-1.8YC5G/TR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.05,
+     50.0
+    ],
+    [
+     0.1,
+     76.0
+    ],
+    [
+     0.2,
+     124.0
+    ],
+    [
+     0.3,
+     170.0
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 12 Ground pin current vs. output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 3 uA",
+   "same_as": "SGM2036-1.8YC5G/TR"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BP",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 17 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.295,
+    -0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "2",
+    -1.295,
+    0.0,
+    0.99,
+    0.69
+   ],
+   [
+    "3",
+    -1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "4",
+    1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "5",
+    1.295,
+    -0.95,
+    0.99,
+    0.69
+   ]
+  ],
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "the tables and circuits use 1 uF; the sheet states no minimum"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet says nothing about it"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

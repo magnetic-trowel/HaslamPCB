@@ -1,0 +1,246 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD8960NV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD8960NV-E2: 2.7 to 5.5 V input, 2 A synchronous buck, 200/160 mohm switches, 1 MHz, current-mode control with external compensation, pulse skipping at light load, SON008V5060.",
+ "family": "BD8960",
+ "variants": [
+  {
+   "mpn": "BD8960NV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd8960nv-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "96e4cff0d7ae0579a204dc7954da323eb8bf0d328990f8e8653362183ba15a6e",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SON-8 5 x 6 mm (SON008V5060)",
+  "body_mm": [
+   6.0,
+   5.0,
+   1.0
+  ],
+  "loc": "p. 20: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "ADJ",
+   "2": "VCC",
+   "3": "ITH",
+   "4": "GND",
+   "5": "PGND",
+   "6": "SW",
+   "7": "PVCC",
+   "8": "EN",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 32.1,
+   "cond": "4-layer board (JEDEC)",
+   "src": "ds",
+   "loc": "p. 12 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 2.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 160.0,
+   "max": 350.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_sink_uA": {
+   "min": 10.0,
+   "typ": 20.0,
+   "cond": "VADJ 1 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_source_uA": {
+   "min": 10.0,
+   "typ": 20.0,
+   "cond": "VADJ 0.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_falling_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 2.425,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "hiccup_trigger_ms": {
+   "min": 1.0,
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "short circuit, then latched off",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = (R2/R1 + 1)*V_ADJ, V_ADJ 0.8 V, R2 from the output to ADJ, R1 from ADJ to GND, R1 1 to 100 kohm",
+   "src": "ds",
+   "loc": "p. 15 eq. 6",
+   "check": "R1 10 kohm, R2 5 kohm: 1.2 V, the output of the table on p. 3."
+  }
+ },
+ "notes": [
+  "V_CC of at least V_OUT + 1.3 V for outputs of 1.6 V or more (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The sheet advises to join the thermal fin to the ground plane (p. 15) and does not say to which net it belongs."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

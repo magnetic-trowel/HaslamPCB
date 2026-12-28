@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX-M8Q",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "MAX-M8Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ec3a60dbd0b9cdaea3669e811546014c.pdf?productCode=C6898733",
+   "revision": "UBX-15031506 - R04",
+   "retrieved": "2026-12-25",
+   "sha256": "b81e74efa1b940f2bb6835c6b608f0c7db9b3975543e79a8b67aad8932d6b648"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.023,
+   "cond": "Icc tracking, continuous mode, GPS and GLONASS, MAX-M8Q: typ 23 mA",
+   "src": "ds",
+   "loc": "p. 20, table 10"
+  },
+  "supply_min_A": {
+   "typ": 0.0062,
+   "cond": "Icc tracking, power save mode 1 Hz, MAX-M8Q: typ 6.2 mA",
+   "src": "ds",
+   "loc": "p. 20, table 10"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "Iccp, max. supply current: max 67 mA",
+   "src": "ds",
+   "loc": "p. 20, table 10"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Module. GPS and GLONASS, typical at 3 V: tracking 23 mA, acquisition 26 mA, power save tracking at 1 Hz 6.2 mA; at most 67 mA. An active antenna comes on top.",
+   "used": "tracking as nominal, the printed maximum as the high end, power save tracking as the low end."
+  }
+ ]
+}

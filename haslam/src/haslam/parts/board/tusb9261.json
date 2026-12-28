@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB9261",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB9261(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb9261.pdf",
+   "revision": "SLLSE67I, March 2011, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "2aa001b50d3c9789e4da00d2ac0cc1c8d12cac91459613deed5478c5b9f30005"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.356,
+   "cond": "computed: SuperSpeed transfer, VDD11 291 mA + VDD33 65 mA, typical",
+   "src": "ds",
+   "loc": "p. 8, SuperSpeed USB power consumption",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.228,
+   "cond": "computed: High-Speed transfer, VDD11 172 mA + VDD33 56 mA, typical",
+   "src": "ds",
+   "loc": "p. 8, High-Speed USB power consumption",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.356,
+   "cond": "computed: SuperSpeed transfer, the busiest state, VDD11 291 mA + VDD33 65 mA, typical",
+   "src": "ds",
+   "loc": "p. 8, SuperSpeed USB power consumption",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails (1.1 V and 3.3 V); the sum is the current of both. Typical values only, with a SATA Gen II disk and no SATA power management.",
+   "used": "a SuperSpeed transfer as nominal and high end, a High-Speed transfer as the low end."
+  }
+ ]
+}

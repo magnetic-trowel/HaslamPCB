@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC084S085",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC084S085",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac084s085.pdf",
+   "revision": "SNAS363F, May 2006, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "d8a6f369a6e88b8e13aa92c1ecd7e962a7919b44f8694af66b731948feba78e6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VA",
+   "src": "ds",
+   "loc": "p. 4, Operating Ratings"
+  },
+  "supply_A": {
+   "typ": 0.00037,
+   "cond": "output unloaded, VA 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00065,
+   "cond": "output unloaded, VA 2.7 to 5.5 V, maximum",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

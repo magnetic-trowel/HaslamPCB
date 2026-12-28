@@ -1,0 +1,345 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP451FCT2G",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP451FCT2G: 0.75 to 5.5 V, 3 A, 12 mOhm N-channel load switch without output discharge, WLCSP-6 (1.4 x 0.9 mm, case 499BR).",
+ "family": "onsemi NCP451, load switch",
+ "variants": [
+  {
+   "mpn": "NCP451FCT2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP451AFCT2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp451-d.pdf",
+   "revision": "March, 2024 - Rev. 13",
+   "retrieved": "2026-12-24",
+   "sha256": "f637f7f12e396fc11493695ff3a0ec6dc3e82d233f1f0c449a1862cb61f0964c"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-6 (1.4 x 0.9 mm, case 499BR)",
+  "body_mm": [
+   1.4,
+   0.9,
+   0.566
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.25,
+    -0.5,
+    0.25,
+    0.25
+   ],
+   [
+    "A2",
+    0.25,
+    -0.5,
+    0.25,
+    0.25
+   ],
+   [
+    "B1",
+    -0.25,
+    0.0,
+    0.25,
+    0.25
+   ],
+   [
+    "B2",
+    0.25,
+    0.0,
+    0.25,
+    0.25
+   ],
+   [
+    "C1",
+    -0.25,
+    0.5,
+    0.25,
+    0.25
+   ],
+   [
+    "C2",
+    0.25,
+    0.5,
+    0.25,
+    0.25
+   ]
+  ],
+  "pins": {
+   "A1": "OUT",
+   "A2": "IN",
+   "B1": "OUT",
+   "B2": "IN",
+   "C1": "GND",
+   "C2": "EN"
+  },
+  "src": "ds",
+  "loc": "p. 11 mounting footprint, round lands of 0.25 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.75,
+   "max": 5.5,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, OUT, EN",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "maximum DC current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "VIN 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "enabled, no load, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.9,
+   "max": 2.0,
+   "cond": "VIN 4.2 V, disabled, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 800.0,
+   "cond": "VIN 3.6 V, 1 uF, 25 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "typ": 25.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "WLCSP; depends on the board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 25.0,
+   "cond": "VIN 5 V, 200 mA, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 13.0,
+   "max": 24.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1400.0,
+   "cond": "enable and rise time, VIN 3.6 V, 1 uF, 25 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.7525,
+     17.46
+    ],
+    [
+     0.77,
+     17.18
+    ],
+    [
+     0.7877,
+     16.73
+    ],
+    [
+     0.808,
+     16.51
+    ],
+    [
+     0.836,
+     16.25
+    ],
+    [
+     0.9228,
+     15.53
+    ],
+    [
+     0.9786,
+     15.13
+    ],
+    [
+     1.041,
+     14.74
+    ],
+    [
+     1.107,
+     14.37
+    ],
+    [
+     1.177,
+     14.07
+    ],
+    [
+     1.216,
+     13.94
+    ],
+    [
+     1.328,
+     13.67
+    ],
+    [
+     1.604,
+     13.11
+    ],
+    [
+     1.768,
+     12.83
+    ],
+    [
+     2.029,
+     12.61
+    ],
+    [
+     2.577,
+     12.53
+    ],
+    [
+     3.091,
+     12.5
+    ],
+    [
+     5.51,
+     12.54
+    ]
+   ],
+   "cond": "typical, 25 C, low load",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "NCP451AFCT2G"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     9.7
+    ],
+    [
+     0.0,
+     11.6
+    ],
+    [
+     25.0,
+     12.7
+    ],
+    [
+     50.0,
+     13.7
+    ],
+    [
+     75.0,
+     14.8
+    ],
+    [
+     100.0,
+     15.9
+    ],
+    [
+     125.0,
+     17.0
+    ]
+   ],
+   "cond": "typical, VIN 3.3 to 5.5 V, low load; x = junction temperature",
+   "method": "digitized",
+   "loc": "p. 6 Figure 6, curves of 3.3 to 5.5 V",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "NCP451AFCT2G"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "This version has no output discharge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

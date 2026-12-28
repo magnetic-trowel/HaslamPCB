@@ -1,0 +1,230 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA1993TS/1",
+ "manufacturer": "NXP Semiconductors",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "TEA1993TS/1: synchronous rectifier controller with gate driver for one MOSFET of a flyback converter, high or low side: the drain voltage of the MOSFET switches the gate, no logic input; supply from the output down to 0 V or from the drain, TSOP6 (SOT457).",
+ "family": "TEA1993TS",
+ "control": "drain voltage",
+ "variants": [
+  {
+   "mpn": "TEA1993TS/1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA1993TS.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "3e031d39db1ea52fa9de5675f045d70169e9a11e00899164034206ab36f5e101"
+  }
+ ],
+ "package": {
+  "name": "TSOP6 (SOT457)",
+  "body_mm": [
+   2.9,
+   1.5,
+   1.1
+  ],
+  "pins": {
+   "1": "CAP",
+   "2": "GND",
+   "3": "XV",
+   "4": "GATE",
+   "5": "SOURCE",
+   "6": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 15"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "1 gate driver output",
+   "src": "ds",
+   "loc": "p. 4 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 3.9,
+   "cond": "start voltage on CAP, highest value",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.55,
+   "typ": 3.7,
+   "max": 3.9,
+   "cond": "CAP, XV 0 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.45,
+   "typ": 3.6,
+   "max": 3.8,
+   "cond": "CAP, XV 0 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 0.65,
+   "cond": "peak, gate 4 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 6.0,
+   "typ": 6.8,
+   "max": 7.6,
+   "cond": "30 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 65.0,
+   "cond": "output rising, step of the drain from 2 to -0.5 V to 10 % of the gate",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 40.0,
+   "cond": "output falling, step of the drain from -0.5 to 2 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 1350.0,
+   "typ": 1600.0,
+   "max": 1850.0,
+   "cond": "XV 5 V, without gate charge",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.4,
+   "max": 38.0,
+   "cond": "XV",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "drain_sense_abs_max_V": {
+   "min": -0.8,
+   "max": 120.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 115.0,
+   "cond": "JEDEC board, junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "standby_uA": {
+   "min": 90.0,
+   "typ": 160.0,
+   "max": 250.0,
+   "cond": "XV 5 V, power save",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "regulation_mV": {
+   "min": -40.0,
+   "typ": -37.0,
+   "max": -35.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "turn_off_threshold_mV": {
+   "min": 200.0,
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 1200.0,
+   "typ": 1500.0,
+   "max": 1800.0,
+   "cond": "XV and CAP 5 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 9.4,
+   "typ": 9.8,
+   "max": 10.7,
+   "cond": "XV 12 V, 10 nF at GATE, TJ -25 to 125 C, limits tested at 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "supply_V.max",
+   "reason": "The table gives the start voltage only; the rating is supply_abs_max_V."
+  },
+  {
+   "key": "rise_time_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "switching_load_nF",
+   "reason": "No rise and fall times are given."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "No rise and fall times are given."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM57",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM57[BC]ISD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm57.pdf",
+   "revision": "SNIS152E, May 2009, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "a49994933a3910fc866a7482024d81a7a01b8e1437e73ddb37420a1cc3730681"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2.4e-05,
+   "max": 2.8e-05,
+   "cond": "quiescent current, no output load: typ 24 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.8e-05,
+   "cond": "quiescent current, no output load: max 28 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 24 uA typ, 28 uA max. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

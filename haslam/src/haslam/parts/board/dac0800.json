@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC0800",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC080[02]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac0800.pdf",
+   "revision": "SNAS538C, June 1999, revised February 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "18022365c3099e2169518c2825642eb74fcf8a817e1716e0dd35085fb27bba7e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0065,
+   "cond": "I-, VS = +-15 V, IREF = 2 mA",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0078,
+   "cond": "I-, same condition, maximum",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The positive rail takes 2.5 mA typ, 3.8 max. The rest of the current of the negative rail comes in through the reference and output pins. The part has no ground pin, so the evaluator runs one current from rail to rail and a sum of both would count it twice.",
+   "used": "I-, the larger of the two"
+  }
+ ]
+}

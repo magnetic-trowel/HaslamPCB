@@ -1,0 +1,93 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8251",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8251(?!A)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8251.pdf",
+   "revision": "SLVSFZ6, December 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "06aaf72b9d6e077b41456432d3a7bab2c7118d6f2150478941b75721a59973e6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 48,
+   "cond": "VM recommended (abs max 50 V)",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "VM active mode current, VVM = 24 V, IN1 = IN2 = 1; typical at TJ = 25 C, maximum over -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "VM active mode current, VVM = 24 V, IN1 = IN2 = 1; typical at TJ = 25 C, maximum over -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 4.1,
+   "cond": "peak output current, VVM >= 5.5 V; 3.7 A below 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 225,
+   "cond": "VVM = 24 V, I = 1 A, fPWM = 25 kHz, typical at TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 225,
+   "cond": "VVM = 24 V, I = 1 A, fPWM = 25 kHz, typical at TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 50,
+   "cond": "VM supply pin absolute maximum; the output pins may go to VM + 0.7 V",
+   "src": "ds",
+   "loc": "p. 4, 7.1 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.4,
+   "cond": "DDA (HSOP), 8 pins",
+   "src": "ds",
+   "loc": "p. 4, 7.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.2,
+   "cond": "junction to case bottom (thermal pad)",
+   "src": "ds",
+   "loc": "p. 5, 7.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ]
+}

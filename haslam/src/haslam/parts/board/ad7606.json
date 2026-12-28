@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD7606",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD7606(?!-|BB|C)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6988c22ca98499289dc4fe7e437a957b.pdf",
+   "revision": "Rev. 0 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "366cded807108a366a3b11bae3ec03062cc5c788e194068ee790bd36f411cbaa"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "AVCC",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "total of all supplies, eight channels at 200 kSPS",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_min_A": {
+   "typ": 0.016,
+   "cond": "total, normal mode, static",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "max": 0.027,
+   "cond": "total, eight channels at 200 kSPS, maximum",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "AD7606-6: 18 mA typ, 24 max; AD7606-4: 15 mA typ, 21 max.",
+   "used": "the eight-channel AD7606"
+  }
+ ],
+ "notes": [
+  "The sheet read is the first edition (Rev. 0) in Chinese; the maker has newer ones."
+ ]
+}

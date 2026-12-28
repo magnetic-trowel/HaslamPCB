@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV5056",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DRV5056(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv5056.pdf",
+   "revision": "SBAS644C, April 2018, revised December 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "55874a6b81dbd245594e767555578d76c9f70c5beb430eb4e20eb58959c71ca9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "ICC: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC: max 10 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed.",
+   "used": "the printed values."
+  }
+ ]
+}

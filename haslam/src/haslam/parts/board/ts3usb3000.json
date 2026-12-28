@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3USB3000",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3USB3000(?![0-9])",
+ "summary": "TS3USB3000: dual SPDT switch for USB 2.0 and MHL.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3usb3000.pdf",
+   "revision": "SCDS337F - DECEMBER 2012 - REVISED JUNE 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "14dabe534f58fff3d85a7cb80d7f793b9d22b2d5a15a7b2e1b64eb375be707cd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 4.8,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "ICC, VCC = 4.8 V, VIN = VCC or GND, switch on or off",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 3e-05,
+   "cond": "ICC, VCC = 4.8 V, VIN = VCC or GND, VI/O = 0 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 5e-05,
+   "cond": "ICC, VCC = 4.8 V, VIN = VCC or GND, VI/O = 0 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.2,
+   "cond": "CI, digital input, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 4.6,
+   "max": 7.5,
+   "cond": "RON of the USB path, VCC = 2.3 V",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "CON(USB), VCC = 3.3 V, f = 240 MHz",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 1.6,
+   "max": 2.0,
+   "cond": "COFF(USB), VCC = 3.3 V, f = 240 MHz",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 191.6,
+   "cond": "junction to ambient, package RSE 191.6",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

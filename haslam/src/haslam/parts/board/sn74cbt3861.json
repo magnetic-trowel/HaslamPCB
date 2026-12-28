@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CBT3861",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CBT3861(?![0-9])",
+ "summary": "SN74CBT3861: 10-bit bus switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cbt3861.pdf",
+   "revision": "SCDS061D - APRIL 1998 - REVISED OCTOBER 2000",
+   "retrieved": "2026-12-25",
+   "sha256": "6f31e09b5779967fad11d7339f05db0046fcf98b7da7f88e24e67fcddc165af2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 3.0,
+   "cond": "ICC, VCC = 5.5 V, IO = 0, VI = VCC or GND",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "input capacitance, control inputs, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "on-resistance, VCC = 4.5 V, VI = 0, II = 30 mA",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "switch off, OE = VCC",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 46.0,
+   "max": 88.0,
+   "cond": "junction to ambient, by package: DBQ 61, DGV 86, DW 46, PW 88",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

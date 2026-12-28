@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32MP157x",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "STM32MP157",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0e471dfb475a16720ae7c71b7c1c1dda.pdf",
+   "revision": "DS12505 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "16db1277a8ee26870ac86a008ab61e6d9dd28ff26a8624e3c159308af9a9b8fa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.4,
+   "cond": "VDDCORE rail, both Cortex-A7 cores running at 648 MHz, Cortex-M4 at 209 MHz, all peripherals enabled, TJ = 25 C: typ 400 mA",
+   "src": "ds",
+   "loc": "p. 137, Table 21, IDDCORE"
+  },
+  "supply_min_A": {
+   "typ": 0.275,
+   "cond": "VDDCORE rail, both Cortex-A7 cores running at 648 MHz, Cortex-M4 stopped, all peripherals disabled, TJ = 25 C: typ 275 mA",
+   "src": "ds",
+   "loc": "p. 137, Table 21, IDDCORE"
+  },
+  "supply_max_A": {
+   "max": 0.675,
+   "cond": "VDDCORE rail, both Cortex-A7 cores running at 648 MHz, Cortex-M4 at 209 MHz, all peripherals enabled, TJ = 85 C: max 675 mA",
+   "src": "ds",
+   "loc": "p. 137, Table 21, IDDCORE"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The values are of the core rail VDDCORE (about 1.2 V), the largest of the chip; VDD, the DDR and USB rails have their own tables and are not included. The D and F versions run the cores up to 800 MHz and then draw up to 865 mA at TJ = 85 C. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled and the Cortex-M4 stopped as the low end, everything running as the nominal value, its maximum at TJ = 85 C as the high end."
+  }
+ ]
+}

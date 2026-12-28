@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA826",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA826(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina826.pdf",
+   "revision": "SBOS562G, August 2011, revised June 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "97e81df831a52767c13ac76d4060799b341ae97d2da0088029249eaa3b828146"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0002,
+   "cond": "quiescent current 200 uA typ, VIN = 0 V, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "quiescent current 250 uA max, VIN = 0 V, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  }
+ }
+}

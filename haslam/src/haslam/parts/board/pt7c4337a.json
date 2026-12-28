@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PT7C4337A",
+ "manufacturer": "Diodes (Pericom)",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "PT7C4337A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/70fe5ee506ee245a3dafec1a0f0da333.pdf?productCode=C1542311",
+   "revision": "August 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "b01bf9b5c99ae89eed30028829bdfada92d67806e17e74e18cb5f44bb4b3423d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 6e-07,
+   "max": 1e-06,
+   "cond": "ICCS, standby, bus inactive, 1.8 to 3.6 V: typ 0.6 uA",
+   "src": "ds",
+   "loc": "p. 4, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00015,
+   "cond": "ICCA, active, 400 kHz, 3.6 to 5.5 V: max 150 uA",
+   "src": "ds",
+   "loc": "p. 4, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 1.8 to 3.6 V keeping time with the square wave on 0.6 uA typ, 1 uA max, with the bus at 400 kHz 100 uA max; at 3.6 to 5.5 V 1 uA typ and 150 uA max.",
+   "used": "keeping time at 1.8 to 3.6 V as nominal, bus traffic at up to 5.5 V as the high end."
+  }
+ ]
+}

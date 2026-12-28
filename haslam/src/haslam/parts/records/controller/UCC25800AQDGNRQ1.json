@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC25800AQDGNRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC25800AQDGNRQ1: 9-34 V input half-bridge transformer driver with integrated switches for isolated bias supplies, open-loop LLC, clock by a resistor to 1.2 MHz or from outside, automatic dead time, soft start and fault codes, two levels of over-current protection by a resistor, AEC-Q100, HVSSOP-8 with pad (DGN0008G).",
+ "family": "UCC25800-Q1, UCC25800B-Q1",
+ "variants": [
+  {
+   "mpn": "UCC25800AQDGNRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC25800BQDGNRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc25800-q1.pdf",
+   "revision": "SLUSDX3C - NOVEMBER 2020 - REVISED AUGUST 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "f7365400cfb82fe60596ea087fa4b2610d5df8151e8cd8f9d0b61736c510994f"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008G)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "SYNC",
+   "2": "DIS/FLT",
+   "3": "VREG",
+   "4": "OC/DT",
+   "5": "RT",
+   "6": "GND",
+   "7": "SW",
+   "8": "VCC",
+   "9": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 46 DGN0008G land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 34.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 1128.0,
+   "typ": 1200.0,
+   "max": 1272.0,
+   "cond": "RT open",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "low-side switch for 2.1 ms, highest setting",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 14000.0,
+   "max": 20000.0,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.9,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1200.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 59.1,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.6,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "switch_current_rms_max_A": {
+   "max": 0.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_current_peak_max_A": {
+   "max": 1.0,
+   "cond": "recommended operating conditions, steady state",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.6,
+   "max": 9.0,
+   "cond": "VCC 15 V, RT open, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.0,
+   "max": 8.5,
+   "cond": "VCC 15 V, RT open, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 35.0,
+   "typ": 37.0,
+   "max": 39.0,
+   "cond": "VCC 15 V, RT open, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 660.0,
+   "max": 800.0,
+   "cond": "not switching, DIS/FLT 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "VREG pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 450.0,
+   "max": 750.0,
+   "cond": "VCC 15 V, RT open, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "VCC 15 V, RT open, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_100k_kHz": {
+   "min": 94.0,
+   "typ": 100.0,
+   "max": 106.0,
+   "cond": "RT pin at 0.25 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 49.0,
+   "typ": 50.0,
+   "max": 51.0,
+   "cond": "RT open",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 2.0,
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "DIS/FLT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.53,
+   "typ": 1.7,
+   "max": 1.87,
+   "cond": "DIS/FLT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "VCC 15 V, RT open, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VCC 15 V, RT open, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "surge_limit_A": {
+   "min": 4.25,
+   "typ": 5.0,
+   "max": 5.75,
+   "cond": "both switches, highest setting",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = R_RT*10 Hz/ohm, from RT to GND, open: 1.2 MHz",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "method": "text",
+   "check": "computed: 50 kohm: 500 kHz",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP1 = 1/6, 1/3, 1/2, 2/3, 5/6 or 1 times 1 A by the Thevenin resistance at OC/DT, R_th = R_a*R_b/(R_a + R_b)",
+   "src": "ds",
+   "loc": "p. 20 table 8-1 and eq. 5",
+   "method": "text",
+   "check": "2.45 to 2.55 kohm: 1 A; 11.7 to 12.1 kohm: 0.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "Open loop, half the input voltage times the turns ratio."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Open loop at 50 % duty cycle; the output follows the input and the turns ratio."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Runs at 50 % duty cycle."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of 150 C (tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

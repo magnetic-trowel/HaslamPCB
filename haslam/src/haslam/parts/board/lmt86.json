@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMT86",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LMT86(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmt86.pdf",
+   "revision": "SNIS169F, March 2013, revised May 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "541641c8448be4c37b3fccc2c65d3e53afa4c3d9f810b673e764349798c9f795"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 5.4e-06,
+   "cond": "IS supply current: typ 5.4 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 9e-06,
+   "cond": "IS supply current, -50 C to 150 C: max 9 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 5.4 uA typ, 9 uA max over -50 to 150 C; the output may add up to 50 uA.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

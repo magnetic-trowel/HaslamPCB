@@ -1,0 +1,272 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9P208MUF-CE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9P208MUF-CE2: 3.5 to 40 V input, 2 A synchronous buck, 140/90 mohm switches, 2.2 MHz with an on time below 50 ns, synchronizable, selectable spread spectrum, current-mode control with internal compensation, light-load mode with 15 uA quiescent current, two current limits by a pin, output discharge, reset output, VQFN24FV4040.",
+ "family": "BD9P208MUF-C",
+ "variants": [
+  {
+   "mpn": "BD9P208MUF-CE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9p208muf-c-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "30d6a5bce0f705ef91740e86a9d4d85648248ee090d7a777a34c67ba89728a7c",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN24FV4040, exposed pad",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 49: nominal body, greatest height; no land pattern. Pins from pp. 2 and 3",
+  "pins": {
+   "1": "VIN",
+   "2": "PVIN",
+   "3": "PVIN",
+   "4": "N.C.",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "SW",
+   "8": "SW",
+   "9": "BST",
+   "10": "N.C.",
+   "11": "OCP_SEL",
+   "12": "MODE",
+   "13": "SSCG",
+   "14": "RESET",
+   "15": "GND",
+   "16": "VOUT_DIS",
+   "17": "VOUT_SNS",
+   "18": "FB",
+   "19": "N.C.",
+   "20": "VCC_EX",
+   "21": "VREG",
+   "22": "N.C.",
+   "23": "EN",
+   "24": "N.C.",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN and PVIN",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.5,
+   "cond": "4-layer board (2s2p), 123.1 with one layer",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "psi_jt_K_W": {
+   "typ": 9.0,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "vin_V": {
+   "min": 3.5,
+   "max": 40.0,
+   "cond": "start at 4.0 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 8.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "max": 50.0,
+   "cond": "1.0 A, not tested",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "max": 130.0,
+   "cond": "VREG 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "shutdown_uA": {
+   "typ": 2.1,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "light-load mode, VCC_EX at ground",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 1200.0,
+   "max": 2400.0,
+   "cond": "fixed-frequency mode, not switching, VCC_EX at ground",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_rising_V": {
+   "min": 3.6,
+   "typ": 3.8,
+   "max": 4.0,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VREG",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "output_discharge_ohm": {
+   "typ": 75.0,
+   "max": 150.0,
+   "cond": "at VOUT_DIS",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_kHz": {
+   "min": 2000.0,
+   "typ": 2200.0,
+   "max": 2400.0,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "sync_range_kHz": {
+   "min": 1800.0,
+   "max": 2500.0,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.802,
+   "max": 0.816,
+   "cond": "fixed-frequency mode",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "soft_start_ms": {
+   "min": 2.5,
+   "typ": 3.0,
+   "max": 3.9,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "switch_high_side_mohm": {
+   "typ": 140.0,
+   "max": 310.0,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "switch_low_side_mohm": {
+   "typ": 90.0,
+   "max": 210.0,
+   "cond": "VIN 12 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "output_current_limit_A": {
+   "min": 2.4,
+   "typ": 3.0,
+   "max": 3.6,
+   "cond": "OCP_SEL low, 1.800/2.250/2.700 high",
+   "src": "ds",
+   "loc": "p. 9"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 9 switching frequency",
+   "check": "2.0 to 2.4 MHz; a clock of 1.8 to 2.5 MHz at MODE replaces it; 1.90 to 2.52 MHz with spread spectrum.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), figures chosen for the check; both in parallel at most 100 kohm",
+   "src": "ds",
+   "loc": "p. 31",
+   "check": "computed: R1 42 kohm, R2 8 kohm: 5.0 V (42 kohm, 8 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet gives the limit of the average inductor current (p. 3), see output_current_limit_A."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The ratings do not name SW; BST may stand at -0.3 to 49 V and at most 7 V above SW (p. 7)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 125 C and 150 C as the greatest junction temperature of the ratings."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

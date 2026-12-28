@@ -1,0 +1,320 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV890130MWTXG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCV890130MWTXG: 4.5 to 28 V input (45 V load dump), 1.2 A automotive buck with an external diode, 650 mohm switch at most, 2 MHz, current-mode control with external compensation, DFN-8 3 x 3 mm with wettable flanks.",
+ "family": "NCV890130",
+ "variants": [
+  {
+   "mpn": "NCV890130MWTXG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv890130-d.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "25a4a26f40801469760a6c8d4a281f39226bdb5eca8c6ffb3f80012dd83d03ed",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN-8 3 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.385,
+    -0.975,
+    0.53,
+    0.4
+   ],
+   [
+    2,
+    -1.385,
+    -0.325,
+    0.53,
+    0.4
+   ],
+   [
+    3,
+    -1.385,
+    0.325,
+    0.53,
+    0.4
+   ],
+   [
+    4,
+    -1.385,
+    0.975,
+    0.53,
+    0.4
+   ],
+   [
+    5,
+    1.385,
+    0.975,
+    0.53,
+    0.4
+   ],
+   [
+    6,
+    1.385,
+    0.325,
+    0.53,
+    0.4
+   ],
+   [
+    7,
+    1.385,
+    -0.325,
+    0.53,
+    0.4
+   ],
+   [
+    8,
+    1.385,
+    -0.975,
+    0.53,
+    0.4
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.66,
+    2.46
+   ]
+  ],
+  "loc": "p. 19: nominal body, greatest height; \"Recommended Soldering Footprint\": pads 0.53 x 0.40, 3.30 over all, 0.65 pitch, pad 2.46 x 1.66. Pins from p. 5",
+  "pins": {
+   "1": "VIN",
+   "2": "DRV",
+   "3": "GND",
+   "4": "EN",
+   "5": "COMP",
+   "6": "FB",
+   "7": "BST",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "1 square inch of copper on a 4-layer board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "range of the limits, the clock is halved above about 19 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "max": 10.0,
+   "cond": "VIN 13.2 V, VEN 0, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "max": 3000.0,
+   "cond": "VIN 13.2 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "max": 4.5,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 3.9,
+   "max": 4.4,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "max": 0.2,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "max": 2.0,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 0.8,
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.786,
+   "typ": 0.8,
+   "max": 0.814,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gm_uS": {
+   "min": 600.0,
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "VIN 4.5 to 18 V, printed in mmho",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2000.0,
+   "max": 2200.0,
+   "cond": "VIN 4.5 to 18 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vin_ovp_V": {
+   "min": 32.4,
+   "max": 36.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "max": 650.0,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_leakage_uA": {
+   "max": 10.0,
+   "cond": "VIN 18 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "min": 45.0,
+   "max": 70.0,
+   "cond": "VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "off_time_min_ns": {
+   "typ": 30.0,
+   "cond": "at 2 MHz",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "min": 1.4,
+   "typ": 1.55,
+   "max": 1.7,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7",
+   "type": "peak"
+  },
+  "clock_short_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "VFB 0, VIN 4.5 to 18 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "max": 190.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "min": 5.0,
+   "max": 20.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "1.8 to 2.2 MHz at 4.5 to 18 V; 0.9 to 1.1 MHz at 20 to 28 V.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), RFB1 from the output to FB, RFB2 from FB to ground (figure 30)",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "computed: R1 100 kohm, R2 31.6 kohm: 3.332 V"
+  }
+ },
+ "notes": [
+  "The lowest rating of SW is -0.7 V, -3 V for 20 ns (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,373 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si8271BB-IS",
+ "manufacturer": "Skyworks Solutions",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "Si8271BB-IS: isolated single gate driver with separate source and sink outputs, 8 V lockout version, 1.8 A source and 4 A sink, 2.5 kV rms, low jitter, SOIC-8.",
+ "family": "Skyworks (Silicon Labs) Si827x, isolated gate driver",
+ "variants": [
+  {
+   "mpn": "Si8271GB-IS",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8271AB-IS",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8271BB-IS",
+   "note": "this record"
+  },
+  {
+   "mpn": "Si8271DB-IS",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8273AB-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8273BB-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8273DB-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8274GB1-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8274AB1-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8274BB1-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8275GB-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8275AB-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8275BB-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8275DB-IS1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.skyworksinc.com/-/media/SkyWorks/SL/documents/public/data-sheets/Si827x.pdf",
+   "revision": "206327E",
+   "retrieved": "2026-12-25",
+   "sha256": "c9af7cafc31b9e6c7528bf19af81523bce73f866ca208f15f8f77ab12a48813d"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VI",
+   "2": "VDDI",
+   "3": "GNDI",
+   "4": "EN",
+   "5": "GND",
+   "6": "VO-",
+   "7": "VO+",
+   "8": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 32 outline, p. 36 land pattern: rows 5.40 mm apart, pads 0.60 x 1.55 mm; height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "pin descriptions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.2,
+   "max": 30.0,
+   "cond": "output side, the range of the table; the lockout of the version sets the lower end",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.2,
+   "typ": 8.3,
+   "max": 9.5,
+   "cond": "8 V version",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.7,
+   "typ": 7.8,
+   "max": 8.9,
+   "cond": "8 V version",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.8,
+   "cond": "peak, 15 V supply, pulse under 250 ns",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, 15 V supply, pulse under 250 ns",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 20.0,
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "200 pF, to the output rising",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 20.0,
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "200 pF, to the output falling",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "min": 4.0,
+   "typ": 10.5,
+   "max": 16.0,
+   "cond": "200 pF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "min": 5.5,
+   "typ": 13.3,
+   "max": 18.0,
+   "cond": "200 pF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 0.2,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "output supply of the typical values",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 4000.0,
+   "cond": "each output supply",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 20 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 115.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 26 thermal characteristics"
+  },
+  "input_supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDDI, input side",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "typ": 7900.0,
+   "max": 10000.0,
+   "cond": "VDDI side",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "min": 1.85,
+   "typ": 2.2,
+   "max": 2.45,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 1.75,
+   "typ": 2.1,
+   "max": 2.35,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 150.0,
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "common-mode transient immunity, low-jitter option, 1500 V",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.6,
+   "max": 6.0,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 20 ratings"
+  },
+  "supply_abs_max_V": {
+   "min": -0.6,
+   "max": 36.0,
+   "cond": "output supply",
+   "src": "ds",
+   "loc": "p. 20 ratings"
+  },
+  "isolation_kV": {
+   "min": 2.5,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 630.0,
+   "cond": "peak, basic insulation",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 3.9,
+   "cond": "nominal clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The versions with a D after the lockout letter and the number have a deglitch filter: longer delays and 200 V/ns minimum transient immunity."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

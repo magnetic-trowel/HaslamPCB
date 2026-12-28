@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT245R",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT245R[LQ]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2de9721af75e4a00be10dac29d4b06ba.pdf?productCode=C12633",
+   "revision": "Version 2.12",
+   "retrieved": "2026-12-25",
+   "sha256": "a84e5efedfeb9a07e0a60b25a35feaff8ae45ee233df735e66d69cb0548acaff"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "Icc1, normal operation: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 18, operating voltage and current"
+  },
+  "supply_max_A": {
+   "typ": 0.015,
+   "cond": "Icc1, normal operation: typ 15 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 18, operating voltage and current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "15 mA typ in operation, suspended 70 uA typ, 100 uA max; what the 3.3 V output gives comes on top.",
+   "used": "normal operation, the only working state printed."
+  }
+ ]
+}

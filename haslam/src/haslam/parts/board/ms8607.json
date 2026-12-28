@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MS8607",
+ "manufacturer": "TE Connectivity",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MS8607(?:-?02BA|(?![0-9]))",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b8c966cf46a439aee1588e3f63b768e0.pdf?productCode=C5334082",
+   "revision": "06/2017",
+   "retrieved": "2026-12-25",
+   "sha256": "6c1aef6371c6afd0d382f3c81ea83629ad2a25dbd68323c4bc8c023205c33289"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00125,
+   "cond": "peak supply current during conversion: typ 1.25 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.009e-05,
+   "cond": "one measurement a second, OSR 8192: typ 20.09 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00125,
+   "cond": "peak supply current during conversion: typ 1.25 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "During a pressure or temperature conversion 1.25 mA; one measurement a second averages 20.09 uA at the finest setting and 0.63 uA at the coarsest, a humidity conversion draws 0.45 mA; all typical.",
+   "used": "the conversion as nominal and maximum, one measurement a second at the finest setting as the low end."
+  }
+ ]
+}

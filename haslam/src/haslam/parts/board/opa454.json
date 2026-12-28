@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA454",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA454(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa454.pdf",
+   "revision": "SBOS391B, December 2007, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "231393a87e7df60cabf4945f59a4ef1997604340205bea9c8c6a99923b5085c9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 10,
+   "max": 100,
+   "cond": "VS = (V+) - (V-)",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0032,
+   "cond": "quiescent current 3.2 mA typ, IO = 0 mA, VS = +-50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics: VS = ±50 V (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "quiescent current 4 mA max, IO = 0 mA, VS = +-50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics: VS = ±50 V (continued)"
+  }
+ }
+}

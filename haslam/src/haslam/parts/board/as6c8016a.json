@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS6C8016A",
+ "manufacturer": "Alliance Memory",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AS6C8016A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5e023287148cfb1e47ddcb717b375a0f.pdf?productCode=C1349578",
+   "revision": "3.0, September 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "22435773b444f29356b161842add72cbbedc4dbd88033d79bafd77e0a4d460ee"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.035,
+   "cond": "ICC2, shortest cycle, 55 ns: max 35 mA",
+   "src": "ds",
+   "loc": "p. 5, DC and operating characteristics"
+  },
+  "supply_min_A": {
+   "max": 0.004,
+   "cond": "ICC1, cycle time 1 us: max 4 mA",
+   "src": "ds",
+   "loc": "p. 5, DC and operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Only maxima are printed: cycling at the shortest cycle 35 mA, one access per microsecond 4 mA; deselected 2 uA typ.",
+   "used": "reading or writing at the shortest cycle as nominal, one access per microsecond as the low end."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AMC3301",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AMC3301",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/amc3301.pdf",
+   "revision": "SBAS917C, August 2019, revised May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "5166f744a562d682fc0af5e51e7afc2532035c4a631ce7cb0484ad7c287e96bb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0275,
+   "cond": "low side, no external load on HLDO",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "low side, no external load on HLDO, maximum",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With 1 mA drawn from HLDO: 29.5 mA typ, 42 max.",
+   "used": "no load on HLDO; the high side is fed through the chip"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH347F",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH347F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/392d08204034defde7bbb09b7c824b53.pdf?productCode=C18221627",
+   "revision": "V1.4",
+   "retrieved": "2026-12-25",
+   "sha256": "5f360d0a5e78f7b5b46f13cbc9d971b84ebe907b0351fa7aed35d5aa6cbb1c74"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.038,
+   "cond": "ICC, normal operation: typ 38 mA",
+   "src": "ds",
+   "loc": "p. 10, section 6.2"
+  },
+  "supply_max_A": {
+   "max": 0.05,
+   "cond": "ICC, normal operation: max 50 mA",
+   "src": "ds",
+   "loc": "p. 10, section 6.2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Operating 28 mA min, 38 mA typ, 50 mA max; USB suspend 260 uA.",
+   "used": "normal operation."
+  }
+ ]
+}

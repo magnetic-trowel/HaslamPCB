@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB2036",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB2036(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb2036.pdf",
+   "revision": "SLLS372I, March 2000, revised March 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "1d4b59cb0ff58c38831078a314e6e1af546f7a6c6a954f5211ad5dc7f0aabbb3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.04,
+   "cond": "ICC input supply current, normal operation: max 40 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed: 40 mA in normal operation, 1 uA suspended.",
+   "used": "the maximum of normal operation."
+  }
+ ]
+}

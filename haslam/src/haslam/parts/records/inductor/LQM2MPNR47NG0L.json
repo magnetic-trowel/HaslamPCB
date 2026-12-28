@@ -170,13 +170,15 @@
    "max": 75.0,
    "cond": "DC, 25 °C",
    "src": "list",
-   "loc": "columns dcr, dcr_max; p. 1 ratings table, row LQM2MPNR47NG0L"
+   "loc": "columns dcr, dcr_max; p. 1 ratings table, row LQM2MPNR47NG0L",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "irms_A": {
    "max": 1.6,
    "cond": "the only rated current of the sheet: self-heating at most 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
-   "loc": "p. 1 ratings table, row LQM2MPNR47NG0L; list column rated_current_temp"
+   "loc": "p. 1 ratings table, row LQM2MPNR47NG0L; list column rated_current_temp",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "irms_40K_rise_A": {
    "max": 1.6,
@@ -227,7 +229,8 @@
    "min": 100.0,
    "cond": "no DC bias; the served |Z| data end at 110 MHz without a clear maximum, still rising",
    "src": "ds",
-   "loc": "p. 1 ratings table, row LQM2MPNR47NG0L, column Self-resonant frequency (MHz min.)"
+   "loc": "p. 1 ratings table, row LQM2MPNR47NG0L, column Self-resonant frequency (MHz min.)",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 0.4442,
@@ -351,7 +354,8 @@
    "src": "ss_lc20",
    "loc": "L-Current 20degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 0.44006 µH by: 10 % at 0.83 A, 20 % at 1.59 A; 24.4 % at the last point (1.9 A)."
+   "note": "Below the 0 A value 0.44006 µH by: 10 % at 0.83 A, 20 % at 1.59 A; 24.4 % at the last point (1.9 A).",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "inductance_vs_current_m55C": {
    "x": "current_A",
@@ -446,7 +450,8 @@
    "src": "ss_lcm55",
    "loc": "L-Current -55degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 0.67948 µH by: 10 % at 0.283 A, 20 % at 0.599 A, 30 % at 0.986 A; 46.1 % at the last point (1.9 A)."
+   "note": "Below the 0 A value 0.67948 µH by: 10 % at 0.283 A, 20 % at 0.599 A, 30 % at 0.986 A; 46.1 % at the last point (1.9 A).",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "inductance_vs_current_85C": {
    "x": "current_A",
@@ -541,7 +546,8 @@
    "src": "ss_lc85",
    "loc": "L-Current 85degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 0.36728 µH by: 10 % at 1.16 A; 18.9 % at the last point (1.9 A)."
+   "note": "Below the 0 A value 0.36728 µH by: 10 % at 1.16 A; 18.9 % at the last point (1.9 A).",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "inductance_vs_current_105C": {
    "x": "current_A",
@@ -636,7 +642,8 @@
    "src": "ss_lc105",
    "loc": "L-Current 105degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 0.34895 µH by: 10 % at 1.24 A; 17.8 % at the last point (1.9 A)."
+   "note": "Below the 0 A value 0.34895 µH by: 10 % at 1.24 A; 17.8 % at the last point (1.9 A).",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "inductance_vs_current_125C": {
    "x": "current_A",
@@ -731,7 +738,8 @@
    "src": "ss_lc125",
    "loc": "L-Current 125degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 0.33364 µH by: 10 % at 1.28 A; 17.3 % at the last point (1.9 A)."
+   "note": "Below the 0 A value 0.33364 µH by: 10 % at 1.28 A; 17.3 % at the last point (1.9 A).",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "temperature_rise_vs_current": {
    "x": "current_A",
@@ -777,7 +785,8 @@
    "cond": "DC; board and ambient not stated by the service",
    "src": "ss_temprisepi",
    "loc": "Temp. rise curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "dcr_vs_temperature": {
    "x": "temperature_C",
@@ -803,7 +812,8 @@
    "cond": "DC",
    "src": "ss_dcrtemp",
    "loc": "DCR-Temp.",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "impedance_vs_frequency": {
    "x": "frequency_MHz",
@@ -1053,7 +1063,8 @@
    "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
    "src": "ss_z",
    "loc": "|Z| curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPNR47MG0L"
   },
   "inductance_vs_frequency": {
    "x": "frequency_MHz",
@@ -1064,168 +1075,88 @@
      0.46131
     ],
     [
+     0.103564,
+     0.46173
+    ],
+    [
+     0.107254,
+     0.45764
+    ],
+    [
+     0.111076,
+     0.46033
+    ],
+    [
      0.119134,
      0.45683
     ],
     [
-     0.137045,
-     0.45845
+     0.123379,
+     0.45927
     ],
     [
-     0.163267,
-     0.45594
+     0.146986,
+     0.45627
     ],
     [
-     0.187813,
-     0.45461
+     0.152224,
+     0.45821
     ],
     [
-     0.223749,
-     0.45265
+     0.201437,
+     0.45212
     ],
     [
-     0.257388,
-     0.45337
+     0.276059,
+     0.45572
     ],
     [
-     0.306636,
-     0.45317
+     0.340599,
+     0.45151
     ],
     [
-     0.352737,
-     0.45156
-    ],
-    [
-     0.420228,
-     0.45124
-    ],
-    [
-     0.483407,
-     0.451
-    ],
-    [
-     0.575901,
-     0.44949
-    ],
-    [
-     0.686093,
-     0.44766
-    ],
-    [
-     0.789243,
-     0.44604
-    ],
-    [
-     0.940255,
-     0.44463
-    ],
-    [
-     1.08162,
-     0.44313
+     0.556085,
+     0.45015
     ],
     [
      1.28857,
      0.43984
     ],
     [
-     1.4823,
-     0.43898
+     2.9859,
+     0.43121
     ],
     [
-     1.76592,
-     0.43744
+     5.0487,
+     0.42682
     ],
     [
-     2.03142,
-     0.43577
-    ],
-    [
-     2.4201,
-     0.43367
-    ],
-    [
-     2.78395,
-     0.43235
-    ],
-    [
-     3.31662,
-     0.43044
-    ],
-    [
-     3.95122,
-     0.42871
-    ],
-    [
-     4.54526,
-     0.42775
-    ],
-    [
-     5.41494,
-     0.42661
-    ],
-    [
-     6.22905,
-     0.42579
-    ],
-    [
-     7.4209,
-     0.4251
-    ],
-    [
-     8.53659,
-     0.42488
-    ],
-    [
-     10.17,
-     0.42509
-    ],
-    [
-     11.699,
-     0.42557
-    ],
-    [
-     13.9374,
-     0.42741
+     9.48212,
+     0.42479
     ],
     [
      16.0328,
      0.42953
     ],
     [
-     19.1005,
-     0.43318
-    ],
-    [
-     22.7551,
-     0.43688
-    ],
-    [
-     26.1762,
-     0.43998
-    ],
-    [
      31.1847,
      0.44426
     ],
     [
-     35.8732,
-     0.44905
+     44.26,
+     0.45802
     ],
     [
-     42.7371,
-     0.45653
+     50.9143,
+     0.46685
     ],
     [
-     49.1623,
-     0.46478
+     65.0561,
+     0.49107
     ],
     [
-     58.5689,
-     0.47918
-    ],
-    [
-     67.3744,
-     0.49606
+     72.2619,
+     0.50745
     ],
     [
      80.2657,
@@ -1236,14 +1167,19 @@
      0.5673
     ],
     [
+     102.56,
+     0.60697
+    ],
+    [
      110.0,
      0.63769
     ]
    ],
-   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 201",
+   "cond": "no DC bias, small signal; 26 of 201 vendor points, the rest within 0.4% of the lines between them",
    "src": "ss_l",
    "loc": "L-f curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPNR47MG0L"
   }
  },
  "models": [

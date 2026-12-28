@@ -1,0 +1,134 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICL7660CBAZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ICL7660CBAZ: 1.5-10 V input unregulated charge-pump inverter, 20 mA, 10 kHz oscillator, SOIC-8 (M8.15).",
+ "family": "ICL7660, ICL7660A",
+ "variants": [
+  {
+   "mpn": "ICL7660CBAZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/www/doc/datasheet/icl7660.pdf",
+   "revision": "FN3072",
+   "retrieved": "2026-12-25",
+   "sha256": "e3855fbeaa02c7dbfe136f055479610a5330d2f070eddbaba46c2aa542421383",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (M8.15)",
+  "loc": "pins from p. 1",
+  "pins": {
+   "1": "NC",
+   "2": "CAP+",
+   "3": "GND",
+   "4": "CAP-",
+   "5": "VOUT",
+   "6": "LV",
+   "7": "OSC",
+   "8": "V+"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 10.0,
+   "cond": "LV open, 1.5 to 3.5 V with LV at ground",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vin_abs_max_V": {
+   "max": 10.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 170.0,
+   "max": 500.0,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_resistance_ohm": {
+   "typ": 55.0,
+   "max": 100.0,
+   "cond": "20 mA, 25 C, 120 max from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "oscillator_kHz": {
+   "typ": 10.0,
+   "cond": "OSC open",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "clock_kHz": {
+   "typ": 5,
+   "cond": "output switches, half of the oscillator frequency",
+   "src": "ds",
+   "loc": "p. 3 oscillator frequency; p. 9, divided by two",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 10 kHz typical, divided by two; a capacitor at OSC lowers it",
+   "src": "ds",
+   "loc": "p. 3 oscillator frequency, p. 9",
+   "check": "No setting pin.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = -(V+) + I_L*R_OUT, unregulated",
+   "src": "ds",
+   "loc": "p. 3 output source resistance",
+   "check": "V+ 5 V, 20 mA in 55 ohm: -3.9 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives none: a pump without regulation runs at a constant duty."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is not set by a divider."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "A charge pump without a stated current limit."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the ambient range only (0 to 70 C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "This sheet names the drawing M8.15 and does not print it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The data sheet names no SPICE model; none was looked up."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "K4B4G1646E",
+ "manufacturer": "Samsung",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "K4B4G1646E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/93e08929cb6df02951a3e8ade9d17a70.pdf?productCode=C500275",
+   "revision": "Rev. 1.1, Jun. 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "bc8db23bf9c3608d98446cb6a9a2594514e78f168738ea80ca9b24382effd013"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.11,
+   "cond": "IDD4W, x16, DDR3L-1866, 1.35 V: max 110 mA",
+   "src": "ds",
+   "loc": "p. 41, IDD specification table"
+  },
+  "supply_max_A": {
+   "max": 0.195,
+   "cond": "IDD7, x16, DDR3L-1866, 1.35 V: max 195 mA",
+   "src": "ds",
+   "loc": "p. 41, IDD specification table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed, DDR3L-1866 at 1.35 V: write burst 110 mA, read burst 120 mA, one bank activate-read 55 mA, all banks interleaved 195 mA, refresh burst 210 mA, idle 18 mA. The output load is not in it. Other die revisions were not read.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

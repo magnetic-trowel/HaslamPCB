@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BL0942",
+ "manufacturer": "Belling",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BL0942(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ead263bddf00ae8585dd3043ed9bf173.pdf?productCode=C2837510",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "ec449aa15a55b775913114a2ac7ed4bec35b9e08aa8e654dad2f008db208ea70"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "Iop, VDD = 3.3 V: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.003,
+   "cond": "Iop, VDD = 3.3 V: typ 3 mA, the only state",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One value is printed, 3 mA typ at 3.3 V.",
+   "used": "that value for nominal and maximum."
+  }
+ ]
+}

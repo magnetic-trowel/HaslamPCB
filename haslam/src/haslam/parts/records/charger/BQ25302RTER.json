@@ -1,0 +1,429 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25302RTER",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25302RTER: 4.1-6.2 V input, 2 A standalone switching charger for one lithium cell, 1.2 MHz, integrated switches, charge current by a resistor, charge voltage 4.1, 4.2, 4.35 or 4.4 V by a pin, WQFN-16 (RTE0016C).",
+ "family": "BQ25302",
+ "variants": [
+  {
+   "mpn": "BQ25302RTER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25302.pdf",
+   "revision": "SLUSCZ3 - OCTOBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "bf45f6a18b2047af7ffc94a36c38e371faf16b8c28c1584531759c1433c1275b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.1,
+   "max": 6.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "icharge_max_A": {
+   "max": 2.0,
+   "cond": "output current at SW, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vreg_V": {
+   "min": 4.178,
+   "typ": 4.2,
+   "max": 4.218,
+   "cond": "VSET at ground, TJ -40 to 85 C; 4.100 open, 4.350 with 51 kohm, 4.400 with 10 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.9,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "precharge to fast charge",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "recharge_drop_V": {
+   "min": 0.11,
+   "typ": 0.16,
+   "max": 0.216,
+   "cond": "below the regulated voltage",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 4.1,
+   "cond": "into VBUS at 5 V, charger disabled, VBAT 4 V, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_ovp_V": {
+   "min": 6.2,
+   "typ": 6.4,
+   "max": 6.6,
+   "cond": "VBUS rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "rds_on_in_mohm": {
+   "typ": 40.0,
+   "max": 65.0,
+   "cond": "reverse blocking switch, VBUS to PMID",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -2.0,
+   "max": 28.0,
+   "cond": "VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 20.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "iprecharge_A": {
+   "min": 0.05,
+   "typ": 0.1,
+   "max": 0.15,
+   "cond": "charge current 1.0 A, RICHG 40.2 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iterm_A": {
+   "min": 0.07,
+   "typ": 0.1,
+   "max": 0.13,
+   "cond": "charge current 1.0 A, RICHG 40.2 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "prog_gain_V": {
+   "min": 36000.0,
+   "typ": 40000.0,
+   "max": 44000.0,
+   "cond": "charge current times RICHG, 1.72 A",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.17,
+   "max": 1.0,
+   "cond": "BAT and SW 4.5 V, VBUS open, TJ -40 to 65 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.0,
+   "max": 3.8,
+   "cond": "VBUS power on reset",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "start_vbus_V": {
+   "min": 3.8,
+   "typ": 3.9,
+   "max": 4.0,
+   "cond": "VBUS rising, regulator turns on",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "max": 82.0,
+   "cond": "PMID to SW",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 45.0,
+   "max": 72.0,
+   "cond": "SW to GND",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.2,
+   "typ": 6.2,
+   "max": 6.7,
+   "cond": "high-side switch",
+   "src": "ds",
+   "loc": "p. 9 Specifications",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1020.0,
+   "typ": 1200.0,
+   "max": 1380.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tj_reg_C": {
+   "min": 111.0,
+   "typ": 120.0,
+   "max": 133.0,
+   "cond": "junction temperature regulation",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "rising; 125 falling",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "upper end of the characterised range, table heading; no recommended value printed",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.8,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 48.5,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.0,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.0,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.9,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.2 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 9 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1200 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 300 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHG = K_ICHG/R_ICHG, K_ICHG = 40000 A*ohm typ",
+   "src": "ds",
+   "loc": "p. 21 equation, p. 9 K_ICHG",
+   "check": "R_ICHG 23.2 kohm: 1.72 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "iprecharge_ratio",
+   "reason": "see iprecharge_A: about a tenth of the charge current, but held at 63 mA with RICHG above 65 kohm typ"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "see iterm_A: 10 % of the charge current, held at 63 mA with RICHG above 65 kohm typ"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives input currents only with the charger disabled, see shutdown_uA"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger without a linear pass element: see the switch_ and rds_on_bat_ values"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-16 (RTE0016C)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "VBUS",
+   "2": "REGN",
+   "3": "STAT",
+   "4": "ICHG",
+   "5": "POL",
+   "6": "EN",
+   "7": "TS",
+   "8": "NC",
+   "9": "VSET",
+   "10": "BAT",
+   "11": "GND",
+   "12": "GND",
+   "13": "SW",
+   "14": "SW",
+   "15": "BTST",
+   "16": "PMID",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    1.68,
+    1.68
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 RTE0016C land pattern"
+ }
+}

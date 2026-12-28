@@ -1,0 +1,351 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV4274AST33T3G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV4274AST33T3G: 400 mA automotive low-dropout regulator, 3.3 V fixed output, up to 40 V input, 145 to 190 uA quiescent current, SOT-223 (case 318E).",
+ "family": "NCV4274A",
+ "variants": [
+  {
+   "mpn": "NCV4274ADT50RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV4274AST33T3G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv4274-d.pdf",
+   "revision": "July, 2024 - Rev. 17",
+   "retrieved": "2026-12-25",
+   "sha256": "8d956d34ff008699c9a9af1027b55b685b0cd747b78cdcfba552efd333294f7a"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -42.0,
+   "max": 45.0,
+   "cond": "voltage at I; 60 V for a transient",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.4,
+   "cond": "range of the output accuracy, up to 28 V input; 200 mA up to 40 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.5,
+   "max": 1.25,
+   "cond": "VIN 12 to 32 V, 5 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/25 mV; times 1/20"
+  },
+  "load_regulation_mV_A": {
+   "typ": 17.72,
+   "max": 50.63,
+   "cond": "5 to 400 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /7/20 mV; times 1000/395"
+  },
+  "current_limit_A": {
+   "min": 0.4,
+   "typ": 0.6,
+   "cond": "VIN 13.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "guaranteed over the operating temperature",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 2500.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 40.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.23,
+   "typ": 3.3,
+   "max": 3.37,
+   "cond": "5 to 400 mA, VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 145.0,
+   "max": 250.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 169.7,
+   "cond": "5 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "0.5 V ripple",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 1270.0,
+   "cond": "the 4.5 V minimum input less the lowest output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.25,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     250.0
+    ],
+    [
+     0.25,
+     20000.0
+    ],
+    [
+     0.4,
+     45000.0
+    ]
+   ],
+   "cond": "0.001: 1 mA; 0.25: 250 mA; 0.4: 400 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     145.0
+    ],
+    [
+     0.25,
+     13000.0
+    ],
+    [
+     0.4,
+     30000.0
+    ]
+   ],
+   "cond": "0.001: 1 mA; 0.25: 250 mA; 0.4: 400 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0009349,
+     327.8
+    ],
+    [
+     0.02305,
+     978.0
+    ],
+    [
+     0.04377,
+     1626.0
+    ],
+    [
+     0.06344,
+     2281.0
+    ],
+    [
+     0.08241,
+     2954.0
+    ],
+    [
+     0.101,
+     3656.0
+    ],
+    [
+     0.1196,
+     4398.0
+    ],
+    [
+     0.1582,
+     6040.0
+    ],
+    [
+     0.1998,
+     8027.0
+    ],
+    [
+     0.2271,
+     9465.0
+    ],
+    [
+     0.251,
+     10870.0
+    ],
+    [
+     0.275,
+     12540.0
+    ],
+    [
+     0.3003,
+     14650.0
+    ],
+    [
+     0.3227,
+     16770.0
+    ],
+    [
+     0.3525,
+     19780.0
+    ],
+    [
+     0.3881,
+     23850.0
+    ],
+    [
+     0.4332,
+     29810.0
+    ],
+    [
+     0.4704,
+     35310.0
+    ],
+    [
+     0.5147,
+     42250.0
+    ],
+    [
+     0.5667,
+     52170.0
+    ]
+   ],
+   "cond": "VIN 13.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10 Figure 25 current consumption vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  }
+ },
+ "package": {
+  "name": "SOT-223 (case 318E)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 16 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "2",
+    -3.15,
+    0,
+    2.0,
+    1.5
+   ],
+   [
+    "3",
+    -3.15,
+    2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "TAB",
+    3.15,
+    0,
+    2.0,
+    3.8
+   ]
+  ],
+  "body_mm": [
+   6.5,
+   3.5,
+   1.75
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ground_current_vs_current"
+   ],
+   "says": "At 400 mA the table on p. 4 gives 30 mA of ground current, Figure 25 on p. 10 shows about 25 mA.",
+   "used": "the curve holds the figure, the row values are in the table"
+  }
+ ],
+ "notes": [
+  "The maker numbers this version with an A; it has tighter output limits than the discontinued NCV4274.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.001: table 145, figure 329.7; 0.25: table 13000, figure 1.081e+04; 0.4: table 30000, figure 2.542e+04. The figure curve is used between them."
+ ]
+}

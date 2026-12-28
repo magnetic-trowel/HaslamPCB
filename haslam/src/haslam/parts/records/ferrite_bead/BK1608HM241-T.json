@@ -1,0 +1,377 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BK1608HM241-T",
+ "manufacturer": "Taiyo Yuden",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Taiyo Yuden BK HM multilayer chip ferrite bead (for 100 MHz to 300 MHz), 240 ohm at 100 MHz, 0.3 A, 350 mohm maximum, 0603 (1608 metric)",
+ "family": "Taiyo Yuden BK HM multilayer chip ferrite bead",
+ "variants": [
+  "BK1608HM241: the table leaves out the packing code -T (tape)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://nonprod.docs.rs-online.com/ca0c/0900766b80c1db6e.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "12d896d0050dc61b1fcf7e5f537bb18d2ef944878a19d449d45edc75eebf3b6d",
+   "revision": "Taiyo Yuden 2009 catalogue, \"Multilayer Ferrite Chip Beads, BK Series\" (information as of October 2008), printed pages 218 to 256; page numbers here are those of the file"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.7,
+    0.7
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 External Dimensions, BK1608; p. 21 land dimensions for reflow-soldering, type 1608: gap A 0.6 to 0.8, length B 0.6 to 0.8, width C 0.6 to 0.8 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 180.0,
+   "typ": 240.0,
+   "max": 300.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK1608HM241"
+  },
+  "dcr_mohm": {
+   "max": 350.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK1608HM241"
+  },
+  "rated_current_A": {
+   "max": 0.3,
+   "cond": "DC; temperature of the element rises by at most 20 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK1608HM241; meaning: p. 17 Definition of rated current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 2 Operating Temp."
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 2 Operating Temp."
+  },
+  "srf_MHz": {
+   "typ": 389.0,
+   "cond": "frequency of the largest |Z|, 350 ohm",
+   "src": "sheet",
+   "loc": "p. 11 figure BK1608HM241, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK1608"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK1608"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK1608"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     7.228,
+     26.3
+    ],
+    [
+     10.43,
+     38.7
+    ],
+    [
+     13.81,
+     54.3
+    ],
+    [
+     17.45,
+     73.5
+    ],
+    [
+     25.52,
+     114.0
+    ],
+    [
+     37.39,
+     156.0
+    ],
+    [
+     47.92,
+     181.0
+    ],
+    [
+     57.01,
+     198.0
+    ],
+    [
+     81.1,
+     231.0
+    ],
+    [
+     116.3,
+     263.0
+    ],
+    [
+     160.1,
+     291.0
+    ],
+    [
+     237.4,
+     326.0
+    ],
+    [
+     296.7,
+     344.0
+    ],
+    [
+     340.0,
+     350.0
+    ],
+    [
+     389.3,
+     350.0
+    ],
+    [
+     448.4,
+     343.0
+    ],
+    [
+     533.1,
+     323.0
+    ],
+    [
+     621.5,
+     299.0
+    ],
+    [
+     780.9,
+     260.0
+    ],
+    [
+     897.2,
+     239.0
+    ],
+    [
+     1000.0,
+     227.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 20 ohm not read",
+   "src": "sheet",
+   "loc": "p. 11 figure BK1608HM241, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-5 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     31.3,
+     38.0
+    ],
+    [
+     35.11,
+     56.6
+    ],
+    [
+     40.05,
+     78.7
+    ],
+    [
+     48.11,
+     111.0
+    ],
+    [
+     56.35,
+     137.0
+    ],
+    [
+     66.0,
+     163.0
+    ],
+    [
+     84.92,
+     200.0
+    ],
+    [
+     109.2,
+     235.0
+    ],
+    [
+     158.2,
+     281.0
+    ],
+    [
+     216.2,
+     320.0
+    ],
+    [
+     219.4,
+     318.0
+    ],
+    [
+     256.9,
+     333.0
+    ],
+    [
+     311.2,
+     346.0
+    ],
+    [
+     370.6,
+     349.0
+    ],
+    [
+     434.0,
+     341.0
+    ],
+    [
+     501.9,
+     323.0
+    ],
+    [
+     575.2,
+     297.0
+    ],
+    [
+     655.9,
+     264.0
+    ],
+    [
+     775.7,
+     214.0
+    ],
+    [
+     867.6,
+     179.0
+    ],
+    [
+     979.8,
+     141.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 20 ohm not read",
+   "src": "sheet",
+   "loc": "p. 11 figure BK1608HM241, curve R",
+   "method": "digitized",
+   "uncertainty": "+-5 ohm (1 % of the axis)",
+   "note": "Between 216 MHz and 311 MHz the figure leaves R out, because it lies on the line of |Z|: the points there are those of |Z|."
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     24.77,
+     110.0
+    ],
+    [
+     34.66,
+     135.0
+    ],
+    [
+     46.05,
+     147.0
+    ],
+    [
+     53.72,
+     149.0
+    ],
+    [
+     79.86,
+     143.0
+    ],
+    [
+     128.4,
+     127.0
+    ],
+    [
+     159.2,
+     114.0
+    ],
+    [
+     202.7,
+     91.7
+    ],
+    [
+     234.4,
+     68.9
+    ],
+    [
+     250.5,
+     55.9
+    ],
+    [
+     274.5,
+     33.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 20 ohm not read",
+   "src": "sheet",
+   "loc": "p. 11 figure BK1608HM241, curve X",
+   "method": "digitized",
+   "uncertainty": "+-5 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R. The drawing of X starts at 24.8 MHz, where it leaves the line of |Z|."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The catalogue is of 2009: ask the maker whether the part is still made.",
+  "Generated by partgen_taiyo_bead.py."
+ ]
+}

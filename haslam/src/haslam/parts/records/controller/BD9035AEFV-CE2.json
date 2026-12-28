@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9035AEFV-CE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9035AEFV-CE2: 3.8 to 30 V input (4.5 V to start), automotive buck-boost controller for an external P-channel buck MOSFET, an N-channel boost MOSFET and two diodes with one inductor, 100 to 600 kHz by a resistor, synchronizable, voltage-mode control with external compensation, two-stage current limit, power good, HTSSOP-B24.",
+ "family": "BD9035",
+ "variants": [
+  {
+   "mpn": "BD9035AEFV-CE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9035aefv-c-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "0c95245710784d408b5fdd7884e9316faeec96ae0b555545d7f6ac157e2a502f",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-24 (HTSSOP-B24)",
+  "body_mm": [
+   7.8,
+   5.6,
+   1.0
+  ],
+  "loc": "p. 22: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "GND",
+   "2": "TEST",
+   "3": "VDD",
+   "4": "OUTL",
+   "5": "PGND",
+   "6": "NC",
+   "7": "VL",
+   "8": "NC",
+   "9": "OUTH",
+   "10": "NC",
+   "11": "VCC",
+   "12": "CL",
+   "13": "VCCCL",
+   "14": "EN",
+   "15": "VREG5",
+   "16": "VREG3",
+   "17": "PGOOD",
+   "18": "COMP",
+   "19": "FB",
+   "20": "OVPLVL",
+   "21": "SS",
+   "22": "RT",
+   "23": "SYNC",
+   "24": "CLKOUT",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 31.3,
+   "cond": "4-layer board 70 x 70 mm, 113.6 on one layer",
+   "src": "ds",
+   "loc": "p. 18 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.8,
+   "max": 30.0,
+   "cond": "at least 4.5 V to start",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sync_range_kHz": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 7000.0,
+   "max": 15000.0,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "vcc_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.4,
+   "cond": "VREG5",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_falling_V": {
+   "min": 3.1,
+   "typ": 3.4,
+   "max": 3.7,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.4,
+   "typ": 0.6,
+   "max": 0.8,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_uA": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "Ta -40 to 125 C, VCC 12 V, EN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "min": 326.0,
+   "typ": 350.0,
+   "max": 375.0,
+   "cond": "RT 33 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "gate_pullup_ohm": {
+   "typ": 1.7,
+   "cond": "OUTH, the buck MOSFET, 24 at OUTL",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 3.0,
+   "cond": "OUTH, 22 at OUTL",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "duty_max_pct": {
+   "typ": 92.0,
+   "cond": "boost switch, 600 kHz",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "current_sense_threshold_mV": {
+   "min": 86.0,
+   "typ": 100.0,
+   "max": 114.0,
+   "cond": "first stage, limits the pulses, 200 for the second",
+   "src": "ds",
+   "loc": "p. 8"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f by R_RT from RT to ground, table: 18.7 kohm 600 kHz, 33 kohm 350 kHz, 47 kohm 250 kHz, 120 kohm 100 kHz",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "33 kohm: 326 to 375 kHz (p. 7).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(R_FBA + R_FBB)/R_FBA, R_FBB from the output to FB, R_FBA from FB to ground",
+   "src": "ds",
+   "loc": "p. 16 and p. 12",
+   "check": "computed: 82 and 15.6 kohm: 5.01 V, the 5 V circuit of p. 12."
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP = 100 mV/R_CL, R_CL between VCCCL and CL; the second stage acts at 200 mV",
+   "src": "ds",
+   "loc": "p. 4, p. 8",
+   "check": "computed: 13.33 mohm (p. 12): 7.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: a sense resistor between VCCCL and CL; see equations.current_limit_setting."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The controller has no switch pin."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing on p. 22 shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

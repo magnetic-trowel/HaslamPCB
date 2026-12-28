@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LVC07A",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74LVC07A?(?!\\d|\\w\\w?\\w?[RT])",
+ "summary": "74LVC07A: hex buffer, open drain.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e3af16d58f0e9bc3d0d9e79534290f0d.pdf?productCode=C6051",
+   "revision": "Rev. 9 - 8 February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "7e54baea5ee5b2c403f3ecf0bad1fa3c3f2d706e28f13a7521240ea4e9b92747",
+   "note": "copy of the maker's sheet kept by LCSC under C6051"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Ci, VCC = 0 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

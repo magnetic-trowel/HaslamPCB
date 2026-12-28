@@ -1,0 +1,127 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "13R223C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±10 % unshielded ferrite bobbin core radial leaded inductor (Murata 1300R series), 9.5 × 9.5 × 13.5 mm (height max), DCR 70 mΩ max, rated 2 A (10 % drop or 30 °C rise, whichever comes first); table values only.",
+ "family": "Murata 1300R series, radial lead inductors, ferrite bobbin core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_1300R_PDF_INDUCTOR",
+   "revision": "Murata 1300R series data sheet, KMP_1300RC_C01",
+   "retrieved": "2026-12-25",
+   "sha256": "0b1c852ca4c0770975a35fc2d617c53fd1cb87a3cccdf9c45ce0ca69e976a8cb"
+  }
+ ],
+ "package": {
+  "name": "radial (9.5 mm diameter, 13RxxxC)",
+  "body_mm": [
+   9.5,
+   9.5,
+   13.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 4 Mechanical Dimensions: radial leaded, diameter 9.50 mm max, height 13.5 mm max, lead pitch 5.0 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R223C, Inductance",
+   "cond": "1 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R223C, Inductance, tolerance",
+   "cond": "1 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R223C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R223C, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 70.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R223C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R223C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 90 % of its nominal value or the temperature rises by 30 °C, whichever is sooner, at 25 °C"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 30 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 30 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 1.5, 15, 150, 1500, 15000, 68000 µH only (p. 2)."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet draws the temperature rise against current for 1.5, 15, 150, 1500, 15000, 68000 µH only (p. 3)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives holes, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

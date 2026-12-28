@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGP41",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SGP41(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/media/documents/5FE8673C/61E96F50/Sensirion_Gas_Sensors_Datasheet_SGP41.pdf",
+   "revision": "Version 1.0, December 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "331f35ed1f027a74ec79b302763f7adb920759bc055b3d2ada17822bb0005bec"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD, VDDH",
+   "src": "ds",
+   "loc": "p. 5, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "supply current, VOC and NOx measurement, 3.3 V: typ 3.0 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.0046,
+   "cond": "supply current, conditioning, 3.3 V: max 4.6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring VOC and NOx 3.0 mA typ at 3.3 V; the conditioning of the first 10 s takes 4.2 mA typ, 4.6 mA max.",
+   "used": "measuring at 3.3 V as nominal, conditioning at 3.3 V as the high end."
+  }
+ ]
+}

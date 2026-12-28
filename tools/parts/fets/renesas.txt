@@ -1,0 +1,497 @@
+# defaults
+maker: Renesas
+
+# RJK0651DPB
+file: lcsc/C147993
+polarity: N
+package: RE_LFPAK
+pkg_page: 6
+revision: R07DS0076EJ0200, Rev.2.00, Apr 09, 2013
+family: Renesas RJK series MOSFET (LFPAK)
+curves: {'rds_t_mohm': True, 'temp': '4.5/12.5 10/12.5', 'figures': {'cap': (4, 1, 'Typical Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The sheet draws VDS(on), not RDS(on), against VGS.', 'gate': 'The gate-charge figure on p. 4 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The figure of the reverse drain current on p. 4 draws three gate voltages and names no temperature; it is not read.', 'rds_t': 'The resistance axis of the RDS(on) against temperature figure on p. 4 is marked 0, 10, 15, 20, 25 and 30 at even steps; it is not read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//25|1|continuous
+idm_A|1|//100|1|pulse 10 us, duty cycle 1 %
+is_A|1|//25|1|reverse drain current of the body diode
+ias_A|1|//12.5|1|channel 25 C, RG 50 ohm or more
+eas_J|1|//11.7|0.001|channel 25 C, RG 50 ohm or more
+pd_tc25_W|1|//45|1|TC 25 C
+theta_jc_K_W|1|/2.78/|1|channel to case
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|60//|1|VGS 0 V, ID 10 mA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+vgs_th_V|2|1.2//2.5|1|VDS 10 V, ID 1 mA
+rds_on_mohm|2|/11/14|1|VGS 10 V, ID 12.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/13/18|1|VGS 4.5 V, ID 12.5 A, TJ 25 C
+gfs_S|2|/40/|1|VDS 10 V, ID 12.5 A
+ciss_pF|2|/2030/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/250/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/100/|1|VDS 10 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.7/|1|internal
+qg_nC|2|/15/|1|VDD 25 V, ID 25 A, VGS 4.5 V
+qgs_nC|2|/6.7/|1|VDD 25 V, ID 25 A, VGS 4.5 V
+qgd_nC|2|/3.7/|1|VDD 25 V, ID 25 A, VGS 4.5 V
+td_on_ns|2|/8.4/|1|VDS 30 V, ID 12.5 A, VGS 10 V, RL 2.4 ohm, RG 4.7 ohm
+tr_ns|2|/4.4/|1|VDS 30 V, ID 12.5 A, VGS 10 V, RL 2.4 ohm, RG 4.7 ohm
+td_off_ns|2|/42/|1|VDS 30 V, ID 12.5 A, VGS 10 V, RL 2.4 ohm, RG 4.7 ohm
+tf_ns|2|/6.8/|1|VDS 30 V, ID 12.5 A, VGS 10 V, RL 2.4 ohm, RG 4.7 ohm
+body_diode_vf_V|2|/0.83/1.1|1|IS 25 A, VGS 0 V, TJ 25 C
+trr_ns|2|/32/|1|IF 25 A, VGS 0 V, di/dt 100 A/us
+
+# RJK0305DPB-02
+file: lcsc/C22420044
+polarity: N
+package: RE_LFPAK
+pkg_page: 6
+revision: R07DS1245EJ0901, Rev.9.01, Jan 07, 2015
+family: Renesas RJK series MOSFET (LFPAK)
+curves: {'rds_t_mohm': True, 'temp': '4.5/10 10/10', 'figures': {'rds_t': (4, 0, 'Static Drain to Source on State Resistance vs. Temperature'), 'cap': (4, 1, 'Typical Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The sheet draws VDS(on), not RDS(on), against VGS.', 'gate': 'The gate-charge figure on p. 4 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The figure of the reverse drain current on p. 4 draws three gate voltages and names no temperature; it is not read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|-12//+16|1|TA 25 C
+id_A|1|//30|1|continuous
+idm_A|1|//120|1|pulse 10 us, duty cycle 1 %
+is_A|1|//30|1|reverse drain current of the body diode
+ias_A|1|//10|1|channel 25 C, RG 50 ohm or more
+eas_J|1|//10|0.001|channel 25 C, RG 50 ohm or more
+pd_tc25_W|1|//45|1|TC 25 C
+theta_jc_K_W|1|/2.78/|1|channel to case
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|30//|1|VGS 0 V, ID 10 mA
+igss_nA|2|//0.1|1000|VGS +16 V and -12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+vgs_th_V|2|1.2//2.5|1|VDS 10 V, ID 1 mA
+rds_on_mohm|2|/6.7/8.0|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_4V5_mohm|2|/10/13|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/45/|1|VDS 10 V, ID 15 A
+ciss_pF|2|/1250/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/530/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/70/|1|VDS 10 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.6/|1|internal
+qg_nC|2|/8/|1|VDD 10 V, ID 30 A, VGS 4.5 V
+qgs_nC|2|/3.6/|1|VDD 10 V, ID 30 A, VGS 4.5 V
+qgd_nC|2|/1.5/|1|VDD 10 V, ID 30 A, VGS 4.5 V
+td_on_ns|2|/7.0/|1|VDS 10 V, ID 15 A, VGS 10 V, RL 0.67 ohm, RG 4.7 ohm
+tr_ns|2|/3.0/|1|VDS 10 V, ID 15 A, VGS 10 V, RL 0.67 ohm, RG 4.7 ohm
+td_off_ns|2|/35/|1|VDS 10 V, ID 15 A, VGS 10 V, RL 0.67 ohm, RG 4.7 ohm
+tf_ns|2|/3.0/|1|VDS 10 V, ID 15 A, VGS 10 V, RL 0.67 ohm, RG 4.7 ohm
+body_diode_vf_V|2|/0.85/1.08|1|IS 30 A, VGS 0 V, TJ 25 C
+trr_ns|2|/30/|1|IF 30 A, VGS 0 V, di/dt 100 A/us
+
+# RJK1054DPB
+file: lcsc/C5870336
+polarity: N
+package: RE_LFPAK
+pkg_page: 6
+revision: R07DS0093EJ0300, Rev.3.00, Apr 11, 2013
+family: Renesas RJK series MOSFET (LFPAK)
+curves: {'rds_t_mohm': True, 'temp': '10/10', 'figures': {'rds_t': (4, 0, 'Static Drain to Source on State Resistance vs. Temperature'), 'cap': (4, 1, 'Typical Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The sheet draws VDS(on), not RDS(on), against VGS.', 'gate': 'The gate-charge figure on p. 4 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The figure of the reverse drain current on p. 4 draws three gate voltages and names no temperature; it is not read.'}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//20|1|continuous
+idm_A|1|//80|1|pulse 10 us, duty cycle 1 %
+is_A|1|//20|1|reverse drain current of the body diode
+ias_A|1|//20|1|L 10 uH, channel 25 C, RG 50 ohm or more
+eas_J|1|//4.0|0.001|L 10 uH, channel 25 C, RG 50 ohm or more
+pd_tc25_W|1|//55|1|TC 25 C
+theta_jc_K_W|1|/2.27/|1|channel to case
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|100//|1|VGS 0 V, ID 10 mA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+vgs_th_V|2|2.0//4.0|1|VDS 10 V, ID 1 mA
+rds_on_mohm|2|/17/22|1|VGS 10 V, ID 10 A, TJ 25 C
+gfs_S|2|/32/|1|VDS 10 V, ID 10 A
+ciss_pF|2|/2000/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/350/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.5/|1|internal
+qg_nC|2|/27/|1|VDD 50 V, ID 20 A, VGS 10 V
+qgs_nC|2|/9.0/|1|VDD 50 V, ID 20 A, VGS 10 V
+qgd_nC|2|/4.5/|1|VDD 50 V, ID 20 A, VGS 10 V
+td_on_ns|2|/12/|1|VDS 30 V, ID 10 A, VGS 10 V, RL 3 ohm, RG 4.7 ohm
+tr_ns|2|/3.8/|1|VDS 30 V, ID 10 A, VGS 10 V, RL 3 ohm, RG 4.7 ohm
+td_off_ns|2|/32/|1|VDS 30 V, ID 10 A, VGS 10 V, RL 3 ohm, RG 4.7 ohm
+tf_ns|2|/5.4/|1|VDS 30 V, ID 10 A, VGS 10 V, RL 3 ohm, RG 4.7 ohm
+body_diode_vf_V|2|/0.8/1.1|1|IS 20 A, VGS 0 V, TJ 25 C
+trr_ns|2|/48/|1|IF 20 A, VGS 0 V, di/dt 100 A/us
+
+# RJK0655DPB
+file: lcsc/C6974115
+polarity: N
+package: RE_LFPAK
+pkg_page: 6
+revision: R07DS1053EJ0200, Rev.2.00, Apr 09, 2013
+family: Renesas RJK series MOSFET (LFPAK)
+curves: {'rds_t_mohm': True, 'temp': '10/17.5', 'figures': {'rds_t': (4, 0, 'Static Drain to Source on State Resistance vs. Temperature'), 'cap': (4, 1, 'Typical Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The sheet draws VDS(on), not RDS(on), against VGS.', 'gate': 'The gate-charge figure on p. 4 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The figure of the reverse drain current on p. 4 draws three gate voltages and names no temperature; it is not read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//35|1|continuous
+idm_A|1|//140|1|pulse 10 us, duty cycle 1 %
+is_A|1|//35|1|reverse drain current of the body diode
+ias_A|1|//35|1|L 10 uH, channel 25 C, RG 50 ohm or more
+eas_J|1|//9.2|0.001|L 10 uH, channel 25 C, RG 50 ohm or more
+pd_tc25_W|1|//60|1|TC 25 C
+theta_jc_K_W|1|/2.08/|1|channel to case
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|60//|1|VGS 0 V, ID 10 mA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+vgs_th_V|2|2.0//4.0|1|VDS 10 V, ID 1 mA
+rds_on_mohm|2|/5.3/6.7|1|VGS 10 V, ID 17.5 A, TJ 25 C
+gfs_S|2|/51/|1|VDS 10 V, ID 17.5 A
+ciss_pF|2|/2550/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/580/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/155/|1|VDS 10 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.5/|1|internal
+qg_nC|2|/35/|1|VDD 25 V, ID 35 A, VGS 10 V
+qgs_nC|2|/11/|1|VDD 25 V, ID 35 A, VGS 10 V
+qgd_nC|2|/6.5/|1|VDD 25 V, ID 35 A, VGS 10 V
+td_on_ns|2|/14/|1|VDS 30 V, ID 17.5 A, VGS 10 V, RL 1.7 ohm, RG 4.7 ohm
+tr_ns|2|/7.8/|1|VDS 30 V, ID 17.5 A, VGS 10 V, RL 1.7 ohm, RG 4.7 ohm
+td_off_ns|2|/34/|1|VDS 30 V, ID 17.5 A, VGS 10 V, RL 1.7 ohm, RG 4.7 ohm
+tf_ns|2|/11/|1|VDS 30 V, ID 17.5 A, VGS 10 V, RL 1.7 ohm, RG 4.7 ohm
+body_diode_vf_V|2|/0.8/1.1|1|IS 35 A, VGS 0 V, TJ 25 C
+trr_ns|2|/42/|1|IF 35 A, VGS 0 V, di/dt 100 A/us
+
+# RJK0654DPB
+file: lcsc/C7340337
+polarity: N
+package: RE_LFPAK
+pkg_page: 6
+revision: R07DS1052EJ0200, Rev.2.00, Apr 09, 2013
+family: Renesas RJK series MOSFET (LFPAK)
+curves: {'rds_t_mohm': True, 'temp': '10/15', 'figures': {'rds_t': (4, 0, 'Static Drain to Source on State Resistance vs. Temperature'), 'cap': (4, 1, 'Typical Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The sheet draws VDS(on), not RDS(on), against VGS.', 'gate': 'The gate-charge figure on p. 4 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The figure of the reverse drain current on p. 4 draws three gate voltages and names no temperature; it is not read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//30|1|continuous
+idm_A|1|//120|1|pulse 10 us, duty cycle 1 %
+is_A|1|//30|1|reverse drain current of the body diode
+ias_A|1|//30|1|L 10 uH, channel 25 C, RG 50 ohm or more
+eas_J|1|//6.8|0.001|L 10 uH, channel 25 C, RG 50 ohm or more
+pd_tc25_W|1|//55|1|TC 25 C
+theta_jc_K_W|1|/2.27/|1|channel to case
+tj_abs_max_C|1|//150|1|channel temperature, under "Absolute Maximum Ratings"
+bvdss_V|2|60//|1|VGS 0 V, ID 10 mA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+vgs_th_V|2|2.0//4.0|1|VDS 10 V, ID 1 mA
+rds_on_mohm|2|/6.5/8.3|1|VGS 10 V, ID 15 A, TJ 25 C
+gfs_S|2|/39/|1|VDS 10 V, ID 15 A
+ciss_pF|2|/2000/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/475/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/125/|1|VDS 10 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.5/|1|internal
+qg_nC|2|/27/|1|VDD 25 V, ID 30 A, VGS 10 V
+qgs_nC|2|/9.0/|1|VDD 25 V, ID 30 A, VGS 10 V
+qgd_nC|2|/4.5/|1|VDD 25 V, ID 30 A, VGS 10 V
+td_on_ns|2|/12/|1|VDS 30 V, ID 15 A, VGS 10 V, RL 2 ohm, RG 4.7 ohm
+tr_ns|2|/6.8/|1|VDS 30 V, ID 15 A, VGS 10 V, RL 2 ohm, RG 4.7 ohm
+td_off_ns|2|/32/|1|VDS 30 V, ID 15 A, VGS 10 V, RL 2 ohm, RG 4.7 ohm
+tf_ns|2|/9.2/|1|VDS 30 V, ID 15 A, VGS 10 V, RL 2 ohm, RG 4.7 ohm
+body_diode_vf_V|2|/0.8/1.1|1|IS 30 A, VGS 0 V, TJ 25 C
+trr_ns|2|/40/|1|IF 30 A, VGS 0 V, di/dt 100 A/us
+
+# NP100P04PLG
+file: lcsc/C3291065
+polarity: P
+package: RE_D2PAK
+pkg_page: 7
+revision: R07DS1513EJ0101, Rev.1.01, Jul. 14, 2022
+family: Renesas NP series automotive MOSFET
+curves: {'skip': {'rds_t': 'The figures of the sheet are pictures without lines to read.', 'cap': 'The figures of the sheet are pictures without lines to read.', 'rds_v': 'The figures of the sheet are pictures without lines to read.', 'gate': 'The figures of the sheet are pictures without lines to read.', 'diode': 'The figures of the sheet are pictures without lines to read.'}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//100|1|continuous, TC 25 C
+idm_A|1|//300|1|pulse 10 us, duty cycle 1 %, TC 25 C
+ias_A|1|//74|1|single pulse, start 25 C, L 100 uH, RG 25 ohm
+eas_J|1|//550|0.001|single pulse, start 25 C, L 100 uH, RG 25 ohm
+pd_tc25_W|1|//200|1|TC 25 C
+pd_W|1|//1.8|1|TA 25 C
+theta_jc_K_W|2|/0.75/|1|channel to case, design target
+theta_ja_K_W|2|/83.3/|1|channel to ambient, design target
+tj_abs_max_C|1|//175|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//10|1|VDS 40 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0/1.6/2.5|1|VDS 10 V, ID 1 mA
+gfs_S|2|43/88/|1|VDS 10 V, ID 50 A
+rds_on_mohm|2|/2.8/3.7|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_4V5_mohm|2|/3.4/5.1|1|VGS 4.5 V, ID 50 A, TJ 25 C
+ciss_pF|2|/15100/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2400/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1130/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/320/|1|VDD 32 V, ID 100 A, VGS 10 V
+qgs_nC|2|/37/|1|VDD 32 V, ID 100 A, VGS 10 V
+qgd_nC|2|/85/|1|VDD 32 V, ID 100 A, VGS 10 V
+td_on_ns|2|/38/|1|VDS 20 V, ID 50 A, VGS 10 V, RG 0 ohm
+tr_ns|2|/30/|1|VDS 20 V, ID 50 A, VGS 10 V, RG 0 ohm
+td_off_ns|2|/300/|1|VDS 20 V, ID 50 A, VGS 10 V, RG 0 ohm
+tf_ns|2|/100/|1|VDS 20 V, ID 50 A, VGS 10 V, RG 0 ohm
+body_diode_vf_V|2|/0.91/1.5|1|IS 100 A, VGS 0 V, TJ 25 C
+trr_ns|2|/70/|1|IF 100 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|2|/123/|1|IF 100 A, VGS 0 V, di/dt 100 A/us
+
+# NP50P06SDG
+file: lcsc/C3290852
+polarity: P
+package: RE_DPAK
+pkg_page: 7
+revision: R07DS1511EJ0100, Rev.1.00, Jun. 03, 2022
+family: Renesas NP series automotive MOSFET
+curves: {'skip': {'rds_t': 'The figures of the sheet are pictures without lines to read.', 'cap': 'The figures of the sheet are pictures without lines to read.', 'rds_v': 'The figures of the sheet are pictures without lines to read.', 'gate': 'The figures of the sheet are pictures without lines to read.', 'diode': 'The figures of the sheet are pictures without lines to read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//50|1|continuous, TC 25 C
+idm_A|1|//150|1|pulse 10 us, duty cycle 1 %, TC 25 C
+ias_A|1|//32|1|single pulse, start 25 C, L 100 uH, RG 25 ohm
+eas_J|1|//102|0.001|single pulse, start 25 C, L 100 uH, RG 25 ohm
+pd_tc25_W|1|//84|1|TC 25 C
+pd_W|1|//1.2|1|TA 25 C
+theta_jc_K_W|2|/1.78/|1|channel to case, design target
+theta_ja_K_W|2|/125/|1|channel to ambient, design target
+tj_abs_max_C|1|//175|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//10|1|VDS 60 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0/1.6/2.5|1|VDS = VGS, ID 250 uA
+gfs_S|2|15/33/|1|VDS 10 V, ID 25 A
+rds_on_mohm|2|/13.2/16.5|1|VGS 10 V, ID 25 A, TJ 25 C
+rds_on_4V5_mohm|2|/14.9/23.0|1|VGS 4.5 V, ID 25 A, TJ 25 C
+ciss_pF|2|/5000/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/600/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/300/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/100/|1|VDD 48 V, ID 50 A, VGS 10 V
+qgs_nC|2|/11/|1|VDD 48 V, ID 50 A, VGS 10 V
+qgd_nC|2|/30/|1|VDD 48 V, ID 50 A, VGS 10 V
+td_on_ns|2|/13/|1|VDS 30 V, ID 25 A, VGS 10 V, RG 0 ohm
+tr_ns|2|/13/|1|VDS 30 V, ID 25 A, VGS 10 V, RG 0 ohm
+td_off_ns|2|/405/|1|VDS 30 V, ID 25 A, VGS 10 V, RG 0 ohm
+tf_ns|2|/180/|1|VDS 30 V, ID 25 A, VGS 10 V, RG 0 ohm
+body_diode_vf_V|2|/0.97/1.5|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|2|/50/|1|IF 50 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|2|/72/|1|IF 50 A, VGS 0 V, di/dt 100 A/us
+
+# NP100P06PDG
+file: lcsc/C3281532
+polarity: P
+package: RE_D2PAK
+pkg_page: 7
+revision: R07DS1515EJ0100, Rev.1.00, Jun. 10, 2022
+family: Renesas NP series automotive MOSFET
+curves: {'skip': {'rds_t': 'The figures of the sheet are pictures without lines to read.', 'cap': 'The figures of the sheet are pictures without lines to read.', 'rds_v': 'The figures of the sheet are pictures without lines to read.', 'gate': 'The figures of the sheet are pictures without lines to read.', 'diode': 'The figures of the sheet are pictures without lines to read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//100|1|continuous, TC 25 C
+idm_A|1|//300|1|pulse 10 us, duty cycle 1 %, TC 25 C
+ias_A|1|//64|1|single pulse, start 25 C, L 100 uH, RG 25 ohm
+eas_J|1|//420|0.001|single pulse, start 25 C, L 100 uH, RG 25 ohm
+pd_tc25_W|1|//200|1|TC 25 C
+pd_W|1|//1.8|1|TA 25 C
+theta_jc_K_W|2|/0.75/|1|channel to case, design target
+theta_ja_K_W|2|/83.3/|1|channel to ambient, design target
+tj_abs_max_C|1|//175|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//10|1|VDS 60 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0/1.6/2.5|1|VDS 10 V, ID 1 mA
+gfs_S|2|43/86/|1|VDS 10 V, ID 50 A
+rds_on_mohm|2|/4.4/6.0|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_4V5_mohm|2|/5.0/7.8|1|VGS 4.5 V, ID 50 A, TJ 25 C
+ciss_pF|2|/15000/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1810/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/840/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/300/|1|VDD 48 V, ID 100 A, VGS 10 V
+qgs_nC|2|/35/|1|VDD 48 V, ID 100 A, VGS 10 V
+qgd_nC|2|/85/|1|VDD 48 V, ID 100 A, VGS 10 V
+td_on_ns|2|/28/|1|VDS 30 V, ID 45 A, VGS 10 V, RG 0 ohm
+tr_ns|2|/35/|1|VDS 30 V, ID 45 A, VGS 10 V, RG 0 ohm
+td_off_ns|2|/275/|1|VDS 30 V, ID 45 A, VGS 10 V, RG 0 ohm
+tf_ns|2|/100/|1|VDS 30 V, ID 45 A, VGS 10 V, RG 0 ohm
+body_diode_vf_V|2|/0.92/1.5|1|IS 100 A, VGS 0 V, TJ 25 C
+trr_ns|2|/67/|1|IF 100 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|2|/135/|1|IF 100 A, VGS 0 V, di/dt 100 A/us
+
+# NP75P04YLG
+file: lcsc/C3278120
+polarity: P
+package: RE_HSON
+pkg_page: 6
+revision: R07DS0183EJ0200, Rev.2.00, Mar 16, 2011
+family: Renesas NP series automotive MOSFET
+curves: {'rds_t_mohm': True, 'temp': '5/37.5 10/37.5', 'strokes': 1.0, 'ends': {(5, 430, 150): (('log', 0.1, 100), ('log', 10, 10000))}, 'figures': {'rds_t': (5, 0, 'Drain to Source on-State Resistance vs. Channel Temperature'), 'cap': (5, 1, 'Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 draws three currents over one another and names no temperature; it is not read.', 'gate': 'The gate-charge figure on p. 5 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The body-diode figure on p. 5 draws two gate voltages and names no temperature; it is not read.'}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//75|1|continuous, TC 25 C
+idm_A|1|//225|1|pulse 10 us, duty cycle 1 %, TC 25 C
+ias_A|1|//35|1|single pulse, start 25 C, L 100 uH, RG 25 ohm
+eas_J|1|//123|0.001|single pulse, start 25 C, L 100 uH, RG 25 ohm
+pd_tc25_W|1|//138|1|TC 25 C
+pd_W|1|//1.0|1|TA 25 C, glass epoxy 40 x 40 x 0.8 mm
+theta_jc_K_W|1|/1.09/|1|channel to case
+theta_ja_K_W|1|/150/|1|channel to ambient, glass epoxy 40 x 40 x 0.8 mm
+tj_abs_max_C|1|//175|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+gfs_S|2|31/63/|1|VDS 5 V, ID 37.5 A
+rds_on_mohm|2|/7.7/9.7|1|VGS 10 V, ID 37.5 A, TJ 25 C
+rds_on_5V_mohm|2|/9.3/14|1|VGS 5 V, ID 37.5 A, TJ 25 C
+ciss_pF|2|/3200/4800|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/460/600|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/250/450|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/91/140|1|VDD 32 V, ID 75 A, VGS 10 V
+qgs_nC|2|/14/|1|VDD 32 V, ID 75 A, VGS 10 V
+qgd_nC|2|/26/|1|VDD 32 V, ID 75 A, VGS 10 V
+td_on_ns|2|/12/24|1|VDS 20 V, ID 37.5 A, VGS 10 V, RG 0 ohm
+tr_ns|2|/11/27|1|VDS 20 V, ID 37.5 A, VGS 10 V, RG 0 ohm
+td_off_ns|2|/320/640|1|VDS 20 V, ID 37.5 A, VGS 10 V, RG 0 ohm
+tf_ns|2|/180/440|1|VDS 20 V, ID 37.5 A, VGS 10 V, RG 0 ohm
+body_diode_vf_V|2|/1.02/1.5|1|IS 75 A, VGS 0 V, TJ 25 C
+trr_ns|2|/43/|1|IF 75 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|2|/57/|1|IF 75 A, VGS 0 V, di/dt 100 A/us
+
+# NP20P06YLG
+file: lcsc/C3278119
+polarity: P
+package: RE_HSON
+pkg_page: 6
+revision: R07DS0706EJ0100, Rev.1.00, Apr 17, 2012
+family: Renesas NP series automotive MOSFET
+curves: {'rds_t_mohm': True, 'temp': '4.5/10 5/10 10/10', 'ends': {(5, 420, 150): (('log', 0.1, 100), ('log', 10, 10000))}, 'figures': {'rds_t': (5, 0, 'Drain to Source on-State Resistance vs. Channel Temperature'), 'cap': (5, 1, 'Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 draws three currents over one another and names no temperature; it is not read.', 'gate': 'The gate-charge figure on p. 5 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The body-diode figure on p. 5 draws two gate voltages and names no temperature; it is not read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//20|1|continuous, TC 25 C
+idm_A|1|//60|1|pulse 10 us, duty cycle 1 %, TC 25 C
+ias_A|1|//17|1|single pulse, start 25 C, L 100 uH, RG 25 ohm
+eas_J|1|//29|0.001|single pulse, start 25 C, L 100 uH, RG 25 ohm
+pd_tc25_W|1|//57|1|TC 25 C
+pd_W|1|//1.0|1|TA 25 C, glass epoxy 40 x 40 x 1.6 mm, 4 % copper area (35 um)
+theta_jc_K_W|1|/2.63/|1|channel to case
+theta_ja_K_W|1|/150/|1|channel to ambient, glass epoxy 40 x 40 x 1.6 mm, 4 % copper area (35 um)
+tj_abs_max_C|1|//175|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+gfs_S|2|9/20/|1|VDS 5 V, ID 10 A
+rds_on_mohm|2|/37/47|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_5V_mohm|2|/41/64|1|VGS 5 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|2|/43/70|1|VGS 4.5 V, ID 10 A, TJ 25 C
+ciss_pF|2|/1605/2407|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/150/225|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/96/173|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/34/51|1|VDD 48 V, ID 20 A, VGS 10 V
+qgs_nC|2|/4/|1|VDD 48 V, ID 20 A, VGS 10 V
+qgd_nC|2|/9/|1|VDD 48 V, ID 20 A, VGS 10 V
+td_on_ns|2|/8/16|1|VDS 30 V, ID 10 A, VGS 10 V, RG 0 ohm
+tr_ns|2|/8/20|1|VDS 30 V, ID 10 A, VGS 10 V, RG 0 ohm
+td_off_ns|2|/160/320|1|VDS 30 V, ID 10 A, VGS 10 V, RG 0 ohm
+tf_ns|2|/80/200|1|VDS 30 V, ID 10 A, VGS 10 V, RG 0 ohm
+body_diode_vf_V|2|/0.95/1.5|1|IS 20 A, VGS 0 V, TJ 25 C
+trr_ns|2|/38/|1|IF 20 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|2|/50/|1|IF 20 A, VGS 0 V, di/dt 100 A/us
+
+# NP50N04YUK
+file: lcsc/C3278129
+polarity: N
+package: RE_HSON
+pkg_page: 6
+revision: R07DS1003EJ0200, Rev.2.00, May 24, 2018
+family: Renesas NP series automotive MOSFET
+note_avalanche: The avalanche ratings are repetitive ones: 23 A and 53 mJ, RG 25 ohm, VGS from 20 V to 0 V (p. 1).
+curves: {'rds_t_mohm': True, 'temp': '10/25', 'figures': {'rds_t': (5, 0, 'Drain to Source on-State Resistance vs. Channel Temperature'), 'cap': (5, 1, 'Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 draws three currents over one another and names no temperature; it is not read.', 'gate': 'The gate-charge figure on p. 5 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The body-diode figure on p. 5 draws two gate voltages and names no temperature; it is not read.'}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//20|1|TA 25 C
+id_A|1|//50|1|continuous, TC 25 C
+idm_A|1|//200|1|pulse 10 us, duty cycle 1 %, TC 25 C
+pd_tc25_W|1|//97|1|TC 25 C
+pd_W|1|//1.0|1|TA 25 C, glass epoxy 40 x 40 x 1.6 mm, 4 % copper area (35 um)
+theta_jc_K_W|1|/1.55/|1|channel to case
+theta_ja_K_W|1|/150/|1|channel to ambient, glass epoxy 40 x 40 x 1.6 mm, 4 % copper area (35 um)
+tj_abs_max_C|1|//175|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+gfs_S|2|20/40/|1|VDS 5 V, ID 25 A
+rds_on_mohm|2|/3.8/4.8|1|VGS 10 V, ID 25 A, TJ 25 C
+ciss_pF|2|/2100/3200|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/300/450|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/130/240|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/38/57|1|VDD 32 V, ID 50 A, VGS 10 V
+qgs_nC|2|/10/|1|VDD 32 V, ID 50 A, VGS 10 V
+qgd_nC|2|/10/|1|VDD 32 V, ID 50 A, VGS 10 V
+td_on_ns|2|/18/36|1|VDS 20 V, ID 25 A, VGS 10 V, RG 0 ohm
+tr_ns|2|/11/27|1|VDS 20 V, ID 25 A, VGS 10 V, RG 0 ohm
+td_off_ns|2|/45/90|1|VDS 20 V, ID 25 A, VGS 10 V, RG 0 ohm
+tf_ns|2|/5/12|1|VDS 20 V, ID 25 A, VGS 10 V, RG 0 ohm
+body_diode_vf_V|2|/0.9/1.5|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|2|/35/|1|IF 50 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|2|/35/|1|IF 50 A, VGS 0 V, di/dt 100 A/us
+
+# 2SK2225
+file: lcsc/C37357
+polarity: N
+package: RE_TO3PFM
+pkg_page: 6
+revision: REJ03G1005-0200, Rev.2.00, Sep 07, 2005
+family: Renesas 2SK series high-voltage MOSFET
+ambiguity: document|trr_ns|p. 2 gives trr 1750 ns at IF 20 A, ten times the rated 2 A of the body diode; the figure on p. 4 ends at 5 A|the value and the current as printed
+curves: {'figures': {'cap': (4, 3, 'Typical Capacitance vs. Drain to Source Voltage')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 4 draws two groups of currents at one gate voltage (15 V); it is not read.', 'rds_v': 'The sheet draws VDS(on), not RDS(on), against VGS.', 'gate': 'The gate-charge figure on p. 4 draws VDS and VGS for three supplies over one another; it is not read.', 'diode': 'The figure of the reverse drain current on p. 5 draws several gate voltages and names no temperature; it is not read.'}}
+vds_max_V|2|//1500|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//2|1|continuous
+idm_A|2|//7|1|pulse 10 us, duty cycle 1 %
+is_A|2|//2|1|reverse drain current of the body diode
+pd_tc25_W|2|//50|1|TC 25 C
+tj_abs_max_C|2|//150|1|channel temperature, under "Absolute Maximum Ratings"
+theta_jc_K_W|5|/2.50/|1|channel to case, printed in the figure of the transient thermal impedance
+bvdss_V|2|1500//|1|VGS 0 V, ID 10 mA
+igss_nA|2|//1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//500|1|VDS 1200 V, VGS 0 V
+vgs_th_V|2|2.0//4.0|1|VDS 10 V, ID 1 mA
+rds_on_mohm|2|/9/12|1000|VGS 15 V, ID 1 A, TJ 25 C
+gfs_S|2|0.45/0.75/|1|VDS 20 V, ID 1 A
+ciss_pF|2|/990/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/125/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/60/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/17/|1|ID 1 A, VGS 10 V, RL 30 ohm
+tr_ns|2|/50/|1|ID 1 A, VGS 10 V, RL 30 ohm
+td_off_ns|2|/150/|1|ID 1 A, VGS 10 V, RL 30 ohm
+tf_ns|2|/50/|1|ID 1 A, VGS 10 V, RL 30 ohm
+body_diode_vf_V|2|/0.9/|1|IS 2 A, VGS 0 V, TJ 25 C
+trr_ns|2|/1750/|1|IF 20 A, VGS 0 V, di/dt 100 A/us
+
+# RBA250N10CHPF-4UA02
+file: lcsc/C3281635
+polarity: N
+package: RE_D2PAK7
+pkg_page: 7
+revision: R07DS1488EJ0100, Rev.1.00, Jul. 08, 2020
+family: Renesas RBA series automotive MOSFET
+curves: {'skip': {'rds_t': 'The figures of the sheet are pictures without lines to read.', 'cap': 'The figures of the sheet are pictures without lines to read.', 'rds_v': 'The figures of the sheet are pictures without lines to read.', 'gate': 'The figures of the sheet are pictures without lines to read.', 'diode': 'The figures of the sheet are pictures without lines to read.'}}
+vds_max_V|2|//100|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+id_A|2|//±250|1|continuous, TC 25 C
+idm_A|2|//±500|1|pulse 10 us, duty cycle 1 %
+ias_A|2|//64|1|VGS 20 V to 0 V, RG 25 ohm
+eas_J|2|//409|0.001|L 100 uH, VDD 20 V, VGS 20 V to 0 V, RG 25 ohm
+pd_tc25_W|2|//348|1|TC 25 C
+pd_W|2|//1.8|1|TA 25 C
+theta_jc_K_W|2|/0.43/|1|channel to case
+theta_ja_K_W|2|/83.3/|1|channel to ambient
+tj_abs_max_C|2|//175|1|channel temperature, under "Absolute Maximum Ratings"
+idss_uA|2|//10|1|VDS 100 V, VGS 0 V
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.8/2.8/3.8|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/1.9/2.4|1|VGS 10 V, ID 125 A, TJ 25 C
+ciss_pF|2|/9500/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/460/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/190/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/190/|1|VDD 80 V, ID 250 A, VGS 10 V
+qgs_nC|2|/55/|1|VDD 80 V, ID 250 A, VGS 10 V
+qgd_nC|2|/50/|1|VDD 80 V, ID 250 A, VGS 10 V
+td_on_ns|2|/30/|1|VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm
+tr_ns|2|/30/|1|VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm
+td_off_ns|2|/130/|1|VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm
+tf_ns|2|/15/|1|VDS 50 V, ID 125 A, VGS 10 V, RG 0 ohm
+body_diode_vf_V|2|/0.9/1.5|1|IS 250 A, VGS 0 V, TJ 25 C
+trr_ns|2|/50/|1|IF 250 A, VGS 0 V, di/dt 100 A/us
+qrr_nC|2|/85/|1|IF 250 A, VGS 0 V, di/dt 100 A/us

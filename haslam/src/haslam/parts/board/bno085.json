@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BNO085",
+ "manufacturer": "CEVA",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BNO08[156]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eb665fef77d4043265348aebd6a9e7fb.pdf?productCode=C5189642",
+   "revision": "Revision 1.17",
+   "retrieved": "2026-12-25",
+   "sha256": "34ac0ca1dda8fb0ecf347b35042bb32d22c953b127a0e414852213edc2c502ca"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "computed: VDDIO 3.50 mA + VDD 7.50 mA, 6 and 9-axis fusion, 100 Hz, typical",
+   "src": "ds",
+   "loc": "p. 51, figure 6-17",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00013,
+   "cond": "computed: VDDIO 0.12 mA + VDD 0.01 mA, stability detector, typical",
+   "src": "ds",
+   "loc": "p. 51, figure 6-17",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.01464,
+   "cond": "computed: VDDIO 7.14 mA + VDD 7.50 mA, gyro rotation vector, 1000 Hz, typical",
+   "src": "ds",
+   "loc": "p. 51, figure 6-17",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, VDDIO and VDD; the values are the sum of both, typical, by enabled function and rate: 9-axis fusion 11.0 mA at 100 Hz and 14.4 mA at 400 Hz, gyro rotation vector at 1000 Hz 14.6 mA, calibrated accelerometer at 125 Hz 1.4 mA, stability detector 0.13 mA, the same as idle.",
+   "used": "9-axis fusion at 100 Hz as nominal, the gyro rotation vector at 1000 Hz as the high end, the stability detector as the low end."
+  }
+ ]
+}

@@ -1,0 +1,540 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP708MU330TAG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP708MU330TAG: 1 A low-noise low-dropout regulator with enable and output sense, 3.3 V fixed output, 2.4-5.5 V input, DFN-6 (UDFN6 3 x 3 mm, case 517DD).",
+ "family": "NCP708",
+ "variants": [
+  {
+   "mpn": "NCP708MU330TAG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp708-d.pdf",
+   "revision": "February, 2026 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "a707dac211231f99134743b6af0fa3db3c9510790020de536be50ed6fa6ee540"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.25,
+   "typ": 3.3,
+   "max": 3.35,
+   "cond": "VIN from VOUT + 0.3 V to 5.25 V, 0 to 1 A, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.212,
+   "cond": "VIN 3.6 to 5.25 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/ mV; times 1/(5.25-3.6)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 2.0,
+   "cond": "0 to 1 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 180.0,
+   "max": 230.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at 0 V, VIN 2 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 100.0,
+   "cond": "rms, 200 Hz to 100 kHz, VIN 3.6 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 1.2,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "3 x 3 mm package; the sheet calls it WDFN6",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 4.7,
+   "cond": "ceramic; output to ground",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 220.0,
+   "max": 330.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN 3.8 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001171,
+     0.1611
+    ],
+    [
+     0.002219,
+     0.4138
+    ],
+    [
+     0.003289,
+     0.667
+    ],
+    [
+     0.006604,
+     1.428
+    ],
+    [
+     0.02268,
+     5.042
+    ],
+    [
+     0.03651,
+     8.066
+    ],
+    [
+     0.05005,
+     11.17
+    ],
+    [
+     0.07068,
+     16.36
+    ],
+    [
+     0.09127,
+     21.37
+    ],
+    [
+     0.1513,
+     35.04
+    ],
+    [
+     0.4064,
+     91.52
+    ],
+    [
+     1.0,
+     229.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 6 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     166.6
+    ],
+    [
+     0.001047,
+     174.0
+    ],
+    [
+     0.001865,
+     176.2
+    ],
+    [
+     0.003965,
+     178.1
+    ],
+    [
+     0.006425,
+     179.2
+    ],
+    [
+     0.01616,
+     180.7
+    ],
+    [
+     0.04509,
+     181.6
+    ],
+    [
+     0.2001,
+     182.8
+    ],
+    [
+     1.0,
+     184.8
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 7 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     77.0
+    ],
+    [
+     20.0,
+     78.5
+    ],
+    [
+     40.0,
+     79.0
+    ],
+    [
+     60.0,
+     77.5
+    ],
+    [
+     150.0,
+     78.0
+    ],
+    [
+     267.8,
+     75.05
+    ],
+    [
+     400.0,
+     73.0
+    ],
+    [
+     501.1,
+     71.33
+    ],
+    [
+     774.6,
+     67.5
+    ],
+    [
+     1000.0,
+     65.0
+    ],
+    [
+     1354.0,
+     62.81
+    ],
+    [
+     1756.0,
+     60.94
+    ],
+    [
+     2515.0,
+     58.25
+    ],
+    [
+     3311.0,
+     56.15
+    ],
+    [
+     5221.0,
+     52.69
+    ],
+    [
+     7711.0,
+     49.88
+    ],
+    [
+     10460.0,
+     47.69
+    ],
+    [
+     14300.0,
+     45.55
+    ],
+    [
+     18700.0,
+     43.71
+    ],
+    [
+     23390.0,
+     42.18
+    ],
+    [
+     29250.0,
+     40.65
+    ],
+    [
+     43840.0,
+     37.85
+    ],
+    [
+     57710.0,
+     35.9
+    ],
+    [
+     75970.0,
+     33.95
+    ],
+    [
+     100000.0,
+     32.0
+    ],
+    [
+     123100.0,
+     29.9
+    ],
+    [
+     141400.0,
+     28.5
+    ],
+    [
+     168200.0,
+     26.75
+    ],
+    [
+     200000.0,
+     25.0
+    ],
+    [
+     230800.0,
+     23.57
+    ],
+    [
+     266300.0,
+     22.14
+    ],
+    [
+     330000.0,
+     20.0
+    ],
+    [
+     347900.0,
+     24.15
+    ],
+    [
+     370000.0,
+     29.0
+    ],
+    [
+     401900.0,
+     25.15
+    ],
+    [
+     430000.0,
+     22.0
+    ],
+    [
+     500000.0,
+     19.5
+    ],
+    [
+     582200.0,
+     22.68
+    ],
+    [
+     689400.0,
+     26.22
+    ],
+    [
+     830300.0,
+     30.11
+    ],
+    [
+     1000000.0,
+     34.0
+    ]
+   ],
+   "cond": "VIN 3.8 V, 30 mA, 4.7 uF",
+   "src": "ds",
+   "loc": "p. 6 Figure 15 power supply rejection ratio",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "DFN-6 (UDFN6 3 x 3 mm, case 517DD)",
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "NC",
+   "4": "OUT",
+   "5": "SNS",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 10 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    0.6,
+    0.45
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    0.6,
+    0.45
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    0.6,
+    0.45
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    0.6,
+    0.45
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    0.6,
+    0.45
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    0.6,
+    0.45
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.8,
+    2.6
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   3.0,
+   0.55
+  ],
+  "note": "the exposed pad is connected to GND inside; the sheet allows it open on the board (p. 2)"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no limit is stated; a large ESR of a tantalum capacitor may cause oscillation (p. 8)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency"
+   ],
+   "says": "The table on p. 4 gives 70 dB at 1 kHz and 100 mA, Figure 15 on p. 6 shows about 65 dB at 30 mA.",
+   "used": "psrr_dB holds the table; the curve holds the figure"
+  }
+ ]
+}

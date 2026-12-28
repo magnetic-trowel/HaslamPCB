@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX585-B24",
+ "manufacturer": "Nexperia",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX585-B24: 24 V, 23.52 to 24.48 V, 300 mW Zener diode, SOD-523, at most 70 ohm at 5 mA.",
+ "family": "Nexperia BZX585 series, voltage regulator diodes, planar, 300 mW",
+ "variants": [
+  {
+   "mpn": "BZX585-B24",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/14f361462d28dd8161b8ec04bb35ef76.pdf?productCode=C426826",
+   "revision": "BZX585_SER Rev. 6, 4 December 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "ce6f045443a822c0b15afc35c1ce4f568497f1efb57226cabeb1590fc01ad7c3",
+   "note": "copy of the maker's sheet kept by LCSC under C426826"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 23.52,
+   "typ": 24.0,
+   "max": 24.48,
+   "cond": "5 mA, 25 C, tolerance sub-row of the type",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zz_ohm": {
+   "typ": 25.0,
+   "max": 70.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "typ": 60.0,
+   "max": 250.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.05,
+   "cond": "VR 16.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 16.8,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": 18.4,
+   "typ": 20.4,
+   "max": 22.0,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, pulse test tp up to 300 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 55.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "Tamb 25 C, FR4 board, 35 mm2 copper at the cathode tab",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 350.0,
+   "cond": "in free air, FR4 board, 35 mm2 copper at the cathode tab",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "izsm_A": {
+   "max": 1.25,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C before the surge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tamb 25 C before the surge (PZSM)",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "max": 65.0,
+   "cond": "junction to the solder point of the cathode tab",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vf_100mA_V": {
+   "max": 1.1,
+   "cond": "100 mA, 25 C, pulse test tp up to 300 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "package": {
+  "name": "SOD-523 (SC-79, Nexperia SOD523)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.65
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.5,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 9 Fig. 11 outline: body 1.15-1.25 x 0.75-0.85 x 0.58-0.65 mm, middles, height the maximum. p. 10 Fig. 12 reflow footprint: solder lands 0.5 x 0.6 mm, centres 1.4 mm apart"
+ },
+ "gaps": [
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives the resistance at two test currents only and no figure over current"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet draws no breakdown curve"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives capacitance at VR 0 V only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's product pages and its folder of SPICE models refuse automated requests (403)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives only the absolute maximum, tj_abs_max_C."
+  }
+ ]
+}

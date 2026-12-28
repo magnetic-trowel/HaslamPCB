@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FM25CL64B",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "FM25CL64B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dc6c1cf04e7c4f23ac673c6696435ee2.pdf?productCode=C9830",
+   "revision": "Rev. *I, April 20 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "7c6df2f70b3e907d950e3772d2345c1f5ae483bc10f533793de6420ab5933b2e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.003,
+   "cond": "IDD, SCK toggling at 20 MHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 11, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 3 mA at 20 MHz, 0.2 mA at 1 MHz; the current grows with the clock; the output load is not in it.",
+   "used": "20 MHz as nominal and maximum."
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "60B473C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±15 % ferrite core surface mount power inductor (Murata 6000B series), 27 × 23.5 × 20 mm (height max), DCR 13 mΩ max, rated 10.5 A (25 % drop or 40 °C rise, whichever comes first); heating curve from the sheet.",
+ "family": "Murata 6000B series, high current surface mount power inductors",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_6000B_PDF_INDUCTOR",
+   "revision": "Murata 6000B series data sheet, KMP_6000B_B01",
+   "retrieved": "2026-12-25",
+   "sha256": "9266b3e5231962b74e932fd65e6c72ea1dfa745a15a573e318d2079937913298"
+  }
+ ],
+ "package": {
+  "name": "27x23.5 (20 mm high, 60BxxxC)",
+  "body_mm": [
+   27.0,
+   23.5,
+   20.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -10.4,
+    0,
+    3.0,
+    14.0
+   ],
+   [
+    2,
+    10.4,
+    0,
+    3.0,
+    14.0
+   ]
+  ],
+  "loc": "p. 1 Mechanical Dimensions: 27.0 mm max long, 23.5 mm max over the terminals, height 20.0 mm max (body_mm: all maximum) and Recommended Pad Layout (pad centres 20.8, pads 3 × 14 mm); land pattern: two 3 × 14 mm pads, 23.8 mm overall, 17.8 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B473C, Inductance",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B473C, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B473C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B473C, test condition of the inductance",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 13.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B473C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 10.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B473C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 75 % of its nominal value or the temperature rises by 40 °C, whichever is sooner, at 25 °C"
+  },
+  "srf_MHz": {
+   "typ": 7.45,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B473C, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.693,
+     1.87
+    ],
+    [
+     4.127,
+     3.92
+    ],
+    [
+     4.776,
+     5.37
+    ],
+    [
+     5.423,
+     7.26
+    ],
+    [
+     6.507,
+     10.7
+    ],
+    [
+     7.811,
+     15.2
+    ],
+    [
+     8.26,
+     17.0
+    ],
+    [
+     8.596,
+     18.7
+    ],
+    [
+     8.935,
+     20.9
+    ],
+    [
+     10.0,
+     28.3
+    ],
+    [
+     11.26,
+     34.9
+    ],
+    [
+     11.75,
+     37.7
+    ],
+    [
+     12.27,
+     41.3
+    ],
+    [
+     13.0,
+     47.2
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Temperature vs current, the curve labelled 47 µH",
+   "method": "digitized",
+   "uncertainty": "±0.3 °C and ±0.084 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 13 A, 47.2 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against frequency and temperature against current (p. 2), not L against current."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82792C0475N365",
+ "manufacturer": "TDK",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, ring core, ferrite, for data and signal lines (B82792C0), turns 1:1, 4700 µH, 400 mohm each winding, 0.6 A, 750 V between windings.",
+ "family": "TDK B82792C0, ring core, ferrite, for data and signal lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82792c0.pdf",
+   "revision": "April 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "db02c7b2082dde6b02501a80712e54cf15cac2648cccb11649e42a6ddfd795a3"
+  }
+ ],
+ "package": {
+  "name": "SMD-8 (11.5 x 10.5 mm, B82792C0)",
+  "body_mm": [
+   11.5,
+   10.5,
+   7.3
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -6,
+    -3.75,
+    3.0,
+    1.6
+   ],
+   [
+    "2",
+    -6,
+    -1.25,
+    3.0,
+    1.6
+   ],
+   [
+    "3",
+    -6,
+    1.25,
+    3.0,
+    1.6
+   ],
+   [
+    "4",
+    -6,
+    3.75,
+    3.0,
+    1.6
+   ],
+   [
+    "8",
+    6,
+    -3.75,
+    3.0,
+    1.6
+   ],
+   [
+    "7",
+    6,
+    -1.25,
+    3.0,
+    1.6
+   ],
+   [
+    "6",
+    6,
+    1.25,
+    3.0,
+    1.6
+   ],
+   [
+    "5",
+    6,
+    3.75,
+    3.0,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "not connected in the drawing",
+   "3": "not connected in the drawing",
+   "4": "n2 start",
+   "5": "n2 end",
+   "6": "not connected in the drawing",
+   "7": "not connected in the drawing",
+   "8": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawing: body 11.5 x 10.5 x 7.3 mm max, 14 mm over the leads, pins numbered in the view from below; layout: pads 1.6 mm high, 15 mm over all, 9 mm between the columns, pitch 2.5 mm"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "8",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "5",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 3 pin configuration: 1 to 8 and 4 to 5; no dots are drawn, the two run side by side for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "typ": 400.0,
+   "cond": "each winding, 20 C",
+   "src": "ds",
+   "loc": "p. 4 table, row B82792C0475N365"
+  },
+  "rated_current_A": {
+   "max": 0.6,
+   "cond": "50 Hz, at 60 C ambient",
+   "src": "ds",
+   "loc": "p. 4 table, row B82792C0475N365"
+  },
+  "rated_V": {
+   "max": 80.0,
+   "cond": "Vdc; 42 Vac at 50/60 Hz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.75,
+   "cond": "Vdc, 2 s, test voltage",
+   "src": "ds",
+   "loc": "p. 4 table, row B82792C0475N365"
+  },
+  "leakage_inductance_uH": {
+   "typ": 0.24,
+   "cond": "stray inductance, 10 kHz, 50 mV, 20 C",
+   "src": "ds",
+   "loc": "p. 4 table, row B82792C0475N365"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "upper temperature of the climatic category 40/125/56",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 4700.0,
+   "cond": "each winding, 10 kHz, 50 mV, 20 C",
+   "src": "ds",
+   "loc": "p. 4 table, row B82792C0475N365"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 50,
+   "cond": "each winding, 10 kHz, 50 mV, 20 C",
+   "src": "ds",
+   "loc": "p. 4 table, row B82792C0475N365"
+  }
+ },
+ "notes": [
+  "With the rated current as DC bias the inductance falls by less than 10 % at 20 C (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The sheet draws the insertion loss in 50 ohm, not the impedance."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The sheet draws the insertion loss in 50 ohm, not the impedance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

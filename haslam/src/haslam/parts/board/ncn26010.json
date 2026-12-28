@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCN26010",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "NCN26010(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncn26010-d.pdf",
+   "revision": "Rev. 3, September 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "ad6405d549676760b00470be05f5d9051462363c8840c55886b80fb74f519364"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0455,
+   "cond": "computed: PACTIVE typ 150 mW / 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0167,
+   "cond": "computed: PIDLE typ 55 mW / 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0652,
+   "cond": "computed: PACTIVE max 215 mW / 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Printed as power at 3.3 V: sending and receiving 150 mW typ, 215 mW max, idle 55 mW typ.",
+   "used": "sending and receiving as nominal and maximum, idle as the low end, each divided by 3.3 V."
+  }
+ ]
+}

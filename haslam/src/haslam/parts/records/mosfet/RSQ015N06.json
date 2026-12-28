@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RSQ015N06",
+ "manufacturer": "ROHM",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "60 V N-channel MOSFET in SOT-457T; 210 / 290 mohm typ/max at VGS 10 V, Qg 2 nC at 5 V, VGS max 20 V, 1.5 A continuous.",
+ "family": "ROHM RSQ series small signal MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/transistor/mosfet/rsq015n06tr-e.pdf",
+   "revision": "20190527 - Rev.004",
+   "retrieved": "2026-12-25",
+   "sha256": "00793b987f0a1c45c33775d671df4243385d541b7b6bb71d864ad5f3b3c22883"
+  }
+ ],
+ "package": {
+  "name": "SOT-457T (SC-95, TSMT6, ROHM)",
+  "body_mm": [
+   2.9,
+   1.65,
+   1.0
+  ],
+  "pins": {
+   "1": "D",
+   "2": "D",
+   "3": "G",
+   "4": "S",
+   "5": "D",
+   "6": "D"
+  },
+  "loc": "p. 11 outline TSMT6: D 2.80-3.00, E 1.50-1.80 mm, height is the 1.00 maximum; leads 0.95 apart",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 1.5,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 6.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 1.25,
+   "cond": "TA 25 C, mounted on a ceramic board (30x30x0.8mm)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 100.0,
+   "cond": "junction to ambient, mounted on a ceramic board (30x30x0.8mm)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_board_K_W": {
+   "max": 132.0,
+   "cond": "junction to ambient, mounted on a FR4 (25x25x0.8mm)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "cond": "VGS 0 V, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "max": 2.5,
+   "cond": "VDS 10 V, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 10000.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 60 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 210.0,
+   "max": 290.0,
+   "cond": "VGS 10 V, ID 1.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 240.0,
+   "max": 330.0,
+   "cond": "VGS 4.5 V, ID 1.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V_mohm": {
+   "typ": 255.0,
+   "max": 350.0,
+   "cond": "VGS 4 V, ID 1.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 1.0,
+   "cond": "VDS 10 V, ID 1.5 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 1.5 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 110.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 28.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 12.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 2.0,
+   "cond": "VDS 30 V, ID 1.5 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 0.8,
+   "cond": "VDS 30 V, ID 1.5 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.5,
+   "cond": "VDS 30 V, ID 1.5 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 6.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 0.7 A, RL 42.8 ohm, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 9.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 0.7 A, RL 42.8 ohm, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 15.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 0.7 A, RL 42.8 ohm, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 10.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 0.7 A, RL 42.8 ohm, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 10.0,
+   "cond": "f 1 MHz, open drain",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 1.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws the terminal position areas only and says that they are not a pattern of soldering pads."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

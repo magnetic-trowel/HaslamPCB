@@ -1,0 +1,220 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SK932-24-TB-E",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SK932-24-TB-E: low noise N-channel RF JFET, 15 V, 50 mS, SC-59 (CP3, onsemi CASE 318BJ).",
+ "family": "onsemi 2SK932, low noise N-channel RF JFET",
+ "variants": [
+  {
+   "mpn": "2SK932-23-TB-E",
+   "note": "own record"
+  },
+  {
+   "mpn": "2SK932-24-TB-E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/2sk932-d.pdf",
+   "revision": "December, 2022 − Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "1fcf4382e595ffa9656c856f02803f46aed681899cfca3443e1436c75963185b"
+  }
+ ],
+ "package": {
+  "name": "SC-59 (CP3, onsemi CASE 318BJ)",
+  "body_mm": [
+   2.9,
+   1.5,
+   1.35
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.2,
+    0.8,
+    1.0
+   ],
+   [
+    2,
+    0.95,
+    1.2,
+    0.8,
+    1.0
+   ],
+   [
+    3,
+    0,
+    -1.2,
+    0.8,
+    1.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 5 case outline 318BJ \"Recommended soldering footprint\": pads 0.80 x 1.00 mm, pitch 0.95, 3.40 mm over the pad rows. Body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 15.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.2,
+   "typ": 0.6,
+   "max": 1.4,
+   "cond": "VDS 5 V, ID 100 µA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 14.5,
+   "max": 24.0,
+   "cond": "VDS 5 V, rank 24",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 10 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.025,
+   "typ": 0.05,
+   "cond": "VDS 5 V, VGS 0, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 10.0,
+   "cond": "VDS 5 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 3.0,
+   "cond": "VDS 5 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "id_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vgs": {
+   "x": "vgs_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     14.87
+    ],
+    [
+     0.03836,
+     12.91
+    ],
+    [
+     0.08894,
+     10.89
+    ],
+    [
+     0.1504,
+     8.868
+    ],
+    [
+     0.2215,
+     6.874
+    ],
+    [
+     0.3011,
+     4.949
+    ],
+    [
+     0.3878,
+     3.135
+    ],
+    [
+     0.4805,
+     1.473
+    ],
+    [
+     0.578,
+     0.0
+    ]
+   ],
+   "cond": "VDS 5 V, a part with IDSS 15 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives a noise figure in dB, no voltage density."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance to ambient."
+  },
+  {
+   "key": "id_vs_vds",
+   "reason": "The curves are of a part with an IDSS below 14 mA, under this rank."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

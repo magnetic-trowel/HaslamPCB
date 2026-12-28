@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90LV031A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90LV031A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90lv031a.pdf",
+   "revision": "SNLS020D, July 1999, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "39a4fb39e1635046c7b78773924d1704a567f66929a07322009219a8aa77a7df"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.023,
+   "max": 0.03,
+   "cond": "ICCL, all channels RL = 100 ohm: typ 23 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "max": 0.008,
+   "cond": "ICC, no load, drivers enabled: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICCL, all channels RL = 100 ohm: max 30 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Four drivers into 100 ohm each 23 mA typ, 30 mA max; without load 5 mA typ, disabled 2.6 mA typ.",
+   "used": "all drivers loaded as nominal and maximum, no load as the low end."
+  }
+ ]
+}

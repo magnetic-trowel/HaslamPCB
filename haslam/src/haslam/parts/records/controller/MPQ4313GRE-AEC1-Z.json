@@ -1,0 +1,324 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPQ4313GRE-AEC1-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MPQ4313GRE-AEC1-Z: 3.3 to 45 V input, 3 A synchronous buck, 48/20 mohm switches, 350 to 1000 kHz by a resistor or an external clock, spread spectrum, current-mode control with internal compensation, 18 uA sleep current, low-dropout mode, clock output, power good, AEC-Q100, QFN-20 4 x 4 mm.",
+ "family": "MPQ4312 to MPQ4317 (2 to 7 A, same package)",
+ "variants": [
+  {
+   "mpn": "MPQ4313GRE-AEC1-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/8995/A700000013718866.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "b5129a1dfecfa930e14009c6a02beaae3c0d9b41c010837390e08a62a805b9d4",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-20 4 x 4 mm, wettable flanks",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 35: nominal body, greatest height; pins from p. 2. The drawing also gives a land pattern",
+  "pins": {
+   "1": "MODE",
+   "2": "SYNCIN",
+   "3": "VIN",
+   "4": "PGND",
+   "5": "PGND",
+   "6": "BST",
+   "7": "SW",
+   "8": "SW",
+   "9": "EN",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "VIN",
+   "13": "SYNCO",
+   "14": "PG",
+   "15": "NC",
+   "16": "VCC",
+   "17": "AGND",
+   "18": "FB",
+   "19": "SS",
+   "20": "FREQ"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.0,
+   "cond": "4-layer board (JESD51-7), 23 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 9.0,
+   "cond": "4-layer board (JESD51-7), 2.5 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.3,
+   "max": 45.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.815,
+   "cond": "highest: 0.95 times VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.2,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 2.5,
+   "typ": 2.7,
+   "max": 2.9,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.28,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_V": {
+   "min": 4.6,
+   "typ": 4.9,
+   "max": 5.2,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 26.0,
+   "cond": "VFB 0.85 V, no load, sleep mode",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 1.7,
+   "max": 2.5,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.799,
+   "typ": 0.815,
+   "max": 0.831,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 470.0,
+   "max": 520.0,
+   "cond": "RFREQ 62 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "off_time_min_ns": {
+   "typ": 80.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sync_range_kHz": {
+   "min": 350.0,
+   "max": 1000.0,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 4.4,
+   "typ": 5.5,
+   "max": 7.2,
+   "cond": "upper switch, 30 % duty",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 3.2,
+   "typ": 4.0,
+   "max": 4.8,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_negative_A": {
+   "min": 2.0,
+   "typ": 4.5,
+   "max": 7.0,
+   "cond": "lower switch, forced continuous mode",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 48.0,
+   "max": 80.0,
+   "cond": "VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_uA": {
+   "min": 4.0,
+   "typ": 6.0,
+   "max": 8.5,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_rising_V": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_falling_V": {
+   "min": 0.65,
+   "typ": 0.85,
+   "max": 1.05,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_range_kHz": {
+   "min": 350.0,
+   "max": 1000.0,
+   "cond": "VIN 12 V, VEN 2 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by R_FREQ from FREQ to ground: 86.6 kohm 350 kHz, 62 kohm 470 kHz, 41.2 kohm 700 kHz, 26.1 kohm 1000 kHz",
+   "src": "ds",
+   "loc": "p. 27 table 1",
+   "check": "p. 6 has the same 62 kohm for 470 kHz; the curve of p. 13 gives the values between.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.815 V*(1 + R1/R2), table 2: 3.3 V",
+   "src": "ds",
+   "loc": "p. 30",
+   "check": "computed: R1 100 kohm, R2 32.4 kohm: 3.33 V"
+  },
+  "soft_start": {
+   "expr": "C_SS[nF] = 6.25*t_SS[ms] as printed, from C_SS = t_SS*I_SS/V_REF",
+   "src": "ds",
+   "loc": "p. 28 eq. 1",
+   "check": "computed: 6 uA and 0.815 V give 7.36 nF for 1 ms, not the printed 6.25"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 35); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

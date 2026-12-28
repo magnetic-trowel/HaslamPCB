@@ -45,8 +45,8 @@
  "package": {
   "name": "DIP-4 (CASE 646CA)",
   "body_mm": [
-   4.6,
    6.5,
+   4.6,
    4.6
   ],
   "pins": {
@@ -122,7 +122,7 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55.0,
    "max": 125.0,
    "cond": "absolute maximum",
@@ -131,7 +131,7 @@
   },
   "theta_jc_K_W": {
    "typ": 210.0,
-   "cond": "",
+   "cond": "junction to case, face not stated",
    "src": "ds",
    "loc": "p. 2 thermal characteristics"
   },
@@ -359,6 +359,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

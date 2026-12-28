@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH32H415/H416/H417",
+ "manufacturer": "WCH (Nanjing Qinheng Microelectronics)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "CH32H41[567]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ba034f06ac3e827f79aaba4a30771da1.pdf",
+   "revision": "V1.9",
+   "retrieved": "2026-12-25",
+   "sha256": "cae034c1aa4baf074e299d2f9f730c8d7ef5229aca538b5eeb72e1c597d11361"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1155,
+   "cond": "both cores running from SRAM, 400 MHz and 100 MHz, internal oscillator, all peripherals enabled: typ 115.5 mA",
+   "src": "ds",
+   "loc": "p. 85, run mode, table 3-6-3 of the Chinese edition"
+  },
+  "supply_min_A": {
+   "typ": 0.0736,
+   "cond": "the large core alone running from SRAM, 400 MHz and 100 MHz, internal oscillator, all peripherals disabled: typ 73.6 mA",
+   "src": "ds",
+   "loc": "p. 85, run mode, table 3-6-1 of the Chinese edition"
+  },
+  "supply_max_A": {
+   "typ": 0.1434,
+   "cond": "both cores running from SRAM, 480 MHz and 120 MHz, internal oscillator, all peripherals enabled: typ 143.4 mA",
+   "src": "ds",
+   "loc": "p. 85, run mode, table 3-6-3 of the Chinese edition"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "One core with the peripherals off as the low end, both cores with them on at 400 MHz as the nominal value, at 480 MHz as the high end."
+  }
+ ]
+}

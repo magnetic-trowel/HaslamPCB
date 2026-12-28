@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2518FD",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "MCP2518FD(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2b67fa02d952dc5dfa174e9b6c0336f3.pdf",
+   "revision": "DS20006027B",
+   "retrieved": "2026-12-24",
+   "sha256": "0041b5bddb2a341794958f7a3195b931b349eb863f685935bb80aee377661ff5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD voltage range",
+   "src": "ds",
+   "loc": "p. 78, Table 7-2"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "IDD supply current, 40 MHz SYSCLK, 20 MHz SPI activity: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 78, Table 7-2"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "IDD supply current, 40 MHz SYSCLK: max 20 mA",
+   "src": "ds",
+   "loc": "p. 78, Table 7-2"
+  }
+ }
+}

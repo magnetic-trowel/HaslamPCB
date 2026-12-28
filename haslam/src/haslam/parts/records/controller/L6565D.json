@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6565D",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L6565D: quasi-resonant flyback controller for an external MOSFET, peak current mode, error amplifier with 2.5 V reference, line voltage feed-forward, hiccup over-current protection, frequency foldback, SOIC-8.",
+ "family": "L6565",
+ "variants": [
+  {
+   "mpn": "L6565D",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ccba5fba7f4845e19be51defdaba3fcc.pdf?productCode=C9381",
+   "revision": "January 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "82463efb68b50ab1d8237ca3eda75b36580750fc3bb2c54166b7de36ac4a19fd",
+   "note": "copy of the maker's sheet kept by LCSC under C9381"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "INV",
+   "2": "COMP",
+   "3": "VFF",
+   "4": "CS",
+   "5": "ZCD",
+   "6": "GND",
+   "7": "GD",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 16"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.3,
+   "max": 18.0,
+   "cond": "operating range after turn-on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.465,
+   "typ": 2.5,
+   "max": 2.535,
+   "cond": "Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2300.0,
+   "max": 3500.0,
+   "cond": "after turn-on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature; VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "SO8 package",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 12.5,
+   "typ": 13.5,
+   "max": 14.5,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.7,
+   "typ": 9.5,
+   "max": 10.3,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 3.65,
+   "typ": 4.0,
+   "max": 4.3,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 18.0,
+   "typ": 20.0,
+   "max": 22.0,
+   "cond": "25 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 45.0,
+   "max": 70.0,
+   "cond": "VCC 12 V, before turn-on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.5,
+   "max": 5.0,
+   "cond": "70 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1280.0,
+   "typ": 1400.0,
+   "max": 1500.0,
+   "cond": "COMP at its upper clamp, VFF 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1850.0,
+   "typ": 2000.0,
+   "max": 2200.0,
+   "cond": "hiccup",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "max": 450.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zcd_trip_V": {
+   "typ": 1.6,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zcd_blanking_us": {
+   "typ": 3.5,
+   "cond": "COMP 3.2 V or more",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 250.0,
+   "typ": 400.0,
+   "max": 550.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 40.0,
+   "max": 100.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 40.0,
+   "max": 100.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: quasi-resonant, the switch turns on in a valley of its voltage, so the clock follows the load and the input",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "No setting pin; the turn-on is held off for at least 3.5 us after the turn-off.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "With primary regulation V_AUX = 2.5 V*(1 + R1/R2), R1 from the auxiliary supply to INV, R2 from there to GND; else an optocoupler at COMP",
+   "src": "ds",
+   "loc": "p. 2 pins INV and COMP",
+   "method": "text",
+   "check": "computed: 47 kohm, 10 kohm: 14.25 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.4 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.8 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load and the input: the switch turns on in a valley of its voltage."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the delay of the current sense comparator (sense_delay_ns)."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Self-limited by the zener diode at the supply pin (vcc_zener_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.4 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

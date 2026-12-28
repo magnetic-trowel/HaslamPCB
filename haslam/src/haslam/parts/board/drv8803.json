@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8803",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8803",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8803.pdf",
+   "revision": "SLVSAW5D, July 2011, revised December 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "64a6b07bec43cee9795521d508864dd79c243d187547b8aad914e5f232aba484"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8.2,
+   "max": 60,
+   "cond": "VM recommended (abs max 65 V)",
+   "src": "ds",
+   "loc": "p. 6, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0016,
+   "cond": "VM operating supply current, VM = 24 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0021,
+   "cond": "VM operating supply current, VM = 24 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "continuous output current, single channel on, HTSSOP package, TA = 25 C; 1 A with four channels on; SOIC 1.5 A and 0.8 A",
+   "src": "ds",
+   "loc": "p. 1, DRV8803"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500,
+   "cond": "FET on resistance, VM = 24 V, IO = 700 mA, TJ = 25 C (four low-side switches, no high side), HTSSOP and SOIC; 0.4 ohm in SOT-23-THN",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 65,
+   "cond": "VM supply pin absolute maximum",
+   "src": "ds",
+   "loc": "p. 6, 6.1 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 6, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 67.7,
+   "cond": "DW (SOIC), 20 pins; PWP (HTSSOP), 16 pins: 39.6",
+   "src": "ds",
+   "loc": "p. 6, 6.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Low-side switches: the load current does not pass through VM and is not in these numbers.",
+   "used": "the driver's own current; state the loads on their own rail"
+  }
+ ]
+}

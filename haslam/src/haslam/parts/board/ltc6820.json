@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC6820",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "ic",
+ "status": "board record",
+ "match": "LTC6820(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e6d69642342e4b1ea00ca3ee95a84ae4.pdf?productCode=C82925",
+   "revision": "REV A",
+   "retrieved": "2026-12-25",
+   "sha256": "36e732925ff94b1e8e69b25fa0d2de5193c2be2032120dc8639e0f8c259903cf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0048,
+   "max": 0.0058,
+   "cond": "IDD, ready or active, RBIAS = 2 kohm, no clock: typ 4.8 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "max": 0.0029,
+   "cond": "IDD, ready or active, RBIAS = 20 kohm, no clock: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.007,
+   "cond": "IDD, ready or active, RBIAS = 2 kohm, 1 MHz: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With a bias current of 1 mA 4.8 mA typ, 5.8 mA max at rest and 7 mA typ at 1 MHz, the highest clock; with 0.1 mA 2 mA and 2.4 mA; idle 2 uA.",
+   "used": "ready with 1 mA of bias as nominal, transfer at 1 MHz as the high end, ready with 0.1 mA as the low end."
+  }
+ ]
+}

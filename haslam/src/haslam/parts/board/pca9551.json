@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9551",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "PCA9551(?![0-9])",
+ "summary": "PCA9551: 8-output I2C LED blinker.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9551.pdf",
+   "revision": "Rev. 08 - 31 July 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "9cc4db2be551a288323374bceecf78edf3f6a46c19743dbe0de19c6beccffccf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 13, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00035,
+   "cond": "IDD, operating mode, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 13, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "IDD, operating mode, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 13, static characteristics"
+  }
+ }
+}

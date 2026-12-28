@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiC466ED-T1-GE3",
+ "manufacturer": "Vishay",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SiC466ED-T1-GE3: 4.5 to 60 V input, 10 A synchronous buck, 100 kHz to 2 MHz by a resistor, constant on-time control with internal compensation, power-save mode, output down to 0.8 V, power good, PowerPAK MLP55-27L.",
+ "family": "SiC466, SiC467, SiC468, SiC469",
+ "variants": [
+  {
+   "mpn": "SiC466ED-T1-GE3",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3e8a24da47b7ccf811a7cee3b6fb4935.pdf?productCode=C7011018",
+   "revision": "Rev. I",
+   "retrieved": "2026-12-25",
+   "sha256": "fdf20b71b6e57feb1ee6580ea91f91a879900cce1684143c805201f3d9ba4e77",
+   "note": "copy of the maker's sheet kept by LCSC under C7011018"
+  }
+ ],
+ "package": {
+  "name": "PowerPAK MLP55-27L, pads 28 to 30 for AGND, VIN and PGND",
+  "loc": "pins from p. 2; the sheet has no dimensioned drawing",
+  "pins": {
+   "1": "VCIN",
+   "2": "PGOOD",
+   "3": "EN",
+   "4": "BOOT",
+   "5": "PHASE",
+   "6": "PHASE",
+   "7": "VIN",
+   "8": "VIN",
+   "9": "PGND",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "SW",
+   "13": "SW",
+   "14": "SW",
+   "15": "GL",
+   "16": "VDRV",
+   "17": "PGND",
+   "18": "NC",
+   "19": "SS",
+   "20": "VOUT",
+   "21": "NC",
+   "22": "VFB",
+   "23": "AGND",
+   "24": "fSW",
+   "25": "ILIMIT",
+   "26": "VDD",
+   "27": "MODE",
+   "28": "AGND",
+   "29": "VIN",
+   "30": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 66.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 66.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 12.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 15.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vcc_V": {
+   "min": 4.55,
+   "typ": 5.0,
+   "max": 5.3,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.75,
+   "typ": 4.0,
+   "max": 4.25,
+   "cond": "VDD rising",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.15,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 156.0,
+   "max": 200.0,
+   "cond": "not switching, VFB above 0.8 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TJ -40 to 125 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 45.0,
+   "max": 100.0,
+   "cond": "TJ -40 to 125 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 250.0,
+   "cond": "TJ -40 to 125 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "TJ -40 to 125 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_valley_A": {
+   "typ": 13.0,
+   "cond": "ILIMIT at VDD",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "TJ -40 to 125 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.4,
+   "max": 1.5,
+   "cond": "TJ -40 to 125 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_falling_V": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.35,
+   "cond": "TJ -40 to 125 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 10.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2000.0,
+   "cond": "resistor at fSW",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -10.0,
+   "max": 72.0,
+   "cond": "SW and PHASE, 100 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_fSW = V_OUT/(f_SW*190e-12), R_fSW from fSW to AGND",
+   "src": "ds",
+   "loc": "p. 7, p. 10",
+   "check": "computed: 5 V, 500 kHz: 52.6 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "R_FB_H = R_FB_L*(V_OUT - 0.8 V)/0.8 V, R_FB_H from the output to VFB, R_FB_L (10 kohm at most) to AGND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: 52.3 kohm, 10 kohm: 4.98 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_LIM (valley) = 13 A with ILIMIT at VDD, 9.75 A open, 6.5 A at AGND",
+   "src": "ds",
+   "loc": "p. 5",
+   "check": "Three steps by the pin; typical values, nothing to compute."
+  }
+ },
+ "notes": [
+  "Page 7 gives 200 kHz as the lowest frequency, page 1 gives 100 kHz.",
+  "Below 5 V of input the pin VCIN needs a supply of at least 5 V (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor; the sheet gives the range (clock_range_kHz) and no row at one resistor."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Only the valley limit in the lower switch is printed (current_limit_valley_A)."
+  },
+  {
+   "key": "switch_high_side_mohm",
+   "reason": "The sheet prints no on-resistance."
+  },
+  {
+   "key": "switch_low_side_mohm",
+   "reason": "The sheet prints no on-resistance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

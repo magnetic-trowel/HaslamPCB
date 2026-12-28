@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPT4001",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "OPT4001(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opt4001.pdf",
+   "revision": "SBOS993A, December 2021, revised December 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "6b28bf2cc20228c567966fc801408e7f77d599ad15b6ef6be62281b38aa549c1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3e-05,
+   "cond": "active, full-scale lux: typ 30 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.2e-05,
+   "cond": "active, dark: typ 22 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 3e-05,
+   "cond": "active, full-scale lux: typ 30 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Active 22 uA in the dark, 30 uA at full-scale light; standby 1.6 uA. No maximum is printed.",
+   "used": "full-scale light as nominal and maximum (the busiest state), dark as the low end."
+  }
+ ]
+}

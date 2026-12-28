@@ -5,7 +5,7 @@
  "class": "mosfet",
  "polarity": "N",
  "status": "research record",
- "summary": "30 V N-channel MOSFET in DFN 5x6 mm, 8 leads with a drain pad; 3.6 / 5 mohm typ/max at VGS 4.5 V, Qg 17 nC at 4.5 V, VGS max 20 V, 32 A continuous.",
+ "summary": "30 V N-channel MOSFET in DFN 5 x 6 mm; 3.6 / 5 mohm typ/max at VGS 4.5 V, Qg 17 nC at 4.5 V, VGS max 20 V, 32 A continuous.",
  "family": "AON6508 (AOS trench MOSFETs)",
  "sources": [
   {
@@ -15,14 +15,30 @@
    "revision": "Rev.2.0: January 2013",
    "retrieved": "2026-12-23",
    "sha256": "800b9075e9cebde313552779e45260ae57146a4e44004641de92043f3557fd3e"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.aosmd.com/products/mosfets/low-voltage-mosfets-12v-30v/aon6508",
+   "revision": "product page, read for the package drawing and the list of models",
+   "retrieved": "2026-12-24",
+   "sha256": "149c4e4aa1769ef465ea080d56c83bd374682b7cb7cde383071cca7eac0374a2"
+  },
+  {
+   "id": "pkg",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/sites/default/files/res/package/DFN5x6_8L_EP1_P_0.pdf",
+   "revision": "PO-00044, Version I",
+   "retrieved": "2026-12-24",
+   "sha256": "6025d97ac1378e8f6957740620a3a21c5532b410098c0ab0250049243cd607d1"
   }
  ],
  "package": {
-  "name": "DFN 5x6 mm, 8 leads with a drain pad",
+  "name": "DFN 5 x 6 mm (DFN5x6_8L_EP1_P, AOS PO-00044), 8 leads with a drain pad",
   "body_mm": [
    5.55,
    5.2,
-   0.95
+   1.0
   ],
   "pins": {
    "1": "S",
@@ -32,10 +48,76 @@
    "5": "D",
    "6": "D",
    "7": "D",
-   "8": "D"
+   "8": "D",
+   "9": "D (exposed drain pad)"
   },
-  "loc": "p. 1 package name and top view; body of the usual outline of this size in the AOS packaging list",
-  "src": "ds"
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.75,
+    0.5,
+    0.65
+   ],
+   [
+    2,
+    -0.635,
+    2.75,
+    0.5,
+    0.65
+   ],
+   [
+    3,
+    0.635,
+    2.75,
+    0.5,
+    0.65
+   ],
+   [
+    4,
+    1.905,
+    2.75,
+    0.5,
+    0.65
+   ],
+   [
+    5,
+    1.905,
+    -2.8,
+    0.5,
+    0.55
+   ],
+   [
+    6,
+    0.635,
+    -2.8,
+    0.5,
+    0.55
+   ],
+   [
+    7,
+    -0.635,
+    -2.8,
+    0.5,
+    0.55
+   ],
+   [
+    8,
+    -1.905,
+    -2.8,
+    0.5,
+    0.55
+   ],
+   [
+    9,
+    0,
+    -0.465,
+    4.6,
+    4.12
+   ]
+  ],
+  "loc": "PO-00044 \"Recommended land pattern\": leads 0.50 x 0.65 at 1.27, 6.15 over all; drain land 4.60 wide, 4.12 high and with four fingers 0.50 x 0.55. Body E x D nominal without the leads (E1 6.05 over them), height A maximum. Origin at the middle of the pattern, y down, pins 1-4 along the bottom from the left",
+  "src": "pkg"
  },
  "params": {
   "vds_max_V": {
@@ -123,10 +205,10 @@
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "junction and storage temperature range",
+   "cond": "junction temperature and storage temperature range, maximum ratings",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -344,12 +426,12 @@
    "reason": "No distributor listing looked up."
   },
   {
-   "key": "package.lands_mm",
-   "reason": "AOS publishes several land patterns for this package size; neither the sheet nor the product page says which one holds."
+   "key": "spice_model",
+   "reason": "The product page of the part lists no SPICE model."
   },
   {
-   "key": "spice_model",
-   "reason": "AOS product pages offer no SPICE model for these parts (checked for AO3401A)."
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": []

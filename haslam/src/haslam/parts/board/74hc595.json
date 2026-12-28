@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74HC595",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74HC595(?!\\d|\\w\\w?\\w?[RT])",
+ "summary": "74HC595: 8-bit shift register with output register, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a010531f03b3cd52f281e9270a37554f.pdf?productCode=C5947",
+   "revision": "Rev. 12 - 20 March 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "fa24207e780cd8c4cdb9018d67eb83e53ee75578fc126bda6f59f0d84ceb211a",
+   "note": "copy of the maker's sheet kept by LCSC under C5947"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 80.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 115.0,
+   "cond": "Cpd, fi = 1 MHz, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "output_high_V": {
+   "min": 3.84,
+   "typ": 4.32,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.15,
+   "max": 0.33,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "propagation_delay_ns": {
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "tpd, STCP to Qn, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

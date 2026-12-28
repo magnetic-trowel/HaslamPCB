@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH217S",
+ "manufacturer": "WCH",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "CH217S: 2.7 to 5.5 V, 70 mOhm power switch with adjustable current limit from 0.1 to 2.7 A, SOT-23-6.",
+ "family": "WCH CH217, USB power switch with adjustable current limit",
+ "variants": [
+  {
+   "mpn": "CH217A",
+   "note": "own record"
+  },
+  {
+   "mpn": "CH217S",
+   "note": "this record"
+  },
+  {
+   "mpn": "CH217K",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f9282a3814397574d68c238f19502429.pdf?productCode=C7462749",
+   "revision": "V1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "a4b85fd30be894782b61ceb51e6b9712501ed809fd912fc51260b6b583d9e022",
+   "note": "copy of the maker's sheet kept by LCSC under C7462749"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.35
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "FLAG#",
+   "4": "EN",
+   "5": "ISET",
+   "6": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 5 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 6.0,
+   "cond": "VIN, VOUT",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.7,
+   "cond": "the highest current the sheet names, set with ISET",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "min": 40.0,
+   "typ": 70.0,
+   "max": 110.0,
+   "cond": "VIN 5 V, 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 30.0,
+   "typ": 75.0,
+   "max": 180.0,
+   "cond": "VIN 5 V, on, 30 kohm at ISET, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 3.0,
+   "cond": "VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.7,
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "30 kohm at ISET",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "SOT23-6, board not named",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_short_fraction": {
+   "min": 0.4,
+   "typ": 0.54,
+   "max": 0.65,
+   "cond": "output at ground, of the current limit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 1.9,
+   "typ": 2.35,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "typ": 2.15,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "flag_delay_us": {
+   "min": 4000.0,
+   "typ": 7000.0,
+   "max": 11000.0,
+   "cond": "from the fault to FLAG#",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "typ": 105.0,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.1,
+   "cond": "lowest setting; the highest is 2.7 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "Iset (A) = 60/Rset (kohm), Rset 22 kohm or more",
+   "src": "ds",
+   "loc": "p. 2 current limit",
+   "method": "text",
+   "check": "30 kohm gives 2 A, as in the table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the ambient range (-40 to 85 C) and the shutdown temperature only."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The output is discharged when the switch is off (p. 2); the sheet gives no resistance."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The sheet says that no reverse current flows when off (p. 1), without a number."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The sheet gives one value."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet gives no resistance against temperature."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "9.1 package table; the sheet draws no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

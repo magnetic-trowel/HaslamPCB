@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NEO-M9N",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "NEO-M9N",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.u-blox.com/sites/default/files/NEO-M9N-00B_DataSheet_UBX-19014285.pdf",
+   "revision": "UBX-19014285 R08",
+   "retrieved": "2026-12-25",
+   "sha256": "e21b35c1a4fd04f353e298a3c3c411c08e683a318d87ad3af9f570da40a40150"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.036,
+   "cond": "ICC tracking, continuous mode: typ 36 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 12"
+  },
+  "supply_min_A": {
+   "typ": 0.021,
+   "cond": "ICC, power save mode: typ 21 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 12"
+  },
+  "supply_max_A": {
+   "typ": 0.1,
+   "cond": "Ipeak, acquisition: 100 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Values at 3 V, typical, four satellite systems.",
+   "used": "tracking as nominal, power save as the low end, the peak as the high end."
+  }
+ ]
+}

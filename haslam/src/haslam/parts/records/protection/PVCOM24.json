@@ -1,0 +1,192 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PVCOM24",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PVCOM24: one-line 24.0 V, 1600 W surge protection diode in DFN1608-2, 197.0 pF; stand-off 24 V, clamps at 45 V max at 37 A (8/20 us pulse), 197 pF.",
+ "family": "ProTek PVCOM24, surge protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/pvcom24.pdf",
+   "revision": "05656.R0 4/23",
+   "retrieved": "2026-12-25",
+   "sha256": "0fbbb7bc643b0b55e0f8548a26592b78fb128f9fa2a07575cdeb5212b207dbbd"
+  }
+ ],
+ "package": {
+  "name": "DFN-2 1.6 x 0.8 (ProTek)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.56
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.62,
+    0,
+    0.36,
+    0.8
+   ],
+   [
+    2,
+    0.285,
+    0,
+    1.03,
+    0.8
+   ]
+  ],
+  "loc": "p. 5 \"Pad layout dimensions\": pads 0.36 x 0.80 mm and 1.03 x 0.80 mm, 0.21 mm apart; body middles, height maximum",
+  "note": "The band is on the side of the small pad, pin 1, the cathode. Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 200.0,
+   "cond": "24.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 197.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 1600.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2, air and contact",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2, air and contact",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 37.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 45.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 37.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     5.5,
+     28.8
+    ],
+    [
+     10.0,
+     30.7
+    ],
+    [
+     20.0,
+     34.9
+    ],
+    [
+     30.0,
+     39.1
+    ],
+    [
+     38.0,
+     42.4
+    ]
+   ],
+   "cond": "8/20 us pulse, typical, Figure 3",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

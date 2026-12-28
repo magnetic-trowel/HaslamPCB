@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC11C12/LPC11C14",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC11C1[24]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com.cn/docs/en/data-sheet/LPC11CX2_CX4.pdf",
+   "revision": "Rev. 3.2 — 4 January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "406ed62d2f5ae0244201bde2c6aa7bcd4bf58a6a311ae92c0eded7499e118f93"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "active mode, while(1) from Flash, 50 MHz, VDD = 3.3 V: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 29, static characteristics, IDD"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "cond": "sleep mode, 12 MHz, VDD = 3.3 V: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 29, static characteristics, IDD"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, of a while(1) loop with the peripheral clocks off: enabled peripherals and real code add to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the highest clock as the nominal value, sleep mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

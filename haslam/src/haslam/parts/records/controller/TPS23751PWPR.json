@@ -1,0 +1,434 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS23751PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS23751PWPR: PoE powered-device interface (IEEE 802.3at type 2) with a current-mode controller for an isolated converter with an external MOSFET, pulse skipping at light load with a disable output for synchronous rectifiers, adapter input, 100 V input rating, HTSSOP-16 with pad (PWP0016J).",
+ "family": "TPS23751, TPS23752",
+ "variants": [
+  {
+   "mpn": "TPS23751PWPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS23752PWPR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps23751.pdf",
+   "revision": "SLVSB97E - JULY 2012 - REVISED JANUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "5d6f871ec733af565ae9a442f5a12ffab015cc3f00f9fb20cc051fe948c0a0e7"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016J)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "DEN",
+   "3": "CLS",
+   "4": "APD",
+   "5": "RT",
+   "6": "T2P",
+   "7": "SRD",
+   "8": "CTL",
+   "9": "SRT",
+   "10": "VB",
+   "11": "CS",
+   "12": "VC",
+   "13": "GATE",
+   "14": "ARTN",
+   "15": "RTN",
+   "16": "VSS",
+   "17": "VSS (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 52 PWP0016J land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.0,
+   "max": 57.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 226.0,
+   "typ": 251.0,
+   "max": 276.0,
+   "cond": "34 kohm at RT",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 900.0,
+   "typ": 1800.0,
+   "max": 3000.0,
+   "cond": "VC 12 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.5,
+   "cond": "PWP-16 package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "pass_current_A": {
+   "max": 0.825,
+   "cond": "RTN, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.6,
+   "typ": 8.9,
+   "max": 9.2,
+   "cond": "VC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "VC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "VB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 75.0,
+   "typ": 80.0,
+   "max": 85.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 1.87,
+   "typ": 3.01,
+   "max": 5.09,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 220.0,
+   "typ": 250.0,
+   "max": 280.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 50.0,
+   "max": 90.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 100.0,
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "min": 0.35,
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.4,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 27.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 145.0,
+   "max": 155.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "min": 200.0,
+   "typ": 450.0,
+   "max": 750.0,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "pass_current_limit_A": {
+   "min": 0.85,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "inrush_limit_A": {
+   "min": 0.1,
+   "typ": 0.14,
+   "max": 0.18,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "poe_uvlo_V": {
+   "min": 36.3,
+   "typ": 38.1,
+   "max": 40.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "poe_uvlo_falling_V": {
+   "min": 30.5,
+   "typ": 32.0,
+   "max": 33.6,
+   "cond": "VDD 48 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 25.9,
+   "cond": "PWP-16 package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "PWP-16 package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 8.5e9/f_SW, R_T in ohm, f_SW in Hz, from RT to ARTN",
+   "src": "ds",
+   "loc": "p. 34 eq. 4",
+   "method": "text",
+   "check": "the example of the sheet: 250 kHz: 34 kohm",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.25 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.25 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables; the text names 1 MHz as the highest clock (p. 34)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

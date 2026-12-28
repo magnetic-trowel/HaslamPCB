@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24AA64",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24AA64(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/899a8ab60eea4ad58c24db1f0bd3953c.pdf?productCode=C5460",
+   "revision": "DS21189F, 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "8658d00f1910f17951ded7fd231356b071f27e1e11334eda4409907b8fa99911"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "ICC write, VCC = 5.5 V, 400 kHz: typ 0.1 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 5e-05,
+   "cond": "ICC read: typ 0.05 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC write, VCC = 5.5 V, 400 kHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Writing 0.1 mA typ, 3 mA max; reading 0.05 mA typ, 1 mA max; standby 0.01 uA typ.",
+   "used": "reading as the low end, writing as nominal and maximum."
+  }
+ ]
+}

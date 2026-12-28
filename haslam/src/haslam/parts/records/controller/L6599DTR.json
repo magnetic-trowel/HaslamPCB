@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6599DTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L6599DTR: resonant half-bridge controller with a 600 V high-side driver, up to 500 kHz by a capacitor and resistors, two-level over-current protection, SO16.",
+ "family": "L6599",
+ "variants": [
+  {
+   "mpn": "L6599DTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ce96acb11792435c88cb269469fbdf05.pdf",
+   "revision": "Rev 3",
+   "retrieved": "2026-12-24",
+   "sha256": "d3eec3163e3e524493808311e5af0d73aea0a21ed1f6c0c599915b2580e64b47",
+   "note": "copy of the maker's sheet kept by LCSC under C28558"
+  }
+ ],
+ "package": {
+  "name": "SO16 narrow",
+  "loc": "pins from the pin table; body (greatest height) from the drawing on p. 34",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "Css",
+   "2": "DELAY",
+   "3": "CF",
+   "4": "RFmin",
+   "5": "STBY",
+   "6": "ISEN",
+   "7": "LINE",
+   "8": "DIS",
+   "9": "PFC_STOP",
+   "10": "GND",
+   "11": "LVG",
+   "12": "Vcc",
+   "13": "N.C.",
+   "14": "OUT",
+   "15": "HVG",
+   "16": "VBOOT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.85,
+   "max": 16.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 8 recommended operating conditions"
+  },
+  "bootstrap_abs_max_V": {
+   "min": -1.0,
+   "max": 618.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 120.0,
+   "cond": "SO16",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.0,
+   "typ": 10.7,
+   "max": 11.4,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_falling_V": {
+   "min": 7.45,
+   "typ": 8.15,
+   "max": 8.85,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 2.55,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "startup_uA": {
+   "typ": 200.0,
+   "max": 250.0,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2000.0,
+   "cond": "STBY 1 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "supply_mA": {
+   "typ": 3.5,
+   "max": 5.0,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "blanking_ns": {
+   "typ": 250.0,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "current_sense_threshold_mV": {
+   "min": 760.0,
+   "typ": 800.0,
+   "max": 840.0,
+   "cond": "frequency shift at ISEN",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "latch_threshold_V": {
+   "min": 1.44,
+   "typ": 1.5,
+   "max": 1.56,
+   "cond": "ISEN",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "sense_delay_ns": {
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "duty_max_pct": {
+   "min": 48.0,
+   "typ": 50.0,
+   "max": 52.0,
+   "cond": "duty of each output",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_kHz": {
+   "min": 58.2,
+   "typ": 60.0,
+   "max": 61.8,
+   "cond": "lowest frequency, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_2k7_kHz": {
+   "min": 240.0,
+   "typ": 250.0,
+   "max": 260.0,
+   "cond": "2.7 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "dead_time_us": {
+   "min": 0.2,
+   "typ": 0.3,
+   "max": 0.4,
+   "cond": "TJ 0 to 105 C, VCC 15 V, CF 470 pF, 12 kohm at RFmin",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_max_kHz": {
+   "max": 500.0,
+   "cond": "feature list",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_min = 1/(3*C_F*R_Fmin), f_max = 1/(3*C_F*(R_Fmin parallel R_Fmax))",
+   "src": "ds",
+   "loc": "p. 16 eq. 1",
+   "check": "computed: 470 pF, 12 kohm: 59.1 kHz; the table gives 60 kHz",
+   "set_by": "resistor"
+  }
+ },
+ "notes": [
+  "The first page is marked as not recommended for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The ratings call VCC self-limited."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler that draws current from the pin RFmin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler that draws current from the pin RFmin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: 0.8 V at ISEN from the user sense circuit shifts the frequency, 1.5 V latches the part off; see current_sense_threshold_mV."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Only a highest value is printed (500 kHz, p. 1); no lowest one."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

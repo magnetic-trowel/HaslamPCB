@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FSL106HR",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FSL106HR: offline flyback switcher with a 650 V, 11.5 ohm MOSFET and a 0.7 A peak limit, 100 kHz with jitter and burst mode, peak limit by a resistor, 650 V start-up source, optocoupler at the feedback pin, PDIP-8 (case 646CM).",
+ "family": "FSL106HR",
+ "variants": [
+  {
+   "mpn": "FSL106HR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fsl106hr-d.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "f4640f0a80f4a6de3fb6453a62dee2fea8744c78a9ff14072a9ba16eea7796f5"
+  }
+ ],
+ "package": {
+  "name": "PDIP-8 (case 646CM)",
+  "body_mm": [
+   9.42,
+   6.38,
+   5.08
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VCC",
+   "3": "FB",
+   "4": "IPK",
+   "5": "VSTR",
+   "6": "DRAIN",
+   "7": "DRAIN",
+   "8": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body p. 12"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.62,
+   "typ": 0.7,
+   "max": 0.84,
+   "cond": "IPK open, 300 mA/us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2500.0,
+   "cond": "VCC 14 V, control part",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 80.0,
+   "cond": "no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "operating ambient temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 650.0,
+   "cond": "drain",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vcc_abs_max_V": {
+   "max": 26.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 19.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "max": 33.7,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "switch_mohm": {
+   "typ": 11500.0,
+   "max": 18000.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 71.0,
+   "typ": 77.0,
+   "max": 83.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 15.0,
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 22.5,
+   "typ": 24.0,
+   "max": 25.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 125.0,
+   "typ": 137.0,
+   "max": 150.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 300.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.5,
+   "max": 3.5,
+   "cond": "VCC 14 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "min": 35.0,
+   "cond": "VSTR",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 100 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "Burst mode at light load.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_LIM = 0.7 A*X/6 kohm, X = R_X in parallel with 6 kohm, R_X from IPK to ground",
+   "src": "ds",
+   "loc": "p. 10 eq. 1 and 2",
+   "method": "text",
+   "check": "computed: 15 kohm: 0.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "An auxiliary winding supplies VCC between the lockout thresholds and the over-voltage protection (vcc_ovp_V)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "See vcc_abs_max_V and sw_abs_max_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The junction is limited inside; the sheet names the ambient range of -40 to 105 C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

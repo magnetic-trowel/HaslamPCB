@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMC6482",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LMC6482",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmc6482.pdf",
+   "revision": "SNOS674J, October 1997, revised September 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "9d15ff0e7fd00b2afe27d2867af20a3a2dab9ba19ca6563cbc1d830d4d15e19e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 15.5,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 4, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "quiescent current per amplifier 500 uA typ x 2, V+ = 5 V",
+   "src": "ds",
+   "loc": "p. 8, 5.6 Electrical Characteristics: VS = 5V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0014,
+   "cond": "quiescent current per amplifier 700 uA max x 2, V+ = 5 V",
+   "src": "ds",
+   "loc": "p. 8, 5.6 Electrical Characteristics: VS = 5V",
+   "method": "computed"
+  }
+ }
+}

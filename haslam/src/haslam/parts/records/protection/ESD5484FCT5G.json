@@ -1,0 +1,211 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD5484FCT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD5484FCT5G: one-line 35 pF 5 V bidirectional ESD protector in a 0201 chip-scale package; stand-off 5 V, clamps at 11.5 V max at 7 A (8/20 us pulse), 35 pF.",
+ "family": "onsemi ESD5484, bidirectional ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd5484-d.pdf",
+   "revision": "ESD5484/D, August 2024, Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "5fcedcbfa1edf27d48a9653231d739d12cd244d7b61e8dd1fc18bf1d90ba3ce3"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-2 0.6 x 0.3 (onsemi CASE 567AV)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.24,
+    0,
+    0.33,
+    0.28
+   ],
+   [
+    2,
+    0.24,
+    0,
+    0.33,
+    0.28
+   ]
+  ],
+  "loc": "case outline 567AV \"Recommended solder footprint\": pads 0.33 x 0.28 mm, 0.81 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1.0 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 35.0,
+   "max": 45.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "FR-5 board 1.0 x 0.75 in, 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 400.0,
+   "cond": "FR-5 board 1.0 x 0.75 in",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_3A_V": {
+   "max": 10.3,
+   "cond": "3 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "max": 11.3,
+   "cond": "5 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 11.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     3.0,
+     10.3
+    ],
+    [
+     5.0,
+     11.3
+    ],
+    [
+     7.0,
+     11.5
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating; the clamping voltage is given up to 7 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The sheet is stamped DISCONTINUED (not recommended for new design).",
+  "Page 1 names pin 1 cathode and pin 2 anode; page 2 draws and calls the part bidirectional."
+ ]
+}

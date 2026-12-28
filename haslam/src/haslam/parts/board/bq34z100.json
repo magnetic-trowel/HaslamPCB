@@ -1,0 +1,38 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ34Z100-G1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ34Z100(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq34z100-g1.pdf",
+   "revision": "SLUSBZ5D, January 2015, revised April 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "15e3d505a108f484d162706bee0d0998c97e38e8d108f2cb61f5f70239737c44"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000145,
+   "cond": "ICC, gauge in NORMAL mode, load above the sleep current: typ 145 uA",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_min_A": {
+   "typ": 8.4e-05,
+   "cond": "ISLP, gauge in SLEEP mode: typ 84 uA",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICCPROG, flash write supply current: max 10 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ }
+}

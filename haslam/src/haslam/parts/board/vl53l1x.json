@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VL53L1X",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VL53L1C?X(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/41a9cbfba8e851db4eb7624b914311e9.pdf?productCode=C190004",
+   "revision": "DocID031281 Rev 2",
+   "retrieved": "2026-12-24",
+   "sha256": "9b8aa178415b41422b9f3129656e59a93a8789f24d8abb4f6f3d0c4055ab7857"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.5,
+   "cond": "AVDD",
+   "src": "ds",
+   "loc": "p. 23, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "ranging average, AVDD and AVDDVCSEL, long distance mode, 2.8 V, 23 C: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 24, consumption at ambient temperature"
+  },
+  "supply_min_A": {
+   "typ": 2e-05,
+   "cond": "between measurements: typ 20 uA",
+   "src": "ds",
+   "loc": "p. 24, consumption at ambient temperature"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "peak current including the laser: can reach 40 mA",
+   "src": "ds",
+   "loc": "p. 24, consumption at ambient temperature, note 4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Averages during ranging with the laser supply included (typ 16 mA, max 18 mA); the peak with the laser on can reach 40 mA.",
+   "used": "average during ranging as nominal, the stated 40 mA peak as the high end, waiting between measurements as the low end."
+  }
+ ]
+}

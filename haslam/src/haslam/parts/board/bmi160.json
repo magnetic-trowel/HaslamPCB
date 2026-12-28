@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI160",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI160(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f6ca2e3db627411a82c6c4b045622a0b.pdf",
+   "revision": "Revision 0.8, February 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "1e642ff642f522177faa790995245d63104aafaa9adfca1580ea4488817827f8"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.00018,
+   "cond": "accelerometer in normal mode, gyroscope suspended: typ 180 uA",
+   "src": "ds",
+   "loc": "p. 14, Table 7"
+  },
+  "supply_A": {
+   "typ": 0.000925,
+   "cond": "accelerometer and gyroscope in normal mode: typ 925 uA",
+   "src": "ds",
+   "loc": "p. 14, Table 7"
+  },
+  "supply_max_A": {
+   "typ": 0.000925,
+   "cond": "the typical value is that of the busiest state that the sheet prints: both sensors in normal mode",
+   "src": "ds",
+   "loc": "p. 14, Table 7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values by mode; no maximum is printed.",
+   "used": "both running as nominal, the accelerometer alone as the low end."
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3823-50DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TPS3823-50DBVR: Reset chip for one supply, 4.55 V, push-pull, active low, 200 ms, manual reset, watchdog, SOT-23-5 (DBV0005A).",
+ "family": "TPS3820, TPS3823, TPS3824, TPS3825, TPS3828",
+ "variants": [
+  {
+   "mpn": "TPS3820-33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3820-50DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3823-25DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3823-30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3823-33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3823-50DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS3823A-33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3824-25DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3824-30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3824-33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3824-50DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3825-33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3825-50DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3828-33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3828-50DBVR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3820.pdf",
+   "revision": "SLVS165O - APRIL 1998 - REVISED MARCH 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "178af015417c5e7beb7c6d3b824cead3910cd17c46cdac666660019cdf2ff575"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "RESET",
+   "2": "GND",
+   "3": "MR",
+   "4": "WDI",
+   "5": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 32 DBV0005A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 4.46,
+   "typ": 4.55,
+   "max": 4.64,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 1.98,
+   "cond": "the limits of the threshold from its typical 4.55 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 6 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 50.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 120.0,
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "supply 0.2 V above the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "valid_output_V": {
+   "max": 0.9,
+   "cond": "20 uA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "3 mA, supply 0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "supply_A": {
+   "typ": 1.5e-05,
+   "max": 2.5e-05,
+   "cond": "WDI, MR and outputs unconnected",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.5e-05,
+   "cond": "WDI, MR and outputs unconnected",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "max": 25.0,
+   "cond": "from 0.2 V above to 0.2 V below the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 185.0,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "reset_pulse_us": {
+   "min": 6.0,
+   "cond": "supply from 0.2 V above to 0.2 V below the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 83.3,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "mr_low_ratio": {
+   "max": 0.3,
+   "cond": "of the supply",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "mr_high_ratio": {
+   "min": 0.7,
+   "cond": "of the supply",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "mr_pullup_kohm": {
+   "typ": 90.0,
+   "cond": "to the supply",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "mr_pulse_ns": {
+   "min": 1000.0,
+   "cond": "supply 0.2 V above the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "watchdog_timeout_ms": {
+   "min": 900.0,
+   "typ": 1600.0,
+   "max": 2500.0,
+   "cond": "supply 0.2 V above the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "watchdog_pulse_ns": {
+   "min": 100.0,
+   "cond": "at WDI",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reset_pulse_at_mV": {
+   "typ": 200,
+   "cond": "0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 8 timing requirements",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet draws no curve; it gives one point, reset_pulse_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

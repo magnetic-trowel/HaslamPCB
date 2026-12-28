@@ -1,0 +1,255 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65150PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS65150PWPR: 1.8-6 V input bias supply for LCD panels: boost converter up to 15 V with a 2 A switch, 1.2 MHz, positive charge pump regulator up to 30 V with gate voltage shaping, negative charge pump regulator, common voltage buffer, adjustable sequence, HTSSOP-24 (PWP).",
+ "family": "TPS65150",
+ "variants": [
+  {
+   "mpn": "TPS65150RGER",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS65150PWPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65150.pdf",
+   "revision": "SLVS576B - SEPTEMBER 2005 - REVISED JANUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "d08840e5a0365ef89c31a7fd08caf523396da95661af8ac70be751ede5ea8037"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 20.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 15.0,
+   "cond": "boost converter; the output has to be above the input",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 14.0,
+   "max": 25.0,
+   "cond": "into VIN, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_sup_uA": {
+   "typ": 1900.0,
+   "max": 3000.0,
+   "cond": "into SUP, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.7,
+   "max": 1.9,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.136,
+   "typ": 1.146,
+   "max": 1.154,
+   "cond": "FB of the boost converter",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "output 10 V, 0.5 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.5,
+   "max": 3.4,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (low side)"
+  },
+  "reference_out_V": {
+   "min": 1.205,
+   "typ": 1.213,
+   "max": 1.219,
+   "cond": "REF",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fbp_reference_V": {
+   "min": 1.187,
+   "typ": 1.214,
+   "max": 1.238,
+   "cond": "FBP, positive charge pump",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fbn_reference_mV": {
+   "min": -36.0,
+   "typ": 0.0,
+   "max": 36.0,
+   "cond": "FBN, negative charge pump",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1020.0,
+   "typ": 1200.0,
+   "max": 1380.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "10 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 18.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.2 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1200 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 300 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.146 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 3",
+   "check": "V_OUT 10 V with R2 100 kohm: R1 = 772.6 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet draws the package outline only, no land pattern"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-24 (PWP)",
+  "body_mm": [
+   7.8,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "DLY1",
+   "3": "DLY2",
+   "4": "VIN",
+   "5": "SW",
+   "6": "SW",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "SUP",
+   "10": "VCOM",
+   "11": "IN",
+   "12": "FBP",
+   "13": "CTRL",
+   "14": "ADJ",
+   "15": "VGH",
+   "16": "CPI",
+   "17": "DRVP",
+   "18": "DRVN",
+   "19": "GND",
+   "20": "REF",
+   "21": "FBN",
+   "22": "COMP",
+   "23": "GD",
+   "24": "FDLY",
+   "25": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

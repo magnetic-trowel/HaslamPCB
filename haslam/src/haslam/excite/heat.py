@@ -213,7 +213,7 @@ def forward_drop(ref, intent, text, amps, subtype=None, fields=None):
     i = (amps or {}).get(ref) or None
     at = f"forward drop at {f'the {i:.3g} A it carries' if i else 'its rated current'}"
     name, own = (text or {}).get(ref, ""), (fields or {}).get(ref) or {}
-    v = lookup(name, i, next((str(x) for k, x in own.items() if x and _MAKER.match(k)), "")).get("vf_V")
+    v = lookup(name, i, next((str(x) for k, x in own.items() if x and _MAKER.match(k)), ""), name.rsplit(" ", 1)[0] if " " in name else None).get("vf_V")
     if v:
         open_ = "ASSUMED" in v[3] or "AMBIGUOUS" in v[3]
         ask = f" (state parts.{ref}.V_f_V{' or its full part number' if 'AMBIGUOUS (variant)' in v[3] else ' or its maker and full part number' if 'AMBIGUOUS (maker)' in v[3] else ''})" if open_ else ""

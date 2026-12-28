@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3224MMX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3224MMX-ADJ: 2.7-7 V input step-up converter with integrated 21 V 150 mohm switch, 2.45 A switch current limit, 615 kHz or 1.25 MHz by a pin, 1.26 V reference, external compensation and soft start, VSSOP-8 (DGK0008A).",
+ "family": "LM3224",
+ "variants": [
+  {
+   "mpn": "LM3224MMX-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3224.pdf",
+   "revision": "SNVS277C - DECEMBER 2004 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "6d9bcd483efcae962a4db2a9dce0da022555d1599e5cbe6d049c6bd3db707a79"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 7.5,
+   "cond": "VIN, SHDN, FSLCT",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 21.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.2285,
+   "typ": 1.26,
+   "max": 1.2915,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.9,
+   "typ": 2.45,
+   "max": 2.8,
+   "cond": "VIN 2.7 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 2000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 7.5,
+   "typ": 11.0,
+   "max": 13.0,
+   "cond": "SS pin current",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 40.0,
+   "typ": 87.0,
+   "max": 135.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 92.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 615.0,
+   "max": 750.0,
+   "cond": "FSLCT at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_high_kHz": {
+   "min": 900.0,
+   "typ": 1250.0,
+   "max": 1500.0,
+   "cond": "FSLCT at VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "max": 400.0,
+   "cond": "VIN 2.7 V, 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "die temperature",
+   "src": "ds",
+   "loc": "p. 11 text",
+   "method": "text"
+  },
+  "clock_range_kHz": {
+   "min": 615,
+   "max": 1250,
+   "cond": "typical values of the two settings of FSLCT",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FSLCT at ground: 615 kHz; FSLCT at V_IN: 1.25 MHz",
+   "src": "ds",
+   "loc": "p. 2 pin description, p. 5",
+   "set_by": "pin",
+   "check": "615 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 443 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.26 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "check": "V_OUT 8 V with R_FB2 20 kohm: R_FB1 = 107 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.24 V/11 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 11 eq. 3",
+   "check": "10 nF: 1.13 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "no thermal figure in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VC",
+   "2": "FB",
+   "3": "SHDN",
+   "4": "GND",
+   "5": "SW",
+   "6": "VIN",
+   "7": "FSLCT",
+   "8": "SS"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DGK0008A land pattern"
+ }
+}

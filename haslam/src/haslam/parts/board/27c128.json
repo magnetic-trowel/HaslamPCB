@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "27C128",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "27C128(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d3f19fdd3623da6c4f2b9cf1b95e4176.pdf?productCode=C17325843",
+   "revision": "DS11003I, 1994",
+   "retrieved": "2026-12-25",
+   "sha256": "b378a5c5365c5c2135795a606c9c0585214f71700b9e9806fb4df64874dd2d17"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.025,
+   "cond": "ICC2, active, 1 MHz, industrial: max 25 mA",
+   "src": "ds",
+   "loc": "p. 2, table 1-2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: active 25 mA (industrial and extended; 20 mA commercial) at 1 MHz, and the active current grows by 0.75 mA per MHz; standby 100 uA with CMOS levels. Other makers sell a 27C128 too.",
+   "used": "the active maximum of the industrial part."
+  }
+ ]
+}

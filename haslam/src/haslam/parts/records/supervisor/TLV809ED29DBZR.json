@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV809ED29DBZR",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TLV809ED29DBZR: Reset chip for one supply, 2.93 V, push-pull, active low, 50 ms, SOT-23-3 (DBZ0003A).",
+ "family": "TLV803E, TLV809E, TLV810E",
+ "variants": [
+  {
+   "mpn": "TLV803EA22DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EA26DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EA29DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EA29RDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EA29VDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EA30DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EA42RDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EA43DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EB29DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EC29DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EC30DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EC43DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803ED29DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EF26DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803EF29DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA17DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA22DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA26DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA29DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA30DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA43DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA45DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EA46DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809EC26DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809ED29DBZR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV809EF30DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV810EA29DBZR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv803e.pdf",
+   "revision": "SLVSES2J - AUGUST 2018 - REVISED MAY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "63952e401ebc990645372b4c55ca3a5235da84aa004d68fd91d1d9c42bf96a18"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 43 DBZ0003A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.871,
+   "typ": 2.93,
+   "max": 2.989,
+   "cond": "falling, -40 to 125 C ambient; typical value and accuracy of 2 %",
+   "src": "ds",
+   "loc": "p. 26 table 12-1 and p. 8 accuracy",
+   "method": "computed"
+  },
+  "threshold_tolerance_pct": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 33.0,
+   "typ": 50.0,
+   "max": 67.0,
+   "cond": "from 10 % below to 10 % above the threshold",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "valid_output_V": {
+   "max": 0.7,
+   "cond": "15 uA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "0.5 mA, supply 1.7 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.7,
+   "max": 6.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "supply_A": {
+   "typ": 2.5e-07,
+   "max": 1e-06,
+   "cond": "3.3 V, above the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.2e-06,
+   "cond": "6 V, above the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "from 30 % above to 10 % below the threshold",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 254.8,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "hysteresis_pct": {
+   "min": 0.9,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "glitch_us": {
+   "typ": 10.0,
+   "cond": "longest dip that gives no reset",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "glitch_at_pct": {
+   "typ": 5.0,
+   "cond": "depth below the threshold",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 150.5,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figures 7-26 and 7-27 are of TLV803EA29 and TLV809EA29 alone; the table gives one point, glitch_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

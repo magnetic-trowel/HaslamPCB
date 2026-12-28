@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VEML6075",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VEML6075(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a1294da7949a4327be8203a79995e1c7.pdf?productCode=C75329",
+   "revision": "Rev. 1.2, 23-Nov-16",
+   "retrieved": "2026-12-25",
+   "sha256": "28ee025aa86d933361bac28d498077880c5ac529c92d9cc0c3efee99b639bc3e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00048,
+   "cond": "IDD, VDD = 1.8 V: typ 480 uA",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00048,
+   "cond": "IDD, VDD = 1.8 V: typ 480 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One active state is printed; shut down 800 nA.",
+   "used": "active."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8846",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8846",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8846.pdf",
+   "revision": "SLLSEK2A, June 2014, revised March 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "80cfd227387a83eccb0013b68e25c0a98f22ec2362b1b7fc196f298d01f21e82"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 18,
+   "cond": "VM",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "VM = 12 V, excluding winding current",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0055,
+   "cond": "VM = 12 V, excluding winding current, maximum",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.4,
+   "cond": "motor full-scale current per bridge",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 550,
+   "cond": "VM = 12 V, 0.5 A, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350,
+   "cond": "VM = 12 V, 0.5 A, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "VM supply pin, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 34,
+   "cond": "RGE (VQFN), 24 pins",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "junction to case bottom (thermal pad)",
+   "src": "ds",
+   "loc": "p. 5, Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VS pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ]
+}

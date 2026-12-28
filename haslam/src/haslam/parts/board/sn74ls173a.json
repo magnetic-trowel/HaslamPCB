@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS173A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS173A?(?![0-9])",
+ "summary": "SN74LS173A: 4-bit D register, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls173a.pdf",
+   "revision": "SDLS067A - OCTOBER 1976 - REVISED JUNE 1999",
+   "retrieved": "2026-12-25",
+   "sha256": "0f806fcd40a810c1f5d4d70327803bfc1d5497b2129e65c1782a37009d53de34"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.019,
+   "max": 0.024,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.024,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "theta_ja_K_W": {
+   "min": 78.0,
+   "max": 113.0,
+   "cond": "junction to ambient, by package: D 113, N 78",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

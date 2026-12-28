@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCE937",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCEL?937",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdce937.pdf",
+   "revision": "SLAS564I, August 2007, revised December 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "c538114a66321dcf4b5b7c68c26d3aa628d3c49ebfeb5682c83f8f550411730d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.029,
+   "cond": "IDD, all PLLs on, outputs off, fCLK = 27 MHz: typ 29 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0321,
+   "cond": "computed: IDD 29 mA + IDD(OUT) 3.1 mA (VDDOUT = 3.3 V, all outputs on at 27 MHz, no load)",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core at 1.8 V 29 mA typ with all PLLs on; the outputs add 3.1 mA (3.3 V, all on, 27 MHz, no load) from their own supply, and more with load and frequency. No maximum is printed.",
+   "used": "the core as nominal, core and outputs together as the high end."
+  }
+ ]
+}

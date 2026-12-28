@@ -1,0 +1,385 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5041MTCX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5041MTCX/NOPB: 15-90 V input cascaded controller, buck stage control outputs and two push-pull gate drivers, 100 V start-up regulator, peak current mode, clock and overlap by resistors, 0.75 V error amplifier, TSSOP-16 (PW0016A).",
+ "family": "LM5041",
+ "variants": [
+  {
+   "mpn": "LM5041MTCX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5041.pdf",
+   "revision": "SNVS248D - AUGUST 2003 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "2d800d7c2da2d4754cfa2e6e83ebc5392c9e8cfbabcc5378db182cff8e23fd04"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "FB",
+   "3": "COMP",
+   "4": "REF",
+   "5": "HD",
+   "6": "LD",
+   "7": "VCC",
+   "8": "PUSH",
+   "9": "PULL",
+   "10": "PGND",
+   "11": "AGND",
+   "12": "CS",
+   "13": "SS",
+   "14": "TIME",
+   "15": "RT/SYNC",
+   "16": "UVLO"
+  },
+  "src": "ds",
+  "loc": "p. 22 PW0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 15.0,
+   "max": 90.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "RT 26.7 kohm, buck stage",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.735,
+   "typ": 0.75,
+   "max": 0.765,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "max": 4000.0,
+   "cond": "no load, into VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 125.0,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "UVLO 0 V, VCC open",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.7,
+   "typ": 2.1,
+   "max": 2.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "REF pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 40.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 550.0,
+   "typ": 600.0,
+   "max": 650.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 50.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_600k_kHz": {
+   "min": 515.0,
+   "typ": 600.0,
+   "max": 685.0,
+   "cond": "second table point",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.56,
+   "cond": "UVLO pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "overlap_time_ns": {
+   "min": 60.0,
+   "typ": 90.0,
+   "max": 120.0,
+   "cond": "PUSH to PULL, RSET 20 kohm to GND",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 65.0,
+   "typ": 95.0,
+   "max": 125.0,
+   "cond": "PUSH to PULL, RSET 20 kohm to REF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 20.0,
+   "cond": "PUSH and PULL, 1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "cond": "PUSH and PULL, 1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = (1/f - 235e-9)/182e-12, from RT to GND, f of the buck stage, the push-pull stage runs at half of it",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "method": "text",
+   "check": "computed: 200 kHz: 26.2 kohm; the table has 26.7 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.75 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 5 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 150 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "Table points only, no range."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a smallest duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

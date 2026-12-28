@@ -196,7 +196,7 @@
    "src": "ds",
    "loc": "p. 6 Absolute Maximum Ratings"
   },
-  "output_current_A": {
+  "iout_max_A": {
    "max": 3,
    "cond": "output current, continuous (or 4 A input current); recommended operating condition; see curve io_max_vs_vin for the VIN-dependent limit",
    "src": "ds",
@@ -293,18 +293,20 @@
    "loc": "p. 7 Electrical Characteristics, Switch leakage"
   },
   "current_limit_A": {
+   "typ": 10,
+   "cond": "ILIMIT3, low-side switch C PEAK current limit (boost leg), VIN = 12 V, VEN = 5 V, typ at TJ = 25 C (Note 8: all min/max tested at TJ = 25 C; over-temperature limits guaranteed by design, characterization and correlation)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Low-side C peak current limit",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
    "min": 6,
    "typ": 8,
    "max": 10,
    "cond": "ILIMIT2, low-side switch B VALLEY current limit (buck leg), VIN = 12 V, VEN = 5 V, typ at TJ = 25 C (Note 8: all min/max tested at TJ = 25 C; over-temperature limits guaranteed by design, characterization and correlation); a valley limit, so the peak inductor current at limit is this plus the ripple",
    "src": "ds",
-   "loc": "p. 7 Electrical Characteristics, Low-side B valley limit"
-  },
-  "current_limit_boost_peak_A": {
-   "typ": 10,
-   "cond": "ILIMIT3, low-side switch C PEAK current limit (boost leg), VIN = 12 V, VEN = 5 V, typ at TJ = 25 C (Note 8: all min/max tested at TJ = 25 C; over-temperature limits guaranteed by design, characterization and correlation)",
-   "src": "ds",
-   "loc": "p. 7 Electrical Characteristics, Low-side C peak current limit"
+   "loc": "p. 7 Electrical Characteristics, Low-side B valley limit",
+   "type": "valley"
   },
   "output_current_limit_1A_A": {
    "min": 0.85,
@@ -487,6 +489,12 @@
    "src": "ds",
    "loc": "p. 6 Recommended Operating Conditions; Absolute Maximum Ratings"
   },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Recommended Operating Conditions; Absolute Maximum Ratings"
+  },
   "thermal_shutdown_C": {
    "typ": 150,
    "cond": "TSTD rising (Note 9)",
@@ -507,7 +515,7 @@
   },
   "theta_jc_K_W": {
    "typ": 3,
-   "cond": "on EV28167-A-Q-00A (Note 6); JESD51-7 value 12 C/W (Note 7)",
+   "cond": "junction to case, on EV28167-A-Q-00A (Note 6); JESD51-7 value 12 C/W (Note 7), face not stated",
    "src": "ds",
    "loc": "p. 6 Thermal Resistance"
   },
@@ -567,7 +575,7 @@
  },
  "curves": {
   "efficiency_vs_iout_12V_pwm": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "efficiency_pct",
    "points": [
     [
@@ -646,7 +654,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled at chosen currents by linear interpolation in log-current; curve clipped at the 60 % axis floor."
   },
   "efficiency_vs_iout_5V_pwm": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "efficiency_pct",
    "points": [
     [
@@ -717,7 +725,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled as above."
   },
   "efficiency_vs_iout_9V_pwm": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "efficiency_pct",
    "points": [
     [
@@ -796,7 +804,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled as above; nearly coincident with the 12 V trace."
   },
   "efficiency_vs_iout_15V_pwm": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "efficiency_pct",
    "points": [
     [
@@ -875,7 +883,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled as above."
   },
   "efficiency_vs_iout_20V_pwm": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "efficiency_pct",
    "points": [
     [
@@ -939,7 +947,7 @@
   },
   "io_max_vs_vin_12V": {
    "x": "input_voltage_V",
-   "y": "output_current_A",
+   "y": "iout_max_A",
    "points": [
     [
      2.828,
@@ -978,7 +986,7 @@
   },
   "io_max_vs_vin_5V": {
    "x": "input_voltage_V",
-   "y": "output_current_A",
+   "y": "iout_max_A",
    "points": [
     [
      2.828,
@@ -1009,7 +1017,7 @@
   },
   "io_max_vs_vin_9V": {
    "x": "input_voltage_V",
-   "y": "output_current_A",
+   "y": "iout_max_A",
    "points": [
     [
      2.828,
@@ -1052,7 +1060,7 @@
   },
   "io_max_vs_vin_15V": {
    "x": "input_voltage_V",
-   "y": "output_current_A",
+   "y": "iout_max_A",
    "points": [
     [
      2.828,
@@ -1091,7 +1099,7 @@
   },
   "io_max_vs_vin_20V": {
    "x": "input_voltage_V",
-   "y": "output_current_A",
+   "y": "iout_max_A",
    "points": [
     [
      2.828,
@@ -1164,7 +1172,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; polyline vertices as drawn (axis -60..100 C, 0..10 A)."
   },
   "thermal_rise_vs_iout_12V": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "temperature_rise_K",
    "points": [
     [
@@ -1243,7 +1251,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; vertices as drawn (axis 0-3 A, 0-40 C)."
   },
   "thermal_rise_vs_iout_5V": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "temperature_rise_K",
    "points": [
     [
@@ -1354,7 +1362,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; vertices as drawn; first x clamped from -0.006 to 0."
   },
   "thermal_rise_vs_iout_9V": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "temperature_rise_K",
    "points": [
     [
@@ -1465,7 +1473,7 @@
    "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; vertices as drawn; first x clamped from -0.006 to 0."
   },
   "thermal_rise_vs_iout_20V": {
-   "x": "output_current_A",
+   "x": "iout_max_A",
    "y": "temperature_rise_K",
    "points": [
     [
@@ -1622,12 +1630,12 @@
    "reason": "COT/constant-off-time control with internal compensation; no error-amplifier gm, gain or COMP pin is documented."
   },
   {
-   "key": "current_limit_A_over_temperature",
+   "key": "current_limit_valley_A_over_temperature",
    "reason": "switch-B valley limit 6/8/10 A is tested at TJ = 25 C only (Note 8); the p. 11 curve gives the typical temperature drift (7.65 A at -40 C to 8.19 A at 85 C)."
   },
   {
-   "key": "current_limit_boost_peak_A",
-   "reason": "switch-C peak limit has a typical value (10 A) only."
+   "key": "current_limit_A_limits",
+   "reason": "The peak limit of switch C has a typical value (10 A) only; no least or greatest one is printed."
   },
   {
    "key": "rt_resistor_role",

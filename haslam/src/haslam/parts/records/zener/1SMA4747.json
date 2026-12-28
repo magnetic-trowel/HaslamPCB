@@ -1,0 +1,340 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1SMA4747",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "zener",
+ "status": "research record",
+ "summary": "1SMA4747: 20 V, 19 to 21 V, 1 W Zener diode, SMA, at most 22 ohm at 12.5 mA.",
+ "family": "Taiwan Semiconductor 1SMA47xx series, glass passivated Zener diode, 1 W",
+ "variants": [
+  {
+   "mpn": "1SMA4747",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/1SMA4737%20SERIES_P2102.pdf",
+   "revision": "Version P2102",
+   "retrieved": "2026-12-25",
+   "sha256": "851776aa033398301fe39d9e7d5e6875b45d5d53a40cc330ca3a4bc796b98be9",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 19.0,
+   "typ": 20.0,
+   "max": 21.0,
+   "cond": "12.5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "note": "the table prints the nominal voltage; the limits are the tolerance of 5 % (p. 2 note 1)"
+  },
+  "vz_at_mA": {
+   "typ": 12.5,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 22.0,
+   "cond": "12.5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 750.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "VR 15.2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 15.2,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": 12.8,
+   "max": 15.9,
+   "cond": "at the test current; the two lines of the range drawn over the nominal voltage",
+   "loc": "p. 6 Fig.8",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "1 % of the axis on linear axes, 3 % of the value on logarithmic ones"
+  },
+  "cj_pF": {
+   "typ": 73.8,
+   "cond": "VR 0 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 5 Fig.5",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 1.25,
+   "cond": "TA 60 C, RthJA below 76.8 K/W (the sheet prints 1 W at 25 C in the row before)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "izsm_A": {
+   "max": 0.225,
+   "cond": "not repetitive, half sine or square pulse of 1/120 s",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 60.0,
+   "cond": "tp 100 us square pulse, TA 25 C before the surge",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     37.1
+    ],
+    [
+     5,
+     10.0
+    ],
+    [
+     20,
+     6.68
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage",
+   "loc": "p. 4 Fig.4",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     19.866
+    ],
+    [
+     1.5,
+     19.882
+    ],
+    [
+     2,
+     19.893
+    ],
+    [
+     3,
+     19.911
+    ],
+    [
+     5,
+     19.935
+    ],
+    [
+     7,
+     19.954
+    ],
+    [
+     10,
+     19.98
+    ],
+    [
+     12.5,
+     20.0
+    ],
+    [
+     15,
+     20.019
+    ],
+    [
+     20,
+     20.053
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 4 Fig.4 and the table of electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 12.5 mA plus the integral of zz_vs_iz"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     73.8
+    ],
+    [
+     1.0,
+     45.6
+    ],
+    [
+     10.0,
+     21.7
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 5 Fig.5",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     1,
+     0.7299
+    ],
+    [
+     2,
+     0.751
+    ],
+    [
+     3,
+     0.7633
+    ],
+    [
+     5,
+     0.7789
+    ],
+    [
+     7,
+     0.7892
+    ],
+    [
+     10,
+     0.8002
+    ],
+    [
+     20,
+     0.8511
+    ],
+    [
+     30,
+     0.8809
+    ],
+    [
+     50,
+     0.9184
+    ],
+    [
+     70,
+     0.9431
+    ],
+    [
+     100,
+     0.9693
+    ],
+    [
+     200,
+     1.02
+    ]
+   ],
+   "cond": "25 C, the maximum line of the two that the figure draws",
+   "loc": "p. 4 Fig.2",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "1SMA4737"
+  }
+ },
+ "package": {
+  "name": "SMA (DO-214AC, Taiwan Semiconductor)",
+  "body_mm": [
+   4.6,
+   2.83,
+   2.5
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.965,
+    0,
+    1.52,
+    1.68
+   ],
+   [
+    2,
+    1.965,
+    0,
+    1.52,
+    1.68
+   ]
+  ],
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds",
+  "loc": "p. 7 package outline DO-214AC, maxima; suggested pad layout: pads 1.52 x 1.68 mm, gap 2.41, centres 3.93, 5.45 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "Fig. 2 draws typical forward curves (minimum and maximum lines); the tables give no forward limit"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "the tables give no forward voltage limit and so no test current"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet states its power ratings for RthJA below 76.8 K/W but gives no value of its own"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W"
+   ],
+   "says": "p. 1 prints 1 W at TA 25 C and 1.25 W at TA 60 C for the same RthJA; the derating curve of Fig. 1 is flat at 1.25 W up to 50 C.",
+   "used": "1.25 W, as printed."
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1115",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS1115(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+   "revision": "SBAS444E, May 2009, revised December 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "733a32a2833bc8336a917a86a7e839a7ce3f50477f098425fd5fc2f5e24be22e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00015,
+   "cond": "IVDD operating supply current, VDD = 3.3 V, 8 SPS, FSR +-2.048 V, 25 C (power-down 0.5 uA typ)",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "IVDD operating, 25 C maximum (300 uA over -40 to 125 C)",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  }
+ }
+}

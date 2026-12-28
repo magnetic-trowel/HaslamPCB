@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90LV048A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90LV048(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90lv048a.pdf",
+   "revision": "SNLS045C, July 1999, revised July 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "59aca1e089c7c4a42565be34eea5ae7089c25ab854b138e92b9c2f9817cadd4c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "ICC, no load, enabled, inputs open: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC, no load, enabled, inputs open: max 15 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Static current with open inputs: 9 mA typ, 15 mA max; switching adds to it.",
+   "used": "the printed typical and maximum, enabled."
+  }
+ ]
+}

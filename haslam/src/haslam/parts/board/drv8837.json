@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8837",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "DRV883[78]C?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8837.pdf",
+   "revision": "SLVSBA4F, revised April 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "3092ce1aa74c098d1bc881f23f3f71846d760b75128bd5a76de04acfcaebdfc2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "computed: IVM typ 0.8 mA + IVCC typ 0.7 mA, 50 kHz PWM, VM = 5 V, VCC = 3 V",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00034,
+   "cond": "computed: IVM typ 40 uA + IVCC typ 300 uA, no PWM",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "computed: IVM max 1.5 mA + IVCC max 1.5 mA, 50 kHz PWM",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supply pins, VM and VCC. The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the sum of both pins: no PWM as the low end, 50 kHz PWM as nominal and maximum; state the motor current as a load of its own."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSR 1-2450E",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TSR.?1-2450E(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, 1 A, pins of a 78xx",
+ "family": "Traco TSR 1E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/tsr1e-datasheet",
+   "revision": "October 8, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "436720461b37bda90816f399700f2aef22efd8f7dc808d60e9429ae3481af99e"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "cout_max_uF": {
+   "max": 1000.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "ripple_mV": {
+   "typ": 80.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "typ": 520.0,
+   "cond": "pulse width modulation",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 7.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 92.0,
+   "cond": "full load, nominal input voltage",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  }
+ },
+ "package": {
+  "name": "SIP3 11.6x7.5x10.2mm",
+  "body_mm": [
+   11.6,
+   7.5,
+   10.2
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 3, Outline Dimensions"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states no input current without load."
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2705MFX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2705MFX-ADJ: 2.2-7 V input step-up converter with an integrated 0.7 ohm switch, 150 mA peak current, output up to 20 V, on and off control with a 400 ns off-time, 1.237 V reference, 40 uA idle current, SOT-23-5 (DBV0005A).",
+ "family": "LM2705",
+ "variants": [
+  {
+   "mpn": "LM2705MFX-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2705.pdf",
+   "revision": "SNVS191F - NOVEMBER 2002 - REVISED OCTOBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "b06074612fdc7aeed5c40ebe689b21e64bb42dda987af7a7b8757f2e2d743773"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 7.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 7.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.8,
+   "cond": "on and off threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_V": {
+   "max": 21.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 164.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 116.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 27.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 13.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 27.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "idle, FB 1.3 V; 235 typ while switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.189,
+   "typ": 1.237,
+   "max": 1.269,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.1,
+   "typ": 0.15,
+   "max": 0.18,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "switch_low_side_mohm": {
+   "typ": 700.0,
+   "max": 1600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_off_time_ns": {
+   "typ": 400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: the switch turns off at the peak current and stays off for 400 ns",
+   "src": "ds",
+   "loc": "switch off time and current limit",
+   "set_by": "none",
+   "check": "f stays below 1/(t_on + 400 ns); no frequency is printed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.237 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 3 pin functions, FB",
+   "check": "V_OUT 20 V with R2 33 kohm: R1 = 500.5 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the switch turns off at the current limit and stays off for 400 ns; there is no clock"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the sheet gives only an upper end on the front page"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 DBV0005A land pattern"
+ }
+}

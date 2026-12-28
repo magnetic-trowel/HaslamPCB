@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD32F405xx",
+ "manufacturer": "GigaDevice Semiconductor",
+ "class": "mcu",
+ "status": "board record",
+ "match": "GD32F405",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/06dccfd36e8947908a93fcdfb16d6367.pdf",
+   "revision": "1.0 Initial Release Oct. 25, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "824ce8ab21b66f5d1df794c8af0e67bdb87139bc3b509e61f60dc19a08729eac"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0992,
+   "cond": "run mode from Flash, 168 MHz, all peripherals enabled, VDD = 3.3 V: typ 99.2 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 12"
+  },
+  "supply_min_A": {
+   "typ": 0.0601,
+   "cond": "run mode from Flash, 168 MHz, all peripherals disabled, VDD = 3.3 V: typ 60.1 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 12"
+  },
+  "supply_max_A": {
+   "typ": 0.0992,
+   "cond": "run mode from Flash, 168 MHz, all peripherals enabled, VDD = 3.3 V: typ 99.2 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 12"
+  },
+  "supply_V": {
+   "min": 2.6,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage: min 2.6 V, typ 3.3 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 43, DC operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values only. At 108 MHz: 56.3 mA with the peripherals enabled, 35.2 mA disabled. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled as the low end, all enabled as the nominal value, which the supply reaches only with everything switched on; no larger value is printed."
+  }
+ ]
+}

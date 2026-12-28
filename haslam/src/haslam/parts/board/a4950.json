@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A4950",
+ "manufacturer": "Allegro",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)A4950(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/a4950-datasheet.pdf",
+   "revision": "A4950-DS, Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "9878d992aa310a2723f08f76c91ec80f3ecbf734a5e5505f21a3451319e22b76"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 40,
+   "cond": "VBB",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "IBB, fPWM < 30 kHz, VBB = 8 to 40 V",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "IBB, fPWM < 30 kHz, maximum",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "iout_max_A": {
+   "max": 3.5,
+   "cond": "output current, duty cycle 100 %, absolute maximum; may need thermal derating",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "sw_abs_max_V": {
+   "max": 42,
+   "cond": "motor outputs, absolute maximum (VBB 40 V)",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "theta_ja_K_W": {
+   "typ": 35,
+   "cond": "LJ (SOIC), 4-layer JEDEC board; 62 on 2 layers with 0.8 in2 of 2 oz copper each side",
+   "src": "ds",
+   "loc": "p. 2, Thermal Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the supply pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ],
+ "notes": [
+  "The sheet prints only the sum of source and sink on-resistance, 0.6 ohm typ, 0.8 max at 2.5 A and 25 C (p. 3); no value per switch is recorded."
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90CF386",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90CF386",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90cf386.pdf",
+   "revision": "SNLS055J, November 1999, revised May 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "76f103c3e2fcce7ec443d5aed17100d6247739dfcfa6765457bef79501f6f445"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.043,
+   "max": 0.06,
+   "cond": "ICCRG, 16 grey scale, 65 MHz: typ 43 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.028,
+   "max": 0.045,
+   "cond": "ICCRG, 16 grey scale, 32.5 MHz: typ 28 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.135,
+   "cond": "ICCRW, worst case pattern, 85 MHz: max 135 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiver with 8 pF loads: 16 grey scale pattern at 65 MHz 43 mA typ, 60 mA max, at 32.5 MHz 28 mA typ; worst case pattern at 85 MHz 96 mA typ, 135 mA max; powered down 140 uA.",
+   "used": "the grey scale pattern at 65 MHz as nominal, at 32.5 MHz as the low end, the worst case pattern at 85 MHz as the high end."
+  }
+ ]
+}

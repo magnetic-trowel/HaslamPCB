@@ -1,0 +1,217 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LG L29K-G2J1-24",
+ "manufacturer": "ams OSRAM",
+ "class": "led",
+ "chips": {
+  "green": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "LG L29K-G2J1-24: LED, green, InGaAlP, for low currents, 0603 (1.7 x 0.8 mm).",
+ "family": "OSRAM SMARTLED 0603 LG L29K",
+ "variants": [
+  {
+   "mpn": "LG L29K-G2J1-24",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24593fb250ab2bec75d4ef1df1696081.pdf?productCode=C3975102",
+   "revision": "Version 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "08b9758020d2b20be35d7b3625533a113fd1ad3eaa8d30a4c67a72bdf6d13a1a",
+   "note": "copy of the maker's sheet kept by LCSC under C3975102"
+  }
+ ],
+ "package": {
+  "name": "0603 (1.7 x 0.8 mm)",
+  "body_mm": [
+   1.7,
+   0.8,
+   0.67
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.75,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    0.75,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 11 recommended pads, length, width and gap 0.8 0.8 0.7 mm; body p. 10, nominal, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "min": 1.7,
+   "typ": 1.7,
+   "max": 2.2,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 2.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 100.0,
+   "cond": "10 us pulses, duty 0.005",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 12.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 10.0,
+   "cond": "VR = 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -2.3,
+   "cond": "IF = 2 mA, -10 to 100 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "FR4 board, pads of 5 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 160.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "min": 566.0,
+   "typ": 570.0,
+   "max": 575.0,
+   "cond": "dominant, 2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 572.0,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 2.24,
+   "max": 5.6,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 110.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_js_K_W": {
+   "max": 310.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     85.05,
+     20.0
+    ],
+    [
+     100.0,
+     7.515
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature; 20 mA below 85 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Max. Permissible Forward Current",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet prints no power rating."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The axis of the figure is printed in powers of ten that the figure reader does not know: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

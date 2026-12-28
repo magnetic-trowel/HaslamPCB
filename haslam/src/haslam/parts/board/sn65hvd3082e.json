@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD3082E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN[67]5HVD308[258]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd3082e.pdf",
+   "revision": "SLLS562O, August 2009, revised July 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "7870ed3f8ee7f309e28a3d22e1e7d7c344d14662473a6229fe1ae3a903a5f781"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 7, 6.3 recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.000425,
+   "cond": "ICC, driver and receiver enabled, no load: typ 425 uA",
+   "src": "ds",
+   "loc": "p. 9, 6.8 supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "ICC, receiver enabled, driver disabled, no load: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 9, 6.8 supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.043,
+   "cond": "computed: 0.425 mA plus the bus current of the driver, VOD typ 2.3 V into 54 ohm (p. 8) = 42.6 mA",
+   "src": "ds",
+   "loc": "p. 9, 6.8 supply current",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the current without a bus load; the current of a driver on a line terminated at both ends (54 ohm) comes on top while it sends. The faster SN65HVD3085E and SN65HVD3088E share the table; the current rises with the data rate (figures in the sheet).",
+   "used": "receiving as the low end, driver and receiver enabled without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

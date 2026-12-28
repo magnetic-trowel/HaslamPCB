@@ -1,0 +1,289 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS82084SILR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS82084SILR: 2.5-6 V input, 2 A synchronous step-down power module with the 0.47 uH inductor and 31/23 mohm switches inside, output 0.8 V to the input, 2.4 MHz with power save mode, 0.8 V reference, power good, MicroSiP-8 (SIL0008C).",
+ "family": "TPS82084 (2 A) and TPS82085 (3 A)",
+ "variants": [
+  {
+   "mpn": "TPS82084SILR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS82085SILR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps82085.pdf",
+   "revision": "SLVSCN4D - OCTOBER 2014 - REVISED JUNE 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "663e78165cc7b735cd507bd7f659d819b6045a610a6d92c04d4a076ca0679859"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "EN, PG, VIN, FB, VOUT",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "module temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "PWM; up to 817 mV in power save mode with 22 uF",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2400.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 31.0,
+   "max": 56.0,
+   "cond": "500 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 23.0,
+   "max": 45.0,
+   "cond": "500 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "dropout_resistance_mohm": {
+   "typ": 69.0,
+   "cond": "100 % duty, inductor included",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 25.0,
+   "cond": "no load, not switching, TJ -40 to 85 C, VIN 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 5.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.3,
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 64.6,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 30.1,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.5,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.1,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.3,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 17.2,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 3.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock pin: the on time follows the input and output voltage for 2.4 MHz typ",
+   "src": "ds",
+   "loc": "p. 7 section PWM operation",
+   "check": "1 A: 2.4 MHz typ in the table on p. 5",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 3",
+   "check": "V_OUT 1.2 V with R2 180 kohm: R1 = 90 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "MicroSiP-8 (SIL0008C)",
+  "body_mm": [
+   3,
+   2.8,
+   1.33
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "PG",
+   "3": "VIN",
+   "4": "VIN",
+   "5": "GND",
+   "6": "GND",
+   "7": "FB",
+   "8": "VOUT",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "2",
+    -1.1,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "3",
+    -1.1,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "4",
+    -1.1,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "5",
+    1.1,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "6",
+    1.1,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "7",
+    1.1,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "8",
+    1.1,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.1,
+    1.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 SIL0008C land pattern",
+  "lands_are": "mask_opening",
+  "mask_margin_mm": 0.05
+ }
+}

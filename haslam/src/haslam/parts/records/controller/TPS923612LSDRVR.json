@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS923612LSDRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS923612LSDRVR: 2.5-5.5 V input synchronous LED-driver boost up to 30 V, 2.25 A peak limit, 400 kHz, 203 mV feedback, analog dimming by PWM, WSON-6 (DRV0006A).",
+ "family": "TPS923610, TPS923611, TPS923612",
+ "variants": [
+  {
+   "mpn": "TPS923610DRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS923611DRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS923611LSDRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS923612DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS923612LSDRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps923610.pdf",
+   "revision": "SNVSCN8B - SEPTEMBER 2025 - REVISED OCTOBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "08e4690752f45d6cc0c5fa0bf8e1f41d9afa84a094150016ef4a69154a7fe228"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "VOUT",
+   "3": "GND",
+   "4": "FB",
+   "5": "ADIM",
+   "6": "VIN",
+   "7": "the sheet does not name it in the pin table"
+  },
+  "src": "ds",
+  "loc": "p. 27 DRV0006A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VIN 3.6 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "typ": 400.0,
+   "cond": "VIN 3.6 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.198,
+   "typ": 0.203,
+   "max": 0.207,
+   "cond": "LED current feedback at full duty",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.95,
+   "typ": 2.25,
+   "max": 2.6,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 260.0,
+   "max": 300.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 93.71,
+   "cond": "DRV package, standard board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 32.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.49,
+   "cond": "VIN 3.6 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.05,
+   "typ": 2.17,
+   "cond": "VIN 3.6 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.13,
+   "max": 0.25,
+   "cond": "ADIM 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "ADIM, TJ up to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.385,
+   "cond": "ADIM, TJ up to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "typ": 150.0,
+   "cond": "TJ falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vout_V": {
+   "min": 7.0,
+   "max": 30.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "max": 420.0,
+   "cond": "VIN 3.6 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 625.0,
+   "max": 925.0,
+   "cond": "VIN 3.6 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_min_pct": {
+   "min": 8.0,
+   "cond": "VIN 3.6 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 29.6,
+   "typ": 30.5,
+   "max": 31.4,
+   "cond": "TJ up to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 81.69,
+   "cond": "DRV package, evaluation board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 108.56,
+   "cond": "DRV package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "I_LED = V_FB/R_SET, V_FB 200 mV at full dimming duty, R_SET from FB to GND in series with the LED string",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "method": "text",
+   "check": "computed: 10 ohm: 20 mA"
+  },
+  "clock_setting": {
+   "expr": "f_SW = 400 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the smallest duty cycle (duty_min_pct) and not a time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

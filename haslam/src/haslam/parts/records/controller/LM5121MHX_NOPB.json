@@ -1,0 +1,443 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5121MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5121MHX: 4.5-65 V input synchronous step-up controller for external N-channel transistors with control of a disconnection switch, inrush limit and circuit breaker, to 1 MHz, 1.2 V reference, peak current mode control, HTSSOP-20 with pad (PWP0020A).",
+ "family": "LM5121",
+ "variants": [
+  {
+   "mpn": "LM5121MHX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5121.pdf",
+   "revision": "SNVS963C - SEPTEMBER 2013 - REVISED JUNE 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "2dd8d0093e57c608cd7a0caf7599c014b9cb6e2b28b7babe3dca66a6da281e14"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 65.0,
+   "cond": "recommended operating conditions; 3 V at CSP and CSN with VIN held up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 75.0,
+   "cond": "VIN, CSP, CSN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "max": 105.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 100.0,
+   "cond": "recommended switch node voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 5000.0,
+   "cond": "into VIN, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 9.0,
+   "max": 17.0,
+   "cond": "UVLO at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.9,
+   "typ": 7.6,
+   "max": 8.3,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.0,
+   "max": 4.1,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_pin_V": {
+   "min": 1.17,
+   "typ": 1.2,
+   "max": 1.23,
+   "cond": "UVLO pin rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.188,
+   "typ": 1.2,
+   "max": 1.212,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gain_dB": {
+   "typ": 80.0,
+   "cond": "DC gain",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 450.0,
+   "max": 500.0,
+   "cond": "RT 20 kohm; 875 typ at 10 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 65.5,
+   "typ": 75.0,
+   "max": 87.5,
+   "cond": "CSP to CSN, cycle-by-cycle limit, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "inrush_threshold_mV": {
+   "min": 80.0,
+   "typ": 110.0,
+   "max": 133.0,
+   "cond": "CSP to CSN",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "breaker_threshold_mV": {
+   "min": 143.0,
+   "typ": 160.0,
+   "max": 170.0,
+   "cond": "CSP to CSN, rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "cond": "LO, slope resistor 20 kohm; 300 at 200 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 7.5,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "dead_time_ns": {
+   "min": 50.0,
+   "typ": 80.0,
+   "max": 115.0,
+   "cond": "LO fall to HO rise, no load; 60 to 105 the other way",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_source_A": {
+   "typ": 1.9,
+   "cond": "HO, driver supply 7.6 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_sink_A": {
+   "typ": 3.2,
+   "cond": "HO, driver supply 7.6 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_source_A": {
+   "typ": 2.0,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_sink_A": {
+   "typ": 3.2,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "typical, board not stated in the row",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "max": 1000,
+   "cond": "free running or synchronised, up to 1 MHz; no lower end printed",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 9e9/f_SW (ohm, Hz)",
+   "src": "ds",
+   "loc": "p. 15 eq. 4",
+   "set_by": "resistor",
+   "check": "R_T 20 kohm: 450 kHz, as in the table on p. 6"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 36 eq. 34",
+   "check": "V_OUT 12 V with R_FB1 5.62 kohm: R_FB2 = 50.58 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak inductor current = V_CS-TH1/R_S, V_CS-TH1 75 mV typ, less the slope compensation",
+   "src": "ds",
+   "loc": "p. 7 cycle-by-cycle threshold",
+   "check": "10 mohm: 7.5 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "pins": {
+   "1": "DS",
+   "2": "DG",
+   "3": "CSN",
+   "4": "CSP",
+   "5": "VIN",
+   "6": "UVLO",
+   "7": "SS",
+   "8": "SYNCIN/RT",
+   "9": "AGND",
+   "10": "FB",
+   "11": "COMP",
+   "12": "SLOPE",
+   "13": "MODE",
+   "14": "RES",
+   "15": "PGND",
+   "16": "LO",
+   "17": "VCC",
+   "18": "SW",
+   "19": "HO",
+   "20": "BST",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 48 PWP0020A land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the soft-start time (p. 18 eq. 11); it is not stored in this record"
+ ]
+}

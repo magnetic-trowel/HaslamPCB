@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK00301",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK00301(?!A)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk00301.pdf",
+   "revision": "SNAS512L, September 2011, revised April 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "b01e04700b9dfc2ac1a7b5dc4e37be60b13df1a70de32f120965ff1e69a081a6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1285,
+   "cond": "computed: 8.5 mA + 26 mA + 26 mA + 34 mA + 34 mA, core + two LVDS banks + two banks of LVDS outputs, typ",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.477,
+   "cond": "computed: 13.5 mA + 27 mA + 27 mA + 197 mA + 197 mA + 5.5 mA + 10 mA, core with crystal, two LVPECL banks, two banks of LVPECL outputs, LVCMOS core and output, maxima",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core 8.5 mA typ; each bank as LVDS 26 mA in the core and 34 mA at the outputs, as LVPECL 20 mA and 165 mA, as HCSL 35 mA and 87 mA; the LVCMOS output adds 3.5 mA and 9 mA. The load current of the outputs is in it (50 ohm).",
+   "used": "both banks as LVDS as nominal, both as LVPECL with the LVCMOS output and the crystal oscillator at the maxima as the high end."
+  }
+ ]
+}

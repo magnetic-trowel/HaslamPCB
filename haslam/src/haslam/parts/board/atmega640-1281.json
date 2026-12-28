@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega640/1280/1281/2561",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATmega(640|128[01]|2561)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf",
+   "revision": "DS40002211A",
+   "retrieved": "2026-11-01",
+   "sha256": "978a018098bc1a136d3232b1b58aa3c652324c9b693a99830e0770bed2c76fb4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "active, 8 MHz, VCC = 5 V: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 356, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0027,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 2.7 mA",
+   "src": "ds",
+   "loc": "p. 356, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "active, 8 MHz, VCC = 5 V, -40 to 85 C: max 14 mA",
+   "src": "ds",
+   "loc": "p. 356, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The parts run up to 16 MHz, where they draw more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ]
+}

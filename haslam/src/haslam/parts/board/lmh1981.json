@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMH1981",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMH1981(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmh1981.pdf",
+   "revision": "SNLS214H, April 2006, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "e5fbb9ad7587bc0cb6f221f3a99caa48789f315585569322430d09ae3c91c0f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "ICC, no input signal, VCC = 5 V: typ 11 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0135,
+   "cond": "ICC, no input signal, VCC = 5 V: max 13.5 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed without an input signal: 11 mA typ, 13.5 mA max at 5 V, 9.5 and 11.5 mA at 3.3 V.",
+   "used": "the 5 V values."
+  }
+ ]
+}

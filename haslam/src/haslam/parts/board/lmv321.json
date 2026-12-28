@@ -17,11 +17,41 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC supply voltage, single-supply operation",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00013,
+   "cond": "ICC supply current, LMV321I, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, 6.8 Electrical Characteristics: VCC+ = 5 V"
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "ICC supply current, LMV321I, VCC = 5 V, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 7, 6.8 Electrical Characteristics: VCC+ = 5 V"
+  },
   "gain_bandwidth_MHz": {
    "typ": 1,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 7, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VCC = 2.7 V the current is lower (page 6): LMV321 80 uA typ / 170 uA max, LMV358 140 / 340 uA, LMV324 260 / 680 uA. Over -40 to 125 C the 5 V maxima are 350 (LMV321), 615 (LMV358) and 1160 uA (LMV324).",
+   "used": "the 5 V, 25 C row."
+  }
+ ]
 }

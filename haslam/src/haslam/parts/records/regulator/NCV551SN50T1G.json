@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV551SN50T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV551SN50T1G: 150 mA CMOS low-dropout regulator for automotive use with enable, 5 V fixed output, up to 12 V input, 4 uA quiescent current, SOT-23-5 (TSOP-5, case 483).",
+ "family": "NCV551",
+ "variants": [
+  {
+   "mpn": "NCV551SN18T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV551SN25T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV551SN28T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV551SN33T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV551SN50T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp551-d.pdf",
+   "revision": "January, 2026 - Rev. 20",
+   "retrieved": "2026-12-25",
+   "sha256": "5697aa0f8204b75cfde1a98f7074e9b5132e0b58037519967b5912c7a1909b71"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 12.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "output 3 % below its value at 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 285.7,
+   "max": 464.3,
+   "cond": "10 to 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /40/65 mV; times 1/.14"
+  },
+  "current_short_A": {
+   "min": 0.16,
+   "typ": 0.35,
+   "max": 0.6,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "100 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature in the maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "stable with ceramic capacitors from this value",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "from a few mohm up",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_V": {
+   "max": 12.0,
+   "cond": "upper end of the line regulation test; the sheet has no operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "10 mA, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.667,
+   "max": 5.0,
+   "cond": "VIN from VOUT + 1 V to 12 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/30 mV; times 1/6"
+  },
+  "dropout_mV": {
+   "typ": 40.0,
+   "max": 150.0,
+   "cond": "output 3 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.01,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 14 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives the short-circuit current only"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figures are over temperature at up to 150 mA and were not digitized; the table gives 10 mA"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the figures are of the 2.8 and 3.3 V versions"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

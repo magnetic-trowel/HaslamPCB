@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC7578",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC7578",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac7578.pdf",
+   "revision": "SBAS496B, March 2010, revised August 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "384236e44db678a780a49a838ad881d32bbc8c177e9d0b985093ceb4aca60f72"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "AVDD",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.00102,
+   "cond": "AVDD 3.6 to 5.5 V, normal mode",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0014,
+   "cond": "AVDD 3.6 to 5.5 V, normal mode, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FF200R12KT4",
+ "manufacturer": "Infineon",
+ "class": "igbt",
+ "status": "research record",
+ "summary": "FF200R12KT4: half bridge module of two IGBT4 with diodes, 1200 V, 200 A, 62 mm module.",
+ "family": "Infineon 62 mm C-series, trench field stop IGBT4 half bridge",
+ "variants": [
+  {
+   "mpn": "FF200R12KT4",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f1b770e119da569261fe4be8ae7fdb00.pdf?productCode=C541002",
+   "revision": "revision: 2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "b3bfd0926f94fc96e9f2aead6c2f486e44e17dd72f7269d999619ccf419aa623",
+   "note": "copy of the maker's sheet kept by LCSC under C541002"
+  }
+ ],
+ "package": {
+  "name": "62 mm module",
+  "body_mm": [
+   106.4,
+   61.4,
+   31.4
+  ],
+  "pins": {
+   "1": "E1C2",
+   "2": "E2",
+   "3": "C1",
+   "4": "G1",
+   "5": "E1 (sense)",
+   "6": "G2",
+   "7": "E2 (sense)"
+  },
+  "src": "ds",
+  "loc": "p. 7 package outline"
+ },
+ "params": {
+  "switches_count": {
+   "typ": 2,
+   "cond": "counted in the circuit diagram",
+   "src": "ds",
+   "loc": "p. 7 circuit diagram",
+   "method": "computed"
+  },
+  "vces_max_V": {
+   "max": 1200.0,
+   "cond": "absolute maximum, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vge_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum, ±",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vge_th_V": {
+   "min": 5.2,
+   "typ": 5.8,
+   "max": 6.4,
+   "cond": "VCE = VGE, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ic_max_A": {
+   "max": 200.0,
+   "cond": "TC 100 C, junction at 175 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "icm_A": {
+   "max": 400.0,
+   "cond": "repetitive peak, 1 ms",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 1.75,
+   "max": 2.15,
+   "cond": "VGE 15 V, 200 A, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eon_mJ": {
+   "typ": 10.0,
+   "cond": "inductive load, 600 V, 200 A, VGE 15 V, RG 2.4 ohm, 25 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eoff_mJ": {
+   "typ": 14.0,
+   "cond": "inductive load, 600 V, 200 A, VGE 15 V, RG 2.4 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "switching_at_A": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "switching_at_V": {
+   "typ": 600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rg_test_ohm": {
+   "typ": 2.4,
+   "cond": "gate resistor of the switching test",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 1800.0,
+   "cond": "VGE -15 to 15 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cies_pF": {
+   "typ": 14000.0,
+   "cond": "25 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cres_pF": {
+   "typ": 500.0,
+   "cond": "25 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "short_circuit_us": {
+   "min": 10.0,
+   "cond": "permitted for VGE up to 15 V, VCC 900 V, 150 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "diode_vf_V": {
+   "typ": 1.65,
+   "max": 2.15,
+   "cond": "200 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_vf_at_A": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_qrr_nC": {
+   "typ": 20000.0,
+   "cond": "200 A, 600 V, 4000 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature (Tvj op) under switching conditions; the sheet allows 175 C for the current ratings",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 0.135,
+   "cond": "junction to case, one IGBT; face not stated",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "diode_theta_jc_K_W": {
+   "max": 0.2,
+   "cond": "junction to case, one diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ic_25C_A": {
+   "max": 320.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "if_max_A": {
+   "max": 200.0,
+   "cond": "diode, DC, case temperature not stated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1100.0,
+   "cond": "TC 25 C, one switch, junction at 175 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vce_sat_125C_V": {
+   "typ": 2.05,
+   "cond": "VGE 15 V, 200 A, 125 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vce_sat_150C_V": {
+   "typ": 2.1,
+   "cond": "VGE 15 V, 200 A, 150 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eon_125C_mJ": {
+   "typ": 15.0,
+   "cond": "inductive load, 600 V, 200 A, VGE 15 V, RG 2.4 ohm, 125 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eoff_125C_mJ": {
+   "typ": 20.0,
+   "cond": "inductive load, 600 V, 200 A, VGE 15 V, RG 2.4 ohm, 125 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eon_150C_mJ": {
+   "typ": 17.0,
+   "cond": "inductive load, 600 V, 200 A, VGE 15 V, RG 2.4 ohm, 150 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "eoff_150C_mJ": {
+   "typ": 23.0,
+   "cond": "inductive load, 600 V, 200 A, VGE 15 V, RG 2.4 ohm, 150 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rg_int_ohm": {
+   "typ": 3.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "diode_vf_150C_V": {
+   "typ": 1.65,
+   "cond": "200 A, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_qrr_125C_nC": {
+   "typ": 32000.0,
+   "cond": "200 A, 600 V, 4000 A/µs, 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_qrr_150C_nC": {
+   "typ": 45000.0,
+   "cond": "200 A, 600 V, 4000 A/µs, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_erec_mJ": {
+   "typ": 9.0,
+   "cond": "recovery loss in the diode, 200 A, 600 V, 4000 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_erec_125C_mJ": {
+   "typ": 16.0,
+   "cond": "recovery loss in the diode, 200 A, 600 V, 4000 A/µs, 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_erec_150C_mJ": {
+   "typ": 17.5,
+   "cond": "recovery loss in the diode, 200 A, 600 V, 4000 A/µs, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Switch 1 is the upper one, between terminals 3 and 1; switch 2 the lower one, between 1 and 2.",
+  "eon_mJ is at VGE ±15 V.",
+  "The sheet is marked Preliminary Data."
+ ],
+ "gaps": [
+  {
+   "key": "coes_pF",
+   "reason": "The sheet gives no output capacitance."
+  },
+  {
+   "key": "diode_trr_ns",
+   "reason": "The sheet gives no recovery time."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "eon_vs_ic",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "eoff_vs_ic",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "diode_vf_vs_if",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The power terminals are screwed: a bus bar or a board with rings, no land pattern in the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

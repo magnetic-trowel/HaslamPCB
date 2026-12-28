@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AM26LS31CDR, AM26LS31CN",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "(?i)AM26LS31(?![0-9M])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/am26ls31.pdf",
+   "revision": "SLLS114N, January 1979, revised June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "27f604cb8cde4757a1c3a740181b5c161baf0b0ee1d60231a83b8825022e5deb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC, AM26LS31C",
+   "src": "ds",
+   "loc": "p. 5, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "ICC, outputs disabled, PDIP, SO, SOIC and SSOP: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC, outputs disabled, PDIP, SO, SOIC and SSOP: max 3 mA; the other packages 32 mA typical and 80 mA at most",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current of the lines, which the outputs drive at up to 20 mA each, is not in these numbers. Before revision N the sheet gave 32 mA typical and 80 mA at most for every package (p. 16).",
+   "used": "ICC of the present sheet"
+  }
+ ]
+}

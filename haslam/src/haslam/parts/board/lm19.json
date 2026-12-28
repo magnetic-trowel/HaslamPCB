@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM19",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM19CIZ",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm19.pdf",
+   "revision": "SNIS122E, May 2001, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "6e68ea000cd98b5e5418376134042f6547d2afd3592b22210bfa4aae39b7b3c1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.5e-06,
+   "max": 1e-05,
+   "cond": "quiescent current, over temperature: typ 4.5 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1e-05,
+   "cond": "quiescent current, over temperature: max 10 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 4.5 uA typ, 10 uA max over temperature; at 0.8 V or less 0.02 uA. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

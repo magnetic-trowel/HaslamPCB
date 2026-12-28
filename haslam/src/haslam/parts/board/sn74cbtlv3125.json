@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CBTLV3125",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CBTLV3125(?![0-9])",
+ "summary": "SN74CBTLV3125: quad bus switch, low voltage.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cbtlv3125.pdf",
+   "revision": "SCDS037K - DECEMBER 1997 - REVISED JULY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5bc081f82c65b0ec7366191f1cd7e422691c1d7a035a8ab86de9a27864a88f94"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, VCC = 3.6 V, IO = 0, VI = VCC or GND",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "input capacitance, control inputs, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "on-resistance, VCC = 3 V, VI = 0, II = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "switch off, OE = VCC",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 90.0,
+   "max": 157.0,
+   "cond": "junction to ambient, by package: D 123.0, DGV 127, PW 148.9, RGY 101.81, DBQ 90, DYY 157.0, BQA 122.4",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

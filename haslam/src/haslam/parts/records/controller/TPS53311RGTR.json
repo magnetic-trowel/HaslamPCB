@@ -1,0 +1,312 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS53311RGTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS53311RGTR: 2.9-6 V input, 3 A synchronous step-down converter, 1.1 MHz with synchronization, voltage mode control with external compensation, 0.6 V reference, master and slave clocking 180 degrees apart, QFN-16 3x3, VQFN-16 (RGT0016F).",
+ "family": "TPS53311",
+ "variants": [
+  {
+   "mpn": "TPS53311RGTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps53311.pdf",
+   "revision": "SLUSA41B - JUNE 2010 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "7a23b8867ac033e6ae60a04c70cbf1ee6195736d498e2e4fd8c85f9a0806a45a"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.9,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 51.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 2200.0,
+   "max": 3500.0,
+   "cond": "VDD standby",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.2,
+   "typ": 4.5,
+   "max": 4.8,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "clock_kHz": {
+   "min": 990.0,
+   "typ": 1100.0,
+   "max": 1210.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 140.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 1.1 MHz; SYNC locks it to a clock",
+   "src": "ds",
+   "loc": "p. 6 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1100 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 327 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 1",
+   "check": "V_OUT 1.5 V with R2 2 kohm: R1 = 3 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "switch_high_side_mohm",
+   "reason": "the tables give no resistance; the front page prints 24 mohm with 3.3 V input and 19 mohm with 5 V, without naming the switch"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RGT0016F)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "SYNC",
+   "3": "PGD",
+   "4": "VBST",
+   "5": "SW",
+   "6": "SW",
+   "7": "SW",
+   "8": "PS",
+   "9": "COMP",
+   "10": "FB",
+   "11": "AGND",
+   "12": "VDD",
+   "13": "VIN",
+   "14": "VIN",
+   "15": "PGND",
+   "16": "PGND",
+   "17": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    1.65,
+    1.65
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 RGT0016F land pattern"
+ }
+}

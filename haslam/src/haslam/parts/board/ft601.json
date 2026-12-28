@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT601Q",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT60[01]Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/14ad50006d3f47709442a70c03b1a52e.pdf?productCode=C1550513",
+   "revision": "Version 1.05",
+   "retrieved": "2026-12-25",
+   "sha256": "9b5b76cc23a65d5eb8e050d6ca2495534eaf6ac12799393f89ddbb5789e7541f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1945,
+   "cond": "computed: Icc_3 185 mA (SuperSpeed, multi-channel FIFO) + Iccio_2 9.5 mA (data transfer)",
+   "src": "ds",
+   "loc": "p. 20, DC characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0745,
+   "cond": "computed: Icc_1 70 mA (idle, SuperSpeed) + Iccio_1 4.5 mA (no transfer)",
+   "src": "ds",
+   "loc": "p. 20, DC characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.1945,
+   "cond": "computed: Icc_3 185 mA + Iccio_2 9.5 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 20, DC characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One value each, sum of the core and the I/O supply. SuperSpeed traffic on several channels 185 mA and 9.5 mA; idle SuperSpeed 70 mA and 4.5 mA, idle High Speed 65 mA; suspended 4 mA.",
+   "used": "idle on SuperSpeed as the low end, traffic as nominal and high end."
+  }
+ ]
+}

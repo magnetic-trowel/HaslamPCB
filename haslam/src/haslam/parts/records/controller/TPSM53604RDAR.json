@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM53604RDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM53604RDAR: 3.8-36 V input, 4 A step-down module with integrated inductor, output of 1 to 7 V by a divider, 1.4 MHz, 1 V reference, 24 uA quiescent current, 5.5x5 mm QFN-15, B3QFN-15 (RDA0015A).",
+ "family": "TPSM53604",
+ "variants": [
+  {
+   "mpn": "TPSM53604RDAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm53604.pdf",
+   "revision": "SNVSBC9C - NOVEMBER 2019 - REVISED SEPTEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "fb8fd1f25532733d4075ccd11e653a2d9da6ec8ef4aa5d215a25230ab97969ff"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 7.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 19.5,
+   "cond": "test board of the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 24.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.55,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 5.5,
+   "cond": "output overcurrent threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "output overcurrent"
+  },
+  "clock_kHz": {
+   "typ": 1400.0,
+   "cond": "2 A, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "front page, operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 1.4 MHz",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 196 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "V_OUT 5 V with R_FBB 2.49 kohm: R_FBT = 9.96 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "notes": [
+  "The exposed pad has two 1.5 mm wide extensions, 4.6 mm over all, that the land pattern here leaves out"
+ ],
+ "package": {
+  "name": "B3QFN-15 (RDA0015A)",
+  "body_mm": [
+   5.5,
+   5,
+   4.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "NC",
+   "4": "DNC",
+   "5": "DNC",
+   "6": "PGOOD",
+   "7": "VOUT",
+   "8": "VOUT",
+   "9": "FB",
+   "10": "NC",
+   "11": "NC",
+   "12": "AGND",
+   "13": "V5V",
+   "14": "VIN",
+   "15": "PGND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.0,
+    -2.145,
+    1.4,
+    0.5
+   ],
+   [
+    "2",
+    -2.35,
+    -1.17,
+    0.7,
+    0.35
+   ],
+   [
+    "3",
+    -2.35,
+    -0.52,
+    0.7,
+    0.35
+   ],
+   [
+    "4",
+    -2.35,
+    0.13,
+    0.7,
+    0.35
+   ],
+   [
+    "5",
+    -2.35,
+    0.78,
+    0.7,
+    0.35
+   ],
+   [
+    "6",
+    -2.35,
+    1.43,
+    0.7,
+    0.35
+   ],
+   [
+    "7",
+    -2.0,
+    2.155,
+    1.4,
+    0.5
+   ],
+   [
+    "8",
+    2.0,
+    2.155,
+    1.4,
+    0.5
+   ],
+   [
+    "9",
+    2.35,
+    1.43,
+    0.7,
+    0.35
+   ],
+   [
+    "10",
+    2.35,
+    0.78,
+    0.7,
+    0.35
+   ],
+   [
+    "11",
+    2.35,
+    0.13,
+    0.7,
+    0.35
+   ],
+   [
+    "12",
+    2.35,
+    -0.52,
+    0.7,
+    0.35
+   ],
+   [
+    "13",
+    2.35,
+    -1.17,
+    0.7,
+    0.35
+   ],
+   [
+    "14",
+    2.0,
+    -2.145,
+    1.4,
+    0.5
+   ],
+   [
+    "15",
+    0,
+    0,
+    2.5,
+    2.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 RDA0015A land pattern"
+ }
+}

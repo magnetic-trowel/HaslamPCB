@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DSO32",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DSO32(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/42dbf8f1db60fe30e78762665e95b0db.pdf?productCode=C1864162",
+   "revision": "DocID032891 Rev 1",
+   "retrieved": "2026-12-25",
+   "sha256": "d1776336f5060da06c4fa4c3aac293372e20cffa4f9d72fe3296b9a56ed6c0b7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "Vdd",
+   "src": "ds",
+   "loc": "p. 28, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00055,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 28, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4.4e-06,
+   "cond": "LA_IddULP, accelerometer, ultra-low-power mode, ODR 1.6 Hz: typ 4.4 uA",
+   "src": "ds",
+   "loc": "p. 28, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00055,
+   "cond": "IddHP, the busiest state: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 28, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only.",
+   "used": "both sensors in high-performance mode, the busiest state; accelerometer alone at 1.6 Hz as the low end."
+  }
+ ]
+}

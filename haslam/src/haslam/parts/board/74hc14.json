@@ -1,0 +1,92 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74HC14",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74HC14(?!\\d|\\w\\w?\\w?[RT])",
+ "summary": "74HC14: hex Schmitt-trigger inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/14be360d5023de3678ac97c5270a2114.pdf?productCode=C5605",
+   "revision": "Rev. 10 - 29 February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "ab7028cdd8c5ce854e8f061a2eea568d4ff19d79c551646a8483f4f6835f5711",
+   "note": "copy of the maker's sheet kept by LCSC under C5605"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "Cpd, per package, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 5, dynamic characteristics"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "typ": 4.32,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.15,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "tpd, input to output, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZT52-C5V1",
+ "manufacturer": "Panjit",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZT52-C5V1: 5.1 V, 4.85 to 5.36 V, 410 mW Zener diode, SOD-123, at most 60 ohm at 5 mA.",
+ "family": "Panjit BZT52-C series, planar die construction Zener diode, 410 mW",
+ "variants": [
+  {
+   "mpn": "BZT52-C5V1",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/BZT52-C2V4_SERIES.pdf",
+   "revision": "BZT52-C2V4_SERIES-REV.06S, November 8, 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "541eb948d988f48021e6f4ac4b81331cf53d7e5d5b7f2d4802029cab2cc6c2b4",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 4.85,
+   "typ": 5.1,
+   "max": 5.36,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 60.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 480.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 0.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 0.8,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 115.0,
+   "cond": "VR 0 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 3 Fig.2",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 0.41,
+   "cond": "TA 25 C, FR-4 board, single-sided copper, 100 cm2 pad (note A)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 510.0,
+   "cond": "typical, junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (Panjit)",
+  "body_mm": [
+   2.8,
+   1.8,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.64,
+    0,
+    0.97,
+    1.22
+   ],
+   [
+    2,
+    1.64,
+    0,
+    0.97,
+    1.22
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 package drawing SOD-123, maxima, pin 1 cathode; p. 4 mounting pad layout: pads 0.97 x 1.22 mm, gap 2.31, 4.25 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "neither the table nor a figure of the sheet gives a temperature coefficient"
+  },
+  {
+   "key": "vf_V",
+   "reason": "the sheet gives no forward voltage; without it no simulation model can be built from this record"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "the sheet gives no forward voltage; without it no simulation model can be built from this record"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no impedance figure"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "Fig. 3 draws this voltage among eleven lines crossed by label arrows; its line was not separated"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Fig. 2 draws capacitance at VR 0 V only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

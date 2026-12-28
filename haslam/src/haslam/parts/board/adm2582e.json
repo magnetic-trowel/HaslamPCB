@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM2582E",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ADM2582(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bec5dee0eec748f6934e25377027451b.pdf?productCode=C12081",
+   "revision": "Rev. C, 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "d320b0d0ac559cedc15a2b516fc6ed604e97ef2f40e77c957983e45a758d2b53"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.23,
+   "cond": "ICC, 16 Mbps, 54 ohm between Y and Z: max 230 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "One supply feeds both sides through the built-in isolated converter. Only maxima are printed at 16 Mbps: 150 mA into 120 ohm, 230 mA into 54 ohm.",
+   "used": "the maximum into 54 ohm, a bus terminated at both ends."
+  }
+ ]
+}

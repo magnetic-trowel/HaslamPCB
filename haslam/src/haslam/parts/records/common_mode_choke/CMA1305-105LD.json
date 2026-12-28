@@ -1,0 +1,358 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CMA1305-105LD",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, surface-mount toroid, ferrite, for power lines (CMA1305), turns 1:1, 650/1000 µH, 86 mohm each winding, 2.1 A, 1500 V between windings.",
+ "family": "Coilcraft CMA1305, surface-mount toroid, ferrite, for power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/a249af09-4f22-49f5-866b-04a003df5274/cma.pdf",
+   "revision": "Document 1832-1 Revised 11/19/26",
+   "retrieved": "2026-12-25",
+   "sha256": "8de3784fda79896d85d051e7fb466a1f3eee24429aa15f2b454c69729910ed10"
+  }
+ ],
+ "package": {
+  "name": "1305 (13 x 13 mm, CMA1305)",
+  "body_mm": [
+   13.0,
+   13.0,
+   5.6
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.19,
+    -5.205,
+    4.45,
+    1.52
+   ],
+   [
+    "3",
+    4.19,
+    -5.205,
+    4.45,
+    1.52
+   ],
+   [
+    "4",
+    4.19,
+    5.205,
+    4.45,
+    1.52
+   ],
+   [
+    "2",
+    -4.19,
+    5.205,
+    4.45,
+    1.52
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 start (dot)",
+   "4": "n2 end"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 13 x 13 x 5.6 mm max; land pattern: pads 4.45 x 1.52 mm, centres 8.38 x 10.41 mm apart; pins as in the view from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "3",
+    "4",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 2 schematic: 1 to 2 and 3 to 4, dots at 1 and 3",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 86.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1305-105LD"
+  },
+  "rated_current_A": {
+   "max": 2.1,
+   "cond": "both windings in series, 40 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1305-105LD"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 155.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 4100.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1305-105LD"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 2.5,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1305-105LD"
+  },
+  "common_mode_inductance_uH": {
+   "min": 650.0,
+   "typ": 1000.0,
+   "cond": "each winding, 10 kHz, 5 mV, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1305-105LD"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.099984,
+     667.2
+    ],
+    [
+     0.13603,
+     889.6
+    ],
+    [
+     0.14732,
+     957.3
+    ],
+    [
+     0.17586,
+     1118.0
+    ],
+    [
+     0.20947,
+     1290.0
+    ],
+    [
+     0.23072,
+     1386.0
+    ],
+    [
+     0.29515,
+     1641.0
+    ],
+    [
+     0.3033,
+     1671.0
+    ],
+    [
+     0.37369,
+     1887.0
+    ],
+    [
+     0.45916,
+     2097.0
+    ],
+    [
+     0.4655,
+     2112.0
+    ],
+    [
+     0.71205,
+     2614.0
+    ],
+    [
+     0.85487,
+     2856.0
+    ],
+    [
+     1.0722,
+     3163.0
+    ],
+    [
+     1.3297,
+     3442.0
+    ],
+    [
+     1.4412,
+     3541.0
+    ],
+    [
+     1.834,
+     3780.0
+    ],
+    [
+     2.1928,
+     3897.0
+    ],
+    [
+     2.7033,
+     3904.0
+    ],
+    [
+     3.7791,
+     3696.0
+    ],
+    [
+     5.5709,
+     3334.0
+    ],
+    [
+     6.7414,
+     3127.0
+    ],
+    [
+     9.2249,
+     2800.0
+    ],
+    [
+     10.152,
+     2697.0
+    ],
+    [
+     15.705,
+     2252.0
+    ],
+    [
+     17.745,
+     2134.0
+    ],
+    [
+     24.973,
+     1815.0
+    ],
+    [
+     26.748,
+     1754.0
+    ],
+    [
+     37.193,
+     1474.0
+    ],
+    [
+     54.464,
+     1174.0
+    ],
+    [
+     57.491,
+     1135.0
+    ],
+    [
+     81.792,
+     876.7
+    ],
+    [
+     104.51,
+     714.8
+    ],
+    [
+     124.62,
+     610.8
+    ],
+    [
+     131.46,
+     580.3
+    ],
+    [
+     160.37,
+     477.7
+    ],
+    [
+     196.65,
+     385.5
+    ],
+    [
+     226.45,
+     329.0
+    ],
+    [
+     262.14,
+     276.2
+    ],
+    [
+     295.5,
+     237.8
+    ],
+    [
+     362.67,
+     179.6
+    ],
+    [
+     374.0,
+     170.7
+    ],
+    [
+     430.22,
+     132.3
+    ],
+    [
+     441.92,
+     126.0
+    ],
+    [
+     466.75,
+     114.6
+    ],
+    [
+     501.47,
+     103.3
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, CMA1305-105LD",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.1% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The sheet draws the attenuation in differential mode, not the impedance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

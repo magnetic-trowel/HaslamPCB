@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LV1T02",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LV1T02(?![0-9])",
+ "summary": "SN74LV1T02: single 2-input NOR gate, input levels follow the supply (level translation).",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lv1t02.pdf",
+   "revision": "SCLS740D - NOVEMBER 2013 - REVISED AUGUST 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "4f131d0f8082460c39f7af5d88120e00b592510e1cc37e821253a9bb2c17cf11"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "output_high_V": {
+   "min": 4.1,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = 0 V or VCC, IO = 0, VCC = 5.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 278.0,
+   "max": 289.2,
+   "cond": "junction to ambient, by package: DBV 278, DCK 289.2",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

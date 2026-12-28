@@ -1,0 +1,265 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM365R3RDNR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM365R3RDNR: 3.6-65 V input, 0.3 A step-down module with integrated inductor, adjustable output, pulse skipping at light load, spread spectrum, 4.5x3.5 mm QFN-11, QFN-FCMOD-11 (RDN0011A).",
+ "family": "TPSM365R3/TPSM365R6",
+ "variants": [
+  {
+   "mpn": "TPSM365R3RDNR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPSM365R3FRDNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM365R6RDNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM365R6FRDNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM365R6V3RDNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM365R6V5RDNR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm365r6.pdf",
+   "revision": "SNVSC83C - SEPTEMBER 2022 - REVISED OCTOBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "7df0255ac96f552474cf03f6cfd509038f3fee2e54d8924e5f586370b8cbe2ab"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.6,
+   "max": 65.0,
+   "cond": "recommended operating conditions; runs down to 3 V once started",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 56.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 17.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 10.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 17.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.3,
+   "cond": "VIN 13.5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.4,
+   "max": 3.6,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 560.0,
+   "max": 920.0,
+   "cond": "0.3 A",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 280.0,
+   "max": 480.0,
+   "cond": "0.3 A",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 40.0,
+   "typ": 57.0,
+   "max": 86.0,
+   "cond": "VIN 24 V, 0.6 A",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 40.0,
+   "typ": 58.0,
+   "max": 77.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "min": 158.0,
+   "typ": 168.0,
+   "max": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 11.0,
+   "typ": 17.0,
+   "max": 24.0,
+   "cond": "VIN 13.5 V, not switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 930.0,
+   "typ": 1000.0,
+   "max": 1050.0,
+   "cond": "RT at VCC; 2.2 MHz typ with RT at ground",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.42,
+   "typ": 0.5,
+   "max": 0.575,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 0.27,
+   "typ": 0.35,
+   "max": 0.42,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2200,
+   "cond": "by the resistor at RT, or a clock at MODE/SYNC",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T(kohm) = 18286/f_SW(kHz)^1.021; RT at VCC 1 MHz, at ground 2.2 MHz",
+   "src": "ds",
+   "loc": "p. 25 eq. 7",
+   "set_by": "resistor",
+   "check": "400 kHz: 40.3 kohm (computed), the table has 39.2"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 19 eq. 1",
+   "check": "V_OUT 5 V with R_FBB 10 kohm: R_FBT = 40 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.263 V - 1), R_ENT from the input to EN, R_ENB from EN to ground; V_OFF = V_ON*(1 - 0.35/1.263)",
+   "src": "ds",
+   "loc": "p. 23 eq. 5 and 6, with the thresholds of p. 8",
+   "check": "on at 6 V with R_ENB 100 kohm: 375.1 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "large solder mask defined lands with notched edges; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "QFN-FCMOD-11 (RDN0011A)",
+  "body_mm": [
+   4.5,
+   3.5,
+   2.1
+  ],
+  "pins": {
+   "1": "PGOOD",
+   "2": "EN",
+   "3": "VIN",
+   "4": "VOUT",
+   "5": "SW",
+   "6": "SW",
+   "7": "BOOT",
+   "8": "VCC",
+   "9": "FB",
+   "10": "GND",
+   "11": "RT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

@@ -1,0 +1,363 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEMT6000X01",
+ "manufacturer": "Vishay",
+ "class": "phototransistor",
+ "status": "research record",
+ "summary": "TEMT6000X01: phototransistor, ambient light sensor, 1206, close to the response of the eye, 4020 (4.0 x 2.0 mm), 3 pads.",
+ "family": "Vishay TEMT6000",
+ "variants": [
+  {
+   "mpn": "TEMT6000X01",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eb78e230a2214c45aa3d0da4dbea2768.pdf?productCode=C94098",
+   "revision": "Rev. 1.9, 23-Aug-11",
+   "retrieved": "2026-12-25",
+   "sha256": "8b3147034627a9c14ab71ab9df9a500d30b735407b88a4e93e45777b69eb07cb",
+   "note": "copy of the maker's sheet kept by LCSC under C94098"
+  }
+ ],
+ "package": {
+  "name": "4020 (4.0 x 2.0 mm), 3 pads",
+  "body_mm": [
+   4.15,
+   2.15,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    1.225,
+    0,
+    1.1,
+    1.0
+   ],
+   [
+    2,
+    -1.225,
+    -0.55,
+    1.1,
+    0.8
+   ],
+   [
+    3,
+    -1.225,
+    0.55,
+    1.1,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "COLLECTOR",
+   "2": "EMITTER",
+   "3": "EMITTER"
+  },
+  "src": "ds",
+  "loc": "p. 4 land pattern 1.1 x 1 (collector) and two of 1.1 x 0.8 with 0.3 between them, 2.45 between the rows, of a drawing without text mm; largest body"
+ },
+ "params": {
+  "dark_current_nA": {
+   "typ": 3.0,
+   "max": 50.0,
+   "cond": "VCE = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "veco_V": {
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "collector_max_mA": {
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "cond": "20 lx of standard illuminant A, 1.2 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cce_pF": {
+   "typ": 16.0,
+   "cond": "VCE = 0 V, 1 MHz, dark",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 570.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "half_angle_deg": {
+   "typ": 60.0,
+   "cond": "from the axis to half the sensitivity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 450.0,
+   "cond": "pads of 4 x 4 mm",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "photocurrent_visible_uA": {
+   "min": 3.5,
+   "typ": 10.0,
+   "max": 16.0,
+   "cond": "VCE = 5 V, standard illuminant A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_visible_at_lx": {
+   "typ": 20.0,
+   "cond": "of photocurrent_visible_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  }
+ },
+ "curves": {
+  "sensitivity_vs_wavelength": {
+   "x": "wavelength_nm",
+   "y": "sensitivity_ratio",
+   "points": [
+    [
+     360.0,
+     0.09988
+    ],
+    [
+     389.7,
+     0.2298
+    ],
+    [
+     402.4,
+     0.2898
+    ],
+    [
+     405.6,
+     0.3097
+    ],
+    [
+     408.9,
+     0.3365
+    ],
+    [
+     419.9,
+     0.4118
+    ],
+    [
+     429.9,
+     0.4706
+    ],
+    [
+     438.6,
+     0.5277
+    ],
+    [
+     444.8,
+     0.5633
+    ],
+    [
+     459.9,
+     0.6344
+    ],
+    [
+     469.9,
+     0.6919
+    ],
+    [
+     487.4,
+     0.7709
+    ],
+    [
+     491.2,
+     0.7852
+    ],
+    [
+     502.5,
+     0.8194
+    ],
+    [
+     520.0,
+     0.8868
+    ],
+    [
+     547.4,
+     0.9822
+    ],
+    [
+     554.9,
+     0.9959
+    ],
+    [
+     570.0,
+     1.002
+    ],
+    [
+     582.6,
+     0.9955
+    ],
+    [
+     595.1,
+     0.9788
+    ],
+    [
+     609.9,
+     0.9545
+    ],
+    [
+     619.9,
+     0.9453
+    ],
+    [
+     634.8,
+     0.9179
+    ],
+    [
+     651.2,
+     0.8964
+    ],
+    [
+     669.9,
+     0.8574
+    ],
+    [
+     707.4,
+     0.7681
+    ],
+    [
+     727.5,
+     0.724
+    ],
+    [
+     740.0,
+     0.6877
+    ],
+    [
+     760.0,
+     0.6406
+    ],
+    [
+     780.0,
+     0.5787
+    ],
+    [
+     798.8,
+     0.5031
+    ],
+    [
+     818.6,
+     0.4395
+    ],
+    [
+     829.9,
+     0.4118
+    ],
+    [
+     839.9,
+     0.3824
+    ],
+    [
+     859.9,
+     0.3307
+    ],
+    [
+     924.9,
+     0.1837
+    ],
+    [
+     954.9,
+     0.1252
+    ],
+    [
+     984.9,
+     0.07664
+    ],
+    [
+     1020.0,
+     0.03867
+    ],
+    [
+     1050.0,
+     0.01852
+    ],
+    [
+     1090.0,
+     0.007904
+    ]
+   ],
+   "cond": "relative to the peak",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Relative Spectral Sensitivity vs. Wavelength",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet does not number the terminals: 1 is the collector, 2 and 3 the two pads of the emitter.",
+  "At 100 lx the sheet gives 50 uA typically."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The sheet prints no switching time."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The axis of the figure is printed in powers of ten that the figure reader does not know: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

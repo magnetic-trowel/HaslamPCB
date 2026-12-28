@@ -1,0 +1,501 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A4501DCQR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A4501DCQR: 1.5 A bipolar low-dropout regulator with shutdown, adjustable output, up to 20 V input, 1 mA quiescent current, SOT-223-6 (DCQ0006A).",
+ "family": "TPS7A45",
+ "variants": [
+  {
+   "mpn": "TPS7A4501DCQR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7A4518DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A4525DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A4533DCQR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a45.pdf",
+   "revision": "SLVS720F - JUNE 2008 - REVISED NOVEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "c8c2fe4b7b5bd34b8ec750809817736cb66bcc29bbdf3a0238738c2d8a1ae80f"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "range of the output voltage rows",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "cond": "VIN = VOUT + 1 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 2.0,
+   "cond": "VIN 7 V, VOUT 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.5,
+   "cond": "DCQ",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 31.1,
+   "cond": "DCQ, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jb_K_W": {
+   "typ": 5.1,
+   "cond": "DCQ",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "needed to prevent oscillation",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "advised with the 10 uF minimum",
+   "src": "ds",
+   "loc": "p. 17 output capacitor"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "max": 20.0,
+   "cond": "SHDN, output on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.25,
+   "cond": "SHDN, output off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 20.0,
+   "cond": "range over which the output voltage is specified up to 1.5 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.174,
+   "typ": 1.21,
+   "max": 1.246,
+   "cond": "1 mA to 1.5 A, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 3.0,
+   "max": 7.0,
+   "cond": "25 C, into the ADJ pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.21,
+   "max": 20.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "TJ -40 to 125 C, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 68.0,
+   "cond": "0.75 A, VIN - VOUT 1.5 V, 0.5 Vpp",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1500.0
+    ],
+    [
+     0.001,
+     1600.0
+    ],
+    [
+     0.1,
+     3500.0
+    ],
+    [
+     0.5,
+     17000.0
+    ],
+    [
+     1.5,
+     90000.0
+    ]
+   ],
+   "cond": "TJ -40 to 125 C, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     60.0
+    ],
+    [
+     0.1,
+     130.0
+    ],
+    [
+     0.5,
+     250.0
+    ],
+    [
+     1.5,
+     450.0
+    ]
+   ],
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     20.0
+    ],
+    [
+     0.1,
+     85.0
+    ],
+    [
+     0.5,
+     170.0
+    ],
+    [
+     1.5,
+     300.0
+    ]
+   ],
+   "cond": "typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     8.901
+    ],
+    [
+     0.02854,
+     36.09
+    ],
+    [
+     0.03998,
+     45.17
+    ],
+    [
+     0.0571,
+     56.04
+    ],
+    [
+     0.07426,
+     65.1
+    ],
+    [
+     0.1028,
+     75.97
+    ],
+    [
+     0.1771,
+     99.55
+    ],
+    [
+     0.28,
+     124.9
+    ],
+    [
+     0.3886,
+     150.3
+    ],
+    [
+     0.5028,
+     175.7
+    ],
+    [
+     0.6228,
+     199.3
+    ],
+    [
+     1.0,
+     262.7
+    ],
+    [
+     1.5,
+     345
+    ]
+   ],
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 1 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1000.0
+    ],
+    [
+     0.001,
+     1100.0
+    ],
+    [
+     0.1,
+     3300.0
+    ],
+    [
+     0.5,
+     15000.0
+    ],
+    [
+     1.5,
+     80000.0
+    ]
+   ],
+   "cond": "TJ -40 to 125 C, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     900.0
+    ],
+    [
+     0.2,
+     3700.0
+    ],
+    [
+     0.4,
+     7300.0
+    ],
+    [
+     0.6,
+     13000.0
+    ],
+    [
+     0.8,
+     20500.0
+    ],
+    [
+     1.0,
+     29000.0
+    ],
+    [
+     1.2,
+     40000.0
+    ],
+    [
+     1.5,
+     58000.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 10 Figure 13 ground current vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1 mA"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from ADJ to ground, R2 from OUT to ADJ, V_REF 1.21 V, I_ADJ 3 uA typ, R1 at most 4.17 kohm",
+   "loc": "p. 18 equation 5",
+   "check": "R1 4.12 kohm, R2 7.15 kohm: 1.21*(1 + 1.7354) + 0.0215 = 3.33 V (computed)"
+  }
+ },
+ "package": {
+  "name": "SOT-223-6 (DCQ0006A)",
+  "pins": {
+   "1": "SHDN",
+   "2": "IN",
+   "3": "GND",
+   "4": "OUT",
+   "5": "ADJ",
+   "6": "GND",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 34 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -3,
+    -2.54,
+    2.05,
+    0.65
+   ],
+   [
+    "2",
+    -3,
+    -1.27,
+    2.05,
+    0.65
+   ],
+   [
+    "3",
+    -3,
+    0.0,
+    2.05,
+    0.65
+   ],
+   [
+    "4",
+    -3,
+    1.27,
+    2.05,
+    0.65
+   ],
+   [
+    "5",
+    -3,
+    2.54,
+    2.05,
+    0.65
+   ],
+   [
+    "6",
+    3,
+    0,
+    2.05,
+    3.2
+   ]
+  ],
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ]
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "1.5 mV typ, 3 mV max from 2.21 to 20 V with ADJ at OUT (p. 5): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "2 mV typ, 18 mV max over temperature with ADJ at OUT (p. 6): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "Figure 24 (p. 11) names neither the output voltage nor the load current"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ground_current_vs_current",
+    "ground_current_table_vs_current"
+   ],
+   "says": "At 1.5 A the table on p. 6 gives 80 mA typical over the full temperature range, Figure 13 on p. 10 shows 58 mA.",
+   "used": "both, as printed: the curve holds the figure, the _table_ curve the table"
+  }
+ ],
+ "notes": [
+  "The tab is pin 6 of the drawing and of the land pattern; it is listed under both names.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.001: table 20, figure 9.854; 0.1: table 85, figure 74.9; 0.5: table 170, figure 175.1; 1.5: table 300, figure 345. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 1000, figure 900; 0.001: table 1100, figure 914; 0.1: table 3300, figure 2300; 0.5: table 15000, figure 1.015e+04; 1.5: table 80000, figure 5.8e+04. The figure curve is used between them."
+ ]
+}

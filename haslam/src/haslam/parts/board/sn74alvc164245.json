@@ -1,0 +1,79 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ALVC164245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74ALVC164245\\w\\w?\\w?R))74ALVC164245(?!\\d)",
+ "summary": "SN74ALVC164245: 16-bit level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74alvc164245.pdf",
+   "revision": "SCAS416Q - MARCH 1994 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "9abb74aef8df1a2f22d6d5c52ad9e5e8868599438cfe684947457294b1d7f227"
+  }
+ ],
+ "params": {
+  "supply_b_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 7, absolute maximum ratings"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 55.0,
+   "cond": "Cpd, outputs enabled (B), VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 10, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 2.0,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "max": 5.8,
+   "cond": "tpd, A to B, VCCA = 3.3 V, VCCB = 5 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 40.0,
+   "cond": "ICC, static, VI = VCCA/VCCB or GND, IO = 0, VCCA = 3.6 V, VCCB = 5.5 V",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.5,
+   "cond": "Ci of the control inputs, VCCA = 3.3 V, VCCB = 5 V",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA; VCCB is 3 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 8, recommended operating conditions"
+  }
+ }
+}

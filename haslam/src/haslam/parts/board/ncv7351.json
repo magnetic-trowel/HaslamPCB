@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV7351",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "NCV7351(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv7351-d.pdf",
+   "revision": "Rev. 4, May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "9c0ca61c5ff191acd3ff91e76536c4ab3fafa53aa878b8fb15e1a88f278edcdb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, key technical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "ICC, normal mode, dominant: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0046,
+   "cond": "ICC, normal mode, recessive: typ 4.6 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.072,
+   "cond": "ICC, normal mode, dominant: max 72 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant 50 mA typ, 72 mA max, recessive 4.6 mA typ.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

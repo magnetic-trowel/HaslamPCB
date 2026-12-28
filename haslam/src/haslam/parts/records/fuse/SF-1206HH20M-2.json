@@ -1,0 +1,138 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SF-1206HH20M-2",
+ "manufacturer": "Bourns",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "SF-1206HH20M-2: fuse, high inrush, multilayer chip, 20 A, 24 V, 1206.",
+ "family": "Bourns SF-1206HH-M, SinglFuse multilayer chip fuse for high current",
+ "variants": [
+  {
+   "mpn": "SF-1206HH10M-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "SF-1206HH20M-2",
+   "note": "this record"
+  },
+  {
+   "mpn": "SF-1206HH30M-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/sf-1206hh-m.pdf",
+   "revision": "REV. 10/26",
+   "retrieved": "2026-12-25",
+   "sha256": "3bb4a4e4ca853ae8b422286c00bbae7aec1206b96d4b7f3933fc3e8a0ff71beb"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.4,
+   1.8,
+   1.17
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.475,
+    0,
+    1.45,
+    1.8
+   ],
+   [
+    2,
+    1.475,
+    0,
+    1.45,
+    1.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 1.45 1.80 1.50 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 24.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 200.0,
+   "cond": "DC, 24 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 2.0,
+   "cond": "cold, at a tenth of the rated current or less, 25 C, within 25 %",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 64.6,
+   "cond": "melting, at 10 times the rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 350.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 5.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "time_vs_current",
+   "reason": "The axes of the figure could not be read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

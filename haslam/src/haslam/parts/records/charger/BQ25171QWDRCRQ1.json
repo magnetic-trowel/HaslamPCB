@@ -1,0 +1,336 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25171QWDRCRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25171QWDRCRQ1: 800 mA linear charger for one or two lithium cells or one to six NiMH cells, 3-18 V input, 40 V input rating, automotive; charge voltage, chemistry with timer and current each set by a resistor, VSON-10 (DRC0010U).",
+ "family": "BQ25171-Q1",
+ "variants": [
+  {
+   "mpn": "BQ25171QWDRCRQ1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25171-q1.pdf",
+   "revision": "SLUSDK0A - AUGUST 2020 - REVISED MARCH 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "9a6a1ccf7780613327f92657cebc9e6c6ecca7ec9af6cca16b3081afae164a50"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vin_ovp_V": {
+   "min": 18.1,
+   "typ": 18.4,
+   "max": 18.7,
+   "cond": "IN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.05,
+   "typ": 3.09,
+   "max": 3.15,
+   "cond": "IN rising, voltage to start charging",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "icharge_max_A": {
+   "min": 0.01,
+   "max": 0.8,
+   "cond": "charge current regulation range",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "prog_gain_V": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "charge current times RISET, 10 to 800 mA",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "rprog_kohm": {
+   "min": 0.375,
+   "max": 30.0,
+   "cond": "RISET, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iprecharge_ratio": {
+   "typ": 0.2,
+   "cond": "of the charge current",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iterm_ratio": {
+   "typ": 0.1,
+   "cond": "of the charge current",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.7,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "per cell, lithium-ion setting; 2.0 typ for LiFePO4",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "recharge_drop_V": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "per cell, lithium-ion setting; 200 mV typ for LiFePO4",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "rds_on_mohm": {
+   "typ": 845.0,
+   "max": 1350.0,
+   "cond": "IN above 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iout_limit_A": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "output current limit threshold",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 450.0,
+   "max": 600.0,
+   "cond": "IN 5 V, OUT 3.8 V, charge enabled, 0 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "IN 5 V, CE high, no battery",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.35,
+   "max": 0.6,
+   "cond": "OUT 4.2 V, charge disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 125.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "falls back at 135 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.3,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 73.1,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 34.2,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 6.0,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 34.2,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 16.7,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "vreg_V": {
+   "min": 3.5,
+   "max": 8.4,
+   "cond": "lithium settings: 3.50, 3.60, 3.70, 3.80, 3.90, 4.05, 4.10, 4.20, 4.35, 7.00, 7.20, 7.40, 8.20 and 8.40 V by the resistor at VSET; accuracy 0.8 % over temperature",
+   "src": "ds",
+   "loc": "p. 18 table 7-2, p. 6 charge voltage accuracy",
+   "method": "table"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG = K_ISET/R_ISET, K_ISET = 300 A*ohm",
+   "src": "ds",
+   "loc": "p. 7 charge current setting factor",
+   "check": "R_ISET 600 ohm: 0.5 A, as in the accuracy rows"
+  },
+  "charge_voltage": {
+   "expr": "Resistor from VSET to ground read once at start-up: 18 kohm 4.20 V, 15 kohm 4.35 V, 24 kohm 4.10 V, 82 kohm 3.60 V, 3.6 kohm 8.40 V (lithium settings of CHM_TMR)",
+   "src": "ds",
+   "loc": "p. 18 table 7-2",
+   "check": "18 kohm: one cell at 4.20 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010U)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "ISET",
+   "3": "CE",
+   "4": "TS",
+   "5": "GND",
+   "6": "CHM_TMR",
+   "7": "STAT1",
+   "8": "STAT2",
+   "9": "VSET",
+   "10": "OUT",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 DRC0010U land pattern"
+ }
+}

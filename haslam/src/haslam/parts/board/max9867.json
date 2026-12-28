@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX9867",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MAX9867",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cc7aec4c2e07598a4a510981c4e8e053.pdf",
+   "revision": "19-4573; Rev 2; 6/10",
+   "retrieved": "2026-12-25",
+   "sha256": "cb78ad5c2cd93b20cc3d7c9a7d48886c9e804208484025619442d495b637a2b9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 1.95,
+   "cond": "PVDD, DVDD, AVDD",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.00468,
+   "cond": "computed: stereo playback at 48 kHz, analog 3.28 mA + digital 1.40 mA, no load",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.007,
+   "cond": "computed: stereo playback at 48 kHz, analog 5 mA + digital 2 mA, maxima",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ }
+}

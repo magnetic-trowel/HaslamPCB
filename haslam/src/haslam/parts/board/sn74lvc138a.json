@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC138A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74LVC138A\\w\\w?\\w?[RT]))74LVC138A?(?!\\d)",
+ "summary": "SN74LVC138A: 3-to-8 decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc138a.pdf",
+   "revision": "SCAS291X - MARCH 1993 - REVISED DECEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "7ea1a54f9b0c0a17f4e410caf579d865b3a7a631442445079cafd9ed4eff5019"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 3.6 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "max": 6.7,
+   "cond": "tpd, A, B or C to Y, VCC = 3.3 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 79.2,
+   "max": 168.9,
+   "cond": "junction to ambient, by package: D 108.37, PW 136.2, DB 130.97, BQB 84.4, DGV 122.1, RSV 168.9, FK 79.2, J 85.8, W 138",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

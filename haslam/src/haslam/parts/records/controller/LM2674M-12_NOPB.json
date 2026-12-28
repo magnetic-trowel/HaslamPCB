@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2674M-12/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2674M-12: 8-40 V input, 0.5 A non-synchronous (external Schottky) step-down converter with an integrated 0.25 ohm high-side switch, 260 kHz fixed frequency, internal voltage-mode compensation, 12 V fixed output, ON/OFF pin, SOIC-8 (D0008A).",
+ "family": "LM2674 (fixed 3.3, 5, 12 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM2674M-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2674M-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2674M-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2674M-12/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2674N-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2674N-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2674N-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2674LD-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2674LDX-5.0/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2674.pdf",
+   "revision": "SNVS007I - SEPTEMBER 1998 - REVISED JUNE 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "dcaa665477ca3b7b3a3b381a08ab2405dedd3d4a65c594253dcc712bf00e1868"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "load range of the output specification",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.0,
+   "cond": "SOIC-8 with about 1 in2 of copper",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 260.0,
+   "max": 275.0,
+   "cond": "typical at 25 C, limits -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.62,
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "25 C; 0.575 to 1.25 A from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (switch), pulse by pulse"
+  },
+  "switch_high_side_mohm": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "0.5 A, 25 C; 0.6 ohm max from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3600.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "ON/OFF 0 V, 25 C; 150 max from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 95.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_high_V": {
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "ON/OFF, limit for on over temperature",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "ON/OFF, limit for off over temperature",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "enable_pullup_uA": {
+   "min": 7.0,
+   "typ": 20.0,
+   "max": 37.0,
+   "cond": "out of ON/OFF at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_V": {
+   "min": 15.0,
+   "max": 40.0,
+   "cond": "full load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_V": {
+   "min": 11.82,
+   "typ": 12.0,
+   "max": 12.18,
+   "cond": "25 C, 20 to 500 mA; 11.64 to 12.36 V from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "output (switch) to ground, steady state; the sheet prints no upper limit",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 260 kHz typ, 225 to 275 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "260 kHz, V_IN 24 V, V_OUT 12 V: on time (V_OUT/V_IN)/f = 1923 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "ADJ: V_OUT = 1.21 V*(1 + R2/R1), R1 from FB to ground, 240 ohm to 1.5 kohm, R2 from V_OUT to FB; fixed versions: FB to the output capacitor",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "R1 1 kohm, R2 15.53 kohm: 1.21*16.53 = 20.0 V (computed); the example of the sheet asks for 20 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.21 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no PSpice model"
+  }
+ ],
+ "notes": [
+  "A part number with X after the package letters is the same part on a reel."
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "NC",
+   "3": "NC",
+   "4": "FB",
+   "5": "ON/OFF",
+   "6": "GND",
+   "7": "VIN",
+   "8": "VSW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 D0008A land pattern"
+ }
+}

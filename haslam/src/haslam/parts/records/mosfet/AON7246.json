@@ -19,11 +19,6 @@
  ],
  "package": {
   "name": "DFN 3x3 mm, 8 leads with a drain pad",
-  "body_mm": [
-   3,
-   3,
-   0.8
-  ],
   "pins": {
    "1": "S",
    "2": "S",
@@ -34,8 +29,8 @@
    "7": "D",
    "8": "D"
   },
-  "loc": "p. 1 package name and top view; body of the usual outline of this size in the AOS packaging list",
-  "src": "ds"
+  "src": "ds",
+  "loc": "p. 1 package name and top view"
  },
  "params": {
   "vds_max_V": {
@@ -117,10 +112,10 @@
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "junction and storage temperature range",
+   "cond": "junction temperature and storage temperature range, maximum ratings",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -350,12 +345,20 @@
    "reason": "No distributor listing looked up."
   },
   {
+   "key": "package.body_mm",
+   "reason": "AOS has several outlines of the DFN3x3 mm size; the sheet does not say which this part has, and its product page was not found."
+  },
+  {
    "key": "package.lands_mm",
-   "reason": "AOS publishes several land patterns for this package size; neither the sheet nor the product page says which one holds."
+   "reason": "AOS has several outlines of the DFN3x3 mm size; the sheet does not say which this part has, and its product page was not found."
   },
   {
    "key": "spice_model",
-   "reason": "AOS product pages offer no SPICE model for these parts (checked for AO3401A)."
+   "reason": "The product page of the part was not found, so it is not known whether AOS has a model."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": []

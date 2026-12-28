@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2776DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2776DBVR: 2.7-5.5 V input unregulated charge-pump inverter, 200 mA, 2 MHz, pulse frequency modulation at light load, SOT-23-6 (DBV0006A).",
+ "family": "LM2776",
+ "variants": [
+  {
+   "mpn": "LM2776DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2776.pdf",
+   "revision": "SNVSA56B - MAY 2015 - REVISED FEBRUARY 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "95fd0c6e1f67631a55fec5c127c98e138285e1894bdb78f8e10a57f9dc1adf9d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "no load, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_resistance_ohm": {
+   "typ": 2.5,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 0.4,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "output current"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN, normal operation",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN, shutdown",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.4,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.6,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1700.0,
+   "typ": 2000.0,
+   "max": 2300.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "pulse frequency modulation at light load"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "it restarts at 130",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 187.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 158.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 37.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 32.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2 MHz typ (1.7 to 2.3 MHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 180 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = -V_IN + I_OUT*R_OUT, unregulated",
+   "src": "ds",
+   "loc": "p. 5 output resistance",
+   "check": "V_IN 5 V, 0.1 A in 2.5 ohm: -4.75 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "VIN",
+   "4": "EN",
+   "5": "C1+",
+   "6": "C1-"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 DBV0006A land pattern"
+ }
+}

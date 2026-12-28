@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN1042",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN1042(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1042-q1.pdf",
+   "revision": "SLLSES9D, February 2016, revised October 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "2aaa94cfb5f3bfb96aaf7022d9cd920ccf42d48d4689f68f06b9cc60bd76c6f5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.04,
+   "cond": "ICC, normal mode, dominant, 60 ohm: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0015,
+   "cond": "ICC, normal mode, recessive: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, normal mode, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 40 mA typ, 70 mA max, recessive 1.5 mA typ; a bus fault takes up to 110 mA. The sheet is the one of the automotive parts.",
+   "used": "dominant with the typical bus load as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

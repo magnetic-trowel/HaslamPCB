@@ -1,0 +1,274 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CS51414EDR8G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "CS51414EDR8G: 4.5 to 40 V input, 1.5 A buck with an NPN switch and an external diode, 520 kHz, V2 control, supply of the control circuit from the output (BIAS pin), SOIC-8.",
+ "family": "CS51411, CS51412, CS51413, CS51414",
+ "variants": [
+  {
+   "mpn": "CS51414EDR8G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cs51411-d.pdf",
+   "revision": "Rev. 22",
+   "retrieved": "2026-12-24",
+   "sha256": "163d6d18545bed737b050753edbf334079106413cb4acdd8cbe1a71ebaed4ee2",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "loc": "p. 20: body at mid tolerance, greatest height; \"Soldering Footprint\": pads 1.52 x 0.60, 7.0 over all, 1.27 pitch. Pins from p. 2, those of the CS51412 and CS51414",
+  "pins": {
+   "1": "BOOST",
+   "2": "VIN",
+   "3": "VSW",
+   "4": "BIAS",
+   "5": "SHDNB",
+   "6": "GND",
+   "7": "VFB",
+   "8": "VC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 40.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "clock_kHz": {
+   "min": 446.0,
+   "typ": 520.0,
+   "max": 594.0,
+   "cond": "VIN 4.5 to 40 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "max": 95.0,
+   "cond": "VIN 4.5 to 40 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "max": 230.0,
+   "cond": "VIN 4.5 to 40 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 2.3,
+   "max": 3.0,
+   "cond": "VFB above 0.36 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "switch_vce_sat_V": {
+   "min": 0.4,
+   "typ": 0.7,
+   "max": 1.0,
+   "cond": "1.5 A, BOOST 2.5 V above VIN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 1.244,
+   "typ": 1.27,
+   "max": 1.296,
+   "cond": "VIN 4.5 to 40 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_threshold_V": {
+   "min": 1.0,
+   "typ": 1.3,
+   "max": 1.6,
+   "cond": "VIN 4.5 to 40 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "min": 175.0,
+   "typ": 185.0,
+   "max": 195.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 42.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "max": 6250.0,
+   "cond": "ISW 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 20.0,
+   "max": 85.0,
+   "cond": "VSHDNB 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 2.2,
+   "typ": 3.3,
+   "max": 4.4,
+   "cond": "start-up voltage",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "typ": 6400.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "bias_vin_V": {
+   "min": 3.3,
+   "max": 6.0,
+   "cond": "at BIAS",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "min": 1.5,
+   "cond": "printed as the least output current of the switch",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 520 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "446 to 594 kHz; a quarter of it with VFB below 0.29 V.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.27 V*(1 + R1/R2), figure 1",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: R1 205 kohm, R2 127 kohm: 3.32 V"
+  }
+ },
+ "notes": [
+  "The only version in the ordering table (p. 18) that is not discontinued.",
+  "The lowest rating of VSW is -0.6 V, -1.0 V below 50 ns (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA2124224GNP#HA0",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA2124224GNP#HA0: Two synchronous bucks in one package: 3 to 40 V input, 1.1 A, 312/174 mohm switches, 500 kHz or 300 kHz to 2 MHz set by a resistor, and 2.7 to 5.5 V input, 1.5 A, 117/86 mohm switches, 1 MHz; peak current-mode control with internal or external compensation, TDFN-22 3 x 6 mm.",
+ "family": "RAA212422",
+ "variants": [
+  {
+   "mpn": "RAA2124224GNP#HA0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa212422-datasheet",
+   "revision": "Rev.1.00",
+   "retrieved": "2026-12-24",
+   "sha256": "5a77101c2f5e55d5677835eb871d97bf9e539e18a5671afa5df61e50fa6fb814",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TDFN-22 3 x 6 mm, exposed pad",
+  "body_mm": [
+   6.0,
+   3.0,
+   0.8
+  ],
+  "loc": "p. 34: nominal body, greatest height; pins from p. 6 and 7",
+  "pins": {
+   "1": "VIN2",
+   "2": "EN2",
+   "3": "VIN3",
+   "4": "PG2",
+   "5": "SS1",
+   "6": "SYNC1",
+   "7": "BOOT1",
+   "8": "VIN1",
+   "9": "LX1",
+   "10": "GND1",
+   "11": "NC",
+   "12": "NC",
+   "13": "EN1",
+   "14": "PG1",
+   "15": "VCC1",
+   "16": "FB1",
+   "17": "COMP1",
+   "18": "FS1",
+   "19": "COMP2",
+   "20": "FB2",
+   "21": "GND2",
+   "22": "LX2",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 43.0,
+   "cond": "VIN1",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 31.3,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.3,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "VIN1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 8000.0,
+   "cond": "VFB1 0.7 V, SYNC1 at VCC1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 6.0,
+   "cond": "EN1 at 0 V, VIN1 40 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "vcc_V": {
+   "min": 4.5,
+   "typ": 5.1,
+   "max": 5.7,
+   "cond": "VIN1 3 to 40 V, TA -40 to 125 C (typical: 25 C); values of regulator 1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "vcc_uvlo_V": {
+   "typ": 2.75,
+   "max": 2.95,
+   "cond": "rising, VCC1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_kHz": {
+   "min": 430.0,
+   "typ": 500.0,
+   "max": 570.0,
+   "cond": "FS1 at VCC1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "off_time_min_ns": {
+   "typ": 150.0,
+   "cond": "VIN1 3 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "cond": "VIN1 3 to 40 V, TA -40 to 125 C (typical: 25 C); values of regulator 1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "sync_range_kHz": {
+   "min": 300.0,
+   "max": 2000.0,
+   "cond": "VIN1 3 to 40 V, TA -40 to 125 C (typical: 25 C); values of regulator 1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "ea_gm_uS": {
+   "min": 165.0,
+   "typ": 230.0,
+   "max": 295.0,
+   "cond": "external compensation, 50 inside",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "reference_V": {
+   "min": 0.59,
+   "typ": 0.599,
+   "max": 0.607,
+   "cond": "VIN1 3 to 40 V, TA -40 to 125 C (typical: 25 C); values of regulator 1",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "soft_start_uA": {
+   "min": 4.2,
+   "typ": 5.5,
+   "max": 6.7,
+   "cond": "VIN1 3 to 40 V, TA -40 to 125 C (typical: 25 C); values of regulator 1",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "soft_start_ms": {
+   "min": 1.5,
+   "typ": 2.4,
+   "max": 3.4,
+   "cond": "SS1 at VCC1",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN1 3 to 40 V, TA -40 to 125 C (typical: 25 C); values of regulator 1",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "current_limit_A": {
+   "min": 1.3,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 10",
+   "type": "peak"
+  },
+  "current_limit_negative_A": {
+   "min": 0.53,
+   "typ": 0.6,
+   "max": 0.68,
+   "cond": "printed negative",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "switch_high_side_mohm": {
+   "typ": 312.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "switch_low_side_mohm": {
+   "typ": 173.8,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "typ": 1.0,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "en_high_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "iout_max_A": {
+   "typ": 1.1,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX1, absolute maximum above VIN1; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FS1 = 108.75*(t - 0.2), kohm and us, t = 1/f_SW1; FS1 at VCC1: 500 kHz",
+   "src": "ds",
+   "loc": "p. 26 eq. 7",
+   "check": "computed: 300 kHz: 341 kohm (table, p. 9: 340 kohm); 2 MHz: 32.6 kohm (table: 32.4 kohm).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), table 1: 5 V; R1 from the output to FB1, R2 from FB1 to ground",
+   "src": "ds",
+   "loc": "p. 4",
+   "check": "computed: R1 90.9 kohm, R2 12.4 kohm: 4.998 V"
+  }
+ },
+ "notes": [
+  "Regulator 2 (VIN2, LX2), p. 9 to 11: input 2.7 to 5.5 V, UVLO 2.5 V rising typical, FB2 0.600 V, clock 850/1000/1150 kHz, upper switch 117 mohm and lower 86 mohm at 5 V, peak limit 2.1/2.5/2.9 A, least on-time 60 ns typical and 85 ns at most, soft start 1 ms, 7 mA typical at no load.",
+  "LX2 is rated -0.3 to 6 V (p. 8)."
+ ],
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "300 kHz to 2 MHz (p. 1), printed with two units; see equations.clock_setting."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The lockout watches VCC1, see vcc_uvlo_V."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

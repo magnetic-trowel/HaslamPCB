@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LF347",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LF347(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lf347.pdf",
+   "revision": "SLOS013D, March 1987, revised December 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "4808d38a43002299d420713630dd1c0f8ad2d148fa467005c17aff997a55d0f4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00375,
+   "cond": "quiescent current of the four amplifiers together 3.75 mA typ, over the operating free-air temperature range; the table names no supply voltage",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics: LF347"
+  },
+  "supply_max_A": {
+   "max": 0.011,
+   "cond": "quiescent current of the four amplifiers together 11 mA max, over the operating free-air temperature range; the table names no supply voltage",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Electrical Characteristics: LF347"
+  }
+ }
+}

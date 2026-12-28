@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM34D",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM34D[MZ]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm34.pdf",
+   "revision": "SNIS161D, March 2000, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "fe0917d43c94a26201c9d9d236d51479c581db61423a4bb416ad6cd10e580224"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 7.5e-05,
+   "cond": "quiescent current, 5 V, 77 F: typ 75 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000154,
+   "cond": "quiescent current, 5 V, LM34D, over temperature: max 154 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 5 V 75 uA typ, 100 uA max at 25 C, 154 uA max over temperature; at 30 V 159 uA max. The output load comes on top.",
+   "used": "5 V at 25 C as nominal, the maximum over temperature at 5 V as the high end."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8418A",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8418A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2d142a5bbeff18a1591bf82d31084726.pdf",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-25",
+   "sha256": "639e7f9432daee206f1d37208a026e6f55d421eb34f741a0fec0bd6fe2f8b8b4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 3, SPECIFICATIONS"
+  },
+  "supply_A": {
+   "max": 0.0041,
+   "cond": "quiescent, VOUT = 0.1 V, AD8418AWB, -40 to 125 C, maximum only",
+   "src": "ds",
+   "loc": "p. 3, SPECIFICATIONS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The H grade (to 150 C) takes 4.2 mA max. No typical value.",
+   "used": "the B grade"
+  }
+ ]
+}

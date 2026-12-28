@@ -1,0 +1,264 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD8303MUV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD8303MUV-E2: 2.7 to 14 V input, synchronous buck-boost controller for four external N-channel MOSFETs, 1.8 to 12 V output, 200 kHz to 1 MHz set by a resistor, voltage-mode control with external compensation, VQFN016V3030.",
+ "family": "BD8303MUV",
+ "variants": [
+  {
+   "mpn": "BD8303MUV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd8303muv-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "cc0c4f069b4b83cd22d4b829ba2d8826d18bdadd7147f8a72c81581602d20dae",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN016V3030, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "loc": "p. 22: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "RT",
+   "2": "INV",
+   "3": "FB",
+   "4": "GND",
+   "5": "STB",
+   "6": "BOOT2",
+   "7": "HG2",
+   "8": "SW2",
+   "9": "LG2",
+   "10": "PGND",
+   "11": "LG1",
+   "12": "SW1",
+   "13": "HG1",
+   "14": "BOOT1",
+   "15": "REG",
+   "16": "VCC",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 15.0,
+   "cond": "SW1 and SW2",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 14.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 12.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "typ": 600.0,
+   "max": 1000.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.4,
+   "max": 2.6,
+   "cond": "at REG",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.05,
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 480.0,
+   "typ": 600.0,
+   "max": 720.0,
+   "cond": "RT 51 kohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_V": {
+   "min": 4.7,
+   "typ": 5.1,
+   "max": 5.5,
+   "cond": "REG",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.9875,
+   "typ": 1.0,
+   "max": 1.0125,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 2.4,
+   "typ": 4.0,
+   "max": 5.6,
+   "cond": "RT 51 kohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_source_uA": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_sink_uA": {
+   "min": 600.0,
+   "typ": 1300.0,
+   "max": 3000.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "max": 95.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "dead_time_ns": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "gate_pullup_ohm": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "VCC pin",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 650.0,
+   "max": 1000.0,
+   "cond": "VCC pin, VINV 1.2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_osc is inversely proportional to R_RT, 600 kHz at 51 kohm",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "51 kohm: 480 to 720 kHz (p. 5).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), figures chosen for the check",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "computed: R1 40 kohm, R2 10 kohm: 5.0 V (40 kohm, 10 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range and 150 C as absolute maximum."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives only the power dissipation, 0.62 W, 4.96 mW/C less above 25 C (p. 4)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet names no over-current circuit; a short circuit of the output is latched off after a time (p. 3)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

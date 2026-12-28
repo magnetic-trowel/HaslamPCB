@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AHT20",
+ "manufacturer": "Aosong",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AHT20(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4041f814f74dc23f80e16d036fbdeb72.pdf",
+   "revision": "AHT20 data sheet, July 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "999b49dc0fa6987d3c83b4b7003d2a340a4d5f03184b0b09985901270bf06822"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00057,
+   "cond": "IDD while measuring: typ 570 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0006,
+   "cond": "IDD while measuring: max 600 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One measurement takes about 80 ms; between measurements the sensor sleeps at 0.2 uA or less.",
+   "used": "the current while measuring."
+  }
+ ]
+}

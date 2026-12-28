@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REF102CU",
+ "manufacturer": "Texas Instruments",
+ "class": "reference",
+ "status": "research record",
+ "summary": "REF102CU: series reference, 10 V, 0.025 %, 2.5 ppm/C, 1.4 mA, -25 to 85 C, SOIC-8 (D0008A).",
+ "family": "REF102, precision buried-zener series reference",
+ "variants": [
+  {
+   "mpn": "REF102AU",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF102BU",
+   "note": "own record"
+  },
+  {
+   "mpn": "REF102CU",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ref102.pdf",
+   "revision": "SBVS022B - SEPTEMBER 2000 - REVISED JUNE 2009",
+   "retrieved": "2026-12-24",
+   "sha256": "5860560fea70aa71151ab9c909cb55e7de50fce905dbc9e9e0616d97640f8df4"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "V+",
+   "3": "NC",
+   "4": "COM",
+   "5": "TRIM",
+   "6": "VOUT",
+   "7": "NC",
+   "8": "NR"
+  },
+  "src": "ds",
+  "loc": "p. 17 D0008A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 9.9975,
+   "typ": 10.0,
+   "max": 10.0025,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.025,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "max": 0.001,
+   "cond": "1000 pF, largest capacitive load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "computed"
+  },
+  "noise_pp_uV": {
+   "typ": 5.0,
+   "cond": "peak to peak, 0.1 to 10 Hz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "max": 10.0,
+   "cond": "sourcing; sinks 5 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 1400.0,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 15.0,
+   "cond": "to 0.1 %, noise reduction pin open",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 11.4,
+   "max": 36.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tempco_ppm_C": {
+   "max": 2.5,
+   "cond": "box method, -25 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "max": 1.0,
+   "cond": "11.4 to 36 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "max": 10.0,
+   "cond": "sourcing 0 to 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "load_regulation_sink_ppm_mA": {
+   "max": 20.0,
+   "cond": "sinking 0 to 5 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dropout_mV": {
+   "max": 1400,
+   "cond": "the smallest input of 11.4 V less the output of 10 V",
+   "src": "ds",
+   "loc": "p. 3 input voltage range",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the ambient range only (-25 to 85 C)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "noise_uV",
+   "reason": "Only the noise from 0.1 to 10 Hz is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

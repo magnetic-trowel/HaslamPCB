@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM2320BECADJR",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PAM2320BECADJR: 2.7 to 5.5 V input, 3 A synchronous buck, 1.5 MHz, current-mode control with internal compensation, pulse skipping at light load, 100 % duty, PSOP-8.",
+ "family": "PAM2320",
+ "variants": [
+  {
+   "mpn": "PAM2320BECADJR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cc25f3999e35c98d2032b9f34676e733.pdf?productCode=C144155",
+   "revision": "Rev. 4 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "0e3f145ff95fc55ba097c5d791893047fe94fdde47efe013fd5033c941af538f",
+   "note": "copy of the maker's sheet kept by LCSC under C144155"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad (PSOP-8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -1.905,
+    1.5,
+    0.65
+   ],
+   [
+    2,
+    -2.7,
+    -0.635,
+    1.5,
+    0.65
+   ],
+   [
+    3,
+    -2.7,
+    0.635,
+    1.5,
+    0.65
+   ],
+   [
+    4,
+    -2.7,
+    1.905,
+    1.5,
+    0.65
+   ],
+   [
+    5,
+    2.7,
+    1.905,
+    1.5,
+    0.65
+   ],
+   [
+    6,
+    2.7,
+    0.635,
+    1.5,
+    0.65
+   ],
+   [
+    7,
+    2.7,
+    -0.635,
+    1.5,
+    0.65
+   ],
+   [
+    8,
+    2.7,
+    -1.905,
+    1.5,
+    0.65
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.7,
+    3.6
+   ]
+  ],
+  "loc": "p. 11: body at mid tolerance, greatest height with standoff; p. 12 \"Suggested Pad Layout\": pads 1.50 x 0.65, 6.90 overall, 3.90 between the rows, 1.27 pitch, pad 2.70 x 3.60. Pins from p. 2",
+  "pins": {
+   "1": "NC",
+   "2": "VIN",
+   "3": "SW",
+   "4": "GND",
+   "5": "FB",
+   "6": "NC",
+   "7": "EN",
+   "8": "NC",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 90.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 14.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "up to VIN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.24,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 1.8,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 42.0,
+   "max": 90.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 4.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1500.0,
+   "max": 1800.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "max": 3.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "1.2 to 1.8 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 680 kohm, R2 150 kohm: 3.32 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "switch_high_side_mohm",
+   "reason": "Printed as 0.85 milliohm (p. 4), which cannot be right for this part; not taken."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The sheet draws an exposed pad and does not say what it connects to."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

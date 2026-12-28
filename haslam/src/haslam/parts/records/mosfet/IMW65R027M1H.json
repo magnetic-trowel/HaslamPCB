@@ -1,0 +1,991 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IMW65R027M1H",
+ "manufacturer": "Infineon",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "IMW65R027M1H: 650 V N-channel silicon carbide MOSFET, 27 / 34 mohm typ/max at VGS 18 V, Qg 62 nC typ, Qrr 239 nC, gate limits -5 to 23 V, TO-247-3.",
+ "family": "Infineon CoolSiC 650 V G1 (M1H) silicon carbide (SiC) MOSFETs",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-imw65r027m1h-datasheet-en.pdf",
+   "revision": "Revision 2.3",
+   "retrieved": "2026-12-25",
+   "sha256": "1c21ab6ec55fa164f6c5851dc61dda2c0faa927ab5c5d7120209bcebe0d8f763"
+  }
+ ],
+ "package": {
+  "name": "TO-247-3 (Infineon PG-TO247-3)",
+  "body_mm": [
+   21.5,
+   16.3,
+   5.3
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S"
+  },
+  "loc": "p. 14 package outline PG-TO247-3 (body D 21.50, E 16.30, height A 5.30 maximum, leads at 5.44) and p. 1 pin names",
+  "note": "Through-hole. The sheet gives no hole or land pattern, so none is stored. The tab is the drain.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 650.0,
+   "cond": "drain to source voltage, VGS 0 V; the sheet guarantees it as the smallest breakdown voltage",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "id_A": {
+   "max": 48.0,
+   "cond": "continuous, TC 25 C; limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_tc100_A": {
+   "max": 39.0,
+   "cond": "continuous, TC 100 C; limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "idm_A": {
+   "max": 185.0,
+   "cond": "pulsed, limited by the junction temperature, TC 25 C, VGS 18 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "eas_J": {
+   "max": 0.326,
+   "cond": "single pulse, ID 12.2 A, VDD 50 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vgs_max_V": {
+   "min": -5.0,
+   "max": 23.0,
+   "cond": "static",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vgs_max_surge_V": {
+   "min": -7.0,
+   "max": 25.0,
+   "cond": "transient, at most 1 % of the time",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vgs_drive_V": {
+   "typ": 18.0,
+   "cond": "recommended turn-on voltage; 0 V recommended for turn-off",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "pd_W": {
+   "max": 227.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 0.66,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 62.0,
+   "cond": "junction to ambient, leaded",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 650.0,
+   "cond": "VGS 0 V, ID 1.1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 3.5,
+   "typ": 4.5,
+   "max": 5.7,
+   "cond": "VDS VGS, ID 11 mA, 25 C, after a pulse of 1 ms at VGS 20 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "idss_uA": {
+   "typ": 1.0,
+   "max": 100.0,
+   "cond": "VDS 650 V, VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "idss_175C_uA": {
+   "typ": 3.0,
+   "cond": "VDS 650 V, VGS 0 V, 175 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 27.0,
+   "max": 34.0,
+   "cond": "VGS 18 V, ID 38.3 A, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_175C_mohm": {
+   "typ": 38.0,
+   "cond": "VGS 18 V, ID 38.3 A, 175 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 3.0,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 2131.0,
+   "cond": "VDS 400 V, VGS 0 V, f 250 kHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 244.0,
+   "max": 317.0,
+   "cond": "VDS 400 V, VGS 0 V, f 250 kHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 22.0,
+   "cond": "VDS 400 V, VGS 0 V, f 250 kHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 147.0,
+   "max": 191.0,
+   "cond": "VDS 400 V, VGS 0 V; calculated by the maker from Coss",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "co_er_pF": {
+   "typ": 278.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "co_tr_pF": {
+   "typ": 368.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "eoss_nJ": {
+   "typ": 22200.0,
+   "cond": "VDS 400 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 62.0,
+   "cond": "VDS 400 V, ID 38.3 A, VGS 0 to 18 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 17.0,
+   "cond": "VDS 400 V, ID 38.3 A, VGS 0 to 18 V, up to the plateau",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 14.0,
+   "cond": "VDS 400 V, ID 38.3 A, VGS 0 to 18 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 24.4,
+   "cond": "VDD 400 V, ID 38.3 A, VGS 0 to 18 V, RG 1.8 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 13.6,
+   "cond": "VDD 400 V, ID 38.3 A, VGS 0 to 18 V, RG 1.8 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 22.7,
+   "cond": "VDD 400 V, ID 38.3 A, VGS 0 to 18 V, RG 1.8 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 14.2,
+   "cond": "VDD 400 V, ID 38.3 A, VGS 0 to 18 V, RG 1.8 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 4.0,
+   "cond": "IS 38.3 A, VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 102.0,
+   "cond": "VR 400 V, IS 38.3 A, di/dt 1000 A/us, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 239.0,
+   "cond": "VR 400 V, IS 38.3 A, di/dt 1000 A/us, 25 C; the sheet calls it forward recovery charge Qfr of the MOSFET and says that it includes Qoss",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "qrr_includes_qoss_ratio": {
+   "typ": 1.0,
+   "cond": "1: qrr_nC holds the capacitive charge of the output (Qoss) too, by the words of the sheet; not to be added a second time",
+   "src": "ds",
+   "loc": "p. 7 \"Qfr includes Qoss\""
+  },
+  "irrm_A": {
+   "typ": 10.6,
+   "cond": "VR 400 V, IS 38.3 A, di/dt 1000 A/us, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "operating junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "qoss_from_coss_nC": {
+   "typ": 148.0,
+   "cond": "VDS 400 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 11) from 0 to 400 V; the curve starts at 0.12 V and is held constant below",
+   "note": "reads 148 against 147 typ in the table"
+  },
+  "eoss_from_coss_nJ": {
+   "typ": 22300.0,
+   "cond": "VDS 400 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss times VDS over the Coss curve (p. 11) from 0 to 400 V; the curve starts at 0.12 V and is held constant below",
+   "note": "reads 2.23e+04 against 22200 typ in the table"
+  },
+  "vgs_plateau_V": {
+   "typ": 8.8,
+   "cond": "VDS 400 V, ID 38.3 A pulsed, 25 C; VGS at Qgs + Qgd/2 on the gate-charge curve",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10, \"Diagram 10: Typ. gate charge\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -50.0,
+     1.182
+    ],
+    [
+     -25.0,
+     1.079
+    ],
+    [
+     -5.001,
+     1.026
+    ],
+    [
+     20.0,
+     0.9997
+    ],
+    [
+     40.0,
+     1.007
+    ],
+    [
+     60.0,
+     1.034
+    ],
+    [
+     90.0,
+     1.104
+    ],
+    [
+     175.0,
+     1.363
+    ]
+   ],
+   "cond": "VGS 18 V, ID 38.3 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9, \"Diagram 8: Drain-source on-state resistance\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 175 C it gives a resistance that reads 36.8 against 38 typ in the table"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0,
+     2618.0
+    ],
+    [
+     2.587,
+     2426.0
+    ],
+    [
+     9.568,
+     2178.0
+    ],
+    [
+     28.53,
+     2150.0
+    ],
+    [
+     648.7,
+     2134.0
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 250 kHz, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11, \"Diagram 15: Typ. capacitances\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 400 V reads 2.13e+03 against 2131 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     2746.0
+    ],
+    [
+     2.375,
+     2072.0
+    ],
+    [
+     2.993,
+     1978.0
+    ],
+    [
+     5.134,
+     1705.0
+    ],
+    [
+     6.216,
+     1513.0
+    ],
+    [
+     8.024,
+     1318.0
+    ],
+    [
+     8.763,
+     1118.0
+    ],
+    [
+     9.568,
+     1034.0
+    ],
+    [
+     10.43,
+     986.3
+    ],
+    [
+     15.74,
+     810.3
+    ],
+    [
+     21.43,
+     706.3
+    ],
+    [
+     24.55,
+     666.5
+    ],
+    [
+     27.85,
+     632.9
+    ],
+    [
+     36.41,
+     570.0
+    ],
+    [
+     41.79,
+     541.3
+    ],
+    [
+     60.96,
+     469.2
+    ],
+    [
+     63.2,
+     462.2
+    ],
+    [
+     89.6,
+     398.2
+    ],
+    [
+     96.72,
+     384.1
+    ],
+    [
+     120.1,
+     346.9
+    ],
+    [
+     132.7,
+     331.0
+    ],
+    [
+     188.4,
+     284.7
+    ],
+    [
+     203.6,
+     276.8
+    ],
+    [
+     258.0,
+     258.4
+    ],
+    [
+     304.1,
+     250.2
+    ],
+    [
+     336.7,
+     247.2
+    ],
+    [
+     648.7,
+     245.3
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 250 kHz, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11, \"Diagram 15: Typ. capacitances\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 400 V reads 244 against 244 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0,
+     508.7
+    ],
+    [
+     1.782,
+     356.0
+    ],
+    [
+     3.022,
+     301.8
+    ],
+    [
+     5.134,
+     260.1
+    ],
+    [
+     5.661,
+     188.8
+    ],
+    [
+     6.216,
+     172.3
+    ],
+    [
+     7.39,
+     163.6
+    ],
+    [
+     8.071,
+     125.0
+    ],
+    [
+     8.615,
+     100.7
+    ],
+    [
+     9.568,
+     69.09
+    ],
+    [
+     10.43,
+     62.16
+    ],
+    [
+     11.32,
+     59.19
+    ],
+    [
+     15.74,
+     51.53
+    ],
+    [
+     21.43,
+     45.3
+    ],
+    [
+     31.3,
+     39.3
+    ],
+    [
+     35.66,
+     37.61
+    ],
+    [
+     45.81,
+     34.69
+    ],
+    [
+     55.16,
+     32.72
+    ],
+    [
+     69.8,
+     30.29
+    ],
+    [
+     82.31,
+     28.67
+    ],
+    [
+     112.9,
+     25.81
+    ],
+    [
+     142.8,
+     24.07
+    ],
+    [
+     152.5,
+     23.64
+    ],
+    [
+     202.1,
+     22.26
+    ],
+    [
+     277.9,
+     21.43
+    ],
+    [
+     302.6,
+     21.33
+    ],
+    [
+     648.7,
+     25.24
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 250 kHz, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 11, \"Diagram 15: Typ. capacitances\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 400 V reads 22.3 against 22 typ in the table"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     16.51,
+     7.661
+    ],
+    [
+     43.35,
+     11.71
+    ],
+    [
+     68.26,
+     19.8
+    ]
+   ],
+   "cond": "VDS 400 V, ID 38.3 A pulsed, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10, \"Diagram 10: Typ. gate charge\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "from 0 to 18 V reads 62.7 against 62 typ in the table"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     2.133,
+     0.6422
+    ],
+    [
+     2.187,
+     0.9209
+    ],
+    [
+     2.21,
+     1.054
+    ],
+    [
+     2.293,
+     1.625
+    ],
+    [
+     2.356,
+     2.1
+    ],
+    [
+     2.4,
+     2.521
+    ],
+    [
+     2.475,
+     3.241
+    ],
+    [
+     2.578,
+     4.416
+    ],
+    [
+     2.613,
+     4.885
+    ],
+    [
+     2.784,
+     7.263
+    ],
+    [
+     2.88,
+     8.89
+    ],
+    [
+     3.0,
+     11.02
+    ],
+    [
+     3.04,
+     11.84
+    ],
+    [
+     3.36,
+     18.96
+    ],
+    [
+     3.413,
+     20.25
+    ],
+    [
+     3.68,
+     27.67
+    ],
+    [
+     3.733,
+     29.22
+    ],
+    [
+     4.053,
+     39.79
+    ],
+    [
+     4.175,
+     44.11
+    ],
+    [
+     4.747,
+     67.77
+    ],
+    [
+     4.924,
+     75.93
+    ],
+    [
+     5.547,
+     108.5
+    ],
+    [
+     5.636,
+     113.5
+    ],
+    [
+     6.613,
+     176.5
+    ]
+   ],
+   "cond": "VGS 0 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10, \"Diagram 11: Typ. reverse drain current characteristics\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 38.3 A reads 4.01 against 4 typ in the table"
+  },
+  "body_diode_175C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     1.973,
+     0.8713
+    ],
+    [
+     2.06,
+     1.414
+    ],
+    [
+     2.08,
+     1.566
+    ],
+    [
+     2.129,
+     1.935
+    ],
+    [
+     2.187,
+     2.476
+    ],
+    [
+     2.235,
+     2.937
+    ],
+    [
+     2.364,
+     4.458
+    ],
+    [
+     2.4,
+     4.958
+    ],
+    [
+     2.619,
+     8.384
+    ],
+    [
+     2.667,
+     9.329
+    ],
+    [
+     2.827,
+     12.64
+    ],
+    [
+     2.887,
+     13.96
+    ],
+    [
+     3.147,
+     20.83
+    ],
+    [
+     3.227,
+     23.14
+    ],
+    [
+     3.531,
+     33.37
+    ],
+    [
+     3.627,
+     37.05
+    ],
+    [
+     3.931,
+     49.7
+    ],
+    [
+     4.267,
+     66.04
+    ],
+    [
+     4.622,
+     85.61
+    ],
+    [
+     5.067,
+     114.0
+    ],
+    [
+     5.185,
+     122.0
+    ],
+    [
+     5.867,
+     174.8
+    ]
+   ],
+   "cond": "VGS 0 V, 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10, \"Diagram 11: Typ. reverse drain current characteristics\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "reverse_conduction_vgs_18V_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.04571,
+     0.1
+    ],
+    [
+     0.04667,
+     0.1444
+    ],
+    [
+     0.04791,
+     0.2328
+    ],
+    [
+     0.04867,
+     0.3124
+    ],
+    [
+     0.04972,
+     0.468
+    ],
+    [
+     0.05039,
+     0.6053
+    ],
+    [
+     0.05115,
+     0.8122
+    ],
+    [
+     0.0521,
+     1.173
+    ],
+    [
+     0.05334,
+     1.891
+    ],
+    [
+     0.07861,
+     2.626
+    ],
+    [
+     0.1067,
+     3.782
+    ],
+    [
+     0.16,
+     5.674
+    ],
+    [
+     0.2133,
+     7.589
+    ],
+    [
+     0.2666,
+     9.548
+    ],
+    [
+     0.3413,
+     12.33
+    ],
+    [
+     0.4267,
+     15.7
+    ],
+    [
+     0.5334,
+     20.01
+    ],
+    [
+     0.7467,
+     29.15
+    ],
+    [
+     0.9333,
+     37.55
+    ],
+    [
+     1.013,
+     41.51
+    ],
+    [
+     1.333,
+     57.67
+    ],
+    [
+     1.595,
+     71.86
+    ],
+    [
+     1.653,
+     75.25
+    ],
+    [
+     2.133,
+     104.2
+    ],
+    [
+     2.225,
+     109.9
+    ],
+    [
+     3.147,
+     175.2
+    ]
+   ],
+   "cond": "VGS 18 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 10, \"Diagram 12: Typ. reverse drain current characteristics\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "Appendix A links the maker's page of simulation models; the model was not fetched, so its terms are not known here."
+  },
+  {
+   "key": "rds_on_vs_vgs_25C",
+   "reason": "The sheet draws the resistance over the drain current at 125 C for several gate voltages, not over the gate voltage."
+  }
+ ],
+ "notes": [
+  "The gate limits are not symmetrical: a driver for silicon MOSFETs that swings to its full negative supply can exceed the negative one."
+ ]
+}

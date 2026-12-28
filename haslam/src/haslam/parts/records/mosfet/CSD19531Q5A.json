@@ -1246,14 +1246,6 @@
      232.9
     ],
     [
-     3.002,
-     220.1
-    ],
-    [
-     3.997,
-     210.0
-    ],
-    [
      4.996,
      200.0
     ],
@@ -1262,12 +1254,20 @@
      144.0
     ],
     [
-     6.997,
-     90.85
+     6.724,
+     103.0
+    ],
+    [
+     7.498,
+     72.33
     ],
     [
      7.998,
      57.59
+    ],
+    [
+     8.531,
+     40.66
     ],
     [
      8.997,
@@ -1278,20 +1278,8 @@
      23.19
     ],
     [
-     11.0,
-     22.3
-    ],
-    [
-     12.0,
-     21.69
-    ],
-    [
      13.0,
      21.21
-    ],
-    [
-     14.0,
-     20.99
     ],
     [
      41.0,
@@ -1306,227 +1294,31 @@
      18.9
     ],
     [
-     44.0,
-     17.6
-    ],
-    [
-     45.0,
-     16.49
-    ],
-    [
      46.0,
      15.5
-    ],
-    [
-     47.0,
-     14.6
-    ],
-    [
-     48.0,
-     13.8
-    ],
-    [
-     49.0,
-     13.1
     ],
     [
      50.0,
      12.4
     ],
     [
-     51.0,
-     11.9
-    ],
-    [
-     52.0,
-     11.4
-    ],
-    [
-     53.0,
-     11.0
-    ],
-    [
      54.0,
      10.6
-    ],
-    [
-     55.0,
-     10.3
-    ],
-    [
-     56.0,
-     9.997
     ],
     [
      57.0,
      9.77
     ],
     [
-     58.0,
-     9.566
-    ],
-    [
-     59.0,
-     9.41
-    ],
-    [
-     60.0,
-     9.264
-    ],
-    [
-     61.0,
-     9.157
-    ],
-    [
-     62.0,
-     9.057
-    ],
-    [
      63.0,
      8.965
-    ],
-    [
-     64.0,
-     8.894
-    ],
-    [
-     65.0,
-     8.819
-    ],
-    [
-     66.0,
-     8.762
-    ],
-    [
-     67.0,
-     8.708
-    ],
-    [
-     68.0,
-     8.66
-    ],
-    [
-     69.0,
-     8.619
     ],
     [
      70.0,
      8.572
     ],
     [
-     71.0,
-     8.535
-    ],
-    [
-     72.0,
-     8.494
-    ],
-    [
-     73.0,
-     8.457
-    ],
-    [
-     74.0,
-     8.427
-    ],
-    [
-     75.0,
-     8.396
-    ],
-    [
-     76.0,
-     8.356
-    ],
-    [
-     77.0,
-     8.326
-    ],
-    [
-     78.0,
-     8.296
-    ],
-    [
-     79.0,
-     8.265
-    ],
-    [
-     80.0,
-     8.235
-    ],
-    [
-     81.0,
-     8.205
-    ],
-    [
-     82.0,
-     8.182
-    ],
-    [
-     83.0,
-     8.152
-    ],
-    [
-     84.0,
-     8.122
-    ],
-    [
-     85.0,
-     8.093
-    ],
-    [
-     86.0,
-     8.072
-    ],
-    [
-     87.0,
-     8.043
-    ],
-    [
-     88.0,
-     8.019
-    ],
-    [
-     89.0,
-     7.999
-    ],
-    [
-     90.0,
-     7.97
-    ],
-    [
-     91.0,
-     7.946
-    ],
-    [
-     92.0,
-     7.926
-    ],
-    [
      93.0,
-     7.903
-    ],
-    [
-     94.0,
-     7.883
-    ],
-    [
-     95.0,
-     7.869
-    ],
-    [
-     96.0,
-     7.851
-    ],
-    [
-     97.0,
-     7.869
-    ],
-    [
-     98.0,
-     7.883
-    ],
-    [
-     99.0,
      7.903
     ],
     [
@@ -1538,7 +1330,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 5, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-1 % of value on the log axis",
+   "uncertainty": "line read from the vector drawing (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.6 % of the frame height; straight lines between the points stay within 2 % of the value",
    "note": "at 50 V the curve reads 12.4 pF vs EC typ 13"
   },
   "gate_charge": {
@@ -2366,31 +2158,31 @@
     ],
     [
      17.0,
-     5.219
+     5.221
     ],
     [
      17.5,
-     5.219
+     5.218
     ],
     [
      18.0,
-     5.219
+     5.216
     ],
     [
      18.5,
-     5.219
+     5.213
     ],
     [
      19.0,
-     5.219
+     5.211
     ],
     [
      19.5,
-     5.219
+     5.209
     ],
     [
      20.0,
-     5.219
+     5.208
     ]
    ],
    "cond": "ID 16 A, 25 C",
@@ -2776,6 +2568,7 @@
   "Rev. C of the PSpice file writes the Cgd and Cds sources as {-v(6,0)*v(8,0)}, where TI's CSD18540Q5B, CSD18563Q5A and CSD19537Q3 files have {-1e15*v(6,0)*v(8,0)} with the same 1e-15 F sensing capacitor. As written the drain capacitances come out 1e15 too small, i.e. absent. Found by reading the netlist and confirmed in ngspice.",
   "Not specified for 4.5-5 V gate drive: the lowest RDS(on) row is VGS 6 V. rds_on_mohm is that 6 V row and qg_nC the 10 V row, so do not multiply the two as if they shared a gate voltage; qg_6V_nC is read from the gate-charge figure.",
   "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
+  "CSD19531Q5A.lib: the model capacitances at 0 V are taken at 1 mV, just above it, because the model gives none or other ones at exactly 0 V.",
   "CSD19531Q5A.lib: the model has no usable output or reverse capacitance (Coss 0.002 pF against Ciss 3018 pF), so no switching charge was taken from it. Do not use it for switching loss."
  ]
 }

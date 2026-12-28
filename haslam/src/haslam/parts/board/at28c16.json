@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT28C16",
+ "manufacturer": "Atmel",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT28C16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://eater.net/datasheets/28c16.pdf",
+   "revision": "Rev. 0540B, 10/98",
+   "retrieved": "2026-12-25",
+   "sha256": "d289ec52e0f5a8fb4660822595dee9f96b4c7edb1a1ebe2342b4518750a607a5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.03,
+   "cond": "ICC, active, 5 MHz, commercial: max 30 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.045,
+   "cond": "ICC, active, 5 MHz, industrial: max 45 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading at 5 MHz 30 mA, 45 mA for the industrial range; deselected 100 uA. Writing is not printed.",
+   "used": "reading at 5 MHz as nominal, the industrial range as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "H3LIS100DL",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "H3LIS100DL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1d1f0265750b765a8c44007b2e73bbab.pdf?productCode=C2655068",
+   "revision": "DocID027504 Rev 2, April 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "fbb31a1a9f0a261b9b65f1a36012f06336c261573117170271181b74b2abe71a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "Idd, normal mode: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "IddLP, low power mode: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0003,
+   "cond": "Idd, normal mode: typ 300 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 300 uA, low power 10 uA, powered down 1 uA; all typical.",
+   "used": "measuring as nominal and maximum, low power as the low end."
+  }
+ ]
+}

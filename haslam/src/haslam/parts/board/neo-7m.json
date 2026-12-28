@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NEO-7M",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "NEO-7M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.u-blox.com/sites/default/files/products/documents/NEO-7_DataSheet_(UBX-13003830).pdf",
+   "revision": "UBX-13003830, revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "380b651adb71a9ca88445d0e373e54f8ccb543661f4bc19774b4b67e3afeb762"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.017,
+   "cond": "Icc tracking, continuous mode, NEO-7M, 3 V: typ 17 mA",
+   "src": "ds",
+   "loc": "p. 17, table 9"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "Icc tracking, power save mode at 1 Hz, NEO-7M: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 17, table 9"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "Iccp, maximum supply current: 67 mA",
+   "src": "ds",
+   "loc": "p. 17, table 9"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Tracking 17 mA, acquisition 22 mA, power save 5 mA at 3 V, all typical examples; 67 mA is the maximum to size the supply for. The NEO-7N draws 26 mA tracking and 32 mA acquiring.",
+   "used": "continuous tracking as nominal, the 67 mA as the high end, power save mode as the low end."
+  }
+ ]
+}

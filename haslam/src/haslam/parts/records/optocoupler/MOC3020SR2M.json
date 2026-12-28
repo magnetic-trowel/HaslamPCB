@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MOC3020SR2M",
+ "manufacturer": "onsemi",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "MOC3020SR2M: optocoupler with random-phase triac output, 4.17 kV, 400 V, on at 30 mA, DIP-6 gull wing (CASE 646BY).",
+ "family": "onsemi MOC301XM / MOC302XM, random-phase triac driver optocoupler",
+ "variants": [
+  {
+   "mpn": "MOC3010M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3010SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3011M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3011SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3012M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3012SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3020M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3020SR2M",
+   "note": "this record"
+  },
+  {
+   "mpn": "MOC3021M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3021SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3022M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3022SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3023M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3023SR2M",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/moc3023m-d.pdf",
+   "revision": "June, 2023 − Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "fc9b55ab034ae41854c1cc326bb0cf5cf7e099771c3f535d550c02dc2fc4a885"
+  }
+ ],
+ "package": {
+  "name": "DIP-6 gull wing (CASE 646BY)",
+  "body_mm": [
+   8.51,
+   6.35,
+   4.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.51,
+    -2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "2",
+    -4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "3",
+    -4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "4",
+    4.51,
+    2.54,
+    1.52,
+    1.78
+   ],
+   [
+    "5",
+    4.51,
+    0.0,
+    1.52,
+    1.78
+   ],
+   [
+    "6",
+    4.51,
+    -2.54,
+    1.52,
+    1.78
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "NC",
+   "4": "MAIN2",
+   "5": "SUBSTRATE",
+   "6": "MAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 10 CASE 646BY mounting footprint"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.15,
+   "max": 1.5,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 60.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "isolation_kV": {
+   "min": 4.17,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "external creepage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 850.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 3.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "on_state_V": {
+   "typ": 1.8,
+   "max": 3.0,
+   "cond": "100 mA peak, either direction",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "holding_uA": {
+   "typ": 100.0,
+   "cond": "either direction",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_off_state_V_us": {
+   "min": 1000.0,
+   "cond": "at the rated peak voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "max": 30.0,
+   "cond": "main terminal voltage 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 400.0,
+   "cond": "peak, absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     0.9997,
+     1.07
+    ],
+    [
+     1.872,
+     1.1
+    ],
+    [
+     3.223,
+     1.128
+    ],
+    [
+     7.417,
+     1.18
+    ],
+    [
+     14.15,
+     1.231
+    ],
+    [
+     23.42,
+     1.287
+    ],
+    [
+     36.1,
+     1.35
+    ],
+    [
+     49.99,
+     1.407
+    ],
+    [
+     65.53,
+     1.471
+    ],
+    [
+     99.99,
+     1.589
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 2",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 0.4% of the value; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

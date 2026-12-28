@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9601",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9601(?![0-9])",
+ "summary": "PCA9601: dual bidirectional bus buffer for long lines.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9601.pdf",
+   "revision": "Rev. 3.1 - 4 January 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "47b0aff547ad3c4a1aa77da0c4fa856c55a66f78bed86da2e334fc68f07b7d49"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 15.0,
+   "cond": "VCC, operating",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "supply_A": {
+   "typ": 0.0052,
+   "cond": "ICC, VCC = 5 V, buses HIGH",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "supply_max_A": {
+   "max": 0.0073,
+   "cond": "ICC, VCC = 15 V, buses HIGH",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Each TX or TY output driven LOW adds 1.4 mA typ (3.0 mA max).",
+   "used": "buses HIGH, without that addition"
+  }
+ ],
+ "notes": [
+  "supply_max_A: buses HIGH; each TX or TY that is LOW adds 1.4 mA typ, 3.0 mA max."
+ ]
+}

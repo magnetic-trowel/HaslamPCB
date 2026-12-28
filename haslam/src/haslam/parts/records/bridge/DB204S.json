@@ -1,0 +1,157 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DB204S",
+ "manufacturer": "Slkor (SLKORMICRO)",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "DB204S: bridge rectifier, 2 A, 400 V, DBS.",
+ "family": "Slkor DB201S to DB207S, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "DB204S",
+   "note": "this record"
+  },
+  {
+   "mpn": "DB205S",
+   "note": "own record"
+  },
+  {
+   "mpn": "DB207S",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bd04e18ff5365345845749725b5e5d0e.pdf?productCode=C2826463",
+   "revision": "no revision printed",
+   "retrieved": "2026-12-25",
+   "sha256": "5ec36c8846760fac4d890af2d90290e19b583736872bdb0ac808dc06815ca958",
+   "note": "copy of the maker's sheet kept by LCSC under C2826463"
+  }
+ ],
+ "package": {
+  "name": "DBS",
+  "body_mm": [
+   8.8,
+   6.5,
+   2.6
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "MINUS",
+   "3": "AC1",
+   "4": "AC2"
+  },
+  "src": "ds",
+  "loc": "p. 1 package outline"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 400.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 2.0,
+   "cond": "output of the bridge, TA 40 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 60.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 10.4,
+   "cond": "t < 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.1,
+   "cond": "2.0 A, 25 C, per diode (the table does not say per diode)",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "rated VRRM, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 25.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 40.0,
+   "cond": "junction to ambient, 13 x 13 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 500.0,
+   "cond": "rated VRRM, 125 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vf_vs_if",
+   "reason": "The figures on p. 2 are not drawn as lines and could not be read."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figures on p. 2 are not drawn as lines and could not be read."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figures on p. 2 are not drawn as lines and could not be read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "theta_K_W"
+   ],
+   "says": "The table prints the thermal resistance of 40 K/W as junction to case, its note 2 as junction to ambient.",
+   "used": "junction to ambient"
+  }
+ ],
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here anticlockwise from plus, seen from above."
+ ]
+}

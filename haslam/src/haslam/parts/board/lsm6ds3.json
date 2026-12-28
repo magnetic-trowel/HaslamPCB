@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DS3",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DS3(?!TR-?C)(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a90e2ae4163644d04028ecf48e639519.pdf",
+   "revision": "DocID026899 Rev 10",
+   "retrieved": "2026-12-24",
+   "sha256": "362f7b6cc1abbd0fd1bb79f463a6648b45ec7779bbff236e1484cc917fba0f95"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.00024,
+   "cond": "accelerometer alone, high-performance mode: typ 240 uA",
+   "src": "ds",
+   "loc": "p. 23, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00125,
+   "cond": "gyroscope and accelerometer, high-performance mode: typ 1.25 mA",
+   "src": "ds",
+   "loc": "p. 23, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00125,
+   "cond": "the typical value is that of the busiest state that the sheet prints: both sensors in high-performance mode",
+   "src": "ds",
+   "loc": "p. 23, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "No maximum is printed.",
+   "used": "accelerometer alone as the low end, both sensors as nominal, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

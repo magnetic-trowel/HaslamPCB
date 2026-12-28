@@ -1,0 +1,219 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9C301FJ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9C301FJ-E2: 4.5 to 18 V input, 3 A synchronous buck, 65/35 mohm P-channel and N-channel switches, 500 kHz, current-mode control with external compensation, SOP-J8.",
+ "family": "BD9C301FJ",
+ "variants": [
+  {
+   "mpn": "BD9C301FJ-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9c301fj-e.pdf",
+   "revision": "Rev.004",
+   "retrieved": "2026-12-24",
+   "sha256": "e86a7408985f0d3668c830dc5c5a13fe0ef554b6cff3a0fdfb316fcf3655eb1f",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOP-J8",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 19",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.65
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "AGND",
+   "4": "FB",
+   "5": "COMP",
+   "6": "EN",
+   "7": "SW",
+   "8": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2500.0,
+   "cond": "active, VFB 0.75 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "FB joined to COMP",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 65.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 35.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 5.0,
+   "cond": "VIN 18 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "cond": "Ta 25 C, VIN 12 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "duty_min_pct": {
+   "max": 12.5,
+   "cond": "Ta 25 C, VIN 12 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.75,
+   "typ": 4.0,
+   "max": 4.25,
+   "cond": "VIN sweep up",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "Ta 25 C, VIN 12 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VIN 12 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, absolute maximum ratings (the only junction limit printed)",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "450 to 550 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 30 kohm, R2 10 kohm: 3.2 V"
+  }
+ },
+ "notes": [
+  "The output falls with the input: at 5 V input the sheet sets the output with 0.793 V in place of 0.8 V (p. 14)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet limits the duty ratio (duty_min_pct) and gives no time."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the allowable dissipation and its derating, and no thermal resistance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

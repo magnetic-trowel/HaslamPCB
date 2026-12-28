@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WP710A10F3C",
+ "manufacturer": "Kingbright",
+ "class": "led",
+ "chips": {
+  "infrared": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "WP710A10F3C: LED, infrared emitter, 940 nm, GaAs, Radial, 3 mm round, 2.54 mm pitch.",
+ "family": "Kingbright WP710A10, 3 mm round LED",
+ "variants": [
+  {
+   "mpn": "WP710A10F3C",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP710A10F3C.pdf",
+   "revision": "Rev No: V.9A Date: 11/19/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "5fdd42454225966b138d36560128c53890d6f4c1e33a183b88b984080fbe515c"
+  }
+ ],
+ "package": {
+  "name": "Radial, 3 mm round, 2.54 mm pitch",
+  "body_mm": [
+   3.2,
+   3.2,
+   4.9
+  ],
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions, width over the rim, nominal; height without leads, maximum"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.2,
+   "max": 1.6,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 50.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 1200.0,
+   "cond": "1/100 duty, 10 us pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -1.2,
+   "cond": "IF = 20 mA, -10 to 85 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.09,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 540.0,
+   "cond": "FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 30.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 115.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_js_K_W": {
+   "max": 320.0,
+   "cond": "junction to solder point, FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "radiant_intensity_mW_sr": {
+   "min": 3.0,
+   "typ": 8.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0002949,
+     1.024
+    ],
+    [
+     0.0003486,
+     1.048
+    ],
+    [
+     0.0008318,
+     1.079
+    ],
+    [
+     0.001906,
+     1.104
+    ],
+    [
+     0.005123,
+     1.134
+    ],
+    [
+     0.008845,
+     1.154
+    ],
+    [
+     0.01739,
+     1.188
+    ],
+    [
+     0.02993,
+     1.228
+    ],
+    [
+     0.04995,
+     1.278
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current vs. Forward Voltage",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.5% of the frame width; reading error about 0.5 % of full scale",
+   "same_as": "APT2012F3C"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     25.16,
+     50.16
+    ],
+    [
+     85.0,
+     10.11
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current Derating Curve",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The leads carry no numbers in the sheet: 1 is the cathode, the shorter lead; the rim has no flat.",
+  "The sheet prints two rows of intensity; the starred one, traceable to CIE 127-2007, is taken.",
+  "At 50 mA the sheet gives 12 mW/sr at least and 25 typically."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives holes of 0.9 mm at 2.54 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

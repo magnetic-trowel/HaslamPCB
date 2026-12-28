@@ -1,0 +1,265 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC33063ADR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MC33063ADR: 3-40 V input step-up, step-down or inverting converter with an integrated 1.5 A bipolar Darlington switch, gated oscillator up to 100 kHz by a capacitor, peak current limit by a sense resistor, 1.25 V reference, adjustable output, SOIC-8 (D0008A).",
+ "family": "MC33063A/MC34063A",
+ "variants": [
+  {
+   "mpn": "MC33063ADR",
+   "note": "this record"
+  },
+  {
+   "mpn": "MC34063ADR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/mc33063a.pdf",
+   "revision": "SLLS636N - DECEMBER 2004 - REVISED JANUARY 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "edf3a420847a39943192a704fe659747dea7b47af777c17ad0fa37fe0d6c9ceb"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "switch_current_A": {
+   "max": 1.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 97.0,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "clock_kHz": {
+   "min": 24.0,
+   "typ": 33.0,
+   "max": 42.0,
+   "cond": "1 nF, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_max_kHz": {
+   "max": 100.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "charge_current_uA": {
+   "min": 24.0,
+   "typ": 35.0,
+   "max": 42.0,
+   "cond": "timing capacitor, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "discharge_current_uA": {
+   "min": 140.0,
+   "typ": 220.0,
+   "max": 260.0,
+   "cond": "timing capacitor, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 250.0,
+   "typ": 300.0,
+   "max": 350.0,
+   "cond": "VCC to IPK, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "drop_on_V": {
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "1 A, pins 1 and 8 connected (Darlington)",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "drop_on_saturated_V": {
+   "typ": 0.45,
+   "max": 0.7,
+   "cond": "1 A, driver collector through 82 ohm to VCC",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "25 C; 1.21 to 1.29 over the full range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "max": 4000.0,
+   "cond": "VCC 5 to 40 V, 1 nF",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "free-air temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "C_T = 4e-5*t_ON (F, s), with t_ON + t_OFF = 1/f and the ratio of the two from the input and output voltage",
+   "src": "ds",
+   "loc": "p. 14 table of the step-up converter",
+   "set_by": "capacitor",
+   "check": "t_ON 15 us: 600 pF (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R2/R1) (R2 from V_OUT to FB, R1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 table, last row",
+   "check": "V_OUT 12 V with R1 1.2 kohm: R2 = 10.32 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_SC = 0.3 V/I_pk, between VCC and IPK",
+   "src": "ds",
+   "loc": "p. 14 table",
+   "check": "1.2 A: 0.25 ohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 100 kHz (clock_max_kHz)"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside, up to 1.5 A peak; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: it depends on the circuit around the switch"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "SWC",
+   "2": "SWE",
+   "3": "CT",
+   "4": "GND",
+   "5": "FB",
+   "6": "VCC",
+   "7": "IPK",
+   "8": "DRC"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 D0008A land pattern"
+ }
+}

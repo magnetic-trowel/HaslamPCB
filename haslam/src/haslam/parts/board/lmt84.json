@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMT84",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LMT84(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmt84.pdf",
+   "revision": "SNIS167E, March 2013, revised October 2017",
+   "retrieved": "2026-12-24",
+   "sha256": "ad87d637ced4b846be6b5a3e761463eed0bafa588762153ada45e826aaa7ed6e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.4e-06,
+   "cond": "IS quiescent current: typ 5.4 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 8.1e-06,
+   "cond": "IS quiescent current: max 8.1 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "5.4 uA typ, 8.1 uA max; the load current of the output comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

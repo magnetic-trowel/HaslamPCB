@@ -1,0 +1,364 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5161PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5161PWPR: 4.5-100 V input, 1 A synchronous step-down and isolated step-down converter with integrated 0.58 ohm and 0.24 ohm switches, constant on-time without loop compensation, up to 1 MHz by a resistor, forced-PWM pin, external soft start, 2 V reference, HTSSOP-14 with pad (PWP0014A).",
+ "family": "LM5161",
+ "variants": [
+  {
+   "mpn": "LM5161PWPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5161.pdf",
+   "revision": "SNVSAE3B - MARCH 2016 - REVISED NOVEMBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "dd50a5dc7369fd1827db38e5079243cde55e4a5867d13a2d32e661738e79929e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "VIN to AGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 100.0,
+   "cond": "SW to AGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 2300.0,
+   "max": 2800.0,
+   "cond": "VIN 48 V, FB at 3 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 90.0,
+   "cond": "VIN 48 V, EN/UVLO at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 580.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 240.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.3,
+   "typ": 1.61,
+   "max": 1.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 1.3,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "low-side switch, sourcing",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.975,
+   "typ": 2.0,
+   "max": 2.015,
+   "cond": "VIN 48 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 7.5,
+   "typ": 10.0,
+   "max": 12.5,
+   "cond": "SS at 0.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.195,
+   "typ": 1.24,
+   "max": 1.272,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "cond": "lowest on-time for proper operation",
+   "src": "ds",
+   "loc": "p. 13 text",
+   "method": "text"
+  },
+  "off_time_min_ns": {
+   "typ": 170.0,
+   "cond": "FB at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(1.008e-10*R_ON) (Hz, V, ohm), R_ON from VIN to RON, in continuous conduction; t_ON = 1.008e-10*R_ON/V_IN",
+   "src": "ds",
+   "loc": "p. 12 eq. 1; p. 13 eq. 3",
+   "set_by": "resistor",
+   "check": "V_OUT 12 V, 402 kohm: 296 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "V_OUT 12 V with R_FB1 1 kohm: R_FB2 = 5 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*2 V/10 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 20 eq. 16",
+   "check": "10 nF: 2 ms (computed)",
+   "method": "text"
+  },
+  "uvlo_divider": {
+   "expr": "V_IN(HYS) = 20 uA*R_UV2, V_IN(rising) = 1.24 V*(1 + R_UV2/R_UV1), R_UV2 from the input to EN/UVLO, R_UV1 from EN/UVLO to ground",
+   "src": "ds",
+   "loc": "p. 20 eq. 17 and 18, with the threshold of p. 6",
+   "check": "15 V with 1.5 V of hysteresis: 75 and 6.76 kohm (computed; the sheet has 6.81)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 1 MHz"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "AGND",
+   "2": "PGND",
+   "3": "VIN",
+   "4": "EN/UVLO",
+   "5": "RON",
+   "6": "SS",
+   "7": "NC",
+   "8": "FPWM",
+   "9": "FB",
+   "10": "VCC",
+   "11": "BST",
+   "12": "SW",
+   "13": "SW",
+   "14": "NC",
+   "15": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 PWP0014A land pattern"
+ }
+}

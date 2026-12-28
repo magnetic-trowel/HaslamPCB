@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1339C",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS1339(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/045ddbaf479b3cc7a3e5178bae71d983.pdf?productCode=C3301098",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "12ff46c9aed772360ec4a5dddf5caa308cf524a4a53ce2882210f91daec0d6d1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 8e-05,
+   "max": 0.00015,
+   "cond": "ICCS, standby, 3.3 V: typ 80 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00045,
+   "cond": "ICCA, active: max 450 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Keeping time from the main supply 80 uA typ, 150 uA max at 3.3 V; the bus active 450 uA max; from the backup battery 400 nA typ, 700 nA max.",
+   "used": "keeping time from the main supply as nominal, the bus active as the high end."
+  }
+ ]
+}

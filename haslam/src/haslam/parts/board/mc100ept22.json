@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC100EPT22",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "MC100EPT22(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc100ept22-d.pdf",
+   "revision": "Rev. 15, June 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "d6fd4a565d0327e05946b2de781edfe5df8b08dbb922eff88eaed0c88aa9b582"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.045,
+   "max": 0.06,
+   "cond": "ICC, power supply current, 25 C: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.046,
+   "max": 0.062,
+   "cond": "ICC, power supply current, 85 C: typ 46 mA, max 62 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "PECL outputs open 45 mA typ, 60 mA max at 25 C, 62 mA max at 85 C. The current through the 50 ohm loads of the outputs comes on top. The -40 and 85 C columns differ little.",
+   "used": "in operation at 25 C as nominal, at 85 C as the high end."
+  }
+ ]
+}

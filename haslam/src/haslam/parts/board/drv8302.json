@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8302",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8302",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8302.pdf",
+   "revision": "SLES267C, August 2011, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "74b951c95acf80a72a33170ed309c7e4c2dda878caf4c00803080562655dc7c1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 60,
+   "cond": "PVDD1",
+   "src": "ds",
+   "loc": "p. 6, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "PVDD1, EN_GATE high, 10 kHz switching with 100 nC gate charge, no load on the drive output",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.3,
+   "cond": "DCA, 56 pins",
+   "src": "ds",
+   "loc": "p. 6, 6.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "A three-phase gate driver with a buck converter: the phase current flows through outside MOSFETs; the gate drive current scales with switching rate and gate charge. PVDD1 idle: 5 mA typ, 11 mA max.",
+   "used": "the 10 kHz, 100 nC row"
+  }
+ ]
+}

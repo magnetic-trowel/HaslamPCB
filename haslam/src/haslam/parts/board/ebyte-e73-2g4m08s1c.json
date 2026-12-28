@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "E73-2G4M08S1C",
+ "manufacturer": "Ebyte",
+ "class": "module",
+ "status": "board record",
+ "match": "E73-2G4M08S1C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.rcscomponents.kiev.ua/datasheets/e73-2g4m08s1c_usermanual_v1_9.pdf",
+   "revision": "E73-2G4M08S1C User Manual",
+   "retrieved": "2026-12-25",
+   "sha256": "d2a3d069430d646faf684ed40f5f551e649e3acdaa8b1d753fcd217d538d8b47"
+  },
+  {
+   "id": "ds2",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bed1abb9fbc0bd0d38d588639838e545.pdf",
+   "revision": "4413_417 v1.11",
+   "retrieved": "2026-12-24",
+   "sha256": "6e5950cc7e8272d1803279b8cfe3a6ea2c48be46735db3bc3b0a351e3665ecdf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00771,
+   "cond": "receiver on, 1 Mbps, DC-DC converter on, 3 V: typ 7.71 mA",
+   "src": "ds",
+   "loc": "p. 5, section 2.2"
+  },
+  "supply_max_A": {
+   "typ": 0.02035,
+   "cond": "computed, the sum of transmitting at +8 dBm, DC-DC converter on, 3 V: typ 17.05 mA + processor of the nRF52840 running CoreMark from Flash at 64 MHz, DC-DC converter on: typ 3.3 mA",
+   "src": "ds",
+   "loc": "p. 5, section 2.2; p. 78, section 5.2.1.3, ICPU0 of ds2",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 1.7,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "operating voltage: min 1.7 V, typ 3.3 V, max 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, section 2.2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The manual gives the radio alone; the current of the processor is from the sheet of the nRF52840 inside. The manual prints typical values only.",
+   "used": "Receiver on as the nominal value, transmission at +8 dBm and the running processor together as the high end."
+  }
+ ],
+ "notes": [
+  "The module holds an nRF52840 with its crystal and antenna."
+ ]
+}

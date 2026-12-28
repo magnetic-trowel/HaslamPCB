@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA2012D2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TPA2012D2",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa2012d2.pdf",
+   "revision": "SLOS438F, December 2004, revised March 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "0c5469b88c9e0d5ea17e34f96059eedfcb9359f6c3b621d547e1f239a7676e5e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "AVDD, PVDD",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "clock_kHz": {
+   "min": 250,
+   "typ": 300,
+   "max": 350,
+   "cond": "switching frequency, VDD = 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "VDD = 3.6 V, no load or output filter",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 1.1,
+   "cond": "both channels, 2 W each into 4 ohm + 33 uH, VDD = 5 V: 1100 mA",
+   "src": "ds",
+   "loc": "p. 8, Figure 14. Supply Current vs Output Power",
+   "method": "digitized",
+   "uncertainty": "+-30 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. At 1.4 W per channel into 8 ohm it is 670 mA (figure 13). No signal at 5.5 V: 6 mA typ, 9 max.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

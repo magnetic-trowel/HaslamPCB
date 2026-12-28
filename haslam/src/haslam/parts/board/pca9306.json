@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9306",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9306(?![0-9])",
+ "summary": "PCA9306: 2-bit pass-transistor level translator for I2C.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9306.pdf",
+   "revision": "Rev. 9.5 - 31 August 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "68146537d3a0f1ac116d8adfa54335dd724f605e8a5782fcb10b6aae665142bf"
+  }
+ ],
+ "params": {
+  "input_capacitance_pF": {
+   "typ": 7.1,
+   "cond": "Ci of pin EN, VI = 3 or 0 V",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "Cio(off) of SCLn and SDAn, switch off",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 9.3,
+   "max": 12.5,
+   "cond": "Cio(on) of SCLn and SDAn, switch on",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "input_capacitance_pF"
+   ],
+   "says": "Texas Instruments and onsemi also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  }
+ ],
+ "notes": [
+  "A pass transistor between the two reference supplies: it takes no supply current of its own beyond the bias through the 200 kohm resistor of the board."
+ ]
+}

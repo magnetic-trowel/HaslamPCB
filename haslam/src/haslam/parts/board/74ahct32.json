@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74AHCT32",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74AHCT32(?!\\d|\\w\\w?\\w?[RT])",
+ "summary": "74AHCT32: quad 2-input OR gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/43027f481c1108c8a4753710d3e9c9c3.pdf?productCode=C554650",
+   "revision": "Rev. 7 - 7 March 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "71f897a7a0bfa4c3a48f2b03a61831a67b9970c9f9b774a6bb5bf64b3faf0c30",
+   "note": "copy of the maker's sheet kept by LCSC under C554650"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci, VI = VCC or GND, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 3.94,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

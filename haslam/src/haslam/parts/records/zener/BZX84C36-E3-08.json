@@ -1,0 +1,179 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX84C36-E3-08",
+ "manufacturer": "Vishay Semiconductors",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX84C36-E3-08: 36 V, 34.2 to 37.8 V, 300 mW Zener diode, SOT-23, at most 90 ohm at 2 mA.",
+ "family": "Vishay BZX84 series, silicon planar Zener diode, 300 mW",
+ "variants": [
+  {
+   "mpn": "BZX84C36-E3-08",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7a1a6ba3bbcc9a7596c60acc5d0ed92c.pdf?productCode=C143755",
+   "revision": "Document 86338, Rev. 1.1, 24-Jan-2024",
+   "retrieved": "2026-12-25",
+   "sha256": "d7d519b8048ee97cb82c33f501218aa0dd5de583b03b78b6122f0993b35ee08a",
+   "note": "data sheet of the series. It is a copy kept by LCSC."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 34.2,
+   "typ": 36.0,
+   "max": 37.8,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 2.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 90.0,
+   "cond": "2 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 350.0,
+   "cond": "0.5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.5,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.05,
+   "cond": "VR 25.2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 25.2,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": 28.8,
+   "max": 36.0,
+   "cond": "at 2 mA; the sheet prints 8 to 10 in units of 1e-4 per C, times the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "FR-4 board with the recommended soldering footprint",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 420.0,
+   "cond": "JEDEC 51-3, FR-4 board with the recommended soldering footprint",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jl_K_W": {
+   "max": 250.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (Vishay)",
+  "body_mm": [
+   3.0,
+   1.4,
+   1.12
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "not connected",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.7
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.7
+   ],
+   [
+    3,
+    1.0,
+    0.0,
+    0.9,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 4 package dimensions SOT-23, maxima; footprint recommendation: pads 0.9 x 0.7 mm, rows 2 mm apart, 0.95 mm to the centre line; pin functions p. 1"
+ },
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "the sheet gives no forward voltage; without it no simulation model can be built from this record"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "the sheet gives no forward voltage; without it no simulation model can be built from this record"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet has tables, a derating and a thermal impedance figure only"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet has tables, a derating and a thermal impedance figure only"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet has tables, a derating and a thermal impedance figure only"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet has tables, a derating and a thermal impedance figure only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's site refuses automated requests, so its model pages were not read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSM9434CS",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "20 V P-channel MOSFET in SOP-8; 31 / 40 mohm typ/max at VGS 4.5 V, Qg 12 nC at 4.5 V, VGS max 8 V, 6.4 A continuous.",
+ "family": "Taiwan Semiconductor TSM series Trench Power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5e858ff5ccb02d4929c8f2003e35363c.pdf?productCode=C19856208",
+   "revision": "Version: C15",
+   "retrieved": "2026-12-25",
+   "sha256": "5150bdb98fe3e19d369004be08696c4e4200457f597f751834f192829b47d949"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 (Taiwan Semiconductor)",
+  "body_mm": [
+   4.85,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.52725,
+    0.559,
+    1.194
+   ],
+   [
+    2,
+    -0.635,
+    2.52725,
+    0.559,
+    1.194
+   ],
+   [
+    3,
+    0.635,
+    2.52725,
+    0.559,
+    1.194
+   ],
+   [
+    4,
+    1.905,
+    2.52725,
+    0.559,
+    1.194
+   ],
+   [
+    5,
+    1.905,
+    -2.52725,
+    0.559,
+    1.194
+   ],
+   [
+    6,
+    0.635,
+    -2.52725,
+    0.559,
+    1.194
+   ],
+   [
+    7,
+    -0.635,
+    -2.52725,
+    0.559,
+    1.194
+   ],
+   [
+    8,
+    -1.905,
+    -2.52725,
+    0.559,
+    1.194
+   ]
+  ],
+  "loc": "p. 6 \"Suggested pad layout\" SOP-8: pads 0.559 x 1.194 mm at 1.270 pitch, 3.861 between the rows, 6.248 over all. Body: 4.85 +-0.15, 3.9 +-0.20, height 1.55 +-0.2; pins from the circuit on p. 1; origin at the pattern centre, y down. The height in body_mm, 1.75 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 8.0,
+   "min": -8.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 6.4,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc100_A": {
+   "max": 3.8,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 19.2,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.01394,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ias_A": {
+   "max": 16.7,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.4,
+   "max": 1.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 8 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 16 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 31.0,
+   "max": 40.0,
+   "cond": "VGS 4.5 V, ID 6.4 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 45.0,
+   "max": 60.0,
+   "cond": "VGS 2.5 V, ID 5.1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 14.0,
+   "cond": "VDS 9 V, ID 6.4 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.9,
+   "max": 1.2,
+   "cond": "IS 2.5 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1020.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 191.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 140.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 12.0,
+   "max": 19.0,
+   "cond": "VDS 10 V, ID 6.4 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.7,
+   "cond": "VDS 10 V, ID 6.4 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 3.3,
+   "cond": "VDS 10 V, ID 6.4 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 43.0,
+   "max": 65.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 71.0,
+   "max": 110.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 48.0,
+   "max": 75.0,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 12.6,
+   "cond": "IF 4 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 2.84,
+   "cond": "IF 4 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 3.0,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 2.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 30.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 50.0,
+   "cond": "junction to ambient, single device on FR-4 board in still air",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_2V5_mohm"
+   ],
+   "says": "the summary on p. 1 names 40 and 60 mohm for gate voltages of 10 V and 4.5 V, above the 8 V limit of the gate; the table on p. 2 gives the same numbers at 4.5 V and 2.5 V",
+   "used": "the table on p. 2"
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (Version: C15); the maker may have issued a later one.",
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

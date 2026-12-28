@@ -17,6 +17,25 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 20,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 7, INA241A, INA241B"
+  },
+  "supply_A": {
+   "typ": 0.0025,
+   "cond": "quiescent current 2.5 mA typ, VS = 5 V, VSENSE = 0 mV, VCM = 48 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, INA241A, INA241B"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "quiescent current 3 mA max, VS = 5 V, VSENSE = 0 mV, VCM = 48 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, INA241A, INA241B"
+  },
   "bandwidth_kHz": {
    "typ": 1100,
    "cond": "typical -3 dB bandwidth, all gains",

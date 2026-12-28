@@ -1,0 +1,196 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STS321070U162",
+ "manufacturer": "Eaton",
+ "class": "protection",
+ "status": "research record",
+ "summary": "STS321070U162: one-line 7 V, 165 pF unidirectional ESD and surge protection diode in SOD-323; stand-off 7 V, clamps at 15.5 V typical at 25 A (8/20 us pulse), 165 pF.",
+ "family": "Eaton STS321 unidirectional",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e53cfdff08de6c546f344c67cd83f87.pdf?productCode=C2612970",
+   "revision": "STS321XXXUXXX, Technical Data 11152, Effective September 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "2f5d14f3d1289d3bc549ad96279aafcffe9d85495c0c15bbbe9e5af24043bb1a"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (Eaton)",
+  "body_mm": [
+   1.7,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    1.1,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 \"Land Pattern\": pads 0.80 mm square, 3.00 mm over both; body middles of the table, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.5,
+   "typ": 8.5,
+   "max": 9.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "7 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 165.0,
+   "max": 200.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 25.0,
+   "cond": "8/20 us; the highest current with a clamping voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "typ": 11.5,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 15.0
+  },
+  "vclamp_V": {
+   "typ": 15.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 20.0
+  },
+  "vclamp_at_A": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     11.5
+    ],
+    [
+     25.0,
+     15.5
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives no forward voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The feature list says bidirectional; the title of the curves, the diagram and the ordering code say unidirectional."
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZT52C18-E3-08",
+ "manufacturer": "Vishay Semiconductors",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZT52C18-E3-08: 18 V, 16.8 to 19.1 V, 500 mW Zener diode, SOD-123, at most 50 ohm at 5 mA.",
+ "family": "Vishay BZT52 series, silicon planar Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "BZT52C18-E3-08",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/406788f210e3ea12570371c02dd6991b.pdf?productCode=C3013867",
+   "revision": "Document 85760, Rev. 1.9, 20-Feb-18",
+   "retrieved": "2026-12-25",
+   "sha256": "0a2a036cc3a50ad9825c5fd2f2ae53072990d29245fb6cc712f01de5d0b099cb",
+   "note": "data sheet of the series. It is a copy kept by LCSC."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 16.8,
+   "typ": 18.0,
+   "max": 19.1,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "typ": 18.0,
+   "max": 50.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 170.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 14 V, 25 C; the sheet states that VR exceeds this voltage at this current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 14.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": 14.4,
+   "max": 17.1,
+   "cond": "at 5 mA; the sheet prints 8 to 9.5 in units of 1e-4 per C, times the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "ceramic substrate 0.7 mm, 5 mm2 pads, 25 C ambient; 410 mW with 2.5 mm2 pads",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 300.0,
+   "cond": "junction to ambient air, valid if the electrodes are kept at ambient temperature",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01,
+     0.5293
+    ],
+    [
+     0.1,
+     0.5935
+    ],
+    [
+     1,
+     0.67
+    ],
+    [
+     2,
+     0.6967
+    ],
+    [
+     3,
+     0.7123
+    ],
+    [
+     5,
+     0.7356
+    ],
+    [
+     7,
+     0.7526
+    ],
+    [
+     10,
+     0.7706
+    ],
+    [
+     20,
+     0.807
+    ],
+    [
+     30,
+     0.8359
+    ],
+    [
+     50,
+     0.8723
+    ],
+    [
+     70,
+     0.8979
+    ],
+    [
+     100,
+     0.9377
+    ]
+   ],
+   "cond": "25 C, typical, one curve for the series",
+   "loc": "p. 4 Fig. 1",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZT52C12-E3-08"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (Vishay)",
+  "body_mm": [
+   2.85,
+   1.7,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    0.85,
+    0.85
+   ],
+   [
+    2,
+    1.675,
+    0,
+    0.85,
+    0.85
+   ]
+  ],
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds",
+  "loc": "p. 7 package dimensions SOD-123, maxima, cathode bar; mounting pad layout: pads 0.85 x 0.85 mm, gap 2.5 mm"
+ },
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "the sheet gives typical forward curves only (Fig. 1)"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "no forward voltage limit in the sheet, so no test current"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "Fig. 3 and 4 draw dynamic resistance for named voltages with lines that run into each other; this voltage was not read or is not among them"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "needs the dynamic resistance over current of this type, which was not read; the sheet has no breakdown curves"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's site refuses automated requests, so its model pages were not read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

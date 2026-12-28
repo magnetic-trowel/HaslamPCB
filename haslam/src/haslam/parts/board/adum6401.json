@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADuM6401",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ADUM640[0-4](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/34c5117f250c21bf3598818dbe5a4a77.pdf?productCode=C579427",
+   "revision": "Rev. B, 7/2020",
+   "retrieved": "2026-12-25",
+   "sha256": "8c375eba306bd90a830c2444d15003101724409aee83ae033c9650f2b73a1f17"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "max": 0.035,
+   "cond": "IDD1(Q), no isolated load: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, 5 V"
+  },
+  "supply_max_A": {
+   "typ": 0.29,
+   "cond": "IDD1(MAX), isolated output at 80 mA: typ 290 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, 5 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One 5 V supply feeds both sides through the built-in isolated converter, 34 percent efficient at full load: 13 mA typ, 35 mA max without an external load, 68 mA at 25 Mbps, 290 mA when the isolated output gives its full 80 mA.",
+   "used": "slow signals without an external load as nominal, the full isolated load as the high end."
+  }
+ ]
+}

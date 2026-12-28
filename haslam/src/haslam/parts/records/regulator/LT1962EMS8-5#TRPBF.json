@@ -1,0 +1,640 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1962EMS8-5#TRPBF",
+ "manufacturer": "Analog Devices (Linear Technology)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LT1962EMS8-5: 300 mA micropower low-noise low-dropout regulator with shutdown, 5 V fixed output, up to 20 V input, 30 uA quiescent current, MSOP-8 (MS8).",
+ "family": "LT1962",
+ "variants": [
+  {
+   "mpn": "LT1962EMS8#TRPBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT1962EMS8-1.8#TRPBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT1962EMS8-2.5#TRPBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT1962EMS8-3.3#TRPBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT1962EMS8-5#TRPBF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b6a5fe33bc35d2c3719e9125c13ef191.pdf?productCode=C665666",
+   "revision": "1962fb",
+   "retrieved": "2026-12-25",
+   "sha256": "48e4cff9880e9cdfdbf6ab0c8f197e8f0dbe8ab0968ceb806b1ee713499a52ba",
+   "note": "copy of the maker's sheet kept by LCSC under C665666"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "IN pin voltage; the input-to-output difference is limited to 20 V as well",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 125.0,
+   "cond": "MS8",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range over which the output voltage is specified",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.32,
+   "cond": "VIN = VOUT + 1 V, output 0.1 V low, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.7,
+   "cond": "VIN 7 V, output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 3.3,
+   "cond": "recommended to prevent oscillations",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "recommended for 3.3 uF",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "en_high_V": {
+   "typ": 0.8,
+   "max": 2.0,
+   "cond": "threshold, off to on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.25,
+   "typ": 0.65,
+   "cond": "threshold, on to off",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 6.0,
+   "max": 20.0,
+   "cond": "range of the output voltage specification",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.875,
+   "typ": 5.0,
+   "max": 5.125,
+   "cond": "1 to 300 mA, over temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.06897,
+   "max": 0.3448,
+   "cond": "VIN from 5.5 to 20 V, 1 mA, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/5 mV; times 1/14.5"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.13,
+   "max": 167.2,
+   "cond": "1 to 300 mA, typ 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /12/50 mV; times 1/.299"
+  },
+  "dropout_mV": {
+   "typ": 270.0,
+   "max": 430.0,
+   "cond": "typ 25 C, max over temperature; 0.33 V max at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 75.0,
+   "cond": "VIN = VOUT, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 55.0,
+   "typ": 65.0,
+   "cond": "VIN - VOUT 1.5 V, 0.5 Vpp, 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     210.0
+    ],
+    [
+     0.05,
+     280.0
+    ],
+    [
+     0.1,
+     330.0
+    ],
+    [
+     0.3,
+     430.0
+    ]
+   ],
+   "cond": "0.01: typ 25 C, max over temperature; 0.15 V max at 25 C; 0.05: typ 25 C, max over temperature; 0.20 V max at 25 C; 0.1: typ 25 C, max over temperature; 0.24 V max at 25 C; 0.3: typ 25 C, max over temperature; 0.33 V max at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT1962EMS8#TRPBF"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     75.0
+    ],
+    [
+     0.001,
+     120.0
+    ],
+    [
+     0.05,
+     1600.0
+    ],
+    [
+     0.1,
+     3000.0
+    ],
+    [
+     0.3,
+     12000.0
+    ]
+   ],
+   "cond": "VIN = VOUT, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT1962EMS8#TRPBF"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     100.0
+    ],
+    [
+     0.05,
+     150.0
+    ],
+    [
+     0.1,
+     180.0
+    ],
+    [
+     0.3,
+     270.0
+    ]
+   ],
+   "cond": "0.01: typ 25 C, max over temperature; 0.15 V max at 25 C; 0.05: typ 25 C, max over temperature; 0.20 V max at 25 C; 0.1: typ 25 C, max over temperature; 0.24 V max at 25 C; 0.3: typ 25 C, max over temperature; 0.33 V max at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT1962EMS8#TRPBF"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     9.232e-05,
+     51.75
+    ],
+    [
+     0.002256,
+     60.55
+    ],
+    [
+     0.005379,
+     71.71
+    ],
+    [
+     0.009525,
+     84.62
+    ],
+    [
+     0.01476,
+     98.65
+    ],
+    [
+     0.02114,
+     113.2
+    ],
+    [
+     0.02875,
+     127.6
+    ],
+    [
+     0.03763,
+     141.2
+    ],
+    [
+     0.04787,
+     153.5
+    ],
+    [
+     0.06824,
+     169.0
+    ],
+    [
+     0.1007,
+     187.9
+    ],
+    [
+     0.1839,
+     229.1
+    ],
+    [
+     0.2996,
+     281.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 Typical dropout voltage",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range",
+   "same_as": "LT1962EMS8#TRPBF"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.001,
+     65.0
+    ],
+    [
+     0.05,
+     1100.0
+    ],
+    [
+     0.1,
+     2000.0
+    ],
+    [
+     0.3,
+     8000.0
+    ]
+   ],
+   "cond": "VIN = VOUT, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT1962EMS8#TRPBF"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0004738,
+     12.58
+    ],
+    [
+     0.03128,
+     420.6
+    ],
+    [
+     0.07077,
+     1049.0
+    ],
+    [
+     0.1155,
+     1837.0
+    ],
+    [
+     0.1621,
+     2720.0
+    ],
+    [
+     0.2072,
+     3638.0
+    ],
+    [
+     0.2472,
+     4527.0
+    ],
+    [
+     0.2789,
+     5327.0
+    ],
+    [
+     0.2989,
+     5973.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 8 GND pin current vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range",
+   "same_as": "LT1962EMS8#TRPBF"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     60.0
+    ],
+    [
+     38.02,
+     60.87
+    ],
+    [
+     100.0,
+     61.5
+    ],
+    [
+     200.0,
+     60.0
+    ],
+    [
+     268.1,
+     57.44
+    ],
+    [
+     346.6,
+     55.2
+    ],
+    [
+     518.6,
+     51.68
+    ],
+    [
+     746.9,
+     48.53
+    ],
+    [
+     1000.0,
+     46.0
+    ],
+    [
+     1552.0,
+     42.8
+    ],
+    [
+     2206.0,
+     40.24
+    ],
+    [
+     3000.0,
+     38.0
+    ],
+    [
+     3272.0,
+     37.62
+    ],
+    [
+     4430.0,
+     36.31
+    ],
+    [
+     6000.0,
+     35.0
+    ],
+    [
+     8083.0,
+     36.75
+    ],
+    [
+     10000.0,
+     38.0
+    ],
+    [
+     13370.0,
+     40.21
+    ],
+    [
+     17150.0,
+     42.11
+    ],
+    [
+     22000.0,
+     44.0
+    ],
+    [
+     34710.0,
+     41.78
+    ],
+    [
+     50000.0,
+     40.0
+    ],
+    [
+     64550.0,
+     37.79
+    ],
+    [
+     80340.0,
+     35.89
+    ],
+    [
+     100000.0,
+     34.0
+    ],
+    [
+     120100.0,
+     32.83
+    ],
+    [
+     158100.0,
+     31.08
+    ],
+    [
+     198700.0,
+     29.62
+    ],
+    [
+     249800.0,
+     28.17
+    ],
+    [
+     300000.0,
+     27.0
+    ],
+    [
+     448100.0,
+     25.33
+    ],
+    [
+     612300.0,
+     24.04
+    ],
+    [
+     800100.0,
+     22.93
+    ],
+    [
+     1000000.0,
+     22.0
+    ]
+   ],
+   "cond": "300 mA, VIN = VOUT + 1 V, 50 mVrms, 10 uF, no bypass capacitor",
+   "src": "ds",
+   "loc": "p. 9 Input ripple rejection",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "LT1962EMS8#TRPBF"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.01: table 100, figure 85.89; 0.05: table 150, figure 155.1; 0.1: table 180, figure 187.5. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.001: table 65, figure 19.55; 0.05: table 1100, figure 718.5; 0.1: table 2000, figure 1564. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "MSOP-8 (MS8)",
+  "pins": {
+   "1": "OUT",
+   "2": "SENSE",
+   "3": "BYP",
+   "4": "GND",
+   "5": "SHDN",
+   "6": "NC",
+   "7": "NC",
+   "8": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 16 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -2.1055,
+    -0.975,
+    0.889,
+    0.42
+   ],
+   [
+    "2",
+    -2.1055,
+    -0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "3",
+    -2.1055,
+    0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "4",
+    -2.1055,
+    0.975,
+    0.889,
+    0.42
+   ],
+   [
+    "5",
+    2.1055,
+    0.975,
+    0.889,
+    0.42
+   ],
+   [
+    "6",
+    2.1055,
+    0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "7",
+    2.1055,
+    -0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "8",
+    2.1055,
+    -0.975,
+    0.889,
+    0.42
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   3.0,
+   0.86
+  ]
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD202B1CSP01005XTSA1",
+ "manufacturer": "Infineon",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD202B1CSP01005XTSA1: one-line 5.5 V, 6.5 pF, 3 A bidirectional ESD protection diode in 01005 (WLL-2-2); stand-off 5.5 V, clamps at 17 V typical at 30 A (100 ns transmission line pulse), 6.5 pF.",
+ "family": "Infineon ESD202B1CSP01005XTSA1",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a5a7bf6e4e520a050b3c79e187f8c69a.pdf?productCode=C1976211",
+   "revision": "ESD202-B1-CSP01005, v2.0, 2020-11-30",
+   "retrieved": "2026-12-25",
+   "sha256": "a51dd7ff8e65c4ceceb5ca701dad30a7659bd592acdb132c66424c997cad0027"
+  }
+ ],
+ "package": {
+  "name": "WLL-2-2 (Infineon)",
+  "body_mm": [
+   0.43,
+   0.23,
+   0.16
+  ],
+  "loc": "p. 12 package outline: body nominal, height maximum; the sheet prints no footprint and refers to the web page of the package",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 10.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.1,
+   "cond": "5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 6.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.2,
+   "cond": "TLP, 100 ns",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 36.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 17.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "typ": 9.5,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_3A_V": {
+   "typ": 12.0,
+   "cond": "3 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_4A_V": {
+   "typ": 10.6,
+   "cond": "4 A, 100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8A_V": {
+   "typ": 11.3,
+   "cond": "8 A, 100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_16A_V": {
+   "typ": 13.0,
+   "cond": "16 A, 100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 17.0,
+   "cond": "100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     4.0,
+     10.6
+    ],
+    [
+     8.0,
+     11.3
+    ],
+    [
+     16.0,
+     13.0
+    ],
+    [
+     30.0,
+     17.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     6.526
+    ],
+    [
+     0.379,
+     6.169
+    ],
+    [
+     0.7588,
+     5.871
+    ],
+    [
+     1.138,
+     5.643
+    ],
+    [
+     1.517,
+     5.466
+    ],
+    [
+     1.897,
+     5.324
+    ],
+    [
+     2.276,
+     5.204
+    ],
+    [
+     3.0,
+     5.028
+    ]
+   ],
+   "cond": "1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only an operating temperature range is given (-55 to 125 C), not called a junction temperature."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 12 package outline: body nominal, height maximum; the sheet prints no footprint and refers to the web page of the package."
+  }
+ ],
+ "notes": []
+}

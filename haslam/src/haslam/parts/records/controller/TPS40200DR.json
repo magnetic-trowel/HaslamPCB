@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS40200DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS40200DR: 4.5-52 V input non-synchronous step-down controller for an external P-channel MOSFET, voltage mode with input feed-forward, 35 to 500 kHz set by a resistor and a capacitor, synchronizable, 0.696 V reference, external compensation, current limit by a sense resistor with hiccup, SOIC-8 (D0008A).",
+ "family": "TPS40200",
+ "variants": [
+  {
+   "mpn": "TPS40200DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS40200DRBR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps40200.pdf",
+   "revision": "SLUS659G - FEBRUARY 2006 - REVISED NOVEMBER 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "a143d0d8a4b98d9b912d3101726b993bd1b008cd9cd776377208b9ef0a532874"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 52.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 52.0,
+   "cond": "VDD and ISNS",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.679,
+   "typ": 0.696,
+   "max": 0.71,
+   "cond": "VDD 4.5 to 52 V, -40 to 125 C; 689 to 702 at 25 C with COMP at FB",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_source_A": {
+   "min": 0.125,
+   "typ": 0.3,
+   "cond": "driver pull-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_sink_A": {
+   "min": 0.2,
+   "typ": 0.3,
+   "cond": "driver pull-down",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_drive_V": {
+   "min": 6.0,
+   "typ": 8.0,
+   "max": 10.0,
+   "cond": "VDD - GDRV, VDD 12 to 52 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "300 kHz, driver not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 110.0,
+   "typ": 200.0,
+   "max": 275.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_charge_kohm": {
+   "min": 65.0,
+   "typ": 105.0,
+   "max": 170.0,
+   "cond": "internal pull-up resistance at SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 55.0,
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "VDD - ISNS, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 35.0,
+   "max": 500.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 255.0,
+   "typ": 300.0,
+   "max": 345.0,
+   "cond": "RC 68.1 kohm and 470 pF; 100 typ at 200 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "VDD 12 V; 100 typ, 200 max at 30 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 93.0,
+   "cond": "300 kHz, 470 pF",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "modulator_gain_V_V": {
+   "min": 8.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "modulator and power stage",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 100.0,
+   "max": 250.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gain_dB": {
+   "min": 60.0,
+   "typ": 80.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "min": 1.5,
+   "typ": 3.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 109.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 54.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 49.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 11.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 49.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "vout_V": {
+   "min": 0.7,
+   "cond": "printed as 700 mV to 90 % of VIN",
+   "src": "ds",
+   "loc": "p. 1 feature list",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1/(R_RC*C_RC*0.105) (Hz, ohm, F); keep V_IN/R_RC below 750 uA",
+   "src": "ds",
+   "loc": "p. 12 eq. 1 and 2",
+   "check": "68.1 kohm and 470 pF: 298 kHz (computed); the table has 300 kHz typ",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.696 V*(1 + R2/R1) (R2 from V_OUT to FB, R1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 18 eq. 7",
+   "check": "V_OUT 5 V with R1 10 kohm: R2 = 61.84 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_OC = 100 mV/R_ILIM*(R_F1 + R_F2)/R_F2, the peak inductor current; without the scaling divider I_OC = 100 mV/R_ILIM",
+   "src": "ds",
+   "loc": "p. 15 eq. 3",
+   "check": "30 mohm: 3.3 A (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM070",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "shutdown_uA",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "RC",
+   "2": "SS",
+   "3": "COMP",
+   "4": "FB",
+   "5": "GND",
+   "6": "GDRV",
+   "7": "ISNS",
+   "8": "VDD"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 50 D0008A land pattern"
+ }
+}

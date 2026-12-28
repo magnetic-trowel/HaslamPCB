@@ -1,0 +1,281 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2623AMMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2623AMMX: 0.8-14 V input step-up converter with integrated 14 V 170 mohm switch, 2.85 A switch current limit, gated oscillator of 300 kHz to 2 MHz with an adjustable duty cycle, 1.24 V reference, VSSOP-8 (DGK0008A).",
+ "family": "LM2623 and LM2623A",
+ "variants": [
+  {
+   "mpn": "LM2623AMMX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2623MMX/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2623.pdf",
+   "revision": "SNVS188I - MAY 2004 - REVISED OCTOBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "2be194644bb431a96b64f2f597f512a5998c5c9a37283b71cc236a898ac207bf"
+  }
+ ],
+ "params": {
+  "vin_start_V": {
+   "max": 1.1,
+   "cond": "at the supply pin VDD, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_run_V": {
+   "typ": 0.65,
+   "max": 0.8,
+   "cond": "once started, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vdd_V": {
+   "min": 3.0,
+   "max": 5.0,
+   "cond": "supply pin VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 10.0,
+   "cond": "VDD, BOOT, EN, FB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 14.5,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "typ": 14.0,
+   "cond": "printed in the typ column",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.2028,
+   "typ": 1.24,
+   "max": 1.2772,
+   "cond": "limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "max": 110.0,
+   "cond": "into VDD, FB above 1.3 V, limit over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 2.5,
+   "cond": "EN below 0.2 V, limit over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "max": 260.0,
+   "cond": "limit over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "on again at about 135 C",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 152.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 73.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 72.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "current_limit_A": {
+   "min": 2.2,
+   "cond": "LM2623A; 2.85 typ, set as 2. 85 in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 14,
+   "cond": "converted input range; VDD needs 3 to 5 V, from the output if the input is lower",
+   "src": "ds",
+   "loc": "p. 1 description",
+   "method": "text"
+  },
+  "clock_range_kHz": {
+   "min": 300,
+   "max": 2000,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 11 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "A resistor from V_IN to FREQ sets the oscillator, 300 kHz to 2 MHz; the relation is only in a figure, no formula",
+   "src": "ds",
+   "loc": "p. 11 section 8.2.2.5",
+   "set_by": "resistor",
+   "check": "table conditions: 121 kohm from VDD to FREQ, no frequency printed for it"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.24 V*(1 + R_F1/R_F2) (R_F1 from V_OUT to FB, R_F2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "check": "V_OUT 5 V with R_F2 100 kohm: R_F1 = 303.2 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the table prints no frequency; the oscillator follows the resistor at FREQ, figure 3"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the ambient range, -40 to 85 C, and the 150 C limit are printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "EN",
+   "3": "FREQ",
+   "4": "FB",
+   "5": "SGND",
+   "6": "VDD",
+   "7": "BOOT",
+   "8": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 20 DGK0008A land pattern"
+ }
+}

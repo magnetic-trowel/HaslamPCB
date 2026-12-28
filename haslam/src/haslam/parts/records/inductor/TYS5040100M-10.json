@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TYS5040100M-10",
+ "manufacturer": "Laird",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % magnetically shielded ferrite wire wound power inductor (Laird TYS5040), 5 × 5 × 4.2 mm (height max), DCR 47.8/62 mΩ typ/max, Isat at 30 % drop 2.7 A, Irms at 40 °C rise 2.3 A; saturation and heating curves from the sheet.",
+ "family": "Laird TYS5040, low profile SMT power inductor, magnetic shielded, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.laird.com/sites/default/files/tys5040-series-datasheet.pdf",
+   "revision": "Laird TYS5040 series data sheet, Rev: A",
+   "retrieved": "2026-12-25",
+   "sha256": "0746271efdca9a914f46378b0c2cd4f820e2123faa78e92bfdc96fd28e6245d7"
+  }
+ ],
+ "package": {
+  "name": "5040 (5 x 5 mm, TYS5040)",
+  "body_mm": [
+   5.0,
+   5.0,
+   4.2
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.85,
+    0,
+    1.4,
+    4.2
+   ],
+   [
+    2,
+    1.85,
+    0,
+    1.4,
+    4.2
+   ]
+  ],
+  "loc": "p. 2 Mechanical & Dimensions: 5 × 5 mm nominal, height 4.2 mm max (body_mm: height maximum) and land pattern G, H, T (the terminal axis is put on x); land pattern: two 1.4 × 4.2 mm pads, 5.1 mm overall, 2.3 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, INDUCTANCE (uH)",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, General Specification below the table",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, General Specification below the table",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 47.8,
+   "max": 62.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, DCR(mΩ) TYP and Max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 2.7,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Isat(A) Typ.",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 2.3,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Irms(A) Typ.",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; typical PCB in still air"
+  },
+  "srf_MHz": {
+   "typ": 20.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, SRF MHz",
+   "cond": "self-resonant frequency; column not marked typ or min"
+  },
+  "isat_30pct_A": {
+   "typ": 2.7,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Isat(A) Typ.",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 2.3,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Irms(A) Typ.",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; typical PCB in still air"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Isat(A) Typ."
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Irms(A) Typ."
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications",
+   "cond": "including self-heating"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications",
+   "cond": "including self-heating"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.7,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS5040100M-10, Isat(A) Typ.",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     9.641
+    ],
+    [
+     0.6249,
+     9.421
+    ],
+    [
+     1.188,
+     9.138
+    ],
+    [
+     1.656,
+     8.82
+    ],
+    [
+     2.281,
+     8.297
+    ],
+    [
+     2.75,
+     7.83
+    ],
+    [
+     3.344,
+     7.133
+    ],
+    [
+     3.594,
+     6.778
+    ],
+    [
+     4.0,
+     6.096
+    ]
+   ],
+   "cond": "DC bias; the figure states no temperature; the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 5, panel TYS5040100M-10, blue curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.08 µH and ±0.032 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 4 A, 6.096 µH (36.8% below its own 0 A value of 9.641 µH, which is -3.6% from nominal). 10 % below at 1.84 A. 20 % below at 2.86 A. 30 % below at 3.61 A. At the table's saturation current (2.7 A for 30 %) the curve is 18.2% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5312,
+     3.19
+    ],
+    [
+     0.8125,
+     5.22
+    ],
+    [
+     1.0,
+     6.85
+    ],
+    [
+     1.219,
+     9.1
+    ],
+    [
+     1.406,
+     11.3
+    ],
+    [
+     1.625,
+     14.4
+    ],
+    [
+     1.812,
+     17.4
+    ],
+    [
+     1.969,
+     20.2
+    ],
+    [
+     2.156,
+     24.1
+    ],
+    [
+     2.312,
+     27.7
+    ],
+    [
+     2.437,
+     31.0
+    ],
+    [
+     2.531,
+     33.7
+    ],
+    [
+     2.625,
+     36.8
+    ],
+    [
+     2.992,
+     50.3
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 5, panel TYS5040100M-10, red curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.4 °C and ±0.032 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 2.992 A, 50.3 °C. The 0 A point is definitional. At the table's heating current (2.3 A for 40 °C) the curve shows 27.4 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's heating current (2.3 A, defined at 40 °C rise) the plotted temperature rise is 27.4 °C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (2.7 A, defined at 30 % drop) the plotted curve is 18.2% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Inductance test: page 1 says 1 MHz, the specification below the table 100 kHz, 1 Vrms; the latter is used."
+ ]
+}

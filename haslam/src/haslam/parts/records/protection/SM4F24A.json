@@ -1,0 +1,209 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SM4F24A",
+ "manufacturer": "R+O (Hongjiacheng)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SM4F24A: 24 V 400 W unidirectional TVS diode in SOD-123FL; stand-off 24 V, clamps at 38.9 V max at 10.3 A (10/1000 us pulse), 843 pF.",
+ "family": "R+O (Hongjiacheng) SM4F, TVS diode, 400 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a1fd6060e1dc612cc5ab67773892a6f2.pdf?productCode=C42394420",
+   "revision": "SM4F Series, Rev:2.2",
+   "retrieved": "2026-12-25",
+   "sha256": "51f1c79e7e4e361adbc246d47e4a97600732248c943c0f33649167b77e42dcfd"
+  }
+ ],
+ "package": {
+  "name": "SOD-123FL (R+O)",
+  "body_mm": [
+   2.85,
+   1.9,
+   1.1
+  ],
+  "loc": "p. 2 outline: body 2.55-2.85 x 1.60-1.90 x 0.90-1.10 mm, maxima; 3.60-3.90 mm over the terminals; no land pattern is printed",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.7,
+   "max": 29.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "24.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 10.3,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 400.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "steady state, leads at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 180.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "ifsm_A": {
+   "max": 40.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 3.5,
+   "cond": "15 A",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 843.0,
+   "cond": "0 V, 1 MHz, 25 C, typical of the series at this breakdown voltage",
+   "src": "ds",
+   "loc": "p. 4 typical junction capacitance figure, the unidirectional lines at VBR 28.1 V, the middle of its limits",
+   "method": "digitized",
+   "uncertainty": "line ends read from the PDF vectors, straight in log-log, about 3 %"
+  },
+  "vclamp_V": {
+   "max": 38.9,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 10.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     29.5
+    ],
+    [
+     10.3,
+     38.9
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     843.0
+    ],
+    [
+     24.0,
+     264.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points, 0 V and VR, taken as the stand-off voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line ends read from the PDF vectors, straight in log-log, about 3 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 2 outline: body 2.55-2.85 x 1.60-1.90 x 0.90-1.10 mm, maxima; 3.60-3.90 mm over the terminals; no land pattern is printed."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

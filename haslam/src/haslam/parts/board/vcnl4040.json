@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VCNL4040",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VCNL4040(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cdfbc2e985104bf1aeabbc0686595eb7.pdf?productCode=C142526",
+   "revision": "Rev. 1.4",
+   "retrieved": "2026-12-25",
+   "sha256": "fedebf783577223718339396d1475ba561c08162523fa303241ef39cb4fb2143"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "IDD, LED drive excluded: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0002,
+   "cond": "IALSSD, ambient light off, proximity on: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.2003,
+   "cond": "computed: IDD 300 uA + LED pulse of up to 200 mA, one common supply",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics; p. 17, figure 21",
+   "method": "computed"
+  },
+  "led_supply_A": {
+   "max": 0.2,
+   "cond": "anode, IRED driving current during its pulse: max 200 mA",
+   "src": "ds",
+   "loc": "p. 3, basic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A",
+    "led_supply_A"
+   ],
+   "says": "Both sensors on 300 uA without the infrared LED, proximity only 200 uA, ambient light only 260 uA, all typical. The LED takes pulses of up to 200 mA, on 1/40 to 1/320 of the time. The sheet shows two circuits: the LED on a supply of its own (figure 20) and on the supply of the chip (figure 21).",
+   "used": "both sensors on without the LED as nominal, proximity only as the low end; the high end counts the LED pulse, as with one common supply. With separate supplies the chip takes 300 uA and the LED led_supply_A."
+  }
+ ]
+}

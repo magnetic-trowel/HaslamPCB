@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO7710",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO7710(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso7710.pdf",
+   "revision": "SLLSER9E",
+   "retrieved": "2026-12-25",
+   "sha256": "42fc3c704c9ca0c451282373b4a7ffb22d4691d56029b2b485ab111f3cc431c5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "computed: 1.1 mA + 0.6 mA, ICC1 + ICC2, 1 Mbps, typical",
+   "src": "ds",
+   "loc": "p. 11, section 5.10",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0038,
+   "cond": "computed: 1.9 mA + 1.9 mA, ICC1 + ICC2, 10 Mbps, maxima",
+   "src": "ds",
+   "loc": "p. 11, section 5.10",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0011,
+   "cond": "computed: 0.5 mA + 0.6 mA, ICC1 + ICC2, DC, default level, typical",
+   "src": "ds",
+   "loc": "p. 11, section 5.10",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Both sides at 5 V: at 1 Mbps 1.1 + 0.6 mA, at 10 Mbps 1.1 + 1.1 mA typ, 1.9 + 1.9 mA max, at 100 Mbps 1.4 + 5.9 mA; at rest 1.1 mA with the output at its default level, 2.2 mA otherwise.",
+   "used": "1 Mbps as nominal, the maxima at 10 Mbps as the high end, rest at the default level as the low end; both sides added."
+  }
+ ]
+}

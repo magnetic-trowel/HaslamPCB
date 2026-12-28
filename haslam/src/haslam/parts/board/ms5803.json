@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MS5803-14BA",
+ "manufacturer": "TE Connectivity (Measurement Specialties)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MS5803-?14BA",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Weather/ms5803_14ba.pdf",
+   "revision": "DA5803-14BA_005, September 7, 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "2d2e54772e1e03d2e4ba5c06026d86c6ccb624f695b7e7380163d66dc1e9720c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "typ": 3,
+   "max": 3.6,
+   "cond": "VDD operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 1.25e-05,
+   "cond": "IDD, 1 sample per second, OSR 4096: typ 12.5 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 9e-07,
+   "cond": "IDD, 1 sample per second, OSR 256: typ 0.9 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0014,
+   "cond": "peak supply current during conversion: typ 1.4 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "On average 12.5 uA at one reading per second with the finest oversampling, 0.9 uA with the coarsest; 1.4 mA during a conversion. The sheet is that of the 14 bar part.",
+   "used": "one reading per second at the finest setting as nominal, the coarsest as the low end, the conversion as the high end."
+  }
+ ]
+}

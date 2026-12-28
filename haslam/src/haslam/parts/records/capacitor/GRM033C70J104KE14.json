@@ -1924,7 +1924,8 @@
    "src": "net_dc0",
    "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.09 % (at 71.3 MHz), ESR 0.24 % (at 0.211 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.09 % (at 71.3 MHz), ESR 0.24 % (at 0.211 MHz)",
+   "same_as": "GRM033R61E104KE14"
   },
   "impedance_vs_frequency": {
    "x": "frequency_Hz",
@@ -2331,7 +2332,8 @@
    "src": "net_dc0",
    "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.09 % (at 71.3 MHz), ESR 0.24 % (at 0.211 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.09 % (at 71.3 MHz), ESR 0.24 % (at 0.211 MHz)",
+   "same_as": "GRM033R61E104KE14"
   },
   "esr_vs_frequency_dc3p3V": {
    "x": "frequency_Hz",
@@ -3968,6 +3970,15 @@
    "keys": [],
    "says": "Vendor data disagree by more than 5 %: effective capacitance at 10 kHz from the netlist against the 0.01 Vrms bias curve: 3.3 V 0.0601 against 0.0647 uF, 5 V 0.0479 against 0.0506 uF.",
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "impedance_vs_frequency",
+    "esr_vs_frequency"
+   ],
+   "says": "The maker serves the same curve for GRM033R61E104KE14 (X5R, 25 V), of the same case and capacitance.",
+   "used": "the curve as served for this part (X7S, 6.3 V); it may be that of the other part, or both may be one chip"
   }
  ],
  "notes": [

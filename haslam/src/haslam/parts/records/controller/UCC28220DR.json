@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28220DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28220DR: two-phase interleaved current-mode PWM controller for forward or flyback stages with external gate drivers, logic outputs of 3.3 V, oscillator of 200 kHz to 2 MHz and largest duty cycle of 60 to 90 % by two resistors, line under- and over-voltage lock-out, SOIC-16 (D).",
+ "family": "UCC28220",
+ "variants": [
+  {
+   "mpn": "UCC28220DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28220PW",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28220.pdf",
+   "revision": "SLUS544G - SEPTEMBER 2003 - REVISED APRIL 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "748dbd8a5386ae5ff70cc2019b42d163f3bcdbc6b5745b431fb4db1ea9a217d6"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 (D)",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "LINEOV",
+   "2": "LINEHYS",
+   "3": "VDD",
+   "4": "CS1",
+   "5": "SLOPE",
+   "6": "CS2",
+   "7": "SS",
+   "8": "CTRL",
+   "9": "DISCHG",
+   "10": "CHG",
+   "11": "GND",
+   "12": "OUT2",
+   "13": "OUT1",
+   "14": "REF",
+   "15": "LINEUV",
+   "16": "NC"
+  },
+  "src": "ds",
+  "loc": "pins from the pin table, body p. 31"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.4,
+   "max": 14.5,
+   "cond": "VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "each output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 1500.0,
+   "typ": 3000.0,
+   "max": 4000.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 73.0,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "output_current_abs_max_A": {
+   "max": 0.01,
+   "min": -0.01,
+   "cond": "OUT1, OUT2",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "supply_mA": {
+   "min": 1.6,
+   "typ": 3.5,
+   "max": 6.0,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "max": 200.0,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.5,
+   "typ": 10.0,
+   "max": 10.5,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.6,
+   "typ": 8.0,
+   "max": 8.4,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.45,
+   "cond": "REF pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 70.0,
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 73.0,
+   "typ": 75.0,
+   "max": 77.0,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 40.0,
+   "max": 85.0,
+   "cond": "VDD 12 V, 10.2 kohm at CHG and DISCHG, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_rise_ns": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "50 pF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "output_fall_ns": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "50 pF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.24,
+   "typ": 1.26,
+   "max": 1.28,
+   "cond": "LINEUV, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_ovp_V": {
+   "min": 1.24,
+   "typ": 1.26,
+   "max": 1.28,
+   "cond": "LINEOV, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 32.6,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_CHG = 2.04e10*D_OSC/f_OSC, R_DISCHG = 2.04e10*(1 - D_OSC)/f_OSC in ohm, f_OSC twice the clock of each output, D_OSC = 1 - 2*(1 - D_MAX)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1 to 4",
+   "method": "text",
+   "check": "computed: 1 MHz, D_MAX 0.75: 10.2 kohm and 10.2 kohm, the table row",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The oscillator runs from 200 kHz to 2 MHz (p. 12), each output at half of it."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the signal at CTRL, times a ratio of 0.6, is compared with the current sense signal; no threshold in volts is given."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "N32L402/N32L403/N32L406",
+ "manufacturer": "Nations Technologies",
+ "class": "mcu",
+ "status": "board record",
+ "match": "N32L40[236]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/47c560c211c0140874fb9a690e6c1e2a.pdf",
+   "revision": "N32L40xx8/xB数据手册",
+   "retrieved": "2026-12-25",
+   "sha256": "74d7499fdf0a74d94cb609d1d39e65f612be1fd3dc35702ab26127101e64a778"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0059,
+   "cond": "run mode from Flash, 64 MHz, all peripherals enabled, VDD = 3.3 V, 25 C: typ 5.9 mA",
+   "src": "ds",
+   "loc": "p. 52, run mode, table 4-10 of the Chinese edition"
+  },
+  "supply_min_A": {
+   "typ": 0.0037,
+   "cond": "run mode from Flash, 64 MHz, all peripherals disabled, VDD = 3.3 V, 25 C: typ 3.7 mA",
+   "src": "ds",
+   "loc": "p. 52, run mode, table 4-10 of the Chinese edition"
+  },
+  "supply_max_A": {
+   "typ": 0.006,
+   "cond": "run mode from Flash, 64 MHz, all peripherals enabled, VDD = 3.3 V, 105 C: typ 6.0 mA",
+   "src": "ds",
+   "loc": "p. 52, run mode, table 4-8 of the Chinese edition"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled as the low end, enabled as the nominal value, enabled at 105 C as the high end, at 64 MHz."
+  }
+ ]
+}

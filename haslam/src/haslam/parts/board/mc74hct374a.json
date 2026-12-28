@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HCT374A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74HCT374A?(?![0-9])",
+ "summary": "MC74HCT374A: octal D flip-flop with 3-state outputs, TTL-level inputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc374a-d.pdf",
+   "revision": "July, 2024 - Rev. 17",
+   "retrieved": "2026-12-25",
+   "sha256": "de27b5db9826e80e07b8bc4be4f1d94a5791c24ba2b195783ad8c7e763d594d3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 58.0,
+   "cond": "CPD, per flip-flop, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "propagation_delay_ns": {
+   "max": 30.0,
+   "cond": "tPLH, Clock to Q, VCC = 5 V +-10 %, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "transition_time_ns": {
+   "max": 12.0,
+   "cond": "tTLH, tTHL, VCC = 5 V +-10 %, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, per package, VI = VCC or GND, VCC = 5.5 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 96.0,
+   "max": 150.0,
+   "cond": "junction to ambient, by package: SOIC-20W 96, WQFN20 99, QFN20 111, TSSOP-20 150",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

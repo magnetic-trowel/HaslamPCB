@@ -1,0 +1,382 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2552W6-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP2552W6-7: 2.7 to 5.5 V, 2.1 A, 70 mOhm power switch with adjustable current limit, constant current at overcurrent, enabled by a low level, SOT-23-6 (SOT26).",
+ "family": "Diodes AP255x, USB power switch",
+ "variants": [
+  {
+   "mpn": "AP2552W6-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2553W6-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2552AW6-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2553AW6-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2553FDC-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4799ce13c8a27f7e69031649961075dd.pdf?productCode=C212302",
+   "revision": "DS35404 Rev. 10 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "433bc4ab9d2f228133df35d40c92f715daec4186832da695eb4c73b0952021b9",
+   "note": "copy of the maker's sheet kept by LCSC under C212302"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (SOT26)",
+  "body_mm": [
+   3,
+   1.6,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "5",
+    1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    "6",
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "FAULT",
+   "5": "ILIM",
+   "6": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 15 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "IN, OUT, FAULT, ILIM, EN",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.1,
+   "cond": "recommended, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 70.0,
+   "max": 95.0,
+   "cond": "VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "VIN 5.5 V, output open, RLIM 20 kohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 5.5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.18,
+   "typ": 1.251,
+   "max": 1.326,
+   "cond": "RLIM 20 kohm, output 0.5 V low, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1100.0,
+   "max": 1500.0,
+   "cond": "VIN 5.5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 600.0,
+   "cond": "VIN 5 V, disabled, 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "at IN, VOUT 5.5 V, VIN 0 V, disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "JEDEC 2s2p board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_10k_A": {
+   "min": 2.2,
+   "typ": 2.365,
+   "max": 2.542,
+   "cond": "RLIM 10 kohm, output 0.5 V low, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_210k_A": {
+   "min": 0.121,
+   "typ": 0.142,
+   "max": 0.162,
+   "cond": "RLIM 210 kohm, output 0.5 V low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 1.38,
+   "cond": "output at ground, RLIM 20 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 2.0,
+   "cond": "short circuit",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_2V7_us": {
+   "typ": 700.0,
+   "max": 1000.0,
+   "cond": "VIN 2.7 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "max": 3000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_us": {
+   "max": 1000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "min": 95.0,
+   "typ": 135.0,
+   "max": 190.0,
+   "cond": "VOUT - VIN of the reverse voltage comparator",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reverse_limit_A": {
+   "typ": 0.72,
+   "cond": "VOUT - VIN 200 mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.4,
+   "max": 2.65,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 5.0,
+   "typ": 7.5,
+   "max": 10.0,
+   "cond": "overcurrent",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "140 C under current limit",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "rds_on_hot_mohm": {
+   "max": 135.0,
+   "cond": "VIN 5 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 55.0,
+   "cond": "JEDEC 2s2p board; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     55.0
+    ],
+    [
+     0.0,
+     64.0
+    ],
+    [
+     25.0,
+     71.0
+    ],
+    [
+     85.0,
+     85.0
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "loc": "p. 8 Figure 13",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "AP2552AW6-7"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "ILIM (A) = 19.94/RLIM^0.925 typ, 20.26/RLIM^0.956 min, 20.08/RLIM^0.904 max, RLIM 10 to 210 in kohm",
+   "src": "ds",
+   "loc": "p. 10 current-limit threshold programming",
+   "method": "text",
+   "check": "20 kohm gives 1.248 A typ, the table has 1.251 A; the sheet prints the unit mA, which the constants do not give"
+  }
+ },
+ "notes": [
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it."
+ ],
+ "gaps": [
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The sheet gives the resistance at 5 V only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

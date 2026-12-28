@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSP430FR5947 to FR5969",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MSP430FR59[456][789]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/msp430fr5969.pdf",
+   "revision": "SLAS704G",
+   "retrieved": "2026-12-25",
+   "sha256": "79b851fbdc63bcaea7e92df6ac67f1e092885b9d65ab9b3b1434987d78b040bd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.001845,
+   "cond": "active mode from FRAM with unified memory, 16 MHz, VCC = 3 V: typ 1845 uA",
+   "src": "ds",
+   "loc": "p. 18, section 5.4, IAM,FRAM_UNI"
+  },
+  "supply_min_A": {
+   "typ": 0.00021,
+   "cond": "active mode from FRAM with unified memory, 1 MHz, VCC = 3 V: typ 210 uA",
+   "src": "ds",
+   "loc": "p. 18, section 5.4, IAM,FRAM_UNI"
+  },
+  "supply_max_A": {
+   "typ": 0.00265,
+   "cond": "active mode from FRAM, no cache hits, 16 MHz, VCC = 3 V: typ 2650 uA",
+   "src": "ds",
+   "loc": "p. 18, section 5.4, IAM,FRAM(0%)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": " The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active at 1 MHz as the low end, at 16 MHz as the nominal value, at 16 MHz without cache hits as the high end."
+  }
+ ]
+}

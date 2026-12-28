@@ -1,0 +1,213 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP5726FDCG-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP5726FDCG-7: 2.7 to 5.5 V input, boost driver for strings of white LEDs, 0.31 V feedback, internal 0.95 ohm switch with 34 V rating, 750 mA current limit, external Schottky, 1.2 MHz, internal compensation, output overvoltage protection, DFN-6 2 x 2 mm.",
+ "family": "AP5726 (SOT26 and TSOT23-6 have another pin order)",
+ "variants": [
+  {
+   "mpn": "AP5726FDCG-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0d794bdb88f96cb5a924de94c6a9b435.pdf?productCode=C2678543",
+   "revision": "Rev. 3 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "2458515ffe3261d31fb16644e9f2677b1645a194ed14cd793dd9c21d4452127a",
+   "note": "copy of the maker's sheet kept by LCSC under C2678543"
+  }
+ ],
+ "package": {
+  "name": "DFN-6 2 x 2 mm (DFN2020C-6), exposed pad",
+  "body_mm": [
+   2.075,
+   2.075,
+   0.63
+  ],
+  "loc": "p. 15: greatest sizes; pins from p. 1",
+  "pins": {
+   "1": "SW",
+   "2": "VIN",
+   "3": "OVP",
+   "4": "EN",
+   "5": "FB",
+   "6": "GND",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 34.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_V": {
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.085,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1200.0,
+   "max": 1400.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 86.0,
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.279,
+   "typ": 0.31,
+   "max": 0.341,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 950.0,
+   "max": 1200.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 0.75,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_ovp_V": {
+   "min": 26.0,
+   "typ": 30.0,
+   "max": 34.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 30.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "1 to 1.4 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.31 V/R_SET, R_SET from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "table 1: 31 ohm: 10 mA."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The sheet draws an exposed pad and names no net for it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 15); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS564255DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS564255DRLR: 3-17 V input, 4 A synchronous step-down converter with integrated 55/24.3 mohm switches, D-CAP3 adaptive on time at 600 kHz, out-of-audio mode at light load, 0.6 V reference, no external compensation, power good, SOT-563-6 (DRL0006A).",
+ "family": "TPS564252/TPS564255/TPS564257 (light-load modes, one data sheet)",
+ "variants": [
+  {
+   "mpn": "TPS564252DRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS564255DRLR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS564257DRLR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps564257.pdf",
+   "revision": "SLUSEQ6A - DECEMBER 2022 - REVISED MAY 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "9ae6fdbbd74d6eecfbb33c33b0d6288dac289198307e6830399b6df43635f798"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 18.0,
+   "cond": "SW; -5.5 to 20 V below 20 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 10.0,
+   "cond": "adjustable range",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 137.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 58.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 29.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_ja_board_K_W": {
+   "typ": 74.0,
+   "cond": "maker's evaluation board, 2 layers of 2 oz, 12 V to 5 V, 4 A",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "EN 0 V, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.92,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.72,
+   "max": 2.8,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 125 C; 594 to 606 at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 55.0,
+   "cond": "TJ 25 C, VIN 5 V and up; 67.5 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 24.3,
+   "cond": "TJ 25 C, VIN 5 V and up; 30.2 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "TJ 25 C, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "typical only; set by the adaptive on time"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "TJ 25 C, by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 110.0,
+   "cond": "VFB 0.5 V, by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.15,
+   "typ": 1.19,
+   "max": 1.25,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.1,
+   "typ": 5.5,
+   "max": 6.7,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_limit_negative_A": {
+   "min": 1.7,
+   "typ": 2.4,
+   "max": 2.8,
+   "cond": "magnitude, current sinking into the low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.6,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 370.0,
+   "cond": "no load, not switching, EN 5 V, VFB 0.65 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 600 kHz typ from an on time that follows V_OUT/V_IN",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R4/R5) (R4 from V_OUT to FB, R5 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "check": "V_OUT 3.3 V with R5 10 kohm: R4 = 45 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM857",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "SOT-563-6 (DRL0006A)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "PG",
+   "5": "EN",
+   "6": "FB"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DRL0006A land pattern"
+ }
+}

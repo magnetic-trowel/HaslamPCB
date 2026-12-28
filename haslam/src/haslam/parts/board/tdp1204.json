@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TDP1204",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TDP1204(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tdp1204.pdf",
+   "revision": "SLLSFI6A",
+   "retrieved": "2026-12-25",
+   "sha256": "92e9b29ffdc06eb81f6b19ed20e812b339fe8dc19564998074f4ab09cfa1f105"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0652,
+   "cond": "computed: HDMI 2.0, 6 Gbps, DC-coupled TX, 215 mW / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 6, section 6.5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.339,
+   "cond": "computed: FRL 12 Gbps, limited redriver, AC-coupled TX, 1220 mW / 3.6 V, maximum",
+   "src": "ds",
+   "loc": "p. 6, section 6.5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power, all lanes on: HDMI 2.0 at 6 Gbps 215 mW typ, 305 mW max with DC-coupled outputs, 12 Gbps 575 and 785 mW DC-coupled, 840 and 1220 mW with AC-coupled outputs in the limited mode.",
+   "used": "HDMI 2.0 at 3.3 V as nominal, 12 Gbps with AC-coupled outputs, the maximum over 3.6 V, as the high end."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2562",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "MCP256[12](FD)?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0b957810d1fe4cbf9d9a26f9e89bbfbe.pdf",
+   "revision": "DS20005167C",
+   "retrieved": "2026-12-24",
+   "sha256": "c36b24e45446d8a1b7d90c0618a924cac0f117994390e60169287e6ba488c53e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VDD voltage range",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  },
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "IDD dominant, VTXD = 0 V, RL = 60 ohm: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "IDD recessive, VTXD = VDD: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "IDD dominant: max 70 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state. The FD version has its own data sheet with the same kind of table.",
+   "used": "recessive as the low end, dominant as nominal and maximum."
+  }
+ ]
+}

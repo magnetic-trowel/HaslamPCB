@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LNK3294P",
+ "manufacturer": "Power Integrations",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LNK3294P: offline switcher for buck, buck-boost and flyback with a 900 V, 17 ohm MOSFET and a 257 mA peak limit, 66 kHz, on/off control at a 2.0 V feedback pin, supplied from the drain, DIP-8.",
+ "family": "LinkSwitch-TN2",
+ "variants": [
+  {
+   "mpn": "LNK3294P",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.power.com/sites/default/files/documents/linkswitch-tn2_family_datasheet.pdf",
+   "revision": "Rev. Q 06/23",
+   "retrieved": "2026-12-24",
+   "sha256": "2100eedc4ff3ec67c666fc7f4c0fb69410ecc64509d08efa18520170ebbe29c5",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DIP-8, 7 pins",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 21; the height is that of the plastic body alone, which sits at least 0.38 mm above the board",
+  "body_mm": [
+   9.44,
+   6.35,
+   3.68
+  ],
+  "pins": {
+   "1": "BP/M",
+   "2": "FB",
+   "4": "D",
+   "5": "S",
+   "6": "S",
+   "7": "S",
+   "8": "S"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "soldered to 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 70.0,
+   "cond": "soldered to 0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.0,
+   "cond": "SOURCE pin close to the plastic",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction, normally limited by the internal circuit",
+   "src": "ds",
+   "loc": "p. 11 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 900.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 11 absolute maximum ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.968,
+   "cond": "peak, Figures 15 and 23 above 400 V",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "clock_kHz": {
+   "min": 62.0,
+   "typ": 66.0,
+   "max": 70.0,
+   "cond": "average, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "clock_jitter_kHz": {
+   "typ": 4.0,
+   "cond": "peak to peak",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "duty_max_pct": {
+   "min": 65.0,
+   "typ": 68.0,
+   "max": 72.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "reference_V": {
+   "min": 1.97,
+   "typ": 2.0,
+   "max": 2.03,
+   "cond": "FB pin at the turn-off threshold, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "fb_threshold_uA": {
+   "min": 44.0,
+   "typ": 49.0,
+   "max": 54.0,
+   "cond": "turn-off, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "quiescent_uA": {
+   "typ": 75.0,
+   "cond": "drain supply, not switching, FB at 2.1 V",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "supply_mA": {
+   "typ": 0.12,
+   "max": 0.17,
+   "cond": "drain supply, switching, FB open",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.0,
+   "cond": "BP/M pin rising, block diagram, 4.5 V falling",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "bypass_V": {
+   "min": 4.7,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "BP/M pin",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "bypass_hysteresis_V": {
+   "min": 0.37,
+   "typ": 0.47,
+   "max": 0.57,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "bypass_shunt_V": {
+   "min": 4.9,
+   "typ": 5.2,
+   "max": 5.5,
+   "cond": "2 mA",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "current_limit_A": {
+   "min": 0.24,
+   "typ": 0.257,
+   "max": 0.275,
+   "cond": "0.1 uF at BP/M, di/dt 65 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 12",
+   "type": "peak"
+  },
+  "current_limit_reduced_A": {
+   "min": 0.18,
+   "typ": 0.205,
+   "max": 0.23,
+   "cond": "1 uF at BP/M, di/dt 65 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "on_time_min_ns": {
+   "min": 356.0,
+   "typ": 480.0,
+   "max": 599.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "blanking_ns": {
+   "min": 300.0,
+   "typ": 450.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 142.0,
+   "max": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 75.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "switch_mohm": {
+   "typ": 17000.0,
+   "max": 19600.0,
+   "cond": "83 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "drain_supply_min_V": {
+   "min": 25.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "auto_restart_on_ms": {
+   "typ": 50.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "buck_output_current_ccm_mA": {
+   "typ": 170.0,
+   "cond": "typical, buck converter in continuous mode, 85 to 265 VAC",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 66 kHz fixed",
+   "src": "ds",
+   "loc": "p. 11 switching frequency",
+   "check": "The control skips cycles; jitter 4 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.0 V*(1 + R1/R3), R1 from the feedback capacitor C3 to FB, R3 from FB to SOURCE; to first order the voltage at C3 is the output voltage",
+   "src": "ds",
+   "loc": "p. 5 Figure 8",
+   "check": "computed from the 12 V circuit of the sheet: 11.8 kohm, 2.49 kohm: 11.48 V (the pin takes 49 uA through R1, which adds 0.58 V)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain; the table gives only the lowest drain voltage (drain_supply_min_V) and the breakdown voltage."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The part takes its supply from the drain; see sw_abs_max_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 150 C stands under the absolute maximum ratings; the table holds for -40 to 125 C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints a hole pattern (0.86 mm holes, 2.54 mm apart, rows 7.62 mm apart), but gives the pads as .06 in and as 1.41 mm, which do not agree."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

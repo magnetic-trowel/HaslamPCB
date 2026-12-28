@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "E01-ML01SP2 (nRF24L01+ module with PA and LNA)",
+ "manufacturer": "Ebyte",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)nRF24L01P?[^A-Z0-9]PA(?![A-Z])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.cdebyte.com/pdf-down.aspx",
+   "revision": "E01-ML01SP2 user manual",
+   "retrieved": "2026-12-24",
+   "sha256": "2286362cd4cab04ed3856ae15c5b143645a2cbf3699563bbe02d8624f68601d8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "operating voltage 2.0 / 3.3 / 3.6 V",
+   "src": "ds",
+   "loc": "p. 4, operating parameters"
+  },
+  "supply_A": {
+   "typ": 0.021,
+   "cond": "RX current: typ 21 mA",
+   "src": "ds",
+   "loc": "p. 4, operating parameters"
+  },
+  "supply_max_A": {
+   "typ": 0.13,
+   "cond": "TX current, instant power consumption at 20 dBm: typ 130 mA",
+   "src": "ds",
+   "loc": "p. 4, operating parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Modules with an nRF24L01+, a power amplifier and a low noise amplifier are made by many; the values are those of one maker with a data sheet.",
+   "used": "receiving as nominal, transmitting as the high end."
+  }
+ ]
+}

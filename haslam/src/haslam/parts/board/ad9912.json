@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD9912",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)AD9912",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5b3ead856f706d54c377b062b45b9359.pdf",
+   "revision": "Rev. F, June 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "501419e1cb47e4babfcd79521f7222eb325f3ecc6004d3e4940a05334d0d518d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.394,
+   "cond": "computed: all supply pins, 1.8 V 113 + 40 + 205 mA and 3.3 V 8 + 26 + 2 mA, 1 GSPS",
+   "src": "ds",
+   "loc": "p. 4, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.4736,
+   "cond": "computed: the same pins, maximum: 136 + 48 + 246 + 9.6 + 31 + 3 mA",
+   "src": "ds",
+   "loc": "p. 4, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supply voltages: 358 mA typ at 1.8 V and 36 mA typ at 3.3 V, with the CMOS output driver on. Printed power: 637 mW typ as a DDS only.",
+   "used": "the sum of all pins"
+  }
+ ]
+}

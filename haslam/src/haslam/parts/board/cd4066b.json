@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4066B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4066B?(?![0-9AU])",
+ "summary": "CD4066B: quad analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4066b.pdf",
+   "revision": "SCHS051J - NOVEMBER 1998 - REVISED AUGUST 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "fa9d767c96a509b8d2a25086fcc93d5ddae3b4e90e6a3f889089c788776520bd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "IDD, Vis = 0 to 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN input capacitance",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 93.7,
+   "max": 112.4,
+   "cond": "junction to ambient, by package: N 93.7, D 109.7, NS 112.4, PW 101.8",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

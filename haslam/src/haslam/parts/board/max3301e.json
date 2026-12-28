@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3301E",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "MAX330[12]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/43d82453af3b5bb13a1e3b9d2e57a2e1.pdf?productCode=C1544945",
+   "revision": "19-3275, Rev 3, 10/07",
+   "retrieved": "2026-12-25",
+   "sha256": "6201987fbb1fd69fc87d25f8be825454f69b0a0f19e9ebd2aa87935342ace060"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.01,
+   "cond": "ICC, switching at full speed, 50 pF: max 10 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Full-speed traffic into 50 pF 10 mA max, idle 0.5 mA typ with the VBUS charge pump off and 1.4 mA with it on, suspended 170 uA; what the charge pump gives to VBUS (up to 8 mA) comes on top at more than the same current.",
+   "used": "the full-speed maximum."
+  }
+ ]
+}

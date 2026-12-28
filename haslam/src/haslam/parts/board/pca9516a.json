@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9516A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9516A?(?![0-9])",
+ "summary": "PCA9516A: 5-channel I2C hub.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9516A.pdf",
+   "revision": "Rev. 03 - 23 April 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "ce3e5cec3a8b9e22d2f2bdae296540fb9192f0fbbfef3532207517370f345863"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "VCC supply voltage; a second table covers 2.3 to 2.7 V",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0047,
+   "cond": "ICCL, both channels LOW",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICCL, both channels LOW",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0021,
+   "max": 0.005,
+   "cond": "ICCH, both channels HIGH",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  }
+ }
+}

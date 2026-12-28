@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ULN2803A",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)ULN2803(?!C|LV)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2008/dmh64_hs284/dmh64_hs284/datasheets/ULN2803A.pdf",
+   "revision": "SLRS049C, February 1997, revised August 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "d4d62664ce0655526ce7a0591d55caa71d52d0f659acc46e32c6a084b6b24eff"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "continuous collector current of one output at 25 C",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 50,
+   "cond": "collector-emitter voltage, absolute maximum",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "vce_sat_V": {
+   "typ": 1,
+   "max": 1.3,
+   "cond": "II = 350 uA, IC = 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating virtual junction temperature",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  }
+ },
+ "notes": [
+  "Eight channel open-collector Darlington array without a supply pin: the loads are fed from their own rail, and the input current comes from the driving pins (0.93 mA typ, 1.35 mA max per input at 3.85 V).",
+  "This revision prints no thermal resistance (TBD); other makers sell the same number, and their limits may differ.",
+  "The sheet read is an old edition; the maker may have a newer one. SLRS049C, 2004; its thermal resistances are not all filled in."
+ ]
+}

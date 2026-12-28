@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N5365B",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "1N5365B: 36 V, 34.2 to 37.8 V, 5 W Zener diode, Axial Surmetic 40, at most 11 ohm at 30 mA.",
+ "family": "onsemi 1N53xxB series, Surmetic 40 Zener voltage regulator, 5 W",
+ "variants": [
+  {
+   "mpn": "1N5365B",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf",
+   "revision": "1N5333B/D, July 2024, Rev. 19",
+   "retrieved": "2026-12-25",
+   "sha256": "b29c91de37036257511635e4a9aec237881e72f266aba67ced32c135470475ea",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 34.2,
+   "typ": 36.0,
+   "max": 37.8,
+   "cond": "30 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 30.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 11.0,
+   "cond": "30 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 160.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "VR 27.4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 27.4,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.2,
+   "cond": "1 A, 25 C, all types",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 1000.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 2 table heading: IF = 1.0 A"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "lead at 25 C, lead length 3/8 in; derate 40 mW/K above",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "DC operation (note 1); 200 C for pulsed conditions with low duty cycle",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "izsm_A": {
+   "max": 3.5,
+   "cond": "peak, non-recurrent square wave of 8.3 ms, TA 25 C (note 4)",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "izm_mA": {
+   "max": 132.0,
+   "cond": "maximum DC current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "max": 25.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "package": {
+  "name": "Axial Surmetic 40 (onsemi CASE 017AA)",
+  "body_mm": [
+   8.89,
+   3.68,
+   3.68
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "note": "Axial leads: no land pattern is given; the hole spacing is the designer's choice. Lead diameter 0.94-1.09 mm. body_mm is length x diameter x diameter, maxima. Pin numbers assigned here (cathode = 1); the band indicates the cathode.",
+  "src": "ds",
+  "loc": "p. 7 case outline 017AA, maxima"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "Figure 2 draws the range up to 10 V; Figure 3 draws it from 10 V up on an axis whose ends carry no labels, so it was not read"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives the resistance from junction to lead only (theta_jl_K_W); the rest is the leads and the board"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the table gives maxima at two currents and there is no impedance figure"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "Figures 7 and 8 draw breakdown curves without naming their types"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library was not searched for this series"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PESDNC3D5VB",
+ "manufacturer": "Prisemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PESDNC3D5VB: one-line 5 V, 85 pF, 350 W bidirectional ESD and surge protection diode in SOD-323; stand-off 5 V, clamps at 23 V max at 24 A (8/20 us pulse), 85 pF.",
+ "family": "Prisemi PESDNC3D5VB",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/746c6ad4af2bc359d13c5206f7d72dfc.pdf?productCode=C226257",
+   "revision": "PESDNC3D5VB, Rev.06.7",
+   "retrieved": "2026-12-25",
+   "sha256": "8e549abd992c7f4a2376e02532762e5c2fccfd4926461f974397627b07d753b0"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (Prisemi)",
+  "body_mm": [
+   1.75,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    0.8,
+    0.9
+   ],
+   [
+    2,
+    1.1,
+    0,
+    0.8,
+    0.9
+   ]
+  ],
+  "loc": "p. 4 \"Suggested PCB Layout\": pads 0.80 x 0.90 mm, 3.00 mm over both; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 8.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 85.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 9.2,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "max": 11.0,
+   "cond": "5 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 23.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     9.2
+    ],
+    [
+     5.0,
+     11.0
+    ],
+    [
+     24.0,
+     23.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The table gives clamping voltages up to the highest current of vclamp_vs_ipp and no rated current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

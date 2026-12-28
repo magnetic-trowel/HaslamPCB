@@ -89,9 +89,15 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 90.6,
    "cond": "DRV, case top; 14.3 at the pad",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 14.3,
+   "cond": "DRV, at the pad",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
@@ -278,6 +284,10 @@
      136.2
     ],
     [
+     0.2501,
+     168.1
+    ],
+    [
      0.3,
      201.8
     ],
@@ -294,7 +304,7 @@
    "src": "ds",
    "loc": "p. 6 Fig. 6 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "ground_current_table_vs_current": {
    "x": "iout_A",
@@ -359,7 +369,7 @@
    "src": "ds",
    "loc": "p. 7 Fig. 12 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",
@@ -447,7 +457,7 @@
   }
  ],
  "notes": [
-  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.1: table 92, figure 88.49; 0.25: table 173, figure 169. The figure curve is used between them.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.1: table 92, figure 88.49; 0.25: table 173, figure 168. The figure curve is used between them.",
   "Dropout at 0.5 A: data sheet 355.0 typ / 590.0 max mV, maker's model 355 mV. The data sheet is used.",
   "Ripple rejection at 1000 Hz: data sheet 52.0 dB, maker's model 53.5 dB."
  ],

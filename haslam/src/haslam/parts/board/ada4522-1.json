@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADA4522-1",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)ADA4522-?1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e16a7ff7d5cea503057c4c503ba2fe11.pdf",
+   "revision": "Rev. F",
+   "retrieved": "2026-12-25",
+   "sha256": "f2906ad001e951105a34875ce47d4849f1bcda2d39a28b3c605fee1fa2994c42"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 55,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.00084,
+   "cond": "quiescent current 840 uA typ, VSY = 5 V, IOUT = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.00097,
+   "cond": "quiescent current 970 uA max, VSY = 5 V, IOUT = 0, -40 to 125 C (910 uA at 25 C)",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

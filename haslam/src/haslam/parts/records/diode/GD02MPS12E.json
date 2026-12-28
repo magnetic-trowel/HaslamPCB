@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD02MPS12E",
+ "manufacturer": "GeneSiC",
+ "class": "diode",
+ "status": "research record",
+ "summary": "GD02MPS12E: 1200 V 2 A silicon carbide Schottky diode in TO-252-2; VF 1.5 V typ (IF 2 A), IR 10 uA max at 25 C, no curves, no SPICE model.",
+ "family": "GeneSiC Gen4 MPS series, silicon carbide (SiC) merged-PiN Schottky diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://genesicsemi.com/sic-schottky-mps/GD02MPS12E/GD02MPS12E.pdf",
+   "revision": "Rev 21/Jul",
+   "retrieved": "2026-12-25",
+   "sha256": "9567beafc641dc7b3cc1fee5c612486484861c7816723fceb54caa89d12e78bd"
+  }
+ ],
+ "package": {
+  "name": "TO-252-2 (DPAK)",
+  "body_mm": [
+   6.73,
+   6.22,
+   2.38
+  ],
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)",
+   "3": "K (cathode, tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.29,
+    4.0,
+    1.4,
+    3.0
+   ],
+   [
+    2,
+    2.29,
+    4.0,
+    1.4,
+    3.0
+   ],
+   [
+    3,
+    0,
+    -2.25,
+    6.0,
+    6.5
+   ]
+  ],
+  "loc": "p. 6 package outline (body maxima) and recommended solder pad layout: tab pad 6.00 x 6.50 mm, lead pads 1.40 x 3.00 mm at 2.29 mm from the centre line, 6.25 mm from the centre of the tab pad to theirs",
+  "note": "The sheet calls the tab Case; numbered 3 here.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1200.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 2.0,
+   "cond": "continuous, TC 166 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_135C_A": {
+   "max": 5.0,
+   "cond": "continuous, TC 135 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_100C_A": {
+   "max": 7.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 16.0,
+   "cond": "half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_150C_A": {
+   "max": 12.0,
+   "cond": "half sine pulse of 10 ms, TC 150 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_10us_A": {
+   "max": 80.0,
+   "cond": "pulse of 10 us, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 9.0,
+   "cond": "repetitive peak, half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 65.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "typ": 1.5,
+   "max": 1.8,
+   "cond": "IF 2 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_175C_V": {
+   "typ": 1.9,
+   "cond": "IF 2 A, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "VR 1200 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_175C_uA": {
+   "typ": 2.0,
+   "cond": "VR 1200 V, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 73.0,
+   "cond": "total capacitance, VR 1 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_800V_pF": {
+   "typ": 4.0,
+   "cond": "total capacitance, VR 800 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_400V_nC": {
+   "typ": 4.0,
+   "cond": "total capacitive charge, VR 400 V, 200 A/us",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_800V_nC": {
+   "typ": 6.0,
+   "cond": "total capacitive charge, VR 800 V, 200 A/us",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 2.31,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "eas_J": {
+   "max": 0.019,
+   "cond": "single pulse, L 9.0 mH, IAS 2 A",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.9802,
+   "cond": "at TJ 25 C, from the maker's straight-line model VF = VBI + RDIFF*IF with VBI = -0.00119*TJ + 1.01 V",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.2693,
+   "cond": "at TJ 25 C, from the maker's straight-line model VF = VBI + RDIFF*IF with RDIFF = 5.95e-06*TJ^2 + 0.000824*TJ + 0.245 ohm",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.8612,
+   "cond": "at TJ 125 C, from the maker's straight-line model VF = VBI + RDIFF*IF with VBI = -0.00119*TJ + 1.01 V",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.441,
+   "cond": "at TJ 125 C, from the maker's straight-line model VF = VBI + RDIFF*IF with RDIFF = 5.95e-06*TJ^2 + 0.000824*TJ + 0.245 ohm",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figures are pictures without vector curves; not read. The maker's straight-line forward model stands in the vf_knee and rd rows."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figures are pictures without vector curves; not read. The maker's straight-line forward model stands in the vf_knee and rd rows."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figures are pictures without vector curves; not read. The maker's straight-line forward model stands in the vf_knee and rd rows."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published: a Schottky diode has only the charge of its junction, the qc rows."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH339W",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH339W",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5a4f643e31475607fddcfa62b8ef8af6.pdf?productCode=C25503971",
+   "revision": "V1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "f7317f961e4a279b8d4fb29dbe469c4e4042b66d71021f08b5d2f5524a7f030c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "ICC, high-speed upstream, 4 high-speed devices: typ 100 mA",
+   "src": "ds",
+   "loc": "p. 17, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.065,
+   "cond": "ICC, high-speed upstream, 1 high-speed device: typ 65 mA",
+   "src": "ds",
+   "loc": "p. 17, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.156,
+   "cond": "ICC, high-speed upstream, 4 high-speed devices, Ethernet and SDIO: typ 156 mA",
+   "src": "ds",
+   "loc": "p. 17, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical by what is connected, high-speed upstream: one high-speed device 65 mA, four 100 mA, seven 140 mA, four with Ethernet 154 mA, four with Ethernet and SD card 156 mA; nothing connected 0.5 mA.",
+   "used": "four high-speed devices as nominal, Ethernet and SD card added as the high end, one device as the low end."
+  }
+ ]
+}

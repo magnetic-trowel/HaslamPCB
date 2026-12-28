@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NJM2068",
+ "manufacturer": "New Japan Radio",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NJM2068",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/319e67abd5e94b89baacb77050aa3534.pdf",
+   "revision": "Ver.2011-03-18",
+   "retrieved": "2026-12-25",
+   "sha256": "befc84af779c9c22400e3a8e6c9becca75fdb7e13564951d49a596c050389d98"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 36,
+   "cond": "total supply, printed +-4 to +-18 V",
+   "src": "ds",
+   "loc": "p. 2, RECOMMENDED OPERATING VOLTAGE"
+  },
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "quiescent current of the two amplifiers together 5 mA typ, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "quiescent current of the two amplifiers together 8 mA max, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ }
+}

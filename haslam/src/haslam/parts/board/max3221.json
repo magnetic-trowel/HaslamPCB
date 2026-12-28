@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3221",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX3221(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/max3221.pdf",
+   "revision": "SLLS348P, June 1999, revised July 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a7992c5cee4059940a7823432cb36c2bc9b27c96b986f27359a693f8ff7ae6a4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "ICC, no load, FORCEOFF and FORCEON at VCC: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics, power"
+  },
+  "supply_max_A": {
+   "max": 0.0046,
+   "cond": "computed: 1 mA max without load plus one driver at 5.4 V into 3 kohm, 1.8 mA, times two for the doubling charge pump",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.3 mA typ, 1 mA max; the charge pumps feed the outputs, so each driver output held at about 5.4 V into 3 kohm takes at least 1.8 mA from V+ or V-, twice that from VCC. Asleep (automatic power-down) 1 uA.",
+   "used": "without load as nominal, the one driver output loaded with 3 kohm as the high end."
+  }
+ ]
+}

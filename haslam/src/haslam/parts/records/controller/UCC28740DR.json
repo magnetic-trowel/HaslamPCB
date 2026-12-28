@@ -1,0 +1,387 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28740DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28740DR: 9-35 V bias supply, optocoupler-regulated flyback controller for an external N-channel MOSFET, constant voltage through an outside shunt regulator and constant current by primary-side sensing, discontinuous conduction with valley switching, 0.17 to 100 kHz moved by the control law, 700 V start-up switch, SOIC-7 (D0007A, pin 7 missing).",
+ "family": "UCC28740",
+ "variants": [
+  {
+   "mpn": "UCC28740DR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28740.pdf",
+   "revision": "SLUSBF3D - JULY 2013 - REVISED MARCH 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "d3bd1419dcceecd1587a1d9cca1d9700543231a664e5aa53561288ba2a7fe2a0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 35.0,
+   "cond": "recommended, VDD bias supply; the converter runs from the rectified mains through the transformer",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "hv_abs_max_V": {
+   "max": 700.0,
+   "cond": "HV start-up pin",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 141.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 73.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 89.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 23.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 88.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "startup_source_uA": {
+   "min": 100.0,
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "out of VDD, HV 100 V, VDD 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 2650.0,
+   "cond": "run state, DRV unloaded",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_wait_uA": {
+   "typ": 95.0,
+   "max": 125.0,
+   "cond": "wait state, DRV unloaded",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "startup_current_uA": {
+   "typ": 18.0,
+   "max": 30.0,
+   "cond": "VDD 18 V, before start, HV source off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 19.0,
+   "typ": 21.0,
+   "max": 23.0,
+   "cond": "VDD turn-on",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 7.35,
+   "typ": 7.75,
+   "max": 8.15,
+   "cond": "VDD turn-off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_input_max_uA": {
+   "min": 16.0,
+   "typ": 23.0,
+   "max": 30.0,
+   "cond": "FB current for the minimum frequency",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_input_kohm": {
+   "min": 10.0,
+   "typ": 14.0,
+   "max": 18.0,
+   "cond": "FB input resistance, linearized, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 738.0,
+   "typ": 773.0,
+   "max": 810.0,
+   "cond": "maximum, at CS, FB current 0",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_min_mV": {
+   "min": 170.0,
+   "typ": 194.0,
+   "max": 215.0,
+   "cond": "at CS, FB current 35 uA (light load)",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1400.0,
+   "typ": 1500.0,
+   "max": 1600.0,
+   "cond": "overcurrent threshold at CS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "constant_current_sense_mV": {
+   "min": 318.0,
+   "typ": 330.0,
+   "max": 343.0,
+   "cond": "constant-current regulation constant V_CCR",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "leading_edge_blanking_ns": {
+   "min": 180.0,
+   "typ": 230.0,
+   "max": 280.0,
+   "cond": "CS 1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_source_A": {
+   "min": 0.02,
+   "typ": 0.025,
+   "cond": "DRV 8 V, VDD 9 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 6.0,
+   "max": 12.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_drive_V": {
+   "typ": 14.0,
+   "max": 16.0,
+   "cond": "DRV clamp, VDD 35 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ovp_V": {
+   "min": 4.52,
+   "typ": 4.6,
+   "max": 4.71,
+   "cond": "at VS, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vs_run_current_uA": {
+   "min": 190.0,
+   "typ": 225.0,
+   "max": 275.0,
+   "cond": "out of VS, rising; sets the mains turn-on",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vs_stop_current_uA": {
+   "min": 70.0,
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "out of VS, falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 91.0,
+   "typ": 100.0,
+   "max": 106.0,
+   "cond": "maximum, FB current 0, average level (the frequency is dithered)",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_min_kHz": {
+   "min": 0.14,
+   "typ": 0.17,
+   "max": 0.21,
+   "cond": "FB current 35 uA, average level",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed limits, 0.17 to 100 kHz: the control law moves the frequency between its minimum and maximum with the load; the transformer sets where full load sits",
+   "src": "ds",
+   "loc": "p. 6 switching characteristics and p. 10",
+   "method": "text",
+   "check": "100 kHz: period 10000 ns (computed)",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "The shunt regulator on the secondary side and its divider set V_OUT; the VS divider sets only the overvoltage trip V_OV: R_S2 = R_S1*4.6 V/(N_AS*(V_OV - V_F) - 4.6 V), with the sign of V_F as printed",
+   "src": "ds",
+   "loc": "p. 14 and p. 10 eq. 2",
+   "check": "R_S1 100 kohm, N_AS 4, V_OV 6 V, V_F 0.3 V: R_S2 = 25.3 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_PP(max) = 0.773 V/R_CS; for a constant output current I_OCC: R_CS = 0.33 V*N_PS/(2*I_OCC)*eta_XFMR",
+   "src": "ds",
+   "loc": "p. 11 eq. 3",
+   "check": "N_PS 14, 1 A, eta 0.9: R_CS = 2.08 ohm, 0.37 A peak (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM672",
+   "kind": "spice",
+   "note": "SIMPLIS schematic file, not a readable netlist"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "no voltage reference inside: the shunt regulator on the secondary side holds it"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet as one number; CS is blanked for 230 ns typ"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the transformer outside sets it"
+  },
+  {
+   "key": "shutdown_uA",
+   "reason": "no enable pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "SIMPLIS schematic file, not a readable netlist"
+  }
+ ],
+ "package": {
+  "name": "SOIC-7 (D0007A, pin 7 missing)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "VS",
+   "3": "FB",
+   "4": "GND",
+   "5": "CS",
+   "6": "DRV",
+   "8": "HV"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 40 D0007A land pattern"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO6742",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO6742(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso6741.pdf",
+   "revision": "SLLSFJ6G, December 2019, revised January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "93a8795033c2af546eae74abaff2c8def859783f8b03364759694a5cd83ed49c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0068,
+   "cond": "computed: all channels at 1 Mbps, 3.4 mA on each side, typical",
+   "src": "ds",
+   "loc": "p. 13, supply current characteristics, 5 V",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0044,
+   "cond": "computed: DC signal, inputs at the supply, 2.2 mA on each side, typical",
+   "src": "ds",
+   "loc": "p. 13, supply current characteristics, 5 V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0128,
+   "cond": "computed: all channels at 10 Mbps, 6.4 mA on each side, maxima",
+   "src": "ds",
+   "loc": "p. 13, supply current characteristics, 5 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies; the values are the sum of both sides at 5 V. The current follows the level of the inputs and the data rate; the other parts of the sheet differ by the direction of their channels.",
+   "used": "all channels at 1 Mbps as nominal, the maxima at 10 Mbps as the high end, inputs at their default level as the low end."
+  }
+ ]
+}

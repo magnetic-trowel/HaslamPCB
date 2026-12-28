@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASEK-32.768kHz",
+ "manufacturer": "Abracon",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ASEK-?32",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3275e2f237f72ca330f06ffb9c344f5a.pdf",
+   "revision": "Revised: 03.03.09",
+   "retrieved": "2026-12-25",
+   "sha256": "8b667359bc51a6c4953b31b668031b8769862fd0b43e1df266058aeb9a1c5386"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.97,
+   "typ": 3.3,
+   "max": 3.63,
+   "cond": "standard part, 3.3 V +-10 %; options 2.5 V and 1.8 V +-5 %",
+   "src": "ds",
+   "loc": "p. 1, STANDARD SPECIFICATIONS",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "standard part, 3.3 V: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 1, STANDARD SPECIFICATIONS"
+  },
+  "supply_max_A": {
+   "max": 0.0035,
+   "cond": "standard part, 3.3 V: max 3.5 mA",
+   "src": "ds",
+   "loc": "p. 1, STANDARD SPECIFICATIONS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The 2.5 V option takes 1.2 mA typical and 2.5 mA at most, the 1.8 V option 0.8 and 1.5 mA.",
+   "used": "the standard 3.3 V part"
+  }
+ ]
+}

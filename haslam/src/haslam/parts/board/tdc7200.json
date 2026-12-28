@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TDC7200",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TDC7200(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tdc7200.pdf",
+   "revision": "SNAS647D",
+   "retrieved": "2026-12-25",
+   "sha256": "0a0accdd4231b23e3da04fdb38bb0ac0da0b9aa22dc1164626edb1406f34bd1f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00135,
+   "cond": "IQA, TDC running: typ 1.35 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 5e-05,
+   "cond": "IQD, TDC off, no communication: typ 50 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00135,
+   "cond": "IQA, TDC running: typ 1.35 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 1.35 mA, waiting with the clock counter running 71 uA, SPI traffic only 87 uA, idle 50 uA; all typical, no maximum is printed.",
+   "used": "the time measurement as nominal and high end, idle as the low end."
+  }
+ ]
+}

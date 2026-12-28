@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS131E06",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS131E06",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads131e04.pdf",
+   "revision": "SBAS561C, June 2012, revised January 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "e0970bc2eeffcc542a76fdb014b8535e7d41a61c341721e3b222ef5df416496d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "AVDD to AVSS",
+   "src": "ds",
+   "loc": "p. 7, "
+  },
+  "supply_A": {
+   "typ": 0.00486,
+   "cond": "computed: 24.3 mW in normal mode at AVDD - AVSS = 5 V, DVDD = 1.8 V, taken as if all of it came from the 5 V supply",
+   "src": "ds",
+   "loc": "p. 11, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "DVDD (0.4 mA at 1.8 V, 1 mA at 3.3 V) is inside the printed power. No maximum is printed at 5 V.",
+   "used": "the printed power over 5 V"
+  }
+ ]
+}

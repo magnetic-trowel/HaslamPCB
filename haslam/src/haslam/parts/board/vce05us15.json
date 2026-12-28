@@ -1,0 +1,127 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VCE05US15",
+ "manufacturer": "XP Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)VCE05US15(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated AC-DC module, 5 W",
+ "family": "XP Power VCE05",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.xppower.com/portals/0/pdfs/SF_VCE05.pdf",
+   "revision": "30 June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5eca1383c8a49a4ea1ee3c47574ac0a1a21e842097eaf37a7152f5523c9bfb71"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 15.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models & ratings"
+  },
+  "iout_max_A": {
+   "max": 0.33,
+   "cond": "rated output current: max 330 mA",
+   "src": "ds",
+   "loc": "p. 1, Models & ratings"
+  },
+  "pout_max_W": {
+   "max": 5.0,
+   "cond": "rated output power",
+   "src": "ds",
+   "loc": "p. 1, Models & ratings"
+  },
+  "vin_ac_min_V": {
+   "min": 85.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "vin_ac_max_V": {
+   "max": 264.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "no_load_W": {
+   "max": 0.3,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "inrush_A": {
+   "max": 40.0,
+   "cond": "cold start, 230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 78.0,
+   "cond": "one figure for the series, model dependent",
+   "src": "ds",
+   "loc": "p. 2, General"
+  },
+  "isolation_kV": {
+   "min": 3.0,
+   "cond": "AC, input to output: min 3000 V",
+   "src": "ds",
+   "loc": "p. 2, General"
+  },
+  "clock_kHz": {
+   "typ": 40.0,
+   "cond": "switching frequency",
+   "src": "ds",
+   "loc": "p. 2, General"
+  },
+  "ambient_max_C": {
+   "max": 70.0,
+   "cond": "operating ambient range from -25 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "ripple_pct": {
+   "max": 1.0,
+   "cond": "peak to peak, 20 MHz bandwidth, of the output voltage",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  }
+ },
+ "package": {
+  "name": "Module 33.02x27.94x19.05mm",
+  "body_mm": [
+   33.02,
+   27.94,
+   19.05
+  ],
+  "pins": {
+   "1": "L",
+   "2": "N",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 5, Mechanical details"
+ },
+ "gaps": [
+  {
+   "key": "ripple_mV",
+   "reason": "The sheet prints the ripple as a share of the output voltage: see ripple_pct."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states the power without load, not a current."
+  },
+  {
+   "key": "cout_max_uF",
+   "reason": "The sheet states no largest capacitive load."
+  }
+ ],
+ "notes": [
+  "The suffix -P is the open-frame version with another body."
+ ]
+}

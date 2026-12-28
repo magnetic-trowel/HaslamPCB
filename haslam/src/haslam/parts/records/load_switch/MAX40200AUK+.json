@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX40200AUK+",
+ "manufacturer": "Analog Devices (Maxim Integrated)",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "MAX40200AUK+: 1.5 to 5.5 V, 1 A ideal diode with enable and reverse blocking, SOT-23-5 (5 SOT23, U5).",
+ "family": "Maxim MAX40200, ideal diode",
+ "variants": [
+  {
+   "mpn": "MAX40200AUK+",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/74e1011c60fe91a8da8545ab8c340ade.pdf?productCode=C2649430",
+   "revision": "19-8728; Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "8a39eeb99bc5667773948b68f2391518a13623d9247ff76764e20aacc0b69964",
+   "note": "copy of the maker's sheet kept by LCSC under C2649430"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (5 SOT23, U5)",
+  "pins": {
+   "1": "VDD",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 13 package information"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "supply voltage range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "any pin",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum continuous current of the SOT-23 package",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 194.0,
+   "max": 350.0,
+   "cond": "forward voltage of the SOT part over 500 mA, VDD 3.3 V, typ at 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 7.0,
+   "max": 18.0,
+   "cond": "enabled, no load",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 2.5,
+   "cond": "disabled, no load",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "min": -2.5,
+   "typ": 0.55,
+   "max": 5.5,
+   "cond": "out of VDD at 0 V, VOUT 5.5 V; the sheet counts the current into VDD, -5.5 to 2.5",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 255.9,
+   "cond": "SOT-23, multi-layer board",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 3.3,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "drop_200mA_mV": {
+   "typ": 46.0,
+   "max": 90.0,
+   "cond": "VDD 3.3 V, 200 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "drop_500mA_mV": {
+   "typ": 97.0,
+   "max": 175.0,
+   "cond": "VDD 3.3 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "drop_1A_mV": {
+   "typ": 197.0,
+   "max": 350.0,
+   "cond": "VDD 3.3 V, 1 A pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "turn_on_threshold_mV": {
+   "typ": 18.0,
+   "max": 40.0,
+   "cond": "VDD - VOUT, 1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 65.0,
+   "cond": "enable time, 33 ohm, 4.7 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 1600.0,
+   "cond": "disable time from 100 mA, 33 ohm, 4.7 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 154.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 81.0,
+   "cond": "SOT-23; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     154.0
+    ],
+    [
+     25.0,
+     194.0
+    ],
+    [
+     85.0,
+     234.0
+    ],
+    [
+     125.0,
+     258.0
+    ]
+   ],
+   "cond": "typical, VDD 3.3 V, 500 mA",
+   "method": "digitized",
+   "loc": "p. 5 toc03d, forward voltage at 500 mA over 500 mA",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.5,
+     374.0
+    ],
+    [
+     3.3,
+     194.0
+    ],
+    [
+     5.5,
+     178.0
+    ]
+   ],
+   "cond": "typical, 500 mA, 25 C",
+   "method": "digitized",
+   "loc": "p. 4 toc03b, p. 5 toc03d and toc03f, forward voltage at 500 mA over 500 mA",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  },
+  "drop_vs_current": {
+   "x": "iout_A",
+   "y": "drop_mV",
+   "points": [
+    [
+     0.0,
+     17.0
+    ],
+    [
+     0.25,
+     53.0
+    ],
+    [
+     0.5,
+     97.0
+    ],
+    [
+     0.75,
+     152.0
+    ],
+    [
+     1.0,
+     208.0
+    ]
+   ],
+   "cond": "typical, VDD 3.3 V, 25 C, SOT-23",
+   "method": "digitized",
+   "loc": "p. 5 toc03d",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The part regulates about 17 mV at small currents, so the drop is not proportional to the current: use drop_vs_current."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the part protects itself by temperature."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The table gives the enable time and no rise time."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet refers to land pattern 90-0174"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMDA05-6",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMDA05-6: six-line 5.0 V, 300 W surge protection array in SO-8, 308 pF at most; stand-off 5 V, clamps at 11 V max at 5 A (8/20 us pulse), 308 pF.",
+ "family": "ProTek SMDA03-6 to SMDA24-6, six-line surge protection arrays with a common anode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/smda_6.pdf",
+   "revision": "05148.R9 5/18",
+   "retrieved": "2026-12-25",
+   "sha256": "95e8ef9a315b06bb420a99a1288787226e49a588c86de9852b4de6168ea3c7b3"
+  }
+ ],
+ "package": {
+  "name": "SO-8 (ProTek)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.6,
+    -1.905,
+    1.145,
+    0.765
+   ],
+   [
+    2,
+    -2.6,
+    -0.635,
+    1.145,
+    0.765
+   ],
+   [
+    3,
+    -2.6,
+    0.635,
+    1.145,
+    0.765
+   ],
+   [
+    4,
+    -2.6,
+    1.905,
+    1.145,
+    0.765
+   ],
+   [
+    5,
+    2.6,
+    1.905,
+    1.145,
+    0.765
+   ],
+   [
+    6,
+    2.6,
+    0.635,
+    1.145,
+    0.765
+   ],
+   [
+    7,
+    2.6,
+    -0.635,
+    1.145,
+    0.765
+   ],
+   [
+    8,
+    2.6,
+    -1.905,
+    1.145,
+    0.765
+   ]
+  ],
+  "loc": "SO-8 outline, \"Pad layout dimensions\": pads 1.02 to 1.27 mm x 0.64 to 0.89 mm, pitch 1.14 to 1.40, 3.94 to 4.17 mm between the rows; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "I/O 3",
+   "4": "I/O 4",
+   "5": "I/O 5",
+   "6": "GND",
+   "7": "GND",
+   "8": "I/O 6"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "6"
+   ],
+   [
+    "avalanche",
+    "2",
+    "6"
+   ],
+   [
+    "avalanche",
+    "3",
+    "6"
+   ],
+   [
+    "avalanche",
+    "4",
+    "6"
+   ],
+   [
+    "avalanche",
+    "5",
+    "6"
+   ],
+   [
+    "avalanche",
+    "8",
+    "6"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "8"
+  ],
+  "reference": "6"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 20.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 308.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 300.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 9.8,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 11.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     9.8
+    ],
+    [
+     5.0,
+     11.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No current rating beside the pulse power; the features name the 12 A level of IEC 61000-4-5."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

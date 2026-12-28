@@ -1,0 +1,509 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF2012-121YA",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for USB 2.0 and display lines (SRF2012A), turns 1:1, 120 ohm at 100 MHz, 300 mohm each winding, 0.4 A, 250 V between windings.",
+ "family": "Bourns SRF2012A, wire-wound chip, ferrite, for USB 2.0 and display lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srf2012a.pdf",
+   "revision": "REV. 08/20",
+   "retrieved": "2026-12-25",
+   "sha256": "dbc0532d00bbbe31affbad11814315a9642a1a4b804eac60990ca6c7a9d9c1b2"
+  }
+ ],
+ "package": {
+  "name": "0805 (2 x 1.2 mm, SRF2012A)",
+  "body_mm": [
+   2.0,
+   1.2,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.925,
+    -0.425,
+    0.75,
+    0.4
+   ],
+   [
+    "2",
+    0.925,
+    -0.425,
+    0.75,
+    0.4
+   ],
+   [
+    "3",
+    0.925,
+    0.425,
+    0.75,
+    0.4
+   ],
+   [
+    "4",
+    -0.925,
+    0.425,
+    0.75,
+    0.4
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 2.0 +-0.2 x 1.2 +-0.2 mm, height 1.2 +-0.2 mm (body_mm holds the maximum); land pattern with pin numbers: 2.6 mm over all, 1.1 mm between the columns, 1.25 mm over the rows, 0.45 mm between them"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 300.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012-121YA"
+  },
+  "rated_current_A": {
+   "max": 0.4,
+   "cond": "20 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012-121YA"
+  },
+  "rated_V": {
+   "max": 100.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vdc, 3 s, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 120.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012-121YA"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -25.0,
+   "max": 25.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012-121YA"
+  },
+  "ambient_temperature_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.99125,
+     1.333
+    ],
+    [
+     1.2971,
+     1.756
+    ],
+    [
+     1.3873,
+     1.881
+    ],
+    [
+     1.7927,
+     2.438
+    ],
+    [
+     1.9178,
+     2.611
+    ],
+    [
+     2.198,
+     2.992
+    ],
+    [
+     2.5191,
+     3.429
+    ],
+    [
+     2.7339,
+     3.721
+    ],
+    [
+     3.261,
+     4.433
+    ],
+    [
+     3.6321,
+     4.93
+    ],
+    [
+     4.1559,
+     5.629
+    ],
+    [
+     5.0867,
+     6.869
+    ],
+    [
+     5.1571,
+     6.96
+    ],
+    [
+     6.4252,
+     8.608
+    ],
+    [
+     7.3716,
+     9.83
+    ],
+    [
+     7.7882,
+     10.37
+    ],
+    [
+     9.4406,
+     12.47
+    ],
+    [
+     11.134,
+     14.57
+    ],
+    [
+     12.429,
+     16.17
+    ],
+    [
+     15.488,
+     19.89
+    ],
+    [
+     15.703,
+     20.15
+    ],
+    [
+     20.604,
+     25.87
+    ],
+    [
+     21.169,
+     26.52
+    ],
+    [
+     26.649,
+     32.72
+    ],
+    [
+     30.102,
+     36.57
+    ],
+    [
+     35.465,
+     42.87
+    ],
+    [
+     43.848,
+     52.51
+    ],
+    [
+     44.428,
+     53.17
+    ],
+    [
+     55.209,
+     65.11
+    ],
+    [
+     59.949,
+     70.27
+    ],
+    [
+     66.94,
+     77.62
+    ],
+    [
+     73.735,
+     84.63
+    ],
+    [
+     83.493,
+     94.57
+    ],
+    [
+     96.89,
+     107.3
+    ],
+    [
+     98.21,
+     108.5
+    ],
+    [
+     137.64,
+     142.7
+    ],
+    [
+     153.31,
+     155.3
+    ],
+    [
+     164.16,
+     162.6
+    ],
+    [
+     196.11,
+     183.2
+    ],
+    [
+     203.35,
+     186.8
+    ],
+    [
+     284.7,
+     218.7
+    ],
+    [
+     390.91,
+     254.4
+    ],
+    [
+     423.42,
+     264.4
+    ],
+    [
+     630.5,
+     321.9
+    ],
+    [
+     683.0,
+     335.1
+    ],
+    [
+     1013.1,
+     416.4
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF2012-121YA",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 6.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     0.98367,
+     0.4158
+    ],
+    [
+     2.2804,
+     0.41
+    ],
+    [
+     3.5604,
+     0.4454
+    ],
+    [
+     5.9319,
+     0.5158
+    ],
+    [
+     8.105,
+     0.6079
+    ],
+    [
+     9.5104,
+     0.6656
+    ],
+    [
+     11.161,
+     0.7317
+    ],
+    [
+     13.699,
+     0.833
+    ],
+    [
+     15.717,
+     0.9099
+    ],
+    [
+     18.44,
+     1.019
+    ],
+    [
+     21.636,
+     1.142
+    ],
+    [
+     24.708,
+     1.271
+    ],
+    [
+     29.757,
+     1.475
+    ],
+    [
+     36.502,
+     1.788
+    ],
+    [
+     40.154,
+     1.955
+    ],
+    [
+     50.044,
+     2.361
+    ],
+    [
+     58.215,
+     2.69
+    ],
+    [
+     72.369,
+     3.251
+    ],
+    [
+     83.97,
+     3.702
+    ],
+    [
+     91.063,
+     3.973
+    ],
+    [
+     116.12,
+     4.925
+    ],
+    [
+     154.16,
+     6.338
+    ],
+    [
+     202.11,
+     8.092
+    ],
+    [
+     210.51,
+     8.4
+    ],
+    [
+     258.09,
+     10.12
+    ],
+    [
+     312.16,
+     12.04
+    ],
+    [
+     329.89,
+     12.7
+    ],
+    [
+     394.8,
+     15.07
+    ],
+    [
+     479.04,
+     18.14
+    ],
+    [
+     527.68,
+     19.89
+    ],
+    [
+     641.46,
+     24.35
+    ],
+    [
+     675.74,
+     25.7
+    ],
+    [
+     800.32,
+     30.63
+    ],
+    [
+     1022.7,
+     41.84
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF2012-121YA, normal mode",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 6.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "The land pattern numbers the pads as the view of the part from below does (1 at the top left), which cannot both be the view from above.",
+   "used": "The numbers of the land pattern. The other reading only exchanges the two equal windings."
+  }
+ ],
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption.",
+  "The sheet names the series SRF2012A and prints the order codes as SRF2012-201YA; SRF2012A-201YA is a part of the series SRF2012AA, qualified to AEC-Q200."
+ ]
+}

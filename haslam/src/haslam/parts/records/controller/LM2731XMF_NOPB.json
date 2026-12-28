@@ -1,0 +1,308 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2731XMF/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2731XMF: 2.7-14 V input, up to 20 V output non-synchronous (external Schottky) step-up (boost) converter with an integrated 0.26 ohm, 22 V switch, 1.6 MHz fixed-frequency peak current mode, 1.23 V reference, internal compensation, SOT-23-5 (DBV0005A).",
+ "family": "LM2731X (1.6 MHz) and LM2731Y (600 kHz)",
+ "variants": [
+  {
+   "mpn": "LM2731XMF/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2731YMF/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2731.pdf",
+   "revision": "SNVS217G - MAY 2004 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "ff9a7a31b10ac731c210654fef25d6987703e3644f0189c62b8e8389c6415ff4"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM883",
+   "revision": "SNVM883 \"LM2731X PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "985e0fd12a18b8baa01ec8dc42a33a4b28a53cc17656ab4f9580f42a823f8706",
+   "note": "LM2731X_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 14.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 14.5,
+   "cond": "input supply",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.4,
+   "max": 22.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "switch_rating_V": {
+   "min": 3.0,
+   "max": 20.0,
+   "cond": "recommended SW voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.4,
+   "typ": 2.0,
+   "cond": "min over temperature; 1.8 A min at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (switch)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 260.0,
+   "max": 400.0,
+   "cond": "100 mA, VIN 5 V, 25 C; 500 mohm max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_vin3v3_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "100 mA, VIN 3.3 V, 25 C; 550 mohm max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "SHDN, device on",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "SHDN, device off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.205,
+   "typ": 1.23,
+   "max": 1.255,
+   "cond": "VIN 3 V, limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 60.0,
+   "max": 500.0,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "not switching, max over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.024,
+   "max": 1.0,
+   "cond": "SHDN 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 209.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 122.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 38.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 12.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 37.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1600.0,
+   "max": 1850.0,
+   "cond": "X version; limits over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 78.0,
+   "typ": 86.0,
+   "cond": "X version; min over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_switching_mA": {
+   "typ": 2.0,
+   "cond": "X version, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 260.0,
+   "cond": "power switch",
+   "src": "model",
+   "loc": "LM2731X_TRANS.LIB: S_VSWITCH_1 VSWITCH (RON=260m",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 1600.0,
+   "cond": "period 625 ns",
+   "src": "model",
+   "loc": "LM2731X_TRANS.LIB: VCH Clk_Clk Gnd PULSE 0 5 0 .001U .001U 3.125E-9 6.25E-7",
+   "method": "computed"
+  },
+  "model_duty_max_pct": {
+   "typ": 86.0,
+   "cond": "537.5 ns of 625 ns",
+   "src": "model",
+   "loc": "LM2731X_TRANS.LIB: VMAX_DUTY MAXDUTY 0 PULSE 5 0 0 .001U .001U 537.5E-9 625E-9",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version: X 1.6 MHz (1 to 1.85), Y 600 kHz (400 to 800); no setting pin",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1600 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 365 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R1/R2), R2 13.3 kohm (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 2",
+   "check": "V_OUT 12 V with R2 13.3 kohm: R1 = 116.5 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM883",
+   "kind": "spice",
+   "note": "LM2731X PSpice transient model, LM2731X_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no output range as one row in the sheet: the switch rating sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DBV0005A land pattern"
+ }
+}

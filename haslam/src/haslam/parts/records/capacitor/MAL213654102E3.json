@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAL213654102E3",
+ "manufacturer": "Vishay BCcomponents",
+ "class": "capacitor",
+ "technology": "aluminium electrolytic",
+ "status": "research record",
+ "summary": "Vishay 136 RVI aluminium electrolytic, radial leads, very low impedance, 1000 uF +-20 % 10 V, radial can 10 x 20 mm, 5 mm pitch, 62 mohm impedance at 100 kHz, 1 A ripple at 100kHz, 105 °C, 3000 h",
+ "family": "Vishay 136 RVI aluminium electrolytic, radial leads, very low impedance",
+ "variants": [
+  "MAL213664102E3 (cut leads)",
+  "MAL213634102E3 (taped)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fa9a28446bf419aa49ee2502ebe9cb46.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "6eddc03c51a1131df705e87651cb415c62a08541daf0a28ee62862131b2b58c6",
+   "revision": "Vishay 136 RVI series data sheet, 16-Mar-2021"
+  }
+ ],
+ "package": {
+  "name": "radial can 10 x 20 mm, 5 mm pitch",
+  "body_mm": [
+   10.0,
+   10.0,
+   22.0
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-)"
+  },
+  "src": "sheet",
+  "loc": "p. 3 Table 1 and p. 4 Table 2, row MAL213654102E3; diameter nominal, +0.5 mm at most; body height: the maximum, length +2 mm; pin numbers are those of this record"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "100 Hz, 20 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 4 Table 2, row MAL213654102E3",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "100 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 6 \"Additional electrical data\" and p. 1"
+  },
+  "rated_V": {
+   "max": 10.0,
+   "cond": "rated voltage",
+   "src": "sheet",
+   "loc": "p. 4 Table 2, row MAL213654102E3"
+  },
+  "surge_V": {
+   "max": 11.5,
+   "cond": "1.15 x rated voltage",
+   "src": "sheet",
+   "loc": "p. 6 \"Additional electrical data\" and p. 1",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 6 \"Additional electrical data\" and p. 1"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 6 \"Additional electrical data\" and p. 1"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.19,
+   "cond": "100 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 4 Table 2, row MAL213654102E3"
+  },
+  "impedance_100kHz_mohm": {
+   "max": 62.0,
+   "cond": "100 kHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 4 Table 2, row MAL213654102E3",
+   "same_as": "MAL213650331E3"
+  },
+  "impedance_100kHz_m10C_mohm": {
+   "max": 130.0,
+   "cond": "100 kHz, -10 °C",
+   "src": "sheet",
+   "loc": "p. 4 Table 2, row MAL213654102E3",
+   "same_as": "MAL213650331E3"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 1.0,
+   "cond": "100 kHz, 105 °C, rms",
+   "src": "sheet",
+   "loc": "p. 4 Table 2, row MAL213654102E3",
+   "same_as": "MAL213650331E3"
+  },
+  "esl_nH": {
+   "typ": 16.0,
+   "cond": "20 °C, for this can diameter",
+   "src": "sheet",
+   "loc": "p. 6 \"Additional electrical data\""
+  },
+  "leakage_current_uA": {
+   "max": 100.0,
+   "cond": "after 2 minutes at the rated voltage, 20 °C",
+   "src": "sheet",
+   "loc": "p. 4 Table 2, row MAL213654102E3"
+  },
+  "endurance_s": {
+   "min": 10800000.0,
+   "cond": "3000 h, rated voltage at 105 °C",
+   "src": "sheet",
+   "loc": "p. 9 Table 3"
+  },
+  "ripple_factor_100Hz_fraction": {
+   "typ": 0.7,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 10 Table 4"
+  },
+  "ripple_factor_300Hz_fraction": {
+   "typ": 0.8,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 10 Table 4"
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.88,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 10 Table 4"
+  },
+  "ripple_factor_3kHz_fraction": {
+   "typ": 0.92,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 10 Table 4"
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.96,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 10 Table 4"
+  },
+  "ripple_factor_30kHz_fraction": {
+   "typ": 0.99,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 10 Table 4"
+  },
+  "ripple_factor_100kHz_fraction": {
+   "typ": 1.0,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 10 Table 4"
+  },
+  "lead_pitch_mm": {
+   "typ": 5.0,
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "straight leads",
+   "src": "sheet",
+   "loc": "p. 3 Table 1"
+  },
+  "body_height_mm": {
+   "typ": 20.0,
+   "max": 22.0,
+   "cond": "length without the leads",
+   "src": "sheet",
+   "loc": "p. 3 Table 1 and p. 4 Table 2, row MAL213654102E3"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     10.13,
+     15680.0
+    ],
+    [
+     13.5,
+     11640.0
+    ],
+    [
+     17.99,
+     8671.0
+    ],
+    [
+     23.97,
+     6478.0
+    ],
+    [
+     31.94,
+     4858.0
+    ],
+    [
+     42.55,
+     3649.0
+    ],
+    [
+     56.7,
+     2749.0
+    ],
+    [
+     75.55,
+     2079.0
+    ],
+    [
+     100.7,
+     1572.0
+    ],
+    [
+     134.1,
+     1196.0
+    ],
+    [
+     178.7,
+     911.8
+    ],
+    [
+     238.2,
+     695.3
+    ],
+    [
+     317.3,
+     533.6
+    ],
+    [
+     422.8,
+     410.9
+    ],
+    [
+     563.4,
+     316.5
+    ],
+    [
+     750.8,
+     245.1
+    ],
+    [
+     1000.0,
+     191.1
+    ],
+    [
+     1333.0,
+     149.0
+    ],
+    [
+     1776.0,
+     116.0
+    ],
+    [
+     2367.0,
+     94.1
+    ],
+    [
+     3153.0,
+     80.29
+    ],
+    [
+     4202.0,
+     70.74
+    ],
+    [
+     5599.0,
+     63.85
+    ],
+    [
+     7460.0,
+     59.53
+    ],
+    [
+     9940.0,
+     56.34
+    ],
+    [
+     13240.0,
+     54.29
+    ],
+    [
+     17650.0,
+     52.91
+    ],
+    [
+     23520.0,
+     51.86
+    ],
+    [
+     31330.0,
+     50.96
+    ],
+    [
+     41750.0,
+     50.16
+    ],
+    [
+     55630.0,
+     49.5
+    ],
+    [
+     74130.0,
+     49.05
+    ],
+    [
+     98770.0,
+     48.96
+    ]
+   ],
+   "cond": "20 °C, typical",
+   "src": "sheet",
+   "loc": "p. 8 Fig. 10",
+   "method": "digitized",
+   "uncertainty": "+-3 % (half the drawn line)"
+  }
+ },
+ "notes": [
+  "Useful life at 105 °C with the rated ripple current: 6000 h (p. 9 Table 3).",
+  "Generated by partgen_bulkcap.py."
+ ]
+}

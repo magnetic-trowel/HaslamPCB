@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NS4168",
+ "manufacturer": "Nsiway",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NS4168",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d3e8c6e77860e1345ae29923805289c4.pdf",
+   "revision": "Apr.2023 V1.2 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "2f8e302b0f69ccad330f8e467b173e6a1eb2ae04f3eeb6640bf3c7afd3c808d4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.013,
+   "cond": "quiescent, VDD = 5 V, no signal, no load (typical only)",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "typ": 0.625,
+   "cond": "2.5 W into 4 ohm (5 V) / (efficiency 80 % x 5 V)",
+   "src": "ds",
+   "loc": "p. 4, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. ",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

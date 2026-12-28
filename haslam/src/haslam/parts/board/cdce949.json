@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCE949",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCEL?949",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdce949.pdf",
+   "revision": "SCAS844H, August 2007, revised July 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "dc76cc5652ebac4e241022824ef32419fb713fabdd17eb4ff8d8bff516057424"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.038,
+   "cond": "IDD, all PLLs on, outputs off, fCLK = 27 MHz: typ 38 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.042,
+   "cond": "computed: IDD 38 mA + IDD(OUT) 4 mA (VDDOUT = 3.3 V, all outputs on at 27 MHz, no load)",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core at 1.8 V 38 mA typ with all PLLs on; the outputs add 4 mA (3.3 V, all on, 27 MHz, no load) from their own supply, and more with load and frequency. No maximum is printed.",
+   "used": "the core as nominal, core and outputs together as the high end."
+  }
+ ]
+}

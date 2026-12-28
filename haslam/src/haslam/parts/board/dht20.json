@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DHT20",
+ "manufacturer": "Aosong",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DHT20",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2a239496ed5f6a2860f3bda6ebe0f907.pdf?productCode=C3012627",
+   "revision": "V1.0, May 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "cb3b2842582f8eb8de116f9f020e7b17fb00513ab975b0e317b07551a92a812f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00098,
+   "cond": "IDD, measuring: typ 980 uA",
+   "src": "ds",
+   "loc": "p. 3, table 3"
+  },
+  "supply_max_A": {
+   "typ": 0.00098,
+   "cond": "IDD, measuring: typ 980 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 3, table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 980 uA, asleep 250 nA; both typical. Chinese edition of the sheet.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV2603",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV2603",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv2603.pdf",
+   "revision": "SLOS754C, June 2012, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "6976bc4f5b9ed36a429743e402b473e1adb8ae98245e23d3becfbe8790afcf8c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.2,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 12, 9.2.2.2 Power Supply Selection"
+  },
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "quiescent, ERM mode, 50 % duty input, no load, 3.6 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.059,
+   "cond": "driving an ERM of 17 ohm at 80 % duty, average battery current",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "LRA of 25 ohm at 100 %: 55 mA average. No-load maximum 2.5 mA. These include the actuator current.",
+   "used": "idle as nominal, the ERM example as the high end"
+  }
+ ]
+}

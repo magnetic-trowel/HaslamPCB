@@ -1,0 +1,106 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HC125",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74HC125(?![0-9])",
+ "summary": "SN74HC125: quad buffer, 3-state, enable low.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc125.pdf",
+   "revision": "SCLS104F - AUGUST 1984 - REVISED APRIL 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "30f35969b010c99a68cd01d25ff6e18ace5aec4e01347bdbc85c2194f5996e85"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci, VCC = 2 to 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 45.0,
+   "cond": "Cpd, no load, VCC = 2 to 6 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "typ": 4.3,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.17,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 8.0,
+   "max": 12.0,
+   "cond": "tt at VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "propagation_delay_ns": {
+   "typ": 14.0,
+   "max": 24.0,
+   "cond": "tpd, input to output, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 63.0,
+   "max": 151.7,
+   "cond": "junction to ambient, by package: D 133.6, DB 108.0, N 63.0, NS 122.6, PW 151.7",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

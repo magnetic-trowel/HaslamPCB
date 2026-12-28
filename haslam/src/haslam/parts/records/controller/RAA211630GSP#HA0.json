@@ -1,0 +1,421 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA211630GSP#HA0",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA211630GSP#HA0: 4.5 to 60 V input, 3 A synchronous buck, 155/55 mohm switches, 200 to 800 kHz set by a resistor or 400 kHz without, peak current-mode control with internal compensation, light-load skip mode, external bias input, adjustable soft start, power good, HTSSOP-16.",
+ "family": "RAA211630",
+ "variants": [
+  {
+   "mpn": "RAA211630GSP#HA0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa211630-datasheet",
+   "revision": "Rev.1.01",
+   "retrieved": "2026-12-25",
+   "sha256": "f0f65ccee4aced64def45ab3323c708a676ebff4488b6ef5dc94a9941aee1dfa",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 with exposed pad (HTSSOP)",
+  "body_mm": [
+   5.0,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.825,
+    -2.275,
+    1.45,
+    0.35
+   ],
+   [
+    2,
+    -2.825,
+    -1.625,
+    1.45,
+    0.35
+   ],
+   [
+    3,
+    -2.825,
+    -0.975,
+    1.45,
+    0.35
+   ],
+   [
+    4,
+    -2.825,
+    -0.325,
+    1.45,
+    0.35
+   ],
+   [
+    5,
+    -2.825,
+    0.325,
+    1.45,
+    0.35
+   ],
+   [
+    6,
+    -2.825,
+    0.975,
+    1.45,
+    0.35
+   ],
+   [
+    7,
+    -2.825,
+    1.625,
+    1.45,
+    0.35
+   ],
+   [
+    8,
+    -2.825,
+    2.275,
+    1.45,
+    0.35
+   ],
+   [
+    9,
+    2.825,
+    2.275,
+    1.45,
+    0.35
+   ],
+   [
+    10,
+    2.825,
+    1.625,
+    1.45,
+    0.35
+   ],
+   [
+    11,
+    2.825,
+    0.975,
+    1.45,
+    0.35
+   ],
+   [
+    12,
+    2.825,
+    0.325,
+    1.45,
+    0.35
+   ],
+   [
+    13,
+    2.825,
+    -0.325,
+    1.45,
+    0.35
+   ],
+   [
+    14,
+    2.825,
+    -0.975,
+    1.45,
+    0.35
+   ],
+   [
+    15,
+    2.825,
+    -1.625,
+    1.45,
+    0.35
+   ],
+   [
+    16,
+    2.825,
+    -2.275,
+    1.45,
+    0.35
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "loc": "p. 24: nominal body, greatest height; \"Typical Recommended Land Pattern\": pads 1.45 x 0.35, rows 5.65 apart, 0.65 pitch, pad 2.70 square. Pins from p. 3",
+  "pins": {
+   "1": "PGND",
+   "2": "PGND",
+   "3": "PGND",
+   "4": "VIN",
+   "5": "EN",
+   "6": "VCC",
+   "7": "FS",
+   "8": "PG",
+   "9": "AGND",
+   "10": "FB",
+   "11": "SS",
+   "12": "EBIAS",
+   "13": "BST",
+   "14": "SW",
+   "15": "SW",
+   "16": "SW",
+   "EP": "AGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.0,
+   "cond": "20.1 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "up to 90 % of VIN",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "max": 200.0,
+   "cond": "EBIAS 3.3 V, not switching",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.325,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_rising_V": {
+   "min": 1.125,
+   "typ": 1.3,
+   "max": 1.375,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 155.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "cond": "SS at VCC",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_uA": {
+   "min": 3.75,
+   "typ": 5.3,
+   "max": 6.5,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 360.0,
+   "typ": 400.0,
+   "max": 440.0,
+   "cond": "FS at VCC",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 800.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "typ": 96.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "max": 220.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 8",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 3.0,
+   "typ": 3.6,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_short_kHz": {
+   "typ": 50.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "hiccup_off_ms": {
+   "typ": 23.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "cond": "SW, 15 ns",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 2.0,
+   "cond": "SW, 15 ns, above the input",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by R_FS from FS to AGND: 590 kohm 200 kHz, 261 kohm 400 kHz, 121 kohm 800 kHz; FS at VCC: 400 kHz",
+   "src": "ds",
+   "loc": "p. 16 table 1",
+   "check": "the table also gives 374, 205, 165 and 140 kohm for 300, 500, 600 and 700 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), the values of the table on p. 5: 3.3 V",
+   "src": "ds",
+   "loc": "p. 18",
+   "check": "computed: R1 61.9 kohm, R2 20 kohm: 3.276 V"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/I_SS, C_SS from SS to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "computed: 5.3 uA, 10 nF: 1.51 ms"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

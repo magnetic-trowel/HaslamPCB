@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS8320",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS8320",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads8320.pdf",
+   "revision": "SBAS108E, May 2000, revised December 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "588987b04752dc81519defb681b68c8fa7a834a85b5fa0f917566d627989673d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.25,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0009,
+   "cond": "VCC = 5 V, 100 kHz sampling",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0017,
+   "cond": "VCC = 5 V, 100 kHz sampling, maximum",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

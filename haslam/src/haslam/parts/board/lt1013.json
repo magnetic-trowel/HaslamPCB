@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1013",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LT1013",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lt1013.pdf",
+   "revision": "SLOS018I, May 1988, revised July 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "5ebd6ee8542e938d25753c68c50bfd54c691fd9ffd8b0af44792ab750ad4c4a1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5,
+   "max": 30,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "quiescent current per amplifier 350 uA typ x 2, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0011,
+   "cond": "quiescent current per amplifier 550 uA max x 2, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, ",
+   "method": "computed"
+  }
+ }
+}

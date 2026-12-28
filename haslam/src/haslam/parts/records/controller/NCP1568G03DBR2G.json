@@ -1,0 +1,435 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1568G03DBR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1568G03DBR2G: active-clamp flyback controller for an external MOSFET or GaN transistor, zero-voltage switching by a clock that follows the switch node, discontinuous conduction with foldback at light load, 5 V output for the driver of the clamp switch, 700 V start-up source, brown-out detection, timing for GaN switches, reference time 221 ns, TSSOP-16 less pins 2, 3, 14 and 15.",
+ "family": "NCP1568",
+ "variants": [
+  {
+   "mpn": "NCP1568S02DBR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1568G03DBR2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP1568G04DBR2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1568-d.pdf",
+   "revision": "Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "de5db3db53c2de17ef52f9cc2caaf29dca5bff6d51cabdf00fb574e1efba6283"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 less pins 2, 3, 14 and 15",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.97,
+    -2.275,
+    1.78,
+    0.42
+   ],
+   [
+    4,
+    -2.97,
+    -0.325,
+    1.78,
+    0.42
+   ],
+   [
+    5,
+    -2.97,
+    0.325,
+    1.78,
+    0.42
+   ],
+   [
+    6,
+    -2.97,
+    0.975,
+    1.78,
+    0.42
+   ],
+   [
+    7,
+    -2.97,
+    1.625,
+    1.78,
+    0.42
+   ],
+   [
+    8,
+    -2.97,
+    2.275,
+    1.78,
+    0.42
+   ],
+   [
+    9,
+    2.97,
+    2.275,
+    1.78,
+    0.42
+   ],
+   [
+    10,
+    2.97,
+    1.625,
+    1.78,
+    0.42
+   ],
+   [
+    11,
+    2.97,
+    0.975,
+    1.78,
+    0.42
+   ],
+   [
+    12,
+    2.97,
+    0.325,
+    1.78,
+    0.42
+   ],
+   [
+    13,
+    2.97,
+    -0.325,
+    1.78,
+    0.42
+   ],
+   [
+    16,
+    2.97,
+    -2.275,
+    1.78,
+    0.42
+   ]
+  ],
+  "pins": {
+   "1": "HV",
+   "4": "FLT",
+   "5": "RT",
+   "6": "DTH",
+   "7": "FB",
+   "8": "CS",
+   "9": "GND",
+   "10": "LDRV",
+   "11": "VCC",
+   "12": "ADRV",
+   "13": "ATH",
+   "16": "SW"
+  },
+  "src": "ds",
+  "loc": "p. 40 mounting footprint, case 948BW, numbers in the drawing, pins p. 3"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.0,
+   "typ": 16.0,
+   "max": 27.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 430.0,
+   "typ": 532.0,
+   "max": 650.0,
+   "cond": "lowest in active clamp, 20 kohm at RT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature; VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "1 oz copper, 0.231 square inch",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "pin HV",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 14.5,
+   "typ": 15.2,
+   "max": 15.9,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.5,
+   "typ": 9.0,
+   "max": 9.9,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 5.5,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 2.5,
+   "typ": 3.67,
+   "max": 4.4,
+   "cond": "VCC 0.5 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_mA": {
+   "min": 2.25,
+   "typ": 4.0,
+   "max": 6.17,
+   "cond": "500 kHz, 100 pF on both outputs",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 180.0,
+   "typ": 260.0,
+   "max": 350.0,
+   "cond": "skip mode",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 109.0,
+   "typ": 113.0,
+   "max": 118.0,
+   "cond": "pin HV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 92.0,
+   "typ": 98.0,
+   "max": 104.0,
+   "cond": "pin HV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 6.0,
+   "typ": 7.5,
+   "max": 9.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 26.6,
+   "typ": 27.8,
+   "max": 29.2,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 78.0,
+   "typ": 100.0,
+   "max": 121.0,
+   "cond": "lowest in active clamp, 100 kohm at RT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 53.0,
+   "typ": 75.0,
+   "max": 96.0,
+   "cond": "100 kohm at RT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_light_load_min_kHz": {
+   "min": 20.5,
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 740.0,
+   "typ": 785.0,
+   "max": 825.0,
+   "cond": "discontinuous mode",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1120.0,
+   "typ": 1190.0,
+   "max": 1260.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 38.0,
+   "max": 78.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "min": 2.0,
+   "typ": 10.7,
+   "max": 20.0,
+   "cond": "LDRV, 1.5 nF",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "min": 1.0,
+   "typ": 6.5,
+   "max": 15.0,
+   "cond": "LDRV, 1.5 nF",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.847,
+   "cond": "LDRV, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 1.55,
+   "cond": "LDRV, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 10.5,
+   "typ": 11.75,
+   "max": 12.6,
+   "cond": "LDRV clamp, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 121.0,
+   "max": 141.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "dead_time_max_ns": {
+   "min": 229.0,
+   "typ": 276.0,
+   "max": 320.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "zvs_reference_time_ns": {
+   "min": 188.0,
+   "typ": 221.0,
+   "max": 300.0,
+   "cond": "VCC 12 V, HV 120 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "A resistor from RT to ground sets the lowest clock of the active-clamp mode: 100 kohm 100 kHz, 20 kohm 532 kHz. The control raises the clock up to 4.2 times that",
+   "src": "ds",
+   "loc": "p. 7 oscillator",
+   "method": "text",
+   "check": "computed from the table: R*f is 10 and 10.6 GHz*ohm",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.785 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.57 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names 100 kHz to 1 MHz for the programmed clock; the table gives the two points."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the current while switching (supply_mA) and in skip mode (standby_uA)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the threshold falls with the clock in active-clamp mode, 785 mV up to 166 kHz and 590 mV from 300 kHz with 100 kohm at RT (p. 9)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

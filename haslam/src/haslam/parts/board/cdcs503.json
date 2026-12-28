@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCS503",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCS503(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdcs503.pdf",
+   "revision": "SCAS872, March 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "a5121b5c953251c41fd79d6510a6a80c9c1afba41193a084083517cbbe681339"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "cond": "IDD, 70 MHz out, spread spectrum 2 percent: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 3, device characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.019,
+   "cond": "IDD, 20 MHz out, no spreading: typ 19 mA",
+   "src": "ds",
+   "loc": "p. 3, device characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Without spreading 19 mA at 20 MHz out, with 2 percent spreading 22 mA at 70 MHz; both typical, no maximum printed.",
+   "used": "70 MHz as nominal, 20 MHz as the low end; no busier state is printed."
+  }
+ ]
+}

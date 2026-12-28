@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSR 1-4850WI",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TSR 1-4850WI: 9 to 72 V input, fixed 5 V output, 1 A buck module, 150 to 250 kHz, metal case, pin-compatible with a 7805 regulator, SIP-3 with two case pins.",
+ "family": "TSR 1WI: 3.3 to 24 V",
+ "variants": [
+  {
+   "mpn": "TSR 1-4850WI",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/d550/A700000006584347.pdf",
+   "revision": "October 2, 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "41219141fdbc2177231197f1255e5a512e9076d9f5673c31177bcd13ceabcdd1",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SIP-3 module, 2.54 mm pitch, two case pins",
+  "body_mm": [
+   12.1,
+   8.6,
+   17.5
+  ],
+  "loc": "p. 3: nominal, 0.5 mm of tolerance; pins 4 and 5 at the ends hold the case",
+  "pins": {
+   "1": "+VIN",
+   "2": "GND",
+   "3": "+VOUT",
+   "4": "CASE",
+   "5": "CASE"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 72.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 12000.0,
+   "cond": "no load, TA 25 C, 48 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_kHz": {
+   "min": 150.0,
+   "max": 250.0,
+   "cond": "TA 25 C, 48 V, full load",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "start_up_ms": {
+   "typ": 25.0,
+   "cond": "TA 25 C, 48 V, full load",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "efficiency_pct": {
+   "typ": 87.0,
+   "cond": "24 V in",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "ripple_mV": {
+   "typ": 50.0,
+   "cond": "10 uF X7R at the output, 20 MHz",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "TA 25 C, 48 V, full load",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "temperature of the regulator inside",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.0,
+   "cond": "named thermal impedance",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 150 to 250 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "internal, for the 5 V model.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5 V fixed inside",
+   "src": "ds",
+   "loc": "p. 1",
+   "check": "2 % accuracy (p. 2)."
+  }
+ },
+ "notes": [
+  "1 A rated output current (p. 1). At most 1580 uF of load capacitance (p. 2). The net of the case pins is not given."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed inside and the sheet gives no reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet limits the case, not the junction: see case_max_C."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet gives 180 % of the rated current as typical (p. 2), no figure in amperes."
+  },
+  {
+   "key": "tj_abs_max_C",
+   "reason": "The sheet limits the case, not the junction: see case_max_C."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The sheet gives only the input range."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

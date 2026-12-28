@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AVC20T245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AVC20T245(?![0-9])",
+ "summary": "SN74AVC20T245: 20-bit bus transceiver and level shifter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74avc20t245.pdf",
+   "revision": "SCES566F - MAY 2004 - REVISED APRIL 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "b1ded4d7730d76b07c656aa9f0652fb0cdcff7868b8ec46db170ea2ef5f01022"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 65.0,
+   "cond": "ICCA + ICCB, VI = VCCI or GND, IO = 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "input capacitance, control inputs, 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 42.0,
+   "max": 64.0,
+   "cond": "junction to ambient, by package: DGG 64, DGV 48, ZQL 42",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

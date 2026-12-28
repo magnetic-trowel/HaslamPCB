@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS25BR100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS25BR10[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds25br100.pdf",
+   "revision": "SNLS217F, March 2007, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "4d577eebf1fdf04b8907a07273818851e361adfc0ee6e91181cddbcb3fcff5c6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.035,
+   "max": 0.043,
+   "cond": "ICC, EQ = 0, PE = 0: typ 35 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.043,
+   "cond": "ICC, EQ = 0, PE = 0: max 43 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without equalizer and pre-emphasis 35 mA typ, 43 mA max; the current with both on is not printed.",
+   "used": "the printed values."
+  }
+ ]
+}

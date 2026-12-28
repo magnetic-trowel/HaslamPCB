@@ -1,0 +1,632 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PSMN014-40HLDX",
+ "manufacturer": "Nexperia",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "40 V dual N-channel MOSFET in LFPAK56D; 11.4 / 13.6 mohm typ/max at VGS 10 V, Qg 13 nC at 10 V, VGS max 20 V, 42 A continuous.",
+ "family": "Nexperia PSMN series NextPower trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/21e92690712d6a4e4029613da7ac6991.pdf?productCode=C7508947",
+   "revision": "26 September 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "b68b158be414dfde26f9290c1a12517ce770131a06f5de858d9a08a1a4d1fb6e"
+  }
+ ],
+ "package": {
+  "name": "LFPAK56D (SOT1205, dual LFPAK, Nexperia)",
+  "body_mm": [
+   5.125,
+   4.575,
+   1.05
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "G1",
+   "3": "S2",
+   "4": "G2",
+   "5": "D2",
+   "6": "D2",
+   "7": "D1",
+   "8": "D1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    3.275,
+    0.7,
+    1.15
+   ],
+   [
+    2,
+    -0.635,
+    3.275,
+    0.7,
+    1.15
+   ],
+   [
+    3,
+    0.635,
+    3.275,
+    0.7,
+    1.15
+   ],
+   [
+    4,
+    1.905,
+    3.275,
+    0.7,
+    1.15
+   ],
+   [
+    5,
+    1.905,
+    -2.6,
+    0.7,
+    1.2
+   ],
+   [
+    6,
+    0.635,
+    -2.6,
+    0.7,
+    1.2
+   ],
+   [
+    7,
+    -0.635,
+    -2.6,
+    0.7,
+    1.2
+   ],
+   [
+    8,
+    -1.905,
+    -2.6,
+    0.7,
+    1.2
+   ],
+   [
+    6,
+    1.27,
+    0.05,
+    1.97,
+    4.1
+   ],
+   [
+    7,
+    -1.27,
+    0.05,
+    1.97,
+    4.1
+   ]
+  ],
+  "loc": "p. 10 footprint for reflow soldering SOT1205: leads 0.70 x 1.15 mm at 1.27 pitch, 2.70 to 3.85 from the origin of the drawing; drain copper of each transistor 1.97 wide, 0.57 apart, from 2.00 above to 2.10 below it, with two fingers 0.70 wide up to 3.20. Body: middles of the outline E 4.95-5.30, D 4.45-4.70, A 1.02-1.05 mm; y down. The height in body_mm, 1.05 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 40.0,
+   "cond": "TJ 25 to 175 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "DC; Tj = 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 46.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_A": {
+   "max": 42.0,
+   "cond": "continuous, TC 25 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_tc100_A": {
+   "max": 30.0,
+   "cond": "continuous, TC 100 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 169.0,
+   "cond": "pulsed, TC 25 C, up to 10 us",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "junction temperature, under \"Limiting values\"",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "is_A": {
+   "max": 42.0,
+   "cond": "continuous body diode current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 169.0,
+   "cond": "pulsed body diode current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.0106,
+   "cond": "single pulse, ID 39.9 A",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ias_A": {
+   "max": 39.9,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "max": 3.23,
+   "cond": "junction to mounting base",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 40.0,
+   "typ": 43.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.5,
+   "typ": 1.85,
+   "max": 2.2,
+   "cond": "VDS = VGS, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_uA": {
+   "typ": 0.01,
+   "max": 5.0,
+   "cond": "VDS 40 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "typ": 0.14,
+   "max": 10.0,
+   "cond": "VDS 16 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_175C_uA": {
+   "typ": 26.0,
+   "max": 500.0,
+   "cond": "VDS 40 V, VGS 0 V, TJ 175 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "igss_nA": {
+   "typ": 2.0,
+   "max": 100.0,
+   "cond": "VGS 10 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "min": 7.9,
+   "typ": 11.4,
+   "max": 13.6,
+   "cond": "VGS 10 V, ID 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_105C_mohm": {
+   "min": 10.9,
+   "typ": 16.0,
+   "max": 20.4,
+   "cond": "VGS 10 V, ID 10 A, TJ 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_125C_mohm": {
+   "min": 12.0,
+   "typ": 17.4,
+   "max": 21.9,
+   "cond": "VGS 10 V, ID 10 A, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_175C_mohm": {
+   "min": 14.5,
+   "typ": 20.9,
+   "max": 26.4,
+   "cond": "VGS 10 V, ID 10 A, TJ 175 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "min": 9.8,
+   "typ": 14.1,
+   "max": 16.9,
+   "cond": "VGS 4.5 V, ID 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_4V5_105C_mohm": {
+   "min": 13.5,
+   "typ": 20.0,
+   "max": 25.4,
+   "cond": "VGS 4.5 V, ID 10 A, TJ 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_4V5_125C_mohm": {
+   "min": 14.8,
+   "typ": 21.6,
+   "max": 27.2,
+   "cond": "VGS 4.5 V, ID 10 A, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_4V5_175C_mohm": {
+   "min": 18.0,
+   "typ": 26.6,
+   "max": 32.8,
+   "cond": "VGS 4.5 V, ID 10 A, TJ 175 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rg_ohm": {
+   "min": 0.7,
+   "typ": 1.8,
+   "max": 4.2,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 13.0,
+   "max": 19.4,
+   "cond": "VDS 32 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qg_5V_nC": {
+   "typ": 6.8,
+   "max": 10.2,
+   "cond": "VDS 32 V, ID 10 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 2.3,
+   "max": 3.8,
+   "cond": "VDS 32 V, ID 10 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 1.8,
+   "max": 4.2,
+   "cond": "VDS 32 V, ID 10 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 848.0,
+   "max": 1160.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 280.0,
+   "max": 420.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 39.0,
+   "max": 84.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 6.5,
+   "cond": "VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 9.7,
+   "cond": "VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 10.1,
+   "cond": "VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 7.8,
+   "cond": "VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.81,
+   "max": 1.0,
+   "cond": "IS 10 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 21.5,
+   "cond": "IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 20 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 16.2,
+   "cond": "IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 20 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 10.5,
+   "cond": "VDS 25 V, VGS 0 V; not tabulated",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 7) from 0 to 25 V; the curve starts at 0.1 V and is held constant below"
+  },
+  "eoss_nJ": {
+   "typ": 107.0,
+   "cond": "VDS 25 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss*V over the same curve; the curve starts at 0.1 V and is held constant below"
+  }
+ },
+ "curves": {
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.1,
+     929.3
+    ],
+    [
+     25.0,
+     848.0
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Fig. 11. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.8% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 25 V reads 848 against 848 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.1,
+     963.6
+    ],
+    [
+     0.5,
+     895.6
+    ],
+    [
+     0.9999,
+     796.9
+    ],
+    [
+     1.616,
+     714.6
+    ],
+    [
+     3.602,
+     572.0
+    ],
+    [
+     5.0,
+     513.9
+    ],
+    [
+     8.201,
+     427.2
+    ],
+    [
+     17.23,
+     319.3
+    ],
+    [
+     25.0,
+     276.0
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Fig. 11. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.8% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 25 V reads 276 against 280 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.1,
+     122.4
+    ],
+    [
+     0.2,
+     130.8
+    ],
+    [
+     0.9999,
+     108.5
+    ],
+    [
+     1.414,
+     98.26
+    ],
+    [
+     2.551,
+     80.92
+    ],
+    [
+     3.0,
+     75.98
+    ],
+    [
+     4.758,
+     59.14
+    ],
+    [
+     8.0,
+     44.62
+    ],
+    [
+     25.0,
+     38.83
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Fig. 11. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.8% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 25 V reads 38.8 against 39 typ in the table"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.908,
+     40.08
+    ],
+    [
+     3.009,
+     27.63
+    ],
+    [
+     3.11,
+     23.08
+    ],
+    [
+     3.21,
+     20.61
+    ],
+    [
+     3.311,
+     18.97
+    ],
+    [
+     3.412,
+     17.89
+    ],
+    [
+     3.613,
+     16.37
+    ],
+    [
+     3.815,
+     15.4
+    ],
+    [
+     4.318,
+     13.97
+    ],
+    [
+     5.225,
+     12.78
+    ],
+    [
+     5.93,
+     12.24
+    ],
+    [
+     7.239,
+     11.66
+    ],
+    [
+     9.555,
+     11.12
+    ],
+    [
+     16.0,
+     10.6
+    ],
+    [
+     20.04,
+     10.6
+    ]
+   ],
+   "cond": "ID 10 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6, \"Fig. 7. Drain-source on-state resistance as a function of gate-source voltage; typical values. FET1 and\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 11.1 against 11.4 typ in the table (table at ID 10 A)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No RDS(on) against temperature figure of the sheet could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No gate-charge figure of the sheet could be read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The sheet is for type PSMN014-40HLD; PSMN014-40HLDX is the ordering code.",
+  "Read from a distributor's copy of the sheet (26 September 2022); the maker may have issued a later one.",
+  "Two equal transistors in one package. Every current, resistance, charge and capacitance is for one transistor. The conditions say which ratings are per transistor and which are per device."
+ ]
+}

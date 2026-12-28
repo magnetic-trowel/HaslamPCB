@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25Q80BV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25Q80BV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/091148bd3f37026e475f5cc81076872f.pdf?productCode=C19315515",
+   "revision": "Revision K, December 03, 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "6e9ce8da6767f88bd45a962fd9fa0d458eab0e9183fb370be63bda8a6d7dbcc0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.018,
+   "cond": "ICC3, quad output read, 80 MHz: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 61, section 7.4"
+  },
+  "supply_max_A": {
+   "typ": 0.02,
+   "max": 0.025,
+   "cond": "ICC5 to ICC7, program and erase: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 61, section 7.4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading at 80 MHz with one, two or four data lines 10, 11 and 12 mA typ, 15, 16.5 and 18 mA max; program and erase 20 mA typ, 25 mA max; standby 25 uA.",
+   "used": "the quad read as nominal, program and erase as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM-45686",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICM-?45686(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/82be2696e3b990847ac9faedb9657bd1.pdf?productCode=C22459454",
+   "revision": "DS-000489, revision 1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "dbff9a161c741953bca8701a67348d85738a7904c35640ef4c8c44f0e22c3059"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00042,
+   "cond": "6-axis, low-noise mode, ODR 1600 Hz: typ 420 uA",
+   "src": "ds",
+   "loc": "p. 20, D.C. electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6.7e-05,
+   "cond": "accelerometer, low-power mode, ODR 50 Hz: typ 67 uA",
+   "src": "ds",
+   "loc": "p. 20, D.C. electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00044,
+   "cond": "6-axis, low-noise mode, ODR 6400 Hz: typ 440 uA",
+   "src": "ds",
+   "loc": "p. 20, D.C. electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Six axes 420 uA at 1600 Hz and 440 uA at 6400 Hz. Typical values only.",
+   "used": "six axes at 1600 Hz as nominal, at 6400 Hz as the high end, accelerometer alone at low power as the low end."
+  }
+ ]
+}

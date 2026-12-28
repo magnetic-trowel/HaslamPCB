@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2515",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "MCP2515(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/80e94c9343d24d1089c8255c42640be1.pdf",
+   "revision": "MCP2515 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "9f8fdf3534616e76580553b19826fdc26f9e1537854926f58796d3a8e25bcd5e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 72, DC characteristics"
+  },
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "active current: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 1, features"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "IDD operating current, VDD = 5.5 V, FOSC = 25 MHz, FCLK = 1 MHz, SO open: max 10 mA",
+   "src": "ds",
+   "loc": "p. 72, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The typical value is on the first page without a clock frequency; the table prints the maximum only.",
+   "used": "both as printed."
+  }
+ ]
+}

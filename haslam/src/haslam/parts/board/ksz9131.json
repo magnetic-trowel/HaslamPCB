@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KSZ9131RNX",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "KSZ9131(RNX)?",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9169b3442da760957de145e016408aa0.pdf?productCode=C1849397",
+   "revision": "DS00002841B",
+   "retrieved": "2026-12-25",
+   "sha256": "162ab5b03c292354eb050e49a5b413571f4d752c9643022b7cfbec8e2d019be4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.189,
+   "cond": "computed: 1000BASE-T traffic, 623.7 mW / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 123, table 6-3",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0439,
+   "cond": "computed: 10BASE-T traffic, 144.9 mW / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 123, table 6-3",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.251,
+   "cond": "computed: max power, 105 C, 911 mW / 3.63 V",
+   "src": "ds",
+   "loc": "p. 123, table 6-3",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power, 3.3 V on all rails: 1000BASE-T traffic 623.7 mW, 100BASE-TX 270.9 mW, 10BASE-T 144.9 mW typ, 911 mW at most at 105 C and rails 10 % high; chip power-down 3.4 mW. With 2.5 V rails less.",
+   "used": "1000BASE-T traffic as nominal, the maximum power over 3.63 V as the high end, 10BASE-T as the low end."
+  }
+ ]
+}

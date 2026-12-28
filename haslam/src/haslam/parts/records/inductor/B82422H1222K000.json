@@ -1,0 +1,185 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82422H1222K000",
+ "manufacturer": "TDK Electronics (EPCOS)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±10 % unshielded ferrite drum core inductor, moulded (TDK Electronics (EPCOS) B82422H (SIMID)), 3.2 × 2.5 × 2.4 mm (height max), DCR 150 mΩ max, Isat at 30 % drop 1.35 A, Irms at 45 °C rise 0.89 A; table values only.",
+ "family": "TDK Electronics (EPCOS) B82422H, SIMID 1210-H series SMT inductor, ferrite drum core, laser-welded winding, flame-retardant moulding",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82422h.pdf",
+   "revision": "TDK Electronics B82422H data sheet, June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "58b892051c712b4d47a214ed5b6b58575552121919f8b3181c5db80322837834"
+  }
+ ],
+ "package": {
+  "name": "1210-H (3.2 x 2.5 mm, B82422H)",
+  "body_mm": [
+   3.2,
+   2.5,
+   2.4
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.625,
+    0,
+    1.15,
+    2.7
+   ],
+   [
+    2,
+    1.625,
+    0,
+    1.15,
+    2.7
+   ]
+  ],
+  "loc": "p. 3 Dimensional drawing and layout recommendation: 3.2 ±0.2 × 2.5 ±0.2 mm, height 2.2 ±0.2 mm (body_mm: length and width nominal, height maximum); land pattern: two 1.15 × 2.7 mm pads, 4.4 mm overall, 2.1 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, LR",
+   "cond": "7960 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, Tolerance and ordering code",
+   "cond": "7960 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 7960.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, fL; fQ",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, fL; fQ",
+   "cond": "rms, at 7960 kHz"
+  },
+  "dcr_mohm": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, Rmax",
+   "cond": "at 23 °C"
+  },
+  "isat_A": {
+   "typ": 1.35,
+   "min": 1.22,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 23 °C"
+  },
+  "irms_A": {
+   "max": 0.89,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, IR",
+   "cond": "DC current for a temperature rise of 45 °C, at 105 °C; test board not stated"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 7960.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, fL; fQ",
+   "cond": "test frequency of q_ratio"
+  },
+  "q_ratio": {
+   "min": 8.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, Qmin",
+   "cond": "at 7960 kHz"
+  },
+  "srf_MHz": {
+   "min": 90.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, fres,min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_30pct_A": {
+   "typ": 1.35,
+   "min": 1.22,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 23 °C"
+  },
+  "irms_45K_rise_A": {
+   "max": 0.89,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, IR",
+   "cond": "DC current for a temperature rise of 45 °C, at 105 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 45,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, IR"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category 55/150/56",
+   "cond": "lower category temperature"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category 55/150/56 and p. 2 Features",
+   "cond": "upper category temperature; derated current above the rated temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.35,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 23 °C",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82422H1222K000, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 1, 10, 100, 680 µH only (p. 6). Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws |Z| and Q against frequency for a few values of the series."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

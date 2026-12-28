@@ -1,0 +1,230 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CESD12VD3",
+ "manufacturer": "JCET",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CESD12VD3: one-line 12 V, 45 pF, 9 A unidirectional ESD protection diode in SOD-323; stand-off 12 V, clamps at 24 V max at 9 A (8/20 us pulse), 45 pF.",
+ "family": "JCET CESD12VD3",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6dac258dd5167d54c0e3f17d7a762866.pdf?productCode=C2910088",
+   "revision": "CESD12VD3, Rev. - 2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "656910736b8fb85155b00d33de747b981a0b96bfbb942dbd6b2d66747b7211ce"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (JCET)",
+  "body_mm": [
+   1.7,
+   1.3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.075,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    2,
+    1.075,
+    0,
+    0.7,
+    0.7
+   ]
+  ],
+  "loc": "p. 5 \"SOD-323 Suggested Pad Layout\": pads 0.7 mm square, centres 2.15 mm apart; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.3,
+   "max": 16.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 45.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 9.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 220.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 contact model",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 air model",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 24.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     14.9
+    ],
+    [
+     9.0,
+     24.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     47.96
+    ],
+    [
+     0.2487,
+     44.09
+    ],
+    [
+     0.579,
+     40.68
+    ],
+    [
+     1.437,
+     35.35
+    ],
+    [
+     2.555,
+     31.12
+    ],
+    [
+     3.605,
+     28.23
+    ],
+    [
+     5.906,
+     23.96
+    ],
+    [
+     8.333,
+     21.14
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, about 1.5 % between them"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

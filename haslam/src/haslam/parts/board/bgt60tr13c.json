@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BGT60TR13C",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BGT60TR13C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9f76e0db013748242093df541633f778.pdf?productCode=C3606641",
+   "revision": "V2.4, 2023-11-21",
+   "retrieved": "2026-12-25",
+   "sha256": "73ca26134fae1bf734e029404526d919d0e31ab025fc656761fe214020ddee0e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.16,
+   "typ": 0.201,
+   "max": 0.23,
+   "cond": "Idd active, 3 receivers and 1 transmitter: typ 201 mA",
+   "src": "ds",
+   "loc": "p. 12, table of supply currents"
+  },
+  "supply_min_A": {
+   "min": 5e-05,
+   "typ": 0.0028,
+   "max": 0.005,
+   "cond": "Idd idle: typ 2.8 mA",
+   "src": "ds",
+   "loc": "p. 12, table of supply currents"
+  },
+  "supply_max_A": {
+   "max": 0.23,
+   "cond": "Idd active, 3 receivers and 1 transmitter: max 230 mA",
+   "src": "ds",
+   "loc": "p. 12, table of supply currents"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Sum of all supplies: chirping with three receivers and the transmitter 201 mA typ, 230 mA max; between frames idle 2.8 mA, deep sleep 0.12 mA. The average follows the duty cycle of the frames.",
+   "used": "the active chirp as nominal and maximum, idle as the low end."
+  }
+ ]
+}

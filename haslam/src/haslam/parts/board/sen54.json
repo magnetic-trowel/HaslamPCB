@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SEN54",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SEN54(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/media/documents/6791EFA0/62A1F68F/Sensirion_Datasheet_Environmental_Node_SEN5x.pdf",
+   "revision": "Version 2, D1, March 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "274338ac3d69f3b1cd1d58d995ad05e1f5ab6cd824df39b80d89c66218b322fc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 11, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.063,
+   "cond": "average supply current, measurement mode after the first 60 s: typ 63 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.0065,
+   "cond": "average supply current, RHT/gas-only mode, SEN54: typ 6.5 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.11,
+   "cond": "peak supply current, measurement mode, 16 us pulses: max 110 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The fan and laser take 63 mA typ, 80 mA max on average (100 mA max in the first 60 s); 16 us pulses reach 110 mA. Without particle measurement 6.5 mA typ (SEN54).",
+   "used": "measuring after the first minute as nominal, gas and humidity only as the low end, the pulses as the high end."
+  }
+ ]
+}

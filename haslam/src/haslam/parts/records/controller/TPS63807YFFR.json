@@ -1,0 +1,362 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63807YFFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63807YFFR: 1.3-5.5 V input buck-boost converter with one inductor and four integrated switches, output 1.8 to 5.2 V, 5 A peak current limit, 1.4 to 2.1 MHz with the operating point, power save mode by a pin, 0.5 V reference, power good, DSBGA-15 (YFF0015).",
+ "family": "TPS63805 and TPS63807 (small output capacitor), TPS63806 (fast load steps)",
+ "variants": [
+  {
+   "mpn": "TPS63805YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63806YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63807YFFR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63805.pdf",
+   "revision": "SLVSDS9E - JULY 2018 - REVISED AUGUST 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a7bcd19423f6d43afe657f84c76266ee8b8279e023ad14089565857673829f15"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.3,
+   "max": 5.5,
+   "cond": "recommended operating conditions; 1.7 V typ to start",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "every pin named in the table",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "L1, L2; -3 to 9 V below 10 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "shutdown_uA": {
+   "typ": 0.045,
+   "max": 0.6,
+   "cond": "EN low, VIN 3.6 V, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 1.6,
+   "typ": 1.7,
+   "max": 1.79,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.2,
+   "typ": 1.25,
+   "max": 1.29,
+   "cond": "VIN falling, once started",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.07,
+   "typ": 1.1,
+   "max": 1.13,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.5,
+   "cond": "1 % in PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ovp_V": {
+   "min": 5.5,
+   "typ": 5.7,
+   "max": 5.9,
+   "cond": "VOUT rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1400.0,
+   "cond": "VIN 3.3 V, VOUT 3.3 V, no load; 2.1 MHz at VIN 2.3 V, 1.6 MHz at 4.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 47.0,
+   "cond": "step-down side, VIN 3 V, VOUT 3.3 V; 43 on the step-up side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 30.0,
+   "cond": "step-down side, VIN 3 V, VOUT 3.3 V; 18 on the step-up side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.37,
+   "typ": 0.47,
+   "max": 0.57,
+   "cond": "effective, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 78.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 5.0,
+   "max": 5.75,
+   "cond": "step-up mode, VIN 2.5 V and above; 3.8 typ in step-down mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 11.0,
+   "cond": "into VIN, not switching, VIN 3.6 V, VOUT 3.3 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock pin: the frequency follows the operating point, 1.4 to 2.1 MHz typ in the table",
+   "src": "ds",
+   "loc": "p. 6 inductor switching frequency",
+   "check": "VIN 3.3 V, VOUT 3.3 V: 1.4 MHz",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 18 eq. 3",
+   "check": "V_OUT 3.3 V with R2 91 kohm: R1 = 509.6 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-15 (YFF0015)",
+  "body_mm": [
+   2.285,
+   1.374,
+   0.625
+  ],
+  "pins": {
+   "A1": "EN",
+   "A2": "VIN",
+   "A3": "VIN",
+   "B1": "MODE",
+   "B2": "L1",
+   "B3": "L1",
+   "C1": "AGND",
+   "C2": "GND",
+   "C3": "GND",
+   "D1": "FB",
+   "D2": "L2",
+   "D3": "L2",
+   "E1": "PG",
+   "E2": "VOUT",
+   "E3": "VOUT"
+  },
+  "lands_mm": [
+   [
+    "A1",
+    -0.4,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.0,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "A3",
+    0.4,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.4,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.0,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B3",
+    0.4,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.4,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.0,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C3",
+    0.4,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "D1",
+    -0.4,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "D2",
+    0.0,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "D3",
+    0.4,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "E1",
+    -0.4,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "E2",
+    0.0,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "E3",
+    0.4,
+    0.8,
+    0.23,
+    0.23
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 40 YFF0015 land pattern"
+ }
+}

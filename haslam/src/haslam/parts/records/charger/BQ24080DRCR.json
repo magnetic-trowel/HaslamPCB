@@ -1,0 +1,329 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24080DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24080DRCR: 1 A linear charger for one lithium cell, 4.2 V, 4.5-6.5 V input, charge current by a resistor, power good output and enable input, VSON-10 (DRC0010J).",
+ "family": "bq24080 and bq24081",
+ "variants": [
+  {
+   "mpn": "BQ24080DRCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "BQ24081DRCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24080.pdf",
+   "revision": "SLUS698F - MARCH 2006 - REVISED MAY 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "99cc5ef2466eb39438e32b443b16d3276b7d421a7f7001e3b1e0f927280c9380"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vreg_V": {
+   "typ": 4.2,
+   "cond": "accuracy 1 %, 0.35 % at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "icharge_max_A": {
+   "max": 1.0,
+   "cond": "output current range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iset_V": {
+   "min": 2.463,
+   "typ": 2.5,
+   "max": 2.538,
+   "cond": "ISET pin at the programmed charge current",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "kiset_A_A": {
+   "min": 307.0,
+   "typ": 322.0,
+   "max": 337.0,
+   "cond": "charge current over the ISET current, 50 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.2,
+   "cond": "precharge to fast charge",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "VCC falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 2000.0,
+   "cond": "into VCC",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "standby_uA": {
+   "max": 150.0,
+   "cond": "bq24080 with CE high, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 2.0,
+   "max": 5.0,
+   "cond": "sleep, VCC below the battery",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "rds_on_mohm": {
+   "typ": 350.0,
+   "max": 500.0,
+   "cond": "dropout of 350 mV typ, 500 max at 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 69.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 24.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "prog_gain_V": {
+   "min": 756.1,
+   "typ": 805,
+   "max": 855.3,
+   "cond": "V(SET) times K(SET): charge current times RSET",
+   "src": "ds",
+   "loc": "p. 5 current regulation, p. 11 eq. 2",
+   "method": "computed"
+  },
+  "iprecharge_ratio": {
+   "typ": 0.102,
+   "cond": "V(PRECHG) 255 mV over V(SET) 2.5 V",
+   "src": "ds",
+   "loc": "p. 5 precharge, p. 11 eq. 1",
+   "method": "computed"
+  },
+  "iterm_ratio": {
+   "typ": 0.1,
+   "cond": "V(TERM) 250 mV over V(SET) 2.5 V",
+   "src": "ds",
+   "loc": "p. 5 termination detection, p. 11 eq. 4",
+   "method": "computed"
+  },
+  "recharge_drop_V": {
+   "min": 0.085,
+   "typ": 0.1,
+   "max": 0.115,
+   "cond": "below the regulated voltage",
+   "src": "ds",
+   "loc": "p. 6 battery recharge threshold",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG = K(SET)*V(SET)/R_SET, 322*2.5 V typ",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "R_SET 805 ohm: 1 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "the sheet gives the falling threshold only, see uvlo_falling_V"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "STAT1",
+   "4": "STAT2",
+   "5": "VSS",
+   "6": "ISET",
+   "7": "GND",
+   "8": "PG",
+   "9": "CE",
+   "10": "OUT",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DRC0010J land pattern"
+ }
+}

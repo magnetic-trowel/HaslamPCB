@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PT4115EE89E",
+ "manufacturer": "PowTech (China Resources PowTech)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PT4115EE89E: 6-50 V input LED-driver buck with an integrated 0.4 ohm low-side switch, 1.5 A, hysteretic control, 0.2 V high-side sense, PWM and analog dimming, SOT89-5.",
+ "family": "PT4115E",
+ "variants": [
+  {
+   "mpn": "PT4115EE89E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/73c7af0a48fe43ff8c0d16c77d82d3fd.pdf?productCode=C126161",
+   "revision": "PT4115E",
+   "retrieved": "2026-12-25",
+   "sha256": "4f2364a03a8c1004b7600e395d5881def7a2baa54a8fb30c3209b347cfca3031",
+   "note": "copy of the maker's sheet kept by LCSC under C126161"
+  }
+ ],
+ "package": {
+  "name": "SOT89-5",
+  "body_mm": [
+   4.6,
+   2.6,
+   1.6
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "DIM",
+   "4": "CSN",
+   "5": "VIN",
+   "6": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 10"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 50.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.194,
+   "typ": 0.2,
+   "max": 0.206,
+   "cond": "LED current sense, VIN - CSN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 160.0,
+   "max": 300.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "SOT89-5",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 55.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 55.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.5,
+   "cond": "VIN 24 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.3,
+   "cond": "VIN 24 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "max": 1000.0,
+   "cond": "VIN 24 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "DIM low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "cond": "VIN 6 to 50 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "continuous switch current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "VIN 24 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 24 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the comparator with hysteresis turns the switch on and off at the two edges of the current ripple, so the clock follows the inductor, the hysteresis, the input and the LED voltage",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "The test point of the table is 250 kHz.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.2 V/R_S, R_S from VIN to the sense pin; less with analog dimming",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "computed: 0.2 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the inductor, the input and the LED voltage."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sense resistor sets the current; the table gives no limit of its own."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

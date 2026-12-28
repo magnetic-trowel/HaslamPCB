@@ -1,0 +1,294 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRLR2905PBF",
+ "manufacturer": "Infineon",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "55 V N-channel MOSFET in TO-252; 30 mohm max at VGS 5 V, Qg 48 nC max at 5 V, VGS max 16 V, 42 A continuous.",
+ "family": "Infineon HEXFET (International Rectifier) power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlr2905-datasheet-en.pdf",
+   "revision": "PD- 95084A",
+   "retrieved": "2026-12-24",
+   "sha256": "7c5d4933e7efc17a24e14203c08f6bf8be2e9e78ef76ac207cec8785b520e6b5"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (D-Pak, TO-252AA, International Rectifier)",
+  "body_mm": [
+   6.54,
+   6.095,
+   2.39
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "loc": "p. 8 D-Pak outline: middles of E 6.35-6.73, D 5.97-6.22, height A is the 2.39 maximum, e 2.29; lead assignments HEXFET 1 gate, 2 drain, 3 source, 4 drain",
+  "src": "ds"
+ },
+ "params": {
+  "rds_on_mohm": {
+   "max": 30.0,
+   "cond": "VGS 5.0 V, ID 25 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "max": 27.0,
+   "cond": "VGS 10 V, ID 25 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V_mohm": {
+   "max": 40.0,
+   "cond": "VGS 4.0 V, ID 21 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vds_max_V": {
+   "max": 55.0,
+   "cond": "TJ 25 C, product summary",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 160.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 16.0,
+   "min": -16.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.21,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.4,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 50.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "max": 2.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 16 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 25.0,
+   "cond": "VDS 55 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_150C_uA": {
+   "max": 250.0,
+   "cond": "VDS 44 V, VGS 0 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.3,
+   "cond": "IS 25 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1700.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 400.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 150.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "max": 48.0,
+   "cond": "VDS 44 V, ID 25 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "max": 8.6,
+   "cond": "VDS 44 V, ID 25 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "max": 25.0,
+   "cond": "VDS 44 V, ID 25 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 11.0,
+   "cond": "VDS 28 V, VGS 5 V, ID 25 A, RL 1.1 ohm, RG 3.4 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 84.0,
+   "cond": "VDS 28 V, VGS 5 V, ID 25 A, RL 1.1 ohm, RG 3.4 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 26.0,
+   "cond": "VDS 28 V, VGS 5 V, ID 25 A, RL 1.1 ohm, RG 3.4 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 15.0,
+   "cond": "VDS 28 V, VGS 5 V, ID 25 A, RL 1.1 ohm, RG 3.4 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 80.0,
+   "max": 120.0,
+   "cond": "IF 25 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 210.0,
+   "max": 320.0,
+   "cond": "IF 25 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 42.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_tc25_W": {
+   "max": 110.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 55.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 21.0,
+   "cond": "VDS 25 V, ID 25 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_A": {
+   "max": 42.0,
+   "cond": "continuous, TC 25 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc100_A": {
+   "max": 30.0,
+   "cond": "continuous, TC 100 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures are pictures or have axes that could not be fitted to their labels; not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures are pictures or have axes that could not be fitted to their labels; not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures are pictures or have axes that could not be fitted to their labels; not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures are pictures or have axes that could not be fitted to their labels; not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures are pictures or have axes that could not be fitted to their labels; not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The curves of the transfer figure on p. 3 are drawn in pieces that could not be put together; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed."
+  }
+ ],
+ "notes": []
+}

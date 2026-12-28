@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV271",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLV271(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv271.pdf",
+   "revision": "SLOS351E, revised November 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "b34a8ca6b62621ae931bfcbffe9b25b6c6a69bb5c4d6a34d2ebae7dc40f6382f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00055,
+   "cond": "quiescent current per amplifier, VDD = 5 V, 25 C: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00066,
+   "cond": "quiescent current per amplifier, VDD = 5 V, 25 C: max 0.66 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. The current is 625 uA per channel at 10 V.",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3USB221E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3USB221E(?![0-9])",
+ "summary": "TS3USB221E: USB 2.0 high-speed 2:1 switch with ESD protection.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3usb221e.pdf",
+   "revision": "SCDS263E - SEPTEMBER 2009 - REVISED JULY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "0ea994b578d8038f0b2049ddfd690f35c1757524f05fe46665dc04a7555dea88"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 30.0,
+   "cond": "ICC, static, VCC = 3.6 V or 2.7 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "max": 2.5,
+   "cond": "Cin of the control inputs",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 3.5,
+   "max": 5.0,
+   "cond": "Cio(OFF), VCC = 3.3 V or 2.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 6.0,
+   "max": 7.5,
+   "cond": "Cio(ON), VCC = 3.3 V or 2.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "RON, VCC = 3 V, VI = 0 V, IO = 30 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 57.7,
+   "max": 204.8,
+   "cond": "junction to ambient, by package: DRC 57.7, RSE 204.8",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "The absolute maximum table prints 48.7 (DRC) and 243 K/W (RSE), the thermal table 57.7 and 204.8 K/W.",
+   "used": "the thermal table"
+  }
+ ]
+}

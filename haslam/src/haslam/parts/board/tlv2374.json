@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV2374",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLV2374(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv2372.pdf",
+   "revision": "SLOS270F, March 2001, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "c6642506d33cc1b759fd0d65befbbc87bce7f03323e52134aaa014c430633d25"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 16,
+   "cond": "VDD, single supply",
+   "src": "ds",
+   "loc": "p. 8, 7.2 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0022,
+   "cond": "quiescent current per channel 550 uA typ x 4, VDD = 5 V, VO = VDD/2, 25 C",
+   "src": "ds",
+   "loc": "p. 13, Electrical Characteristics (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00264,
+   "cond": "quiescent current per channel 660 uA max x 4, VDD = 5 V, VO = VDD/2, 25 C",
+   "src": "ds",
+   "loc": "p. 13, Electrical Characteristics (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Per channel: 470 uA typ, 560 max at 2.7 V; 550, 660 at 5 V; 750, 900 at 15 V.",
+   "used": "VDD = 5 V."
+  }
+ ]
+}

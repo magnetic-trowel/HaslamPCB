@@ -1,0 +1,764 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBK321611T-152Y-N",
+ "manufacturer": "Chilisin",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Chilisin SBK multilayer chip ferrite bead, 1500 ohm at 50 MHz, 0.2 A, 450 mohm maximum, 1206 (3216 metric)",
+ "family": "Chilisin SBK multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20170415/1492238390250.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "b433f7baad3ea393528f80232b09133890cac6eb0261f5fdc76fd3b8b229ac18",
+   "revision": "Chilisin \"SMD Multilayer Ferrite Chip Beads\", SBY/SBK series, 11 pages, no revision printed (file of 2012-10)"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.3
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    1.35,
+    1.2
+   ],
+   [
+    2,
+    1.675,
+    0,
+    1.35,
+    1.2
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, type 321611; Recommended Pattern: gap A 2, overall B 4.2 to 5.2, width C 1.2 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "typ": 992.0,
+   "cond": "100 MHz, temperature not stated; the table rates this part at 50 MHz only",
+   "src": "sheet",
+   "loc": "p. 10 figure SBK321611T-152Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-16 ohm (1 % of the axis)"
+  },
+  "impedance_50MHz_ohm": {
+   "min": 1125.0,
+   "typ": 1500.0,
+   "max": 1875.0,
+   "cond": "50 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 10 table, row SBK321611T-152Y-N"
+  },
+  "dcr_mohm": {
+   "max": 450.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 10 table, row SBK321611T-152Y-N"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; temperature rise at most 30 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 10 table, row SBK321611T-152Y-N and note Rate Current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 10 note Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 10 note Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 51.1,
+   "cond": "frequency of the largest |Z|, 1510 ohm",
+   "src": "sheet",
+   "loc": "p. 10 figure SBK321611T-152Y-N, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  },
+  "body_thickness_mm": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.645,
+     67.8
+    ],
+    [
+     1.706,
+     80.6
+    ],
+    [
+     1.963,
+     80.6
+    ],
+    [
+     2.999,
+     122.0
+    ],
+    [
+     3.112,
+     136.0
+    ],
+    [
+     4.133,
+     175.0
+    ],
+    [
+     5.291,
+     243.0
+    ],
+    [
+     5.888,
+     257.0
+    ],
+    [
+     7.028,
+     325.0
+    ],
+    [
+     7.82,
+     352.0
+    ],
+    [
+     8.388,
+     393.0
+    ],
+    [
+     9.334,
+     434.0
+    ],
+    [
+     9.65,
+     460.0
+    ],
+    [
+     10.39,
+     475.0
+    ],
+    [
+     10.74,
+     501.0
+    ],
+    [
+     12.4,
+     569.0
+    ],
+    [
+     13.3,
+     623.0
+    ],
+    [
+     14.26,
+     637.0
+    ],
+    [
+     18.26,
+     799.0
+    ],
+    [
+     19.65,
+     827.0
+    ],
+    [
+     21.79,
+     908.0
+    ],
+    [
+     23.46,
+     949.0
+    ],
+    [
+     24.25,
+     990.0
+    ],
+    [
+     26.01,
+     1020.0
+    ],
+    [
+     28.0,
+     1070.0
+    ],
+    [
+     31.15,
+     1170.0
+    ],
+    [
+     32.21,
+     1210.0
+    ],
+    [
+     34.55,
+     1260.0
+    ],
+    [
+     37.18,
+     1300.0
+    ],
+    [
+     38.44,
+     1340.0
+    ],
+    [
+     45.89,
+     1480.0
+    ],
+    [
+     49.22,
+     1490.0
+    ],
+    [
+     51.06,
+     1510.0
+    ],
+    [
+     56.82,
+     1510.0
+    ],
+    [
+     67.82,
+     1440.0
+    ],
+    [
+     70.34,
+     1380.0
+    ],
+    [
+     75.47,
+     1300.0
+    ],
+    [
+     80.94,
+     1210.0
+    ],
+    [
+     83.96,
+     1170.0
+    ],
+    [
+     93.12,
+     1100.0
+    ],
+    [
+     96.61,
+     1030.0
+    ],
+    [
+     100.2,
+     990.0
+    ],
+    [
+     103.6,
+     935.0
+    ],
+    [
+     111.1,
+     854.0
+    ],
+    [
+     123.7,
+     787.0
+    ],
+    [
+     128.3,
+     746.0
+    ],
+    [
+     133.1,
+     719.0
+    ],
+    [
+     137.6,
+     678.0
+    ],
+    [
+     153.2,
+     596.0
+    ],
+    [
+     164.3,
+     569.0
+    ],
+    [
+     176.2,
+     515.0
+    ],
+    [
+     182.8,
+     501.0
+    ],
+    [
+     196.1,
+     448.0
+    ],
+    [
+     251.8,
+     352.0
+    ],
+    [
+     289.8,
+     298.0
+    ],
+    [
+     333.4,
+     257.0
+    ],
+    [
+     345.9,
+     257.0
+    ],
+    [
+     371.0,
+     230.0
+    ],
+    [
+     442.8,
+     203.0
+    ],
+    [
+     492.7,
+     175.0
+    ],
+    [
+     548.2,
+     175.0
+    ],
+    [
+     610.0,
+     148.0
+    ],
+    [
+     654.3,
+     148.0
+    ],
+    [
+     728.1,
+     122.0
+    ],
+    [
+     810.2,
+     122.0
+    ],
+    [
+     837.8,
+     107.0
+    ],
+    [
+     932.1,
+     107.0
+    ],
+    [
+     1000.0,
+     94.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 64 ohm not read",
+   "src": "sheet",
+   "loc": "p. 10 figure SBK321611T-152Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-16 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     7.82,
+     67.8
+    ],
+    [
+     8.388,
+     80.6
+    ],
+    [
+     9.65,
+     136.0
+    ],
+    [
+     11.14,
+     175.0
+    ],
+    [
+     11.52,
+     203.0
+    ],
+    [
+     12.4,
+     230.0
+    ],
+    [
+     13.3,
+     284.0
+    ],
+    [
+     14.53,
+     311.0
+    ],
+    [
+     17.02,
+     434.0
+    ],
+    [
+     18.94,
+     515.0
+    ],
+    [
+     19.65,
+     528.0
+    ],
+    [
+     21.08,
+     583.0
+    ],
+    [
+     22.61,
+     664.0
+    ],
+    [
+     23.46,
+     691.0
+    ],
+    [
+     24.25,
+     732.0
+    ],
+    [
+     26.01,
+     773.0
+    ],
+    [
+     28.0,
+     867.0
+    ],
+    [
+     30.03,
+     949.0
+    ],
+    [
+     33.42,
+     1110.0
+    ],
+    [
+     35.84,
+     1150.0
+    ],
+    [
+     38.44,
+     1260.0
+    ],
+    [
+     39.88,
+     1310.0
+    ],
+    [
+     44.38,
+     1440.0
+    ],
+    [
+     45.89,
+     1460.0
+    ],
+    [
+     51.06,
+     1510.0
+    ],
+    [
+     54.77,
+     1490.0
+    ],
+    [
+     56.82,
+     1460.0
+    ],
+    [
+     58.74,
+     1440.0
+    ],
+    [
+     60.94,
+     1380.0
+    ],
+    [
+     65.37,
+     1330.0
+    ],
+    [
+     67.82,
+     1260.0
+    ],
+    [
+     70.34,
+     1210.0
+    ],
+    [
+     72.74,
+     1130.0
+    ],
+    [
+     75.47,
+     1060.0
+    ],
+    [
+     78.02,
+     976.0
+    ],
+    [
+     83.96,
+     840.0
+    ],
+    [
+     90.07,
+     773.0
+    ],
+    [
+     96.61,
+     637.0
+    ],
+    [
+     107.5,
+     487.0
+    ],
+    [
+     115.3,
+     407.0
+    ],
+    [
+     128.3,
+     366.0
+    ],
+    [
+     135.3,
+     297.0
+    ],
+    [
+     153.2,
+     216.0
+    ],
+    [
+     164.3,
+     203.0
+    ],
+    [
+     196.1,
+     136.0
+    ],
+    [
+     210.3,
+     122.0
+    ],
+    [
+     234.0,
+     122.0
+    ],
+    [
+     251.8,
+     94.7
+    ],
+    [
+     270.1,
+     94.7
+    ],
+    [
+     279.3,
+     80.6
+    ],
+    [
+     322.4,
+     80.6
+    ],
+    [
+     333.4,
+     67.8
+    ],
+    [
+     428.2,
+     67.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 64 ohm not read",
+   "src": "sheet",
+   "loc": "p. 10 figure SBK321611T-152Y-N, curve R",
+   "method": "digitized",
+   "uncertainty": "+-16 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     1.645,
+     67.8
+    ],
+    [
+     1.706,
+     80.6
+    ],
+    [
+     1.963,
+     80.6
+    ],
+    [
+     2.999,
+     122.0
+    ],
+    [
+     3.112,
+     136.0
+    ],
+    [
+     4.433,
+     189.0
+    ],
+    [
+     5.291,
+     243.0
+    ],
+    [
+     5.675,
+     243.0
+    ],
+    [
+     7.028,
+     325.0
+    ],
+    [
+     7.538,
+     339.0
+    ],
+    [
+     9.65,
+     434.0
+    ],
+    [
+     10.39,
+     448.0
+    ],
+    [
+     11.95,
+     515.0
+    ],
+    [
+     13.3,
+     555.0
+    ],
+    [
+     14.8,
+     569.0
+    ],
+    [
+     16.47,
+     610.0
+    ],
+    [
+     20.32,
+     651.0
+    ],
+    [
+     26.99,
+     651.0
+    ],
+    [
+     31.15,
+     610.0
+    ],
+    [
+     33.42,
+     555.0
+    ],
+    [
+     35.84,
+     528.0
+    ],
+    [
+     37.81,
+     467.0
+    ],
+    [
+     39.16,
+     420.0
+    ],
+    [
+     41.24,
+     339.0
+    ],
+    [
+     44.38,
+     216.0
+    ],
+    [
+     45.89,
+     136.0
+    ],
+    [
+     47.6,
+     94.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 64 ohm not read",
+   "src": "sheet",
+   "loc": "p. 10 figure SBK321611T-152Y-N, curve X",
+   "method": "digitized",
+   "uncertainty": "+-16 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_current_vs_temperature",
+   "reason": "the sheet gives no derating of the rated current"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

@@ -166,8 +166,8 @@ def _path(elems, pads, channel="N", nets=None):
 @pytest.mark.parametrize("turn", [1, -1])
 def test_a_pull_down_is_no_gate_resistor(turn):
     """A resistor from the gate to the MOSFET's source, a ground or a power net holds the gate; it is not in the driver's way."""
-    assert _path([("R", "LO", "GL", 10.0), ("R", "GL", "GND", 1e4)][::turn], GATE_LO) == ("LM5146 ", (10.0, 10.0), None)
-    assert _path([("R", "GH", "SW", 1e4), ("R", "HO", "GH", 4.7)][::turn], GATE_HI) == ("LM5146 ", (4.7, 4.7), None)
+    assert _path([("R", "LO", "GL", 10.0), ("R", "GL", "GND", 1e4)][::turn], GATE_LO) == ("LM5146", (10.0, 10.0), None)
+    assert _path([("R", "GH", "SW", 1e4), ("R", "HO", "GH", 4.7)][::turn], GATE_HI) == ("LM5146", (4.7, 4.7), None)
     assert _path([("R", "GL", "GND", 1e4)], GATE_LO) == (None, None, None)
     assert _path([("R", "GL", "N", 1e4)], {**GATE_LO, "U1.4": ("N", "ILIM"), "U9.2": ("N", "VDD")}) == (None, None, None)      # no output pin
 
@@ -189,7 +189,7 @@ def test_a_diode_shorts_the_gate_resistor_in_its_own_direction(channel):
 def test_split_outputs_take_one_direction_each_and_the_drivers_supply_is_the_boards():
     split = {**GATE_LO, "U1.1": ("LOH", "LOH"), "U1.5": ("LOL", "LOL"), "U1.6": ("+5V", "VDD")}
     got = _path([("R", "LOH", "GL", 10.0), ("R", "LOL", "GL", 2.0)], split, nets={"+5V": dict(volts=5.0)})
-    assert got == ("LM5146 ", (10.0, 2.0), 5.0)
+    assert got == ("LM5146", (10.0, 2.0), 5.0)
     assert _path([("R", "LOH", "GL", 10.0)], split, nets={"+5V": dict(volts=5.0, volts_assumed={})} | {"+5V": dict(volts=5.0, volts_assumed={"x": 1})})[2] is None
 
 
@@ -200,7 +200,19 @@ def test_a_driver_without_pin_names_swings_to_its_highest_stated_rail():
     for sub, volts in (("mcu", 3.3), ("regulator_switching", None)):            # a converter's controller makes its own gate supply
         brief = dict(nets={"+3V3": dict(volts=3.3), "+1V8": dict(volts=1.8)}, parts={
             "u": dict(ref="U1", kind="ic", subtype=sub, value="NOSUCHIC"), "q": dict(ref="Q1", kind="transistor", value=LO)})
-        assert PA._drive(bd, brief, dict(sw="SW", vin="VIN", vout="VOUT", gnd="GND"), "Q1") == ("NOSUCHIC ", (10.0, 10.0), volts)
+        assert PA._drive(bd, brief, dict(sw="SW", vin="VIN", vout="VOUT", gnd="GND"), "Q1") == ("NOSUCHIC", (10.0, 10.0), volts)
+
+
+def test_a_pins_name_comes_from_the_package_that_has_the_boards_pads(monkeypatch):
+    rows = [{"package": {"pins": {"1": "VCC", "2": "HO"}}}, {"package": {"pins": {"1": "HO", "2": "GND", "3": "VCC"}}}]
+    monkeypatch.setattr(PA.part_records, "alike", lambda text, kinds, use: [r for r in rows if use(r)])
+    assert PA._pin_name("X", {"1", "2", "3"}, "2") == "GND"
+    assert PA._pin_name("X", {"1", "2"}, "1") == "HO"             # both fit: the one that may drive a gate
+    assert PA._pin_name("X", {"1", "9"}, "1") == ""
+    del rows[1]
+    assert PA._pin_name("X", {"1", "9"}, "1") == "VCC"            # the only record, whatever the pads are called
+    rows.clear()
+    assert PA._pin_name("X", {"1"}, "1") == ""
 
 
 def test_a_driver_whose_packages_agree_is_known():

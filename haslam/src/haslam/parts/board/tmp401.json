@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP401",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP401(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp401.pdf",
+   "revision": "SBOS371B, August 2006, revised October 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "d618bea2b6b7e1de7e031176d4d198f512e7d81d5c8fbd3709cb43640fe416da"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00039,
+   "max": 0.00045,
+   "cond": "IQ, 8 conversions per second: typ 390 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.9e-05,
+   "max": 3.6e-05,
+   "cond": "IQ, 0.0625 conversions per second: typ 29 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00045,
+   "cond": "IQ, 8 conversions per second: max 450 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "It follows the conversion rate: 29 uA typ at one conversion in 16 s, 390 uA typ, 450 uA max at eight per second; shut down 3 uA, up to 350 uA with bus traffic at 2.5 MHz.",
+   "used": "eight conversions per second as nominal and maximum, the slowest rate as the low end."
+  }
+ ]
+}

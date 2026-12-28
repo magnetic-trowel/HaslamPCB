@@ -103,6 +103,7 @@ def ledger_for(bd, brief, srcs, intent=None):
     from .beliefs import Ledger
     L = Ledger()
     text = {p["ref"]: " ".join(str(p.get(k) or "") for k in ("value", "lib_id")) for p in brief["parts"].values()}
+    value = {p["ref"]: str(p.get("value") or "") for p in brief["parts"].values()}
     uuid = {u: p["ref"] for u, p in brief["parts"].items()}
     P = {}
     for s in srcs:
@@ -112,7 +113,8 @@ def ledger_for(bd, brief, srcs, intent=None):
             rect = next((uuid.get(u) for u, _ in st.get("loop") or []
                          if bd.part_kind.get(uuid.get(u), ("",))[0] == "diode"), None)
             P[s.name] = PA.cell(L, s, brief, bd, intent, text.get(ctrl, ""), text.get(rect, ""),
-                                vin_net=_vin_net(bd, brief, st), fets=PA.external_fets(st, brief, bd))
+                                vin_net=_vin_net(bd, brief, st), rect_value=value.get(rect),
+                                fets=PA.external_fets(st, brief, bd))
         else:
             P[s.name] = PA.generic(L, s, s.kind, intent)
     return P, L

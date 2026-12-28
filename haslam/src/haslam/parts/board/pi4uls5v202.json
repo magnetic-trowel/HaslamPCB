@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PI4ULS5V202",
+ "manufacturer": "Diodes Incorporated",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PI4ULS5V202(?![0-9])",
+ "summary": "PI4ULS5V202: 2-bit bidirectional level shifter with automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/66be4f20f43c551f86422ca4dfcd972a.pdf?productCode=C481697",
+   "revision": "Rev1-2, July 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "fdea0526784af7d94937dca03e781bc43515f7cb2069df660e4277286e95fadb",
+   "note": "copy of the maker's sheet kept by LCSC under C481697"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "maximum rating of the DC supply voltages",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.3,
+   "max": 5.0,
+   "cond": "IQVCA, ports unconnected, VEN = VCCA; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "typ": 0.5,
+   "max": 5.0,
+   "cond": "IQVCB, ports unconnected, VEN = VCCA",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

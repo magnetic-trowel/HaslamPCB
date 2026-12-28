@@ -32,10 +32,16 @@
    "loc": "p. 12, Table 7. Absolute maximum ratings"
   },
   "vin_max_V": {
+   "max": 5.5,
+   "cond": "input voltage 2.7 / 5.0 / 5.5 V min/typ/max",
+   "src": "ds",
+   "loc": "p. 12, Table 8, recommended operating conditions"
+  },
+  "vin_abs_max_V": {
    "max": 6.0,
    "cond": "absolute maximum VIN (recommended operating 2.7 to 5.5 V, 5.0 V typ)",
    "src": "ds",
-   "loc": "p. 12, Table 7. Absolute maximum ratings / Table 8"
+   "loc": "p. 12, Table 7. Absolute maximum ratings"
   },
   "iout_max_A": {
    "max": 0.5,
@@ -58,6 +64,24 @@
    "loc": "p. 14, Table 12. Supply current characteristics"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "this record holds 191 K/W of the SOT23-5L package; Table 7 has 160 K/W for SO-8 (MTR) and 220 K/W for MSOP8 (TTR).",
+   "used": "the value of the package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "rds_on_mohm"
+   ],
+   "says": "this record holds the row of VIN = 2.7 V, 120 mOhm typ and 160 max; the full record of STMPS2151STR holds the row of VIN = 5.0 V, 90 typ and 110 max. In Table 9 the two loads (500 mA for STMPS2141/2151, 1000 mA for STMPS2161/2171) stand in the parameter column and span both rows, so the 5.0 V row holds for STMPS2151 too.",
+   "used": "each record names its input voltage."
+  }
+ ],
  "notes": [
   "Second pass: ST's own document (DocID013793 Rev 7) from a distributor mirror. The 5.0 V / 1000 mA RON row of Table 9 belongs to STMPS2161/2171 and is not recorded. The LCSC-hosted 'STMPS2151STR' PDF found in the same search is a Tokmas part, not this ST document, and was discarded."
  ]

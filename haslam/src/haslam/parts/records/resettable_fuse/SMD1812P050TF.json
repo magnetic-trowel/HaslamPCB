@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMD1812P050TF",
+ "manufacturer": "RUILON",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "SMD1812P050TF: resettable fuse, polymer PTC, 0.5 A hold, 15 V, 1812.",
+ "family": "RUILON SMD1812, 1812 resettable fuse",
+ "variants": [
+  {
+   "mpn": "SMD1812P050TF",
+   "note": "this record"
+  },
+  {
+   "mpn": "SMD1812P110TF/33",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cfa74b12b2251ef3c7fa909bdad1e8a9.pdf?productCode=C21000",
+   "revision": "A6/2025-04-01",
+   "retrieved": "2026-12-25",
+   "sha256": "fd00a32cd6588696ccfbaa7834793c5a9f5f2a933d01019303bf2dbe730d488e",
+   "note": "copy of the maker's sheet kept by LCSC under C21000"
+  }
+ ],
+ "package": {
+  "name": "1812",
+  "body_mm": [
+   4.73,
+   3.41,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.49,
+    0,
+    1.78,
+    3.45
+   ],
+   [
+    2,
+    2.49,
+    0,
+    1.78,
+    3.45
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 8 recommended pads, length, width and gap 1.78 3.45 3.2 mm; largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.5,
+   "cond": "25 C, still air",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 1.0,
+   "cond": "25 C, still air",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 15.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 30.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 150.0,
+   "cond": "new part, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 1000.0,
+   "cond": "1 h after reflow soldering, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 8.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 0.15,
+   "cond": "at trip_at_A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.8,
+   "cond": "tripped, 25 C, still air",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     0.59
+    ],
+    [
+     -20,
+     0.57
+    ],
+    [
+     0,
+     0.55
+    ],
+    [
+     25,
+     0.5
+    ],
+    [
+     40,
+     0.45
+    ],
+    [
+     50,
+     0.43
+    ],
+    [
+     60,
+     0.35
+    ],
+    [
+     70,
+     0.3
+    ],
+    [
+     85,
+     0.23
+    ]
+   ],
+   "cond": "still air",
+   "method": "table",
+   "loc": "p. 6 thermal derating table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The curves of the figure are not told apart by a readable label."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

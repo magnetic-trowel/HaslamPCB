@@ -1,0 +1,329 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8845AABZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8845AABZ: current-mode PWM controller for one external MOSFET, starts at 8.4 V, stops at 7.6 V, duty cycle to 50 %, 30 V supply rating, 1 A gate driver, clock by a resistor and a capacitor to 2 MHz, pin compatible with the UC3842 type, SOIC-8 (M8.15).",
+ "family": "ISL884xA",
+ "variants": [
+  {
+   "mpn": "ISL8840AABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8840AAUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8842AABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8842AAUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8843AABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8843AAUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8844AABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8844AAUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8845AABZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL8845AAUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL8845AABZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8840a-isl8841a-isl8842a-isl8843a-isl8844a-isl8845a-datasheet",
+   "revision": "FN6320 Rev 4.00",
+   "retrieved": "2026-12-25",
+   "sha256": "7c4df857364a6068a4f43b4e8baf1730b1881af05b642728ab0199678b050e96"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (M8.15)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "7",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "CS",
+   "4": "RTCT",
+   "5": "GND",
+   "6": "OUT",
+   "7": "VDD",
+   "8": "VREF"
+  },
+  "src": "ds",
+  "loc": "p. 17 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 30.0,
+   "cond": "supply voltage range, typical",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.53,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2900.0,
+   "max": 4000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "SOIC package",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "startup_uA": {
+   "typ": 90.0,
+   "max": 125.0,
+   "cond": "VDD below the start threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.925,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "VREF pin",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 2.5,
+   "typ": 3.0,
+   "max": 3.5,
+   "cond": "VDD 15 V, 10 kohm and 3.3 nF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_sense_offset_mV": {
+   "min": 95.0,
+   "typ": 100.0,
+   "max": 105.0,
+   "cond": "VDD 15 V, 10 kohm and 3.3 nF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.4,
+   "max": 9.0,
+   "cond": "VDD 15 V, 10 kohm and 3.3 nF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.3,
+   "typ": 7.6,
+   "max": 8.0,
+   "cond": "VDD 15 V, 10 kohm and 3.3 nF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.8,
+   "cond": "VDD 15 V, 10 kohm and 3.3 nF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 47.0,
+   "typ": 48.0,
+   "cond": "VDD 15 V, 10 kohm and 3.3 nF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 48.0,
+   "typ": 51.0,
+   "max": 53.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1/(t_C + t_D), t_C = 0.533*R_T*C_T, t_D = -R_T*C_T*ln((0.008*R_T - 3.83)/(0.008*R_T - 1.71)), R_T in ohm from VREF to RTCT, C_T from RTCT to GND; the versions with 50 % duty cycle switch at half of it",
+   "src": "ds",
+   "loc": "p. 13 eq. 1 to 3",
+   "method": "text",
+   "check": "computed: 10 kohm, 3.3 nF: 54 kHz, the table gives 51 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 9 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 38 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names 2 MHz as the highest clock and no lower end."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the clamp of COMP limits the signal at CS to 1 V, so the sense resistor sets the limit."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

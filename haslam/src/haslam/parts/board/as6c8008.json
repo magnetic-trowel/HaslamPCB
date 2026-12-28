@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS6C8008",
+ "manufacturer": "Alliance Memory",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AS6C8008(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/80a725f9a8c62b0f57cac1e7d0c3277f.pdf?productCode=C1349342",
+   "revision": "V 1.0, January 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "11c793f03b3c478d75c1b24b2aad8a4078ec21d52dc1c21f9f2bf7ff0cd3423f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "max": 0.06,
+   "cond": "ICC, shortest cycle, 55 ns part: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "max": 0.012,
+   "cond": "ICC1, cycle time 1 us: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "ICC, shortest cycle, 55 ns part: max 60 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the shortest cycle 30 mA typ, 60 mA max; one access per microsecond 4 mA typ, 12 mA max; deselected 6 uA typ.",
+   "used": "reading or writing at the shortest cycle as nominal and maximum, one access per microsecond as the low end."
+  }
+ ]
+}

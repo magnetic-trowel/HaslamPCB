@@ -4,7 +4,7 @@
  "manufacturer": "Texas Instruments",
  "class": "controller",
  "status": "board record",
- "match": "(?i)^TPS62260",
+ "match": "(?i)^TPS62260(?!DDC)",
  "library": "tps62260.pdf",
  "sources": [
   {
@@ -35,6 +35,12 @@
    "src": "ds",
    "loc": "p. 4, Thermal Information"
   },
+  "theta_jc_top_K_W": {
+   "typ": 88.5,
+   "cond": "RthJC(top), DRV [WSON]",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
   "theta_jb_K_W": {
    "typ": 37.2,
    "cond": "RthetaJB, DRV [WSON] 6 pins (SOT DDC 5-pin: 48.8; psiJB is 37.6 for DRV)",
@@ -42,6 +48,12 @@
    "loc": "p. 4, Thermal Information"
   },
   "vin_max_V": {
+   "max": 6,
+   "cond": "supply voltage VIN 2 to 6 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
    "max": 7,
    "cond": "absolute maximum VIN; recommended supply 2 to 6 V, electrical-spec input range 2.3 to 6 V",
    "src": "ds",

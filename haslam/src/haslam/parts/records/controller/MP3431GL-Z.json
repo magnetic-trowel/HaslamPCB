@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP3431GL-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP3431GL-Z: 0.8 to 13 V input (2.7 V to start), synchronous boost up to 16 V output, 6.5/10 mohm switches, 21.5 A switch current limit, input current limit by a resistor, 600 kHz, constant off-time control with external compensation, pulse-skip, ultrasonic or forced continuous mode, QFN-13 3 x 4 mm.",
+ "family": "MP3431",
+ "variants": [
+  {
+   "mpn": "MP3431GL-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/541f/A700000013717193.pdf",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "09dd68346025472e89e92778ceb76d05b19222894f8d424b9d00d7a8b2bafa0f",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-13 3 x 4 mm",
+  "body_mm": [
+   4.0,
+   3.0,
+   1.0
+  ],
+  "loc": "p. 25: nominal body, greatest height; pins from p. 2. The drawing also gives a land pattern",
+  "pins": {
+   "1": "SW",
+   "2": "VDD",
+   "3": "SS",
+   "4": "COMP",
+   "5": "FB",
+   "6": "AGND",
+   "7": "PGND",
+   "8": "VOUT",
+   "9": "ILIM",
+   "10": "MODE",
+   "11": "EN",
+   "12": "VIN",
+   "13": "BST"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "4-layer board (JESD51-7), 31 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.0,
+   "cond": "4-layer board (JESD51-7), 4 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "startup_vin_V": {
+   "min": 2.7,
+   "max": 13.0,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 13.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "max": 16.0,
+   "cond": "lowest: VIN",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vcc_uvlo_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "max": 2.6,
+   "cond": "VDD rising",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 2.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 450.0,
+   "max": 550.0,
+   "cond": "measured on VOUT, 9 V, not switching, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_threshold_V": {
+   "typ": 1.23,
+   "cond": "rising, switching starts",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "max": 1.0,
+   "cond": "threshold, rising",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "threshold, falling",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "VOUT 9 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "lower switch, by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_max_us": {
+   "typ": 7.5,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gain_V_V": {
+   "typ": 300.0,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gm_uS": {
+   "typ": 450.0,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_source_uA": {
+   "typ": 63.0,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_sink_uA": {
+   "typ": 60.0,
+   "cond": "printed as a negative current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 22.0,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 6.0,
+   "typ": 7.5,
+   "max": 9.0,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 6.5,
+   "cond": "boost switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 10.0,
+   "cond": "rectifier",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_leakage_uA": {
+   "max": 0.15,
+   "cond": "16 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 19.0,
+   "typ": 21.5,
+   "max": 23.5,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "output_ovp_V": {
+   "typ": 16.5,
+   "cond": "VIN 3.3 V, VEN 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.5,
+   "max": 22.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 600 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "500 to 700 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), p. 1: 9 V",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "computed: R1 750 kohm, R2 93.1 kohm: 9.056 V"
+  },
+  "soft_start": {
+   "expr": "C_SS[nF] = t_rise[ms]*7.5 uA/1 V, C_SS from SS to AGND",
+   "src": "ds",
+   "loc": "p. 21 eq. 8",
+   "check": "computed: 3 ms: 22.5 nF; the sheet takes 22 nF for about 3 ms"
+  },
+  "current_limit_setting": {
+   "expr": "R_ILIM[kohm] = 980/(3.45*(I_IN[A] - (1.2 - 0.12*V_IN[V]))) - 1, the average input current limit, R_ILIM from ILIM to AGND through 1 kohm",
+   "src": "ds",
+   "loc": "p. 21 eq. 9",
+   "check": "computed: 13 A at 3.3 V: 22.29 kohm, the example of the sheet"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 25); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

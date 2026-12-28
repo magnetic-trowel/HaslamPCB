@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV3502",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLV3502(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+   "revision": "SBOS321E, March 2005, revised April 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "fcfbeffce874629849fe7b2324fa40731a41453b587b8f50782f0ff42311b946"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0064,
+   "cond": "quiescent current per comparator 3.2 mA typ x 2, VS = 5 V, VO = high",
+   "src": "ds",
+   "loc": "p. 5, 6.6 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "quiescent current per comparator 5 mA max x 2, VS = 5 V, VO = high",
+   "src": "ds",
+   "loc": "p. 5, 6.6 Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The table prints one quiescent current, 3.2 mA typ and 5 mA max, for the single and the dual and does not say per channel.",
+   "used": "it is taken per comparator: twice the value for the dual."
+  }
+ ]
+}

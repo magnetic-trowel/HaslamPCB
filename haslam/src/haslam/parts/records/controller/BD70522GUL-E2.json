@@ -1,0 +1,247 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD70522GUL-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD70522GUL-E2: 2.5 to 5.5 V input, 0.5 A synchronous buck with 180 nA quiescent current, nine output voltages of 1.2 to 3.3 V by two pins, 300/150 mohm switches, constant on-time control, 100 % duty, power good, output discharge, 9-ball VCSP50L1C.",
+ "family": "BD70522GUL",
+ "variants": [
+  {
+   "mpn": "BD70522GUL-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd70522gul-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "c4eb1c55782e7cc6d623b7e77ab262b3648f1c0a1b2710be4b7f0ba2557e7abc",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VCSP50L1C 1.76 x 1.56 mm, 0.5 mm pitch",
+  "body_mm": [
+   1.76,
+   1.56,
+   0.57
+  ],
+  "loc": "p. 23: nominal body, greatest height; the sheet gives no land pattern. Pins from p. 3",
+  "pins": {
+   "A1": "PGND",
+   "A2": "LX",
+   "A3": "VIN",
+   "B1": "VOUT",
+   "B2": "AGND",
+   "B3": "EN",
+   "C1": "PG",
+   "C2": "VSEL2",
+   "C3": "VSEL1"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 168.8,
+   "cond": "4-layer board, 50 x 58 mm",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "typ": 3.6,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "inductor_uH": {
+   "typ": 2.2,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "cout_uF": {
+   "min": 10.0,
+   "typ": 22.0,
+   "max": 100.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 0.18,
+   "max": 1.0,
+   "cond": "not switching, VSEL at VIN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 2.3,
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "50 mA, printed in ohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "max": 230.0,
+   "cond": "50 mA, printed in ohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 1.225,
+   "typ": 1.75,
+   "max": 2.275,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 0.68,
+   "typ": 0.97,
+   "max": 1.26,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_discharge_ohm": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 3.3,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 1.5,
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Constant on-time control; the switching frequency depends on load and output voltage",
+   "src": "ds",
+   "loc": "p. 10 figures 15 to 18",
+   "check": "No figure in the tables.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT by VSEL1/VSEL2: GND/OPEN 1.2 V, OPEN/GND 1.5 V, GND/GND 1.8 V, VIN/GND 2.0 V, OPEN/VIN 2.5 V, VIN/OPEN 2.8 V, OPEN/OPEN 3.0 V, GND/VIN 3.2 V, VIN/VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 table 1",
+   "check": "Accuracy: 2 % at 10 mA, 2.5 % at 100 mA."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Shown only as curves against the load (p. 10); no value in the tables."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is selected by pins and divided inside; the sheet gives no reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

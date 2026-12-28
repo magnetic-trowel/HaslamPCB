@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA8424",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA8424(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca8424.pdf",
+   "revision": "SCDS341, March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "b7bec7e59bb6b0f1eabcf8690d326ba5d2dee1f369a5d1f1b9a9b912258516a5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3.3e-05,
+   "max": 4e-05,
+   "cond": "ICC, 400 kHz, oscillator on, 3.3 V: typ 33 uA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 5.4e-07,
+   "max": 1.6e-05,
+   "cond": "ICC, 0 kHz, oscillator off, 3.3 V: typ 0.54 uA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 8e-05,
+   "cond": "ICC, 1 MHz, oscillator on, 3.6 V: max 80 uA",
+   "src": "ds",
+   "loc": "p. 20, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Keyboard scanner; 3.3 V: bus at 400 kHz 33 uA typ, 40 uA max, waiting with the oscillator off 0.54 uA typ, 16 uA max; bus at 1 MHz up to 80 uA max (3.6 V). The LED current is not in it.",
+   "used": "the bus at 400 kHz as nominal, waiting as the low end, 1 MHz as the high end."
+  }
+ ]
+}

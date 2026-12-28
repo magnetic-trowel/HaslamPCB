@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EUP3476DIR1",
+ "manufacturer": "Eutech Microelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "EUP3476DIR1: 4.5 to 28 V input, 3 A synchronous buck, 135/90 mohm switches, 500 kHz, current-mode control with external compensation, adjustable soft start, SOP-8 with exposed pad.",
+ "family": "EUP3476",
+ "variants": [
+  {
+   "mpn": "EUP3476DIR1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/214ee1e27efa4b7eb4b684b37382811d.pdf?productCode=C158090",
+   "revision": "Ver 1.6",
+   "retrieved": "2026-12-25",
+   "sha256": "b832afa918e72aee1b259c6c8b96e72198c538d12ed8700e5448653172fbc4ed",
+   "note": "copy of the maker's sheet kept by LCSC under C158090"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "loc": "p. 13: nominal body, greatest height; pins from p. 3",
+  "pins": {
+   "1": "BS",
+   "2": "IN",
+   "3": "SW",
+   "4": "GND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "EN",
+   "8": "SS",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 26.0,
+   "cond": "from the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 3.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 1100.0,
+   "max": 1500.0,
+   "cond": "VEN 2 V, VCOMP 0.35 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gain_V_V": {
+   "typ": 400.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "typ": 400.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 135.0,
+   "cond": "0.3 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 90.0,
+   "cond": "0.3 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.8,
+   "cond": "upper switch, least duty cycle",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_limit_negative_A": {
+   "typ": 1.0,
+   "cond": "lower switch, drain to source, printed negative",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 5.6,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "VFB 0.76 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_short_kHz": {
+   "typ": 100.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 110.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.0,
+   "max": 4.2,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_uA": {
+   "typ": 6.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 15.0,
+   "cond": "CSS 0.1 uF, 0.3 ms without a capacitor",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "400 to 600 kHz; 100 kHz in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 31.25 kohm, R2 10 kohm: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

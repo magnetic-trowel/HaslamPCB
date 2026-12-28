@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61160DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61160DRVR: 2.7-18 V input non-synchronous step-up white LED driver with an integrated 40 V, 0.3 ohm switch, 0.7 A peak current limit, 600 kHz, 0.2 V feedback for the LED current, 26 V open-LED protection, external compensation, WSON-6 (DRV0006A).",
+ "family": "TPS61160 (26 V open-LED protection) and TPS61161 (38 V)",
+ "variants": [
+  {
+   "mpn": "TPS61160DRVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS61161DRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61161.pdf",
+   "revision": "SLVS791E - NOVEMBER 2007 - REVISED JULY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "877eda00a4488bfdbd81e9df139353ff4dfb17535f26e8668394608aecc6c98b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 38.0,
+   "cond": "from VIN, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "max": 1800.0,
+   "cond": "switching without load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "CTRL at ground, VIN 4.2 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.2,
+   "max": 2.5,
+   "cond": "70 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "CTRL",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "CTRL",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.196,
+   "typ": 0.2,
+   "max": 0.204,
+   "cond": "FB, full brightness",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 93.0,
+   "typ": 95.0,
+   "cond": "VFB 100 mV",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "cond": "minimum on pulse width",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 240.0,
+   "typ": 320.0,
+   "max": 400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_ro_Mohm": {
+   "typ": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.56,
+   "typ": 0.7,
+   "max": 0.84,
+   "cond": "at the maximum duty cycle",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 96.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 89.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 65.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 66.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 40.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "ovp_V": {
+   "min": 25.0,
+   "typ": 26.0,
+   "max": 27.0,
+   "cond": "open LED protection at SW",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 600 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 972 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "I_LED = 200 mV/R_SET (from FB to ground); the LED string sets the output voltage",
+   "src": "ds",
+   "loc": "p. 6 feedback regulation voltage",
+   "check": "R_SET 10 ohm: 20 mA (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "COMP",
+   "3": "GND",
+   "4": "SW",
+   "5": "CTRL",
+   "6": "VIN",
+   "7": "analog ground plane (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 38 DRV0006A land pattern"
+ }
+}

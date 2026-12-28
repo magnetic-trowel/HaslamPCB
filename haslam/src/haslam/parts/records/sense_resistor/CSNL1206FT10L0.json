@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSNL1206FT10L0",
+ "manufacturer": "Stackpole",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "CSNL1206FT10L0: current-sense resistor, metal plate chip, 10 mohm, 1206.",
+ "family": "Stackpole CSNL, metal plate sense resistors",
+ "variants": [
+  {
+   "mpn": "CSNL2512FT2L00",
+   "note": "own record"
+  },
+  {
+   "mpn": "CSNL1206FT10L0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9444ce144c3c2dc24d68fb5b4e41211a.pdf?productCode=C2479049",
+   "revision": "10/22/2020",
+   "retrieved": "2026-12-25",
+   "sha256": "3be63bad798b2af1d7aa4c5aff27e8ad48e39a936160f1b273551a81b3ba4f65",
+   "note": "copy of the maker's sheet kept by LCSC under C2479049"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.2,
+   1.6,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    0,
+    1.6,
+    2.18
+   ],
+   [
+    2,
+    1.3,
+    0,
+    1.6,
+    2.18
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended solder pads, length, width and gap 1.60 2.18 1.00 mm. Body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 10,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 4 how to order",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 80.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives no inductance."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

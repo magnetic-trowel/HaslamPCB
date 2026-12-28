@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25007MM/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25007MM: 9-42 V input, 0.5 A step-down converter with an integrated 0.74 ohm switch and an external diode, constant on-time without loop compensation, on-time and current-limit off-time by resistors, 2.5 V reference, VSSOP-8 (DGK0008A).",
+ "family": "LM25007",
+ "variants": [
+  {
+   "mpn": "LM25007MM/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM25007SD/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25007.pdf",
+   "revision": "SNVS401C - JANUARY 2006 - REVISED FEBRUARY 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "42720a02bcda1c065416438c3bf829b4ec0a22cecb215e507caf3ecf98b25ba8"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 42.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "VIN to RTN",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 675.0,
+   "cond": "not switching, FB at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "max": 150.0,
+   "cond": "RON/SD at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 740.0,
+   "max": 1340.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.535,
+   "typ": 0.725,
+   "max": 0.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "off_time_min_ns": {
+   "typ": 300.0,
+   "cond": "FB at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 2.445,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "trip point for switch on",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "board not stated beside the value",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(1.42e-10*R_ON) (Hz, V, ohm), R_ON from VIN to RON/SD, in continuous conduction; t_ON = 1.42e-10*R_ON/V_IN",
+   "src": "ds",
+   "loc": "p. 7; p. 9 eq. 4",
+   "set_by": "resistor",
+   "check": "V_OUT 10 V, 200 kohm: 352 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R_top/R_bottom), divider from V_OUT to FB to ground",
+   "src": "ds",
+   "loc": "p. 5 FB reference threshold; p. 9 figure 7",
+   "check": "30 k and 10 k: 10 V, as figure 7"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "no range is printed"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BST",
+   "3": "RCL",
+   "4": "RTN",
+   "5": "FB",
+   "6": "RON/SD",
+   "7": "VCC",
+   "8": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 DGK0008A land pattern"
+ }
+}

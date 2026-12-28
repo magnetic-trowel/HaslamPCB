@@ -1,0 +1,720 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NSR1020MW2T1G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "NSR1020MW2T1G: 20 V 1 A Schottky diode in SOD-323; VF 0.54 V max (IF 1 A), IR 40 uA max at 25 C, CJ 25 pF, no SPICE model.",
+ "family": "onsemi NSR1020MW2, Schottky barrier diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nsr1020mw2t1-d.pdf",
+   "revision": "NSR1020MW2T1/D, October 2025, Rev. 4",
+   "retrieved": "2026-12-24",
+   "sha256": "6c447ff8d533828f81925d1692052c8aa774518063b90e656d00941c16b325ef"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (onsemi CASE 477)",
+  "body_mm": [
+   1.8,
+   1.35,
+   1.0
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.115,
+    0,
+    0.63,
+    0.83
+   ],
+   [
+    2,
+    1.115,
+    0,
+    0.63,
+    0.83
+   ]
+  ],
+  "loc": "case outline 477 \"Recommended mounting footprint\": pads 0.630 x 0.830 mm, centres 2.230 mm apart; body maxima",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 20.0,
+   "cond": "reverse voltage; peak reverse voltage 30 V",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "continuous direct current",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 2.0,
+   "cond": "period 1.5 s, duty cycle 66.7 %",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 5.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 0.54,
+   "cond": "IF 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 40.0,
+   "cond": "VR 15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_0A5_V": {
+   "max": 0.44,
+   "cond": "IF 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_0A1_V": {
+   "max": 0.33,
+   "cond": "IF 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_0A01_V": {
+   "max": 0.26,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_0A001_V": {
+   "max": 0.2,
+   "cond": "IF 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, derated by 2.0 mW/C above",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "cj_pF": {
+   "typ": 25.0,
+   "max": 29.0,
+   "cond": "VR 5.0 V, 1.0 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.561,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 20 V",
+   "src": "ds",
+   "loc": "p. 2 Figure 3 Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3031,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, T 25 C typical, max residual 15.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-0.989 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1675,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, T 25 C typical, max residual 15.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-0.989 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_85C_V": {
+   "typ": 0.2229,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, T 85 C typical, max residual 20.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.1-0.989 A",
+   "method": "fit"
+  },
+  "rd_fit_85C_ohm": {
+   "typ": 0.2116,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, T 85 C typical, max residual 20.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_85C over 0.1-0.989 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001005,
+     0.01308
+    ],
+    [
+     0.002063,
+     0.02939
+    ],
+    [
+     0.003751,
+     0.04216
+    ],
+    [
+     0.006593,
+     0.0543
+    ],
+    [
+     0.01388,
+     0.07538
+    ],
+    [
+     0.02492,
+     0.09999
+    ],
+    [
+     0.04188,
+     0.1235
+    ],
+    [
+     0.07444,
+     0.1516
+    ],
+    [
+     0.1139,
+     0.1777
+    ],
+    [
+     0.1881,
+     0.2112
+    ],
+    [
+     0.2967,
+     0.2459
+    ],
+    [
+     0.569,
+     0.3168
+    ],
+    [
+     0.9023,
+     0.3827
+    ],
+    [
+     0.9892,
+     0.4034
+    ]
+   ],
+   "cond": "T 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001005,
+     0.0588
+    ],
+    [
+     0.001461,
+     0.07086
+    ],
+    [
+     0.002063,
+     0.08155
+    ],
+    [
+     0.00385,
+     0.1008
+    ],
+    [
+     0.006593,
+     0.1172
+    ],
+    [
+     0.009945,
+     0.1307
+    ],
+    [
+     0.01762,
+     0.1516
+    ],
+    [
+     0.03656,
+     0.1785
+    ],
+    [
+     0.04909,
+     0.1914
+    ],
+    [
+     0.07444,
+     0.2097
+    ],
+    [
+     0.1265,
+     0.2381
+    ],
+    [
+     0.1783,
+     0.2593
+    ],
+    [
+     0.2667,
+     0.2851
+    ],
+    [
+     0.5441,
+     0.3466
+    ],
+    [
+     0.9023,
+     0.4075
+    ],
+    [
+     0.9892,
+     0.4256
+    ]
+   ],
+   "cond": "T 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001005,
+     0.1668
+    ],
+    [
+     0.001954,
+     0.1848
+    ],
+    [
+     0.003468,
+     0.1999
+    ],
+    [
+     0.006259,
+     0.2165
+    ],
+    [
+     0.00876,
+     0.2255
+    ],
+    [
+     0.01266,
+     0.2359
+    ],
+    [
+     0.01955,
+     0.2475
+    ],
+    [
+     0.0328,
+     0.2643
+    ],
+    [
+     0.05435,
+     0.2818
+    ],
+    [
+     0.09295,
+     0.3023
+    ],
+    [
+     0.1646,
+     0.3286
+    ],
+    [
+     0.274,
+     0.3536
+    ],
+    [
+     0.5489,
+     0.4014
+    ],
+    [
+     0.9023,
+     0.4491
+    ],
+    [
+     0.9525,
+     0.4602
+    ],
+    [
+     0.9892,
+     0.4643
+    ]
+   ],
+   "cond": "T 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "vf_vs_if_m45C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001005,
+     0.2733
+    ],
+    [
+     0.001351,
+     0.2803
+    ],
+    [
+     0.00212,
+     0.2888
+    ],
+    [
+     0.00356,
+     0.3002
+    ],
+    [
+     0.008326,
+     0.3181
+    ],
+    [
+     0.01762,
+     0.3356
+    ],
+    [
+     0.03191,
+     0.3496
+    ],
+    [
+     0.07444,
+     0.3716
+    ],
+    [
+     0.1603,
+     0.3954
+    ],
+    [
+     0.3223,
+     0.4255
+    ],
+    [
+     0.5347,
+     0.4548
+    ],
+    [
+     0.9023,
+     0.4905
+    ],
+    [
+     0.9892,
+     0.5016
+    ]
+   ],
+   "cond": "T -45 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "vf_vs_if_m55C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001005,
+     0.2968
+    ],
+    [
+     0.002063,
+     0.3114
+    ],
+    [
+     0.00385,
+     0.324
+    ],
+    [
+     0.00876,
+     0.3413
+    ],
+    [
+     0.01762,
+     0.3563
+    ],
+    [
+     0.0328,
+     0.3711
+    ],
+    [
+     0.07444,
+     0.3923
+    ],
+    [
+     0.1691,
+     0.4196
+    ],
+    [
+     0.2971,
+     0.4433
+    ],
+    [
+     0.4447,
+     0.4629
+    ],
+    [
+     0.9023,
+     0.5044
+    ],
+    [
+     0.9892,
+     0.5155
+    ]
+   ],
+   "cond": "T -55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.1108,
+     1.797
+    ],
+    [
+     1.519,
+     2.724
+    ],
+    [
+     10.03,
+     6.852
+    ],
+    [
+     15.01,
+     10.2
+    ],
+    [
+     20.0,
+     15.68
+    ]
+   ],
+   "cond": "T 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2 Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.1108,
+     154.4
+    ],
+    [
+     1.519,
+     225.7
+    ],
+    [
+     11.03,
+     509.4
+    ],
+    [
+     15.01,
+     668.1
+    ],
+    [
+     20.0,
+     972.9
+    ]
+   ],
+   "cond": "T 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2 Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.1108,
+     1377.0
+    ],
+    [
+     1.263,
+     1978.0
+    ],
+    [
+     7.006,
+     3658.0
+    ],
+    [
+     11.03,
+     5546.0
+    ],
+    [
+     13.0,
+     7274.0
+    ],
+    [
+     14.0,
+     9038.0
+    ]
+   ],
+   "cond": "T 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2 Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "NSR0320MW2T1G"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     113.9
+    ],
+    [
+     0.4696,
+     83.1
+    ],
+    [
+     0.6295,
+     75.52
+    ],
+    [
+     0.7455,
+     68.59
+    ],
+    [
+     0.7844,
+     65.26
+    ],
+    [
+     0.983,
+     57.4
+    ],
+    [
+     1.337,
+     50.15
+    ],
+    [
+     2.48,
+     39.56
+    ],
+    [
+     3.502,
+     34.43
+    ],
+    [
+     4.523,
+     31.1
+    ],
+    [
+     6.496,
+     26.57
+    ],
+    [
+     9.644,
+     22.64
+    ],
+    [
+     13.65,
+     19.92
+    ],
+    [
+     19.99,
+     17.24
+    ]
+   ],
+   "cond": "the figure names no temperature, typical, the figure names no frequency",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 3 Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "NSR0320MW2T1G"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returns no file under this part's name."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "theta_K_W",
+   "reason": "The sheet gives no thermal resistance, only 200 mW at 25 C ambient derated by 2.0 mW/C."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_pF"
+   ],
+   "says": "cj_pF: the typical curve reads 30, above the table maximum of 29: figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_pF"
+   ],
+   "says": "cj_pF: the typical curve reads 30, the table 25 typical (+20%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The 150 C reverse curve leaves the figure at about 5 V and is not taken."
+ ]
+}

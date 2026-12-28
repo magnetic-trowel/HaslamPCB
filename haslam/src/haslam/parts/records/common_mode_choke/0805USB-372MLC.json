@@ -1,0 +1,170 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0805USB-372MLC",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for USB 2.0 lines (0805USB), turns 1:1, 0.189 µH, 320 mohm each winding, 0.5 A, 250 V between windings.",
+ "family": "Coilcraft 0805USB, wire-wound chip, ferrite, for USB 2.0 lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/ce4aa2f5-bab8-483b-8648-08c605ae7422/0805usb.pdf",
+   "revision": "Document 306-1 Revised 12/01/21",
+   "retrieved": "2026-12-25",
+   "sha256": "9cdc44f9db0e9d59c908390fb309c1c6ac62b914d2af7fd402ebe129aa6dacf9"
+  }
+ ],
+ "package": {
+  "name": "0805 (2.03 x 1.27 mm, 0805USB)",
+  "body_mm": [
+   2.03,
+   1.27,
+   1.65
+  ],
+  "lands_mm": [
+   [
+    "2",
+    -0.835,
+    -0.435,
+    0.76,
+    0.51
+   ],
+   [
+    "1",
+    0.835,
+    -0.435,
+    0.76,
+    0.51
+   ],
+   [
+    "4",
+    0.835,
+    0.435,
+    0.76,
+    0.51
+   ],
+   [
+    "3",
+    -0.835,
+    0.435,
+    0.76,
+    0.51
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 2.03 +-0.10 x 1.27 +-0.10 mm, height 1.65 mm max; land pattern: pads 0.76 x 0.51 mm, 0.91 mm and 0.36 mm between them; pins numbered in the land pattern"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 320.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row 0805USB-372ML"
+  },
+  "rated_current_A": {
+   "max": 0.5,
+   "cond": "in each winding, 20 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row 0805USB-372ML"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 1060.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row 0805USB-372ML"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 1400.0,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row 0805USB-372ML"
+  },
+  "differential_mode_cutoff_MHz": {
+   "typ": 820.0,
+   "cond": "where the differential attenuation is 3 dB",
+   "src": "ds",
+   "loc": "p. 1 table, row 0805USB-372ML"
+  },
+  "common_mode_inductance_uH": {
+   "min": 0.189,
+   "cond": "each winding, 100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row 0805USB-372ML"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The figure on p. 2 draws only some of the values of the series, not this one."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The figure on p. 2 draws only some of the values of the series, not this one."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

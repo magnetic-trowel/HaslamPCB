@@ -1,0 +1,561 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACT45B-110-2P-TL003",
+ "manufacturer": "TDK",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for CAN bus (ACT45B), turns 1:1, 11 µH, 600 mohm each winding, 0.25 A.",
+ "family": "TDK ACT45B, wire-wound chip, ferrite, for CAN bus",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cb07ecc75a61cece76a46e3958ee43a7.pdf?productCode=C76584",
+   "revision": "20221024",
+   "retrieved": "2026-12-25",
+   "sha256": "71c05ee00fa8a962cd326b4554f04fc19957d25b23eaea037214e895459d1b84",
+   "note": "copy of the maker's sheet kept by LCSC under C76584"
+  }
+ ],
+ "package": {
+  "name": "1812 (4.5 x 3.2 mm, ACT45B)",
+  "body_mm": [
+   4.5,
+   3.2,
+   3.0
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.275,
+    -1.25,
+    1.35,
+    0.9
+   ],
+   [
+    "4",
+    2.275,
+    -1.25,
+    1.35,
+    0.9
+   ],
+   [
+    "3",
+    2.275,
+    1.25,
+    1.35,
+    0.9
+   ],
+   [
+    "2",
+    -2.275,
+    1.25,
+    1.35,
+    0.9
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawing: 4.5 +-0.2 x 3.2 +-0.2 mm, height 2.8 +-0.2 mm (body_mm holds the maximum), pins numbered in the view from above; land pattern: 5.9 x 3.4 mm over all, 3.2 mm and 1.6 mm between the pads"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 3 circuit diagram: 1 to 4 and 2 to 3, \"no polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 600.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT45B-110-2P-TL003"
+  },
+  "rated_current_A": {
+   "max": 0.25,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT45B-110-2P-TL003"
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "leakage_inductance_uH": {
+   "typ": 0.05,
+   "cond": "stray inductance, 100 kHz",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT45B-110-2P-TL003"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "common_mode_impedance_10MHz_ohm": {
+   "min": 300.0,
+   "typ": 600.0,
+   "cond": "10 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT45B-110-2P-TL003"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 11.0,
+   "cond": "each winding, 100 kHz",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT45B-110-2P-TL003"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0103,
+     72.86
+    ],
+    [
+     1.3814,
+     102.8
+    ],
+    [
+     1.4656,
+     109.4
+    ],
+    [
+     1.8096,
+     135.8
+    ],
+    [
+     1.8282,
+     137.2
+    ],
+    [
+     2.3686,
+     177.6
+    ],
+    [
+     2.3919,
+     179.3
+    ],
+    [
+     3.0247,
+     225.3
+    ],
+    [
+     3.8608,
+     284.7
+    ],
+    [
+     4.0193,
+     295.8
+    ],
+    [
+     4.7528,
+     345.4
+    ],
+    [
+     5.1552,
+     371.2
+    ],
+    [
+     5.7646,
+     409.9
+    ],
+    [
+     6.9035,
+     478.6
+    ],
+    [
+     6.973,
+     482.7
+    ],
+    [
+     8.601,
+     575.5
+    ],
+    [
+     9.8991,
+     645.5
+    ],
+    [
+     11.401,
+     723.5
+    ],
+    [
+     13.704,
+     836.5
+    ],
+    [
+     18.295,
+     1039.0
+    ],
+    [
+     19.994,
+     1107.0
+    ],
+    [
+     24.333,
+     1274.0
+    ],
+    [
+     30.149,
+     1491.0
+    ],
+    [
+     32.699,
+     1583.0
+    ],
+    [
+     38.456,
+     1786.0
+    ],
+    [
+     42.983,
+     1941.0
+    ],
+    [
+     51.577,
+     2223.0
+    ],
+    [
+     54.818,
+     2326.0
+    ],
+    [
+     68.648,
+     2741.0
+    ],
+    [
+     72.276,
+     2845.0
+    ],
+    [
+     101.52,
+     3543.0
+    ],
+    [
+     105.44,
+     3624.0
+    ],
+    [
+     135.49,
+     4071.0
+    ],
+    [
+     142.67,
+     4144.0
+    ],
+    [
+     176.22,
+     4259.0
+    ],
+    [
+     202.72,
+     4170.0
+    ],
+    [
+     233.66,
+     3965.0
+    ],
+    [
+     269.15,
+     3682.0
+    ],
+    [
+     352.83,
+     3015.0
+    ],
+    [
+     420.68,
+     2545.0
+    ],
+    [
+     447.55,
+     2385.0
+    ],
+    [
+     534.72,
+     1923.0
+    ],
+    [
+     539.94,
+     1900.0
+    ],
+    [
+     627.48,
+     1567.0
+    ],
+    [
+     658.63,
+     1472.0
+    ],
+    [
+     716.96,
+     1321.0
+    ],
+    [
+     831.74,
+     1101.0
+    ],
+    [
+     847.42,
+     1078.0
+    ],
+    [
+     996.85,
+     903.9
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ACT45B-110-2P-TL003",
+   "uncertainty": "read from the vector drawing to 0.3% of the frame height, 2.3% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     34.713,
+     10.3
+    ],
+    [
+     47.705,
+     13.82
+    ],
+    [
+     50.473,
+     14.56
+    ],
+    [
+     62.969,
+     17.89
+    ],
+    [
+     64.903,
+     18.42
+    ],
+    [
+     78.016,
+     22.08
+    ],
+    [
+     86.343,
+     24.54
+    ],
+    [
+     104.43,
+     30.04
+    ],
+    [
+     111.07,
+     32.13
+    ],
+    [
+     123.17,
+     35.99
+    ],
+    [
+     145.95,
+     43.59
+    ],
+    [
+     148.94,
+     44.64
+    ],
+    [
+     188.05,
+     59.32
+    ],
+    [
+     201.76,
+     65.82
+    ],
+    [
+     212.14,
+     72.22
+    ],
+    [
+     238.44,
+     91.23
+    ],
+    [
+     253.11,
+     103.6
+    ],
+    [
+     267.67,
+     117.3
+    ],
+    [
+     291.83,
+     145.2
+    ],
+    [
+     317.48,
+     190.1
+    ],
+    [
+     325.16,
+     201.8
+    ],
+    [
+     333.04,
+     212.3
+    ],
+    [
+     347.81,
+     225.4
+    ],
+    [
+     353.86,
+     225.7
+    ],
+    [
+     359.59,
+     221.3
+    ],
+    [
+     365.85,
+     213.4
+    ],
+    [
+     372.4,
+     203.3
+    ],
+    [
+     385.29,
+     180.7
+    ],
+    [
+     410.15,
+     132.8
+    ],
+    [
+     427.12,
+     107.9
+    ],
+    [
+     443.57,
+     89.26
+    ],
+    [
+     452.28,
+     81.06
+    ],
+    [
+     477.16,
+     62.36
+    ],
+    [
+     499.76,
+     50.2
+    ],
+    [
+     518.62,
+     44.11
+    ],
+    [
+     542.99,
+     39.35
+    ],
+    [
+     583.29,
+     35.27
+    ],
+    [
+     624.0,
+     35.3
+    ],
+    [
+     657.96,
+     37.15
+    ],
+    [
+     676.19,
+     38.51
+    ],
+    [
+     708.23,
+     41.44
+    ],
+    [
+     730.13,
+     43.84
+    ],
+    [
+     778.3,
+     50.43
+    ],
+    [
+     844.06,
+     60.63
+    ],
+    [
+     888.41,
+     67.95
+    ],
+    [
+     996.85,
+     85.12
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ACT45B-110-2P-TL003, normal mode",
+   "uncertainty": "read from the vector drawing to 0.3% of the frame height, 2.3% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives an insulation resistance at the rated voltage but no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

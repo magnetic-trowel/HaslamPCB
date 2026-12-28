@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KSZ8081",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "KSZ8081(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5a41bfca447a4e13b0fff961d85fcf4f.pdf",
+   "revision": "DS00002202B",
+   "retrieved": "2026-12-24",
+   "sha256": "773e44836a09f1685748a28d9d74903c924f594d3379eca0a3e42564fe8f63e8"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.02,
+   "cond": "IDD3 energy detect power-down (no cable): typ 20 mA",
+   "src": "ds",
+   "loc": "p. 47, electrical characteristics, supply current"
+  },
+  "supply_A": {
+   "typ": 0.047,
+   "cond": "IDD2 100BASE-TX, full-duplex traffic at 100 % utilization, VDDIO = VDDA_3.3 = 3.3 V: typ 47 mA",
+   "src": "ds",
+   "loc": "p. 47, electrical characteristics, supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.047,
+   "cond": "IDD2 100BASE-TX, full-duplex traffic at 100 % utilization, VDDIO = VDDA_3.3 = 3.3 V: typ 47 mA",
+   "src": "ds",
+   "loc": "p. 47, electrical characteristics, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only. The transformer adds nothing: the drivers work in voltage mode, and its centre taps go to ground through 0.1 uF and to no supply (p. 59).",
+   "used": "full traffic as nominal and as the high end, no cable as the low end."
+  }
+ ]
+}

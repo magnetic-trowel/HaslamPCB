@@ -1,0 +1,189 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECS-MPI4040R2-1R0-R",
+ "manufacturer": "ECS",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±20 % magnetically shielded moulded power inductor (ECS ECS-MPI4040R2), 4.45 × 4.06 × 1.5 mm (height max), DCR 25 mΩ typ, Isat at 30 % drop 8.9 A, Irms at 40 °C rise 4.6 A; table values only.",
+ "family": "ECS-MPI4040R2, high current, high frequency miniature power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ecsxtal.com/store/pdf/ECS-MPI4040.pdf",
+   "revision": "ECS-MPI4040 Technical Data 1704, effective May 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "c6b958a83884c3be836aa7a0b19c5f92ed48ec5f8263308d0d8a53215a3b5cfd"
+  }
+ ],
+ "package": {
+  "name": "4040 (4.45 x 4.06 mm, R2, 1.5 mm high)",
+  "body_mm": [
+   4.45,
+   4.06,
+   1.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.65,
+    0,
+    1.65,
+    2.3
+   ],
+   [
+    2,
+    1.65,
+    0,
+    1.65,
+    2.3
+   ]
+  ],
+  "loc": "p. 4 Dimensions: 4.45 ±0.25 × 4.06 ±0.25 mm, height 1.5 mm max (body_mm: height maximum) and Recommended Pad Layout (the terminal axis is put on x); land pattern: two 1.65 × 2.3 mm pads, 4.95 mm overall, 1.65 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, OCL",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, note 1",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, note 1",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 25.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, DCR ±20 % @ 20 °C",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 8.9,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 4.6,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; on a copper trace 19.05 × 6.35 mm, 0.070 mm thick, in still air"
+  },
+  "core_flux_k_factor_G_per_uH_A": {
+   "typ": 935.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, K-factor",
+   "cond": "Bp-p (gauss) = K x L (µH) x ΔI (A, peak to peak)"
+  },
+  "isat_30pct_A": {
+   "typ": 8.9,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 4.6,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; on a copper trace 19.05 × 6.35 mm, 0.070 mm thick, in still air"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Irms"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Environmental data",
+   "cond": "operating"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Environmental data",
+   "cond": "operating"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 165.0,
+   "src": "ds",
+   "loc": "p. 1 Environmental data",
+   "cond": "component storage"
+  },
+  "dcr_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "src": "ds",
+   "loc": "table head, DCR",
+   "cond": "about the table value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     8.9,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ECS-MPI4040R2-1R0-R, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws % of OCL against current for all values of a height in one picture; it was not read. Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The sheet has a core loss against flux density figure and a K-factor per part (core_flux_k_factor_G_per_uH_A); the figure was not digitized. No AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

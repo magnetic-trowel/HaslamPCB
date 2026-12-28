@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC4017",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HC4017(?![0-9])",
+ "summary": "CD74HC4017: decade counter with decoded outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4017.pdf",
+   "revision": "SCHS200D High-Speed CMOS Logic November 1997 - Revised October 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "e65851dc4a35870ca82fee8704769f6a5f7d126300d5b3b07f8235241bbdd2bd"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 39.0,
+   "cond": "Cpd, CL = 15 pF 5",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_abs_max_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

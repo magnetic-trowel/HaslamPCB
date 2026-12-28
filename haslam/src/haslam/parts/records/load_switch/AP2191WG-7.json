@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP2191WG-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP2191WG-7: 2.7 to 5.5 V, 1.5 A, 95 mOhm power switch with fixed current limit, enabled by a high level, SOT-23-5 (SOT25).",
+ "family": "Diodes AP21x1, USB power switch",
+ "variants": [
+  {
+   "mpn": "AP2181WG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2181SG-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2181MPG-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2181FMG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2191WG-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP2191SG-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2191MPG-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP2191FMG-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3503b9b2ca5c403b85f6ca240a8ad6bb.pdf?productCode=C141321",
+   "revision": "DS31563 Rev. 8 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "79aae8cb1be7339c242cbd96b9943d1bf690b4c7578b2d392b5ffe0695de0c49",
+   "note": "copy of the maker's sheet kept by LCSC under C141321"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT25)",
+  "body_mm": [
+   3,
+   1.6,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "FLG",
+   "4": "EN",
+   "5": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 15 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.5,
+   "cond": "recommended output current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 95.0,
+   "max": 115.0,
+   "cond": "VIN 5 V, 1.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 45.0,
+   "max": 70.0,
+   "cond": "VIN 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "VIN 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 2.1,
+   "max": 2.6,
+   "cond": "VIN 5 V, VOUT 4.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 600.0,
+   "max": 1500.0,
+   "cond": "VIN 5 V, 1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 1.0,
+   "cond": "at IN, VOUT 5 V, VIN 0 V, disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 157.0,
+   "cond": "SOT25, FR-4 board with 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 140.0,
+   "cond": "VIN 5 V, 1.5 A, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 2.0,
+   "cond": "enabled into a short",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_trigger_A": {
+   "typ": 2.6,
+   "cond": "slowly rising load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 50.0,
+   "cond": "delay, VIN 5 V, 1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 4.0,
+   "typ": 7.0,
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 1.6,
+   "typ": 1.9,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.3,
+     120.0
+    ],
+    [
+     5.0,
+     95.0
+    ]
+   ],
+   "cond": "typical, 1.5 A, 25 C; the row at 5 V is that of the leaded packages, 90 mOhm in U-DFN2018-6",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds",
+   "same_as": "AP2181FMG-7"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -45.0,
+     85.0
+    ],
+    [
+     0.0,
+     100.0
+    ],
+    [
+     25.0,
+     108.0
+    ],
+    [
+     50.0,
+     116.0
+    ],
+    [
+     90.0,
+     129.5
+    ]
+   ],
+   "cond": "typical, VIN 5 V, package not named; x = ambient temperature",
+   "method": "digitized",
+   "loc": "p. 8 Static Drain-Source On-State Resistance vs Ambient Temperature, 5 V line",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "AP2181FMG-7"
+  }
+ },
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_vs_temperature"
+   ],
+   "says": "The table gives 90 to 95 mOhm typ at 5 V and 25 C, the figure on p. 8 about 108 mOhm.",
+   "used": "the table in rds_on_mohm, the figure in the curve"
+  }
+ ],
+ "notes": [
+  "The body height of 1.40 mm is the largest: 1.30 mm of the body and 0.10 mm of standoff.",
+  "The sheet prints the order codes as AP21X1."
+ ]
+}

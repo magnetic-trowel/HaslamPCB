@@ -1,0 +1,178 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TR3B105K035C2000",
+ "manufacturer": "Vishay",
+ "class": "capacitor",
+ "technology": "tantalum",
+ "status": "research record",
+ "summary": "Vishay TR3 low ESR molded tantalum (MnO2) chip, 1 uF +-10 % 35 V (23 V at 125 °C), 1411 (3528-21 metric, Vishay case B), 2000 mohm ESR at 100 kHz, 0.21 A ripple at 100kHz, 25 °C, 1000 h",
+ "family": "Vishay TR3 low ESR molded tantalum (MnO2) chip",
+ "variants": [
+  "TR3B105M035C2000 (+-20 %)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c5f9b7c0f8613b1c35c9e192ca7f1c7.pdf?productCode=C4749238",
+   "retrieved": "2026-12-25",
+   "sha256": "83d888f5a8ff6d76c4bb9670a82d1d4949cc59e7d31370001b3e4a60e621d1d3",
+   "revision": "Vishay TR3 data sheet, document 40080, 23-Mar-2022"
+  }
+ ],
+ "package": {
+  "name": "1411 (3528-21 metric, Vishay case B)",
+  "body_mm": [
+   3.5,
+   2.8,
+   2.1
+  ],
+  "pins": {
+   "1": "anode (+), polarity band",
+   "2": "cathode (-)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.725,
+    0,
+    1.8,
+    3.0
+   ],
+   [
+    2,
+    1.725,
+    0,
+    1.8,
+    3.0
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 2 \"Dimensions\", case B; body height: the maximum; pads p. 24 \"Pad Dimensions\": A 3 (minimum), B 1.8, C 1.65, D 5.25 mm; pin 1 is the anode by this record"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "120 Hz, 25 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "tolerance code of the part number",
+   "src": "sheet",
+   "loc": "p. 1 \"Ordering Information\""
+  },
+  "rated_V": {
+   "max": 35.0,
+   "cond": "rated voltage up to 85 °C",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000"
+  },
+  "category_V": {
+   "max": 23.0,
+   "cond": "category voltage at 125 °C",
+   "src": "sheet",
+   "loc": "p. 15 heading of the group"
+  },
+  "surge_V": {
+   "max": 46.0,
+   "cond": "surge voltage at 85 °C",
+   "src": "sheet",
+   "loc": "p. 26 \"Typical Performance Characteristics\""
+  },
+  "surge_125C_V": {
+   "max": 28.0,
+   "cond": "surge voltage at 125 °C",
+   "src": "sheet",
+   "loc": "p. 26 \"Typical Performance Characteristics\""
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, at a reduced voltage above 85 °C",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "rated_temperature_C": {
+   "max": 85.0,
+   "cond": "highest temperature at the rated voltage",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.04,
+   "cond": "120 Hz, 25 °C",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000"
+  },
+  "esr_100kHz_mohm": {
+   "max": 2000.0,
+   "cond": "100 kHz, 25 °C",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000"
+  },
+  "ripple_current_100kHz_25C_A": {
+   "max": 0.21,
+   "cond": "100 kHz, 25 °C, rms",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000; temperature: p. 26 \"Typical Performance Characteristics\""
+  },
+  "ripple_current_100kHz_85C_A": {
+   "max": 0.189,
+   "cond": "100 kHz, 85 °C, rms; 0.9 x the value at 25 °C",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000; temperature: p. 26 \"Typical Performance Characteristics\"",
+   "method": "computed"
+  },
+  "ripple_current_100kHz_125C_A": {
+   "max": 0.084,
+   "cond": "100 kHz, 125 °C, rms; 0.4 x the value at 25 °C",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000; temperature: p. 26 \"Typical Performance Characteristics\"",
+   "method": "computed"
+  },
+  "leakage_current_uA": {
+   "max": 0.5,
+   "cond": "rated voltage, after 5 minutes through 1 kohm, 25 °C",
+   "src": "sheet",
+   "loc": "p. 15 \"Standard Ratings\", row TR3B105(1)035(2)2000"
+  },
+  "endurance_s": {
+   "min": 3600000.0,
+   "cond": "1000 h, rated voltage at 85 °C, or 2/3 of the rated voltage at 125 °C",
+   "src": "sheet",
+   "loc": "p. 28 life test"
+  },
+  "msl_count": {
+   "typ": 1,
+   "cond": "moisture sensitivity level",
+   "src": "sheet",
+   "loc": "p. 1 \"Features\""
+  },
+  "body_thickness_mm": {
+   "min": 1.7,
+   "typ": 1.9,
+   "max": 2.1,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 \"Dimensions\", case B"
+  }
+ },
+ "notes": [
+  "The sheet shows typical curves of impedance and ESR over frequency for a few parts only (p. 18); they are not read into this record.",
+  "Leakage current: at most 10 times the listed value at 85 °C and 12 times at 125 °C (p. 27).",
+  "The ESR may rise to 1.25 times the limit after mounting (p. 1).",
+  "The sheet recommends this rating for a 15 V rail (p. 26).",
+  "Generated by partgen_tantalum.py."
+ ]
+}

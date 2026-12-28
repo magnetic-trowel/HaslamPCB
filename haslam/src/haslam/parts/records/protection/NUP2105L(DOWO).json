@@ -1,0 +1,288 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NUP2105L(DOWO)",
+ "manufacturer": "DOWO (Dongwo Electronics)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NUP2105L(DOWO): two-line 24 V, 30 pF CAN bus protector in SOT-23; stand-off 24 V, clamps at 45 V typical at 9 A (8/20 us pulse), 30 pF.",
+ "family": "DOWO (Dongwo Electronics) NUP2105L",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/aeac3e6bca2c45c4366fd2051a426df9.pdf?productCode=C284104",
+   "revision": "NUP2105L",
+   "retrieved": "2026-12-25",
+   "sha256": "0306834f141727d5a95e00be8a67dece76b77c3f5696766e42c6793538297e43"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (DOWO)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    -0.95,
+    1.4,
+    1.0
+   ],
+   [
+    2,
+    -1.1,
+    0.95,
+    1.4,
+    1.0
+   ],
+   [
+    3,
+    1.1,
+    0,
+    1.4,
+    1.0
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Land Pattern\": pads 1.00 x 1.40 mm, 0.95 mm to the centre line, rows 2.20 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.0,
+   "typ": 28.5,
+   "max": 30.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "line to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 9.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 420.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "printed as operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 40.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 35.0
+  },
+  "vclamp_V": {
+   "max": 58.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 45.0
+  },
+  "vclamp_at_A": {
+   "typ": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.015,
+     30.98
+    ],
+    [
+     1.345,
+     31.32
+    ],
+    [
+     1.693,
+     31.67
+    ],
+    [
+     2.208,
+     32.18
+    ],
+    [
+     2.886,
+     32.81
+    ],
+    [
+     3.704,
+     33.65
+    ],
+    [
+     4.687,
+     34.87
+    ],
+    [
+     5.835,
+     36.43
+    ],
+    [
+     7.002,
+     38.03
+    ],
+    [
+     8.255,
+     39.71
+    ],
+    [
+     9.457,
+     41.33
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     3.14,
+     22.3
+    ],
+    [
+     4.392,
+     19.58
+    ],
+    [
+     5.018,
+     18.45
+    ],
+    [
+     5.643,
+     17.48
+    ],
+    [
+     6.894,
+     15.91
+    ],
+    [
+     8.771,
+     14.25
+    ],
+    [
+     10.62,
+     13.1
+    ],
+    [
+     12.27,
+     12.64
+    ],
+    [
+     24.04,
+     11.92
+    ]
+   ],
+   "cond": "line to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

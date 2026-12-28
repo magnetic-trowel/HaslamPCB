@@ -1,0 +1,375 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B230-13-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "diode",
+ "status": "research record",
+ "summary": "B230-13-F: 30 V 2 A Schottky rectifier in SMB; VF 0.5 V max (IF 2.0 A), IR 500 uA max at 25 C, CJ 200 pF, no SPICE model.",
+ "family": "Diodes Incorporated B220-B260, Schottky barrier rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/11b1b225bbbe69b8cf74d011dfc10ace.pdf?productCode=C12889",
+   "revision": "DS13004 Rev. 22-2, July 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "19ab27e98e717e7012275062b715964897882f3ce95eab846f71d5f2b485ab5b"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA, Diodes Incorporated)",
+  "body_mm": [
+   4.315,
+   3.62,
+   2.5
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.15,
+    0,
+    2.5,
+    2.3
+   ],
+   [
+    2,
+    2.15,
+    0,
+    2.5,
+    2.3
+   ]
+  ],
+  "loc": "package outline SMB: length 4.06-4.57, width 3.30-3.94, height 2.00-2.50 mm, middles, height the maximum; suggested pad layout SMB: centres 4.30, pads 2.50 x 2.30, gap 1.80, 6.80 mm over both",
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 30.0,
+   "cond": "peak repetitive, working peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 2.0,
+   "cond": "average rectified output, 60 Hz half wave, resistive or inductive load",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 50.0,
+   "cond": "8.3 ms single half sine wave superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 20.0,
+   "cond": "junction to lead; the sheet names no mounting",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 0.5,
+   "cond": "IF 2.0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "B240-13-F"
+  },
+  "ir_uA": {
+   "max": 500.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "B240-13-F"
+  },
+  "ir_100C_uA": {
+   "max": 20000.0,
+   "cond": "rated VR, 100 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "B240-13-F"
+  },
+  "cj_pF": {
+   "max": 200.0,
+   "cond": "VR 40 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 4.6,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 30 V",
+   "src": "ds",
+   "loc": "p. 3 Fig. 3 Total Capacitance vs. Reverse Voltage",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3037,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 19.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.2-2 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.07209,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 19.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.2-2 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01047,
+     0.2187
+    ],
+    [
+     0.03128,
+     0.2403
+    ],
+    [
+     0.06153,
+     0.2586
+    ],
+    [
+     0.1542,
+     0.2896
+    ],
+    [
+     0.2982,
+     0.318
+    ],
+    [
+     0.5123,
+     0.3455
+    ],
+    [
+     1.193,
+     0.3988
+    ],
+    [
+     2.143,
+     0.4446
+    ],
+    [
+     3.379,
+     0.4862
+    ],
+    [
+     5.034,
+     0.5266
+    ],
+    [
+     6.946,
+     0.5634
+    ],
+    [
+     9.117,
+     0.5934
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 1 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "B240-13-F"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.632,
+     2.756
+    ],
+    [
+     12.71,
+     4.301
+    ],
+    [
+     18.16,
+     5.526
+    ],
+    [
+     24.02,
+     8.066
+    ],
+    [
+     27.31,
+     12.05
+    ],
+    [
+     30.0,
+     17.89
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 30 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.348,
+     43.68
+    ],
+    [
+     17.76,
+     145.8
+    ],
+    [
+     21.01,
+     181.7
+    ],
+    [
+     24.3,
+     236.2
+    ],
+    [
+     25.54,
+     263.1
+    ],
+    [
+     30.0,
+     427.3
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 30 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.845,
+     985.0
+    ],
+    [
+     17.86,
+     3785.0
+    ],
+    [
+     24.3,
+     5845.0
+    ],
+    [
+     25.64,
+     6510.0
+    ],
+    [
+     30.0,
+     10270.0
+    ]
+   ],
+   "cond": "TJ 100 C, typical; x converted from percent of rated VRRM, 30 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     441.6
+    ],
+    [
+     0.154,
+     403.6
+    ],
+    [
+     0.2562,
+     365.0
+    ],
+    [
+     0.4365,
+     338.2
+    ],
+    [
+     0.7346,
+     308.7
+    ],
+    [
+     1.118,
+     285.8
+    ],
+    [
+     2.218,
+     247.9
+    ],
+    [
+     3.58,
+     219.6
+    ],
+    [
+     7.046,
+     179.1
+    ],
+    [
+     10.81,
+     153.5
+    ],
+    [
+     14.97,
+     133.9
+    ],
+    [
+     20.15,
+     117.2
+    ],
+    [
+     30.0,
+     95.4
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 3 Total Capacitance vs. Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "B260-13-F"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL80030FRZ-T",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL80030FRZ-T: 2.7 to 5.5 V input, 3 A synchronous buck, 70/60 mohm switches, 1 MHz, current-mode control with internal compensation, forced PWM, 100 % duty, power good, DFN-8 2 x 2 mm.",
+ "family": "ISL80030 (PWM), ISL80031 (PFM)",
+ "variants": [
+  {
+   "mpn": "ISL80030FRZ-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl80030-isl80030a-isl80031-isl80031a-datasheet",
+   "revision": "Rev.2.00",
+   "retrieved": "2026-12-25",
+   "sha256": "afa66bf06c263b3eb49a671f61ed3f375f95f935c8b1584a3890c07893a9df3b",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN-8 2 x 2 mm, exposed pad",
+  "body_mm": [
+   2.0,
+   2.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    2,
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    3,
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    4,
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    5,
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    6,
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    7,
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    8,
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    0.8,
+    1.45
+   ]
+  ],
+  "loc": "p. 20: nominal body, greatest height; \"Typical Recommended Land Pattern\": pads 0.25 wide, 0.30 inside and 0.20 outside the outline of 2.00, 0.50 pitch, pad 0.80 x 1.45. Pins from p. 4",
+  "pins": {
+   "1": "VIN",
+   "2": "VIN",
+   "3": "EN",
+   "4": "PG",
+   "5": "FB",
+   "6": "PGND",
+   "7": "PGND",
+   "8": "PHASE",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_falling_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 7000.0,
+   "max": 15000.0,
+   "cond": "no load, switching",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 1.2,
+   "max": 10.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TJ -40 to 85 C, lowest 0.589 up to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_ms": {
+   "min": 0.39,
+   "typ": 1.0,
+   "max": 1.36,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.5,
+   "max": 5.4,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ea_gm_uS": {
+   "typ": 40.0,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "switch_high_side_mohm": {
+   "typ": 70.0,
+   "cond": "VIN 5 V, 0.2 A",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "cond": "VIN 5 V, 0.2 A",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1000.0,
+   "max": 1150.0,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "output_discharge_ohm": {
+   "typ": 100.0,
+   "cond": "TA -40 to 125 C, VIN 2.7 to 5.5 V (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.5,
+   "max": 7.0,
+   "cond": "PHASE, 100 ns low, 20 ms high",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 8 switching frequency",
+   "check": "850 to 1150 kHz; ISL80030A and ISL80031A: 2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), figures chosen for the check",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "computed: R1 200 kohm, R2 100 kohm: 1.8 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

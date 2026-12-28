@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC173",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD|(?=74HC173\\w?\\w?[EMR]))74HC173(?!\\d)",
+ "summary": "CD74HC173: quad D register, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc173.pdf",
+   "revision": "SCHS158F - NOVEMBER 1998 - REVISED MARCH 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "9875fdf56e7c1cc268ab64d38337e6abbe4a3b5fb590e86ff353b08c6a53d8ef"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage, HC types",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 29.0,
+   "cond": "Cpd, per package, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 17.0,
+   "max": 40.0,
+   "cond": "tpd, clock to output, VCC = 4.5 V, CL = 50 pF (the typical figure at 5 V and 15 pF), 25 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  }
+ }
+}

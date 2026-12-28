@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1268",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "SX1268(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8dd894a0fc8a755c1d9c8899c56f91f0.pdf?productCode=C244368",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "69058916cf8ae0f3ab2c6c8fe325537c64ac29f5c5f4e122945f53a1fa937307"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0046,
+   "cond": "IDDRX, LoRa 125 kHz, DC/DC: typ 4.6 mA",
+   "src": "ds",
+   "loc": "p. 16, power consumption, table 3-5"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "IDDSBR, STDBY_RC: typ 0.6 mA",
+   "src": "ds",
+   "loc": "p. 16, power consumption, table 3-5"
+  },
+  "supply_max_A": {
+   "typ": 0.107,
+   "cond": "IDDTX, +22 dBm, 490 MHz: typ 107 mA",
+   "src": "ds",
+   "loc": "p. 16, power consumption, table 3-6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With the DC/DC converter: receiving LoRa at 125 kHz 4.6 mA, boosted 5.3 mA, without it 8.8 mA; transmitting at 490 MHz +14 dBm 63 mA, +22 dBm 107 mA, at 780 MHz +10 dBm 20 mA; standby 0.6 mA; all typical.",
+   "used": "receiving as nominal, transmission at +22 dBm as the high end, standby as the low end."
+  }
+ ]
+}

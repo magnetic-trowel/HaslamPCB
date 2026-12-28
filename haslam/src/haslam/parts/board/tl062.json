@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL062",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TL062(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl062.pdf",
+   "revision": "SLOS078N, revised August 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "a5876b5bf0148e588d119d10378e63e402bedc1e0398ff38408bf78bcce28cee"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "computed: 2 x supply current per amplifier, VO = 0, no load: typ 0.2 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "computed: 2 x supply current per amplifier, VO = 0, no load: max 0.25 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1450",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ISO145[02](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1450.pdf",
+   "revision": "SLLSF22I, April 2018, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "82abfbcca01cb38301afa22717bd25cf16a2a37b1e609bb66a75fde72b14b7eb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0766,
+   "cond": "computed: ICC1 2.6 mA (p. 11) + ICC2 74 mA, driver on, 54 ohm, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 12, supply current characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0044,
+   "cond": "computed: ICC1 1.6 mA (p. 11) + ICC2 2.8 mA, driver off, receiver on, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 12, supply current characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.1709,
+   "cond": "computed: ICC1 8.9 mA (p. 11) + ICC2 162 mA, 50 Mbps, 54 ohm, 5 V, maxima",
+   "src": "ds",
+   "loc": "p. 12, supply current characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, logic side (p. 11) and bus side; the values are the sum of both at 5 V. Driver on into 54 ohm at rest 76.6 mA, switching at 50 Mbps 140 mA; receiving 4.4 mA. The bus current is in the bus-side values.",
+   "used": "driver on into 54 ohm as nominal, switching at the full rate as the high end, receiving as the low end."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HC4060A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)74HC4060A?(?![0-9])",
+ "summary": "MC74HC4060A: 14-stage binary counter with oscillator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc4060a-d.pdf",
+   "revision": "January, 2026 - Rev. 13",
+   "retrieved": "2026-12-25",
+   "sha256": "efca59cdad52c11cc9658f8158ad0196c1f6898160574fd2ce981d68f80916ae"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Cin, upper limit",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 35.0,
+   "cond": "CPD, per package, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "propagation_delay_ns": {
+   "max": 60.0,
+   "cond": "tPLH, tPHL, Osc In to Q4*, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "transition_time_ns": {
+   "max": 15.0,
+   "cond": "tTLH, tTHL, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "min": 126.0,
+   "max": 159.0,
+   "cond": "junction to ambient, by package: SOIC-16 126, TSSOP-16 159",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

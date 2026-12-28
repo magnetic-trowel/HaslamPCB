@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2564C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2564C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2564c.pdf",
+   "revision": "SWRS199B, April 2016, revised June 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "89292a5c9c7f698bec693a0e4a32df28fb7f47d54c1d4107051aee2fa29cf7f8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.1125,
+   "cond": "continuous transmission, EDR: max 112.5 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Continuous transmission 107 mA (GFSK) and 112.5 mA (EDR); they stand in the maximum column.",
+   "used": "the EDR transmission as a maximum."
+  }
+ ]
+}

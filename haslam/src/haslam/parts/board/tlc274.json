@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC274",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLC274(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc274.pdf",
+   "revision": "SLOS092E, September 1987, revised January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "38cc1df217fe87700f070e64cb3d77eb0f5686e922ce3cf2fb991b173511bfac"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 16,
+   "cond": "VDD, C suffix (4 V min for the I suffix)",
+   "src": "ds",
+   "loc": "p. 4, 4.2 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00224,
+   "cond": "quiescent current of the four amplifiers together 2.24 mA typ, VDD = 5 V, VO = VIC = 2.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 4.3 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0064,
+   "cond": "quiescent current of the four amplifiers together 6.4 mA max, VDD = 5 V, VO = VIC = 2.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 4.3 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VDD = 10 V: 2.24 mA typ, 8 mA max (page 6).",
+   "used": "VDD = 5 V"
+  }
+ ]
+}

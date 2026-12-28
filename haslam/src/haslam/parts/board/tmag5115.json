@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMAG5115",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMAG5115",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5115.pdf",
+   "revision": "SBASAJ1B, December 2022, revised August 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "e26554373f822aae636b241fb52d32e654217a31fe6fd338bd842781634bc213"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "max": 0.008,
+   "cond": "operating supply current: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "operating supply current: max 8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 6 mA typ, 8 mA max. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

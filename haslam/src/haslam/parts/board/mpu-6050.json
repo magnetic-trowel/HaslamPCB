@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPU-6050",
+ "manufacturer": "InvenSense (TDK)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MPU-?60[05]0(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://alliance.seas.upenn.edu/~medesign/wiki/uploads/Guides/MPU6050_datasheet.pdf",
+   "revision": "MPU-6000/MPU-6050 Product Specification 3.2 (InvenSense document, university-hosted copy)",
+   "retrieved": "2026-12-24",
+   "sha256": "75d163b19dccec6b6a038e90b95976eab5028cabf00035d84b2c012e8d46cfb5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.375,
+   "max": 3.46,
+   "cond": "VDD operating voltage; VLOGIC 1.71 V to VDD",
+   "src": "ds",
+   "loc": "p. 14, DC Electrical Characteristics, VDD power supply"
+  },
+  "supply_A": {
+   "typ": 0.0039,
+   "cond": "Normal operating current, gyroscope + accelerometer + DMP (3.8 mA with the DMP disabled), 25 C",
+   "src": "ds",
+   "loc": "p. 14, DC Electrical Characteristics, VDD power supply"
+  },
+  "supply_max_A": {
+   "typ": 0.0039,
+   "cond": "the typical value is that of the busiest state that the sheet prints: both sensors and the motion processor on",
+   "src": "ds",
+   "loc": "p. 14, DC Electrical Characteristics, VDD power supply"
+  }
+ },
+ "notes": [
+  "The data sheet states no maximum for the normal operating current; the evaluator then takes 3 times the typical value as the upper bound. Low-power accelerometer-only modes (10 to 140 uA) are not the normal mode."
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SCT12A0DHKR",
+ "manufacturer": "Silicon Content Technology (SCT)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SCT12A0DHKR: 2.7 to 14 V input, 30 W synchronous boost up to 14.6 V, 13/11 mohm switches, 12 A current limit set by a resistor, 200 kHz to 2 MHz set by a resistor, external compensation, DFN-20 3.5 x 4.5 mm.",
+ "family": "SCT12A0",
+ "variants": [
+  {
+   "mpn": "SCT12A0DHKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/86b5e21b86179b01151bc4d5998181ab.pdf?productCode=C509054",
+   "revision": "December 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "8a1dff0440df5d8be9895e393ced7f808dc6617ac658958efc4e296a641fa1da",
+   "note": "copy of the maker's sheet kept by LCSC under C509054"
+  }
+ ],
+ "package": {
+  "name": "DFN-20 3.5 x 4.5 mm, exposed pad",
+  "body_mm": [
+   4.5,
+   3.5,
+   0.95
+  ],
+  "loc": "p. 18: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "VCC",
+   "2": "EN",
+   "3": "FSW",
+   "4": "SW",
+   "5": "SW",
+   "6": "SW",
+   "7": "SW",
+   "8": "BOOT",
+   "9": "VIN",
+   "10": "SS",
+   "11": "NC",
+   "12": "NC",
+   "13": "MODE",
+   "14": "VOUT",
+   "15": "VOUT",
+   "16": "VOUT",
+   "17": "FB",
+   "18": "COMP",
+   "19": "ILIM",
+   "20": "AGND",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 14.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 4.5,
+   "max": 14.6,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 39.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.6,
+   "max": 2.7,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "EN 0, no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 120.0,
+   "max": 150.0,
+   "cond": "from VOUT, no load, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_V": {
+   "typ": 4.8,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 1.17,
+   "typ": 1.202,
+   "max": 1.22,
+   "cond": "forced PWM",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gm_uS": {
+   "typ": 190.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_source_uA": {
+   "typ": 20.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_sink_uA": {
+   "typ": 20.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 13.0,
+   "cond": "rectifier",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 11.0,
+   "cond": "boost switch",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 10.5,
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "RILIM 100 kohm",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "typ": 5.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "RFSW 301 kohm, VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_ovp_V": {
+   "typ": 15.4,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FSW = 6*(1/f_SW - 90 ns*V_OUT/V_IN)/34 pF, R_FSW from FSW to SW",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "computed: 520 kHz, 3.6 V to 9 V: 299.6 kohm; table 1 gives 270 kohm for that point.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 536 kohm, R2 59 kohm: 12.1 V"
+  }
+ },
+ "notes": [
+  "Current limit (p. 12): I_LIM[A] = 1200/R_LIM[kohm]."
+ ],
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The sheet states the range only in its feature list, as 200 kHz to 2.2 MHz (p. 1), and table 1 ends at 2000 kHz."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

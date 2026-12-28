@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32H562xx/STM32H563xx",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32H56[23]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b00d53ac77d67258a6f2722f1a5d5ceb.pdf",
+   "revision": "DS14258 Rev 5",
+   "retrieved": "2026-12-24",
+   "sha256": "fc24f0be69fd186b0e60a8174691e04d781173b055c966341e8095bc4cf3b425"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0868,
+   "cond": "Run mode from Flash, cache on, VOS0, 250 MHz, LDO regulator, all peripherals enabled: typ 86.8 mA",
+   "src": "ds",
+   "loc": "p. 136, Table 28"
+  },
+  "supply_min_A": {
+   "typ": 0.0321,
+   "cond": "Run mode from Flash, cache on, VOS0, 250 MHz, LDO regulator, all peripherals disabled: typ 32.1 mA",
+   "src": "ds",
+   "loc": "p. 136, Table 28"
+  },
+  "supply_max_A": {
+   "max": 0.118,
+   "cond": "Run mode from Flash, cache on, VOS0, 250 MHz, LDO regulator, all peripherals enabled, TJ = 85 C: max 118 mA",
+   "src": "ds",
+   "loc": "p. 136, Table 28"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the regulator, the voltage scale, the clock and the peripherals: with the SMPS regulator (order codes with Q) 17.5 mA typical with the peripherals disabled and 49.8 mA enabled at 250 MHz. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock. LDO regulator, as the sheet gives no maximum for the SMPS."
+  }
+ ],
+ "notes": [
+  "The core supply is made inside, by an LDO or, on order codes with the suffix Q, by a switching regulator with an external inductor on VLXSMPS."
+ ]
+}

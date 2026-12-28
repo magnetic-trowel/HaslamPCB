@@ -31,43 +31,50 @@
    "cond": "5 mA, 25 C, tolerance sub-row of the type",
    "src": "ds",
    "loc": "p. 6 electrical characteristics",
-   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation"
+   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation",
+   "same_as": "BZT52C10-7-F"
   },
   "vz_at_mA": {
    "typ": 5.0,
    "cond": "test current of vz_V and zz_ohm",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics"
+   "loc": "p. 6 electrical characteristics",
+   "same_as": "BZT52C10-7-F"
   },
   "zz_ohm": {
    "max": 20.0,
    "cond": "5 mA",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics"
+   "loc": "p. 6 electrical characteristics",
+   "same_as": "BZT52C10-7-F"
   },
   "zzk_ohm": {
    "max": 150.0,
    "cond": "1 mA",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics"
+   "loc": "p. 6 electrical characteristics",
+   "same_as": "BZT52C10-7-F"
   },
   "zzk_at_mA": {
    "typ": 1.0,
    "cond": "test current of zzk_ohm",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics"
+   "loc": "p. 6 electrical characteristics",
+   "same_as": "BZT52C10-7-F"
   },
   "ir_uA": {
    "max": 0.2,
    "cond": "VR 7 V, 25 C",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics"
+   "loc": "p. 6 electrical characteristics",
+   "same_as": "BZT52C10-7-F"
   },
   "ir_at_V": {
    "typ": 7.0,
    "cond": "test voltage of ir_uA",
    "src": "ds",
-   "loc": "p. 6 electrical characteristics"
+   "loc": "p. 6 electrical characteristics",
+   "same_as": "BZT52C10-7-F"
   },
   "tempco_mV_K": {
    "min": 4.5,
@@ -106,9 +113,9 @@
    "src": "ds",
    "loc": "p. 4 thermal characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150.0,
-   "cond": "junction temperature",
+   "cond": "junction temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 4 ratings"
   },
@@ -190,7 +197,8 @@
    "loc": "p. 10 Fig. 9",
    "method": "digitized",
    "uncertainty": "about 0.12 V, half the width of the drawn line or 0.5 % of the axis",
-   "note": "At the test current of 5 mA the figure reads 9.996 V, -0.0 % from the nominal 10 V."
+   "note": "At the test current of 5 mA the figure reads 9.996 V, -0.0 % from the nominal 10 V.",
+   "same_as": "BZX84-A10"
   },
   "tempco_vs_iz": {
    "x": "iz_mA",
@@ -294,6 +302,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

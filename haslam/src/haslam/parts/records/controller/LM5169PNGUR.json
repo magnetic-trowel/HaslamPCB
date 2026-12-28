@@ -1,0 +1,350 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5169PNGUR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5169PNGUR: 6-115 V input, adjustable output synchronous step-down and isolated step-down converter with integrated 1.91 ohm and 0.74 ohm switches, pulse skipping at light load, constant on-time without loop compensation, 100 kHz to 1 MHz by a resistor, power good, 1.2 V reference, WSON-8 (NGU0008B).",
+ "family": "LM5168/LM5169",
+ "variants": [
+  {
+   "mpn": "LM5168PDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5168PNGUR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5168FDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5168FNGUR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5169PDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5169PNGUR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5169FDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5169FNGUR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5168.pdf",
+   "revision": "SNVSBS7B - DECEMBER 2021 - REVISED DECEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "3d48686170bbac7cfbfda01fa4d7802c429a4191ca1ba44e048ac65578eae320"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 115.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 120.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 120.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; also the range of the electrical table",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.45,
+   "typ": 1.5,
+   "max": 1.55,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.181,
+   "typ": 1.2,
+   "max": 1.218,
+   "cond": "FB falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 1.75,
+   "typ": 3.0,
+   "max": 4.75,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 1910.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 740.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 29.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "EN at 2.5 V, PFM operation",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_max_A": {
+   "typ": 0.65,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.71,
+   "typ": 0.84,
+   "max": 0.94,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 0.569,
+   "typ": 0.672,
+   "max": 0.775,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "front page, operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 2500*V_OUT/R_T (kHz, V, kohm), R_T from RT to GND, in continuous conduction; t_ON = R_T/(2.5*V_IN) (us, kohm, V)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1 and 2",
+   "set_by": "resistor",
+   "check": "V_OUT 12 V, 105 kohm: 286 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 6 FB voltage",
+   "check": "V_OUT 12 V with R_FB2 49.9 kohm: R_FB1 = 449.1 kohm (computed)"
+  },
+  "uvlo_divider": {
+   "expr": "R_UV2 = R_UV1*1.5 V/(V_ON - 1.5 V), R_UV1 from the input to EN/UVLO, R_UV2 from EN/UVLO to ground; V_OFF = 1.4 V*(1 + R_UV1/R_UV2)",
+   "src": "ds",
+   "loc": "p. 14 eq. 3 and 4, with the thresholds of p. 6",
+   "check": "on at 15 V with R_UV1 100 kohm: 11.1 kohm, off at 14 V (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (NGU0008B)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VIN",
+   "3": "EN/UVLO",
+   "4": "RT",
+   "5": "FB",
+   "6": "PGOOD",
+   "7": "BST",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.98,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 54 NGU0008B land pattern"
+ },
+ "notes": [
+  "The exposed pad has no connection inside the part; the sheet tells the board to join it to GND."
+ ]
+}

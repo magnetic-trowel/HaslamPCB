@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TDA2822D",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TDA2822D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c3d30b38558745f79c6ebb1884e92bd2.pdf",
+   "revision": "September 2003 (old edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "06aea126f9febfdd0a46aab2bf2f6102cd03c32afdf38a283a1d9b3c0cc71a3c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 15,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "max": 0.015,
+   "cond": "quiescent, both channels, 6 V, maximum only",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "typ": 0.287,
+   "cond": "bridge, 0.70 W into 8 ohm, VS = 4.5 V, dissipation 0.59 W (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 4, Figure 5",
+   "method": "digitized",
+   "uncertainty": "+-5 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power: 2 x 300 mW typ into 32 ohm or 1 W typ in bridge into 8 ohm, both at 9 V. The dissipation is drawn for 4.5 V (8 ohm) and 3 V (4 ohm) only.",
+   "used": "no signal as nominal, the end of the 4.5 V bridge curve as the high end"
+  }
+ ]
+}

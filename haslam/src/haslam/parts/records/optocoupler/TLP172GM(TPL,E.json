@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLP172GM(TPL,E",
+ "manufacturer": "Toshiba",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "TLP172GM(TPL,E: solid state relay, 350 V, 0.11 A of either polarity, on at 3 mA, 3.75 kV, SOP-4 (11-4M1S, SO6 outline, 4 pins).",
+ "family": "Toshiba TLP172GM, photorelay with MOSFET output",
+ "variants": [
+  {
+   "mpn": "TLP172GM(TPL,E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/68ed466a20ddd2be32ce4fcd9a56b4cb.pdf?productCode=C261926",
+   "revision": "Rev.6.0",
+   "retrieved": "2026-12-25",
+   "sha256": "61adb948708a8beb07117492788621506ad7f4b828d49e21b3f2ff196adfce33"
+  }
+ ],
+ "package": {
+  "name": "SOP-4 (11-4M1S, SO6 outline, 4 pins)",
+  "body_mm": [
+   4.55,
+   3.7,
+   2.2
+  ],
+  "pins": {
+   "1": "ANODE",
+   "3": "CATHODE",
+   "4": "DRAIN1",
+   "6": "DRAIN2"
+  },
+  "src": "ds",
+  "loc": "p. 14 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one normally open switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.1,
+   "typ": 1.27,
+   "max": 1.4,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 30.0,
+   "cond": "absolute maximum, 25 C ambient; 0.3 mA less per K above",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.8,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 350.0,
+   "cond": "either polarity, absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.11,
+   "cond": "absolute maximum, 25 C ambient; 1.1 mA less per K above",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "off_leakage_uA": {
+   "typ": 0.001,
+   "max": 1.0,
+   "cond": "350 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_capacitance_pF": {
+   "typ": 30.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 0.8,
+   "max": 3.0,
+   "cond": "to carry 110 mA; the sheet recommends 5 mA or more",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "typ": 35.0,
+   "max": 50.0,
+   "cond": "110 mA, input 5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_1s_ohm": {
+   "typ": 22.0,
+   "max": 35.0,
+   "cond": "110 mA, input 5 mA, within 1 s, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "input 5 mA, 20 V, 200 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 100.0,
+   "max": 500.0,
+   "cond": "input 5 mA, 20 V, 200 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     0.11,
+     1.082
+    ],
+    [
+     0.219,
+     1.104
+    ],
+    [
+     0.436,
+     1.127
+    ],
+    [
+     1.03,
+     1.158
+    ],
+    [
+     2.06,
+     1.186
+    ],
+    [
+     4.1,
+     1.217
+    ],
+    [
+     11.5,
+     1.276
+    ],
+    [
+     27.3,
+     1.353
+    ]
+   ],
+   "cond": "25 C",
+   "loc": "p. 6 Fig. 14.1.3",
+   "method": "digitized",
+   "uncertainty": "traced on the page drawn at 400 dpi, axes set by the printed grid; reading error about 1 to 2 % of the axis",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

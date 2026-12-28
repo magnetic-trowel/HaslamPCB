@@ -17,11 +17,41 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "quiescent current per amplifier, IO = 0: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00135,
+   "cond": "quiescent current per amplifier, IO = 0: max 1.35 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
   "gain_bandwidth_MHz": {
    "typ": 10,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 4, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
 }

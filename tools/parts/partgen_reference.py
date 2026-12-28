@@ -68,8 +68,8 @@ def p431(mpn):
     low = pkg=='DBZ' or base=='TL432'
     dev = '6/16' if grade=='BC' else '14/34' if grade in ('BI','BQ','Q','AQ') else {'C':('4/25','6/16'),'I':('5/50','14/34')}[t][low]
     b = pkg in ('DBZ','DBV','DCK') or base=='TL432' or t=='Q' or grade[0]=='B'
-    pg,ix,right,name = (18,1,(3.975,19.77),'Figure 6-18') if b else (17,3,(1.58,24.63),'Figure 6-16')
-    o = dict(tol=.012)
+    pg,ix,right,name = (18,1,[(3.975,19.77),(5.2,5.)],'Figure 6-18') if b else (17,3,[(1.58,24.63)],'Figure 6-16')
+    o = dict(tol=.012,strokes=1.)
     what = 'typical limit, 25 C, 150 ohm to the supply, '
     return dict(pkg={'D':'D8','PW':'PW8','DBV':'DBV5','DCK':'DCK6','LP':lp(78)}.get(pkg,pkg),pins=P431[base,pkg],what=f"{ {'':2,'A':1,'B':.5}[grade[:-1]]:g} %, {RANGE[t]}",
       rows=f"""reference_V|{page}|{v}|0.001|VKA = Vref, 10 mA, 25 C
@@ -83,12 +83,12 @@ off_current_uA|{page}|/0.1/{1 if len(grade)==1 else 0.5}|1|VKA 36 V, Vref 0
 dynamic_impedance_ohm|{page}|/0.2/0.5|1|1 to 100 mA, up to 1 kHz"""+theta(5,pkg,*THETA431[pkg]),
       calc=dict(tolerance_pct=(spread(v),'of the limits at 25 C',f'p. {page} electrical characteristics')),
       gaps=dict(load_capacitance_uF=STABLE+f'stable_current_vs_load_* ({name}).'),
-      figures=[stable('vka_vref',pg,ix,[(.0205,28.41),right],what+'cathode at Vref',name+', curve A',o),stable('vka5V',pg,ix,[(.0344,29.91),(1.154,37.83)],what+'cathode at 5 V',name+', curve B',o),
+      figures=[stable('vka_vref',pg,ix,[(.0205,28.41),*right],what+'cathode at Vref',name+', curve A',dict(o,within=.01)),stable('vka5V',pg,ix,[(.0344,29.91),(1.154,37.83)],what+'cathode at 5 V',name+', curve B',dict(o,within=.01)),
                stable('vka10V',pg,ix,[(.0734,13.5),(.1755,39.33),(.2684,51.7),(.4844,36.9)],what+'cathode at 10 V',name+', curve C',o),
                stable('vka15V',pg,ix,[(.0982,6.75),(.184,19.79),(.3173,15.2),(.486,4.13)],what+'cathode at 15 V',name+', curve D',o)])
 
 
-rowgen.PADS['PW8'] = ('PW0008A','TSSOP-8 (PW0008A)',[3,4.4,1.2],rowgen.dual(8,5.8,.65,1.5,.45),'1.5 0.45 0.65 5.8')
+rowgen.PADS['PW8'] = ('PW0008A','TSSOP-8 (PW0008A)',[4.4,3,1.2],rowgen.dual(8,5.8,.65,1.5,.45),'1.5 0.45 0.65 5.8')
 OUT431 = 'VKA = Vref*(1 + R1/R2) + Iref*R1, R1 from the cathode to REF, R2 from REF to the anode'
 F['ti/tl431'] = dict(maker=TI,family='Texas Instruments TL431, adjustable shunt reference',summary='2.495 V adjustable shunt reference to 36 V and 100 mA, {what}',
  rows="""cathode_max_V|5|//36|1|recommended operating conditions
@@ -100,7 +100,7 @@ tj_max_C|5|//150|1|absolute maximum""",
  gaps=dict(phase_vs_frequency='The sheet draws the gain only.'),
  figures=[fig(VT,15,1,46.22,2493,'cathode at Vref, 10 mA, the part of 2495 mV; x = free-air temperature','Figure 6-1',sy=1e-3),
           fig(GAIN,16,5,59.94,35.47,'typical, 10 mA, 25 C, in the test circuit of Figure 6-11','Figure 6-10',dict(tol=.012),sx=1e3),
-          fig(Z,17,1,174.6,.4587,'typical, 10 mA, 25 C','Figure 6-12',dict(tol=.012),sx=1e3)],
+          fig(Z,17,1,174.6,.4587,'typical, 10 mA, 25 C','Figure 6-12',dict(tol=.012,within=.01),sx=1e3)],
  parts={m:p431(m) for m in 'TL431CDBZR TL431IDBZR TL431QDBZR TL431ACDBZR TL431AIDBZR TL431AQDBZR TL431BCDBZR TL431BIDBZR TL431BQDBZR TL432CDBZR TL432IDBZR TL432ACDBZR TL432AIDBZR TL432AQDBZR TL432BCDBZR TL432BIDBZR TL432BQDBZR '
         'TL431IDBVR TL431AIDBVR TL431BIDBVR TL431BQDBVR TL432AIDBVR TL431AIDCKR TL431BIDCKR TL431BQDCKR TL431CDR TL431IDR TL431ACDR TL431AIDR TL431BCDR TL431BIDR TL431BQDR TL431ACPWR '
         'TL431CLPR TL431ILPR TL431ACLPR TL431AILPR TL431BCLPR TL431BILPR'.split()})
@@ -427,7 +427,7 @@ vin_abs_max_V|4|//7|1|absolute maximum"""+theta(5,'DBZ','297.3','128.5','91.7'),
       calc=dict(load_capacitance_uF=(dict(min=0,max=10),'no capacitor needed; care with little series resistance and much capacitance, 10 uF or less','p. 23 application information')),
       gaps={'load_regulation_ppm_mA':'Printed as 3 typical and 100 maximum "ppm" for 0 to 25 mA with an input of VREF + 500 mV; whether it is per mA is not said.','reference_vs_temperature':'Figure 6-32 (of the 2.5 V part) could not be read from the page.'},
       notes=['The table prints a largest output of 3.06 V; the initial accuracy of 0.2 % gives 3.006 V.'] if k=='30' else [],
-      figures=[fig(PSRR,16,1,30.18,72.97,'typical, VIN 5 V, 25 C','Figure 6-38',dict(tol=.012))] if k=='25' else [])
+      figures=[fig(PSRR,16,1,30.18,72.97,'typical, VIN 5 V, 25 C','Figure 6-38',dict(tol=.012,within=.01))] if k=='25' else [])
 
 
 def p30e(k):
@@ -467,7 +467,7 @@ noise_pp_uV|6|/{pp}/|1|peak to peak, 0.1 to 10 Hz
 load_regulation_ppm_mA|6|/10/30|{f}|sourcing 0 to 10 mA, VIN = VREF + 250 mV; printed as 10 typical and 30 maximum uV/mA
 load_regulation_sink_ppm_mA|6|/20/50|{f}|sinking 0 to 10 mA, VIN = VREF + 100 mV; printed as 20 typical and 50 maximum uV/mA""",(.05,1.8 if k=='12' else 0),5.5,'p. 7 power supply',
       pkg='DBZ',pins='IN OUT GND',gaps={'reference_vs_temperature':'Figure 6-3 (of the 2.5 V part) could not be read from the page.'},
-      figures=[fig(PSRR,9,1,44.89,82.6,'typical, VIN 5 V, 25 C','Figure 6-7',dict(tol=.012)),fig(DROP,8,1,9.976,100.1,'typical, 25 C; a negative current flows into the output','Figure 6-4',dict(tol=.012))] if k=='25' else [])
+      figures=[fig(PSRR,9,1,44.89,82.6,'typical, VIN 5 V, 25 C','Figure 6-7',dict(tol=.012,within=.01)),fig(DROP,8,1,9.976,100.1,'typical, 25 C; a negative current flows into the output','Figure 6-4',dict(tol=.012))] if k=='25' else [])
 
 
 F['ti/ref31'] = dict(maker=TI,family='Texas Instruments REF31, series voltage reference',summary='series voltage reference, {what}',
@@ -742,11 +742,12 @@ theta_jc_K_W|3|/83/|1|D and LP packages""",
  equations={'output_setting':('VKA = Vref*(1 + R1/R2) + Iref*R1, R1 from the cathode to REF, R2 from REF to the anode','p. 5 Figure 2','R1 = R2 = 10 kohm: 2*2.495 + 1.8 uA * 10 kohm = 5.008 V')},
  notes=['Figure 15 also draws the limits for a cathode at 5 and 10 V; their right-hand sides could not be read from the page. Both lie inside the region of the cathode at Vref.'],
  figures=[(5,2,[(-30,2490),(60,2496)],'reference_vs_temperature','temperature_C','reference_V',1,.001,'typical, 10 mA, cathode at Vref','Figure 6',dict(tol=.012)),
-          (6,4,[(1.54,54.09),(5.4,53),(10.8,52),(33.4,41),(330,9.05),(1304,-4.99)],'gain_vs_frequency','frequency_Hz','gain_dB',1000,1,'typical, 10 mA, 25 C, 15 kohm and 9 uF at the input, 230 ohm load','Figure 12',dict(tol=.012)),
-          (6,2,[(2.311e4,.2347),(4.6e4,.2773),(7.6e5,9.35)],'impedance_vs_frequency','frequency_Hz','impedance_ohm',1,1,'typical, 1 to 100 mA, 25 C','Figure 10',dict(ends={(6,150,380):(('log!',1e3,1e7),('log!',.1,100))})),
+          (6,4,[(1.54,54.09),(5.4,53),(10.8,52),(33.4,41),(94.1,26.52),(330,9.05),(1304,-4.99)],'gain_vs_frequency','frequency_Hz','gain_dB',1000,1,'typical, 10 mA, 25 C, 15 kohm and 9 uF at the input, 230 ohm load','Figure 12',dict(tol=.012,strokes=1.,within=.01)),
+          (6,2,[(4e3,.2306),(2.311e4,.2347),(4.6e4,.2773),(7.2e4,.4396),(1.3e5,.995),(3e5,3.41),(7.6e5,9.35),(1.3e6,9.41),(2.3e6,9.504),(2.72e6,10.256),(2.86e6,13.08)],'impedance_vs_frequency','frequency_Hz','impedance_ohm',1,1,'typical, 1 to 100 mA, 25 C','Figure 10',dict(strokes=1.,within=.01,ends={(6,150,380):(('log!',1e3,1e7),('log!',.1,100))})),
           stable('vka_vref',7,1,[(.0318,17.03),(6.131,36.91)],'typical limit, 25 C, 150 ohm to the supply, cathode at Vref','Figure 15, curve A',O15),
           stable('vka15V',7,1,(.6474,82.61),'typical limit, 25 C, 150 ohm to the supply, cathode at 15 V','Figure 15, curve D',O15)],
  parts={m:on431(m) for m in ('TL431ACDR2G','TL431BCDR2G','TL431AIDR2G','TL431BIDR2G','TL431IDR2G','TL431BVDR2G','TL431BCLPRAG','TL431AILPRAG','TL431BILPRAG','TL431ILPRAG','TL431BVLPRAG')})
+rowgen.share(F['onsemi/tl431-d'])
 
 
 if __name__=='__main__':

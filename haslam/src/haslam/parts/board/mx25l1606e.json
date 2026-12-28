@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25L1606E",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25L1606E(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/026a0103d0644abf952948d23f292bb0.pdf?productCode=C3014050",
+   "revision": "Rev. 1.8, JUN 04, 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "2b7bf6d131bbca6006b44f3a95718092718494000c9901cb033d35baf7660a5c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.025,
+   "cond": "ICC1, read at 86 MHz: max 25 mA",
+   "src": "ds",
+   "loc": "p. 34, table 11"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Reading 25 mA max at 86 MHz, 20 mA at 66 MHz, 10 mA at 33 MHz, no typical value printed; program 15 mA typ, 20 mA max; standby 15 uA.",
+   "used": "the read maximum at 86 MHz, the largest value printed."
+  }
+ ]
+}

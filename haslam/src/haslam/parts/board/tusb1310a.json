@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB1310A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB1310A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1310a.pdf",
+   "revision": "SLLSE32G",
+   "retrieved": "2026-12-25",
+   "sha256": "8c6baac40e3d066101d20318fa4046c214fd170b59e8bd160a0603ed43a0fc57"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.314,
+   "cond": "computed: 13 mW / 3.3 V + (77 + 128) mW / 1.8 V + (118 + 98) mW / 1.1 V, typical",
+   "src": "ds",
+   "loc": "p. 13, section 4.4",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.314,
+   "cond": "computed: the same, transmitting and receiving, the busiest state",
+   "src": "ds",
+   "loc": "p. 13, section 4.4",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the power of each rail while it sends and receives at SuperSpeed (U0), typical: 13 mW at 3.3 V, 77 + 128 mW at 1.8 V, 118 + 98 mW at 1.1 V; no other state and no maximum.",
+   "used": "the sum of the rail currents; the printed state is the busiest of the link."
+  }
+ ]
+}

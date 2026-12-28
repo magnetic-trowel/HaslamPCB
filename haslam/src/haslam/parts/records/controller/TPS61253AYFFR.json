@@ -1,0 +1,316 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61253AYFFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61253AYFFR: 2.3-5.5 V input synchronous step-up converter with integrated 35/60 mohm switches, 5 V fixed output, 1.5 A, quasi-constant 3.8 MHz, automatic, ultrasonic or forced PWM mode by a pin, DSBGA-9 (YFF0009).",
+ "family": "TPS61253A and TPS61253F (5 V) and TPS61253E (5.25 V)",
+ "variants": [
+  {
+   "mpn": "TPS61253AYFFR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS61253FYFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61253EYFFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61253a.pdf",
+   "revision": "SLVSDE4F - MARCH 2017 - REVISED JANUARY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5e53ec83a9d355457ae2009639b4343f096c311d6152e02fca44c70f49a139f4"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, MODE, VOUT",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "device comparison table",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 42.0,
+   "max": 50.0,
+   "cond": "into VIN, not switching, VIN 3.6 V, VOUT 5 V; into VOUT 6.6 typ, 12 max",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 1.3,
+   "cond": "EN at ground, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 35.0,
+   "max": 55.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 3800.0,
+   "cond": "PWM mode, VIN 3.6 V; above 25 kHz in ultrasonic mode",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_us": {
+   "typ": 600.0,
+   "cond": "EN high to output, no load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.33,
+   "max": 1.3,
+   "cond": "effective inductance, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 108.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 28.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 28.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "PWM operation, open loop",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.1,
+   "max": 2.2,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.4,
+   "typ": 4.0,
+   "max": 4.6,
+   "cond": "auto PFM and ultrasonic mode",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley"
+  },
+  "en_high_V": {
+   "max": 1.2,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: quasi-constant 3.8 MHz",
+   "src": "ds",
+   "loc": "p. 7 and p. 11",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "3800 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 72 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed outputs by version, divider inside",
+   "src": "ds",
+   "loc": "p. 4 device comparison, p. 6",
+   "check": "TPS61253A: 4.9 to 5.1 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output: no feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-9 (YFF0009)",
+  "body_mm": [
+   1.318,
+   1.222,
+   0.625
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VOUT",
+   "A3": "VIN",
+   "B1": "SW",
+   "B2": "SW",
+   "B3": "EN",
+   "C1": "GND",
+   "C2": "GND",
+   "C3": "MODE"
+  },
+  "lands_mm": [
+   [
+    "A1",
+    -0.4,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.0,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "A3",
+    0.4,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.4,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.0,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "B3",
+    0.4,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.4,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.0,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C3",
+    0.4,
+    0.4,
+    0.23,
+    0.23
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 YFF0009 land pattern"
+ }
+}

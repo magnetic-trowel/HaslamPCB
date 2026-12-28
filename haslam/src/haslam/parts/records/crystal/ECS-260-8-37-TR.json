@@ -1,0 +1,156 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECS-260-8-37-TR",
+ "manufacturer": "ECS Inc.",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ECS-260-8-37-TR: quartz crystal, 26 MHz, 8 pF, 2016 ceramic, 4 pads.",
+ "family": "ECS ECX-1637",
+ "variants": [
+  {
+   "mpn": "ECS-160-8-37-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-240-8-37-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-260-8-37-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "ECS-320-8-37-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ecsxtal.com/store/pdf/ECX-1637.pdf",
+   "revision": "Rev.2017",
+   "retrieved": "2026-12-25",
+   "sha256": "ec0afb62fb704a34c0ee273917e9ee4e9442329b6eb0dd7209f7b70fa6df5798"
+  }
+ ],
+ "package": {
+  "name": "2016 ceramic, 4 pads",
+  "body_mm": [
+   2.0,
+   1.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.675,
+    0.525,
+    0.85,
+    0.75
+   ],
+   [
+    2,
+    0.675,
+    0.525,
+    0.85,
+    0.75
+   ],
+   [
+    3,
+    0.675,
+    -0.525,
+    0.85,
+    0.75
+   ],
+   [
+    4,
+    -0.675,
+    -0.525,
+    0.85,
+    0.75
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "GND",
+   "3": "XTAL2",
+   "4": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawings, land pattern pads 0.85 x 0.75, pitch 1.35 and 1.05 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 26000000.0,
+   "cond": "frequency code 260",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "load_capacitance_pF": {
+   "typ": 8.0,
+   "cond": "chosen by the part number",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 60.0,
+   "cond": "26.000 to 39.999 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 70.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "-20 to 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

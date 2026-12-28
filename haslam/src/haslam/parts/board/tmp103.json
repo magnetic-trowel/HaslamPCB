@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP103",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP103(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp103.pdf",
+   "revision": "SBOS545D, February 2011, revised December 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "d6d8e0f618d1f9acadb6c1963661dbc2e6338714c87314ab04be16fc38ff6a24"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.5e-06,
+   "max": 3e-06,
+   "cond": "IQ, serial bus inactive, default rate: typ 1.5 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 8.5e-05,
+   "cond": "IQ, serial bus at 3.4 MHz: typ 85 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Average at one conversion in 4 s, the setting after power-up, bus idle, 1.5 uA typ, 3 uA max; with bus traffic 15 uA at 400 kHz, 85 uA at 3.4 MHz; shut down 0.5 uA.",
+   "used": "the bus idle as nominal, bus traffic at 3.4 MHz as the high end."
+  }
+ ]
+}

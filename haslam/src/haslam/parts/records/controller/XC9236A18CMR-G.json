@@ -1,0 +1,225 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9236A18CMR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XC9236A18CMR-G: 2 to 6 V input, 1.8 V 0.6 A synchronous buck, 350/450 mohm switches, 1.2 MHz, PWM/PFM automatic, internal compensation, 15 uA quiescent current, SOT-25.",
+ "family": "XC9235 (PWM), XC9236 (PWM/PFM), XC9237 (selectable)",
+ "variants": [
+  {
+   "mpn": "XC9236A18CMR-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/32b10115833a4654bbad7f5a098b24ad.pdf?productCode=C122892",
+   "revision": "ETR0514-014",
+   "retrieved": "2026-12-25",
+   "sha256": "8d285a7b969f3d970270ab587236bf4210ca7e6d88b6ad71c278052316d7d283",
+   "note": "copy of the maker's sheet kept by LCSC under C122892"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT-25)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.3
+  ],
+  "loc": "p. 30: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "CE/MODE",
+   "4": "VOUT",
+   "5": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "typ": 1.8,
+   "max": 1.836,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "min": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "min": 1.0,
+   "typ": 1.4,
+   "max": 1.78,
+   "cond": "includes the hysteresis",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 33.0,
+   "cond": "VOUT 1.1 times nominal",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "VCE 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 1020.0,
+   "typ": 1200.0,
+   "max": 1380.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "pfm_current_A": {
+   "min": 0.12,
+   "typ": 0.16,
+   "max": 0.2,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 100.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "max": 550.0,
+   "cond": "0.1 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "max": 650.0,
+   "cond": "design value, printed in ohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.05,
+   "max": 1.35,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "min": 0.65,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.25,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.5,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "1.02 to 1.38 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.8 V, fixed; other codes: 0.8 to 4.0 V in steps of 0.05 V, or V_OUT = 0.8 V*(R_FB1 + R_FB2)/R_FB2 with the D and F types",
+   "src": "ds",
+   "loc": "p. 3, p. 12",
+   "check": "The characters after XC9236A name the output voltage."
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 3); the table on p. 5 is for this output voltage and clock."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and no junction limit."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

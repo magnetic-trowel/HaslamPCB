@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9632",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "PCA9632(?![0-9])",
+ "summary": "PCA9632: 4-channel I2C LED driver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9632.pdf",
+   "revision": "Rev. 6 - 21 September 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "c16b6fc78f05a189fac5b5a93a2a6f4ac7a916d14948e06ed034d9a820c0de36"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 24, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000108,
+   "cond": "IDD, operating, no load, fSCL = 1 MHz, VDD = 5.5 V",
+   "src": "ds",
+   "loc": "p. 24, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00015,
+   "cond": "IDD, operating, no load, fSCL = 1 MHz, VDD = 5.5 V",
+   "src": "ds",
+   "loc": "p. 24, static characteristics"
+  }
+ }
+}

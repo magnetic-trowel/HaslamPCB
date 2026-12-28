@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM96063",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM96063(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm96063.pdf",
+   "revision": "SNIS149B, November 2011, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "bad2b58508c946d5d935768f05b6c22ac272131ef67318c2419c0ac02dcf05bf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0011,
+   "max": 0.0016,
+   "cond": "supply current, SMBus inactive, 13 Hz conversion rate: typ 1.1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.000456,
+   "max": 0.000825,
+   "cond": "supply current, 0.8 Hz conversion rate: typ 456 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0016,
+   "cond": "supply current, SMBus inactive, 13 Hz conversion rate: max 1.6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Converting 13 times a second 1.1 mA typ, 1.6 mA max, 0.8 times a second 456 uA typ; standing by 416 uA. The fan has its own supply.",
+   "used": "13 conversions a second as nominal and maximum, the slow rate as the low end."
+  }
+ ]
+}

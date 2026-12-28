@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM2803AAF095",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PAM2803AAF095: 0.9 V start-up, boost LED driver for one white LED up to 750 mA, 2 A switch, external Schottky, 1 MHz, 95 mV feedback, SOT23-6.",
+ "family": "PAM2803",
+ "variants": [
+  {
+   "mpn": "PAM2803AAF095",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a3dfd1c654a14d67a9dc49e63ee8d030.pdf",
+   "revision": "Rev. 2 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "6569e8a39041b20e9959649997a0f3bfb52a50c32ae6ac94f3e7c71ff404f708",
+   "note": "copy of the maker's sheet kept by LCSC under C55801"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 8",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VOUT",
+   "6": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.9,
+   "cond": "highest: 0.2 V below the LED voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 250.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 130.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 3000.0,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "Ta 25 C, VIN 2.4 V, 750 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "start_V": {
+   "typ": 0.9,
+   "cond": "370 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "hold_V": {
+   "typ": 0.75,
+   "cond": "750 to 200 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.09,
+   "typ": 0.095,
+   "max": 0.1,
+   "cond": "LED current feedback",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1000.0,
+   "max": 1150.0,
+   "cond": "Ta 25 C, VIN 2.4 V, 750 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "Ta 25 C, VIN 2.4 V, 750 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 2.4 V, 750 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "Ta 25 C, VIN 2.4 V, 750 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_mohm": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 2.4 V, 750 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VIN 2.4 V, 750 mA",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "iout_max_A": {
+   "min": 0.75,
+   "cond": "maximum output current range, printed in the column of the minimum",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 95 mV/R_S, R_S from the LED cathode to GND",
+   "src": "ds",
+   "loc": "p. 6",
+   "check": "computed: 0.127 ohm: 748 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

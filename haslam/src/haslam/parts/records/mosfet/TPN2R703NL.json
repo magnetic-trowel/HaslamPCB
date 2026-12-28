@@ -264,9 +264,9 @@
    "src": "ds",
    "loc": "p.2, IAR"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150,
-   "cond": "",
+   "cond": "channel temperature, maximum ratings",
    "src": "ds",
    "loc": "p.2, Tch channel temperature"
   },
@@ -279,7 +279,7 @@
   },
   "theta_jc_K_W": {
    "max": 2.97,
-   "cond": "TC = 25 °C",
+   "cond": "junction to case, TC = 25 °C",
    "src": "ds",
    "loc": "p.2 Thermal Characteristics, Rth(ch-c) (Max column)"
   },
@@ -1746,6 +1746,10 @@
   {
    "key": "safe_operating_area",
    "reason": "p.7 Fig. 8.14 not digitized."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": [

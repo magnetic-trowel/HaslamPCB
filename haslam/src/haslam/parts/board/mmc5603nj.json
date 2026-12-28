@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMC5603NJ",
+ "manufacturer": "MEMSIC",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MMC5603(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5603NJDatasheetRev.B.pdf",
+   "revision": "Rev. B, 1/17/2022",
+   "retrieved": "2026-12-25",
+   "sha256": "3b64ea625a9928363f847805b88406ffbee7b4b55f3ad7421cd73b5d9d816518"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0034,
+   "cond": "supply current, 100 measurements/s, BW = 00: typ 3.4 mA",
+   "src": "ds",
+   "loc": "p. 2, specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.00075,
+   "cond": "supply current, 100 measurements/s, BW = 11: typ 0.75 mA",
+   "src": "ds",
+   "loc": "p. 2, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "supply current, 100 measurements/s, BW = 00: max 4.0 mA",
+   "src": "ds",
+   "loc": "p. 2, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current is proportional to the measurement rate; at 100 measurements per second 3.4 mA typ, 4.0 mA max at the lowest bandwidth, 0.75 mA at the highest.",
+   "used": "100 measurements per second: lowest bandwidth as nominal and maximum, highest as the low end."
+  }
+ ]
+}

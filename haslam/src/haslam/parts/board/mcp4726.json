@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP4726",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MCP47[012]6",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1b00ac18a4b14f50b31d6afb17664d4b.pdf",
+   "revision": "DS22272C",
+   "retrieved": "2026-12-25",
+   "sha256": "f89f3345410b50130f5b83b90aa2e63fd58c5ffbbb8ad8b9dca0c3cdbfe6ccd2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.00021,
+   "cond": "output unloaded, bus idle",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0004,
+   "cond": "output unloaded, bus idle, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

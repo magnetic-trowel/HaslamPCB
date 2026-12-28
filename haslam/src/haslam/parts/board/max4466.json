@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX4466",
+ "manufacturer": "Maxim (Analog Devices)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MAX446[56](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/MAX4465-MAX4469.pdf",
+   "revision": "19-1950, Rev 1, 4/01",
+   "retrieved": "2026-12-25",
+   "sha256": "5db063ec4f5d305580eda1ae6a9d64629a2c6b31c38c2285c59a00d6f19e012f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 2.4e-05,
+   "cond": "supply current, VCC = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 4.8e-05,
+   "cond": "supply current, VCC = 5 V, no load, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "notes": [
+  "The sheet read is an old edition; the maker may have a newer one. Rev. 1, 2001."
+ ]
+}

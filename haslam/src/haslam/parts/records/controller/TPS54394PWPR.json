@@ -1,0 +1,369 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54394PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54394PWPR: 4.5-18 V input, dual 3 A synchronous step-down converter with integrated 90/60 mohm switches, D-CAP2 adaptive on-time, 700 kHz, 0.765 V reference, 1 ms soft start, separate enable and power good for each output, HTSSOP-16 with pad (PWP0016J).",
+ "family": "TPS54394",
+ "variants": [
+  {
+   "mpn": "TPS54394PWPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS54394RSAR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54394.pdf",
+   "revision": "SLVSBE6B - JUNE 2012 - REVISED AUGUST 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "ef4a7238b555ce7bf1160d274d748902d1186fc979acc998389991555ee4d1e9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN1, VIN2",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.76,
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "each output, title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_total_A": {
+   "max": 6.0,
+   "cond": "all outputs together: 3 + 3",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 2000.0,
+   "cond": "both enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "both disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.758,
+   "typ": 0.765,
+   "max": 0.773,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 700.0,
+   "cond": "by the internal on-time",
+   "src": "ds",
+   "loc": "p. 7 text",
+   "method": "text"
+  },
+  "on_time_ns": {
+   "typ": 165.0,
+   "cond": "SW 12 V, output 1.2 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 220.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.7,
+   "max": 6.5,
+   "cond": "inductor 2.2 uH",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "valley (low side)"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.83,
+   "cond": "VREG5",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 27.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 20.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 700 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 PWM operation",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "700 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 393 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 2",
+   "check": "V_OUT 1.2 V with R2 10 kohm: R1 = 5.686 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet gives the on-time at one point only, see on_time_ns"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016J)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "VIN1",
+   "2": "VBST1",
+   "3": "SW1",
+   "4": "PGND1",
+   "5": "EN1",
+   "6": "PG1",
+   "7": "VFB1",
+   "8": "GND",
+   "9": "VREG5",
+   "10": "VFB2",
+   "11": "PG2",
+   "12": "EN2",
+   "13": "PGND2",
+   "14": "SW2",
+   "15": "VBST2",
+   "16": "VIN2",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.46,
+    3.55
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 PWP0016J land pattern"
+ }
+}

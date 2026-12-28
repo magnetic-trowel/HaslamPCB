@@ -1,0 +1,574 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MRA4004T3G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "MRA4004T3G: 400 V 1 A standard rectifier in SMA; VF 1.1 V max (IF 1 A), IR 10 uA max at 25 C, CJ 9.72 pF, no SPICE model.",
+ "family": "onsemi MRA4003T3G to MRA4007T3G, surface mount standard recovery power rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mra4003t3-d.pdf",
+   "revision": "Rev. 12, August 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a8af1adbd5ff6e890160db0d4840695e1f39683609fb0bb932f4347dea5584b8"
+  }
+ ],
+ "package": {
+  "name": "SMA (onsemi CASE 403D)",
+  "body_mm": [
+   4.57,
+   2.92,
+   2.2
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.0,
+    0,
+    2.0,
+    2.0
+   ],
+   [
+    2,
+    2.0,
+    0,
+    2.0,
+    2.0
+   ]
+  ],
+  "loc": "case outline 403D \"Recommended mounting footprint\": pads 2.00 x 2.00 mm, centres 4.00 mm apart; body maxima",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 400.0,
+   "cond": "peak repetitive, working peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average rectified forward current, rated VR, TL 150 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 2.0,
+   "cond": "repetitive peak, rated VR, 20 kHz square wave, TL 150 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 30.0,
+   "cond": "half wave, single phase, 60 Hz, on rated load",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 1.1,
+   "cond": "IF 1 A, 25 C, pulse 0.25 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MRA4007T3G"
+  },
+  "vf_2A_V": {
+   "max": 1.18,
+   "cond": "IF 2 A, 25 C, pulse 0.25 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MRA4007T3G"
+  },
+  "vf_100C_V": {
+   "max": 1.04,
+   "cond": "IF 1 A, 100 C, pulse 0.25 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MRA4007T3G"
+  },
+  "vf_2A_100C_V": {
+   "max": 1.12,
+   "cond": "IF 2 A, 100 C, pulse 0.25 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MRA4007T3G"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MRA4007T3G"
+  },
+  "ir_100C_uA": {
+   "max": 50.0,
+   "cond": "rated VR, 100 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MRA4007T3G"
+  },
+  "theta_K_W": {
+   "typ": 16.2,
+   "cond": "junction to lead, minimum pad",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 88.3,
+   "cond": "junction to ambient, 1 inch pad",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "cj_pF": {
+   "typ": 9.72,
+   "cond": "VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value",
+   "src": "ds",
+   "loc": "p. 3 Figure 5. Capacitance",
+   "method": "digitized",
+   "uncertainty": "+/- 3 %"
+  },
+  "qc_nC": {
+   "typ": 1.09,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 199 V, held constant below 0.6087 V",
+   "src": "ds",
+   "loc": "p. 3 Figure 5. Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.7946,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 20.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1362,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 20.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_100C_V": {
+   "typ": 0.7084,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 23.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_100C_ohm": {
+   "typ": 0.1525,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 23.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02943,
+     0.5673
+    ],
+    [
+     0.05439,
+     0.6006
+    ],
+    [
+     0.08825,
+     0.628
+    ],
+    [
+     0.1323,
+     0.6519
+    ],
+    [
+     0.2044,
+     0.6781
+    ],
+    [
+     0.3559,
+     0.7128
+    ],
+    [
+     0.6706,
+     0.7606
+    ],
+    [
+     0.9495,
+     0.7924
+    ],
+    [
+     1.479,
+     0.8399
+    ],
+    [
+     2.291,
+     0.8985
+    ],
+    [
+     2.832,
+     0.9305
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MRA4007T3G"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02943,
+     0.6388
+    ],
+    [
+     0.05439,
+     0.6693
+    ],
+    [
+     0.08518,
+     0.6923
+    ],
+    [
+     0.124,
+     0.7124
+    ],
+    [
+     0.1818,
+     0.7334
+    ],
+    [
+     0.3559,
+     0.7734
+    ],
+    [
+     0.5869,
+     0.8065
+    ],
+    [
+     0.9811,
+     0.8485
+    ],
+    [
+     1.352,
+     0.8794
+    ],
+    [
+     2.26,
+     0.9391
+    ],
+    [
+     2.832,
+     0.97
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MRA4007T3G"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02943,
+     0.7354
+    ],
+    [
+     0.04906,
+     0.7572
+    ],
+    [
+     0.08518,
+     0.7815
+    ],
+    [
+     0.1295,
+     0.8008
+    ],
+    [
+     0.1818,
+     0.8169
+    ],
+    [
+     0.3893,
+     0.8575
+    ],
+    [
+     0.6231,
+     0.8865
+    ],
+    [
+     0.9891,
+     0.9201
+    ],
+    [
+     1.404,
+     0.9497
+    ],
+    [
+     2.117,
+     0.9921
+    ],
+    [
+     2.832,
+     1.027
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MRA4007T3G"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.02943,
+     0.8257
+    ],
+    [
+     0.04986,
+     0.8463
+    ],
+    [
+     0.08801,
+     0.8686
+    ],
+    [
+     0.1451,
+     0.89
+    ],
+    [
+     0.2055,
+     0.9062
+    ],
+    [
+     0.338,
+     0.93
+    ],
+    [
+     0.6317,
+     0.9654
+    ],
+    [
+     0.9495,
+     0.9923
+    ],
+    [
+     1.516,
+     1.029
+    ],
+    [
+     2.323,
+     1.072
+    ],
+    [
+     2.832,
+     1.094
+    ]
+   ],
+   "cond": "TJ -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MRA4007T3G"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.305,
+     0.001166
+    ],
+    [
+     42.97,
+     0.003806
+    ],
+    [
+     65.84,
+     0.005986
+    ],
+    [
+     140.7,
+     0.01516
+    ],
+    [
+     248.5,
+     0.0231
+    ],
+    [
+     320.6,
+     0.03667
+    ],
+    [
+     357.3,
+     0.04727
+    ],
+    [
+     399.5,
+     0.0667
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2. Typical Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MRA4007T3G"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.305,
+     0.02719
+    ],
+    [
+     15.91,
+     0.03943
+    ],
+    [
+     55.24,
+     0.09937
+    ],
+    [
+     249.3,
+     0.2717
+    ],
+    [
+     312.7,
+     0.3549
+    ],
+    [
+     399.5,
+     0.5459
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2. Typical Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MRA4007T3G"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.861,
+     1.664
+    ],
+    [
+     74.68,
+     6.42
+    ],
+    [
+     399.9,
+     24.0
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2. Typical Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MRA4007T3G"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.6087,
+     12.89
+    ],
+    [
+     3.755,
+     9.856
+    ],
+    [
+     5.798,
+     8.76
+    ],
+    [
+     10.11,
+     7.606
+    ],
+    [
+     13.64,
+     7.114
+    ],
+    [
+     21.92,
+     6.438
+    ],
+    [
+     41.25,
+     5.807
+    ],
+    [
+     104.2,
+     5.042
+    ],
+    [
+     199.4,
+     4.506
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5. Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "MRA4007T3G"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; onsemi's library was not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

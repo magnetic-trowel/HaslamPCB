@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX7300",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "MAX7300(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d2c3da74ecbeee9ad4a7556e4643479c.pdf?productCode=C2652281",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "c6f595a6e3f1a0a58782599ea7fbb94287cfd8f1c89808440400badacffcfa80"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00018,
+   "max": 0.00028,
+   "cond": "IGPOH, operating, all ports outputs high, no load: typ 180 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00011,
+   "cond": "IGPI, operating, all ports inputs: typ 110 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00028,
+   "cond": "IGPOH, operating, all ports outputs high, no load: max 280 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "No loads, bus idle: all ports as outputs high 180 uA typ, 280 uA max, low 170 uA typ, all ports as inputs 110 uA typ; shut down 5.5 uA. Bus traffic is not printed.",
+   "used": "all outputs high as nominal and maximum, all inputs as the low end."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD9516",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "AD9516",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fc7a283c01f60e285e2de73fefa106f2.pdf?productCode=C653501",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-25",
+   "sha256": "78057d92d500933b68f9b2744897ad6c781106e0f8ae7d253f7c3aa891526528"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.485,
+   "cond": "computed: full operation, LVDS outputs at 225 MHz, 1.6 W / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 14, table 17",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.303,
+   "cond": "computed: power-on default, 1.0 W / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 14, table 17",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.697,
+   "cond": "computed: full operation, LVDS outputs at 225 MHz, 2.3 W max / 3.3 V",
+   "src": "ds",
+   "loc": "p. 14, table 17",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power, without the output resistors, sums over all 3.3 V supplies: 1.0 W typ after power-on, 1.6 W typ and 2.3 W max with everything running. The sheet is that of the AD9516-3; the other members differ in the frequency of the oscillator.",
+   "used": "everything running as nominal and maximum over 3.3 V, the state after power-on as the low end."
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9123MUV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9123MUV-E2: 2.7 to 5.5 V input, 1.2 A synchronous buck, output 0.85 to 1.2 V set by three logic pins, 350/250 mohm switches, 1 MHz, current-mode control with external compensation, power good, VQFN016V3030.",
+ "family": "BD9123",
+ "variants": [
+  {
+   "mpn": "BD9123MUV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9123muv-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "c5773b99c97be154e126268000dd06f6156e34f9a8b4ec473515b67fa9ca0ce3",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN016V3030, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "loc": "p. 23: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "SW",
+   "4": "PGND",
+   "5": "PGND",
+   "6": "GND",
+   "7": "PGOOD",
+   "8": "ITH",
+   "9": "VOUT",
+   "10": "VID2",
+   "11": "VID1",
+   "12": "VID0",
+   "13": "EN",
+   "14": "VCC",
+   "15": "PVCC",
+   "16": "PVCC",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 47.0,
+   "cond": "4 layers with 5505 mm2 of copper each",
+   "src": "ds",
+   "loc": "p. 15 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.85,
+   "max": 1.2,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "Ta 25 C, VCC and PVCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VCC and PVCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VCC and PVCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Ta 25 C, VCC and PVCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "max": 600.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "VID 000",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_sink_uA": {
+   "min": 25.0,
+   "typ": 50.0,
+   "cond": "VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_source_uA": {
+   "min": 25.0,
+   "typ": 50.0,
+   "cond": "VOUT 0.8 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "Ta 25 C, VCC and PVCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 2.425,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "Ta 25 C, VCC and PVCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 0.4,
+   "typ": 0.8,
+   "max": 1.6,
+   "cond": "Ta 25 C, VCC and PVCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "hiccup_trigger_ms": {
+   "min": 1.0,
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "short circuit, then latched off",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT by VID2, VID1, VID0: 000 1.0 V, 001 0.85 V, 010 0.9 V, 011 0.95 V, 100 1.05 V, 101 1.1 V, 110 1.15 V, 111 1.2 V",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "000: 0.98 to 1.02 V (p. 4)."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set by three logic pins and has no feedback divider (p. 12)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

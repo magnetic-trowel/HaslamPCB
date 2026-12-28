@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UC3843BD1R2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UC3843BD1R2G: current-mode PWM controller for an external MOSFET, 96 % duty, starts at 8.4 V, 0 to 70 C, clock by a resistor and a capacitor to 500 kHz, SOIC-8.",
+ "family": "UC3843B",
+ "variants": [
+  {
+   "mpn": "UC3843BD1R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7ff6d0cb5e8c28a2be729e02575c8555.pdf",
+   "revision": "Rev. 17",
+   "retrieved": "2026-12-24",
+   "sha256": "581ae31fbd1f3e07a9b402fa9a952741b9264f62a22963286537c840bee5a19b",
+   "note": "copy of the maker's sheet kept by LCSC under C16414"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "loc": "pins from p. 5; body (greatest height) and lands from the drawing on p. 21",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "VFB",
+   "3": "CS",
+   "4": "RT/CT",
+   "5": "GND",
+   "6": "OUTPUT",
+   "7": "VCC",
+   "8": "VREF"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "zero series impedance",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "reference_output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VREF pin, 1 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 49.0,
+   "typ": 52.0,
+   "max": 55.0,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_6k2_1n_kHz": {
+   "min": 225.0,
+   "typ": 250.0,
+   "max": 275.0,
+   "cond": "6.2 kohm, 1.0 nF",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "oscillator_discharge_mA": {
+   "min": 7.8,
+   "typ": 8.3,
+   "max": 8.8,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 2.42,
+   "typ": 2.5,
+   "max": 2.58,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_sense_gain_V_V": {
+   "min": 2.85,
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sense_delay_ns": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 7.8,
+   "typ": 8.4,
+   "max": 9.0,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 7.6,
+   "max": 8.2,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 94.0,
+   "typ": 96.0,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_uA": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 12000.0,
+   "max": 17000.0,
+   "cond": "Ta 25 C, VCC 15 V, 10 kohm, 3.3 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_zener_V": {
+   "min": 30.0,
+   "typ": 36.0,
+   "cond": "25 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_max_kHz": {
+   "max": 500.0,
+   "cond": "feature list",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 1/(R_T*C_T*ln(((V_valley - V_ref)/(V_peak - V_ref))*((R_T*I_dis + V_peak - V_ref)/(R_T*I_dis + V_valley - V_ref)))), V_valley 1.2 V, V_peak 2.8 V, V_ref 5 V, I_dis 8.3 mA",
+   "src": "ds",
+   "loc": "p. 8 eq. 5",
+   "check": "computed: 10 kohm, 3.3 nF: 52 kHz, the table row",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2) in a circuit without isolation, R1 from the output to VFB, R2 from VFB to GND",
+   "src": "ds",
+   "loc": "p. 3 voltage feedback input",
+   "check": "computed: 11.2 kohm, 2.94 kohm: 12.0 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.0 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "check": "computed: 0.5 ohm: 2.0 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold, the lowest operating voltage and the clamp; VCC is limited by a zener diode (vcc_zener_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.0 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the delay from the sense input to the output (sense_delay_ns)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Only a highest value is printed (500 kHz, p. 1); resistor and capacitor at RT/CT; no lowest one."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

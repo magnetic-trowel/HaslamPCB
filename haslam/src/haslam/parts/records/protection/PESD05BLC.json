@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PESD05BLC",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PESD05BLC: one-line 5.0 V, 0.42 pF bidirectional ESD protector in 0201; stand-off 5 V, clamps at 11 V max at 4 A (8/20 us pulse), 0.42 pF.",
+ "family": "ProTek PESD05BLC, ultra low capacitance bidirectional ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/pesd05blc.pdf",
+   "revision": "05530.R0 1/17",
+   "retrieved": "2026-12-25",
+   "sha256": "c88376b866fec3d2989715ede9b21dae6dccb27627b25ff5f14161ef27009e4c"
+  }
+ ],
+ "package": {
+  "name": "DFN-0603-2 (ProTek)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.325
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.2,
+    0,
+    0.25,
+    0.32
+   ],
+   [
+    2,
+    0.2,
+    0,
+    0.25,
+    0.32
+   ]
+  ],
+  "loc": "\"Pad layout dimensions\": pads 0.25 x 0.32 mm, 0.15 mm apart, 0.65 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.42,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 9.2,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_3A_V": {
+   "max": 9.5,
+   "cond": "3 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 11.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     7.7
+    ],
+    [
+     2.0,
+     8.4
+    ],
+    [
+     4.0,
+     9.0
+    ],
+    [
+     5.0,
+     9.7
+    ],
+    [
+     8.0,
+     11.5
+    ],
+    [
+     12.0,
+     13.7
+    ],
+    [
+     16.0,
+     16.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

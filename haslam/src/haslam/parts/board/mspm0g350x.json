@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSPM0G3505/G3506/G3507",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?<!LP-)X?MSP?M0G350[567]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf",
+   "revision": "SLASEX6C",
+   "retrieved": "2026-12-25",
+   "sha256": "e34570a2550fb8056a28d5a05bd911568e4f740e6e437574ffbaf2b9537956d0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0081,
+   "cond": "CoreMark from Flash, 80 MHz from the PLL, all peripherals disabled, 3.3 V, 25 C: typ 8.1 mA",
+   "src": "ds",
+   "loc": "p. 28, supply current, RUN mode, IDDRUN"
+  },
+  "supply_min_A": {
+   "typ": 0.003189,
+   "cond": "processor halted, 80 MHz from the PLL, all peripherals disabled, 3.3 V, 25 C: typ 3189 uA",
+   "src": "ds",
+   "loc": "p. 28, supply current, SLEEP mode, IDDSLEEP"
+  },
+  "supply_V": {
+   "min": 1.62,
+   "max": 3.6,
+   "cond": "VDD supply voltage: min 1.62 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 25, recommended operating conditions"
+  },
+  "tj_limit_C": {
+   "max": 130.0,
+   "cond": "maximum junction temperature, S version: max 130 C",
+   "src": "ds",
+   "loc": "p. 25, recommended operating conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 78.9,
+   "cond": "junction to ambient, the VSSOP-28 (DGS28) package only: typ 78.9 K/W",
+   "src": "ds",
+   "loc": "p. 27, thermal information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 38.6,
+   "cond": "junction to the top of the case, the VSSOP-28 (DGS28) package only: typ 38.6 K/W",
+   "src": "ds",
+   "loc": "p. 27, thermal information"
+  },
+  "theta_jb_K_W": {
+   "typ": 41.3,
+   "cond": "junction to board, the VSSOP-28 (DGS28) package only: typ 41.3 K/W",
+   "src": "ds",
+   "loc": "p. 27, thermal information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only for the run mode with CoreMark, with the peripherals off; each running peripheral adds to them (the ADC 1.75 mA at 4 MSPS, the DAC 0.4 mA). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep at the highest clock as the low end, CoreMark from Flash as the nominal value; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The name XMSM0G3507 marks a pre-production device of the MSPM0G3507."
+ ]
+}

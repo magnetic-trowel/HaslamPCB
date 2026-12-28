@@ -1,0 +1,314 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP61202Z6-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP61202Z6-7: 2.3 to 5.5 V input, 2 A synchronous buck, 110/80 mohm switches, 1.3 MHz, constant on-time control, 19 uA quiescent current, light-load mode, output discharge, input overvoltage protection, power good, SOT563.",
+ "family": "AP61200 (sense pin for the output), AP61202 (power good)",
+ "variants": [
+  {
+   "mpn": "AP61202Z6-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/78f0/A700000008878037.pdf",
+   "revision": "DS44251 Rev. 1 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "5c57ec863229673b2fe58a9c91d57ca36478017a0fe6d046c69a8468f3318269",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SOT563",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.635,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    2,
+    -0.635,
+    -0.0,
+    0.67,
+    0.3
+   ],
+   [
+    3,
+    -0.635,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    4,
+    0.635,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    5,
+    0.635,
+    -0.0,
+    0.67,
+    0.3
+   ],
+   [
+    6,
+    0.635,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "loc": "p. 18: nominal body, greatest height; \"Suggested Pad Layout\": pads 0.67 x 0.30, rows 1.27 apart, 0.50 pitch. Pins from pp. 1 and 3",
+  "pins": {
+   "1": "FB",
+   "2": "GND",
+   "3": "VIN",
+   "4": "SW",
+   "5": "EN",
+   "6": "PG"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "direct voltage, 7 V for 400 ms",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 160.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 141.0,
+   "cond": "2-layer board, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 33.0,
+   "cond": "2-layer board, 2 oz copper; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 3.6,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 19.0,
+   "cond": "VFB 0.65 V, light-load mode",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.0,
+   "max": 2.25,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.84,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vin_ovp_V": {
+   "typ": 6.3,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 110.0,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.4,
+   "typ": 3.2,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "typ": 2.3,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "typ": 1300.0,
+   "cond": "VOUT 1.8 V, continuous current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "typ": 70.0,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "typ": 0.91,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "typ": 0.83,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VIN 5 V, TJ 25 C (limits: -40 to 125 C, 2.3 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_discharge_ohm": {
+   "typ": 1000.0,
+   "cond": "below the undervoltage lockout, above the overvoltage limit or shut down",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "hiccup_off_ms": {
+   "typ": 3.4,
+   "cond": "after 0.6 ms at the valley current limit",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.5,
+   "cond": "SW, 20 ns",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 2.0,
+   "cond": "SW, 20 ns, above the input",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.3 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "an on-time control; lower at light load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), table 1: 3.3 V, with 33 pF across R1",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 200 kohm, R2 44.2 kohm: 3.315 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

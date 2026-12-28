@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CS8416",
+ "manufacturer": "Cirrus Logic",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)CS8416",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://statics.cirrus.com/pubs/proDatasheet/CS8416_F3.pdf",
+   "revision": "DS578F3",
+   "retrieved": "2026-12-25",
+   "sha256": "85bb158d11c6e9bfb695c917d42294c49832a5d8a41ba962cb59b2221e417658"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0144,
+   "cond": "computed: 48 kHz frame rate: VA 5.7 mA + VD 5.9 mA + VL (3.3 V) 2.8 mA",
+   "src": "ds",
+   "loc": "p. 7, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0402,
+   "cond": "computed: 192 kHz frame rate: VA 9.4 mA + VD 23 mA + VL (3.3 V) 7.8 mA (typical)",
+   "src": "ds",
+   "loc": "p. 7, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Three supplies; only typical values are printed. VL at 5 V takes 4.2 mA at 48 kHz.",
+   "used": "the sum of the three supplies with VL at 3.3 V"
+  }
+ ]
+}

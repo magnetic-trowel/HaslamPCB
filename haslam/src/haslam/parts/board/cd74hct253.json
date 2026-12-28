@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HCT253",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HCT253(?![0-9])",
+ "summary": "CD74HCT253: dual 4-to-1 selector, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct253.pdf",
+   "revision": "SCHS170B High-Speed CMOS Logic November 1997 - Revised October 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "478e756cb7752cf769c55b674888e8838c4e9a478e546be974b0737fd770a02a"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 46.0,
+   "cond": "Cpd, per gate, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_abs_max_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

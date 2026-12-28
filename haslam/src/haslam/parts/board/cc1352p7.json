@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1352P7",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC1352P7",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1352p7.pdf",
+   "revision": "SWRS251A",
+   "retrieved": "2026-12-25",
+   "sha256": "9b44ef83b57235c72f8b47f509fa1d80ccc176bc598e3f3028617c6d1eb8e2d3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0071,
+   "cond": "radio receiving at 2.44 GHz, VDDS = 3.0 V, DC-DC converter on: typ 7.1 mA",
+   "src": "ds",
+   "loc": "p. 11, current consumption, radio modes"
+  },
+  "supply_min_A": {
+   "typ": 0.00263,
+   "cond": "processor active, CoreMark at 48 MHz, radio off: typ 2.63 mA",
+   "src": "ds",
+   "loc": "p. 10, current consumption, power modes"
+  },
+  "supply_max_A": {
+   "typ": 0.101,
+   "cond": "transmitting at +20 dBm with the high-power amplifier, 2440 MHz, VDDS = 3.0 V: typ 101 mA",
+   "src": "ds",
+   "loc": "p. 11, current consumption, radio modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Transmitting takes 24.9 mA at +14 dBm at 868 MHz with the sub-1 GHz amplifier. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Processor alone as the low end, receiver on as the nominal value, transmission at +20 dBm as the high end."
+  }
+ ],
+ "notes": [
+  "An on-chip DC-DC converter with an external inductor on DCDC_SW makes VDDR."
+ ]
+}

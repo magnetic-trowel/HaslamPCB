@@ -25,7 +25,12 @@
  ],
  "package": {
   "name": "TO263-5L",
-  "loc": "p. 9 package information; pins and tab from p. 2",
+  "loc": "p. 9 package information; pins and tab from p. 2; body (greatest height) from the drawing on p. 9",
+  "body_mm": [
+   10.16,
+   8.7,
+   4.7
+  ],
   "pins": {
    "1": "GND",
    "2": "FB",
@@ -49,7 +54,7 @@
    "max": 40.0,
    "cond": "VIN",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics"
+   "loc": "p. 4 absolute maximum ratings"
   },
   "quiescent_uA": {
    "typ": 2100.0,
@@ -142,6 +147,12 @@
    "cond": "typical application circuit, 25 V",
    "src": "ds",
    "loc": "p. 3 electrical characteristics"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
   }
  },
  "curves": {
@@ -784,8 +795,12 @@
    "reason": "Not in the data sheet."
   },
   {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
    "key": "package.lands_mm",
-   "reason": "the package drawing gives no land pattern"
+   "reason": "The sheet has a package drawing but prints no land pattern."
   },
   {
    "key": "spice_model",

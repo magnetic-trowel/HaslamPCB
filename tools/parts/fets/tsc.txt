@@ -1,0 +1,1083 @@
+# defaults
+maker: Taiwan Semiconductor
+
+# BSS138 RFG
+file: lcsc/C3280091
+polarity: N
+package: TS_SOT23
+pkg_page: 5
+revision: Version: A2007
+family: Taiwan Semiconductor BSS series Power MOSFET
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 0.26 A', 'diode_t': (150, 25, -55), 'temp': '10/0.26', 'gate_at': 'VDS 25 V, ID 0.26 A', 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance')}}
+vds_max_V|1|//50|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//260|0.001|continuous, TA 25 C
+id_125C_A|1|//117|0.001|continuous, TA 125 C
+idm_A|1|//1.04|1|pulsed
+pd_W|1|//357|0.001|TA 25 C
+pd_125C_W|1|//71|0.001|TA 125 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 50 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 50 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/1.1/2.5|1000|VGS 10 V, ID 0.26 A, TJ 25 C
+rds_on_mohm|2|/1.2/3|1000|VGS 4.5 V, ID 0.24 A, TJ 25 C
+gfs_S|2|/0.8/|1|VDS 5 V, ID 0.26 A
+body_diode_vf_V|2|//1.2|1|IS 0.26 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/32/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/10/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/2/|1|VDS 25 V, ID 0.26 A, VGS 10 V
+qg_nC|2|/1/|1|VDS 25 V, ID 0.24 A, VGS 4.5 V
+qgs_nC|2|/0.3/|1|VDS 25 V, ID 0.24 A, VGS 4.5 V
+qgd_nC|2|/0.3/|1|VDS 25 V, ID 0.24 A, VGS 4.5 V
+td_on_ns|2|/3/|1|VDS 25 V, VGS 10 V, ID 0.26 A, RG 6 ohm
+tr_ns|2|/11/|1|VDS 25 V, VGS 10 V, ID 0.26 A, RG 6 ohm
+td_off_ns|2|/20/|1|VDS 25 V, VGS 10 V, ID 0.26 A, RG 6 ohm
+tf_ns|2|/48/|1|VDS 25 V, VGS 10 V, ID 0.26 A, RG 6 ohm
+trr_ns|2|/13/|1|IF 0.26 A, di/dt 100 A/us
+qrr_nC|2|/4/|1|IF 0.26 A, di/dt 100 A/us
+theta_ja_K_W|1|//350|1|junction to ambient, mounted on a 1 in2 pad of 2 oz Cu
+vgs_th_V|2|0.8/1.1/1.6|1|VDS = VGS, ID 250 uA
+
+# TQM019NH04CR
+file: lcsc/C20540176
+polarity: N
+package: TS_PDFN56U
+pkg_page: 6
+revision: Version: B2309
+family: Taiwan Semiconductor TQM series PerFET Power Transistor
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'gate_at': 'VDS 25 V, ID 30 A', 'temp': '10/50', 'vgs_current': 'ID 50 A', 'diode_t': (175, 25, -55), 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//100|1|continuous, TC 25 C, limited by the package
+id_tc100_A|1|//100|1|continuous, TC 100 C
+idsm_A|1|//30|1|continuous, TA 25 C
+idm_A|1|//400|1|pulsed
+ias_A|1|//41.9|1|single pulse
+eas_J|1|//262.9|0.001|single pulse
+pd_tc25_W|1|//150|1|TC 25 C
+pd_tc125_W|1|//50|1|TC 125 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 1 mA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 40 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/1.3/1.9|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_7V_mohm|2|/1.6/2.3|1|VGS 7 V, ID 50 A, TJ 25 C
+gfs_S|2|/88/|1|VDS 10 V, ID 12.5 A
+body_diode_vf_V|2|//1.1|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/6029/9044|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1218/2436|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/47/94|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_7V_nC|2|/64/96|1|VDS 25 V, ID 30 A, VGS 7 V
+qg_nC|2|/89/134|1|VDS 25 V, ID 30 A, VGS 10 V
+qgs_nC|2|/28/56|1|VDS 25 V, ID 30 A, VGS 10 V
+qgd_nC|2|/16/32|1|VDS 25 V, ID 30 A, VGS 10 V
+td_on_ns|2|/23/|1|VDS 25 V, VGS 10 V, ID 30 A, RG 3.3 ohm
+tr_ns|2|/76/|1|VDS 25 V, VGS 10 V, ID 30 A, RG 3.3 ohm
+td_off_ns|2|/52/|1|VDS 25 V, VGS 10 V, ID 30 A, RG 3.3 ohm
+tf_ns|2|/18/|1|VDS 25 V, VGS 10 V, ID 30 A, RG 3.3 ohm
+trr_ns|2|/61/|1|IF 30 A, di/dt 100 A/us
+qrr_nC|2|/98/|1|IF 30 A, di/dt 100 A/us
+rg_ohm|2|/1.0/|1|f 1 MHz
+theta_jc_K_W|1|//1|1|junction to case
+theta_ja_K_W|1|//50|1|junction to ambient, on FR-4 board with 1 in2 of 2 oz Cu for the drain
+vgs_th_V|2|2.4/3/3.6|1|VDS = VGS, ID 250 uA
+id_silicon_A|1|//214|1|continuous, TC 25 C, silicon limited
+
+# TQM025NH04LCR
+file: lcsc/C20540858
+polarity: N
+package: TS_PDFN56U
+pkg_page: 6
+revision: Version: A2304
+family: Taiwan Semiconductor TQM series PerFET Power Transistor
+curves: {'vgs_t': (25,), 'gate_at': 'VDS 25 V, ID 26 A', 'temp': '10/50', 'vgs_current': 'ID 50 A', 'diode_t': (175, 25, -55), 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±16|1|TA 25 C
+id_A|1|//100|1|continuous, TC 25 C, limited by the package
+id_tc100_A|1|//100|1|continuous, TC 100 C
+idsm_A|1|//26|1|continuous, TA 25 C
+idm_A|1|//400|1|pulsed
+ias_A|1|//34.6|1|single pulse
+eas_J|1|//179.4|0.001|single pulse
+pd_tc25_W|1|//136|1|TC 25 C
+pd_tc125_W|1|//45|1|TC 125 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 1 mA
+igss_nA|2|//100|1|VGS 16 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 40 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/1.8/2.5|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_mohm|2|/2.3/3.5|1|VGS 4.5 V, ID 50 A, TJ 25 C
+gfs_S|2|/96/|1|VDS 10 V, ID 12.5 A
+body_diode_vf_V|2|//1.1|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4152/6228|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/778/1556|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/46/92|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/29.5/44|1|VDS 25 V, ID 26 A, VGS 4.5 V
+qg_10V_nC|2|/63.3/95|1|VDS 25 V, ID 26 A, VGS 10 V
+qgs_nC|2|/11.8/24|1|VDS 25 V, ID 26 A, VGS 10 V
+qgd_nC|2|/8.7/17|1|VDS 25 V, ID 26 A, VGS 10 V
+td_on_ns|2|/11.8/|1|VDS 25 V, VGS 10 V, ID 26 A, RG 0.8 ohm
+tr_ns|2|/71/|1|VDS 25 V, VGS 10 V, ID 26 A, RG 0.8 ohm
+td_off_ns|2|/35/|1|VDS 25 V, VGS 10 V, ID 26 A, RG 0.8 ohm
+tf_ns|2|/5.8/|1|VDS 25 V, VGS 10 V, ID 26 A, RG 0.8 ohm
+trr_ns|2|/45.9/|1|IF 26 A, di/dt 100 A/us
+qrr_nC|2|/57.8/|1|IF 26 A, di/dt 100 A/us
+rg_ohm|2|/0.8/|1|f 1 MHz
+theta_jc_K_W|1|//1.1|1|junction to case
+theta_ja_K_W|1|//50|1|junction to ambient, on FR-4 board with 1 in2 of 2 oz Cu for the drain
+vgs_th_V|2|1.4/1.9/2.2|1|VDS = VGS, ID 250 uA
+id_silicon_A|1|//174|1|continuous, TC 25 C, silicon limited
+
+# TSM080NB03CR
+file: lcsc/C3288716
+polarity: N
+package: TS_PDFN56_75
+pkg_page: 5
+revision: Version: A1910
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 14 A', 'diode_t': (175, 25, -55), 'temp': '10/14', 'gate_at': 'VDS 15 V, ID 14 A', 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//59|1|continuous, TC 25 C
+idsm_A|1|//14|1|continuous, TA 25 C
+idm_A|1|//236|1|pulsed
+ias_A|1|//17|1|single pulse
+eas_J|1|//43|0.001|single pulse
+pd_tc25_W|1|//55.6|1|TC 25 C
+pd_tc125_W|1|//18.5|1|TC 125 C
+pdsm_W|1|//3.1|1|TA 25 C
+pdsm_125C_W|1|//1|1|TA 125 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 30 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/5.8/8|1|VGS 10 V, ID 14 A, TJ 25 C
+rds_on_mohm|2|/10/15|1|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|2|/36/|1|VDS 10 V, ID 14 A
+body_diode_vf_V|2|//1|1|IS 14 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1097/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/180/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/106/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/20/|1|VDS 15 V, ID 14 A, VGS 10 V
+qg_nC|2|/10/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgs_nC|2|/4/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgd_nC|2|/5/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+td_on_ns|2|/5/|1|VDS 15 V, VGS 10 V, ID 14 A, RG 2 ohm
+tr_ns|2|/22/|1|VDS 15 V, VGS 10 V, ID 14 A, RG 2 ohm
+td_off_ns|2|/14/|1|VDS 15 V, VGS 10 V, ID 14 A, RG 2 ohm
+tf_ns|2|/5/|1|VDS 15 V, VGS 10 V, ID 14 A, RG 2 ohm
+trr_ns|2|/16/|1|IF 14 A, di/dt 100 A/us
+qrr_nC|2|/8/|1|IF 14 A, di/dt 100 A/us
+rg_ohm|2|0.8/2.5/5|1|f 1 MHz
+theta_jc_K_W|1|//2.7|1|junction to case
+theta_ja_K_W|1|//48|1|junction to ambient, mounted on a 1 in2 pad of 2 oz Cu
+vgs_th_V|2|1/1.8/2.5|1|VDS = VGS, ID 250 uA
+
+# TSM130NB06CR
+file: lcsc/C31529806
+polarity: N
+package: TS_PDFN56_B
+pkg_page: 5
+revision: Version: B1804
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 10 A', 'diode_t': (175, 25, -55), 'temp': '10/10', 'gate_at': 'VDS 30 V, ID 10 A', 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//51|1|continuous, TC 25 C
+idsm_A|1|//10|1|continuous, TA 25 C
+idm_A|1|//204|1|pulsed
+ias_A|1|//21|1|single pulse
+eas_J|1|//66.2|0.001|single pulse
+pd_tc25_W|1|//83|1|TC 25 C
+pd_tc125_W|1|//28|1|TC 125 C
+pdsm_W|1|//3.1|1|TA 25 C
+pdsm_125C_W|1|//1|1|TA 125 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/11/13|1|VGS 10 V, ID 10 A, TJ 25 C
+gfs_S|2|/45/|1|VDS 10 V, ID 10 A
+body_diode_vf_V|2|//1|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2380/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/142/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/42/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/36/|1|VDS 30 V, ID 10 A, VGS 10 V
+qgs_nC|2|/12/|1|VDS 30 V, ID 10 A, VGS 10 V
+qgd_nC|2|/8/|1|VDS 30 V, ID 10 A, VGS 10 V
+td_on_ns|2|/3/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 2 ohm
+tr_ns|2|/19/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 2 ohm
+td_off_ns|2|/17/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 2 ohm
+tf_ns|2|/17/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 2 ohm
+trr_ns|2|/21/|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/18/|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.5/1.5/3|1|f 1 MHz
+theta_jc_K_W|1|//1.8|1|junction to case
+theta_ja_K_W|1|//48|1|junction to ambient, mounted on a 1 in2 pad of 2 oz Cu
+vgs_th_V|2|2/3/4|1|VDS = VGS, ID 250 uA
+
+# TSM150P04LCS
+file: lcsc/C557548
+polarity: P
+package: TS_SOP8
+pkg_page: 5
+revision: Version: A1611
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 9 A', 'diode_t': (150, 25, -55), 'temp': '10/9', 'gate_at': 'VDS 20 V, ID 9 A', 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//22|1|continuous, TC 25 C
+idsm_A|1|//9|1|continuous, TA 25 C
+idm_A|1|//88|1|pulsed
+ias_A|1|//27|1|single pulse
+eas_J|1|//109|0.001|single pulse
+pd_tc25_W|1|//12.5|1|TC 25 C
+pd_tc125_W|1|//2.5|1|TC 125 C
+pdsm_W|1|//2.2|1|TA 25 C
+pdsm_125C_W|1|//0.4|1|TA 125 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 32 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/11/15|1|VGS 10 V, ID 9 A, TJ 25 C
+rds_on_mohm|2|/15/21|1|VGS 4.5 V, ID 8 A, TJ 25 C
+gfs_S|2|/29/|1|VDS 5 V, ID 9 A
+body_diode_vf_V|2|//1|1|IS 9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2783/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/269/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/142/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/48/|1|VDS 20 V, ID 9 A, VGS 10 V
+qg_nC|2|/23/|1|VDS 20 V, ID 9 A, VGS 4.5 V
+qgs_nC|2|/9/|1|VDS 20 V, ID 9 A, VGS 4.5 V
+qgd_nC|2|/8.5/|1|VDS 20 V, ID 9 A, VGS 4.5 V
+td_on_ns|2|/7/|1|VDS 20 V, VGS 10 V, ID 9 A, RG 2 ohm
+tr_ns|2|/45/|1|VDS 20 V, VGS 10 V, ID 9 A, RG 2 ohm
+td_off_ns|2|/67/|1|VDS 20 V, VGS 10 V, ID 9 A, RG 2 ohm
+tf_ns|2|/59/|1|VDS 20 V, VGS 10 V, ID 9 A, RG 2 ohm
+trr_ns|2|/19/|1|IF 9 A, di/dt 100 A/us
+qrr_nC|2|/11/|1|IF 9 A, di/dt 100 A/us
+rg_ohm|2|2/6/12|1|f 1 MHz
+theta_jc_K_W|1|//10|1|junction to case
+theta_ja_K_W|1|//57|1|junction to ambient
+vgs_th_V|2|1/1.65/2.5|1|VDS = VGS, ID 250 uA
+
+# TSM160N10LCR
+file: lcsc/C3288725
+polarity: N
+package: TS_PDFN56
+pkg_page: 5
+revision: Version: A1610
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 8 A', 'diode_t': (150, 25, -55), 'temp': '10/8', 'gate_at': 'VDS 50 V, ID 8 A', 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//46|1|continuous, TC 25 C
+idsm_A|1|//8|1|continuous, TA 25 C
+idm_A|1|//184|1|pulsed
+ias_A|1|//26|1|single pulse
+eas_J|1|//101|0.001|single pulse
+pd_tc25_W|1|//83|1|TC 25 C
+pd_tc125_W|1|//17|1|TC 125 C
+pdsm_W|1|//2.6|1|TA 25 C
+pdsm_125C_W|1|//0.5|1|TA 125 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/14/16|1|VGS 10 V, ID 8 A, TJ 25 C
+rds_on_mohm|2|/16/20|1|VGS 4.5 V, ID 7 A, TJ 25 C
+gfs_S|2|/38/|1|VDS 5 V, ID 8 A
+body_diode_vf_V|2|//1.2|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4431/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/158/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/45/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/73/|1|VDS 50 V, ID 8 A, VGS 10 V
+qg_nC|2|/36/|1|VDS 50 V, ID 7 A, VGS 4.5 V
+qgs_nC|2|/17/|1|VDS 50 V, ID 7 A, VGS 4.5 V
+qgd_nC|2|/15/|1|VDS 50 V, ID 7 A, VGS 4.5 V
+td_on_ns|2|/6.2/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 2 ohm
+tr_ns|2|/19/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 2 ohm
+td_off_ns|2|/35/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 2 ohm
+tf_ns|2|/21/|1|VDS 50 V, VGS 10 V, ID 8 A, RG 2 ohm
+trr_ns|2|/31.5/|1|IF 8 A, di/dt 100 A/us
+qrr_nC|2|/40/|1|IF 8 A, di/dt 100 A/us
+rg_ohm|2|0.5/1.5/3|1|f 1 MHz
+theta_jc_K_W|1|//1.5|1|junction to case
+theta_ja_K_W|1|//48|1|junction to ambient
+vgs_th_V|2|1.2/1.9/2.5|1|VDS = VGS, ID 250 uA
+
+# TSM160P02CS
+file: lcsc/C3279959
+polarity: P
+package: TS_SOP8_D
+pkg_page: 6
+revision: Version: B2209
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'gate_at': 'VDS 10 V, ID 6 A', 'temp': '4.5/6', 'vgs_current': 'ID 6 A', 'diode_t': (150, 25, -55), 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±10|1|TA 25 C
+id_A|1|//11|1|continuous, TC 25 C
+id_tc100_A|1|//7|1|continuous, TC 100 C
+idm_A|1|//44|1|pulsed
+pd_tc25_W|1|//5|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 10 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/13/16|1|VGS 4.5 V, ID 6 A, TJ 25 C
+rds_on_2V5_mohm|2|/16/22|1|VGS 2.5 V, ID 4 A, TJ 25 C
+rds_on_1V8_mohm|2|/22/28|1|VGS 1.8 V, ID 3 A, TJ 25 C
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2565/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/232/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/120/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/24/|1|VDS 10 V, ID 6 A, VGS 4.5 V
+qgs_nC|2|/3.4/|1|VDS 10 V, ID 6 A, VGS 4.5 V
+qgd_nC|2|/4/|1|VDS 10 V, ID 6 A, VGS 4.5 V
+td_on_ns|2|/12/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 25 ohm
+tr_ns|2|/18/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 25 ohm
+td_off_ns|2|/153/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 25 ohm
+tf_ns|2|/60/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 25 ohm
+theta_jc_K_W|1|//25|1|junction to case
+theta_ja_K_W|1|//50|1|junction to ambient, single device on FR-4 board in still air
+vgs_th_V|2|0.3/0.5/1.0|1|VDS = VGS, ID 250 uA
+id_silicon_A|1|//14|1|continuous, TC 25 C, silicon limited
+
+# TSM170N06CH
+file: lcsc/C3290812
+polarity: N
+package: TS_IPAK
+pkg_page: 5
+revision: Version: A2211
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//38|1|continuous, TC 25 C
+id_tc100_A|1|//24|1|continuous, TC 100 C
+idm_A|1|//152|1|pulsed
+eas_J|1|//20|0.001|single pulse
+ias_A|1|//20|1|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/15/17|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/17.5/20|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|//1|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/900/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/130/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/90/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/15/|1|VDS 30 V, ID 10 A, VGS 4.5 V
+qgs_nC|2|/5.5/|1|VDS 30 V, ID 10 A, VGS 4.5 V
+qgd_nC|2|/5/|1|VDS 30 V, ID 10 A, VGS 4.5 V
+td_on_ns|2|/8.6/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/24.2/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/32.3/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/7.9/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+trr_ns|2|/18/|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/10/|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|/2.2/|1|f 1 MHz
+pd_tc25_W|1|//46|1|TC 25 C
+theta_jc_K_W|1|//2.7|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient, single device on FR-4 board in still air
+
+# TSM170N06PQ56
+file: lcsc/C19856070
+polarity: N
+package: TS_PDFN56
+pkg_page: 5
+revision: Version: A1608
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 8 A', 'diode_t': (150, 25, -55), 'temp': '10/8', 'gate_at': 'VDS 30 V, ID 8 A', 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//44|1|continuous, TC 25 C
+idsm_A|1|//8|1|continuous, TA 25 C
+idm_A|1|//176|1|pulsed
+ias_A|1|//17|1|single pulse
+eas_J|1|//43|0.001|single pulse
+pd_tc25_W|1|//73.5|1|TC 25 C
+pd_tc125_W|1|//14.7|1|TC 125 C
+pdsm_W|1|//2.6|1|TA 25 C
+pdsm_125C_W|1|//0.5|1|TA 125 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/12/17|1|VGS 10 V, ID 8 A, TJ 25 C
+rds_on_mohm|2|/14/20|1|VGS 4.5 V, ID 8 A, TJ 25 C
+gfs_S|2|/31/|1|VDS 5 V, ID 8 A
+body_diode_vf_V|2|//1|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1556/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/105/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/45/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/29/|1|VDS 30 V, ID 8 A, VGS 10 V
+qg_nC|2|/14/|1|VDS 30 V, ID 8 A, VGS 4.5 V
+qgs_nC|2|/5/|1|VDS 30 V, ID 8 A, VGS 4.5 V
+qgd_nC|2|/7/|1|VDS 30 V, ID 8 A, VGS 4.5 V
+td_on_ns|2|/1.4/|1|VDS 30 V, VGS 10 V, ID 8 A, RG 2 ohm
+tr_ns|2|/19/|1|VDS 30 V, VGS 10 V, ID 8 A, RG 2 ohm
+td_off_ns|2|/14/|1|VDS 30 V, VGS 10 V, ID 8 A, RG 2 ohm
+tf_ns|2|/17/|1|VDS 30 V, VGS 10 V, ID 8 A, RG 2 ohm
+trr_ns|2|/15.5/|1|IF 8 A, di/dt 100 A/us
+qrr_nC|2|/9.4/|1|IF 8 A, di/dt 100 A/us
+rg_ohm|2|0.5/1.6/3.2|1|f 1 MHz
+theta_jc_K_W|1|//1.7|1|junction to case
+theta_ja_K_W|1|//48|1|junction to ambient
+vgs_th_V|2|1.2/1.8/2.5|1|VDS = VGS, ID 250 uA
+
+# TSM2301ACX
+file: lcsc/C557549
+polarity: P
+package: TS_SOT23_A
+pkg_page: 6
+revision: Version: C15
+family: Taiwan Semiconductor TSM series Trench Power MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//2.8|1|continuous, TC 25 C, limited by the package
+id_tc100_A|1|//1.6|1|continuous, TC 100 C
+idm_A|1|//10|1|pulsed
+is_A|1|//1|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6/0.7/1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/90/130|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_2V5_mohm|2|/120/190|1|VGS 2.5 V, ID 2 A, TJ 25 C
+body_diode_vf_V|2|/0.7/1.3|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/480/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/460/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/10/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/7.2/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgs_nC|2|/2.2/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgd_nC|2|/1.2/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+td_on_ns|2|/38/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+tr_ns|2|/25/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+td_off_ns|2|/43/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+tf_ns|2|/5/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+rg_ohm|2|/7.5/|1|VDS 0 V, f 1 MHz
+theta_ja_K_W|1|//175|1|junction to ambient, single device on FR-4 board in still air
+pd_W|1|//0.7|1|TA 25 C
+pd_ta70_W|1|//0.45|1|TA 70 C
+
+# TSM2309CX
+file: lcsc/C2977534
+polarity: N
+package: TS_SOT23_J
+pkg_page: 6
+revision: Version: D2212
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'gate_at': 'VDS 30 V, ID 3 A', 'temp': '10/3', 'vgs_current': 'ID 3 A', 'diode_t': (150, 25, -55), 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.1|1|continuous, TC 25 C
+id_tc100_A|1|//2|1|continuous, TC 100 C
+idm_A|1|//12.4|1|pulsed
+pd_W|1|//1.56|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/160/190|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|/200/240|1|VGS 4.5 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/3.5/|1|VDS 10 V, ID 3 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/425/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/35/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8.2/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgs_nC|2|/1.8/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgd_nC|2|/1.5/|1|VDS 30 V, ID 3 A, VGS 10 V
+td_on_ns|2|/5.2/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/19/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/35/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/10.6/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 6 ohm
+is_A|2|//3.1|1|continuous body diode current
+theta_ja_K_W|1|//80|1|junction to ambient, single device on FR-4 board with the minimum footprint in still air
+theta_jc_K_W|4|/36/|1|junction to case, printed in the figures of p. 4 only
+vgs_th_V|2|1.2/1.9/2.5|1|VDS = VGS, ID 250 uA
+ism_A|2|//12.4|1|pulsed body diode current
+
+# TSM2N7002KCX
+file: lcsc/C486182
+polarity: N
+package: TS_SOT23
+pkg_page: 6
+revision: Version: H1807
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//300|0.001|continuous, TA 25 C
+id_100C_A|1|//180|0.001|continuous, TA 100 C
+idm_A|1|//800|0.001|pulsed
+eas_J|1|//0.2|0.001|single pulse
+ias_A|1|//2|1|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/1.2/2|1000|VGS 10 V, ID 0.3 A, TJ 25 C
+rds_on_mohm|2|/2/4|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+gfs_S|2|100//|0.001|VDS 10 V, ID 0.2 A
+body_diode_vf_V|2|/0.8/1.4|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/30/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/6/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.4/0.6|1|VDS 10 V, ID 0.25 A, VGS 4.5 V
+td_on_ns|2|/25/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+td_off_ns|2|/35/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+trr_ns|2|/40/|1|IF 0.5 A, di/dt 100 A/us
+qrr_nC|2|/39/|1|IF 0.5 A, di/dt 100 A/us
+rg_ohm|2|/70/|1|f 1 MHz
+pd_W|1|//300|0.001|TA 25 C
+theta_ja_K_W|1|//350|1|junction to ambient, single device on FR-4 board in still air
+
+# TSM2NB60CH
+file: lcsc/C20430520
+polarity: N
+package: TS_IPAK
+pkg_page: 6
+revision: Version: A2208
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'gate_at': 'VDS 480 V, ID 1 A', 'temp': '10/1', 'vgs_current': 'ID 1 A', 'diode_t': (150, 25, -55), 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//600|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//2.3|1|continuous, TC 25 C
+id_tc100_A|1|//1.5|1|continuous, TC 100 C
+idsm_A|1|//0.4|1|continuous, TA 25 C
+idm_A|1|//9.2|1|pulsed
+ias_A|1|//3.3|1|single pulse
+eas_J|1|//55|0.001|single pulse
+pd_tc25_W|1|//60|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//10|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/3.9/4.4|1000|VGS 10 V, ID 1 A, TJ 25 C
+gfs_S|2|/2.8/|1|VDS 10 V, ID 1 A
+body_diode_vf_V|2|/0.8/1.4|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/316/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/32/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.9/|1|VDS 480 V, ID 2 A, VGS 10 V
+qgs_nC|2|/1.5/|1|VDS 480 V, ID 2 A, VGS 10 V
+qgd_nC|2|/4.7/|1|VDS 480 V, ID 2 A, VGS 10 V
+td_on_ns|2|/7.3/|1|VDS 300 V, VGS 10 V, ID 2 A, RG 25 ohm
+tr_ns|2|/9.6/|1|VDS 300 V, VGS 10 V, ID 2 A, RG 25 ohm
+td_off_ns|2|/23/|1|VDS 300 V, VGS 10 V, ID 2 A, RG 25 ohm
+tf_ns|2|/18/|1|VDS 300 V, VGS 10 V, ID 2 A, RG 25 ohm
+rg_ohm|2|/2.8/|1|f 1 MHz
+is_A|2|//2.3|1|continuous body diode current
+theta_jc_K_W|1|//2.1|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient, single device on FR-4 board with the minimum footprint in still air
+vgs_th_V|2|2.5/2.9/4.5|1|VDS = VGS, ID 250 uA
+ism_A|2|//9.2|1|pulsed body diode current
+
+# TSM300NB06DCR
+file: lcsc/C36014115
+polarity: N
+package: TS_PDFN56_DUAL
+pkg_page: 5
+revision: Version: A1908
+family: Taiwan Semiconductor TSM series Power MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 6 A', 'diode_t': (150, 25, -55), 'temp': '10/6', 'gate_at': 'VDS 30 V, ID 6 A', 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//25|1|continuous, TC 25 C
+idsm_A|1|//6|1|continuous, TA 25 C
+idm_A|1|//100|1|pulsed
+ias_A|1|//12|1|single pulse
+eas_J|1|//22|0.001|single pulse
+pd_tc25_W|1|//40|1|TC 25 C
+pd_tc125_W|1|//8|1|TC 125 C
+pdsm_W|1|//2|1|TA 25 C
+pdsm_125C_W|1|//0.4|1|TA 125 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/25/30|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_7V_mohm|2|/29/42.3|1|VGS 7 V, ID 5 A, TJ 25 C
+gfs_S|2|/24/|1|VDS 10 V, ID 6 A
+body_diode_vf_V|2|//1.2|1|IS 6 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1079/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/68/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/16/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/17/|1|VDS 30 V, ID 6 A, VGS 10 V
+qg_7V_nC|2|/12/|1|VDS 30 V, ID 5 A, VGS 7 V
+qgs_nC|2|/6/|1|VDS 30 V, ID 5 A, VGS 7 V
+qgd_nC|2|/4/|1|VDS 30 V, ID 5 A, VGS 7 V
+td_on_ns|2|/6/|1|VDS 30 V, VGS 10 V, ID 6 A, RG 2 ohm
+tr_ns|2|/3/|1|VDS 30 V, VGS 10 V, ID 6 A, RG 2 ohm
+td_off_ns|2|/12/|1|VDS 30 V, VGS 10 V, ID 6 A, RG 2 ohm
+tf_ns|2|/2/|1|VDS 30 V, VGS 10 V, ID 6 A, RG 2 ohm
+trr_ns|2|/17/|1|IF 6 A, di/dt 100 A/us
+qrr_nC|2|/13/|1|IF 6 A, di/dt 100 A/us
+rg_ohm|2|0.7/2.4/4.8|1|f 1 MHz
+theta_jc_K_W|1|//3.1|1|junction to case
+theta_ja_K_W|1|//61|1|junction to ambient, mounted on a 1 in2 pad of 2 oz Cu
+vgs_th_V|2|2.5/3.2/4.5|1|VDS = VGS, ID 250 uA
+
+# TSM4800N15CX6
+file: lcsc/C6561145
+polarity: N
+package: TS_SOT26
+pkg_page: 5
+revision: Version: B1811
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 1.1 A', 'diode_t': (150, 25, -55), 'temp': '10/1.1', 'gate_at': 'VDS 75 V, ID 1.1 A', 'cap_limit': 1.0, 'figures': {'gate': (3, 3, 'Gate Charge'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 0, 'Capacitance'), 'diode': (4, 3, 'Source-Drain Diode Forward Voltage')}, 'skip': {'cap': 'The capacitance figure on p. 4 and the table disagree (crss_pF: figure 13.02, table 1); the curve is left out.'}}
+vds_max_V|1|//150|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.4|1|continuous, TC 25 C
+idsm_A|1|//1.1|1|continuous, TA 25 C
+idm_A|1|//5.6|1|pulsed
+pd_tc25_W|1|//2.1|1|TC 25 C
+pd_tc125_W|1|//0.4|1|TC 125 C
+pdsm_W|1|//1.5|1|TA 25 C
+pdsm_125C_W|1|//0.3|1|TA 125 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|150//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 150 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 150 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/392/480|1|VGS 10 V, ID 1.1 A, TJ 25 C
+rds_on_6V_mohm|2|/428/520|1|VGS 6 V, ID 1.1 A, TJ 25 C
+gfs_S|2|/3.3/|1|VDS 5 V, ID 1.1 A
+body_diode_vf_V|2|//1.2|1|IS 1.1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/332/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/20/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8/|1|VDS 10 V, ID 1.1 A, VGS 10 V
+qg_6V_nC|2|/5/|1|VDS 10 V, ID 1.1 A, VGS 6 V
+qgs_nC|2|/2/|1|VDS 10 V, ID 1.1 A, VGS 6 V
+qgd_nC|2|/2.7/|1|VDS 10 V, ID 1.1 A, VGS 6 V
+td_on_ns|2|/5/|1|VDS 10 V, VGS 10 V, ID 1.1 A, RG 2 ohm
+tr_ns|2|/18/|1|VDS 10 V, VGS 10 V, ID 1.1 A, RG 2 ohm
+td_off_ns|2|/9/|1|VDS 10 V, VGS 10 V, ID 1.1 A, RG 2 ohm
+tf_ns|2|/18/|1|VDS 10 V, VGS 10 V, ID 1.1 A, RG 2 ohm
+trr_ns|2|/51/|1|IF 1.1 A, di/dt 100 A/us
+qrr_nC|2|/59/|1|IF 1.1 A, di/dt 100 A/us
+rg_ohm|2|/3.5/|1|f 1 MHz
+theta_jc_K_W|1|//59|1|junction to case
+theta_ja_K_W|1|//83|1|junction to ambient
+vgs_th_V|2|2/2.9/3.5|1|VDS = VGS, ID 250 uA
+
+# TSM60NB1R4CH
+file: lcsc/C557550
+polarity: N
+package: TS_IPAK_B
+pkg_page: 5
+revision: Version: A1608
+family: Taiwan Semiconductor TSM series Super-Junction Power MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//600|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//3|1|continuous, TC 25 C
+id_tc100_A|1|//1.8|1|continuous, TC 100 C
+idm_A|1|//9|1|pulsed
+eas_J|1|//25|0.001|single pulse
+ias_A|1|//1.0|1|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/3.3/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/1/1.4|1000|VGS 10 V, ID 0.9 A, TJ 25 C
+body_diode_vf_V|2|//1.4|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/257.3/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|2|/41.5/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|2|/7.12/|1|VDS 380 V, ID 3 A, VGS 10 V
+qgs_nC|2|/3.52/|1|VDS 380 V, ID 3 A, VGS 10 V
+qgd_nC|2|/1.62/|1|VDS 380 V, ID 3 A, VGS 10 V
+td_on_ns|2|/13.8/|1|VDS 380 V, VGS 10 V, ID 3 A, RG 25 ohm
+tr_ns|2|/11.4/|1|VDS 380 V, VGS 10 V, ID 3 A, RG 25 ohm
+td_off_ns|2|/28/|1|VDS 380 V, VGS 10 V, ID 3 A, RG 25 ohm
+tf_ns|2|/8.4/|1|VDS 380 V, VGS 10 V, ID 3 A, RG 25 ohm
+trr_ns|2|/126/|1|IF 1.5 A, VR 200 V, di/dt 100 A/us
+qrr_nC|2|/0.637/|1000|IF 1.5 A, VR 200 V, di/dt 100 A/us
+rg_ohm|2|/4.1/|1|f 1 MHz
+pd_tc25_W|1|//28.4|1|TC 25 C
+theta_jc_K_W|1|//4.4|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient, single device on FR-4 board in still air
+
+# TSM900N10CP
+file: lcsc/C19856206
+polarity: N
+package: TS_DPAK
+pkg_page: 6
+revision: Version: A15
+family: Taiwan Semiconductor TSM series Power MOSFET
+ambiguity: document|qg_nC td_on_ns|the gate-charge and switching rows are the same, number for number, as in the sheet of the 60 V part TSM900N06, and their 48 V fits that part|as printed
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//15|1|continuous, TC 25 C
+id_tc100_A|1|//9.5|1|continuous, TC 100 C
+idm_A|1|//60|1|pulsed
+eas_J|1|//18|0.001|single pulse
+ias_A|1|//6|1|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/72/90|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_4V5_mohm|2|/75/100|1|VGS 4.5 V, ID 3 A, TJ 25 C
+body_diode_vf_V|2|//1|1|IS 3.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1480/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/480/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/35/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.3/|1|VDS 48 V, ID 5 A, VGS 10 V
+qgs_nC|2|/2.1/|1|VDS 48 V, ID 5 A, VGS 10 V
+qgd_nC|2|/1.8/|1|VDS 48 V, ID 5 A, VGS 10 V
+td_on_ns|2|/2.9/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tr_ns|2|/9.5/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+td_off_ns|2|/18.4/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tf_ns|2|/5.3/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+rg_ohm|2|/1.3/|1|f 1 MHz
+is_A|2|//15|1|continuous body diode current
+pd_tc25_W|1|//50|1|TC 25 C
+theta_jc_K_W|1|//2.5|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient, single device on FR-4 board in still air
+ism_A|2|//60|1|pulsed body diode current
+
+# TSM9434CS
+file: lcsc/C19856208
+polarity: P
+package: TS_SOP8
+pkg_page: 6
+revision: Version: C15
+family: Taiwan Semiconductor TSM series Trench Power MOSFET
+ambiguity: document|rds_on_mohm rds_on_2V5_mohm|the summary on p. 1 names 40 and 60 mohm for gate voltages of 10 V and 4.5 V, above the 8 V limit of the gate; the table on p. 2 gives the same numbers at 4.5 V and 2.5 V|the table on p. 2
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//6.4|1|continuous, TC 25 C
+id_tc100_A|1|//3.8|1|continuous, TC 100 C
+idm_A|1|//19.2|1|pulsed
+eas_J|1|//13.94|0.001|single pulse
+ias_A|1|//16.7|1|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/31/40|1|VGS 4.5 V, ID 6.4 A, TJ 25 C
+rds_on_2V5_mohm|2|/45/60|1|VGS 2.5 V, ID 5.1 A, TJ 25 C
+gfs_S|2|/14/|1|VDS 9 V, ID 6.4 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 2.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1020/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/191/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/140/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12/19|1|VDS 10 V, ID 6.4 A, VGS 4.5 V
+qgs_nC|2|/1.7/|1|VDS 10 V, ID 6.4 A, VGS 4.5 V
+qgd_nC|2|/3.3/|1|VDS 10 V, ID 6.4 A, VGS 4.5 V
+td_on_ns|2|/25/40|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|2|/43/65|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/71/110|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|2|/48/75|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+trr_ns|2|/12.6/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/2.84/|1|IF 4 A, di/dt 100 A/us
+rg_ohm|2|/3/|1|f 1 MHz
+pd_W|1|//2.5|1|TA 25 C
+theta_jc_K_W|1|//30|1|junction to case
+theta_ja_K_W|1|//50|1|junction to ambient, single device on FR-4 board in still air
+
+# TSM9435CS
+file: lcsc/C19856210
+polarity: P
+package: TS_SOP8
+pkg_page: 5
+revision: Version: D1602
+family: Taiwan Semiconductor TSM series Trench Power MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/50/60|1|VGS 10 V, ID 5.3 A, TJ 25 C
+rds_on_4V5_mohm|2|/75/90|1|VGS 4.5 V, ID 4.2 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 1.9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/551.57/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/90.96/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/60.79/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.52/|1|VDS 15 V, ID 5.3 A, VGS 10 V
+qgs_nC|2|/3.43/|1|VDS 15 V, ID 5.3 A, VGS 10 V
+qgd_nC|2|/1.71/|1|VDS 15 V, ID 5.3 A, VGS 10 V
+td_on_ns|2|/10.8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/2.33/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/22.53/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/3.87/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+pd_tc25_W|1|//2.5|1|TC 25 C
+theta_jc_K_W|1|//30|1|junction to case
+theta_ja_K_W|1|//50|1|junction to ambient, single device on FR-4 board in still air
+id_A|1|//5.3|1|continuous, TC 25 C, VGS 4.5 V, limited by the package
+id_tc100_A|1|//3.2|1|continuous, TC 100 C, VGS 4.5 V
+idm_A|1|//20|1|pulsed, VGS 4.5 V
+
+# TSM950N10CW
+file: lcsc/C19856211
+polarity: N
+package: TS_SOT223
+pkg_page: 5
+revision: Version: D1807
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'gate_at': 'VDS 48 V, ID 5 A', 'temp_drive': 'the figure states no VGS or ID', 'figures': {'gate': (4, 1, 'Gate Charge'), 'rds_t': (4, 2, 'On-Resistance vs. Temperature')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//6.5|1|continuous, TC 25 C
+id_tc100_A|1|//4.1|1|continuous, TC 100 C
+idm_A|1|//26|1|pulsed
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/80/95|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_4V5_mohm|2|/85/110|1|VGS 4.5 V, ID 3 A, TJ 25 C
+body_diode_vf_V|2|//1|1|IS 3.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1480/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/480/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/35/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.3/|1|VDS 48 V, ID 5 A, VGS 10 V
+qgs_nC|2|/2.1/|1|VDS 48 V, ID 5 A, VGS 10 V
+qgd_nC|2|/1.8/|1|VDS 48 V, ID 5 A, VGS 10 V
+td_on_ns|2|/2.9/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tr_ns|2|/9.5/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+td_off_ns|2|/18.4/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tf_ns|2|/5.3/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+rg_ohm|2|/1.3/|1|f 1 MHz
+is_A|2|//6.5|1|continuous body diode current
+pd_tc25_W|1|//9|1|TC 25 C
+theta_jc_K_W|1|//14|1|junction to case
+theta_ja_K_W|1|//62|1|junction to ambient, single device on FR-4 board in still air
+ism_A|2|//26|1|pulsed body diode current
+
+# TSM180P03CS
+file: lcsc/C3289872
+ambiguity: condition|pd_tc25_W theta_ja_K_W|p. 1 gives 2.5 W at TC 25 C, which is (150 - 25) / 50 K/W, the junction-to-ambient resistance|as printed; read it as a rating for TA 25 C, no junction-to-case resistance follows from it
+polarity: P
+package: TS_SOP8_M
+pkg_page: 4
+revision: Version: A14
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'skip': {'gate': 'The figure is a picture without lines to read.', 'rds_t': 'The RDS(on) against temperature figure on p. 3 names no gate voltage.', 'cap': 'The sheet has no capacitance figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'diode': 'The sheet has no body-diode figure.'}}
+vds_max_V|1|//30|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//10|1|continuous, TC 25 C
+id_tc100_A|1|//6.3|1|continuous, TC 100 C
+idm_A|1|//40|1|pulsed
+pd_tc25_W|1|//2.5|1|TC 25 C, as printed
+tj_max_C|1|//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/14/18|1|VGS 10 V, ID 8 A, TJ 25 C
+rds_on_4V5_mohm|2|/23/30|1|VGS 4.5 V, ID 6 A, TJ 25 C
+vgs_th_V|2|1.2/1.6/2.5|1|VDS = VGS, ID 250 uA
+gfs_S|2|/10.5/|1|VDS 10 V, ID 8 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1730/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/180/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/125/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/14.6/|1|VDS 15 V, ID 8 A, VGS 4.5 V
+qgs_nC|2|/4.1/|1|VDS 15 V, ID 8 A, VGS 4.5 V
+qgd_nC|2|/6.3/|1|VDS 15 V, ID 8 A, VGS 4.5 V
+td_on_ns|2|/9/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/21.8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/59.8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/14.4/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+is_A|2|//10|1|continuous body diode current
+ism_A|2|//40|1|pulsed body diode current
+
+# TSM650P03CX
+file: lcsc/C478608
+ambiguity: condition|pd_tc25_W theta_ja_K_W|p. 1 gives 1.56 W at TC 25 C, which is (150 - 25) / 80 K/W, the junction-to-ambient resistance|as printed; read it as a rating for TA 25 C, no junction-to-case resistance follows from it
+polarity: P
+package: TS_SOT23_M
+pkg_page: 4
+revision: Version: B1811
+family: Taiwan Semiconductor TSM series Power MOSFET
+curves: {'skip': {'gate': 'The figure is a picture without lines to read.', 'rds_t': 'The RDS(on) against temperature figure on p. 3 names no gate voltage.', 'cap': 'The sheet has no capacitance figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'diode': 'The sheet has no body-diode figure.'}}
+vds_max_V|1|//30|1|TC 25 C
+vgs_max_V|1|//±12|1|TC 25 C
+id_A|1|//4.1|1|continuous, TC 25 C
+id_tc100_A|1|//2.6|1|continuous, TC 100 C
+idm_A|1|//16.4|1|pulsed
+pd_tc25_W|1|//1.56|1|TC 25 C, as printed
+tj_max_C|1|//150|1|operating junction temperature
+theta_ja_K_W|1|//80|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/55/65|1|VGS 10 V, ID 4 A, TJ 25 C
+rds_on_4V5_mohm|2|/65/75|1|VGS 4.5 V, ID 3 A, TJ 25 C
+rds_on_2V5_mohm|2|/85/100|1|VGS 2.5 V, ID 2 A, TJ 25 C
+vgs_th_V|2|0.4/0.7/0.9|1|VDS = VGS, ID 250 uA
+gfs_S|2|/5.4/|1|VDS 10 V, ID 3 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/810/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/85/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/50/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/1.9/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/1.4/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/5.4/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/19.4/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/45.9/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/12.4/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+is_A|2|//4.1|1|continuous body diode current
+ism_A|2|//16.4|1|pulsed body diode current
+
+# TSM240N03CX
+file: lcsc/C410829
+ambiguity_pd: condition|pd_tc25_W theta_ja_K_W|p. 1 gives 1.56 W at TC 25 C, which is (150 - 25) / 80 K/W, the junction-to-ambient resistance|as printed; read it as a rating for TA 25 C, no junction-to-case resistance follows from it
+polarity: N
+package: TS_SOT23_M
+pkg_page: 4
+revision: Version: B1811
+family: Taiwan Semiconductor TSM series Power MOSFET
+ambiguity: document|igss_nA|p. 2 prints a gate leakage of 100 uA; the other sheets of the family print 100 nA|the value as printed
+curves: {'skip': {'gate': 'The figure is a picture without lines to read.', 'rds_t': 'The RDS(on) against temperature figure on p. 3 names no gate voltage.', 'cap': 'The sheet has no capacitance figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'diode': 'The sheet has no body-diode figure.'}}
+vds_max_V|1|//30|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//6.5|1|continuous, TC 25 C
+id_tc100_A|1|//4.1|1|continuous, TC 100 C
+idm_A|1|//26|1|pulsed
+eas_J|1|//32|0.001|single pulse, L 1 mH, IAS 8 A, VDD 25 V, RG 25 ohm, start 25 C
+pd_tc25_W|1|//1.56|1|TC 25 C, as printed
+tj_max_C|1|//150|1|operating junction temperature
+theta_ja_K_W|1|//80|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//100|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/17/24|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|2|/22/34|1|VGS 4.5 V, ID 4 A, TJ 25 C
+vgs_th_V|2|1.2/1.4/2.5|1|VDS = VGS, ID 250 uA
+gfs_S|2|/6.5/|1|VDS 10 V, ID 4 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/345/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/55/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/32/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.1/|1|VDS 15 V, ID 6 A, VGS 4.5 V
+qgs_nC|2|/1/|1|VDS 15 V, ID 6 A, VGS 4.5 V
+qgd_nC|2|/2.1/|1|VDS 15 V, ID 6 A, VGS 4.5 V
+td_on_ns|2|/2.8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/7.2/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/15.8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/4.6/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+is_A|2|//6.5|1|continuous body diode current
+ism_A|2|//26|1|pulsed body diode current
+
+# TSM9409CS
+file: lcsc/C19856207
+polarity: P
+package: TS_SOP8_M
+pkg_page: 5
+revision: Version: C15
+family: Taiwan Semiconductor TSM series Power MOSFET
+ambiguity: figure|qg_nC|the gate-charge figure on p. 3 (VDS 30 V, ID 3.5 A) reaches 10 V near 16 nC, the table on p. 2 gives 6 nC at VDS 15 V|the table
+curves: {'skip': {'rds_t': 'The figure is a picture without lines to read.', 'rds_v': 'The figure is a picture without lines to read.', 'diode': 'The figure is a picture without lines to read.', 'cap': 'The sheet has no capacitance figure.', 'gate': 'The gate-charge figure on p. 3 (VDS 30 V) reaches 10 V near 16 nC, the table gives 6 nC at VDS 15 V; the curve is left out.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.5|1|continuous, TA 25 C
+idm_A|1|//30|1|pulsed
+is_A|1|//2.5|1|continuous body diode current
+pd_10s_W|1|//3.0|1|TA 25 C, on FR-4 board, t < 10 s
+pd_10s_70C_W|1|//2.1|1|TA 70 C, on FR-4 board, t < 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|1|/30/|1|junction to case
+theta_ja_10s_K_W|1|/50/|1|junction to ambient, PCB mounted, t < 10 s
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/125/155|1|VGS 10 V, ID 3.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/153/200|1|VGS 4.5 V, ID 3.1 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 15 V, ID 3.5 A
+body_diode_vf_V|2|/1.25/1.5|1|IS 2.5 A, VGS 0 V, TJ 25 C
+qg_nC|2|/6/|1|VDS 15 V, ID 3.5 A, VGS 10 V
+qgs_nC|2|/1.7/|1|VDS 15 V, ID 3.5 A, VGS 10 V
+qgd_nC|2|/1.5/|1|VDS 15 V, ID 3.5 A, VGS 10 V
+ciss_pF|2|/540/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/60/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/7/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tr_ns|2|/9/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+td_off_ns|2|/19/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tf_ns|2|/4/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+
+# TSM900N06CP
+file: lcsc/C478624
+polarity: N
+package: TS_DPAK_M
+pkg_page: 6
+revision: Version: C1612
+family: Taiwan Semiconductor TSM series Power MOSFET
+note_variant: The sheet covers TSM900N06CH in TO-251S and TSM900N06CW in SOT-223 as well, whose power dissipation and thermal data differ.
+ambiguity: document|igss_nA|p. 2 prints a gate leakage of 100 uA; the other sheets of the family print 100 nA|the value as printed
+ambiguity: document|qg_nC td_on_ns|the gate-charge and switching rows are the same, number for number, as in the sheet of the 100 V part TSM900N10CP; their test voltage fits this part|as printed
+curves: {'raster': 'The figures of this sheet are pictures and were not read.'}
+vds_max_V|1|//60|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//11|1|continuous, TC 25 C
+id_tc100_A|1|//7|1|continuous, TC 100 C
+idm_A|1|//44|1|pulsed
+eas_J|1|//25|0.001|single pulse, starting TJ 25 C, L 1 mH, IAS 7 A, VDD 25 V, VGS 10 V
+ias_A|1|//7|1|single pulse
+pd_tc25_W|1|//25|1|TC 25 C
+tj_max_C|1|//150|1|operating junction temperature
+theta_jc_K_W|2|//5|1|junction to case, face not stated
+theta_ja_K_W|2|//62|1|junction to ambient, board not stated
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/76/90|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|2|/87/100|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|/4/|1|VDS 10 V, ID 3 A
+body_diode_vf_V|2|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/500/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/45/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/16/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.3/|1|VDS 48 V, ID 6 A, VGS 10 V
+qgs_nC|2|/2.1/|1|VDS 48 V, ID 6 A, VGS 10 V
+qgd_nC|2|/1.8/|1|VDS 48 V, ID 6 A, VGS 10 V
+td_on_ns|2|/2.9/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tr_ns|2|/9.5/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+td_off_ns|2|/18.4/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tf_ns|2|/5.3/|1|VDS 30 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+trr_ns|2|/23.2/|1|IF 1 A, di/dt 100 A/us, VR 30 V (printed as VGS)
+qrr_nC|2|/14.3/|1|IF 1 A, di/dt 100 A/us, VR 30 V (printed as VGS)
+rg_ohm|2|/2/|1|f 1 MHz
+is_A|2|//11|1|continuous body diode current
+ism_A|2|//44|1|pulsed body diode current

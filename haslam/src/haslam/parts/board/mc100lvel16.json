@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC100LVEL16",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "MC100LVEL16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc100lvel16-d.pdf",
+   "revision": "Rev. 8, November 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "96dbfad306917fac8b562006e08acc7b119237fe3d77b0627dad1a1366329de3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.017,
+   "max": 0.023,
+   "cond": "IEE, power supply current, 25 C: typ 17 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.023,
+   "cond": "IEE, power supply current, 25 C: max 23 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "PECL outputs open 17 mA typ, 23 mA max. The current through the 50 ohm loads of the outputs comes on top. The -40 and 85 C columns differ little.",
+   "used": "in operation at 25 C."
+  }
+ ]
+}

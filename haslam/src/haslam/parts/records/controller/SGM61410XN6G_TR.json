@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM61410XN6G/TR",
+ "manufacturer": "SG Micro (SGMICRO)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SGM61410XN6G/TR: 5 to 42 V input, 0.6 A synchronous buck, 700/300 mohm switches, 1.2 MHz, peak current-mode control with internal compensation, 14 uA quiescent current, SOT-23-6.",
+ "family": "SGM61410",
+ "variants": [
+  {
+   "mpn": "SGM61410XN6G/TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ca496df80387780f6b83a7101cfe9a4c.pdf?productCode=C699689",
+   "revision": "OCTOBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "a613b7ca74ff26a354045e9d2caccccaa3cf16b6778745dded0e1a5a60f23698",
+   "note": "copy of the maker's sheet kept by LCSC under C699689"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.295,
+    -0.95,
+    0.99,
+    0.69
+   ],
+   [
+    2,
+    -1.295,
+    -0.0,
+    0.99,
+    0.69
+   ],
+   [
+    3,
+    -1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    4,
+    1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    5,
+    1.295,
+    -0.0,
+    0.99,
+    0.69
+   ],
+   [
+    6,
+    1.295,
+    -0.95,
+    0.99,
+    0.69
+   ]
+  ],
+  "loc": "p. 19: body at mid tolerance, greatest height; \"Recommended Land Pattern\": pads 0.99 x 0.69, rows 2.59 apart, 0.95 pitch. Pins from p. 3",
+  "pins": {
+   "1": "BOOT",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 5.0,
+   "max": 42.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "uvlo_V": {
+   "min": 4.45,
+   "typ": 4.7,
+   "max": 4.95,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.37,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.6,
+   "max": 1.2,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 14.0,
+   "max": 20.0,
+   "cond": "VEN 2 V, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.777,
+   "typ": 0.8,
+   "max": 0.823,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "0.6 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1200.0,
+   "max": 1500.0,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "upper switch, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 700.0,
+   "cond": "0.1 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "0.1 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_ovp_V": {
+   "min": 0.84,
+   "typ": 0.89,
+   "max": 0.95,
+   "cond": "at FB, rising",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 20.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "VIN 18 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "0.85 to 1.5 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "computed: R1 52.5 kohm, R2 10 kohm: 5.0 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP3985IM5X-3.0/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP3985IM5X-3.0: 150 mA low-noise CMOS low-dropout regulator with enable and bypass pin, 3 V fixed output, 2.5-6 V input, SOT-23-5 (DBV0005A).",
+ "family": "LP3985",
+ "variants": [
+  {
+   "mpn": "LP3985IM5X-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP3985IM5X-285/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP3985IM5X-2.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP3985IM5X-3.0/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP3985IM5X-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP3985IM5X-4.7/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP3985IM5X-5.0/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp3985.pdf",
+   "revision": "SNVS087AE - OCTOBER 2000 - REVISED MAY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "ec4787d8991ef2e7f5581eae8954af28f4a74a6bfcae0bb01faa84d9d9f48438"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "IN and EN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.91,
+   "typ": 3.0,
+   "max": 3.09,
+   "cond": "1 mA, TJ -40 to 125 C; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 75.0,
+   "max": 150.0,
+   "cond": "1 to 150 mA, SOT-23",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.0025/0.005 %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.55,
+   "cond": "peak output current with the output 5 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.6,
+   "cond": "output grounded, steady state",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.003,
+   "max": 1.5,
+   "cond": "EN at 0.4 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "VIN 2.5 to 6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 2.5 to 6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 79.8,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic; 1 uF, 30 % tolerance",
+   "src": "ds",
+   "loc": "p. 15 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 5.0,
+   "max": 500.0,
+   "cond": "suitable range of a ceramic capacitor",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
+  },
+  "line_regulation_mV_V": {
+   "max": 3.0,
+   "cond": "VIN from VOUT + 0.5 V to 6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.1 %/V; times 10*V"
+  },
+  "psrr_dB": {
+   "typ": 50.0,
+   "cond": "50 mA, VIN 0.2 V above the output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 85.0,
+   "max": 150.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     50.0
+    ],
+    [
+     10000.0,
+     40.0
+    ]
+   ],
+   "cond": "50 mA, VIN 0.2 V above the output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP3985IM5X-2.5/NOPB"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     0.4
+    ],
+    [
+     0.05,
+     20.0
+    ],
+    [
+     0.1,
+     45.0
+    ],
+    [
+     0.15,
+     60.0
+    ]
+   ],
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP3985IM5X-2.5/NOPB"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     2.0
+    ],
+    [
+     0.05,
+     35.0
+    ],
+    [
+     0.1,
+     70.0
+    ],
+    [
+     0.15,
+     100.0
+    ]
+   ],
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP3985IM5X-2.5/NOPB"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     150.0
+    ],
+    [
+     0.15,
+     200.0
+    ]
+   ],
+   "cond": "0: no load; 0.15: 0 to 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP3985IM5X-2.5/NOPB"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     85.0
+    ],
+    [
+     0.15,
+     140.0
+    ]
+   ],
+   "cond": "0: no load; 0.15: 0 to 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP3985IM5X-2.5/NOPB"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     86.0
+    ],
+    [
+     0.025,
+     99.0
+    ],
+    [
+     0.075,
+     121.0
+    ],
+    [
+     0.1,
+     130.0
+    ],
+    [
+     0.125,
+     138.0
+    ],
+    [
+     0.15,
+     145.0
+    ]
+   ],
+   "cond": "25 C, VIN 0.5 V above the output",
+   "src": "ds",
+   "loc": "p. 7 Figure 5 ground current vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1 uA",
+   "same_as": "LP3985IM5X-2.5/NOPB"
+  }
+ },
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 85, figure 86; 0.15: table 140, figure 145. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BYPASS",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP-12E",
+ "manufacturer": "Ai-Thinker",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP(8266)?[-_]?12E?(?![0-9FS])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4e1020867786c9fb840428cfb247ac21.pdf",
+   "revision": "ESP-12E data sheet V1.0, 2019-10-29 (Chinese edition, LCSC-hosted copy of the Ai-Thinker document)",
+   "retrieved": "2026-12-24",
+   "sha256": "a132efd3663c33ae3a145070c835e3a5cd58220fafd546e22a9b61aa8e810707"
+  },
+  {
+   "id": "ds2",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bb52afb9b0bdd84eff3377bbb6814e0f.pdf",
+   "revision": "ESP-12F (ESP8266MOD) data sheet Version V1 (LCSC-hosted copy of the Ai-Thinker document)",
+   "retrieved": "2026-12-24",
+   "sha256": "c6159c24ed91d4b8d62215c337df8eedc2045296b099f4f724f281cd62fc221e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "supply voltage 3.0 to 3.6 V, supply current capability > 500 mA",
+   "src": "ds",
+   "loc": "p. 7, Module parameters (供电范围)"
+  },
+  "supply_min_A": {
+   "typ": 0.02,
+   "cond": "Modem-sleep, average over DTIM3 with the CPU working: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 9, Power consumption (功耗)"
+  },
+  "supply_A": {
+   "typ": 0.056,
+   "cond": "receive 802.11g/n, 1024-byte packets, 3.3 V, 25 C: typ 56 mA",
+   "src": "ds",
+   "loc": "p. 9, Power consumption (功耗)"
+  },
+  "supply_max_A": {
+   "typ": 0.5,
+   "cond": "continuous transmission: peak 500 mA, as the ESP-12F data sheet prints it for a module with the same ESP8266EX",
+   "src": "ds2",
+   "loc": "ESP-12F data sheet p. 6, feature table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The ESP-12 is the older version of this module with the same ESP8266EX.",
+   "used": "the ESP-12E sheet for both."
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives typical values only (3.3 V, 25 C, internal regulator): transmit 802.11b 170 mA, 802.11g 140 mA, 802.11n 120 mA (transmit figures at 90 % duty cycle in continuous transmission); receive 802.11b 50 mA, 802.11g 56 mA, 802.11n 56 mA; Modem-sleep 20 mA, Light-sleep 2 mA, Deep-sleep 20 uA (2.5 V), power off 0.5 uA. It asks for a supply of more than 500 mA. The own sheet: transmit 802.11b, CCK 11 Mbps, POUT = +17 dBm, 90 % duty cycle, continuous transmission: typ 170 mA (p. 9, Power consumption (功耗)). The own sheet prints transmission as an average over the duty cycle; the peak within a packet is that of the ESP-12F sheet, whose module carries the same chip. The ESP-07S and ESP-12S sheets print 500 mA too, the ESP-01S sheet 300 mA.",
+   "used": "802.11g/n receive as the nominal value, Modem-sleep as the low end and the transmit peak as the high end."
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VIPER06HSTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "VIPER06HSTR: offline switcher with an integrated 800 V, 32 ohm MOSFET, supply without auxiliary winding, 3.3 V feedback for outputs without isolation, peak current limit of 0.35 A, lower by a resistor, 115 kHz, SSO-10 (SO-8 body, 1 mm pitch).",
+ "family": "VIPER06",
+ "variants": [
+  {
+   "mpn": "VIPER06XSTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "VIPER06XN",
+   "note": "own record"
+  },
+  {
+   "mpn": "VIPER06LSTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "VIPER06LN",
+   "note": "own record"
+  },
+  {
+   "mpn": "VIPER06HSTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "VIPER06HN",
+   "note": "own record"
+  },
+  {
+   "mpn": "VIPER06HS",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d4aa16b448983ed8d51a2f10589a4eae.pdf?productCode=C501111",
+   "revision": "Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "1f4b7d4d7eefd84fb1c33174fbdc3979aefcbf3d0fd7c4ce5a049ef6d4c4d81d",
+   "note": "copy of the maker's sheet kept by LCSC under C501111"
+  }
+ ],
+ "package": {
+  "name": "SSO-10 (SO-8 body, 1 mm pitch)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VDD",
+   "3": "LIM",
+   "4": "FB",
+   "5": "COMP",
+   "6": "DRAIN",
+   "7": "DRAIN",
+   "8": "DRAIN",
+   "9": "DRAIN",
+   "10": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 23"
+ },
+ "params": {
+  "vin_V": {
+   "min": 11.5,
+   "max": 23.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 103.0,
+   "typ": 115.0,
+   "max": 127.0,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.32,
+   "typ": 0.35,
+   "max": 0.38,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "max": 450.0,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 600.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 90.0,
+   "cond": "100 mm2 of copper",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 800.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "switch_mohm": {
+   "max": 32000.0,
+   "cond": "0.2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 12.0,
+   "typ": 13.0,
+   "max": 14.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "drain_start_V": {
+   "min": 25.0,
+   "max": 45.0,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 8.5,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "max": 80.0,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "typ": 160.0,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_mA": {
+   "max": 1.6,
+   "cond": "drain 120 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "max": 35.0,
+   "cond": "VDD 14 V, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 8 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 26.4 kohm, 10 kohm: 12 V"
+  },
+  "clock_setting": {
+   "expr": "f_SW = 115 kHz fixed with jitter fixed",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "The letter after VIPER06 names the clock.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Self-limited by the clamp at VDD: 23.5 V at 15 mA or more, 20 mA at most."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

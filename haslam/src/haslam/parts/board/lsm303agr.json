@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM303AGR",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM303AGR",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/58b9e72d99b29e71eabb4af22d6b6cec.pdf?productCode=C126671",
+   "revision": "DocID027765 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "9fcb437999bf50adb8d7cefe4f30931e96aef8754cb01c3d239caa304fbbca43"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0002,
+   "cond": "M_Idd_HR, magnetometer, high-resolution mode, 20 Hz: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 15, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 5e-05,
+   "cond": "M_Idd_LP, magnetometer, low-power mode, 20 Hz: typ 50 uA",
+   "src": "ds",
+   "loc": "p. 15, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "By sensor: magnetometer at 20 Hz 200 uA in high resolution and 50 uA in low-power mode, accelerometer at 1 Hz 2 uA; all typical. The accelerometer grows with its output data rate.",
+   "used": "the magnetometer in high resolution as nominal, in low-power mode as the low end; no busier rate is printed."
+  }
+ ]
+}

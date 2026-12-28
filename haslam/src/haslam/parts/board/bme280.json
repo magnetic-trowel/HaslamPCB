@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BME280",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BME280(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+   "revision": "Document revision 1.24, February 2024 (BST-BME280-DS001-24)",
+   "retrieved": "2026-12-24",
+   "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VDD main supply 1.71 to 3.6 V (VDDIO 1.2 to 3.6 V)",
+   "src": "ds",
+   "loc": "p. 8, Table 1 Electrical parameter specification"
+  },
+  "supply_A": {
+   "typ": 0.000581,
+   "cond": "gaming use case, normal mode, pressure x4, temperature x1, humidity off, IIR 16, tstandby 0.5 ms: typ 581 uA",
+   "src": "ds",
+   "loc": "p. 21, Table 10 Settings and performance for gaming"
+  },
+  "supply_max_A": {
+   "typ": 0.000633,
+   "cond": "indoor navigation use case, normal mode, pressure x16, temperature x2, humidity x1, IIR 16, tstandby 0.5 ms: typ 633 uA; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 20, Table 9 Settings and performance for indoor navigation"
+  },
+  "supply_min_A": {
+   "typ": 3.6e-06,
+   "cond": "current consumption at 1 Hz humidity, pressure and temperature, forced mode: typ 3.6 uA",
+   "src": "ds",
+   "loc": "p. 2, Key features"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the mode, oversampling and rate: 0.16 uA (weather monitoring), 2.9 uA (humidity sensing), 3.6 uA (1 Hz forced, humidity, pressure and temperature), 581 uA (gaming), 633 uA (indoor navigation); during a conversion the peak is 340 to 714 uA (IDDH, IDDP, IDDT). Sleep 0.1 uA typ (0.3 max), standby 0.2 uA typ (0.5 max).",
+   "used": "range from the 1 Hz forced typical (3.6 uA) to the indoor navigation typical (633 uA), with the gaming typical (581 uA) as the nominal value: normal mode in use draws these currents. No maximum for the use cases is printed."
+  }
+ ]
+}

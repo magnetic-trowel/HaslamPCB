@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLK1221",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TLK1221(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlk1221.pdf",
+   "revision": "SLLS713C, February 2007, revised September 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "8c210f816ec9a761a887e1024855242ecb72a1cae8a9bd55a0ad1ae7e5c7edc9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.113,
+   "cond": "total supply current, 1.25 Gbps, PRBS, 2.7 V: max 113 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "113 mA is in the maximum column of the total supply current at 1.25 Gbps; the power is 235 mW typ, 305 mW max.",
+   "used": "the printed maximum."
+  }
+ ]
+}

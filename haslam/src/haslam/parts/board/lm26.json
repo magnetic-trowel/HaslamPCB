@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM26",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM26CIM",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm26.pdf",
+   "revision": "SNIS115S, May 2001, revised September 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4aa38c76435b232e667c7343e2cc53b3045074f5e67c53ea11c637587687b286"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.6e-05,
+   "max": 2e-05,
+   "cond": "IS, 25 C: typ 16 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "IS, over temperature: max 40 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 16 uA typ, 20 uA max at 25 C, 40 uA max over temperature.",
+   "used": "the typical value as nominal, the maximum over temperature as the high end."
+  }
+ ]
+}

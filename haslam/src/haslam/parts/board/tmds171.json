@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMDS171",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TMDS171(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmds171.pdf",
+   "revision": "SLLSEN7E",
+   "retrieved": "2026-12-25",
+   "sha256": "c6206d3d2c9406ff03bd81ffbc97a6659b2fb84e5b6c88016a6312f5af8f1839"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.366,
+   "cond": "computed: 80 mA + 286 mA, ICC1 + IDD1, retimer mode, 3.4 Gbps, typical",
+   "src": "ds",
+   "loc": "p. 8, section 7.5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.465,
+   "cond": "computed: 140 mA + 325 mA, ICC1 + IDD1, retimer mode, 3.4 Gbps, maxima",
+   "src": "ds",
+   "loc": "p. 8, section 7.5",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.239,
+   "cond": "computed: 51 mA + 188 mA, ICC2 + IDD2, redriver mode, 3.4 Gbps, typical",
+   "src": "ds",
+   "loc": "p. 8, section 7.5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Two rails, 3.3 V and 1.2 V; the values are the sum of both. Retimer mode at 3.4 Gbps 80 + 286 mA typ, 140 + 325 mA max; redriver mode 51 + 188 mA; without a signal 6 + 40 mA. 85 to 100 mA of the 3.3 V current is that of the input terminations and depends on the source.",
+   "used": "the retimer mode as nominal and maximum, the redriver mode as the low end."
+  }
+ ]
+}

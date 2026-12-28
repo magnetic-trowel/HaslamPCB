@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S25FL127S",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "S25FL127S",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/08003f9d84ca4756e99491cbf270a23d.pdf?productCode=C2953676",
+   "revision": "Rev. *K",
+   "retrieved": "2026-12-25",
+   "sha256": "1e44e89219f9f7bd75efbe811c71095da700a040443f5e27fc8d900277c6ec41"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.047,
+   "cond": "ICC1, quad read at 108 MHz: max 47 mA",
+   "src": "ds",
+   "loc": "p. 31, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.05,
+   "cond": "ICC2, page program: max 50 mA",
+   "src": "ds",
+   "loc": "p. 31, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: quad read at 108 MHz 47 mA, serial read 24 mA, program and erase 50 mA; standby 70 uA typ.",
+   "used": "the quad read maximum as nominal, programming as the high end."
+  }
+ ]
+}

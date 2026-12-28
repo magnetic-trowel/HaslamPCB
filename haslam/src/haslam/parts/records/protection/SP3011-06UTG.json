@@ -1,0 +1,338 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP3011-06UTG",
+ "manufacturer": "Littelfuse",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SP3011-06UTG: six-line 6 V, 0.4 pF ESD protector for USB 3.0 in uDFN-14; stand-off 6 V, clamps at 12.5 V typical at 2 A (8/20 us pulse), 0.4 pF.",
+ "family": "Littelfuse SP3011 Series",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3523d28a52356e1ff434a3569cef753e.pdf?productCode=C207281",
+   "revision": "SP3011 Series, Revised: 02/23/17",
+   "retrieved": "2026-12-25",
+   "sha256": "6680717baf9e97f10d74a8f3e46e111444c82f0fdc6d751ed6f233e361a5eff1"
+  }
+ ],
+ "package": {
+  "name": "uDFN-14 3.5x1.35 (Littelfuse SP3011)",
+  "body_mm": [
+   3.5,
+   1.35,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.5,
+    0.525,
+    0.3,
+    0.4
+   ],
+   [
+    2,
+    -1.0,
+    0.525,
+    0.3,
+    0.4
+   ],
+   [
+    3,
+    -0.5,
+    0.525,
+    0.3,
+    0.4
+   ],
+   [
+    4,
+    0.0,
+    0.525,
+    0.3,
+    0.4
+   ],
+   [
+    5,
+    0.5,
+    0.525,
+    0.3,
+    0.4
+   ],
+   [
+    6,
+    1.0,
+    0.525,
+    0.3,
+    0.4
+   ],
+   [
+    7,
+    1.5,
+    0.525,
+    0.3,
+    0.4
+   ],
+   [
+    8,
+    1.5,
+    -0.525,
+    0.3,
+    0.4
+   ],
+   [
+    9,
+    1.0,
+    -0.525,
+    0.3,
+    0.4
+   ],
+   [
+    10,
+    0.5,
+    -0.525,
+    0.3,
+    0.4
+   ],
+   [
+    11,
+    0.0,
+    -0.525,
+    0.3,
+    0.4
+   ],
+   [
+    12,
+    -0.5,
+    -0.525,
+    0.3,
+    0.4
+   ],
+   [
+    13,
+    -1.0,
+    -0.525,
+    0.3,
+    0.4
+   ],
+   [
+    14,
+    -1.5,
+    -0.525,
+    0.3,
+    0.4
+   ]
+  ],
+  "loc": "p. 4 \"Recommended Soldering Pad Layout\": pads 0.30 x 0.40 mm, pitch 0.50, 0.65 mm between the rows, 1.45 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "not connected",
+   "2": "not connected",
+   "3": "not connected",
+   "4": "not connected",
+   "5": "not connected",
+   "6": "not connected",
+   "7": "not connected",
+   "8": "I/O 1",
+   "9": "I/O 2",
+   "10": "GND",
+   "11": "I/O 3",
+   "12": "I/O 4",
+   "13": "I/O 5",
+   "14": "I/O 6"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "8",
+    "10"
+   ],
+   [
+    "avalanche",
+    "9",
+    "10"
+   ],
+   [
+    "avalanche",
+    "11",
+    "10"
+   ],
+   [
+    "avalanche",
+    "12",
+    "10"
+   ],
+   [
+    "avalanche",
+    "13",
+    "10"
+   ],
+   [
+    "avalanche",
+    "14",
+    "10"
+   ]
+  ],
+  "lines": [
+   "8",
+   "9",
+   "11",
+   "12",
+   "13",
+   "14"
+  ],
+  "reference": "10"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 6.0,
+   "cond": "IR 1 uA and less",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 0.5,
+   "cond": "5 V, any I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.5,
+   "cond": "between 1 A and 2 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.4,
+   "cond": "I/O to GND, 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 11.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 12.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     11.0
+    ],
+    [
+     2.0,
+     12.5
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.405
+    ],
+    [
+     1.0,
+     0.395
+    ],
+    [
+     2.0,
+     0.385
+    ],
+    [
+     3.0,
+     0.375
+    ],
+    [
+     4.0,
+     0.373
+    ],
+    [
+     5.0,
+     0.38
+    ]
+   ],
+   "cond": "I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.005 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vbr_V",
+   "reason": "The sheet prints no breakdown voltage."
+  },
+  {
+   "key": "vbr_at_mA",
+   "reason": "No breakdown test current: see vbr_V."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "Not given."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only an operating temperature is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "Pins 1 to 7 have no connection inside: the board joins each to the pin opposite."
+ ]
+}

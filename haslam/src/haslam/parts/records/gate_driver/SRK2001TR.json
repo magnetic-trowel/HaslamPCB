@@ -1,0 +1,247 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRK2001TR",
+ "manufacturer": "STMicroelectronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "SRK2001TR: synchronous rectifier controller with gate driver for two MOSFETs of an LLC converter: the drain voltage of the MOSFET switches the gate, no logic input; 4.5 to 32 V supply, adaptive turn-off, sleep mode at light load by two resistors, SSOP-10 (SO-8 body, 1 mm pitch).",
+ "family": "SRK2001",
+ "control": "drain voltage",
+ "variants": [
+  {
+   "mpn": "SRK2001TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "SRK2001",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1deeef5419455ab523ce98fb78dfd995.pdf?productCode=C1519389",
+   "revision": "Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "3d1a91351580f5f168d8d961320ac42bc5009ed9e083f6e6708ddd88d43751be",
+   "note": "copy of the maker's sheet kept by LCSC under C1519389"
+  }
+ ],
+ "package": {
+  "name": "SSOP-10 (SO-8 body, 1 mm pitch)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "GND",
+   "3": "GD1",
+   "4": "SVS1",
+   "5": "DVS1",
+   "6": "DVS2",
+   "7": "SVS2",
+   "8": "GD2",
+   "9": "PROG",
+   "10": "EN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 19"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "2 gate driver outputs",
+   "src": "ds",
+   "loc": "p. 4 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 32.0,
+   "cond": "operating range after turn-on",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.25,
+   "typ": 4.5,
+   "max": 4.75,
+   "cond": "VCC 12 V, 4.7 nF at each gate, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.0,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "VCC 12 V, 4.7 nF at each gate, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.35,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 100.0,
+   "cond": "output rising, shortest adaptive delay",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 35.0,
+   "cond": "output falling, total delay at turn-off",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "rise_time_ns": {
+   "typ": 140.0,
+   "cond": "VCC 12 V, 4.7 nF at each gate, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 80.0,
+   "cond": "VCC 12 V, 4.7 nF at each gate, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 4.7,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "computed"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "supply of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "cond": "run mode, 100 kHz, without the charge of the gates",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 33.0,
+   "typ": 36.0,
+   "max": 39.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "drain_sense_abs_max_V": {
+   "min": -3.0,
+   "max": 90.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 10.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "VCC 12 V, 4.7 nF at each gate, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sleep_uA": {
+   "typ": 50.0,
+   "max": 65.0,
+   "cond": "TJ -25 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 35.0,
+   "cond": "300 kHz",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "arming_V": {
+   "typ": 1.4,
+   "cond": "VCC 12 V, 4.7 nF at each gate, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_on_threshold_mV": {
+   "min": -130.0,
+   "typ": -100.0,
+   "max": -70.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 9.0,
+   "typ": 11.0,
+   "max": 13.0,
+   "cond": "VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rout_high_ohm",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the operating range of the ratings is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28742DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28742DBVR: flyback controller for an external MOSFET with optocoupler feedback, discontinuous conduction with valley switching, 200 Hz to 105 kHz, constant output current limit by primary-side sensing with a shut-down after 120 ms, SOT-23-6 (DBV0006A).",
+ "family": "UCC28742",
+ "variants": [
+  {
+   "mpn": "UCC28742DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28742DBVT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28742.pdf",
+   "revision": "SLUSD71A - APRIL 2018 - REVISED MAY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "574431a3eed7cac32cc4a4735fcb05bed699f63618efef95458e417d7205acd3"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "VDD",
+   "3": "DRV",
+   "4": "CS",
+   "5": "GND",
+   "6": "VS"
+  },
+  "src": "ds",
+  "loc": "p. 42 DBV0006A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 35.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 1300.0,
+   "typ": 1800.0,
+   "max": 2400.0,
+   "cond": "run state, no load at DRV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 55.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "standby_uA": {
+   "min": 50.0,
+   "typ": 80.0,
+   "max": 115.0,
+   "cond": "wait state",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 1.5,
+   "max": 2.75,
+   "cond": "VDD 25 V, VS 4 V, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 17.5,
+   "typ": 21.6,
+   "max": 24.5,
+   "cond": "VDD 25 V, VS 4 V, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.25,
+   "typ": 7.8,
+   "max": 8.3,
+   "cond": "VDD 25 V, VS 4 V, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 710.0,
+   "typ": 770.0,
+   "max": 830.0,
+   "cond": "FB 0 uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_min_mV": {
+   "min": 164.0,
+   "typ": 190.0,
+   "max": 216.0,
+   "cond": "FB 35 uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 195.0,
+   "typ": 270.0,
+   "max": 350.0,
+   "cond": "VDD 25 V, VS 4 V, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_source_mA": {
+   "min": 24.0,
+   "typ": 30.0,
+   "max": 36.0,
+   "cond": "VDRV 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 6.5,
+   "max": 12.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 8.8,
+   "typ": 10.6,
+   "max": 13.0,
+   "cond": "VDD 35 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 80.0,
+   "typ": 105.0,
+   "max": 130.0,
+   "cond": "FB 0 uA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 0.14,
+   "typ": 0.2,
+   "max": 0.255,
+   "cond": "FB 35 uA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 85.0,
+   "typ": 120.0,
+   "max": 160.0,
+   "cond": "VDD 25 V, VS 4 V, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 4.45,
+   "typ": 4.65,
+   "max": 4.85,
+   "cond": "VS, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1410.0,
+   "typ": 1500.0,
+   "max": 1590.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VDD 25 V, VS 4 V, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: the current into FB moves the clock between 200 Hz and 105 kHz",
+   "src": "ds",
+   "loc": "p. 6 timing, p. 15",
+   "method": "text",
+   "check": "105 kHz: period 9.5 us",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.77 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.54 A"
+  },
+  "output_current_setting": {
+   "expr": "R_CS = V_CCR*N_PS*sqrt(eta)/(2*I_OCC), V_CCR 0.363 V, eta the efficiency of the transformer",
+   "src": "ds",
+   "loc": "p. 12 eq. 3",
+   "method": "text",
+   "check": "computed: 13, 0.945, 2.1 A: 1.09 ohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load between clock_min_kHz and clock_max_kHz."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.77 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

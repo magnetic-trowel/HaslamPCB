@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "598BCA000107DG",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "status": "board record",
+ "match": "59[89][BFNS]CA00[0-9]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5fcca2e4392fd6a8d3e3271f29926265.pdf?productCode=C1670527",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "98babd1c068b0431f494d627cc7e3fb4ba8324e159e92bf089404a785bb653c9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.099,
+   "cond": "IDD, output enabled, LVDS: typ 99 mA",
+   "src": "ds",
+   "loc": "p. 4, table 1"
+  },
+  "supply_min_A": {
+   "typ": 0.06,
+   "max": 0.075,
+   "cond": "IDD, tristate mode: typ 60 mA",
+   "src": "ds",
+   "loc": "p. 4, table 1"
+  },
+  "supply_max_A": {
+   "max": 0.11,
+   "cond": "IDD, output enabled, LVDS: max 110 mA",
+   "src": "ds",
+   "loc": "p. 4, table 1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By the output type, typ and max: LVPECL 120 and 130 mA, CML 108 and 120 mA, LVDS 99 and 110 mA, CMOS 90 and 100 mA; output off 60 mA. The first letter of the order code names the type; this record holds the LVDS codes.",
+   "used": "LVDS; output off as the low end."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "07P-472J-50",
+ "manufacturer": "Fastron",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4700 µH ±5 % ferrite drum core radial leaded power inductor (Fastron 07P), 7.2 × 7.2 × 11 mm (height max), DCR 13500 mΩ max, Irms at 40 °C rise 0.1 A; table values only.",
+ "family": "Fastron 07P, pluggable (pin type) inductor, ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/059/DOC027059919.pdf",
+   "revision": "Fastron 07P data sheet, revision date 29 Jul 2022, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "18663f6357fb104cbbdce48fb5d7dd63f93f31f13805fd875f49741361e7b2fe"
+  }
+ ],
+ "package": {
+  "name": "radial (7.2 mm diameter, 07P)",
+  "body_mm": [
+   7.2,
+   7.2,
+   11.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 4 drawing: radial leaded, diameter 7.2 mm max, height 11 mm max, lead pitch 3.5 mm; loose version -50; the taped version -51 is 12.5 mm high with 5.0 mm pitch (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4700.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, L",
+   "cond": "20 kHz; no DC bias; tolerance ±5 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -5,
+   "max": 5,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, Inductance, tolerance",
+   "cond": "20 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 20.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 13500.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, DCR max",
+   "cond": "at 25 °C"
+  },
+  "irms_A": {
+   "max": 0.1,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, Rated DC Current",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "q_ratio": {
+   "min": 100.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, Q min",
+   "cond": "at 252 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 252.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, fQ",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 0.65,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, SRF min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "irms_40K_rise_A": {
+   "max": 0.1,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, Rated DC Current",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07P-472J-50, Rated DC Current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including component self-heating",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including component self-heating",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The table gives one rated DC current, which page 1 defines by a 40 °C rise; no saturation current."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 200, 1000, 1800, 8200 µH only (p. 4)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws impedance and L against frequency for a few values."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

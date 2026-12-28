@@ -1,0 +1,449 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP5501DT50RKG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP5501DT50RKG: 500 mA low-dropout regulator, 5 V fixed output, 2.5-16 V input, TO-252 (DPAK, case 369C).",
+ "family": "NCP5500",
+ "variants": [
+  {
+   "mpn": "NCP5501DT33RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP5501DT50RKG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP5500DT15RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP5500DTADJRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP5500DADJR2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp5500-d.pdf",
+   "revision": "June, 2024 - Rev. 13",
+   "retrieved": "2026-12-25",
+   "sha256": "7ba7171e5cb0b4cffa7ab10648aa46cd27e177e4932558c6eadefb118c3400a0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 16.0,
+   "cond": "operating range; at least the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "Vin",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "typ": 0.7,
+   "max": 0.9,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 35.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 1.25 V, 100 mA; 18 at 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum rating; the limits hold from -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "650 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.2,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "vout_V": {
+   "min": 4.755,
+   "typ": 5.0,
+   "max": 5.245,
+   "cond": "1 to 500 mA, TA -40 to 85 C; 2.9 % at 25 C and 50 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.5,
+   "max": 5.0,
+   "cond": "VIN from VOUT + 1 V to 16 V, 50 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/1.0 %; times 10*V/(15-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 35.07,
+   "max": 100.2,
+   "cond": "1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.35/1.0 %; times 10*V/0.499"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 230.0,
+   "max": 700.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 4020.0,
+   "cond": "stable at every point of the figure: 1 to 10 uF, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 7 Figure 17 output capacitor ESR stability vs. output current",
+   "method": "digitized",
+   "uncertainty": "points of the vector curve, about 1 %"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.1,
+     300.0
+    ],
+    [
+     0.5,
+     10000.0
+    ]
+   ],
+   "cond": "0.1: 100 mA; 0.5: 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP5500DADJR2G"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.1,
+     500.0
+    ],
+    [
+     0.5,
+     20000.0
+    ]
+   ],
+   "cond": "0.1: 100 mA; 0.5: 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP5500DADJR2G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     75.0
+    ],
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     10000.0,
+     70.0
+    ]
+   ],
+   "cond": "120: load not named; 1000: 100 mA; 10000: 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP5501DT33RKG"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     90.0
+    ],
+    [
+     0.5,
+     700.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP5500DADJR2G"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     5.0
+    ],
+    [
+     0.5,
+     230.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP5501DT33RKG"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.00269,
+     5.024
+    ],
+    [
+     0.01451,
+     16.4
+    ],
+    [
+     0.02606,
+     26.77
+    ],
+    [
+     0.03744,
+     36.26
+    ],
+    [
+     0.04873,
+     44.99
+    ],
+    [
+     0.06003,
+     53.09
+    ],
+    [
+     0.07143,
+     60.7
+    ],
+    [
+     0.09491,
+     74.94
+    ],
+    [
+     0.1087,
+     82.1
+    ],
+    [
+     0.125,
+     89.31
+    ],
+    [
+     0.1628,
+     103.9
+    ],
+    [
+     0.2254,
+     126.5
+    ],
+    [
+     0.3502,
+     175.2
+    ],
+    [
+     0.3837,
+     189.6
+    ],
+    [
+     0.4087,
+     202.4
+    ],
+    [
+     0.4469,
+     224.4
+    ],
+    [
+     0.5,
+     258.7
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 7 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.01815,
+     9.95
+    ],
+    [
+     0.02361,
+     8.96
+    ],
+    [
+     0.03018,
+     7.58
+    ],
+    [
+     0.03529,
+     6.64
+    ],
+    [
+     0.04555,
+     5.68
+    ],
+    [
+     0.06512,
+     4.91
+    ],
+    [
+     0.1231,
+     4.48
+    ],
+    [
+     0.1828,
+     4.09
+    ],
+    [
+     0.3218,
+     4.07
+    ],
+    [
+     0.4387,
+     4.02
+    ],
+    [
+     0.4988,
+     5.09
+    ]
+   ],
+   "cond": "1 to 10 uF, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 7 Figure 17 output capacitor ESR stability vs. output current",
+   "method": "digitized",
+   "uncertainty": "points of the vector curve, about 1 %"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.5: table 230, figure 258.7. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, case 369C)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.39,
+    -2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "3",
+    -4.39,
+    2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "TAB",
+    2.79,
+    0,
+    6.2,
+    5.8
+   ]
+  ],
+  "body_mm": [
+   6.54,
+   6.1,
+   2.28
+  ]
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet starts at a 100 mA load: 300 uA typ (p. 4)"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "no lower limit is stated; the table holds for 4.7 uF, the stability figures cover 1 to 10 uF (p. 7)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

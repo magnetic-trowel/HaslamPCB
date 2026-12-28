@@ -1,0 +1,354 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR51440SDRRR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR51440SDRRR: 4-36 V input, 4 A synchronous step-down converter with integrated 78/45 mohm switches, output 0.8 to 28 V, 200 kHz to 1.1 MHz by a resistor, adjustable output, internal compensation and soft start, 0.8 V reference, power good, WSON-12 (DRR0012G).",
+ "family": "LMR51440 (4 A) and LMR51450 (5 A)",
+ "variants": [
+  {
+   "mpn": "LMR51440SDRRR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LMR51450SDRRR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR51450FNDRRR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr51450.pdf",
+   "revision": "SLUSEP7 - DECEMBER 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "7f80073eb7773dddd87df44808e8e78f5b83520b20e815cbb0a17018d1cae413"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "SW to PGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RT open; 495 typ with 31.6 kohm, 1000 with 14.3 kohm or RT to ground",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 1100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 75.0,
+   "cond": "VIN 24 V, 1 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 78.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 45.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "EN at 0 V, VIN 24 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "max": 3.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.4,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.25,
+   "max": 1.4,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 44.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 20.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.5,
+   "typ": 6.5,
+   "max": 7.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "typ": 4.0,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "cond": "EN at 3.3 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 30542*f^-1.108 (kohm, kHz), R_T from RT to AGND; RT open: 500 kHz typ, RT to ground: 1 MHz typ",
+   "src": "ds",
+   "loc": "p. 14 eq. 2",
+   "set_by": "resistor",
+   "check": "495 kHz: 31.6 kohm (computed), 31.6 in the table on p. 6"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 21 eq. 8",
+   "check": "V_OUT 5 V with R2 19.1 kohm: R1 = 100.3 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DRR0012G)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "SW",
+   "4": "BOOT",
+   "5": "PG",
+   "6": "RT",
+   "7": "FB",
+   "8": "AGND",
+   "9": "EN",
+   "10": "VIN",
+   "11": "VIN",
+   "12": "VIN",
+   "13": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.39,
+    -1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "2",
+    -1.39,
+    -0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "3",
+    -1.39,
+    -0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "4",
+    -1.39,
+    0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "5",
+    -1.39,
+    0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "6",
+    -1.39,
+    1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "7",
+    1.39,
+    1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "8",
+    1.39,
+    0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "9",
+    1.39,
+    0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "10",
+    1.39,
+    -0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "11",
+    1.39,
+    -0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "12",
+    1.39,
+    -1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    1.3,
+    2.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 DRR0012G land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 23 eq. 15 and 16); it is not stored in this record"
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FP6291LR-G11",
+ "manufacturer": "Feeling Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FP6291LR-G11: 2.6 to 5.5 V input, boost up to 16 V, 200 mohm switch, current limit 0.5 to 2.5 A set by a resistor, external Schottky, 1 MHz, peak current-mode control with internal compensation, SOT-23-6.",
+ "family": "FP6291 (-G11 and -G12 differ in the tolerance of the current limit)",
+ "variants": [
+  {
+   "mpn": "FP6291LR-G11",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7564be86f5ac47845e272014cdde3efd.pdf?productCode=C18701",
+   "revision": "Rev. 0.731",
+   "retrieved": "2026-12-25",
+   "sha256": "83e8e2ce719b35231a504e17a7852d95395054c91cec1c53ec2da461f28469e0",
+   "note": "copy of the maker's sheet kept by LCSC under C18701"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "loc": "p. 11: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "LX",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VCC",
+   "6": "OC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": 0.0,
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 220.0,
+   "cond": "low-conductivity board (JEDEC 51-3)",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.6,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "uvlo_V": {
+   "typ": 2.2,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 190.0,
+   "cond": "VFB 0.66 V, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 0.96,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_mohm": {
+   "typ": 200.0,
+   "cond": "2 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 0.68,
+   "max": 0.81,
+   "cond": "75 kohm from OC to GND, FP6291LR-G11",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_limit_range_A": {
+   "min": 0.5,
+   "max": 2.5,
+   "cond": "by 96 to 19 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "output_ovp_V": {
+   "typ": 16.0,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 8",
+   "check": "computed: R1 88 kohm, R2 12 kohm: 5.0 V"
+  }
+ },
+ "notes": [
+  "Current limit (p. 7): I_OCP = 48000/R_OC + 0.2 A.",
+  "The switch pin is rated for 16 V and the overvoltage protection acts at 16 V."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

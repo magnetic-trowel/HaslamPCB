@@ -1,0 +1,334 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEPT4400",
+ "manufacturer": "Vishay",
+ "class": "phototransistor",
+ "status": "research record",
+ "summary": "TEPT4400: phototransistor, ambient light sensor, 3 mm round, close to the response of the eye, Radial, 3 mm round, 2.54 mm pitch.",
+ "family": "Vishay TEPT4400",
+ "variants": [
+  {
+   "mpn": "TEPT4400",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1b24e4149c924795a4d27b75ebf56d8c.pdf?productCode=C132178",
+   "revision": "Rev. 1.8, 30-Jun-16",
+   "retrieved": "2026-12-25",
+   "sha256": "0bbec7654964a8ac52d43da73449c1b5897b6ffea29126d5b6de38f3f6021543",
+   "note": "copy of the maker's sheet kept by LCSC under C132178"
+  }
+ ],
+ "package": {
+  "name": "Radial, 3 mm round, 2.54 mm pitch",
+  "body_mm": [
+   3.35,
+   3.35,
+   4.5
+  ],
+  "pins": {
+   "1": "COLLECTOR",
+   "2": "EMITTER"
+  },
+  "src": "ds",
+  "loc": "p. 4 dimensions; width over the rim, height without the leads, both largest"
+ },
+ "params": {
+  "dark_current_nA": {
+   "typ": 3.0,
+   "max": 50.0,
+   "cond": "VCE = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "veco_V": {
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "collector_max_mA": {
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "cond": "20 lx of standard illuminant A, 1.2 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cce_pF": {
+   "typ": 16.0,
+   "cond": "VCE = 0 V, 1 MHz, dark",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 570.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "half_angle_deg": {
+   "typ": 30.0,
+   "cond": "from the axis to half the sensitivity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "up to 55 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 300.0,
+   "cond": "JESD 51",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "photocurrent_visible_uA": {
+   "min": 15.0,
+   "max": 70.0,
+   "cond": "VCE = 5 V, standard illuminant A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_visible_at_lx": {
+   "typ": 20.0,
+   "cond": "of photocurrent_visible_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "sensitivity_vs_wavelength": {
+   "x": "wavelength_nm",
+   "y": "sensitivity_ratio",
+   "points": [
+    [
+     360.0,
+     0.09988
+    ],
+    [
+     389.7,
+     0.2298
+    ],
+    [
+     402.4,
+     0.2898
+    ],
+    [
+     405.6,
+     0.3097
+    ],
+    [
+     408.9,
+     0.3366
+    ],
+    [
+     419.9,
+     0.4118
+    ],
+    [
+     429.9,
+     0.4706
+    ],
+    [
+     438.6,
+     0.5277
+    ],
+    [
+     444.8,
+     0.5633
+    ],
+    [
+     459.9,
+     0.6344
+    ],
+    [
+     469.9,
+     0.6919
+    ],
+    [
+     487.4,
+     0.7709
+    ],
+    [
+     491.2,
+     0.7852
+    ],
+    [
+     502.5,
+     0.8194
+    ],
+    [
+     520.0,
+     0.8868
+    ],
+    [
+     547.5,
+     0.9822
+    ],
+    [
+     554.9,
+     0.9959
+    ],
+    [
+     570.0,
+     1.002
+    ],
+    [
+     582.6,
+     0.9955
+    ],
+    [
+     595.1,
+     0.9788
+    ],
+    [
+     609.9,
+     0.9545
+    ],
+    [
+     619.9,
+     0.9453
+    ],
+    [
+     634.8,
+     0.9179
+    ],
+    [
+     651.2,
+     0.8964
+    ],
+    [
+     669.9,
+     0.8574
+    ],
+    [
+     707.4,
+     0.7681
+    ],
+    [
+     727.4,
+     0.724
+    ],
+    [
+     740.0,
+     0.6878
+    ],
+    [
+     760.0,
+     0.6406
+    ],
+    [
+     780.0,
+     0.5787
+    ],
+    [
+     798.8,
+     0.5031
+    ],
+    [
+     818.6,
+     0.4395
+    ],
+    [
+     859.9,
+     0.3307
+    ],
+    [
+     924.9,
+     0.1837
+    ],
+    [
+     954.9,
+     0.1252
+    ],
+    [
+     984.9,
+     0.07663
+    ],
+    [
+     1020.0,
+     0.0387
+    ],
+    [
+     1050.0,
+     0.01851
+    ],
+    [
+     1090.0,
+     0.007899
+    ]
+   ],
+   "cond": "relative to the peak",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Relative Spectral Sensitivity vs. Wavelength",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "TEMT6000X01"
+  }
+ },
+ "notes": [
+  "The sheet does not number the terminals: 1 is the collector here.",
+  "At 100 lx the sheet gives 200 uA typically. Parts come in three groups of photocurrent at 20 lx that cannot be ordered: 15 to 28.4, 23.5 to 44.6 and 36.9 to 70 uA."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The sheet prints no switching time."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The axis of the figure is printed in powers of ten that the figure reader does not know: it was not read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads and no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

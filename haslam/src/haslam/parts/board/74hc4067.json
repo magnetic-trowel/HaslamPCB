@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74HC4067",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74HC4067(?!\\d|\\w?\\w?[EMR])",
+ "summary": "74HC4067: 16-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c2eb9e9cb7e0b1d1fe6c06334e63601.pdf?productCode=C179326",
+   "revision": "Rev. 9 - 29 April 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "043c703e78310137a5e4ececef81991a2b0c3f94aae5923e15909f699c23f30d",
+   "note": "copy of the maker's sheet kept by LCSC under C179326"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 11.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 7, limiting values"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, V is = GND or VCC",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 29.0,
+   "cond": "Cpd, per switch, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "propagation_delay_ns": {
+   "typ": 9.0,
+   "max": 15.0,
+   "cond": "tpd, Yn to Z, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 13, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

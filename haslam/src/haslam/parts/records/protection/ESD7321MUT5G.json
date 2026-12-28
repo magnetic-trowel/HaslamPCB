@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD7321MUT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD7321MUT5G: one-line 0.5 pF 7 V bidirectional ESD protector in 0201; stand-off 7 V, clamps at 18 V typical at 8 A (100 ns transmission line pulse), 0.5 pF.",
+ "family": "onsemi ESD7321, bidirectional low capacitance ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd7321-d.pdf",
+   "revision": "ESD7321/D, April 2024, Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "31f087d37a7424c91da3bf72fbd346aa7e41081c5024fd400dd29b0a9953be93"
+  }
+ ],
+ "package": {
+  "name": "X3DFN-2 (onsemi CASE 152AF)",
+  "body_mm": [
+   0.62,
+   0.32,
+   0.33
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.215,
+    0,
+    0.31,
+    0.3
+   ],
+   [
+    2,
+    0.215,
+    0,
+    0.31,
+    0.3
+   ]
+  ],
+  "loc": "case outline 152AF \"Recommended mounting footprint\": pads 0.31 x 0.30 mm, 0.74 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 7.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 8.0,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "7.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.7,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 0.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "typ": 18.0,
+   "cond": "100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     11.95
+    ],
+    [
+     1,
+     12.46
+    ],
+    [
+     2,
+     13.54
+    ],
+    [
+     3,
+     14.38
+    ],
+    [
+     4,
+     15.02
+    ],
+    [
+     5,
+     15.75
+    ],
+    [
+     6,
+     16.41
+    ],
+    [
+     8,
+     17.84
+    ],
+    [
+     10,
+     19.45
+    ],
+    [
+     12,
+     20.95
+    ],
+    [
+     14,
+     22.42
+    ],
+    [
+     16,
+     23.98
+    ],
+    [
+     18,
+     25.62
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either polarity, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.184
+    ],
+    [
+     2.0,
+     0.183
+    ],
+    [
+     4.0,
+     0.188
+    ],
+    [
+     8.0,
+     0.188
+    ],
+    [
+     10.0,
+     0.19
+    ]
+   ],
+   "cond": "typical, Figure 4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.005 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

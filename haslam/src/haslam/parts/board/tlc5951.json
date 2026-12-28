@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC5951",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "TLC5951",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc5951.pdf",
+   "revision": "SBVS127E, March 2009, revised July 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "db31bcc562d16d5793093ab27e93a39198a5f3de6e24cf02f7948508f97303a8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.027,
+   "cond": "ICC3, 20 mA per output: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.001,
+   "max": 0.003,
+   "cond": "ICC1, outputs off, 2 mA setting: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "ICC4, 40 mA per output: max 55 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Outputs off, set for 2 mA, 1 mA typ; all outputs running at 20 mA 12 mA typ, 27 mA max, at 40 mA 21 mA typ, 55 mA max. The LED current is a load of its own, not in it.",
+   "used": "20 mA per output as nominal, outputs off as the low end, 40 mA as the high end."
+  }
+ ]
+}

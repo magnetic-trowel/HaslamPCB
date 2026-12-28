@@ -1,0 +1,314 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1532MUAATXG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1532MUAATXG: 2.7 to 5.5 V input, dual synchronous buck, 400/300 mohm switches, 2.25 MHz, light-load mode or synchronisation, power-on reset, UDFN10.",
+ "family": "NCP1532",
+ "variants": [
+  {
+   "mpn": "NCP1532MUAATXG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1532-d.pdf",
+   "revision": "Rev. 7",
+   "retrieved": "2026-12-24",
+   "sha256": "0af163ddca09ac407b80eccd917e8e3f3335b0f81238e6ef5d8a79247255878a",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "UDFN10, exposed pad (power ground)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 16",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.36985,
+    -1.0,
+    0.5651,
+    0.3008
+   ],
+   [
+    2,
+    -1.36985,
+    -0.5,
+    0.5651,
+    0.3008
+   ],
+   [
+    3,
+    -1.36985,
+    -0.0,
+    0.5651,
+    0.3008
+   ],
+   [
+    4,
+    -1.36985,
+    0.5,
+    0.5651,
+    0.3008
+   ],
+   [
+    5,
+    -1.36985,
+    1.0,
+    0.5651,
+    0.3008
+   ],
+   [
+    6,
+    1.36985,
+    1.0,
+    0.5651,
+    0.3008
+   ],
+   [
+    7,
+    1.36985,
+    0.5,
+    0.5651,
+    0.3008
+   ],
+   [
+    8,
+    1.36985,
+    -0.0,
+    0.5651,
+    0.3008
+   ],
+   [
+    9,
+    1.36985,
+    -0.5,
+    0.5651,
+    0.3008
+   ],
+   [
+    10,
+    1.36985,
+    -1.0,
+    0.5651,
+    0.3008
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.8508,
+    2.6016
+   ]
+  ],
+  "pins": {
+   "1": "FB1",
+   "2": "EN1",
+   "3": "VIN",
+   "4": "SW1",
+   "5": "GND",
+   "6": "MODE/SYNC",
+   "7": "SW2",
+   "8": "POR",
+   "9": "EN2",
+   "10": "FB2",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "all pins",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_ja_recommended_layout_K_W": {
+   "typ": 40.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "not switching, no load",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 1.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "max": 2.55,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 3.3,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2250.0,
+   "max": 2700.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_sync_MHz": {
+   "min": 1.8,
+   "max": 3.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "max": 100.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_us": {
+   "typ": 230.0,
+   "max": 350.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 400.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.6,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 180.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "all pins",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.25 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "MODE/SYNC takes a clock of 1.8 to 3.0 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND, for each output",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "computed: R1 100 kohm, R2 100 kohm: 1.2 V"
+  }
+ },
+ "notes": [
+  "The first page is marked as discontinued."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

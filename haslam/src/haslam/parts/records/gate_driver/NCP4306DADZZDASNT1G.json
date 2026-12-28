@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP4306DADZZDASNT1G",
+ "manufacturer": "onsemi",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "NCP4306DADZZDASNT1G: synchronous rectifier controller with gate driver for one MOSFET of a flyback, forward or LLC converter, continuous or discontinuous current: the drain voltage of the MOSFET switches the gate, no logic input; supply to 35 V, 200 V sense pin, shortest on and off times by resistors, light-load disable, 10 V gate clamp, dV/dt detector for flyback, 540 us light-load timer, TSOP-6.",
+ "family": "NCP4306",
+ "control": "drain voltage",
+ "variants": [
+  {
+   "mpn": "NCP4306AAAZZZADR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP4306ABHZZZADR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP4306DADZZDASNT1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP4306DAHZZAASNT1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp4306-d.pdf",
+   "revision": "Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "f6e68eacf631334dbbe3aa705f571f089947775e6fcf9ac6115e2679e0d69bc6"
+  }
+ ],
+ "package": {
+  "name": "TSOP-6",
+  "body_mm": [
+   3,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.125,
+    -0.95,
+    0.95,
+    0.6
+   ],
+   [
+    2,
+    -1.125,
+    -0.0,
+    0.95,
+    0.6
+   ],
+   [
+    3,
+    -1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    4,
+    1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    5,
+    1.125,
+    -0.0,
+    0.95,
+    0.6
+   ],
+   [
+    6,
+    1.125,
+    -0.95,
+    0.95,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "DRV",
+   "2": "GND",
+   "3": "CS",
+   "4": "MIN_TON",
+   "5": "MIN_TOFF",
+   "6": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins p. 4, p. 47 mounting footprint, case 318G (read on the drawing)"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "1 gate driver output",
+   "src": "ds",
+   "loc": "p. 4 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "max": 35.0,
+   "cond": "highest operating voltage",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.2,
+   "cond": "VCC 12 V, no load at DRV, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.2,
+   "typ": 3.5,
+   "max": 3.7,
+   "cond": "VCC 12 V, no load at DRV, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 2.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 7.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 2.0,
+   "cond": "VCC 12 V, no load at DRV, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.5,
+   "cond": "VCC 12 V, no load at DRV, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "output rising, CS from 4 to -1 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 13.0,
+   "max": 23.0,
+   "cond": "output falling, CS from -1 to 4 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "10 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 25.0,
+   "max": 45.0,
+   "cond": "10 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "computed"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "supply of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "max": 2200.0,
+   "cond": "VCC 12 V, no load at DRV, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating condition",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "TSOP-6, 1 in2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 37.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "drain_sense_abs_max_V": {
+   "min": -4.0,
+   "max": 200.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "VCC 12 V, no load at DRV, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 35.0,
+   "max": 60.0,
+   "cond": "0.1 V below the falling threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_on_threshold_mV": {
+   "min": -120.0,
+   "typ": -75.0,
+   "max": -40.0,
+   "cond": "CS pin to GND",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_threshold_mV": {
+   "min": -1.0,
+   "max": 0.0,
+   "cond": "CS pin to GND, by design",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "RMIN_TON 10 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "on_time_min_50k_ns": {
+   "min": 4500.0,
+   "typ": 5000.0,
+   "max": 5500.0,
+   "cond": "RMIN_TON 50 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "RMIN_TOFF 10 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "VCC 35 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "light_load_time_us": {
+   "min": 420.0,
+   "typ": 540.0,
+   "max": 660.0,
+   "cond": "VCC 12 V, no load at DRV, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

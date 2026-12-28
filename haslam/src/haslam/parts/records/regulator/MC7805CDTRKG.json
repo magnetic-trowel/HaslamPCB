@@ -1,0 +1,359 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC7805CDTRKG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MC7805CDTRKG: 1 A bipolar regulator with 2 V dropout, 5 V fixed output, DPAK (369C).",
+ "family": "MC7800",
+ "variants": [
+  {
+   "mpn": "MC7805CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7805CDTRKG",
+   "note": "this record"
+  },
+  {
+   "mpn": "MC7805CD2TR4G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7808CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7809CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7812CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7812CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7812CD2TR4G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7815CTG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc7800-d.pdf",
+   "revision": "November, 2021 - Rev. 29",
+   "retrieved": "2026-12-25",
+   "sha256": "7ccc08dd7cfeb670ccb3a00dcc142f478891aea8e7489bb3316941576ff24f08"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "input voltage, parts of 5 to 18 V",
+   "src": "ds",
+   "loc": "p. 1 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "largest current of the output voltage row; the text says in excess of 1.0 A with adequate heatsinking",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 2.2,
+   "cond": "peak output current, TJ 25 C; the same in every table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 thermal data"
+  },
+  "vin_V": {
+   "min": 7.0,
+   "max": 20.0,
+   "cond": "input range of the output voltage row",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "5 mA to 1 A, 15 W or less, over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.04,
+   "max": 1.6,
+   "cond": "1 A, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/20 mV; times 1/12.5"
+  },
+  "load_regulation_mV_A": {
+   "typ": 1.307,
+   "max": 25.13,
+   "cond": "5 mA to 1 A, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.3/25 mV; times 1/0.995"
+  },
+  "quiescent_uA": {
+   "typ": 3200.0,
+   "max": 6500.0,
+   "cond": "over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 50.0,
+   "cond": "rms, 10 Hz to 100 kHz, TA 25 C; printed as 10 uV per volt of output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/ ; times 5"
+  },
+  "current_short_A": {
+   "typ": 0.6,
+   "cond": "TA 25 C, VIN 35 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "range of the electrical tables, C grade; 150 C is the maximum rating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 92.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal data"
+  },
+  "psrr_dB": {
+   "min": 62.0,
+   "typ": 83.0,
+   "cond": "500 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     950.0
+    ],
+    [
+     0.02,
+     1500.0
+    ],
+    [
+     0.2,
+     1620.0
+    ],
+    [
+     0.5,
+     1760.0
+    ],
+    [
+     1.0,
+     2040.0
+    ]
+   ],
+   "cond": "25 C, output 2 % low; one point from each of the five curves over temperature",
+   "src": "ds",
+   "loc": "p. 20 Figure 14 input output differential",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 30 mV",
+   "same_as": "MC7805CD2TR4G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     80.0
+    ],
+    [
+     15.73,
+     78.04
+    ],
+    [
+     26.9,
+     75.32
+    ],
+    [
+     47.38,
+     72.11
+    ],
+    [
+     68.85,
+     70.42
+    ],
+    [
+     100.0,
+     68.8
+    ],
+    [
+     200.0,
+     69.3
+    ],
+    [
+     323.2,
+     71.17
+    ],
+    [
+     470.2,
+     72.53
+    ],
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     2000.0,
+     74.0
+    ],
+    [
+     2905.0,
+     71.58
+    ],
+    [
+     4000.0,
+     69.5
+    ],
+    [
+     5241.0,
+     68.83
+    ],
+    [
+     6000.0,
+     68.5
+    ],
+    [
+     10000.0,
+     70.5
+    ]
+   ],
+   "cond": "VIN 8.0 to 18 V, 500 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 17 Figure 4 ripple rejection as a function of frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1 dB",
+   "same_as": "MC7805CD2TR4G"
+  }
+ },
+ "package": {
+  "name": "DPAK (369C)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 26 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.39,
+    -2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "3",
+    -4.39,
+    2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "TAB",
+    2.79,
+    0,
+    6.2,
+    5.8
+   ]
+  ],
+  "body_mm": [
+   6.54,
+   6.1,
+   2.28
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "not needed for stability; values below 0.1 uF could cause instability (p. 1)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet says nothing about it"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency"
+   ],
+   "says": "The table on p. 3 gives 83 dB typical at 120 Hz, Figure 4 on p. 17 shows about 69 dB there.",
+   "used": "both, as printed: psrr_dB holds the table, the curve the figure"
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STGAP2SICSCTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "STGAP2SICSCTR: isolated single 4 A gate driver for SiC MOSFETs, one output and a Miller clamp, 1200 V peak working, 15.5 V lockout, 8 mm creepage, SOIC-8W.",
+ "family": "ST STGAP2SICS, isolated single gate driver for silicon carbide MOSFETs",
+ "variants": [
+  {
+   "mpn": "STGAP2SICSTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "STGAP2SICSCTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/52466bc48e8d07cdafb1e2893023ef68.pdf?productCode=C5267669",
+   "revision": "DS13402 - Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "18df45bc49dd70fd364fa8a5a9304c9d305f7300e8fb19efc05a073bb52c92b5",
+   "note": "copy of the maker's sheet kept by LCSC under C5267669"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8W",
+  "body_mm": [
+   7.49,
+   5.85,
+   2.64
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.75,
+    -1.905,
+    1.5,
+    0.6
+   ],
+   [
+    "2",
+    -4.75,
+    -0.635,
+    1.5,
+    0.6
+   ],
+   [
+    "3",
+    -4.75,
+    0.635,
+    1.5,
+    0.6
+   ],
+   [
+    "4",
+    -4.75,
+    1.905,
+    1.5,
+    0.6
+   ],
+   [
+    "5",
+    4.75,
+    1.905,
+    1.5,
+    0.6
+   ],
+   [
+    "6",
+    4.75,
+    0.635,
+    1.5,
+    0.6
+   ],
+   [
+    "7",
+    4.75,
+    -0.635,
+    1.5,
+    0.6
+   ],
+   [
+    "8",
+    4.75,
+    -1.905,
+    1.5,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "IN+",
+   "3": "IN-",
+   "4": "GND",
+   "5": "VH",
+   "6": "GOUT",
+   "7": "CLAMP",
+   "8": "GNDISO"
+  },
+  "src": "ds",
+  "loc": "p. 15 outline, middles of the printed limits, height maximum; p. 16 land pattern: gap 8.00 mm, overall 11.00 mm, pads 0.6 x 1.5 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 3 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "max": 26.0,
+   "cond": "VH, recommended operating conditions; from the maximum rising lockout threshold, 16.4 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.6,
+   "typ": 15.5,
+   "max": 16.4,
+   "cond": "VH",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 13.9,
+   "typ": 14.8,
+   "max": 15.7,
+   "cond": "VH",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "short-circuit current; 3 to 5 A over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "short-circuit current; 3 A or more over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.25,
+   "max": 1.5,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 50.0,
+   "typ": 75.0,
+   "max": 90.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 50.0,
+   "typ": 75.0,
+   "max": 90.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 30.0,
+   "cond": "4.7 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 30.0,
+   "cond": "4.7 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 4.7,
+   "cond": "load of the edges",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 18.0,
+   "cond": "VH of the table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 1800.0,
+   "cond": "VH",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "SO-8W",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "input_supply_V": {
+   "min": 3.1,
+   "max": 5.5,
+   "cond": "VDD, input side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "VH",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "input_quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1300.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 100.0,
+   "cond": "common-mode transient immunity, 1500 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 3.535,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 1200.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "isolation_surge_kV": {
+   "typ": 6.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.0,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 3.5,
+   "cond": "0.70 x VDD at VDD 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "input_low_V": {
+   "max": 1.45,
+   "cond": "0.29 x VDD at VDD 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "CLAMP turns on when the gate is below 2 V typ and then sinks 4 A typ beside the output."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

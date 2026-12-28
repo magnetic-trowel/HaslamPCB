@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WM8731",
+ "manufacturer": "Wolfson (Cirrus Logic)",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)WM8731",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/datasheets/Dev/Arduino/Shields/WolfsonWM8731.pdf",
+   "revision": "Production Data, Rev 4.0, February 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "11461a8669f65c23285b413aa78df49f3fd623d02a5161f888b538cd2e1e075d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0193,
+   "cond": "computed: record and playback, oscillator enabled: AVDD 13.1 mA + HPVDD 1.7 mA (3.3 V) + DCVDD 3.0 mA (1.5 V) + DBVDD 1.5 mA (3.3 V)",
+   "src": "ds",
+   "loc": "p. 10, POWER CONSUMPTION – WM8731",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0193,
+   "cond": "the nominal state again: record and playback together is the largest row of the table; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 10, POWER CONSUMPTION – WM8731",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Four supplies; only typical values are printed. The power of the headphone load comes on top.",
+   "used": "the sum of the four supplies"
+  }
+ ],
+ "notes": [
+  "The sheet read is an old edition; the maker may have a newer one. 2005."
+ ]
+}

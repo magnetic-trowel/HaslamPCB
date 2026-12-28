@@ -1,0 +1,359 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22615AWU-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP22615AWU-7: 3 to 5.5 V, 3 A, 40 mOhm power switch with adjustable current limit and output overvoltage protection, enabled by a high level, TSOT-23-6 (TSOT26).",
+ "family": "Diodes AP22x15, USB power switch",
+ "variants": [
+  {
+   "mpn": "AP22815AWT-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22815BWT-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22615AWU-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP22615BWU-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/013ed095d567b9c155ae540b827f88b6.pdf?productCode=C2680357",
+   "revision": "DS41022 Rev. 6 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "e5c6ff18574ccae87564eea154dd85903f85cb452a5840e8a634ab6217beb8d9",
+   "note": "copy of the maker's sheet kept by LCSC under C2680357"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-6 (TSOT26)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.95,
+    1,
+    0.7
+   ],
+   [
+    "2",
+    -1.1,
+    0.0,
+    1,
+    0.7
+   ],
+   [
+    "3",
+    -1.1,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "4",
+    1.1,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "5",
+    1.1,
+    0.0,
+    1,
+    0.7
+   ],
+   [
+    "6",
+    1.1,
+    -0.95,
+    1,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "FLG",
+   "4": "EN",
+   "5": "ISET",
+   "6": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 16 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN; the output stands 28 V",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended output current at 4.0 V input and more; 1.5 A below",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 40.0,
+   "cond": "features; VIN 5 V by the figure on p. 8",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "cond": "VIN 5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "VIN 5 V, output open, 25 C, with the current of the discharge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.1,
+   "typ": 3.6,
+   "max": 4.2,
+   "cond": "VIN 5 V, VOUT 4 V, RLIM 1.94 kohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 1000.0,
+   "typ": 1900.0,
+   "max": 3500.0,
+   "cond": "VIN 5 V, 10 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 100.0,
+   "cond": "VIN 5 V, disabled, output at 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.5,
+   "max": 15.0,
+   "cond": "at OUT, VOUT 5 V, VIN 0 V, disabled; 30 max at 20 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "TSOT26, JEDEC 51-7 four-layer board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 1.0,
+   "cond": "output shorted to ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 5.0,
+   "cond": "short circuit, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 2200.0,
+   "cond": "delay, VIN 5 V, 10 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 200.0,
+   "cond": "VIN 5 V, 10 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 65.0,
+   "cond": "VOUT - VIN that turns the switch off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 5.5,
+   "typ": 5.7,
+   "max": 5.9,
+   "cond": "at the output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.1,
+   "typ": 2.5,
+   "max": 2.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 2.0,
+   "typ": 7.0,
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "current_limit_set_A": {
+   "min": 0.4,
+   "max": 4.0,
+   "cond": "range of the setting; the recommended resistors give 1 to 3.6 A",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 30.0,
+   "cond": "TSOT26; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     31.5
+    ],
+    [
+     -15.0,
+     35.0
+    ],
+    [
+     10.0,
+     38.5
+    ],
+    [
+     35.0,
+     42.0
+    ],
+    [
+     60.0,
+     46.0
+    ],
+    [
+     85.0,
+     50.0
+    ]
+   ],
+   "cond": "typical, VIN 5 V, 1 A",
+   "method": "digitized",
+   "loc": "p. 8 figure RDS(ON) vs. temperature",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "ILIM (A) = 6800/RLIM (ohm), RLIM 1.94 to 6.8 kohm",
+   "src": "ds",
+   "loc": "p. 3 pin description",
+   "method": "text",
+   "check": "6.8 kohm gives 1 A, as in the table; 1.94 kohm gives 3.5 A, the table has 3.6 A"
+  }
+ },
+ "notes": [
+  "The resistance row of the table names the AP22815 only; features and figure on p. 8 hold for both parts."
+ ],
+ "gaps": [
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The sheet gives one input voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

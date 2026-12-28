@@ -37,8 +37,8 @@
  "package": {
   "name": "Micro3 (SOT-23, JEDEC TO-236AB), 3 leads",
   "body_mm": [
-   1.3,
    2.92,
+   1.3,
    1.005
   ],
   "pins": {
@@ -70,7 +70,7 @@
    ]
   ],
   "src": "ds",
-  "loc": "p.8 Micro3 (SOT-23) Package Outline, Recommended Footprint: three pads 0.802 (along the pin row) × 0.972; pins 1 and 2 at 1.900 pitch, pin 3 offset 0.950 from each; 2.742 overall across the rows, so row centres are 2.742 − 0.972 = 1.770 apart. body_mm = [E1, D, A] midpoints (E1 1.20–1.40, D 2.80–3.04, A 0.89–1.12); E 2.10–2.64, b 0.30–0.50, L 0.40–0.60, e 0.95, e1 1.90",
+  "loc": "p.8 Micro3 (SOT-23) Package Outline, Recommended Footprint: three pads 0.802 (along the pin row) × 0.972; pins 1 and 2 at 1.900 pitch, pin 3 offset 0.950 from each; 2.742 overall across the rows, so row centres are 2.742 − 0.972 = 1.770 apart. body_mm = [D, E1, A] midpoints (D 2.80–3.04, E1 1.20–1.40, A 0.89–1.12); E 2.10–2.64, b 0.30–0.50, L 0.40–0.60, e 0.95, e1 1.90",
   "note": "Rows placed symmetric about the package centre (±0.885), which the drawing implies but does not dimension. Rotated from the top view so pins 1 and 2 (gate, source) sit at −x with pin 1 at top-left, y down; pad w is the 0.972 dimension. Pinout from p.1: G 1, S 2, D 3."
  },
  "params": {
@@ -297,10 +297,10 @@
    "src": "ds",
    "loc": "p.1, PD"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "operating and storage",
+   "cond": "junction and storage temperature, maximum ratings",
    "src": "ds",
    "loc": "p.1, TJ, TSTG"
   },
@@ -368,7 +368,8 @@
    "src": "ds",
    "loc": "p.3 Fig 4 Normalized On-Resistance Vs. Temperature (0.5–2.0, −60 to 160 °C; trace −55 to 150 °C)",
    "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines; about ±0.3 % of full scale",
-   "note": "25 °C reads 0.9998"
+   "note": "25 °C reads 0.9998",
+   "same_as": "IRLML6344(Hottech)"
   },
   "rds_on_vs_vgs_25C": {
    "x": "vgs_V",
@@ -810,7 +811,8 @@
    "src": "ds",
    "loc": "p.4 Fig 5 Typical Capacitance Vs. Drain-to-Source Voltage (log 10–10^4 pF, log 1–100 V; traces 1–25 V), Coss",
    "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines (log axes, 55.2 pt/decade in C, 82.7 pt/decade in V); about ±1 % of value",
-   "note": "reads 64.4 pF at 25 V (table 65); no data below 1 V"
+   "note": "reads 64.4 pF at 25 V (table 65); no data below 1 V",
+   "same_as": "IRLML6344(Hottech)"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -942,7 +944,8 @@
    "src": "ds",
    "loc": "p.4 Fig 5, Ciss",
    "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines (log axes, 55.2 pt/decade in C, 82.7 pt/decade in V); about ±1 % of value",
-   "note": "reads 637 pF at 25 V (table 650)"
+   "note": "reads 637 pF at 25 V (table 650)",
+   "same_as": "IRLML6344(Hottech)"
   },
   "crss_vs_vds": {
    "x": "vds_V",
@@ -1026,7 +1029,8 @@
    "src": "ds",
    "loc": "p.4 Fig 5, Crss",
    "uncertainty": "vector path vertices (pdftocairo SVG) mapped through the drawn grid lines (log axes, 55.2 pt/decade in C, 82.7 pt/decade in V); about ±1 % of value",
-   "note": "reads 45.8 pF at 25 V (table 46)"
+   "note": "reads 45.8 pF at 25 V (table 46)",
+   "same_as": "IRLML6344(Hottech)"
   },
   "body_diode_vf_vs_if": {
    "x": "is_A",
@@ -1394,6 +1398,10 @@
   {
    "key": "safe_operating_area",
    "reason": "p.4 Fig 8 not digitized."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": [

@@ -1,0 +1,926 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMBT3904FN3",
+ "manufacturer": "Panjit",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MMBT3904FN3: 40 V 200 mA NPN switching transistor in DFN1006; hFE 100-300 (IC 10 mA), VCE(sat) 0.2 V max (IC 10 mA, IB 1 mA), no SPICE model.",
+ "family": "Panjit MMBT3904FN3",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/MMBT3904FN3.pdf",
+   "revision": "MMBT3904FN3-REV.00, June 6, 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "2712edb1e12cefe91189bbd94f12819823380ca9678244491a69c408105c4047"
+  }
+ ],
+ "package": {
+  "name": "DFN1006-3L (Panjit)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "lands_mm": [
+   [
+    1,
+    0.35,
+    0.225,
+    0.45,
+    0.25
+   ],
+   [
+    2,
+    0.35,
+    -0.225,
+    0.45,
+    0.25
+   ],
+   [
+    3,
+    -0.35,
+    0,
+    0.45,
+    0.7
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "loc": "last page, DFN1006-3L pad layout: pad 3 0.45 x 0.70 mm, pads 1 and 2 0.45 x 0.25, 0.45 apart, 0.70 between the two columns (1.15 over all); p. 1 pin drawing and outline (body middles, height maximum)",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 40.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 60.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.2,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_0A1m_ratio": {
+   "min": 40.0,
+   "cond": "IC 0.1 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 70.0,
+   "cond": "IC 1 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "IC 10 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_50mA_ratio": {
+   "min": 60.0,
+   "cond": "IC 50 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_100mA_ratio": {
+   "min": 30.0,
+   "cond": "IC 100 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.2,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_50mA_V": {
+   "max": 0.3,
+   "cond": "IC 50 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "min": 0.65,
+   "max": 0.85,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_50mA_V": {
+   "max": 0.95,
+   "cond": "IC 50 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 4.0,
+   "cond": "VCB 5 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cib_pF": {
+   "max": 8.0,
+   "cond": "VEB 0.5 V, IC 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "delay_time_ns": {
+   "max": 35.0,
+   "cond": "VCC 3 V, IC 10 mA, IB 1 mA, VBE printed as 0.5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 35.0,
+   "cond": "VCC 3 V, IC 10 mA, IB 1 mA, VBE printed as 0.5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "max": 200.0,
+   "cond": "VCC 3 V, IC 10 mA, IB1 = IB2 = 1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 50.0,
+   "cond": "VCC 3 V, IC 10 mA, IB1 = IB2 = 1 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icex_nA": {
+   "max": 50.0,
+   "cond": "VCE 30 V, VEB 3 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "TA 25 C, FR-4 board 70 x 60 x 1 mm",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "junction to ambient, FR-4 board 70 x 60 x 1 mm",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic_150C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     9.892e-06,
+     217.0
+    ],
+    [
+     2.395e-05,
+     226.9
+    ],
+    [
+     4.646e-05,
+     233.9
+    ],
+    [
+     7.838e-05,
+     238.4
+    ],
+    [
+     8.531e-05,
+     239.1
+    ],
+    [
+     0.0001192,
+     241.1
+    ],
+    [
+     0.0003017,
+     245.1
+    ],
+    [
+     0.0003932,
+     245.9
+    ],
+    [
+     0.000707,
+     247.3
+    ],
+    [
+     0.001186,
+     247.8
+    ],
+    [
+     0.002379,
+     246.7
+    ],
+    [
+     0.004991,
+     243.3
+    ],
+    [
+     0.008327,
+     237.7
+    ],
+    [
+     0.01033,
+     231.7
+    ],
+    [
+     0.01257,
+     223.1
+    ],
+    [
+     0.01812,
+     197.0
+    ],
+    [
+     0.02012,
+     187.8
+    ],
+    [
+     0.02237,
+     177.9
+    ],
+    [
+     0.0255,
+     164.9
+    ],
+    [
+     0.02972,
+     149.2
+    ],
+    [
+     0.04104,
+     108.5
+    ],
+    [
+     0.046,
+     95.09
+    ],
+    [
+     0.0469,
+     92.92
+    ],
+    [
+     0.05042,
+     85.99
+    ],
+    [
+     0.05443,
+     79.57
+    ],
+    [
+     0.06409,
+     67.56
+    ],
+    [
+     0.08285,
+     52.06
+    ],
+    [
+     0.1065,
+     40.33
+    ],
+    [
+     0.1382,
+     32.9
+    ],
+    [
+     0.1831,
+     26.79
+    ]
+   ],
+   "cond": "VCE 1 V, 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MMBT3904 (Panjit)"
+  },
+  "hfe_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     9.892e-06,
+     168.5
+    ],
+    [
+     1.572e-05,
+     176.2
+    ],
+    [
+     2.328e-05,
+     182.6
+    ],
+    [
+     4.47e-05,
+     192.3
+    ],
+    [
+     6.412e-05,
+     197.2
+    ],
+    [
+     7.656e-05,
+     199.4
+    ],
+    [
+     0.0001146,
+     203.4
+    ],
+    [
+     0.0002472,
+     209.1
+    ],
+    [
+     0.0002795,
+     209.9
+    ],
+    [
+     0.0005876,
+     214.0
+    ],
+    [
+     0.0007781,
+     215.1
+    ],
+    [
+     0.002257,
+     217.1
+    ],
+    [
+     0.004775,
+     215.8
+    ],
+    [
+     0.005929,
+     214.2
+    ],
+    [
+     0.007181,
+     212.0
+    ],
+    [
+     0.008416,
+     209.1
+    ],
+    [
+     0.0107,
+     201.6
+    ],
+    [
+     0.01282,
+     191.9
+    ],
+    [
+     0.01609,
+     176.9
+    ],
+    [
+     0.01895,
+     165.9
+    ],
+    [
+     0.02395,
+     147.6
+    ],
+    [
+     0.02523,
+     143.2
+    ],
+    [
+     0.03058,
+     126.6
+    ],
+    [
+     0.03604,
+     112.2
+    ],
+    [
+     0.04313,
+     97.1
+    ],
+    [
+     0.05568,
+     74.89
+    ],
+    [
+     0.06377,
+     64.27
+    ],
+    [
+     0.06883,
+     59.35
+    ],
+    [
+     0.07033,
+     58.17
+    ],
+    [
+     0.08261,
+     50.26
+    ],
+    [
+     0.08694,
+     48.26
+    ],
+    [
+     0.1019,
+     42.55
+    ],
+    [
+     0.1098,
+     40.24
+    ],
+    [
+     0.144,
+     32.74
+    ],
+    [
+     0.1831,
+     26.79
+    ]
+   ],
+   "cond": "VCE 1 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MMBT3904 (Panjit)"
+  },
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     9.892e-06,
+     123.2
+    ],
+    [
+     2.03e-05,
+     132.8
+    ],
+    [
+     3.631e-05,
+     140.5
+    ],
+    [
+     5.781e-05,
+     145.9
+    ],
+    [
+     6.945e-05,
+     147.9
+    ],
+    [
+     8.615e-05,
+     149.9
+    ],
+    [
+     0.0001714,
+     154.9
+    ],
+    [
+     0.0002337,
+     156.5
+    ],
+    [
+     0.0003328,
+     158.1
+    ],
+    [
+     0.001315,
+     162.1
+    ],
+    [
+     0.001694,
+     162.4
+    ],
+    [
+     0.003431,
+     162.1
+    ],
+    [
+     0.004229,
+     161.6
+    ],
+    [
+     0.008736,
+     158.1
+    ],
+    [
+     0.009514,
+     157.1
+    ],
+    [
+     0.01114,
+     154.2
+    ],
+    [
+     0.015,
+     146.2
+    ],
+    [
+     0.02322,
+     130.8
+    ],
+    [
+     0.02741,
+     123.8
+    ],
+    [
+     0.03709,
+     108.6
+    ],
+    [
+     0.05604,
+     76.89
+    ],
+    [
+     0.0615,
+     70.06
+    ],
+    [
+     0.06848,
+     62.86
+    ],
+    [
+     0.08176,
+     51.36
+    ],
+    [
+     0.08647,
+     48.25
+    ],
+    [
+     0.09808,
+     42.48
+    ],
+    [
+     0.113,
+     37.64
+    ],
+    [
+     0.1831,
+     26.79
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MMBT3904 (Panjit)"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     9.949e-05,
+     0.5892
+    ],
+    [
+     0.0003217,
+     0.6199
+    ],
+    [
+     0.0007204,
+     0.6428
+    ],
+    [
+     0.001542,
+     0.6652
+    ],
+    [
+     0.002308,
+     0.6742
+    ],
+    [
+     0.005653,
+     0.6976
+    ],
+    [
+     0.01012,
+     0.7259
+    ],
+    [
+     0.01318,
+     0.7431
+    ],
+    [
+     0.02555,
+     0.7884
+    ],
+    [
+     0.0348,
+     0.8108
+    ],
+    [
+     0.05152,
+     0.8471
+    ],
+    [
+     0.08158,
+     0.8898
+    ],
+    [
+     0.1188,
+     0.9475
+    ],
+    [
+     0.146,
+     1.004
+    ],
+    [
+     0.1568,
+     1.032
+    ],
+    [
+     0.1731,
+     1.095
+    ],
+    [
+     0.1996,
+     1.151
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MMBT3904 (Panjit)"
+  },
+  "vbe_on_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     9.949e-05,
+     0.4371
+    ],
+    [
+     0.000217,
+     0.464
+    ],
+    [
+     0.0003939,
+     0.4845
+    ],
+    [
+     0.0009857,
+     0.5161
+    ],
+    [
+     0.002207,
+     0.5394
+    ],
+    [
+     0.004321,
+     0.5623
+    ],
+    [
+     0.005653,
+     0.5727
+    ],
+    [
+     0.01012,
+     0.6068
+    ],
+    [
+     0.01646,
+     0.6454
+    ],
+    [
+     0.01876,
+     0.6576
+    ],
+    [
+     0.03048,
+     0.7113
+    ],
+    [
+     0.05152,
+     0.7699
+    ],
+    [
+     0.06407,
+     0.7943
+    ],
+    [
+     0.1188,
+     0.9015
+    ],
+    [
+     0.146,
+     0.9758
+    ],
+    [
+     0.1568,
+     1.015
+    ],
+    [
+     0.1731,
+     1.089
+    ],
+    [
+     0.1996,
+     1.162
+    ]
+   ],
+   "cond": "VCE 1 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MMBT3904 (Panjit)"
+  },
+  "vbe_on_vs_ic_150C": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     9.949e-05,
+     0.3228
+    ],
+    [
+     0.0002346,
+     0.3533
+    ],
+    [
+     0.0004814,
+     0.3806
+    ],
+    [
+     0.001233,
+     0.4175
+    ],
+    [
+     0.002018,
+     0.435
+    ],
+    [
+     0.003158,
+     0.4478
+    ],
+    [
+     0.004725,
+     0.4674
+    ],
+    [
+     0.007725,
+     0.4937
+    ],
+    [
+     0.01383,
+     0.5444
+    ],
+    [
+     0.0172,
+     0.5688
+    ],
+    [
+     0.03205,
+     0.647
+    ],
+    [
+     0.0348,
+     0.6576
+    ],
+    [
+     0.05714,
+     0.7315
+    ],
+    [
+     0.06407,
+     0.7483
+    ],
+    [
+     0.1002,
+     0.8284
+    ],
+    [
+     0.1188,
+     0.8673
+    ],
+    [
+     0.1322,
+     0.9015
+    ],
+    [
+     0.146,
+     0.9416
+    ],
+    [
+     0.1568,
+     0.9805
+    ],
+    [
+     0.1731,
+     1.055
+    ],
+    [
+     0.1996,
+     1.128
+    ]
+   ],
+   "cond": "VCE 1 V, 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "MMBT3904 (Panjit)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives no transition frequency."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The capacitance axis of the figure has two letters only; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Two of the three temperatures of the figure run together; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V); the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

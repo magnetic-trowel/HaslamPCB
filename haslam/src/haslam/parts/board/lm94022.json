@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM94022",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM94022(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm94022.pdf",
+   "revision": "SNIS140F, May 2006, revised September 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "336c0bfaee628521a8fa8bbd655f043b3695bdcfaddcf937346ea17efdd7a959"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5.4e-06,
+   "max": 9e-06,
+   "cond": "quiescent current, over temperature: typ 5.4 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 9e-06,
+   "cond": "quiescent current, over temperature: max 9 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 5.4 uA typ, 9 uA max over temperature. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

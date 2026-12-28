@@ -187,7 +187,8 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     unrated = None
     fets = external_fets(st, brief, bd)
     outside = "main" in fets
-    tab = lookup(text)
+    pvalue = lambda u: str((parts.get(u) or {}).get("value") or "")
+    tab = lookup(text, value=pvalue(st.get("controller")) or None)
     c = ref(st.get("controller")) or "controller"
     if "I_out_max_A" in tab:
         v = tab["I_out_max_A"][0]
@@ -224,14 +225,14 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     for k in ("high", "low"):
         u = sw.get(k)
         if u and u != st.get("controller"):
-            t = lookup(ptext(u))
+            t = lookup(ptext(u), value=pvalue(u))
             if "I_d_max_A" in t:
                 refs = next((f[2] for f in fets.values() if f[0] == ref(u)), (ref(u),))
                 v = len(refs) * t["I_d_max_A"][0]
                 add(v, CV.output_from_inductor(top, v, D), f"switch {' and '.join(refs)} {v:g} A", "datasheet I_D max")
     u = sw.get("rectifier")
     if u and u != st.get("controller"):
-        t = lookup(ptext(u))
+        t = lookup(ptext(u), value=pvalue(u))
         if "I_f_max_A" in t:
             v = t["I_f_max_A"][0]
             per = max(CV.rectifier_current(top, 1.0, D), 1e-3)

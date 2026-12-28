@@ -1,0 +1,604 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A3301RGWR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "TPS7A3301RGWR: 1 A low-noise negative low-dropout regulator with enable and soft start, adjustable output 1.2-33 V, 3-35 V input, all negative, VQFN-20 (RGW0020A).",
+ "family": "TPS7A33",
+ "variants": [
+  {
+   "mpn": "TPS7A3301RGWR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a33.pdf",
+   "revision": "SBVS169D - DECEMBER 2011 - REVISED APRIL 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1b607b7bf1350a0fcce4feb184a30e36d1a14c853157e4ae1e7966315a94d81c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 35.0,
+   "cond": "magnitude, input voltage",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "magnitude, IN to GND",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "reference_V": {
+   "min": 1.157,
+   "typ": 1.175,
+   "max": 1.192,
+   "cond": "magnitude, TJ 25 C, FB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.175,
+   "max": 33.2,
+   "cond": "magnitude, from the reference to the end of the range; 2.5 % over line, load and temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 1.9,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "EN +0.4 V or -0.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 16.0,
+   "cond": "rms, 10 Hz to 100 kHz, VIN -3 V, output at the reference, 22 uF, 10 nF at NR/SS",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "max": 10.0,
+   "cond": "positive enable; a negative one of -2 V down to the input works too",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "positive side; disabled down to -0.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.7,
+   "cond": "RGW",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.4,
+   "cond": "RGW, exposed pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 30.4,
+   "cond": "RGW, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "typ": 47.0,
+   "cond": "recommended operating conditions; ceramic",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "dropout_mV": {
+   "typ": 325.0,
+   "max": 800.0,
+   "cond": "input at 95 % of the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 210.0,
+   "max": 350.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 72.0,
+   "cond": "VIN -6.2 V, VOUT -5 V, 22 uF, 10 nF at NR/SS and as feed-forward",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 10000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     210.0
+    ],
+    [
+     0.5,
+     5000.0
+    ]
+   ],
+   "cond": "0: no load; 0.5: 500 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.5,
+     290.0
+    ],
+    [
+     1.0,
+     325.0
+    ]
+   ],
+   "cond": "input at 95 % of the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     3.0
+    ],
+    [
+     0.025,
+     60.0
+    ],
+    [
+     0.05,
+     84.0
+    ],
+    [
+     0.1,
+     117.0
+    ],
+    [
+     0.2,
+     168.0
+    ],
+    [
+     0.4,
+     255.0
+    ],
+    [
+     0.8,
+     417.0
+    ],
+    [
+     1.0,
+     475.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 9 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "points of the vector curve, about 1 mV"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     70.0
+    ],
+    [
+     100.0,
+     71.0
+    ],
+    [
+     1000.0,
+     71.0
+    ],
+    [
+     2489.0,
+     72.13
+    ],
+    [
+     5000.0,
+     73.0
+    ],
+    [
+     7909.0,
+     77.71
+    ],
+    [
+     12000.0,
+     82.0
+    ],
+    [
+     15190.0,
+     78.14
+    ],
+    [
+     18730.0,
+     74.71
+    ],
+    [
+     27020.0,
+     68.71
+    ],
+    [
+     32140.0,
+     66.14
+    ],
+    [
+     42320.0,
+     62.71
+    ],
+    [
+     53840.0,
+     59.71
+    ],
+    [
+     68500.0,
+     56.71
+    ],
+    [
+     84200.0,
+     54.14
+    ],
+    [
+     100000.0,
+     52.0
+    ],
+    [
+     162400.0,
+     49.88
+    ],
+    [
+     250000.0,
+     48.0
+    ],
+    [
+     500000.0,
+     50.0
+    ],
+    [
+     720100.0,
+     54.21
+    ],
+    [
+     1000000.0,
+     58.0
+    ],
+    [
+     1358000.0,
+     64.35
+    ],
+    [
+     1700000.0,
+     69.0
+    ],
+    [
+     2030000.0,
+     64.62
+    ],
+    [
+     2340000.0,
+     61.12
+    ],
+    [
+     3000000.0,
+     55.0
+    ],
+    [
+     4005000.0,
+     49.72
+    ],
+    [
+     5096000.0,
+     45.32
+    ],
+    [
+     6329000.0,
+     41.36
+    ],
+    [
+     7490000.0,
+     38.28
+    ],
+    [
+     8655000.0,
+     35.64
+    ],
+    [
+     10000000.0,
+     33.0
+    ]
+   ],
+   "cond": "1 A, 22 uF, 10 nF at NR/SS; the voltages are not named",
+   "src": "ds",
+   "loc": "p. 9 Figure 17 power-supply rejection ratio vs IOUT",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_REF -1.175 V, at least 5 uA through the divider",
+   "loc": "p. 15 equation 2",
+   "check": "R1 200 kohm, R2 110 kohm: 1.175*(1 + 1.8182) = 3.31 V in magnitude (computed); the table has them for -3.3 V"
+  }
+ },
+ "package": {
+  "name": "VQFN-20 (RGW0020A)",
+  "body_mm": [
+   5,
+   5,
+   1
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "FB",
+   "4": "NC",
+   "5": "NC",
+   "6": "NC",
+   "7": "GND",
+   "8": "NC",
+   "9": "NC",
+   "10": "NC",
+   "11": "NC",
+   "12": "NC",
+   "13": "EN",
+   "14": "NR/SS",
+   "15": "IN",
+   "16": "IN",
+   "17": "NC",
+   "18": "NC",
+   "19": "NC",
+   "20": "OUT",
+   "21": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.325,
+    -1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "2",
+    -2.325,
+    -0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "3",
+    -2.325,
+    0.0,
+    0.75,
+    0.31
+   ],
+   [
+    "4",
+    -2.325,
+    0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "5",
+    -2.325,
+    1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "6",
+    -1.3,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "7",
+    -0.65,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "8",
+    0.0,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "9",
+    0.65,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "10",
+    1.3,
+    2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "11",
+    2.325,
+    1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "12",
+    2.325,
+    0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "13",
+    2.325,
+    -0.0,
+    0.75,
+    0.31
+   ],
+   [
+    "14",
+    2.325,
+    -0.65,
+    0.75,
+    0.31
+   ],
+   [
+    "15",
+    2.325,
+    -1.3,
+    0.75,
+    0.31
+   ],
+   [
+    "16",
+    1.3,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "17",
+    0.65,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "18",
+    -0.0,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "19",
+    -0.65,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "20",
+    -1.3,
+    -2.325,
+    0.31,
+    0.75
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.15,
+    3.15
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 RGW0020A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.14 % typ from VOUT + 1 V to 35 V (p. 6): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.4 % typ from 1 mA to 1 A (p. 6): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it asks for low-ESR capacitors"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current"
+   ],
+   "says": "At 1 A the table on p. 6 gives 325 mV typical, Figure 9 on p. 8 shows 475 mV at 25 C.",
+   "used": "dropout_mV holds the table; the curve holds the figure"
+  }
+ ],
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.5: table 290, figure 295.5; 1: table 325, figure 475. The figure curve is used between them."
+ ]
+}

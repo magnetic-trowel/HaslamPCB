@@ -1,0 +1,306 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA2113204GP3#JA0",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA2113204GP3#JA0: 4.5 to 30 V input, 2 A synchronous buck, 125/75 mohm switches, 475 kHz, constant on-time current-mode control, TSOT23-6.",
+ "family": "RAA211320",
+ "variants": [
+  {
+   "mpn": "RAA2113204GP3#JA0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa211320-datasheet",
+   "revision": "Rev.1.01",
+   "retrieved": "2026-12-24",
+   "sha256": "d2072aec8820ced2e3bd76d3631c88804e294b54597d2f2e8fa7e8c1c184c9ac",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-6",
+  "loc": "pins from p. 5; body (greatest height) and lands from the drawing on p. 22",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    5,
+    1.2,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "FB",
+   "5": "EN",
+   "6": "BST"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 30.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_ja_evaluation_board_K_W": {
+   "typ": 50.0,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 45.0,
+   "cond": "centre of the top",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vout_V": {
+   "min": 0.765,
+   "max": 16.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 10.0,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.3,
+   "max": 4.55,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.425,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.3,
+   "max": 1.45,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "typ": 0.7,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "typ": 475.0,
+   "cond": "VOUT 1.05 V, 1 A",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "off_time_min_ns": {
+   "typ": 225.0,
+   "max": 330.0,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_ms": {
+   "typ": 0.8,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "min": 0.75,
+   "typ": 0.765,
+   "max": 0.78,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 125.0,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 75.0,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_valley_A": {
+   "min": 1.75,
+   "typ": 2.3,
+   "max": 3.0,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "Ta 25 C, VIN 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "cond": "SW, 20 ns",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 2.0,
+   "cond": "SW, 20 ns, above the input",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 475 kHz at 1.05 V output fixed",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "check": "An on-time control; the sheet gives no limits.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R_FB1 = R_FB2*(V_OUT - 0.765 V)/0.765 V, R_FB1 from the output to FB, R_FB2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 17 eq. 3",
+   "check": "computed: 3.3 V, 20 kohm: 66.3 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The limit is on the valley of the inductor current; see current_limit_valley_A."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

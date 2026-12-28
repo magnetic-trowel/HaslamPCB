@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "N25S830HA",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "N25S830(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/n25s830ha-d.pdf",
+   "revision": "Rev. 12, January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "b674a0d00606c76214010fe338721a6d33ea32fc9963c6d094106de8011772ee"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.01,
+   "cond": "ICC3, read or write at the highest clock: max 10 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 3 mA at 1 MHz, 6 mA at 10 MHz, 10 mA at the highest clock; standby 1 uA typ.",
+   "used": "the highest clock."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HCT164",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HCT164(?![0-9])",
+ "summary": "CD74HCT164: 8-bit serial-in parallel-out shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct164.pdf",
+   "revision": "SCHS155E - NOVEMBER 1998 - REVISED MAY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "9c9baae2d97922674ab7cddaf3773fa5646bd26ef7ca9a58a6b92a766778d858"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 80.0,
+   "max": 86.0,
+   "cond": "junction to ambient, by package: D 86, N 80",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

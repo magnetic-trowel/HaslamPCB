@@ -1,0 +1,436 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC2897APWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC2897APWR: active-clamp forward or flyback controller in current mode for an external MOSFET, second output of 2 A for a P-channel clamp switch, delays, clock and largest duty cycle by resistors, line under- and over-voltage lock-out, hiccup, 110 V start-up circuit, TSSOP-20 (PW0020A).",
+ "family": "UCC2897A",
+ "variants": [
+  {
+   "mpn": "UCC2897APWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC2897APW",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc2897a.pdf",
+   "revision": "SLUS829G - AUGUST 2008 - REVISED FEBRUARY 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "fb294981fe94b45cb0720919873a3b1014b7a714977d43a85c2747b1d8c43780"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-20 (PW0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "NC",
+   "3": "RDEL",
+   "4": "RON",
+   "5": "ROFF",
+   "6": "VREF",
+   "7": "SYNC",
+   "8": "GND",
+   "9": "CS",
+   "10": "RSLOPE",
+   "11": "FB",
+   "12": "SS/SD",
+   "13": "PGND",
+   "14": "AUX",
+   "15": "OUT",
+   "16": "PVDD",
+   "17": "VDD",
+   "18": "LINEUV",
+   "19": "LINEOV",
+   "20": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 44 PW0020A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.5,
+   "typ": 12.0,
+   "max": 16.0,
+   "cond": "VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 237.0,
+   "typ": 250.0,
+   "max": 265.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 91.6,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 16.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hv_abs_max_V": {
+   "max": 120.0,
+   "cond": "pin VIN",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hv_supply_V": {
+   "min": 18.0,
+   "max": 110.0,
+   "cond": "pin VIN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_abs_max_A": {
+   "min": -2.5,
+   "max": 2.5,
+   "cond": "peak, OUT, AUX",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.3,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "startup_uA": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "VDD 12 V, 75 kohm at RON and ROFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 12.2,
+   "typ": 12.7,
+   "max": 13.2,
+   "cond": "VDD 12 V, 75 kohm at RON and ROFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.6,
+   "typ": 8.0,
+   "max": 8.4,
+   "cond": "VDD 12 V, 75 kohm at RON and ROFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 4.4,
+   "typ": 4.7,
+   "max": 5.0,
+   "cond": "VDD 12 V, 75 kohm at RON and ROFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.243,
+   "typ": 1.268,
+   "max": 1.294,
+   "cond": "LINEUV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_ovp_V": {
+   "min": 1.243,
+   "typ": 1.268,
+   "max": 1.294,
+   "cond": "LINEOV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "VREF pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 66.0,
+   "typ": 70.0,
+   "max": 74.0,
+   "cond": "VDD 12 V, 75 kohm at RON and ROFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 430.0,
+   "typ": 480.0,
+   "max": 530.0,
+   "cond": "cycle by cycle",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 2.0,
+   "cond": "VDD 12 V, 75 kohm at RON and ROFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 2.0,
+   "cond": "VDD 12 V, 75 kohm at RON and ROFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 19.0,
+   "max": 28.0,
+   "cond": "2 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 14.0,
+   "max": 23.0,
+   "cond": "2 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "aux_to_out_delay_ns": {
+   "typ": 110.0,
+   "cond": "10 kohm at RTDEL",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "out_to_aux_delay_ns": {
+   "typ": 115.0,
+   "cond": "10 kohm at RTDEL",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "T_SW = 36.1e-12*R_ON + 15e-12*R_OFF + 170 ns, resistors in ohm from RON and ROFF to GND; the largest on time is 36.1e-12*R_ON less the delay between the two gate signals",
+   "src": "ds",
+   "loc": "p. 30 eq. 11 and 12",
+   "method": "text",
+   "check": "computed: 75 kohm, 75 kohm: 250 kHz, the table row",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.48 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.96 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a least duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.48 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

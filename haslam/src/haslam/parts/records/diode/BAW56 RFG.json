@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAW56 RFG",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAW56 RFG: 70 V 200 mA dual common-anode switching diode in SOT-23; VF 1.25 V max (IF 150 mA), IR 2.5 uA max at 25 C, CJ 2 pF, no SPICE model.",
+ "family": "Taiwan Semiconductor BAW56, BAV70, BAV99, switching diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/BAW56%20SERIES_I2001.pdf",
+   "revision": "Version I2001",
+   "retrieved": "2026-12-25",
+   "sha256": "efbf89711181715f09a7b5b66533522eaf33c221e25c7ac5abfc4d8f62f5ef36"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (TO-236, Taiwan Semiconductor)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.12
+  ],
+  "pins": {
+   "1": "K1 (cathode 1)",
+   "2": "K2 (cathode 2)",
+   "3": "A (common anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.98,
+    1.05,
+    0.85,
+    1.0
+   ],
+   [
+    2,
+    0.98,
+    1.05,
+    0.85,
+    1.0
+   ],
+   [
+    3,
+    0,
+    -1.05,
+    0.85,
+    1.0
+   ]
+  ],
+  "loc": "p. 4 package outline SOT-23, maxima; suggested pad layout: pads 0.85 x 1 mm, rows 2.1 mm apart, 0.98 mm to the centre line",
+  "note": "Top view, y down, origin at the pattern centre. Two diodes: every rating and curve in this record is for one of them. Pin numbers assigned here as usual for SOT-23; the sheet draws the circuit in the outline and prints no numbers.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 70.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "forward current; no half-wave average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 0.45,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 0.5,
+   "cond": "1 s",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_1us_A": {
+   "max": 2.0,
+   "cond": "1 us",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 556.0,
+   "cond": "junction to ambient; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 556.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 1.25,
+   "cond": "IF 150 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV70 RFG"
+  },
+  "vf_50mA_V": {
+   "max": 1.0,
+   "cond": "IF 50 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV70 RFG"
+  },
+  "v_br_V": {
+   "min": 70.0,
+   "cond": "IR 100 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.5,
+   "cond": "VR 70 V, 25 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV70 RFG"
+  },
+  "cj_pF": {
+   "max": 2.0,
+   "cond": "VR 1 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 6.0,
+   "cond": "IF = IR = 10 mA, to 1 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.7718,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 33.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.01-0.15 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 1.217,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 33.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.01-0.15 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     9.766e-06,
+     0.3976
+    ],
+    [
+     1.497e-05,
+     0.4219
+    ],
+    [
+     2.502e-05,
+     0.4487
+    ],
+    [
+     5.417e-05,
+     0.4881
+    ],
+    [
+     9.423e-05,
+     0.5156
+    ],
+    [
+     0.000158,
+     0.5412
+    ],
+    [
+     0.0003689,
+     0.5836
+    ],
+    [
+     0.0006917,
+     0.6143
+    ],
+    [
+     0.001203,
+     0.642
+    ],
+    [
+     0.001872,
+     0.6642
+    ],
+    [
+     0.004354,
+     0.7079
+    ],
+    [
+     0.008719,
+     0.7451
+    ],
+    [
+     0.01561,
+     0.7771
+    ],
+    [
+     0.03694,
+     0.829
+    ],
+    [
+     0.08435,
+     0.8864
+    ],
+    [
+     0.2238,
+     1.001
+    ],
+    [
+     0.3235,
+     1.094
+    ],
+    [
+     0.3929,
+     1.173
+    ],
+    [
+     0.4671,
+     1.275
+    ],
+    [
+     0.4906,
+     1.295
+    ],
+    [
+     0.532,
+     1.305
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAV70 RFG"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure, one table value at 1 V only."
+  },
+  {
+   "key": "qc_nC",
+   "reason": "No capacitance curve to integrate."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The sheet draws leakage over junction temperature at one voltage only (Fig. 2), not over reverse voltage."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time in a small-signal test is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

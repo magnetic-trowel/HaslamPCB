@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADF4158",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "ADF4158(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/80b489fc6a923e0f18fad7c58989fec6.pdf?productCode=C462162",
+   "revision": "Rev. E, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "7b6bbb25f289e954ebe49e6ab79a6c5f516c438cd24c3ad264235c245b5e8fb8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.023,
+   "max": 0.032,
+   "cond": "IDD: typ 23 mA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.032,
+   "cond": "IDD: max 32 mA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Analog and digital supply together 23 mA typ, 32 mA max.",
+   "used": "in operation."
+  }
+ ]
+}

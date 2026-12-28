@@ -1,0 +1,296 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9F500QUZ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9F500QUZ-E2: 4.5 to 36 V input, 5 A synchronous buck, 40/22 mohm switches, 600 kHz, 1 MHz or 2.2 MHz and light-load or fixed PWM mode by two pins, constant on-time control, 20 uA quiescent current, power good, VMMP16LZ3030.",
+ "family": "BD9F500QUZ",
+ "variants": [
+  {
+   "mpn": "BD9F500QUZ-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9f500quz-e.pdf",
+   "revision": "Rev.001",
+   "retrieved": "2026-12-24",
+   "sha256": "e41ffc0fbed4546a16ecddba84faa50a3eef7a47266beb4f20d446b19a3d9430",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VMMP16LZ3030",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.4
+  ],
+  "loc": "p. 54: nominal body, greatest height; pins from p. 2, pins 17 (SW) and 18 (VIN) are the pads below the body",
+  "pins": {
+   "1": "PGND",
+   "2": "PGND",
+   "3": "PGND",
+   "4": "PGND",
+   "5": "SW",
+   "6": "BOOT",
+   "7": "PGD",
+   "8": "SS",
+   "9": "SEL1",
+   "10": "SEL2",
+   "11": "VREG",
+   "12": "FB",
+   "13": "AGND",
+   "14": "EN",
+   "15": "VIN",
+   "16": "VIN",
+   "17": "SW",
+   "18": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 39.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.7,
+   "cond": "4-layer board (2s2p)",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "psi_jt_K_W": {
+   "typ": 8.0,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "setting for 5 A",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 14.0,
+   "cond": "and at most 0.8 times VIN",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.3,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.2,
+   "max": 4.5,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "typ": 0.2,
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.2,
+   "max": 1.3,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_falling_V": {
+   "min": 1.0,
+   "typ": 1.1,
+   "max": 1.2,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_V": {
+   "min": 5.0,
+   "typ": 5.2,
+   "max": 5.4,
+   "cond": "VREG output",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "SS open",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 1.6,
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 48.0,
+   "cond": "not tested at outgoing inspection",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "setting for 5 A",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 22.0,
+   "max": 44.0,
+   "cond": "setting for 5 A",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "SEL1 and SEL2 choose 600 kHz, 1 MHz or 2.2 MHz",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "current_limit_valley_A": {
+   "min": 5.3,
+   "typ": 6.7,
+   "max": 8.1,
+   "cond": "lower switch, setting for 5 A, not tested at outgoing inspection",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "typ": 8.25,
+   "cond": "upper switch, setting for 5 A",
+   "src": "ds",
+   "loc": "p. 26",
+   "type": "peak"
+  },
+  "current_limit_negative_A": {
+   "typ": 4.2,
+   "cond": "setting for 5 A",
+   "src": "ds",
+   "loc": "p. 26"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 25"
+  },
+  "clock_range_kHz": {
+   "min": 600.0,
+   "max": 2200.0,
+   "cond": "600 kHz, 1 MHz or 2.2 MHz by SEL1 and SEL2",
+   "src": "ds",
+   "loc": "p. 26 table 2"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by the levels of SEL1 and SEL2: 600 kHz, 1 MHz or 2.2 MHz",
+   "src": "ds",
+   "loc": "p. 26 table 2",
+   "check": "On time at 3.3 V output, 12 V input: 458, 275 or 125 ns (p. 6).",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 45",
+   "check": "computed: R1 45 kohm, R2 10 kohm: 3.3 V (45 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "notes": [
+  "Setting for 3 A: 65/38 mohm, valley limit 3.2/4.0/4.8 A (p. 6, p. 7)."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

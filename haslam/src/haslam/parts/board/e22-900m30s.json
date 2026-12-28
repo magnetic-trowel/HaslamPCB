@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "E22-900M30S",
+ "manufacturer": "Ebyte",
+ "class": "module",
+ "status": "board record",
+ "match": "E22-[49]00M30S",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.hackaday.io/files/1614916909230944/E22_Usermanual_EN_v1.10.pdf",
+   "revision": "E22 series user manual v1.10",
+   "retrieved": "2026-12-25",
+   "sha256": "b00b6c67af13c668304f250c43559ded344a5cebb9733e591b76269bd3fbea0c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.014,
+   "max": 0.016,
+   "cond": "RX current, LoRa at 2.4 kbps: typ 14 mA",
+   "src": "ds",
+   "loc": "p. 5, parameter table"
+  },
+  "supply_max_A": {
+   "max": 0.7,
+   "cond": "TX current, LoRa at 2.4 kbps, full power: max 700 mA",
+   "src": "ds",
+   "loc": "p. 5, parameter table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "LoRa module with a power amplifier, at 5 V: receiving 14 mA typ, 16 mA max, sending 650 mA typ, 700 mA max at 30 dBm.",
+   "used": "receiving as nominal, sending at full power as the high end."
+  }
+ ]
+}

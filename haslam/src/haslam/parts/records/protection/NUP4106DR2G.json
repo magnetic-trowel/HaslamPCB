@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NUP4106DR2G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NUP4106DR2G: four-line 3.3 V, 8 pF ESD and lightning protector with supply clamp in SO-8; stand-off 3.3 V, clamps at 15 V max at 25 A (8/20 us pulse), 8 pF.",
+ "family": "onsemi NUP4106, four-line surge protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nup4106-d.pdf",
+   "revision": "NUP4106/D, October 2024, Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "03385045eef80866015fc007581ab2da4f19ed855ec457a7eb27b2c6c7e99eee"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (onsemi CASE 751)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.75,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "loc": "case outline 751 \"Soldering footprint\": pads 1.52 x 0.6 mm, pitch 1.27, 4.0 mm between the rows, 7.0 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "REF 1 (supply, joined to 3)",
+   "3": "REF 1 (supply, joined to 2)",
+   "4": "I/O 2",
+   "5": "GND (joined to 8)",
+   "6": "I/O 3",
+   "7": "I/O 4",
+   "8": "GND (joined to 5)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "5",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "2"
+   ],
+   [
+    "steering",
+    "5",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "2"
+   ],
+   [
+    "steering",
+    "5",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "2"
+   ],
+   [
+    "steering",
+    "5",
+    "7"
+   ],
+   [
+    "steering",
+    "7",
+    "2"
+   ],
+   [
+    "avalanche",
+    "2",
+    "5"
+   ]
+  ],
+  "lines": [
+   "1",
+   "4",
+   "6",
+   "7"
+  ],
+  "reference": "5",
+  "supply": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "the voltage of the leakage row",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 4.0,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 500.0,
+   "cond": "8/20 us, pins 2 and 3 to pins 5 and 8",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 7.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_10A_V": {
+   "max": 10.0,
+   "cond": "10 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 15.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.8637,
+     6.947
+    ],
+    [
+     7.327,
+     7.655
+    ],
+    [
+     16.49,
+     8.894
+    ],
+    [
+     23.28,
+     9.83
+    ],
+    [
+     30.97,
+     10.66
+    ],
+    [
+     38.45,
+     11.66
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "Not printed as a rating; the clamping voltage is given up to 25 A."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The table does not say between which pins the clamping voltage is measured."
+ ]
+}

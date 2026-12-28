@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM-42670-P",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICM-?42670(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/826e0bd2b58f8a1f9105becd4b111f93.pdf?productCode=C3288646",
+   "revision": "DS-000451, revision 1.1, 05/23/2022",
+   "retrieved": "2026-12-24",
+   "sha256": "8716d8187abf2f89315d8cec92fa8fd39f48a71433c8a793e64caa9fee3cbb03"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00055,
+   "cond": "6-axis gyroscope + accelerometer, low-noise mode: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 12, D.C. electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0002,
+   "cond": "3-axis accelerometer, low-noise mode: typ 0.20 mA",
+   "src": "ds",
+   "loc": "p. 12, D.C. electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00055,
+   "cond": "6-axis, low-noise mode, the busiest state: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 12, D.C. electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Six axes 0.55 mA, accelerometer alone 0.20 mA, gyroscope alone 0.42 mA, all in low-noise mode. Typical values only.",
+   "used": "six axes in low-noise mode, the busiest state; accelerometer alone as the low end."
+  }
+ ]
+}

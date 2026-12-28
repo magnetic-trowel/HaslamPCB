@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CZT5551",
+ "manufacturer": "Central Semiconductor",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "CZT5551: 160 V 600 mA NPN high-voltage transistor in SOT-223; hFE 80-250 (IC 10 mA), VCE(sat) 0.15 V max (IC 10 mA, IB 1 mA), no SPICE model.",
+ "family": "Central Semiconductor CZT5551",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://central.aeminc.com/datasheets/CZT5551.PDF",
+   "revision": "R8 (29-April 2022)",
+   "retrieved": "2026-12-25",
+   "sha256": "84a2370bb7aae723ede95d77cda109ff300891f644ac67639fc5a7d7be92cc49"
+  }
+ ],
+ "package": {
+  "name": "SOT-223 (Central)",
+  "body_mm": [
+   6.58,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E",
+   "4": "C (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.3,
+    3.15,
+    1.5,
+    2.0
+   ],
+   [
+    2,
+    0,
+    3.15,
+    1.5,
+    2.0
+   ],
+   [
+    3,
+    2.3,
+    3.15,
+    1.5,
+    2.0
+   ],
+   [
+    4,
+    0,
+    -3.15,
+    3.8,
+    2.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "loc": "p. 4 mounting pad geometry: leads 1.5 x 2.0 mm, pitch 2.3, tab 3.8 x 2.0, rows 6.3 between centres; p. 2 lead code and outline, middles of G (6.30-6.85), I (3.30-3.70) and B (1.50-1.80); the height is the largest value of the outline",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 160.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 180.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.6,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 62.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_1mA_ratio": {
+   "min": 80.0,
+   "cond": "IC 1 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 80.0,
+   "max": 250.0,
+   "cond": "IC 10 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_50mA_ratio": {
+   "min": 30.0,
+   "cond": "IC 50 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.15,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_50mA_V": {
+   "max": 0.2,
+   "cond": "IC 50 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 1.0,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_sat_50mA_V": {
+   "max": 1.0,
+   "cond": "IC 50 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 6.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cib_pF": {
+   "max": 20.0,
+   "cond": "VEB 0.5 V, IC 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "IC 10 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 50.0,
+   "cond": "VCB 120 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 50.0,
+   "cond": "VEB 4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

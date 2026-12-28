@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMT70",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LMT70A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmt70.pdf",
+   "revision": "SNIS187A, March 2015, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4c5a10158f4ba0192953ea938939f539da50eb10e39d475b42d3c92d5bf0f331"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 9.2e-06,
+   "cond": "power supply current: typ 9.2 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.2e-05,
+   "cond": "power supply current: max 12 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

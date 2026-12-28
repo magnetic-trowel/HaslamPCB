@@ -1,0 +1,138 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CMT2-6.5-2L",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, through-hole toroid, ferrite, for mains and power lines (CMT), turns 1:1, 6500 µH, 145 mohm each winding, 2 A, 1250 V between windings.",
+ "family": "Coilcraft CMT, through-hole toroid, ferrite, for mains and power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/76bae3db-61c6-46b3-a704-e0609219dd4f/cmt.pdf",
+   "revision": "Document 326-1 Revised 11/04/26",
+   "retrieved": "2026-12-25",
+   "sha256": "39ab352b9290b8d9ae5fb88adab5f0086aee84cdcac3ef8ba4661689da191dc3"
+  }
+ ],
+ "package": {
+  "name": "CMT2 (through-hole toroid, 33.3 x 21 mm)",
+  "body_mm": [
+   33.3,
+   21.0,
+   33.0
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n2 start (dot)",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawing and table, row CMT2-6.5-2L: length 33.3, width 21, height 33 mm max without the leads"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 3 schematic: N1 between 1 and 4, N2 between 2 and 3, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 145.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 2 table, row CMT2-6.5-2L"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "cond": "rms, in each winding",
+   "src": "ds",
+   "loc": "p. 2 table, row CMT2-6.5-2L"
+  },
+  "isolation_kV": {
+   "min": 1.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "leakage_inductance_uH": {
+   "max": 98.0,
+   "cond": "between pins 1 and 4 with 2 and 3 shorted",
+   "src": "ds",
+   "loc": "p. 2 table, row CMT2-6.5-2L"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 56350.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 2 table, row CMT2-6.5-2L"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 0.41,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 2 table, row CMT2-6.5-2L"
+  },
+  "common_mode_inductance_uH": {
+   "min": 6500.0,
+   "cond": "each winding, 15.75 kHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "p. 2 table, row CMT2-6.5-2L"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet limits the ambient to 85 C with an insulation system of class B and names no part temperature."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The data sheet has no figure of it."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The data sheet has no figure of it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part. Leads of 1.37 mm in holes of 2.32 mm; pins 1 and 2 (and 4 and 3) are 22.9 mm apart, 1 and 4 (and 2 and 3) 15.2 mm (p. 3)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

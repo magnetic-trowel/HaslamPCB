@@ -1,0 +1,304 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM4510SDX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM4510SDX: 2.7-5.5 V input synchronous step-up converter with integrated 450/900 mohm switches and true shutdown isolation, output to 18 V, 1.2 A switch current limit, 1 MHz, 1.265 V reference, external compensation and soft start, WSON-10 (DSC0010B).",
+ "family": "LM4510",
+ "variants": [
+  {
+   "mpn": "LM4510SDX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4510.pdf",
+   "revision": "SNVS533D - SEPTEMBER 2007 - REVISED NOVEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "3c181a85d4a1f464240db834235b420ff1165d78c02a1d540e22b5fdbbc3a7e5"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "condition of the feedback voltage row",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 21.0,
+   "cond": "VOUT; SW up to VOUT plus 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 1.24,
+   "typ": 1.265,
+   "max": 1.29,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "max": 1100.0,
+   "cond": "0.3 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "max": 1100.0,
+   "cond": "0.3 A, VOUT 10 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.8,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "max": 2000.0,
+   "cond": "not switching, limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.002,
+   "max": 0.05,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 88.0,
+   "typ": 94.0,
+   "cond": "FB at 0 V, limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 70.0,
+   "typ": 130.0,
+   "max": 200.0,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 48.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 22.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "note to the ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1000 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 273 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.265 V*(1 + R_F1/R_F2) (R_F1 from V_OUT to FB, R_F2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 adjusting output voltage",
+   "check": "R_F1 240 kohm, R_F2 20.5 kohm: 16.07 V (computed), 16 V in the circuit"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "printed as a duty cycle instead: 15 % typ, 20 % max"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSC0010B)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "PGND",
+   "3": "VIN",
+   "4": "EN",
+   "5": "SS",
+   "6": "AGND",
+   "7": "COMP",
+   "8": "FB",
+   "9": "NC",
+   "10": "VOUT",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.375,
+    -1.0,
+    0.65,
+    0.25
+   ],
+   [
+    "2",
+    -1.375,
+    -0.5,
+    0.65,
+    0.25
+   ],
+   [
+    "3",
+    -1.375,
+    0.0,
+    0.65,
+    0.25
+   ],
+   [
+    "4",
+    -1.375,
+    0.5,
+    0.65,
+    0.25
+   ],
+   [
+    "5",
+    -1.375,
+    1.0,
+    0.65,
+    0.25
+   ],
+   [
+    "6",
+    1.375,
+    1.0,
+    0.65,
+    0.25
+   ],
+   [
+    "7",
+    1.375,
+    0.5,
+    0.65,
+    0.25
+   ],
+   [
+    "8",
+    1.375,
+    0.0,
+    0.65,
+    0.25
+   ],
+   [
+    "9",
+    1.375,
+    -0.5,
+    0.65,
+    0.25
+   ],
+   [
+    "10",
+    1.375,
+    -1.0,
+    0.65,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.2,
+    2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DSC0010B land pattern"
+ }
+}

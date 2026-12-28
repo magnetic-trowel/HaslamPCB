@@ -1,0 +1,331 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1050ST136T3G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1050ST136T3G: offline flyback switcher with a 700 V, 136 kHz, 22 ohm MOSFET and a 100 mA peak limit, gated oscillator switched on and off by the current at the control input, supplied from the drain, SOT-223 (case 318E).",
+ "family": "NCP1050-NCP1055",
+ "variants": [
+  {
+   "mpn": "NCP1050ST100T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1050ST44T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1050ST136T3G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP1051ST100T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1051ST44T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1051ST136T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1052ST100T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1052ST44T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1052ST136T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1053ST100T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1053ST44T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1053ST136T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1054ST100T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1054ST44T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1054ST136T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1055ST100T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1055ST44T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1055ST136T3G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1050-d.pdf",
+   "revision": "Rev. 14",
+   "retrieved": "2026-12-24",
+   "sha256": "35fa8b7f9ce0872729de1f5aa8ee4a5ee67f58f8e36aa97a14707f31801c9a33"
+  }
+ ],
+ "package": {
+  "name": "SOT-223 (case 318E)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "2",
+    -3.15,
+    0,
+    2.0,
+    1.5
+   ],
+   [
+    "3",
+    -3.15,
+    2.3,
+    2.0,
+    1.5
+   ],
+   [
+    "4",
+    3.15,
+    0,
+    2.0,
+    3.8
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "CONTROL",
+   "3": "DRAIN",
+   "4": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, p. 25 recommended mounting footprint (read on the drawing)"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 126.0,
+   "typ": 140.0,
+   "max": 154.0,
+   "cond": "VCC 8.5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.093,
+   "typ": 0.1,
+   "max": 0.107,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "min": 400.0,
+   "typ": 525.0,
+   "max": 650.0,
+   "cond": "switching, 136 kHz",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "soldered to 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 74.0,
+   "cond": "soldered to 0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 14.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "duty_max_pct": {
+   "min": 74.0,
+   "typ": 77.0,
+   "max": 80.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "control_threshold_uA": {
+   "min": 37.0,
+   "typ": 47.5,
+   "max": 58.0,
+   "cond": "current into the control input that stops the switch",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "typ": 160.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 75.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.5,
+   "max": 9.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_regulation_low_V": {
+   "min": 7.0,
+   "typ": 7.5,
+   "max": 8.0,
+   "cond": "VCC valley",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.0,
+   "typ": 4.5,
+   "max": 5.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 5.4,
+   "typ": 6.3,
+   "max": 7.2,
+   "cond": "VCC 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "typ": 13.4,
+   "max": 20.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 22000.0,
+   "max": 30000.0,
+   "cond": "50 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 135.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "clock_low_kHz": {
+   "min": 119.0,
+   "typ": 132.0,
+   "max": 145.0,
+   "cond": "VCC 7.5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 136 kHz fixed",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "Swept by 5 % with the ripple of VCC; the control input skips cycles.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain (drain_supply_min_V) or from an auxiliary winding at VCC."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The rating of 10 V holds for the VCC pin; the supply comes from the drain, see sw_abs_max_V."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The control input answers to a current (control_threshold_uA)."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the control input."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The table holds to a junction of 125 C; the operating junction stands under the ratings with 150 C. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

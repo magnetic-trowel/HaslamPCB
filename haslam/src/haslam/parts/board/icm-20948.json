@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM-20948",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICM-?20948(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cf11f4924c888c7b17dec3d8006fb433.pdf",
+   "revision": "ICM-20948 Datasheet DS-000189 Revision 1.3 (LCSC-hosted copy of the TDK document)",
+   "retrieved": "2026-12-24",
+   "sha256": "230aaf125f015d7b86d958bea33f96adb838584518848559870c7e05842ff70b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VDD 1.71 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 13, Table 4 D.C. Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6.89e-05,
+   "cond": "supply current, accelerometer only, Low-Power Mode, 102.3 Hz update rate: typ 68.9 uA",
+   "src": "ds",
+   "loc": "p. 13, Table 4 D.C. Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00311,
+   "cond": "supply current, 9-axis, DMP disabled, Low-Noise Mode with compass in continuous mode, VDD = VDDIO = 1.8 V, 25 C: typ 3.11 mA",
+   "src": "ds",
+   "loc": "p. 13, Table 4 D.C. Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00311,
+   "cond": "the typical value is that of the busiest state that the sheet prints: all nine axes in low-noise mode",
+   "src": "ds",
+   "loc": "p. 13, Table 4 D.C. Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table gives typical values only: 9-axis 3.11 mA, gyroscope only (low power, 102.3 Hz) 1.23 mA, accelerometer only 68.9 uA, magnetometer only (8 Hz) 90 uA, full-chip sleep 8 uA. No maximum is printed.",
+   "used": "9-axis Low-Noise Mode as the nominal value and accelerometer only (low power) as the low end, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

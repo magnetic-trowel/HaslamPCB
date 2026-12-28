@@ -1,0 +1,79 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA3255",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TPA3255",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa3255.pdf",
+   "revision": "SLASEA8A, February 2016, revised October 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "d8533eff6fcbb901e90c67f3a1f5af939c44daf22d9b769775079d5b789a202f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 18,
+   "max": 53.5,
+   "cond": "PVDD, load 4 ohm",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.166,
+   "cond": "all rails, 50 % duty cycle, no load: PVDD 2 x 24 mA (51 V) + VDD 30 mA + gate supply 2 x 44 mA (12 V)",
+   "src": "ds",
+   "loc": "p. 7, 7.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "switch_high_side_mohm": {
+   "typ": 85,
+   "max": 100,
+   "cond": "TJ = 25 C, GVDD = 12 V, with metallization",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 85,
+   "max": 100,
+   "cond": "TJ = 25 C, GVDD = 12 V, with metallization",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 69,
+   "cond": "PVDD to GND, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "supply_max_A": {
+   "typ": 13.845,
+   "cond": "PVDD: 2 x 315 W into 4 ohm (THD+N 10 %) / (efficiency 90 % x 51 V) = 13.73 A, + 0.118 A of the 12 V supplies",
+   "src": "ds",
+   "loc": "p. 8, 7.6 Audio Characteristics (BTL)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The efficiency of 90 % stands on the first page. The number is the sum over all rails; at rated power nearly all of it is PVDD.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

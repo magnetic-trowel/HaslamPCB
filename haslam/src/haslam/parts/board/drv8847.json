@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8847",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8847",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8847.pdf",
+   "revision": "SLVSE65C, July 2018, revised December 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "15f62f6f38fbbe800319d3ab5acef51c9023a71fb2e096fd24d594b00657cf6f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 18,
+   "cond": "VM",
+   "src": "ds",
+   "loc": "p. 7, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "VM = 12 V, awake, inputs low",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0035,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 520,
+   "cond": "VM = 12 V, 0.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450,
+   "cond": "VM = 12 V, 0.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "RMS per bridge",
+   "src": "ds",
+   "loc": "p. 7, 6.3 Recommended Operating Conditions"
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "VM",
+   "src": "ds",
+   "loc": "p. 7, 6.1 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 7, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current comes on top.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ]
+}

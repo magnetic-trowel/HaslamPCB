@@ -1,0 +1,349 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8013AIRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8013AIRZ: 2.8 to 5.5 V input, 3 A synchronous buck, 50/50 mohm switches, 1 MHz, peak current-mode control, 16-lead QFN.",
+ "family": "ISL8013A",
+ "variants": [
+  {
+   "mpn": "ISL8013AIRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8013a-datasheet",
+   "revision": "Rev 2.01",
+   "retrieved": "2026-12-24",
+   "sha256": "5676e3f176dcd1d0c83dd4175474f90ce46de7f3d2e9c61157db037c4fbbe1e3",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN 4x4, 16 leads, exposed pad",
+  "loc": "pins from p. 3; body (greatest height) and lands from the drawing on p. 17",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    -0.975,
+    0.8,
+    0.28
+   ],
+   [
+    2,
+    -1.8,
+    -0.325,
+    0.8,
+    0.28
+   ],
+   [
+    3,
+    -1.8,
+    0.325,
+    0.8,
+    0.28
+   ],
+   [
+    4,
+    -1.8,
+    0.975,
+    0.8,
+    0.28
+   ],
+   [
+    5,
+    -0.975,
+    1.8,
+    0.28,
+    0.8
+   ],
+   [
+    6,
+    -0.325,
+    1.8,
+    0.28,
+    0.8
+   ],
+   [
+    7,
+    0.325,
+    1.8,
+    0.28,
+    0.8
+   ],
+   [
+    8,
+    0.975,
+    1.8,
+    0.28,
+    0.8
+   ],
+   [
+    9,
+    1.8,
+    0.975,
+    0.8,
+    0.28
+   ],
+   [
+    10,
+    1.8,
+    0.325,
+    0.8,
+    0.28
+   ],
+   [
+    11,
+    1.8,
+    -0.325,
+    0.8,
+    0.28
+   ],
+   [
+    12,
+    1.8,
+    -0.975,
+    0.8,
+    0.28
+   ],
+   [
+    13,
+    0.975,
+    -1.8,
+    0.28,
+    0.8
+   ],
+   [
+    14,
+    0.325,
+    -1.8,
+    0.28,
+    0.8
+   ],
+   [
+    15,
+    -0.325,
+    -1.8,
+    0.28,
+    0.8
+   ],
+   [
+    16,
+    -0.975,
+    -1.8,
+    0.28,
+    0.8
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.1,
+    2.1
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VIN",
+   "3": "VDD",
+   "4": "SYNCH",
+   "5": "EN",
+   "6": "NC",
+   "7": "PG",
+   "8": "VFB",
+   "9": "SGND",
+   "10": "SGND",
+   "11": "PGND",
+   "12": "PGND",
+   "13": "LX",
+   "14": "LX",
+   "15": "LX",
+   "16": "NC",
+   "EP": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "7 V for 20 ms",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.6,
+   "max": 2.8,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "min": 2.15,
+   "typ": 2.35,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 45.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.79,
+   "typ": 0.8,
+   "max": 0.81,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 4.8,
+   "max": 5.9,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_sense_ohm": {
+   "min": 0.213,
+   "typ": 0.25,
+   "max": 0.287,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "max": 140.0,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "VIN 2.8 to 5.5 V, Ta -40 to 85 C, typical at 25 C, 3.6 V input",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.5,
+   "max": 7.0,
+   "cond": "LX, lowest 100 ns, highest 20 ms",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed, or the clock at SYNCH",
+   "src": "ds",
+   "loc": "p. 6 PWM switching frequency",
+   "check": "0.80 to 1.20 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R2/R3), R2 from VOUT to VFB, R3 from VFB to GND",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "computed: R2 124 kohm, R3 100 kohm: 1.792 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

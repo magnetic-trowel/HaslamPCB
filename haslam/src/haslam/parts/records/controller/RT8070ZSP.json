@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT8070ZSP",
+ "manufacturer": "Richtek",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT8070ZSP: 2.7 to 5.5 V input, 4 A synchronous buck, 110/70 mohm switches, 200 kHz to 2 MHz set by a resistor, current-mode control with external compensation, 100 % duty, adjustable soft start, power good, SOP-8 with exposed pad.",
+ "family": "RT8070 (ZSP: SOP-8 with exposed pad, ZQW: WDFN-8L 3x3)",
+ "variants": [
+  {
+   "mpn": "RT8070ZSP",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt80/rt8070/product-data-sheets/pdf/DS8070-10.pdf",
+   "revision": "DS8070-10",
+   "retrieved": "2026-12-25",
+   "sha256": "1695d5fdc2b723e80d33d30fd292f1df17b08b31a9a21414ef1adef4f6f98247",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.753
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    -1.905,
+    1.3,
+    0.7
+   ],
+   [
+    2,
+    -2.75,
+    -0.635,
+    1.3,
+    0.7
+   ],
+   [
+    3,
+    -2.75,
+    0.635,
+    1.3,
+    0.7
+   ],
+   [
+    4,
+    -2.75,
+    1.905,
+    1.3,
+    0.7
+   ],
+   [
+    5,
+    2.75,
+    1.905,
+    1.3,
+    0.7
+   ],
+   [
+    6,
+    2.75,
+    0.635,
+    1.3,
+    0.7
+   ],
+   [
+    7,
+    2.75,
+    -0.635,
+    1.3,
+    0.7
+   ],
+   [
+    8,
+    2.75,
+    -1.905,
+    1.3,
+    0.7
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.3,
+    2.3
+   ]
+  ],
+  "loc": "p. 15: body at mid tolerance, greatest height; p. 17 option 1 (note 9): pads 1.30 x 0.70, 6.80 over all, 1.27 pitch, pad 2.30 x 2.30. Pins from p. 3",
+  "pins": {
+   "1": "COMP",
+   "2": "SS",
+   "3": "EN",
+   "4": "VIN",
+   "5": "SW",
+   "6": "RT",
+   "7": "FB",
+   "8": "PG",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.0,
+   "cond": "4-layer board (JEDEC 51-7)",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "at the exposed pad",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 460.0,
+   "cond": "VEN 2 V, VFB 0.78 V, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gm_uS": {
+   "typ": 400.0,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_sense_transresistance_ohm": {
+   "typ": 0.3,
+   "cond": "trans-resistance, COMP voltage over switch current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "RRT 300 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2000.0,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 110.0,
+   "max": 180.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "max": 120.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 4.7,
+   "typ": 5.8,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.4,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.2,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_us": {
+   "typ": 800.0,
+   "cond": "CSS 10 nF",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.5,
+   "max": 8.5,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW[MHz] = 3.67e5*0.9/R_RT[ohm], R_RT from RT to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: 330 kohm: 1.0 MHz; the table gives 0.8 to 1.2 MHz at 300 kohm. (330 kohm: not in the text of the sheet, chosen for the check or read from a drawing)",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 75 kohm, R2 24 kohm: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

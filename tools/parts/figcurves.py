@@ -7,6 +7,8 @@ fractions of the frame (logarithmic where the axis is), so the same tolerances h
 """
 import math
 
+from figvec import FIT_TOL
+
 NEAR = 0.006         # two pen positions that count as one, fraction of the frame
 
 
@@ -131,9 +133,9 @@ def thin_for_readers(points,tol,digits=3):
     return [[f[k],y_out[k]] for k in fill(f,y,y_out,[0,len(f)-1],[tol]*len(f))]
 
 
-def fill(f,y,y_out,keep,tol):
+def fill(f,y,y_out,keep,tol,scales=(float,math.log)):
     """Indices to keep, those given and as many more as the three readers of thin_for_readers need to find y[k] within tol[k] from
-    the rounded y_out of the kept ones."""
+    the rounded y_out of the kept ones. scales=(float,): only the reader linear in f, for an axis that is linear or holds zero."""
     keep = set(keep)
     order = sorted(keep)
     todo = list(zip(order,order[1:]))
@@ -141,7 +143,7 @@ def fill(f,y,y_out,keep,tol):
         a,b = todo.pop()
         worst,at = 1.,None
         for k in range(a+1,b):
-            for g in (lambda v:v,math.log):
+            for g in scales if f[b]>f[a] else ():
                 t = (g(f[k])-g(f[a]))/(g(f[b])-g(f[a]))
                 reads = [y_out[a]+t*(y_out[b]-y_out[a])]
                 if g is math.log and y_out[a]>0 and y_out[b]>0:
@@ -193,6 +195,64 @@ def thin(points,fig,tol=0.002,most=60):
         if len(keep)<=most:
             return [points[k] for k in sorted(keep)],tol
         tol *= 1.4
+
+
+def accuracy(fig):
+    """How closely a curve of this figure can be read, as fractions of the frame's width and height: half the width of its
+    own line, or how far the axis labels miss their grid lines if that is more. FIT_TOL where the reader keeps neither."""
+    widths = sorted(t['width'] for t in fig.get('traces',[]) if t.get('width'))
+    if not widths or 'frame' not in fig:
+        return FIT_TOL,FIT_TOL
+    x0,y0,x1,y1 = fig['frame']
+    half,off = widths[len(widths)//2]/2,fig.get('residual') or 0
+    return max(half/(x1-x0),off),max(half/(y1-y0),off)
+
+
+def slack(fig,axis,stated=None,k=1.):
+    """Largest error allowed at a value read off `axis` (0: x, 1: y) of the figure, as a function of that value times k: what the
+    line itself leaves open (`accuracy`), and no more than the uncertainty written into the record, stated(value)."""
+    a,b = fig['limits'][2*axis:2*axis+2]
+    e = accuracy(fig)[axis]
+    drawn = (lambda v:abs(v)*(max(b/a,a/b)**e-1)) if fig['xy'[axis]]=='log' else (lambda v:abs(b-a)*e*abs(k))
+    return lambda v:min(drawn(v),stated(v)) if stated else drawn(v)
+
+
+def dense(points,fig,step=.004):
+    """The curve as it is drawn, with points at most `step` of the frame apart: between two vertices the line is straight on
+    the figure's own axes, which on a logarithmic axis is not straight in the values."""
+    fx,fy = unit(fig)
+    logs = fig['x']=='log',fig['y']=='log'
+    out = [points[0]]
+    for p,q in zip(points,points[1:]):
+        n = math.ceil(max(abs(fx(q[0])-fx(p[0])),abs(fy(q[1])-fy(p[1])))/step) if all(v>0 for v,l in zip((*p,*q),logs*2) if l) else 1
+        out += [tuple(a*(b/a)**(i/n) if l else a+(b-a)*i/n for a,b,l in zip(p,q,logs)) for i in range(1,n)]+[q]
+    return out
+
+
+def chords(points,tol):
+    """Fewer points (x ascending) between which straight lines, linear in both values as library.interpolate reads a curve by
+    default, stay within tol(y) of every point left out. Give it a `dense` curve: a gap in it is a gap in the check."""
+    keep,todo = {0,len(points)-1},[(0,len(points)-1)]
+    while todo:
+        a,b = todo.pop()
+        (xa,ya),(xb,yb) = points[a],points[b]
+        off = lambda k:abs(ya+(yb-ya)*(points[k][0]-xa)/(xb-xa)-points[k][1])/(tol(points[k][1]) or 1e-30)
+        k = max(range(a+1,b),key=off,default=None)
+        if k is not None and off(k)>1:
+            keep.add(k)
+            todo += [(a,k),(k,b)]
+    return [points[k] for k in sorted(keep)]
+
+
+def either(points,tol):
+    """chords for a curve whose x may be read linearly or in its logarithm: enough points that both readings stay within tol(y)."""
+    keep,size = [0,len(points)-1],0
+    while len(keep)>size:
+        size = len(keep)
+        for u in (float,math.log):
+            at = {u(x):k for k,(x,_) in enumerate(points)}
+            keep = [0]+[at[q[0]] for a,b in zip(keep,keep[1:]) for q in chords([(u(x),y) for x,y in points[a:b+1]],tol)[1:]]
+    return [points[k] for k in keep]
 
 
 CLEAR = .9          # a maximum is a peak if the curve falls below this share of it on both sides

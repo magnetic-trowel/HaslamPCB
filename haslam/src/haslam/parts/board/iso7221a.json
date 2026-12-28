@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO7221A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO7221[AB]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso7221a.pdf",
+   "revision": "SLLS755U, July 2006, revised October 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "dbe1ff980d904c7b23a103d3e27ef0416cdc45d37676f4a5a834041088b65938"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "computed: ICC1 10 mA + ICC2 10 mA, 1 Mbps, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics, 5 V",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.017,
+   "cond": "computed: ICC1 8.5 mA + ICC2 8.5 mA, quiescent, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics, 5 V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.036,
+   "cond": "computed: ICC1 18 mA + ICC2 18 mA, 1 Mbps, 5 V, maxima",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics, 5 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. A and B grades; 1 Mbps 20 mA typ, 36 mA max; quiescent 17 mA. The C and M grades at 25 Mbps take 24 mA.",
+   "used": "1 Mbps as nominal and maximum, quiescent as the low end."
+  }
+ ]
+}

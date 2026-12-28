@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB4020BI",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB4020(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb4020bi.pdf",
+   "revision": "SLLSEI0E, July 2015, revised July 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "7c3ca7fb9af56bb093b2349be8e4566bbee61f56c6d7693b77aa1570edba99a9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.119,
+   "cond": "computed: 2.0 host, one HS device, VDD33 48 mA + VDD11 71 mA, typical",
+   "src": "ds",
+   "loc": "p. 8, hub input supply current",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.304,
+   "cond": "computed: SMBUS programming, VDD33 79 mA + VDD11 225 mA, typical",
+   "src": "ds",
+   "loc": "p. 8, hub input supply current",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails (3.3 V and 1.1 V); the sum is the current of both. Two High-Speed devices take 140 mA; while a host programs the hub over SMBus 304 mA. Typical values only.",
+   "used": "one High-Speed device as nominal, SMBus programming as the high end."
+  }
+ ]
+}

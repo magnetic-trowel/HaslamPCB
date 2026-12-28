@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83869HM",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83869(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83869hm.pdf",
+   "revision": "SNLS614E, September 2018, revised April 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "56d13a0bb0382174ab2c529a25267b2afd764770f737b6c54f97a9954b814a16"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.247,
+   "cond": "computed: RGMII to copper, 1 Gbps, 1.1 V 131 mA + 2.5 V 86 mA + 3.3 V I/O 30 mA, typical",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.106,
+   "cond": "computed: RGMII to copper, 100 Mbps, 1.1 V 47 mA + 2.5 V 46 mA + 3.3 V I/O 13 mA, typical",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.375,
+   "cond": "computed: RGMII to copper, 1 Gbps, 1.1 V 195 mA + 2.5 V 100 mA + 3.3 V I/O 80 mA, maxima",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Supplies of 1.1 V, 2.5 V and I/O; the values are the sum of all, copper with a 100 m cable, two-supply mode. RGMII at 1 Gbps: 131, 86 and 30 mA; at 100 Mbps 47, 46 and 13 mA; fiber mode takes less.",
+   "used": "copper at 1 Gbps as nominal and maximum, copper at 100 Mbps as the low end."
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTST-C170TBKT",
+ "manufacturer": "Lite-On",
+ "class": "led",
+ "chips": {
+  "blue": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "LTST-C170TBKT: LED, blue, InGaN, 0805 (2012 metric).",
+ "family": "Lite-On LTST-C170, chip LED",
+ "variants": [
+  {
+   "mpn": "LTST-C170TBKT",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dd57e3f886f24ec49c13bcfb35979a05.pdf?productCode=C98222",
+   "revision": "Revision: I",
+   "retrieved": "2026-12-25",
+   "sha256": "0d83b92c3834884bb8d8280845c8d747dbd44a7f9697a4e2b068409217ed7ef4",
+   "note": "copy of the maker's sheet kept by LCSC under C98222"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.05,
+    0,
+    1.2,
+    1.2
+   ],
+   [
+    2,
+    1.05,
+    0,
+    1.2,
+    1.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 8 recommended pads, length, width and gap 1.20 1.20 0.90 mm; pads of a drawing, 3.30 over all; body p. 2, nominal, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "min": 2.8,
+   "max": 3.8,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 100.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.076,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 80.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "min": 465.0,
+   "max": 475.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 468.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 28.0,
+   "max": 180.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     25.0,
+     20.0
+    ],
+    [
+     80.0,
+     6.25
+    ]
+   ],
+   "method": "computed",
+   "cond": "continuous current against the ambient temperature, from the slope in the table of ratings: 0.25 mA/C from 25 C",
+   "loc": "p. 3 ratings, Derating Linear From 25 C",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark.",
+  "The sheet says that the part cannot be operated in reverse continuously."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure letters its axes in drawn strokes, which the figure reader does not know: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

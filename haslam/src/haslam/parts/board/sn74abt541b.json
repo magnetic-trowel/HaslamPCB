@@ -1,0 +1,108 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ABT541B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74ABT541B?(?![0-9])",
+ "summary": "SN74ABT541B: octal buffer with 3-state outputs, BiCMOS.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74abt541b.pdf",
+   "revision": "SCBS093L - DECEMBER 1993 - REVISED DECEMBER 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "15e82956ebf8b096ed11cec05606c86abfc46128ce1282ab981b3d710a3195cd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "max": 250.0,
+   "cond": "ICC, outputs high, VCC = 5.5 V, VI = VCC or GND, 25 C",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.022,
+   "max": 0.03,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_max_A": {
+   "typ": 0.022,
+   "max": 0.03,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0, 25 C, the busiest state of the sheet",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 5e-06,
+   "max": 0.00025,
+   "cond": "ICC, outputs high, VCC = 5.5 V, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_high_V": {
+   "min": 2.0,
+   "cond": "VOH at VCC = 4.5 V, IOH = -24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 4.5 V, IOL = 48 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "typ": 2.6,
+   "max": 3.5,
+   "cond": "tPHL, A to Y, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, switching characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA",
+    "propagation_delay_ns"
+   ],
+   "says": "Several makers sell a 74ABT541 with their own limits.",
+   "used": "the Texas Instruments part"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "5 uA typ (250 uA max) with the outputs high, 22 mA typ (30 mA max) with the outputs low.",
+   "used": "the outputs high"
+  }
+ ]
+}

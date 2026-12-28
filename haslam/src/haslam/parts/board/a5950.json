@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A5950",
+ "manufacturer": "Allegro",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)A5950(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/a5950-datasheet.pdf",
+   "revision": "A5950-DS, Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "bc16c61a441e6e4c4ce882f2e639f0a84426ee7786ec83d01c30863403cc02e5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.5,
+   "max": 40,
+   "cond": "VBB",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.0058,
+   "cond": "IBB, outputs off or brake mode, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "IBB, outputs off or brake mode, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "continuous output current; power dissipation and thermal limits must be observed",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "sw_abs_max_V": {
+   "max": 42,
+   "cond": "motor outputs, absolute maximum (VBB 40 V)",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "switch_high_side_mohm": {
+   "typ": 335,
+   "cond": "source driver, I = 3 A, TJ = 25 C, VBB = 8 V; 570 typ, 740 max at 150 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "switch_low_side_mohm": {
+   "typ": 365,
+   "cond": "sink driver, I = 3 A, TJ = 25 C, VBB = 8 V; 640 typ, 835 max at 150 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the supply pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives no current while the bridge is switching.",
+   "used": "the outputs off or brake row"
+  }
+ ]
+}

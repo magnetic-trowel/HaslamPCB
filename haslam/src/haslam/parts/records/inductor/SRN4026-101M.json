@@ -1,0 +1,190 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRN4026-101M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "100 µH ±20 % semi-shielded ferrite, magnetic epoxy coated, power inductor (Bourns SRN4026), 4 × 4 × 2.5 mm (height max), DCR 1200 mΩ max, Isat at 30 % drop 0.3 A, Irms at 40 °C rise 0.3 A; table values only.",
+ "family": "Bourns SRN4026, semi-shielded ferrite, magnetic epoxy coated, power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srn4026.pdf",
+   "revision": "Bourns SRN4026 series data sheet, REV. 10/26",
+   "retrieved": "2026-12-25",
+   "sha256": "cbf5d613d3f0ee820ef004402f2d3dafa2408749b866c53455c0b45ae8e8bd74"
+  }
+ ],
+ "package": {
+  "name": "4026 (4 x 4 mm, SRN4026)",
+  "body_mm": [
+   4.0,
+   4.0,
+   2.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.525,
+    0,
+    1.5,
+    3.6
+   ],
+   [
+    2,
+    1.525,
+    0,
+    1.5,
+    3.6
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 4.0 ±0.2 × 4.0 ±0.2 mm, height 2.5 mm max (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 1.5 × 3.6 mm pads, 4.55 mm overall, 1.55 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, Inductance",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, table header and General Specifications",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, table header and General Specifications",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 1200.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.3,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, I sat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 0.3,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 44.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, Q",
+   "cond": "at 796 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 796.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, Test Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "isat_30pct_A": {
+   "typ": 0.3,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, I sat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.3,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, I rms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRN4026-101M, I sat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

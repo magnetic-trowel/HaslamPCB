@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT47H64M8",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT47H64M8",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/98466f5e58e43c1eb7abd7e7d62b2fd6.pdf?productCode=C1353826",
+   "revision": "Rev. Y, 06/17",
+   "retrieved": "2026-12-25",
+   "sha256": "97eecdcfb8918a8d0f9c3f2692f72d6c9d0f95d5f5eb41d59a4ff07f51140d98"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.125,
+   "cond": "IDD4W write burst, x8, -25E: max 125 mA",
+   "src": "ds",
+   "loc": "p. 29, IDD specifications"
+  },
+  "supply_max_A": {
+   "max": 0.15,
+   "cond": "IDD7 all banks interleaved read, x8, -25E: max 150 mA",
+   "src": "ds",
+   "loc": "p. 30, IDD specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. -25E grade, x8: write burst 125 mA, read burst 120 mA, all banks interleaved 150 mA, refresh burst 95 mA. The x16 part of the sheet takes more and has its own record.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

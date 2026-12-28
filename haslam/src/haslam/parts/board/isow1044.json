@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISOW1044",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "ISOW1044(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/isow1044.pdf",
+   "revision": "SLLSFF7B, May 2021, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "552b2c30bd7b2b1b533ef66b9aaab2279a3982046057314993e7ac6bab0bef38"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0804,
+   "cond": "computed: IDD 76 mA + IIO 4.4 mA, 1 Mbps, 60 ohm, typical",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics, supply current",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0298,
+   "cond": "computed: IDD 26 mA + IIO 3.8 mA, recessive, 60 ohm, typical",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics, supply current",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.217,
+   "cond": "computed: IDD 211 mA + IIO 6.0 mA, dominant, 60 ohm, maxima",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics, supply current",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Isolated transceiver with its own power converter; the values are the sum of converter and logic supply. Into 60 ohm: 1 Mbps 80.4 mA, dominant 129 mA typ and 217 mA max, recessive 29.8 mA. Current drawn from the isolated output comes on top.",
+   "used": "1 Mbps as nominal, dominant as the high end, recessive as the low end."
+  }
+ ]
+}

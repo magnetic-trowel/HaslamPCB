@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP2998MAX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP2998MAX: memory termination regulator that sources and sinks 1.5 A, 3 A peak, output half of the memory supply, down to a 1.35 V memory supply, 2.2-5.5 V supply, -40 to 125 C, buffered reference output, shutdown pin that keeps the reference alive, SOIC-8 (D0008A).",
+ "family": "LP2998",
+ "variants": [
+  {
+   "mpn": "LP2998MRX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2998MAX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp2998.pdf",
+   "revision": "SNVS521K - DECEMBER 2007 - REVISED AUGUST 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "785595ef226683128191ee43983c38276853bb3926f7a92bc73ffe23dc6feb57"
+  }
+ ],
+ "params": {
+  "vbias_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "AVIN, the supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_V": {
+   "min": 0.0,
+   "max": 5.5,
+   "cond": "PVIN, the power input; never above AVIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "AVIN; PVIN up to AVIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "continuous, source and sink; peaks up to 3 A",
+   "src": "ds",
+   "loc": "p. 11 text",
+   "method": "text"
+  },
+  "tracking_error_mV": {
+   "min": -30.0,
+   "typ": 0.0,
+   "max": 30.0,
+   "cond": "VTT against VREF, to 1.5 A, memory supply 2.5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 320.0,
+   "max": 500.0,
+   "cond": "into AVIN, no load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 115.0,
+   "max": 150.0,
+   "cond": "into AVIN, SD low",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 151.0,
+   "cond": "SOIC",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "vout_V": {
+   "min": 0.677,
+   "max": 1.359,
+   "cond": "no load, memory supply 1.35 to 2.7 V, typical values",
+   "src": "ds",
+   "loc": "p. 6 VTT output voltage",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_REF = V_DDQ/2 by an inside divider of 100 kohm, V_TT follows V_REF",
+   "src": "ds",
+   "loc": "p. 11 detailed description",
+   "check": "VDDQ 2.5 V: 1.25 V (computed); 1.258 V typ in the table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet asks for no minimum; it recommends more than 100 uF of low ESR"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet says the part is insensitive to output capacitor size and ESR"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "a termination regulator: the sheet gives the error against its reference instead, tracking_error_mV"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "a termination regulator: the sheet gives the error against its reference over load instead, tracking_error_mV"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SD",
+   "3": "VSENSE",
+   "4": "VREF",
+   "5": "VDDQ",
+   "6": "AVIN",
+   "7": "PVIN",
+   "8": "VTT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 40 D0008A land pattern"
+ }
+}

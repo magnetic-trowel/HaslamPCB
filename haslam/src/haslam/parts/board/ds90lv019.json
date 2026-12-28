@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90LV019",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90LV019(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90lv019.pdf",
+   "revision": "SNLS008B, August 2000",
+   "retrieved": "2026-12-25",
+   "sha256": "c16896a00e8245e7ca8f89b110b38b799caa38527d221f5998075c026563a7a0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "max": 0.02,
+   "cond": "ICC, DE = VCC, RE = 0 V, 3.3 V: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "max": 0.007,
+   "cond": "ICCR, DE = RE = 0 V, 3.3 V: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.018,
+   "max": 0.048,
+   "cond": "ICC, DE = VCC, RE = 0 V, 5 V: typ 18 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.3 V driver and receiver on 15 mA typ, 20 mA max, driver only 9 mA typ, receiver only 4.5 mA typ; at 5 V 18, 12 and 5.8 mA typ, 48 mA max with both on.",
+   "used": "driver and receiver on at 3.3 V as nominal, at 5 V as the high end, receiver only as the low end."
+  }
+ ]
+}

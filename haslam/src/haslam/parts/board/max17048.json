@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX17048",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX17048(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6ea2434b9fcbd476e93afe7bcb1f53c0.pdf",
+   "revision": "MAX17048/MAX17049 data sheet 19-6171, Rev 7, 11/16 (LCSC-hosted copy of the Maxim document)",
+   "retrieved": "2026-12-24",
+   "sha256": "70dc8eef0e012276dcdc58b6dce64af08258304bcf865ceace64e856b8029330"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 4.5,
+   "cond": "VDD supply voltage 2.5 to 4.5 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 2.3e-05,
+   "cond": "IDD1 supply current, active mode, VDD = 2.5 to 4.5 V, TA = 25 C: typ 23 uA",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3e-06,
+   "cond": "IDD0 supply current, hibernate mode, reset comparator disabled: typ 3 uA",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "IDD1 supply current, active mode: max 40 uA",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Active mode 23 uA typ (40 max); hibernate mode 3 uA typ (5 max) with the reset comparator disabled, 4 uA typ with it enabled; sleep mode 0.5 uA typ (2 max, TA <= 50 C). The gauge enters and leaves hibernate mode on its own when the battery current is low.",
+   "used": "hibernate typical as the low end, active typical as the nominal value and the active maximum as the high end."
+  }
+ ]
+}

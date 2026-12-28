@@ -66,19 +66,19 @@
   },
   "theta_jc_top_K_W": {
    "typ": 46.4,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 20.8,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 0.8,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -219,6 +219,13 @@
    "cond": "third pole, eq. 15",
    "src": "ds",
    "loc": "p. 17 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 40.0,
+   "cond": "PH, steady state; -1.2 V for less than 10 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   }
  },
  "equations": {
@@ -227,8 +234,8 @@
    "src": "ds",
    "loc": "p. 6 oscillator",
    "method": "table",
-   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = 1.221 V*(1 + R1/R2), R1 = 10 kohm from V_OUT to VSENSE, R2 from VSENSE to ground",
@@ -267,7 +274,7 @@
    "6": "GND",
    "7": "VIN",
    "8": "PH",
-   "9": "EP"
+   "9": "GND (exposed pad)"
   },
   "lands_mm": [
    [

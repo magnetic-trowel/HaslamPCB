@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV571MN12TBG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV571MN12TBG: 150 mA low-quiescent-current regulator with enable, 1.2 V fixed output, up to 12 V input, 4 uA quiescent current, DFN-6 2x2.2 (case 506BA).",
+ "family": "NCP571",
+ "variants": [
+  {
+   "mpn": "NCP571MN12TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV571MN12TBG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp571-d.pdf",
+   "revision": "November, 2025 - Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "945c529b447152b33836329967334b35bc174ed526d93ee869b9c3a2f215e1e1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 12.0,
+   "cond": "maximum operating voltage; the sheet gives no lower end and tests at 3.0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 1.152,
+   "typ": 1.2,
+   "max": 1.248,
+   "cond": "10 mA, -40 C to the highest ambient; 1.164 to 1.236 at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "VIN 3.0 V, output 3 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.02,
+   "max": 3.061,
+   "cond": "VIN 2.2 to 12 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/30 mV; times 1/9.8"
+  },
+  "load_regulation_mV_A": {
+   "typ": 285.7,
+   "max": 464.3,
+   "cond": "10 to 150 mA, VIN 3.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /40/65 mV; times 1/.14"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "1 to 150 mA, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "Enable at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.16,
+   "typ": 0.26,
+   "max": 0.6,
+   "cond": "output at 0 V, VIN 3.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "cond": "voltage increasing",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "voltage decreasing",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.0,
+   "cond": "DFN6, 100 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "ceramic or tantalum",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "from a few milliohm",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "dropout_mV": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "output 3 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.01,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "DFN-6 2x2.2 (case 506BA)",
+  "pins": {
+   "1": "VOUT",
+   "2": "NC",
+   "3": "GND",
+   "4": "EN",
+   "5": "NC",
+   "6": "VIN",
+   "7": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.96,
+    -0.65,
+    0.58,
+    0.35
+   ],
+   [
+    "2",
+    -0.96,
+    0.0,
+    0.58,
+    0.35
+   ],
+   [
+    "3",
+    -0.96,
+    0.65,
+    0.58,
+    0.35
+   ],
+   [
+    "4",
+    0.96,
+    0.65,
+    0.58,
+    0.35
+   ],
+   [
+    "5",
+    0.96,
+    0.0,
+    0.58,
+    0.35
+   ],
+   [
+    "6",
+    0.96,
+    -0.65,
+    0.58,
+    0.35
+   ],
+   [
+    "7",
+    0,
+    0,
+    0.96,
+    1.36
+   ]
+  ],
+  "body_mm": [
+   2.2,
+   2.0,
+   0.9
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "one point at 10 mA in the table; Figure 10 (p. 5) shows about 1.2 V of headroom at 150 mA"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

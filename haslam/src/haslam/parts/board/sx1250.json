@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1250",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "SX1250",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/195854a0b193b3cce5ebb321f547f43e.pdf?productCode=C1844931",
+   "revision": "Rev. 1.2, Sept. 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "b5f1d1b805263d4aa837f5f75188900857a8ee935c1b44035b150e89c56d6426"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0042,
+   "cond": "IDDRX, receive mode, built-in DC-DC used: typ 4.2 mA",
+   "src": "ds",
+   "loc": "p. 11, tables 3-5 and 3-6"
+  },
+  "supply_max_A": {
+   "typ": 0.118,
+   "cond": "IDDTX, transmit mode, 868/915 MHz, +22 dBm: typ 118 mA",
+   "src": "ds",
+   "loc": "p. 11, tables 3-5 and 3-6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 4.2 mA with the converter, 8 mA with the linear regulator; sending at +22 dBm 118 mA at 868/915 MHz and 107 mA at 434/490 MHz, at +14 dBm 90 and 63 mA; asleep 600 nA; all typical.",
+   "used": "receiving with the converter as nominal, sending at +22 dBm as the high end."
+  }
+ ]
+}

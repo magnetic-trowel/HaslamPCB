@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PE4259",
+ "manufacturer": "pSemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)PE4259(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ab426dc96a0f17099b51f2f2d8ab07a.pdf",
+   "revision": "DOC-03694-3",
+   "retrieved": "2026-12-25",
+   "sha256": "e09b2c69b708a94679d76c63df5e362793e2772700ad4f4bf6c5e820f58164a2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "typ": 3,
+   "max": 3.3,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 9e-06,
+   "cond": "IDD, VDD = 3 V, VCNTL = 3 V: typ 9 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 2e-05,
+   "cond": "IDD, same state: max 20 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical specifications"
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "22R224C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±10 % unshielded ferrite bobbin core radial leaded inductor (Murata 2200R series), 6.5 × 6.5 × 10.5 mm (height max), DCR 830 mΩ max, rated 0.43 A (10 % drop or 30 °C rise, whichever comes first); table values only.",
+ "family": "Murata 2200R series, radial lead inductors, ferrite bobbin core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_2200R_PDF_INDUCTOR",
+   "revision": "Murata 2200R series data sheet, KMP_2200RC_D02",
+   "retrieved": "2026-12-25",
+   "sha256": "1ba9b6e15bace41d81da1318d26e728b723b0efa969d21256066ffe8ab740fa0"
+  }
+ ],
+ "package": {
+  "name": "radial (6.5 mm diameter, 22RxxxC)",
+  "body_mm": [
+   6.5,
+   6.5,
+   10.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 2 Mechanical Dimensions: radial leaded, diameter 6.50 ±0.5 mm, height 10.50 mm max, lead pitch 3.00 mm (body_mm: diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, Inductance",
+   "cond": "1 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, Inductance, tolerance",
+   "cond": "1 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 830.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 0.43,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 90 % of its nominal value or the temperature rises by 30 °C, whichever is sooner, at 25 °C"
+  },
+  "q_ratio": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, Q",
+   "cond": "at 100 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, f",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 4.4,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 22R224C, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "temperature_min_C": {
+   "min": -25.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "temperature_max_C": {
+   "max": 70.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 30 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 30 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives holes, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

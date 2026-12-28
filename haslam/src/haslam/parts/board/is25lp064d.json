@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS25LP064D",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS25[LW]P064D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7ace2e0b75ca7d165552be6554aa923f.pdf?productCode=C27531352",
+   "revision": "Rev. A11",
+   "retrieved": "2026-12-25",
+   "sha256": "eb1f9e871c55cba2d270e174dfb47110e93ca12992ee095e4a6dbbbe4f17797e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0115,
+   "max": 0.013,
+   "cond": "ICC1, quad read at 133 MHz: typ 11.5 mA",
+   "src": "ds",
+   "loc": "p. 130, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC2, program: max 30 mA",
+   "src": "ds",
+   "loc": "p. 130, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 11.5 mA typ, 13 mA max at 133 MHz, 9 mA at 83 MHz; program and erase 25 mA typ, 30 mA max.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

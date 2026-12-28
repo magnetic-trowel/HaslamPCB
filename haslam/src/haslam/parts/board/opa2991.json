@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA2991",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA2991(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa4991.pdf",
+   "revision": "SBOS969F, revised January 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "059171c5b83ed6c61ceb98baadf6823d1bf657039c3959225295504ae1e5e0de"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00112,
+   "cond": "computed: 2 x quiescent current per amplifier, IO = 0: typ 0.56 mA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00137,
+   "cond": "computed: 2 x quiescent current per amplifier, IO = 0: max 0.685 mA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

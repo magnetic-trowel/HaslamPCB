@@ -1,0 +1,227 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BUX48A (SPTECH)",
+ "manufacturer": "SPTECH",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BUX48A (SPTECH): 450 V 15 A NPN high-voltage switching transistor in TO-3; hFE 8 or more (IC 8 A), VCE(sat) 1.5 V max (IC 8 A, IB 1600 mA), no SPICE model.",
+ "family": "SPTECH BUX48A (SPTECH)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e4c6d1e1d2998e93f9d995834f33569f.pdf?productCode=C480009",
+   "revision": "undated; copy of LCSC part page C480009",
+   "retrieved": "2026-12-25",
+   "sha256": "47df9a52630cb94283894dc72f9fa8c13726ba0df142460f355d60d56772033a"
+  }
+ ],
+ "package": {
+  "name": "TO-3 (SPTECH)",
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C (case)"
+  },
+  "loc": "p. 1 pin list",
+  "note": "Through-hole and screws. The outline drawing is a picture and is not taken over.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 450.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 7.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 15.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 30.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 4.0,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcex_max_V": {
+   "max": 1000.0,
+   "cond": "collector to emitter, VBE -1.5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "pd_case_W": {
+   "max": 175.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 200.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 8.0,
+   "cond": "IC 8 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 8.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 1.5,
+   "cond": "IC 8 A, IB 1600 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 8.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 5.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_12A_V": {
+   "max": 5.0,
+   "cond": "IC 12 A, IB 2400 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 1.6,
+   "cond": "IC 8 A, IB 1600 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_8A_100C_V": {
+   "max": 2.0,
+   "cond": "IC 8 A, IB 1.6 A, TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_8A_100C_V": {
+   "max": 1.6,
+   "cond": "IC 8 A, IB 1.6 A, TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 350.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_mA": {
+   "max": 0.1,
+   "cond": "VEB 5 V, TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "body_mm",
+   "reason": "The outline (p. 1) is a picture."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the case only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

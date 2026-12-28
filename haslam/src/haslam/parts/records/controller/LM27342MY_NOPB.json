@@ -1,0 +1,309 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM27342MY/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM27342MY: 3-20 V input, 2 A non-synchronous step-down converter with an integrated 150 mohm switch, 2 MHz or synchronised from 1 to 2.35 MHz, internally compensated current mode, 1 V reference, 1 ms soft start, HVSSOP-10 with pad (DGQ0010A).",
+ "family": "LM27341 and LM27342",
+ "variants": [
+  {
+   "mpn": "LM27341MY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM27342MY/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm27341.pdf",
+   "revision": "SNVS497F - NOVEMBER 2008 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "cef0ca904e2ee5323399c09420818ef0786a05f2f7a3f6a54eb6f4b2c1926b51"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 24.0,
+   "cond": "AVIN, PVIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 24.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 18.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.5,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.6,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.7,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.9,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 33.4,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.5,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.984,
+   "typ": 1.0,
+   "max": 1.014,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.6,
+   "typ": 2.75,
+   "max": 2.9,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2400.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1750.0,
+   "typ": 2000.0,
+   "max": 2300.0,
+   "cond": "SYNC at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 1000.0,
+   "max": 2350.0,
+   "cond": "by a clock at SYNC",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "max": 320.0,
+   "cond": "25 C typ, over temperature max",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 65.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "max": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed, 2 MHz, with SYNC at ground; a clock of 1 to 2.35 MHz at SYNC sets it otherwise",
+   "src": "ds",
+   "loc": "p. 5 oscillator",
+   "check": "SYNC at ground: 2 MHz typ",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 21 eq. 22",
+   "check": "V_OUT 3.3 V with R2 1 kohm: R1 = 2.3 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-10 with pad (DGQ0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "BOOST",
+   "4": "EN",
+   "5": "SYNC",
+   "6": "FB",
+   "7": "GND",
+   "8": "AVIN",
+   "9": "PVIN",
+   "10": "PVIN",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.2,
+    3.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 50 DGQ0010A land pattern"
+ }
+}

@@ -1,0 +1,441 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS650531RGER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS650531RGER: 2.5-6 V input supply with two synchronous step-down converters of 1 A each, 2.25 MHz, two adjustable linear regulators of 0.4 and 0.2 A, one fixed one of 0.2 A, reset generator, separate enables, VQFN-24 (RGE0024H).",
+ "family": "TPS65053",
+ "variants": [
+  {
+   "mpn": "TPS65053RGER",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS650531RGER",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS650532RGER",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65053.pdf",
+   "revision": "SLVS754D - MARCH 2007 - REVISED JANUARY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "15a78f62021d882ebb8e6e3211b6a4d4b54d38bbd40ec47a19e4f4d4cb7b871b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "VINDCDC1/2",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "all pins but EN_LDO1",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vin_ldo_V": {
+   "min": 1.5,
+   "max": 6.5,
+   "cond": "linear regulator inputs",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 32.0,
+   "max": 40.0,
+   "cond": "both converters on, not switching, regulators off",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 9.0,
+   "max": 12.0,
+   "cond": "all off",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_V": {
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "VCC, falling or rising not stated",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "FB_DCDC1, FB_DCDC2",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "ldo_reference_V": {
+   "typ": 1.0,
+   "cond": "FB_LDO1, FB_LDO2",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 280.0,
+   "max": 630.0,
+   "cond": "input 3.6 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 220.0,
+   "max": 450.0,
+   "cond": "input 3.6 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.19,
+   "typ": 1.4,
+   "max": 1.65,
+   "cond": "converter 1",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high side)"
+  },
+  "ldo_dropout_mV": {
+   "max": 280.0,
+   "cond": "400 mA out of the first, 200 mA out of the others, input 1.8 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2025.0,
+   "typ": 2250.0,
+   "max": 2475.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "20 C hysteresis; 140 C printed for the regulators",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 31.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 29.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 8.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 8.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "iout_dcdc1_mA": {
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_dcdc2_mA": {
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ldo3_V": {
+   "typ": 1.2,
+   "cond": "fixed",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2.25 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 8 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2250 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 160 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 22 eq. 4",
+   "check": "V_OUT 3.3 V with R2 100 kohm: R1 = 450 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "0.6 V up to the input voltage, no upper figure in volts"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024H)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "VIN_LDO1",
+   "3": "VLDO1",
+   "4": "FB_LDO1",
+   "5": "THRESHOLD",
+   "6": "FB_LDO2",
+   "7": "VLDO2",
+   "8": "VINLDO2/3",
+   "9": "VLDO3",
+   "10": "RESET",
+   "11": "EN_LDO2",
+   "12": "EN_LDO3",
+   "13": "FB_DCDC2",
+   "14": "PGND2",
+   "15": "L2",
+   "16": "VINDCDC1/2",
+   "17": "L1",
+   "18": "PGND1",
+   "19": "FB_DCDC1",
+   "20": "EN_DCDC1",
+   "21": "EN_DCDC2",
+   "22": "EN_LDO1",
+   "23": "MODE",
+   "24": "AGND",
+   "25": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9125,
+    -1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "2",
+    -1.9125,
+    -0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "3",
+    -1.9125,
+    -0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "4",
+    -1.9125,
+    0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "5",
+    -1.9125,
+    0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "6",
+    -1.9125,
+    1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "7",
+    -1.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "8",
+    -0.75,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "9",
+    -0.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "10",
+    0.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "11",
+    0.75,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "12",
+    1.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "13",
+    1.9125,
+    1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "14",
+    1.9125,
+    0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "15",
+    1.9125,
+    0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "16",
+    1.9125,
+    -0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "17",
+    1.9125,
+    -0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "18",
+    1.9125,
+    -1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "19",
+    1.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "20",
+    0.75,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "21",
+    0.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 RGE0024H land pattern"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HC590A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "SN74HC590A?(?![0-9])",
+ "summary": "SN74HC590A: 8-bit binary counter with 3-state output register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc590a.pdf",
+   "revision": "SCLS039F - DECEMBER 1982 - REVISED SEPTEMBER 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "15f4b455093631e37ee51db58e61beabf78e93ce5063c3d4eaeec86d1f2d0a32"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, VI = VCC or 0, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "typ": 4.3,
+   "cond": "VOH, QA-QH, VCC = 4.5 V, IOH = -6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "output_low_V": {
+   "typ": 0.17,
+   "max": 0.26,
+   "cond": "VOL, QA-QH, VCC = 4.5 V, IOL = 6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 18.0,
+   "max": 31.0,
+   "cond": "tpd, RCLK to Q, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 250.0,
+   "cond": "Cpd, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 57.0,
+   "max": 73.0,
+   "cond": "junction to ambient, by package: D 73, DW 57, N 67",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

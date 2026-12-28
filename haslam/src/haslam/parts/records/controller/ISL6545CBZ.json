@@ -1,0 +1,256 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6545CBZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6545CBZ: 1 to 12 V input (up to 20 V with restrictions), 5 or 12 V bias supply, synchronous buck controller for external N-channel MOSFETs, 300 kHz, voltage-mode control with external compensation, current limit by the on-resistance of the lower MOSFET, soft start built in, SOIC-8.",
+ "family": "ISL6545 (300 kHz), ISL6545A (600 kHz)",
+ "variants": [
+  {
+   "mpn": "ISL6545CBZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6545-isl6545a-datasheet",
+   "revision": "Rev 7.00",
+   "retrieved": "2026-12-25",
+   "sha256": "856bab3a5c7c17cbb7e68e2e5b3e936cd3b58bd25f655267cab3747908fe3c40",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    2,
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    3,
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    4,
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    5,
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    6,
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    7,
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    8,
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "loc": "p. 17: body at mid tolerance, greatest height; \"Typical Recommended Land Pattern\": pads 2.20 x 0.60, rows 5.20 apart, 1.27 pitch. Pins from p. 5",
+  "pins": {
+   "1": "BOOT",
+   "2": "UGATE",
+   "3": "GND",
+   "4": "LGATE/OCSET",
+   "5": "VCC",
+   "6": "FB",
+   "7": "COMP/SD",
+   "8": "PHASE"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 15.0,
+   "cond": "VCC, the bias supply",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 95.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 12.0,
+   "cond": "power input, bias supply 5 or 12 V",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "min": 4000.0,
+   "typ": 5200.0,
+   "max": 7000.0,
+   "cond": "VCC 12 V, disabled",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.3,
+   "typ": 0.35,
+   "max": 0.4,
+   "cond": "VCC 12 V, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "VCC 12 V, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ramp_V": {
+   "typ": 1.5,
+   "cond": "VCC 12 V, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "within 1 % from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gain_dB": {
+   "typ": 96.0,
+   "cond": "VCC 12 V, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gbw_MHz": {
+   "typ": 20.0,
+   "cond": "VCC 12 V, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pullup_ohm": {
+   "typ": 3.0,
+   "cond": "UGATE, VCC 14.5 V, 2.4 at LGATE",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 2.7,
+   "cond": "UGATE, VCC 14.5 V, 2.0 at LGATE",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 6.8,
+   "cond": "VCC 12 V, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 300 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "270 to 330 kHz; ISL6545A: 600 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), figures chosen for the check",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 2 kohm, R2 1 kohm: 1.8 V (2 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  },
+  "current_limit_setting": {
+   "expr": "I_PEAK = 2*21.5 uA*R_OCSET/r_DS(on), R_OCSET from LGATE/OCSET to ground, r_DS(on) of the lower MOSFET",
+   "src": "ds",
+   "loc": "p. 8 eq. 1, p. 5",
+   "check": "computed: 5 kohm, 10 mohm: 21.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Set by a resistor at LGATE/OCSET and the on-resistance of the lower MOSFET; see equations.current_limit_setting."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "PHASE is rated against BOOT, up to V_BOOT + 0.3 V, BOOT up to 36 V (p. 4)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,439 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24640RVAR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24640RVAR: 5-28 V input step-down charge controller for supercapacitors, constant current then constant voltage down to zero volts, 2.1 V feedback, 600 kHz, external N-channel transistors, charge current by a sense resistor and a control voltage, VQFN-16 (RVA).",
+ "family": "BQ24640",
+ "variants": [
+  {
+   "mpn": "BQ24640RVAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24640.pdf",
+   "revision": "SLUSA44A - MARCH 2010 - REVISED JULY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8a7165f1213b52b7098f435010edc7bcbccebbd0e47caa482337f3a055b9b8c6"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 5.0,
+   "max": 28.0,
+   "cond": "VCC operating range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 33.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 33.0,
+   "cond": "PH",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vin_ovp_V": {
+   "min": 31.0,
+   "typ": 32.0,
+   "max": 33.0,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "typ": 2.1,
+   "cond": "VFB regulation; accuracy 0.5 % at TJ 0 to 85 C, 0.7 % at -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "charge_sense_mV": {
+   "max": 100.0,
+   "cond": "SRP to SRN; accuracy 3 % at 40 mV",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "icharge_max_A": {
+   "max": 10.0,
+   "cond": "full-scale 100 mV over a 10 mohm sense resistor",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "kiset_A_V": {
+   "typ": 5.0,
+   "cond": "charge current per volt at ISET, sense resistor 10 mohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iset_max_V": {
+   "max": 2.0,
+   "cond": "ISET range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.65,
+   "typ": 3.85,
+   "max": 4.0,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "charge_enable_vcc_V": {
+   "typ": 4.35,
+   "max": 4.5,
+   "cond": "VCC rising, resume charge",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "into VCC, CE low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "battery_leakage_uA": {
+   "max": 15.0,
+   "cond": "out of the output, VCC below it (sleep)",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 510.0,
+   "typ": 600.0,
+   "max": 690.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ramp_vin_ratio": {
+   "typ": 0.07,
+   "cond": "PWM ramp height over VCC, printed as 7 %",
+   "src": "ds",
+   "loc": "p. 7 text",
+   "method": "text"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 3.3,
+   "max": 6.0,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 4.1,
+   "max": 7.0,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 1.4,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "dead_time_ns": {
+   "typ": 30.0,
+   "cond": "no load at the drivers",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "regn_V": {
+   "min": 5.7,
+   "typ": 6.0,
+   "max": 6.3,
+   "cond": "VCC above 10 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 81.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.77,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 600 kHz typ (510 to 690 kHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 7 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHARGE = V_ISET/(20*R_SR), V_ISET 0 to 2 V",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "V_ISET 2 V, R_SR 10 mohm: 10 A, as printed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.1 V*(1 + R2/R1), R2 from VFB to the output, R1 from VFB to ground",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "R1 100 kohm, R2 300 kohm: 8.4 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vreg_V",
+   "reason": "set by the divider at VFB; the sheet prints no range, see reference_V and the equation"
+  },
+  {
+   "key": "prog_gain_V",
+   "reason": "the current follows a control voltage and the sense resistor, see kiset_A_V and the equation"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "a supercapacitor charger: no precharge phase"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "a supercapacitor charger: no precharge phase"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "a supercapacitor charger: no termination, it holds the voltage"
+  },
+  {
+   "key": "recharge_drop_V",
+   "reason": "a supercapacitor charger: it does not stop, so there is no recharge threshold"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger with external transistors"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RVA)",
+  "body_mm": [
+   3.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "CE",
+   "3": "STAT",
+   "4": "TS",
+   "5": "PG",
+   "6": "VREF",
+   "7": "ISET",
+   "8": "VFB",
+   "9": "SRN",
+   "10": "SRP",
+   "11": "GND",
+   "12": "REGN",
+   "13": "LODRV",
+   "14": "PH",
+   "15": "HIDRV",
+   "16": "BTST",
+   "17": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 30 land pattern RVA",
+  "lands_mm": [
+   [
+    "1",
+    -1.75,
+    -0.75,
+    0.8,
+    0.28
+   ],
+   [
+    "2",
+    -1.75,
+    -0.25,
+    0.8,
+    0.28
+   ],
+   [
+    "3",
+    -1.75,
+    0.25,
+    0.8,
+    0.28
+   ],
+   [
+    "4",
+    -1.75,
+    0.75,
+    0.8,
+    0.28
+   ],
+   [
+    "5",
+    -0.75,
+    1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "6",
+    -0.25,
+    1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "7",
+    0.25,
+    1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "8",
+    0.75,
+    1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "9",
+    1.75,
+    0.75,
+    0.8,
+    0.28
+   ],
+   [
+    "10",
+    1.75,
+    0.25,
+    0.8,
+    0.28
+   ],
+   [
+    "11",
+    1.75,
+    -0.25,
+    0.8,
+    0.28
+   ],
+   [
+    "12",
+    1.75,
+    -0.75,
+    0.8,
+    0.28
+   ],
+   [
+    "13",
+    0.75,
+    -1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "14",
+    0.25,
+    -1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "15",
+    -0.25,
+    -1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "16",
+    -0.75,
+    -1.75,
+    0.28,
+    0.8
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.14,
+    2.14
+   ]
+  ]
+ }
+}

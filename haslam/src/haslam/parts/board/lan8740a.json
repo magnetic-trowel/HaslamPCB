@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LAN8740A",
+ "manufacturer": "Microchip (SMSC)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "LAN874[01]A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bd12ffcd781e4420a5a3de5d6486bc72.pdf?productCode=C150782",
+   "revision": "Revision 1.1, 05-10-13",
+   "retrieved": "2026-12-25",
+   "sha256": "613ad3008fe9332effeaaef3b54647676e42fb7dc5ac43d8f6ddef223a5e26ad"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.097,
+   "cond": "device current with magnetics, 100BASE-TX with traffic, regulator enabled: typ 97 mA",
+   "src": "ds",
+   "loc": "p. 126, table 5.3"
+  },
+  "supply_min_A": {
+   "typ": 0.048,
+   "cond": "device current with magnetics, 100BASE-TX idle, energy-efficient Ethernet: typ 48 mA",
+   "src": "ds",
+   "loc": "p. 126, table 5.3"
+  },
+  "supply_max_A": {
+   "typ": 0.129,
+   "cond": "device current with magnetics, 10BASE-T with traffic: typ 129 mA",
+   "src": "ds",
+   "loc": "p. 126, table 5.3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "From 3.3 V with the internal regulator, typical, the transformer current from the same rail included: 100BASE-TX with traffic 97 mA, 10BASE-T with traffic 129 mA, idle with energy-efficient Ethernet 48 mA; energy-detect power-down 7.1 mA. The chip alone takes 55 and 25 mA.",
+   "used": "with the transformer: 100BASE-TX as nominal, 10BASE-T as the high end, idle with energy-efficient Ethernet as the low end."
+  }
+ ]
+}

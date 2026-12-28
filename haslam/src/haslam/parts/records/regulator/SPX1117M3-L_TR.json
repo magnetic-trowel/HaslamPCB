@@ -1,0 +1,374 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SPX1117M3-L/TR",
+ "manufacturer": "MaxLinear (Exar)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "SPX1117M3-L: 800 mA bipolar low-dropout regulator, 1.1 V dropout, adjustable output, up to 20 V input, SOT-223.",
+ "family": "SPX1117",
+ "variants": [
+  {
+   "mpn": "SPX1117M3-L/TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "SPX1117M3-L-1-8/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SPX1117M3-L-2-5/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SPX1117M3-L-3-3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SPX1117M3-L-5-0/TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ab9d734d2c6e40cf879ca6bab80c0164.pdf?productCode=C67402",
+   "revision": "Rev. 2.1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "d1c809a37deea7ec917851022f5f1912bde7ed5755e7bef18fa89d3ec659eaec",
+   "note": "copy of the maker's sheet kept by LCSC under C67402"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "range over which the output voltage is specified",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "VIN - VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "tantalum or ceramic; 10 uF for aluminium",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 500.0,
+   "cond": "recommended value",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "vin_minus_vout_V": {
+   "max": 18.8,
+   "cond": "absolute maximum input to output voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "max": 15.0,
+   "cond": "adjustment range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.27,
+   "cond": "5 to 800 mA, VIN - VOUT 1.4 to 10 V, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 50.0,
+   "max": 120.0,
+   "cond": "over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "max": 1300.0,
+   "cond": "VOUT 1 % low, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 75.0,
+   "cond": "VIN - VOUT 2 V, 1 Vpp",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1000.0
+    ],
+    [
+     0.5,
+     1050.0
+    ],
+    [
+     0.8,
+     1100.0
+    ]
+   ],
+   "cond": "VOUT 1 % low, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table",
+   "same_as": "SPX1117M3-L-1-8/TR"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1200.0
+    ],
+    [
+     0.5,
+     1250.0
+    ],
+    [
+     0.8,
+     1300.0
+    ]
+   ],
+   "cond": "VOUT 1 % low, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table",
+   "same_as": "SPX1117M3-L-1-8/TR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     70.0
+    ],
+    [
+     14.45,
+     72.4
+    ],
+    [
+     19.95,
+     74.5
+    ],
+    [
+     36.31,
+     78.4
+    ],
+    [
+     63.1,
+     82.0
+    ],
+    [
+     100.0,
+     85.0
+    ],
+    [
+     158.5,
+     82.0
+    ],
+    [
+     239.9,
+     79.3
+    ],
+    [
+     331.1,
+     77.2
+    ],
+    [
+     457.1,
+     75.1
+    ],
+    [
+     794.3,
+     71.5
+    ],
+    [
+     1148.0,
+     69.28
+    ],
+    [
+     1738.0,
+     67.12
+    ],
+    [
+     2399.0,
+     65.44
+    ],
+    [
+     4365.0,
+     62.32
+    ],
+    [
+     6918.0,
+     59.92
+    ],
+    [
+     10000.0,
+     58.0
+    ],
+    [
+     19680.0,
+     55.65
+    ],
+    [
+     32340.0,
+     53.92
+    ],
+    [
+     50800.0,
+     52.35
+    ],
+    [
+     100000.0,
+     50.0
+    ],
+    [
+     113100.0,
+     46.1
+    ],
+    [
+     126500.0,
+     42.55
+    ],
+    [
+     151200.0,
+     36.87
+    ],
+    [
+     176900.0,
+     31.9
+    ],
+    [
+     200000.0,
+     28.0
+    ],
+    [
+     244900.0,
+     31.5
+    ],
+    [
+     300000.0,
+     35.0
+    ],
+    [
+     500000.0,
+     35.0
+    ]
+   ],
+   "cond": "VIN 3.3 V, VOUT 1.8 V (adjustable), 200 mA",
+   "src": "ds",
+   "loc": "p. 7 Fig. 20 ripple rejection",
+   "method": "digitized",
+   "uncertainty": "the marked points, read by eye, about 1 dB"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(R1 + R2)/R1 + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 50 uA typ",
+   "loc": "p. 7",
+   "check": "R1 240 ohm, R2 390 ohm: 1.25*2.625 + 0.0195 = 3.30 V (computed)"
+  }
+ },
+ "notes": [
+  "The junction-to-ambient resistance is 46 to 85 K/W by copper area (p. 8 Table 1, a picture)."
+ ],
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "ADJ",
+   "2": "VOUT",
+   "3": "VIN",
+   "TAB": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 9",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.7
+  ]
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the sheet specifies the input-to-output difference; see dropout_mV and vin_minus_vout_V"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "3 mV typ and 7 mV max up to 12 V (p. 2): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "6 mV typ and 12 mV max from 5 to 800 mA (p. 2): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "46 to 85 K/W by copper area, in a table that is a picture (p. 8)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

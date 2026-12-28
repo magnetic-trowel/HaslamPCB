@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25Q128JV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25Q128JV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d009d960f1daec6149edaa35b7dae856.pdf",
+   "revision": "W25Q128JV Revision J, 25 April 2024 (LCSC-hosted copy of the Winbond document)",
+   "retrieved": "2026-12-24",
+   "sha256": "867d8910a15dec02d84642074affe6cd66cd969582ae71117d7cc24b0f51899d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "VCC 3.0 to 3.6 V at 133 MHz (fR 50 MHz command), 2.7 to 3.0 V at 104 MHz",
+   "src": "ds",
+   "loc": "p. 61, 9.2 Operating Ranges"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ICC3 current read data / dual / quad, 80 MHz, C = 0.1 VCC / 0.9 VCC, DO open, VCC = 3.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 63, 9.4 DC Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC4 to ICC7 write status register, page program, sector/block erase, chip erase (max 25 mA, typ 20 mA); read at 104 MHz max 20 mA",
+   "src": "ds",
+   "loc": "p. 63, 9.4 DC Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the operation and the clock: read 8 / 10 / 12 mA typ at 50 / 80 / 104 MHz (max 15 / 18 / 20 mA), program and erase 20 mA typ (25 mA max); standby /CS = VCC 10 uA typ (60 uA max); deep power-down 1 uA typ (20 uA max).",
+   "used": "read at 80 MHz as the typical value, the program and erase maximum as the upper one; the standby value is not used."
+  }
+ ]
+}

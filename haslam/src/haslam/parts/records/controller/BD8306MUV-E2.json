@@ -1,0 +1,254 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD8306MUV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD8306MUV-E2: 1.8 to 5.5 V input, synchronous buck-boost with four switches, 1.8 to 5.2 V output, 120/100 mohm, 1 MHz set by a resistor, voltage-mode control with external compensation, output discharge, VQFN016V3030.",
+ "family": "BD8306MUV",
+ "variants": [
+  {
+   "mpn": "BD8306MUV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd8306muv-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "4385801f54e0f0b47b61c69ab204a600094a504d4c2c734ed0c68cccef4d7d8d",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN016V3030, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "loc": "p. 24: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "FB",
+   "2": "INV",
+   "3": "GND",
+   "4": "VOUT",
+   "5": "VOUT",
+   "6": "LX2",
+   "7": "LX2",
+   "8": "PGND",
+   "9": "PGND",
+   "10": "LX1",
+   "11": "LX1",
+   "12": "PVCC",
+   "13": "PVCC",
+   "14": "VCC",
+   "15": "STB",
+   "16": "RT",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 7.0,
+   "cond": "LX1 and LX2",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.2,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.05,
+   "typ": 0.1,
+   "max": 0.15,
+   "cond": "Ta 25 C, VCC 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "RT 39 kohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "Ta 25 C, VCC 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 0.6,
+   "typ": 1.0,
+   "max": 1.4,
+   "cond": "RT 39 kohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 77.0,
+   "typ": 85.0,
+   "max": 93.0,
+   "cond": "LX2 lower switch (boost)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "max": 200.0,
+   "cond": "each P-channel switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "each N-channel switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_discharge_ohm": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "STB off",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 3.0,
+   "cond": "LX1, PVCC 3 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "switch_leakage_uA": {
+   "min": -1.0,
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "Ta 25 C, VCC 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "Ta 25 C, VCC 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VCC 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "each of the pins VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 750.0,
+   "cond": "VCC pin, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "at 3.3 V output, 2.8 to 5.5 V input",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_osc = 39/RT*1000 kHz, RT in kohm",
+   "src": "ds",
+   "loc": "p. 17 eq. 5",
+   "check": "39 kohm: 900 to 1100 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 18",
+   "check": "computed: R1 56 kohm, R2 10 kohm: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives only the power dissipation, 0.62 W, 4.96 mW/C less above 25 C (p. 4)."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing on p. 24 shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

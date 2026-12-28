@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LD7535AGL",
+ "manufacturer": "Leadtrend Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LD7535AGL: offline flyback PWM controller for an external MOSFET, peak current mode, 50 to 130 kHz by a resistor, green mode, over-load protection, 21 V over-voltage protection, SOT-26.",
+ "family": "LD7535, LD7535A",
+ "variants": [
+  {
+   "mpn": "LD7535GL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD7535AGL",
+   "note": "this record"
+  },
+  {
+   "mpn": "LD7535ABL",
+   "note": "lead-free version"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4d1d623185f3480a8e20a52705b4bcad.pdf?productCode=C114262",
+   "revision": "01c",
+   "retrieved": "2026-12-25",
+   "sha256": "c6cca6fb87016e6c851fe5f7312c53ca1601471426ba889a7ffa655ec581ba2f",
+   "note": "copy of the maker's sheet kept by LCSC under C114262"
+  }
+ ],
+ "package": {
+  "name": "SOT-26",
+  "body_mm": [
+   3.099,
+   1.803,
+   1.45
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "COMP",
+   "3": "RT",
+   "4": "CS",
+   "5": "VCC",
+   "6": "OUT"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 17"
+ },
+ "params": {
+  "vin_V": {
+   "min": 11.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 60.0,
+   "typ": 65.0,
+   "max": 70.0,
+   "cond": "RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "COMP 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "SOT-26",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 130.0,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 8.0,
+   "max": 20.0,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 15.0,
+   "typ": 16.0,
+   "max": 17.0,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 800.0,
+   "typ": 850.0,
+   "max": 900.0,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 350.0,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_green_kHz": {
+   "typ": 20.0,
+   "cond": "green mode",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "max": 200.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 100.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "typ": 60.0,
+   "cond": "overload",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 19.5,
+   "typ": 21.0,
+   "max": 22.5,
+   "cond": "VCC 15 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65*100/RT, RT in kohm from RT to ground, f in kHz",
+   "src": "ds",
+   "loc": "p. 10",
+   "method": "text",
+   "check": "computed: 100 kohm: 65 kHz, the table row",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_PEAK = 0.85 V/R_CS, R_CS from the source of the external MOSFET to ground",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "computed: 1 ohm: 0.85 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.85 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9518A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9518A?(?![0-9])",
+ "summary": "PCA9518A: expandable 5-channel I2C hub.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9518A.pdf",
+   "revision": "Rev. 03 - 3 December 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "9b014be7fb6b873ce41e48a8f671ee05237a85463d6631df5df5dcfe1ed8b13f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage; a second table covers 2.3 to 2.7 V",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "ICCL, both channels LOW",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.011,
+   "cond": "ICCL, both channels LOW",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0075,
+   "max": 0.01,
+   "cond": "ICCH, both channels HIGH",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  }
+ }
+}

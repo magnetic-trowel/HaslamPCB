@@ -1,0 +1,345 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3150MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3150MHX: 6-42 V input synchronous step-down controller for external N-channel transistors, constant on-time set by a resistor with emulated ripple, to 1 MHz, 0.6 V reference, low-side on-resistance current limit, HTSSOP-14 with pad (PWP0014A).",
+ "family": "LM3150",
+ "variants": [
+  {
+   "mpn": "LM3150MHX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3150.pdf",
+   "revision": "SNVS561G - SEPTEMBER 2008 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "10c25cff8a998132c1a108e9877ad5d6a2ddbb3e0fb94e1556fc03e3ea98cdbc"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 42.0,
+   "cond": "recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 47.0,
+   "cond": "VIN, RON",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 28.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 24.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 3500.0,
+   "max": 5000.0,
+   "cond": "FB 1 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 32.0,
+   "max": 55.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.75,
+   "typ": 5.1,
+   "max": 5.4,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 5.9,
+   "typ": 7.7,
+   "max": 9.5,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 75.0,
+   "typ": 85.0,
+   "max": 95.0,
+   "cond": "ILIM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 370.0,
+   "max": 525.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_ON = (V_OUT*V_IN - V_OUT)/(V_IN*K*f_S) + R_OND, R_OND = -(V_IN - 1)*(16.5*V_IN + 100) - 1000 (ohm, V, Hz), K = 100 pC, from VIN to RON. For V_IN far above 1 V the sheet also gives R_ON = V_OUT/(K*f_S) for an ideal system (p. 9 eq. 1 and 2), t_ON = K*R_ON/V_IN",
+   "src": "ds",
+   "loc": "p. 16 eq. 26 and 27",
+   "set_by": "resistor",
+   "check": "V_IN 12 V, V_OUT 3.3 V, 500 kHz: R_OND -4.3 kohm, R_ON 56.2 kohm (p. 16 eq. 29 and 31)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 5",
+   "check": "V_OUT 3.3 V with R_FB1 4.99 kohm: R_FB2 = 22.46 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_LIM = I_CL*R_DS(on)max/85 uA, I_CL the output current limit less half the ripple; R_LIM from ILIM to SW",
+   "src": "ds",
+   "loc": "p. 11 eq. 6 and 7",
+   "check": "12 A, 12 mohm: 1.69 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/7.7 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 12 eq. 11",
+   "check": "10 nF: 0.779 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 1 MHz"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "VIN",
+   "3": "EN",
+   "4": "FB",
+   "5": "SGND",
+   "6": "SS",
+   "7": "RON",
+   "8": "ILIM",
+   "9": "SGND",
+   "10": "SW",
+   "11": "HG",
+   "12": "BST",
+   "13": "LG",
+   "14": "PGND",
+   "15": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 PWP0014A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "clock_setting: for 3.3 V, 500 kHz equations 1 and 2 give 66 kohm (p. 9), the design procedure 56.2 kohm (p. 16, eq. 26 to 31); they disagree by 17 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

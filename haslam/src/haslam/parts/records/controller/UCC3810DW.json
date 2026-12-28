@@ -1,0 +1,413 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC3810DW",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC3810DW: two synchronised current-mode PWM controllers on one oscillator, alternating outputs of up to 50 % duty cycle for two external MOSFETs, 1 A gate drivers, blanking and soft start inside, second channel with enable, 0 to 70 C, SOIC-16 wide (DW0016A).",
+ "family": "UCC2810, UCC3810",
+ "variants": [
+  {
+   "mpn": "UCC2810DW",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC3810DW",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc2810.pdf",
+   "revision": "SLUS162D - FEBRUARY 1999 - REVISED FEBRUARY 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "b7a04f61c8240c01e9a3653ed4c39cc0080c20ac5f5f28534ca9dbed36dc1d56"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (DW0016A)",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.65,
+    -4.445,
+    2,
+    0.6
+   ],
+   [
+    "2",
+    -4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "3",
+    -4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "4",
+    -4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "5",
+    -4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "6",
+    -4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "7",
+    -4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "8",
+    -4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "9",
+    4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "10",
+    4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "11",
+    4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "12",
+    4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "13",
+    4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "14",
+    4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "15",
+    4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "16",
+    4.65,
+    -4.445,
+    2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "SYNC",
+   "2": "CT",
+   "3": "RT",
+   "4": "FB1",
+   "5": "COMP1",
+   "6": "CS1",
+   "7": "OUT1",
+   "8": "GND",
+   "9": "PWRGND",
+   "10": "OUT2",
+   "11": "CS2",
+   "12": "COMP2",
+   "13": "FB2",
+   "14": "ENABLE2",
+   "15": "REF",
+   "16": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 17 DW0016A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.56,
+   "cond": "FB, COMP 2.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 130.0,
+   "cond": "CS 1.2 V, COMP 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "outputs off, FB 2.75 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 11.0,
+   "cond": "low-impedance source",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "5 % duty cycle",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "reference_output_V": {
+   "min": 4.925,
+   "typ": 5.0,
+   "max": 5.075,
+   "cond": "REF pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 190.0,
+   "typ": 220.0,
+   "max": 250.0,
+   "cond": "150 kohm, 120 pF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "oscillator_30k_kHz": {
+   "min": 860.0,
+   "typ": 980.0,
+   "max": 1100.0,
+   "cond": "30 kohm, 120 pF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "max": 5.0,
+   "cond": "COMP rising from 0.5 V to REF - 1.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 1.2,
+   "typ": 1.55,
+   "max": 1.8,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "COMP 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 75.0,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 55.0,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1350.0,
+   "typ": 1550.0,
+   "max": 1850.0,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 45.0,
+   "typ": 49.0,
+   "max": 50.0,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 20.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.6,
+   "typ": 11.3,
+   "max": 13.2,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.1,
+   "typ": 8.3,
+   "max": 9.5,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.7,
+   "typ": 3.0,
+   "max": 4.7,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en2_threshold_V": {
+   "min": 0.8,
+   "typ": 1.53,
+   "max": 2.0,
+   "cond": "pin ENABLE2",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 150.0,
+   "max": 250.0,
+   "cond": "VCC 10 V, 150 kohm, 120 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.2,
+   "max": 5.1,
+   "cond": "outputs on, FB 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 11.0,
+   "typ": 12.9,
+   "max": 14.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 4/(R_T*C_T), each output switches at half of it",
+   "src": "ds",
+   "loc": "p. 3 note 3",
+   "method": "text",
+   "check": "computed: 150 kohm, 120 pF: 222 kHz, the table names 220 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 3 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 38 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start and stop thresholds and an internal zener voltage."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names operation to 1 MHz and no lower end."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCF85053A",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "PCF85053A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCF85053A.pdf",
+   "revision": "Rev. 1.2, 7 November 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "dba53e77e13fc42c1d67025d11b70f9a440d68fbaa118ba6d83e76e1f1155123"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2e-06,
+   "max": 5e-06,
+   "cond": "IDD, CLKOUT disabled, interface inactive, 25 C: typ 2 uA",
+   "src": "ds",
+   "loc": "p. 31, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "IDD, all features active, VDD = 3.3 V, 25 C: max 1 mA",
+   "src": "ds",
+   "loc": "p. 31, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Interface idle 2 uA typ, 5 uA max at 25 C; interface active at 400 kHz 12 uA typ, with all features active 1 mA.",
+   "used": "interface idle at 25 C as nominal, all features active as the high end."
+  }
+ ]
+}

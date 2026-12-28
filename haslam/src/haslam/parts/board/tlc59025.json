@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC59025",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "TLC59025",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc59025.pdf",
+   "revision": "SLVS934C, June 2009, revised February 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "c81302a1bd3c7ae01d065a9fdef2ec0b8acbd5f393ad6a9f3fa79c06fd4cd2bf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.009,
+   "max": 0.012,
+   "cond": "IDD, Rext = 1440 ohm, 3 V table: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.016,
+   "cond": "IDD, Rext = 720 ohm, 5.5 V table: max 16 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V by the current-setting resistor 9 mA typ, 12 mA max for 13 mA per output (1440 ohm), 11 mA typ for 26 mA; at 5.5 V up to 14 mA typ, 16 mA max (720 ohm). The LED current is a load of its own, not in it.",
+   "used": "3 V at 13 mA per output as nominal, 5.5 V at 26 mA as the high end."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NS4150B",
+ "manufacturer": "Nsiway",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NS4150",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/75c9de26d1ce6a24e56ace3c6df586e7.pdf",
+   "revision": "Mar.2021 V1.1 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "8f26ce641fd0ead96cc949a23e7ebc8d3d51d066ed7de7f958ac6327a9fbb7c5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, 7"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "quiescent, 3.6 V, no signal, no load (typical only)",
+   "src": "ds",
+   "loc": "p. 3, 7"
+  },
+  "supply_max_A": {
+   "typ": 0.6364,
+   "cond": "2.8 W into 4 ohm (5 V) / (efficiency 88 % x 5 V)",
+   "src": "ds",
+   "loc": "p. 1, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The first page says 4 mA without signal, the table 3 mA.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

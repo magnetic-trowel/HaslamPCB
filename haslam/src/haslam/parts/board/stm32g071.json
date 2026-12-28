@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32G071x8/xB",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32G071",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/84935701d33b161d7905a9a630bec350.pdf",
+   "revision": "DS12232 Rev 3, March 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "96d7e9ca1500e794c5f73903b76cbf289003279483afb317c04c7db4e81019cb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0063,
+   "cond": "Run mode from Flash, 64 MHz, all peripherals disabled: typ 6.3 mA",
+   "src": "ds",
+   "loc": "p. 59, Table 25"
+  },
+  "supply_min_A": {
+   "typ": 0.0018,
+   "cond": "Sleep mode, 64 MHz, all peripherals disabled: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 61, Table 27"
+  },
+  "supply_max_A": {
+   "max": 0.0077,
+   "cond": "Run mode from Flash, 64 MHz, all peripherals disabled, 130 C: max 7.7 mA",
+   "src": "ds",
+   "loc": "p. 59, Table 25"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. I/O pin load current and the analogue blocks are not included. A board that runs the core slower draws less; the clock is not known from the board text. The sheet prints the current with the peripherals disabled only; enabled ones add to it (their table gives uA/MHz each).",
+   "used": "Low end, nominal and maximum as named in the conditions, all at the highest clock."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT25SL128A",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT25[SQ]L128A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0905455eb71b58ec75f1ec28e4d4414e.pdf?productCode=C2061924",
+   "revision": "2/2019",
+   "retrieved": "2026-12-25",
+   "sha256": "5c053300e8578e94b7141baa97ade46aa8889b8ca0f29508515bace9458b5437"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.027,
+   "cond": "ICC3, dual or quad read, 133 MHz: max 27 mA",
+   "src": "ds",
+   "loc": "p. 66, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed for the fast clocks: dual or quad read 27 mA at 133 MHz, 20 mA at 104 MHz, 15 mA at 50 MHz; program and erase 15 mA typ, 25 mA max; standby 10 uA typ.",
+   "used": "the quad read as nominal and maximum."
+  }
+ ]
+}

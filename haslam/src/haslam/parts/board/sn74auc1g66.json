@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AUC1G66",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AUC1G66(?![0-9])",
+ "summary": "SN74AUC1G66: single analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74auc1g66.pdf",
+   "revision": "SCES386L - MARCH 2002 - REVISED JULY 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "82f6058c49bcaebbd1292149228140922d724cb442a9cda2de56f987efc49e4f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.8,
+   "max": 2.7,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 3.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "Cpd, f = 10 MHz, VCC = 1.8 V",
+   "src": "ds",
+   "loc": "p. 5, operating characteristics"
+  },
+  "propagation_delay_ns": {
+   "max": 0.3,
+   "cond": "tpd, A or B to B or A, VCC = 1.8 V, CL = 30 pF",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 0.8 to 2.7 V",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

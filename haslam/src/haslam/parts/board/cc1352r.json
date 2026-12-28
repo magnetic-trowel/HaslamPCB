@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1352R",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC1352R(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1352r.pdf",
+   "revision": "SWRS196I, January 2018, revised February 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "d477d5873939ff66ad61baa58af71a8985305b1684be8b085348633d7cf98b93"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0058,
+   "cond": "radio receive current: typ 5.8 mA",
+   "src": "ds",
+   "loc": "p. 14, power consumption, radio modes"
+  },
+  "supply_min_A": {
+   "typ": 0.00059,
+   "cond": "idle, supply systems and RAM powered: typ 590 uA",
+   "src": "ds",
+   "loc": "p. 13, power consumption, power modes"
+  },
+  "supply_max_A": {
+   "typ": 0.0249,
+   "cond": "radio transmit current, 868 MHz, 14 dBm: typ 24.9 mA",
+   "src": "ds",
+   "loc": "p. 14, power consumption, radio modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V: receiving 5.8 mA at 868 MHz, 6.9 mA at 2.4 GHz, sending at 868 MHz 14.3 mA at 10 dBm, 24.9 mA at 14 dBm, at 2.4 GHz up to 9.6 mA, processor at 48 MHz 2.89 mA, idle 590 uA, standing by 0.85 uA. No maximum is printed.",
+   "used": "receiving as nominal, idle as the low end, the highest output power as the high end."
+  }
+ ]
+}

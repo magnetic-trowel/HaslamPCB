@@ -1,0 +1,334 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BUK9Y25-80E,115",
+ "manufacturer": "Nexperia",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "80 V N-channel MOSFET in LFPAK56; 20.5 / 25 mohm typ/max at VGS 10 V, Qg 17.1 nC at 5 V, VGS max 10 V, 37 A continuous.",
+ "family": "Nexperia BUK9Y series TrenchMOS MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6c2e6d86e0bc83706f06b9303b1d3335.pdf?productCode=C458189",
+   "revision": "8 May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "308dad5f8137e1970335dd4ead6da155f11240bcc9c2711cc7045317567a6ac7"
+  }
+ ],
+ "package": {
+  "name": "LFPAK56 (SOT669, Power-SO8, Nexperia)",
+  "body_mm": [
+   4.9,
+   3.95,
+   1.2
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "mb": "D (mounting base)"
+  },
+  "loc": "p. 10 outline SOT669: E 4.8-5.0, D 3.8-4.1, A 1.01-1.20 mm (middles), H 5.8-6.2 over leads and drain tab. The height in body_mm, 1.2 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 80.0,
+   "cond": "TJ 25 to 175 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "DC, TJ up to 175 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 37.0,
+   "cond": "continuous, TC 25 C, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_tc100_A": {
+   "max": 26.5,
+   "cond": "continuous, TC 100 C, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 150.0,
+   "cond": "pulsed, TC 25 C, up to 10 us",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 95.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "junction temperature, under \"Limiting values\"",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "is_A": {
+   "max": 37.0,
+   "cond": "continuous body diode current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 150.0,
+   "cond": "pulsed body diode current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.0454,
+   "cond": "single pulse, ID 37 A",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.58,
+   "cond": "junction to mounting base",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 80.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.4,
+   "typ": 1.7,
+   "max": 2.1,
+   "cond": "VDS = VGS, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VDS 80 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_175C_uA": {
+   "max": 500.0,
+   "cond": "VDS 80 V, VGS 0 V, TJ 175 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "igss_nA": {
+   "typ": 2.0,
+   "max": 100.0,
+   "cond": "VGS 10 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_5V_mohm": {
+   "typ": 22.2,
+   "max": 27.0,
+   "cond": "VGS 5 V, ID 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 20.5,
+   "max": 25.0,
+   "cond": "VGS 10 V, ID 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_5V_175C_mohm": {
+   "max": 67.8,
+   "cond": "VGS 5 V, ID 10 A, TJ 175 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 17.1,
+   "cond": "VDS 64 V, ID 10 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 5.2,
+   "cond": "VDS 64 V, ID 10 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 5.8,
+   "cond": "VDS 64 V, ID 10 A, VGS 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 2032.0,
+   "max": 2703.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 147.0,
+   "max": 176.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 75.0,
+   "max": 103.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 11.6,
+   "cond": "VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 17.2,
+   "cond": "VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 23.9,
+   "cond": "VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 15.3,
+   "cond": "VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.81,
+   "max": 1.2,
+   "cond": "IS 10 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 23.8,
+   "cond": "IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 25 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 27.0,
+   "cond": "IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 25 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vgs_max_transient_V": {
+   "min": -15.0,
+   "max": 15.0,
+   "cond": "pulsed, TJ up to 175 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -54.99,
+     0.6
+    ],
+    [
+     -10.06,
+     0.7764
+    ],
+    [
+     12.11,
+     0.9035
+    ],
+    [
+     24.63,
+     1.002
+    ],
+    [
+     75.8,
+     1.475
+    ],
+    [
+     174.8,
+     2.478
+    ]
+   ],
+   "cond": "the figure states no VGS or ID; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8, \"Fig. 12. Normalized drain-source on-state resistance factor as a function of junction temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No capacitance figure of the sheet could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No gate-charge figure of the sheet could be read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No RDS(on) against VGS figure of the sheet could be read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The sheet is for type BUK9Y25-80E; BUK9Y25-80E,115 is the ordering code.",
+  "Read from a distributor's copy of the sheet (8 May 2013); the maker may have issued a later one."
+ ]
+}

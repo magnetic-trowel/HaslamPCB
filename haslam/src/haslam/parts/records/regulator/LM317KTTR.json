@@ -95,9 +95,15 @@
    "src": "ds",
    "loc": "p. 7 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 43.6,
    "cond": "KTT, new chip, case top; 0.9 at the tab",
+   "src": "ds",
+   "loc": "p. 7 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.9,
+   "cond": "KTT, new chip, at the tab",
    "src": "ds",
    "loc": "p. 7 thermal data"
   },
@@ -201,7 +207,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "LM317_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "LM317DCYR"
   }
  },
  "equations": {

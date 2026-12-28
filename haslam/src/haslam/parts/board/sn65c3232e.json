@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65C3232E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN[67]5C3232E?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65c3232e.pdf",
+   "revision": "SLLS697B, December 2005, revised June 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "9c15c869ced1164c63de2465ae4955f196b2af44bfe160c96f667e73f31a0912"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "ICC, no load: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0082,
+   "cond": "computed: 1 mA max without load + 2 drivers x 5.4 V / 3 kohm x 2 (charge pump)",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without a load 0.3 mA typ, 1 mA max. Each driver into a 3 kohm receiver takes 1.8 mA at 5.4 V, twice from the supply because the charge pumps make both rails.",
+   "used": "no load as nominal, both drivers loaded as the high end."
+  }
+ ]
+}

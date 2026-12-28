@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA1692",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)OPA1692",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa1692.pdf",
+   "revision": "SBOS566C, June 2017, revised October 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "e717070ec4cb996da51d7f4c4d1df82a52af48fd45a929b84f9ac34e341c8915"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0013,
+   "cond": "quiescent current per amplifier 650 uA typ x 2, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0015,
+   "cond": "quiescent current per amplifier 750 uA max x 2, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HCT241",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HCT241(?![0-9])",
+ "summary": "CD74HCT241: octal buffer, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct241.pdf",
+   "revision": "SCHS167G - NOVEMBER 1998 - REVISED OCTOBER 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "ef9da4133acd5a75702d54d57f4e8a099ec58dc2d6d58c0e39d80dca258ca97a"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "CIN",
+   "src": "ds",
+   "loc": "p. 8, switching characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 38.0,
+   "cond": "Cpd, per gate, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 84.6,
+   "max": 131.8,
+   "cond": "junction to ambient, by package: DW 109.1, DB 122.7, N 84.6, NS 113.4, PW 131.8",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

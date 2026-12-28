@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14536B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14536B?(?![0-9U])",
+ "summary": "MC14536B: programmable timer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14536b-d.pdf",
+   "revision": "October, 2025 - Rev. 15",
+   "retrieved": "2026-12-25",
+   "sha256": "0af0fdfd2e6e9d080a88072b613571272605521b693059b941012ccfcbffa645"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "supply voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "max": 5.0,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "Cin, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 1800.0,
+   "max": 3600.0,
+   "cond": "tPHL, tPLH, Clock to Q1, 8-Bypass (Pin 6) High, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  }
+ },
+ "notes": [
+  "Supply current at VDD = 5 V with 50 pF on all outputs: 1.50 uA for each kHz of the input, plus IDD (page 3)."
+ ]
+}

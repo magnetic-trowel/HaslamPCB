@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DPS310",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DPS310(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3cb0ac996acf480faec184568b3907ae.pdf?productCode=C130156",
+   "revision": "2016-09-05",
+   "retrieved": "2026-12-25",
+   "sha256": "e3553d7d399f5c2aa232eff3cc381327d8a6b0b9ef3d4fc80d63dbc3f815077b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000345,
+   "cond": "Ipeak, during pressure measurement: typ 345 uA",
+   "src": "ds",
+   "loc": "p. 7, table 5"
+  },
+  "supply_min_A": {
+   "typ": 1.1e-05,
+   "cond": "I1Hz, one measurement a second, standard precision: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 7, table 5"
+  },
+  "supply_max_A": {
+   "typ": 0.000345,
+   "cond": "Ipeak, during pressure measurement: typ 345 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 7, table 5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "During a pressure measurement 345 uA, during a temperature measurement 280 uA; one measurement a second averages 2.1 uA in low, 11 uA in standard and 38 uA in high precision; standby 0.5 uA; all typical.",
+   "used": "the pressure measurement as nominal and maximum, one standard measurement a second as the low end."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F303x6/x8",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F303[KCR][68]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2896441c89414b20adc0fecf8946ce9d.pdf",
+   "revision": "DocID025083 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "dc1490452e89dccc03abe7b835ca427ca198d03a78754e34a5bf61c36a681e44"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0714,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals enabled: typ 71.4 mA",
+   "src": "ds",
+   "loc": "p. 53, Table 26"
+  },
+  "supply_min_A": {
+   "typ": 0.0271,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals disabled: typ 27.1 mA",
+   "src": "ds",
+   "loc": "p. 53, Table 26"
+  },
+  "supply_max_A": {
+   "max": 0.0791,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals enabled, 85 C: max 79.1 mA",
+   "src": "ds",
+   "loc": "p. 53, Table 26"
+  },
+  "clock_max_kHz": {
+   "max": 72000.0,
+   "cond": "core and bus clock fHCLK: max 72 MHz",
+   "src": "ds",
+   "loc": "p. 49, general operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The values are at VDD = 3.6 V. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ]
+}

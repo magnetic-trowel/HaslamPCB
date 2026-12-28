@@ -1,0 +1,364 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD43NP-2R2MC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % magnetically unshielded ferrite drum core power inductor (Sumida CD43), 4.5 × 4 × 3.5 mm (height max), DCR 71.2 mΩ max, rated 2.25 A (the lower of 10 % inductance drop and 40 °C rise); saturation and heating curves from the sheet.",
+ "family": "Sumida CD43, magnetically unshielded ferrite drum core power inductor (CD43 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CD43.pdf",
+   "revision": "Sumida CD43 type data sheet, revision date 2024-08-12",
+   "retrieved": "2026-12-25",
+   "sha256": "68c96bb84e12545371f5f55c3970d09ce4d1f33f557d7296095b2c012cb9e71b"
+  }
+ ],
+ "package": {
+  "name": "43 (4.5 x 4 mm, CD43)",
+  "body_mm": [
+   4.5,
+   4.0,
+   3.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.625,
+    0,
+    1.75,
+    4.5
+   ],
+   [
+    2,
+    1.625,
+    0,
+    1.75,
+    4.5
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 4.5 × 4 mm nominal, height 3.5 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 1.75 × 4.5 mm pads, 5 mm overall, 1.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD43NP-2R2MC, Inductance",
+   "cond": "7960 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD43NP-2R2MC, Inductance, tolerance",
+   "cond": "7960 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 7960,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD43NP-2R2MC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 71.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD43NP-2R2MC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 2.25,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CD43NP-2R2MC, Rated current (note 2)",
+   "cond": "DC current at which the inductance falls to 90 % of its initial value or the temperature rise is 40 °C, whichever is lower; Ta = 20 °C (note 2)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 0.165,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  },
+  "isat_10pct_figure_A": {
+   "typ": 4.88,
+   "src": "ds",
+   "loc": "p. 3, panel CD43NP-2R2MC, red curve, left axis",
+   "method": "digitized",
+   "cond": "where the plotted curve is 10 % below its own 0 A value, 20 °C; the drop of the sheet's current rating, which gives no saturation current of its own",
+   "note": "±0.048 A reading accuracy"
+  },
+  "irms_40K_figure_A": {
+   "typ": 2.8,
+   "src": "ds",
+   "loc": "p. 3, panel CD43NP-2R2MC, blue curve, right axis",
+   "method": "digitized",
+   "cond": "where the plotted temperature rise is 40 °C; the rise of the sheet's current rating, which gives no heating current of its own",
+   "note": "±0.048 A reading accuracy"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.984
+    ],
+    [
+     1.233,
+     1.984
+    ],
+    [
+     1.471,
+     1.97
+    ],
+    [
+     2.728,
+     1.97
+    ],
+    [
+     2.987,
+     1.956
+    ],
+    [
+     3.485,
+     1.956
+    ],
+    [
+     4.222,
+     1.913
+    ],
+    [
+     4.482,
+     1.885
+    ],
+    [
+     4.742,
+     1.83
+    ],
+    [
+     5.002,
+     1.746
+    ],
+    [
+     5.132,
+     1.69
+    ],
+    [
+     5.262,
+     1.648
+    ],
+    [
+     5.435,
+     1.522
+    ],
+    [
+     5.5,
+     1.452
+    ],
+    [
+     5.63,
+     1.284
+    ],
+    [
+     5.695,
+     1.173
+    ],
+    [
+     5.738,
+     1.061
+    ],
+    [
+     5.998,
+     0.6134
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CD43NP-2R2MC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.024 µH and ±0.048 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 5.998 A, 0.6134 µH (69.1% below its own 0 A value of 1.984 µH, which is -9.8% from nominal). 10 % below at 4.88 A. 20 % below at 5.34 A. 30 % below at 5.55 A."
+  },
+  "inductance_vs_current_105C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.998
+    ],
+    [
+     0.9731,
+     1.998
+    ],
+    [
+     2.467,
+     1.956
+    ],
+    [
+     2.728,
+     1.956
+    ],
+    [
+     3.248,
+     1.927
+    ],
+    [
+     3.811,
+     1.83
+    ],
+    [
+     3.919,
+     1.774
+    ],
+    [
+     3.984,
+     1.718
+    ],
+    [
+     4.048,
+     1.634
+    ],
+    [
+     4.179,
+     1.41
+    ],
+    [
+     4.222,
+     1.271
+    ],
+    [
+     4.287,
+     1.131
+    ],
+    [
+     4.351,
+     1.005
+    ],
+    [
+     4.417,
+     0.893
+    ],
+    [
+     4.482,
+     0.7951
+    ],
+    [
+     4.612,
+     0.6552
+    ],
+    [
+     5.002,
+     0.3761
+    ]
+   ],
+   "cond": "DC bias, 105 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CD43NP-2R2MC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.024 µH and ±0.048 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 5.002 A, 0.3761 µH (81.2% below its own 0 A value of 1.998 µH). 10 % below at 3.88 A. 20 % below at 4.07 A. 30 % below at 4.18 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.302,
+     0.526
+    ],
+    [
+     0.6701,
+     2.49
+    ],
+    [
+     1.016,
+     5.56
+    ],
+    [
+     1.363,
+     9.47
+    ],
+    [
+     1.709,
+     14.8
+    ],
+    [
+     2.078,
+     21.5
+    ],
+    [
+     2.424,
+     29.3
+    ],
+    [
+     2.771,
+     39.1
+    ],
+    [
+     3.117,
+     50.6
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel CD43NP-2R2MC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.048 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 3.117 A, 50.6 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 10 % drop at isat_10pct_figure_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 40 °C rise at irms_40K_figure_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

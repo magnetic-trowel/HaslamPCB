@@ -1,0 +1,263 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT8272GSP",
+ "manufacturer": "Richtek",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT8272GSP: 4.75 to 24 V input, 3 A non-synchronous (external Schottky) buck, 100 mohm switch, 1.2 MHz, current-mode control with external compensation, adjustable soft start, SOP-8 with exposed pad.",
+ "family": "RT8272",
+ "variants": [
+  {
+   "mpn": "RT8272GSP",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b31347d62e1840d79885ec5ce9dc0d4a.pdf?productCode=C16079",
+   "revision": "DS8272-02",
+   "retrieved": "2026-12-25",
+   "sha256": "75e97a3c989cd759dcba5e4cc62d62a0ae62ba4d6882acdbbe66af1b36a6857b",
+   "note": "copy of the maker's sheet kept by LCSC under C16079"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.753
+  ],
+  "loc": "p. 12: body at mid tolerance, greatest height, pad of option 1; pins from p. 1",
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "SW",
+   "4": "GND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "EN",
+   "8": "SS",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.0,
+   "cond": "4-layer board (JEDEC 51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.75,
+   "max": 24.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "reference_V": {
+   "min": 0.902,
+   "typ": 0.92,
+   "max": 0.938,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_aux_ohm": {
+   "typ": 10.0,
+   "cond": "small lower switch that recharges the bootstrap capacitor",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 10.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 4.1,
+   "cond": "80 % duty",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 4.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gm_uS": {
+   "min": 500.0,
+   "typ": 680.0,
+   "max": 900.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "typ": 1200.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_short_kHz": {
+   "typ": 440.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 80.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.2,
+   "max": 4.5,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.3,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 25.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "max": 1000.0,
+   "cond": "VEN 2 V, VFB 1 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "typ": 10.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 10.0,
+   "cond": "CSS 0.1 uF",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "vout_V": {
+   "min": 0.92,
+   "max": 15.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "Typical only; 440 kHz in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.92 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 8",
+   "check": "computed: R1 25.8 kohm, R2 10 kohm: 3.294 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

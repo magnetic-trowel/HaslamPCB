@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC5916",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "TLC591[67](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc5916.pdf",
+   "revision": "SLVS695D, June 2007, revised January 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "d94502c2a65619b32a9003f5314bfef64af027c5acf42fee8605a40853241993"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "max": 0.014,
+   "cond": "IDD, Rext = 720 ohm, 3 V table: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.024,
+   "cond": "IDD, Rext = 180 ohm, 5.5 V table: max 24 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V by the current-setting resistor 5 mA (pin open), 8 mA typ, 14 mA max for 26 mA per output (720 ohm), 11 mA typ for 52 mA; at 5.5 V up to 19 mA typ, 24 mA max (180 ohm). The state of the outputs changes little. The LED current is a load of its own, not in it.",
+   "used": "3 V at 26 mA per output as nominal, 5.5 V at the largest setting as the high end."
+  }
+ ]
+}

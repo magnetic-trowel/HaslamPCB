@@ -1,0 +1,137 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2124-RC",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1000 µH ±15 % toroid power inductor (Bourns 2100), 21.84 × 11.43 × 21.84 mm (height max), DCR 400 mΩ max, Irms at 30 °C rise 1.3 A; table values only.",
+ "family": "Bourns 2100 (former J. W. Miller), high current toroid inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/2100_series.pdf",
+   "revision": "Bourns 2100 series data sheet, REV. 07/09",
+   "retrieved": "2026-12-25",
+   "sha256": "eb556ffd6b076dc96effec678dc77e0980cef4da0047861e5d49a3b0eda24ba8"
+  }
+ ],
+ "package": {
+  "name": "toroid (21.8 x 11.4 mm, 2100)",
+  "body_mm": [
+   21.84,
+   11.43,
+   21.84
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing, vertical mount: toroid 0.86 in diameter max, 0.45 in thick max, two leads 0.5 in long; dimensions printed in inches, turned to mm here (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1000.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, L (µH)",
+   "cond": "1 kHz; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 400.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "irms_A": {
+   "max": 1.3,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, Idc",
+   "cond": "DC current for a temperature rise of 30 °C, ambient temperature not stated; test board not stated"
+  },
+  "irms_30K_rise_A": {
+   "max": 1.3,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, Idc",
+   "cond": "DC current for a temperature rise of 30 °C, ambient temperature not stated; test board not stated"
+  },
+  "irms_rise_K": {
+   "typ": 30,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, Idc"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1000.0
+    ],
+    [
+     1.3,
+     559.2
+    ]
+   ],
+   "cond": "ambient temperature not stated; the two values of the table, nothing known between them; the biased value is ±15 % too",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 2124-RC, L columns",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives no saturation current; it gives the inductance at the rated current (inductance_vs_current)."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "variants": [
+  "2124-H-RC (horizontal mount)",
+  "2124-V-RC (vertical mount)"
+ ]
+}

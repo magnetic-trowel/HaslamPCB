@@ -1,0 +1,289 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51218DSCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51218DSCR: 3-28 V conversion input synchronous step-down controller for external N-channel transistors, output 0.7 to 2.6 V, D-CAP adaptive on-time, 290, 340, 380 or 430 kHz by a resistor, 0.7 V reference, low-side on-resistance current limit, power good, WSON-10 (DSC0010J).",
+ "family": "TPS51218",
+ "variants": [
+  {
+   "mpn": "TPS51218DSCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51218.pdf",
+   "revision": "SLUS935B - MAY 2009 - REVISED FEBRUARY 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "a4e19df548ae6c94652a64d29133aaae3200482a4dcc99ab3ea89e9b124daa1e"
+  }
+ ],
+ "params": {
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 320.0,
+   "max": 500.0,
+   "cond": "V5IN, no load",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "V5IN, EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TRIP source",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 185.0,
+   "typ": 200.0,
+   "max": 215.0,
+   "cond": "TRIP at 1.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.2,
+   "typ": 4.38,
+   "max": 4.5,
+   "cond": "V5IN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_V": {
+   "min": 3.0,
+   "max": 28.0,
+   "cond": "conversion input; the chip runs from 5 V at V5IN",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.7,
+   "max": 2.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "typ": 0.7,
+   "cond": "continuous conduction",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 266.0,
+   "typ": 290.0,
+   "max": 314.0,
+   "cond": "RF 470 kohm, VIN 8 V, VOUT 1.1 V, 10 A",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_200k_kHz": {
+   "min": 312.0,
+   "typ": 340.0,
+   "max": 368.0,
+   "cond": "RF 200 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_100k_kHz": {
+   "min": 349.0,
+   "typ": 380.0,
+   "max": 411.0,
+   "cond": "RF 100 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_39k_kHz": {
+   "min": 395.0,
+   "typ": 430.0,
+   "max": 465.0,
+   "cond": "RF 39 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 290.0,
+   "max": 430.0,
+   "cond": "typical values of the four settings",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 79.0,
+   "cond": "VIN 28 V, VOUT 0.7 V, RF 39 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Resistor from RF to ground: 470 kohm 290 kHz, 200 kohm 340 kHz, 100 kohm 380 kHz, 39 kohm 430 kHz; tied to PGOOD through the resistor it gives forced continuous conduction after start",
+   "src": "ds",
+   "loc": "p. 12",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "200 kohm: 340 kHz"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT - ripple/2 - 0.7 V)/0.7 V*R2, ripple the output ripple I_ripple*ESR; R1 from the output to VFB, R2 10 to 20 kohm to ground",
+   "src": "ds",
+   "loc": "p. 17 eq. 9",
+   "check": "V_OUT 1.05 V, no ripple, R2 10 kohm: 5 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP = V_TRIP/(8*R_DS(on)) + half the ripple current, V_TRIP = R_TRIP*10 uA, 0.2 to 3 V",
+   "src": "ds",
+   "loc": "p. 15 eq. 5",
+   "check": "100 kohm, 5 mohm: 25 A valley (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "only a power rating in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSC0010J)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "PGOOD",
+   "2": "TRIP",
+   "3": "EN",
+   "4": "VFB",
+   "5": "RF",
+   "6": "DRVL",
+   "7": "V5IN",
+   "8": "SW",
+   "9": "DRVH",
+   "10": "VBST",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DSC0010J land pattern"
+ }
+}

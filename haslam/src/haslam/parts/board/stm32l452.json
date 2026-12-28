@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32L452xC/xE",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32L452",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5273dfdfb53d44497d08dfd783df9ce8.pdf",
+   "revision": "DS11912 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "528efecc582e3dcdf62a649f14861184da2c78263d6e3a4730b26bfc8e0ce22a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00845,
+   "cond": "Run mode from Flash, cache on, range 1, 80 MHz, all peripherals disabled: typ 8.45 mA",
+   "src": "ds",
+   "loc": "p. 102, Table 27"
+  },
+  "supply_min_A": {
+   "typ": 0.0023,
+   "cond": "Sleep mode, Flash on, range 1, 80 MHz, all peripherals disabled: typ 2.30 mA",
+   "src": "ds",
+   "loc": "p. 113, Table 42"
+  },
+  "supply_max_A": {
+   "max": 0.00975,
+   "cond": "Run mode from Flash, cache on, range 1, 80 MHz, all peripherals disabled, 85 C: max 9.75 mA",
+   "src": "ds",
+   "loc": "p. 102, Table 27"
+  },
+  "clock_max_kHz": {
+   "max": 80000.0,
+   "cond": "core and bus clock fHCLK: max 80 MHz",
+   "src": "ds",
+   "loc": "p. 95, general operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The P types can take the core supply from an external switching converter. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

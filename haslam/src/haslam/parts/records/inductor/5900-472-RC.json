@@ -1,0 +1,140 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "5900-472-RC",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4700 µH ±10 % unshielded ferrite bobbin core axial leaded power inductor (Bourns 5900), 22.86 × 11.51 × 11.51 mm (height max), DCR 3700 mΩ max, Isat at 10 % drop 0.38 A, Irms at 35 °C rise 0.34 A; table values only.",
+ "family": "Bourns 5900 (former J. W. Miller), high current choke, ferrite bobbin core, axial leads",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/5900_series.pdf",
+   "revision": "Bourns 5900 series data sheet, REV. 09/17",
+   "retrieved": "2026-12-25",
+   "sha256": "e7a3e61a37c599724c4ff25e656504580bff2b75c4e4ff93aa77106909dee23f"
+  }
+ ],
+ "package": {
+  "name": "axial (22.9 x 11.5 mm body, 5900)",
+  "body_mm": [
+   22.86,
+   11.51,
+   11.51
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: axial leaded, body 0.9 in long max, 0.453 in diameter max, leads 1.12 ±0.12 in; dimensions printed in inches, turned to mm here (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4700.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, L (µH)",
+   "cond": "1 kHz, 0.25 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, Inductance, tolerance",
+   "cond": "1 kHz, 0.25 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, test condition of the inductance",
+   "cond": "0.25 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 3700.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 0.38,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_A": {
+   "max": 0.34,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, I rated",
+   "cond": "DC current for a temperature rise of 35 °C, ambient temperature not stated; test board not stated"
+  },
+  "srf_MHz": {
+   "typ": 0.4,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, SRF",
+   "cond": "self-resonant frequency; column not marked typ or min"
+  },
+  "isat_10pct_A": {
+   "max": 0.38,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_35K_rise_A": {
+   "max": 0.34,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, I rated",
+   "cond": "DC current for a temperature rise of 35 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 35,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5900-472-RC, I rated"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

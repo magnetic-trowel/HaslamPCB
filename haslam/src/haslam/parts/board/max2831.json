@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX2831",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX2831(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a2f129bef5643e0896966288a0f43fc.pdf?productCode=C1558494",
+   "revision": "Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "b85ae3c97b5a308492d2f075708b541d9fe5fa21b7669d915b50fddd64d422af"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.062,
+   "max": 0.078,
+   "cond": "supply current, Rx mode, 25 C: typ 62 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.362,
+   "cond": "computed: Tx mode, transmit section 104 mA + PA 258 mA, +18.2 dBm, maxima",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 62 mA typ, 78 mA max; sending 82 + 209 mA typ, 104 + 258 mA max, transmitter and power amplifier at +18.2 dBm, the amplifier from its own 3.3 V supply; standby 28 mA.",
+   "used": "receiving as nominal, sending at +18.2 dBm, both supplies added, as the high end."
+  }
+ ]
+}

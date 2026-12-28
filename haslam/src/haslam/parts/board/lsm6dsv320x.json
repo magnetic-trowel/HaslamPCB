@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DSV320X",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DSV320X",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c4417f446eeb25c4fee723bbfe383dc6.pdf?productCode=C26633007",
+   "revision": "Rev 1, March 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "1b3b1d497968a6dd54a8ce7875e84ff6579217733061617beb1f62a1ba7d9c1c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "IddHPC9, gyroscope and both accelerometers, high-performance mode: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 15, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0008,
+   "cond": "IddHPC9, gyroscope and both accelerometers, high-performance mode: typ 0.8 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 15, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.000115,
+   "cond": "LA_IddNM, low-g accelerometer only, normal mode: typ 115 uA",
+   "src": "ds",
+   "loc": "p. 15, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Everything on 0.8 mA, without the high-g accelerometer 0.67 mA, low-g accelerometer alone 115 uA in normal and 4.6 uA in low-power mode, all typical.",
+   "used": "everything on as nominal and maximum, the accelerometer alone in normal mode as the low end."
+  }
+ ]
+}

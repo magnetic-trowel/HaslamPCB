@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC6228",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LTC6228",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a41a9ae953fb39bb0f3de798c9b7cac1.pdf",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "1531b88529091e07a2e679f00cfb7c691772f053736c9aedc835480286c0b728"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.8,
+   "max": 11.75,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "+-5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.0198,
+   "cond": "+-5 V, no load, whole temperature range, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_min_A": {
+   "typ": 0.0005,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ }
+}

@@ -1,0 +1,465 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5176PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5176PWPR: 4.2-55 V input synchronous four-switch buck-boost controller for external N-channel transistors, output 0.8 to 55 V, 100 to 600 kHz by a resistor, 0.8 V reference, average current loop, , HTSSOP-28 with pad (PWP0028V).",
+ "family": "LM5176",
+ "variants": [
+  {
+   "mpn": "LM5176PWPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5176RHFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5176.pdf",
+   "revision": "SNVSAI1D - JUNE 2017 - REVISED AUGUST 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "98191bec36d43771affa3e1540f6e1737347c19a1602747ffb4327509550a820"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.2,
+   "max": 55.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 60.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 55.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "EN 2 V, FB 0.9 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.6,
+   "max": 10.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "FB at COMP",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "RT 40 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_20k_kHz": {
+   "min": 350.0,
+   "typ": 390.0,
+   "max": 430.0,
+   "cond": "RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "average_current_threshold_mV": {
+   "min": 43.0,
+   "typ": 50.0,
+   "max": 57.0,
+   "cond": "ISNS+ to ISNS-",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 21.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 8.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 8.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "current_sense_threshold_buck_mV": {
+   "min": 66.0,
+   "typ": 80.0,
+   "max": 94.0,
+   "cond": "HTSSOP, valley",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_threshold_boost_mV": {
+   "min": 100.0,
+   "typ": 120.0,
+   "max": 140.0,
+   "cond": "HTSSOP, peak",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1/f_SW - 190 ns)/116 pF from RT/SYNC to AGND",
+   "src": "ds",
+   "loc": "p. 17 eq. 5",
+   "set_by": "resistor",
+   "check": "300 kHz: 27.1 kohm (computed; the sheet picks 27.4 kohm)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 22 eq. 12",
+   "check": "V_OUT 12 V with R2 20 kohm: R1 = 280 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Boost: peak inductor current 120 mV/R_SENSE; buck: valley inductor current 80 mV/R_SENSE",
+   "src": "ds",
+   "loc": "p. 23 eq. 17 and 18",
+   "check": "8 mohm: 15 A peak in boost, 10 A valley in buck (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "check": "10 nF: 1.6 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-28 with pad (PWP0028V)",
+  "body_mm": [
+   9.7,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "VIN",
+   "3": "VISNS",
+   "4": "MODE",
+   "5": "DITH",
+   "6": "RT/SYNC",
+   "7": "SLOPE",
+   "8": "SS",
+   "9": "COMP",
+   "10": "AGND",
+   "11": "FB",
+   "12": "VOSNS",
+   "13": "ISNS-",
+   "14": "ISNS+",
+   "15": "CSG",
+   "16": "CS",
+   "17": "PGOOD",
+   "18": "SW2",
+   "19": "HDRV2",
+   "20": "BOOT2",
+   "21": "LDRV2",
+   "22": "PGND",
+   "23": "VCC",
+   "24": "BIAS",
+   "25": "LDRV1",
+   "26": "BOOT1",
+   "27": "HDRV1",
+   "28": "SW1",
+   "29": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    -2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    -2.9,
+    4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "22",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "23",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "24",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "25",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "26",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "27",
+    2.9,
+    -3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "28",
+    2.9,
+    -4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "29",
+    0,
+    0,
+    3.4,
+    9.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 43 PWP0028V land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 16 eq. 1 and 2); it is not stored in this record"
+ ]
+}

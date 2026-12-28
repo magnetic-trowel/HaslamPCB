@@ -108,10 +108,10 @@
    "src": "ds",
    "loc": "p. 1 thermal characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -65.0,
    "max": 150.0,
-   "cond": "junction and storage",
+   "cond": "junction and storage temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 1 ratings"
   }
@@ -250,7 +250,8 @@
    "loc": "p. 3 figure 2 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "MM3Z10VT1G"
   }
  },
  "package": {
@@ -291,6 +292,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

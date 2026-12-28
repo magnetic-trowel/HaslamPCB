@@ -1,0 +1,352 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBW160808U500T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBW multilayer chip ferrite high-current bead, 50 ohm at 100 MHz, 1.5 A, 100 mohm maximum, 0603 (1608 metric)",
+ "family": "Fenghua CBW multilayer chip ferrite high-current bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/291665d275b6a0ba4f069e03b6373f33.pdf?productCode=C124083",
+   "retrieved": "2026-12-25",
+   "sha256": "b13a6d7d51d35be295635aa31eee22216fea56d29c62e1be066318566e086e7c",
+   "revision": "Fenghua \"Multilayer Chip Ferrite High Current Beads\", CBW series, version A1 (2025-03-10), 31 pages (file of 2025-03)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   1.0
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 160808; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 37.5,
+   "typ": 50.0,
+   "max": 62.5,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 4 Electrical Characteristics, row CBW160808U500T"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 4 Electrical Characteristics, row CBW160808U500T"
+  },
+  "rated_current_A": {
+   "max": 1.5,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated; up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 4 Electrical Characteristics, row CBW160808U500T; meaning: p. 2 Rated current"
+  },
+  "rated_current_125C_A": {
+   "max": 0.8,
+   "cond": "DC, operating temperature 125 °C; straight line from 1.5 A at 85 °C",
+   "src": "sheet",
+   "loc": "p. 15 derating chart, line 1.5 A",
+   "method": "digitized",
+   "uncertainty": "+-0.05 A"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "body_length_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 160808"
+  },
+  "body_width_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 160808"
+  },
+  "body_thickness_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 160808"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     6.281,
+     4.15
+    ],
+    [
+     12.55,
+     8.43
+    ],
+    [
+     16.31,
+     11.3
+    ],
+    [
+     21.33,
+     15.3
+    ],
+    [
+     35.87,
+     25.2
+    ],
+    [
+     53.41,
+     34.2
+    ],
+    [
+     73.56,
+     42.2
+    ],
+    [
+     95.95,
+     49.2
+    ],
+    [
+     124.1,
+     55.9
+    ],
+    [
+     160.5,
+     62.2
+    ],
+    [
+     203.1,
+     67.7
+    ],
+    [
+     258.3,
+     73.3
+    ],
+    [
+     328.6,
+     78.8
+    ],
+    [
+     391.1,
+     82.6
+    ],
+    [
+     466.4,
+     85.9
+    ],
+    [
+     545.5,
+     88.3
+    ],
+    [
+     739.8,
+     91.3
+    ],
+    [
+     1000.0,
+     92.1
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4 ohm not read",
+   "src": "sheet",
+   "loc": "p. 20 figure CBW160808U500T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     27.57,
+     4.0
+    ],
+    [
+     34.62,
+     7.76
+    ],
+    [
+     40.64,
+     10.8
+    ],
+    [
+     54.11,
+     17.1
+    ],
+    [
+     84.04,
+     28.7
+    ],
+    [
+     113.6,
+     38.2
+    ],
+    [
+     148.0,
+     46.7
+    ],
+    [
+     188.1,
+     54.2
+    ],
+    [
+     230.7,
+     60.5
+    ],
+    [
+     283.4,
+     66.9
+    ],
+    [
+     338.5,
+     72.4
+    ],
+    [
+     458.8,
+     81.0
+    ],
+    [
+     601.8,
+     87.0
+    ],
+    [
+     777.3,
+     90.5
+    ],
+    [
+     1000.0,
+     91.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4 ohm not read",
+   "src": "sheet",
+   "loc": "p. 20 figure CBW160808U500T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     6.281,
+     4.15
+    ],
+    [
+     10.04,
+     6.66
+    ],
+    [
+     15.06,
+     10.3
+    ],
+    [
+     24.53,
+     17.6
+    ],
+    [
+     32.86,
+     22.4
+    ],
+    [
+     42.89,
+     26.6
+    ],
+    [
+     56.3,
+     30.6
+    ],
+    [
+     74.87,
+     34.3
+    ],
+    [
+     93.7,
+     36.5
+    ],
+    [
+     140.4,
+     38.2
+    ],
+    [
+     230.7,
+     36.5
+    ],
+    [
+     288.4,
+     34.8
+    ],
+    [
+     356.1,
+     32.2
+    ],
+    [
+     433.9,
+     28.9
+    ],
+    [
+     545.5,
+     23.9
+    ],
+    [
+     714.7,
+     16.8
+    ],
+    [
+     839.9,
+     12.3
+    ],
+    [
+     1000.0,
+     7.45
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4 ohm not read",
+   "src": "sheet",
+   "loc": "p. 20 figure CBW160808U500T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

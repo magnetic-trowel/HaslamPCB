@@ -1,0 +1,476 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMZ1608Q121BTA00",
+ "manufacturer": "TDK",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "TDK MMZ1608 chip bead for signal lines, 120 ohm at 100 MHz, 0.5 A, 300 mohm maximum, 0603 (1608 metric)",
+ "family": "TDK MMZ chip bead for signal lines, material Q",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/87432f053e79e0383615d7ea0c5b69df.pdf?productCode=C531442",
+   "retrieved": "2026-12-24",
+   "sha256": "d7b00be90eb9688ac6d082eef1808d1b77d5ce2998c92993e4fc39ad48a7090b",
+   "revision": "TDK MMZ1608 type sheet, 2020-07-17"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.6,
+    0.8
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 8 recommended land pattern: pads 0.6 long and 0.8 wide, gap 0.8 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "typ": 120.0,
+   "min": 90.0,
+   "max": 150.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 characteristics specification table, row MMZ1608Q121BTA00"
+  },
+  "dcr_mohm": {
+   "max": 300.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 characteristics specification table, row MMZ1608Q121BTA00"
+  },
+  "rated_current_A": {
+   "max": 0.5,
+   "cond": "DC; the sheet states no temperature and no derating",
+   "src": "sheet",
+   "loc": "p. 2 characteristics specification table, row MMZ1608Q121BTA00"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 features, operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 features, operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 501.0,
+   "cond": "frequency of the largest |Z|, 322 ohm",
+   "src": "sheet",
+   "loc": "p. 6 \"Z, X, R vs. frequency\", figure of this part, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 231.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 \"Z, X, R vs. frequency\", figure of this part, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 8 shape and dimensions"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 8 shape and dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 8 shape and dimensions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     12.96,
+     14.0
+    ],
+    [
+     19.78,
+     19.3
+    ],
+    [
+     32.76,
+     33.5
+    ],
+    [
+     47.22,
+     50.0
+    ],
+    [
+     64.46,
+     71.2
+    ],
+    [
+     74.19,
+     84.8
+    ],
+    [
+     87.89,
+     107.0
+    ],
+    [
+     105.1,
+     135.0
+    ],
+    [
+     145.1,
+     188.0
+    ],
+    [
+     175.8,
+     218.0
+    ],
+    [
+     226.0,
+     256.0
+    ],
+    [
+     288.4,
+     285.0
+    ],
+    [
+     379.4,
+     311.0
+    ],
+    [
+     441.5,
+     320.0
+    ],
+    [
+     501.2,
+     322.0
+    ],
+    [
+     564.4,
+     320.0
+    ],
+    [
+     617.9,
+     315.0
+    ],
+    [
+     683.3,
+     304.0
+    ],
+    [
+     764.5,
+     288.0
+    ],
+    [
+     812.5,
+     276.0
+    ],
+    [
+     950.7,
+     242.0
+    ],
+    [
+     1097.0,
+     209.0
+    ],
+    [
+     1320.0,
+     171.0
+    ],
+    [
+     1492.0,
+     149.0
+    ],
+    [
+     1844.0,
+     120.0
+    ],
+    [
+     2275.0,
+     92.7
+    ],
+    [
+     2445.0,
+     84.9
+    ],
+    [
+     2803.0,
+     74.7
+    ],
+    [
+     2971.0,
+     68.1
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 14 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Z, X, R vs. frequency\", figure of this part, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     91.18,
+     15.8
+    ],
+    [
+     103.3,
+     28.3
+    ],
+    [
+     124.5,
+     55.1
+    ],
+    [
+     137.4,
+     73.5
+    ],
+    [
+     154.5,
+     101.0
+    ],
+    [
+     176.5,
+     136.0
+    ],
+    [
+     194.0,
+     160.0
+    ],
+    [
+     217.2,
+     189.0
+    ],
+    [
+     239.4,
+     213.0
+    ],
+    [
+     280.8,
+     250.0
+    ],
+    [
+     332.9,
+     282.0
+    ],
+    [
+     382.8,
+     305.0
+    ],
+    [
+     439.4,
+     318.0
+    ],
+    [
+     491.7,
+     322.0
+    ],
+    [
+     536.3,
+     319.0
+    ],
+    [
+     582.2,
+     310.0
+    ],
+    [
+     640.0,
+     295.0
+    ],
+    [
+     683.5,
+     279.0
+    ],
+    [
+     821.8,
+     221.0
+    ],
+    [
+     918.5,
+     182.0
+    ],
+    [
+     1019.0,
+     149.0
+    ],
+    [
+     1178.0,
+     113.0
+    ],
+    [
+     1369.0,
+     83.3
+    ],
+    [
+     1503.0,
+     70.6
+    ],
+    [
+     1833.0,
+     49.6
+    ],
+    [
+     2237.0,
+     36.9
+    ],
+    [
+     2971.0,
+     26.2
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 14 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Z, X, R vs. frequency\", figure of this part, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     14.94,
+     15.4
+    ],
+    [
+     31.23,
+     32.1
+    ],
+    [
+     47.72,
+     50.0
+    ],
+    [
+     57.18,
+     61.4
+    ],
+    [
+     68.46,
+     76.1
+    ],
+    [
+     82.98,
+     96.2
+    ],
+    [
+     92.66,
+     111.0
+    ],
+    [
+     103.5,
+     130.0
+    ],
+    [
+     112.5,
+     141.0
+    ],
+    [
+     139.7,
+     165.0
+    ],
+    [
+     162.8,
+     172.0
+    ],
+    [
+     194.1,
+     171.0
+    ],
+    [
+     227.3,
+     161.0
+    ],
+    [
+     261.4,
+     145.0
+    ],
+    [
+     294.8,
+     126.0
+    ],
+    [
+     326.0,
+     105.0
+    ],
+    [
+     353.0,
+     85.0
+    ],
+    [
+     374.0,
+     68.8
+    ],
+    [
+     409.5,
+     44.2
+    ],
+    [
+     431.7,
+     29.5
+    ],
+    [
+     451.5,
+     14.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 14 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 6 \"Z, X, R vs. frequency\", figure of this part, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the type sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_tdk_bead.py."
+ ]
+}

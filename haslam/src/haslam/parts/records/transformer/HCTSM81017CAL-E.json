@@ -1,0 +1,180 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCTSM81017CAL-E",
+ "manufacturer": "Bourns",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Push-pull transformer for the SN6501 and SN6505B, reinforced insulation, toroid core, ferrite (HCTSM8), turns 10:17, 350 µH, 11 V us, 0.35 A, 5000 V between windings.",
+ "family": "Bourns HCTSM8, toroid, ferrite core, push-pull transformer, 8 mm clearance and creepage",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/HCTSM8.pdf",
+   "revision": "REV. 07/08/25",
+   "retrieved": "2026-12-25",
+   "sha256": "0b4e5b4d763291aa57d7ec94c6f1297be884acfb397e9a28bb43a747f31bcaad"
+  }
+ ],
+ "package": {
+  "name": "SMT-6 (12.3 x 10.8 mm, HCTSM8)",
+  "body_mm": [
+   12.3,
+   10.8,
+   7.0
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -5.655,
+    -3.05,
+    1.9,
+    1.14
+   ],
+   [
+    "2",
+    -5.655,
+    0.0,
+    1.9,
+    1.14
+   ],
+   [
+    "3",
+    -5.655,
+    3.05,
+    1.9,
+    1.14
+   ],
+   [
+    "6",
+    5.655,
+    -3.05,
+    1.9,
+    1.14
+   ],
+   [
+    "5",
+    5.655,
+    0.0,
+    1.9,
+    1.14
+   ],
+   [
+    "4",
+    5.655,
+    3.05,
+    1.9,
+    1.14
+   ]
+  ],
+  "pins": {
+   "1": "primary a start (dot)",
+   "2": "primary tap",
+   "3": "primary b end",
+   "4": "secondary b end",
+   "5": "secondary tap",
+   "6": "secondary a start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 12.3 +-0.5 x 10.8 +-0.4 mm (nominal), height 6.5 +-0.5 mm (body_mm holds the maximum), 15.2 mm over the leads; layout: pads 1.9 x 1.14 mm, pitch 3.05 mm, columns 11.31 mm apart, centre to centre"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary_a",
+    "1",
+    "2",
+    5.0
+   ],
+   [
+    "primary_b",
+    "2",
+    "3",
+    5.0
+   ],
+   [
+    "secondary_a",
+    "6",
+    "5",
+    8.5
+   ],
+   [
+    "secondary_b",
+    "5",
+    "4",
+    8.5
+   ]
+  ],
+  "measured": [
+   "primary_a",
+   "primary_b"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 1 to 3 with the tap 2, secondary 6 to 4 with the tap 5, dots at 1, 2, 6 and 5; ratio P(1-3) : S(6-4) of the table",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "min": 350.0,
+   "cond": "pins 1 to 3, 100 kHz, 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row HCTSM81017CAL"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.9,
+   "cond": "pins 1 to 3, 100 kHz, 0.1 V, all secondary pins shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row HCTSM81017CAL"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "Vdc, 60 s, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 general specifications"
+  },
+  "dcr_primary_mohm": {
+   "max": 420.0,
+   "cond": "pins 1 to 3, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row HCTSM81017CAL"
+  },
+  "dcr_secondary_mohm": {
+   "max": 480.0,
+   "cond": "pins 6 to 4, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row HCTSM81017CAL"
+  },
+  "volt_time_V_us": {
+   "min": 11.0,
+   "cond": "primary, pins 1 to 3, the minimum of the volt-time constant",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_current_A": {
+   "max": 0.35,
+   "cond": "AC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SG3525AP",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SG3525AP: voltage-mode PWM controller with two alternating totem-pole outputs, 5.1 V reference, 120 Hz to 400 kHz, SO16.",
+ "family": "SG2525A, SG3525A",
+ "variants": [
+  {
+   "mpn": "SG3525AP",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/877e9f1d49ad49c2b0bd598a2445ad94.pdf",
+   "revision": "June 2000",
+   "retrieved": "2026-12-24",
+   "sha256": "249b8b0c18c356d53f452451797b804c2a863de6dc778ae36e8aae9397213724",
+   "note": "copy of the maker's sheet kept by LCSC under C68323"
+  }
+ ],
+ "package": {
+  "name": "SO16 narrow",
+  "loc": "pins from p. 1; body (greatest height) from the drawing on p. 11",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "INV.INPUT",
+   "2": "N.I.INPUT",
+   "3": "SYNC",
+   "4": "OSC.OUTPUT",
+   "5": "CT",
+   "6": "RT",
+   "7": "DISCHARGE",
+   "8": "SOFT-START",
+   "9": "COMP",
+   "10": "SHUTDOWN",
+   "11": "OUTPUT-A",
+   "12": "GROUND",
+   "13": "VC",
+   "14": "OUTPUT-B",
+   "15": "+Vi",
+   "16": "VREF"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 8.0,
+   "max": 35.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "reference_output_V": {
+   "min": 5.0,
+   "typ": 5.1,
+   "max": 5.2,
+   "cond": "Tj 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "oscillator_max_kHz": {
+   "min": 400.0,
+   "cond": "2 kohm, 470 pF",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "oscillator_min_Hz": {
+   "max": 120.0,
+   "cond": "200 kohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_sync_threshold_V": {
+   "min": 1.2,
+   "typ": 2.0,
+   "max": 2.8,
+   "cond": "VIN 20 V, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "min": 1100.0,
+   "typ": 1500.0,
+   "cond": "Tj 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 45.0,
+   "typ": 49.0,
+   "cond": "each output",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 25.0,
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "VIN 20 V, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_V": {
+   "min": 6.0,
+   "typ": 7.0,
+   "max": 8.0,
+   "cond": "VIN 20 V, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "supply_mA": {
+   "typ": 14.0,
+   "max": 20.0,
+   "cond": "VIN 35 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 0.05,
+   "max": 200.0,
+   "cond": "each output, half of the recommended oscillator range of 100 Hz to 400 kHz, by a resistor and a capacitor",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = f_osc/2 at each output, f_osc = 1/(C_T*(0.7*R_T + 3*R_D))",
+   "src": "ds",
+   "loc": "p. 4",
+   "check": "computed: 3.6 kohm, 10 nF, 0 ohm: the oscillator runs at 39.7 kHz (the sheet calls it approximate and names 40 kHz), each output at 19.8 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_NI*(1 + R1/R2), V_NI the part of the 5.1 V reference at the non-inverting input, R1 from the output to INV.INPUT, R2 from there to GND",
+   "src": "ds",
+   "loc": "error amplifier with both inputs on pins, p. 1",
+   "check": "computed: 5.1 V at the input, 13.5 kohm, 10 kohm: 12.0 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; the table gives a tolerance of 6 % at an oscillator frequency of 40 kHz and the ends of its range (oscillator_max_kHz, oscillator_min_Hz)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Both inputs of the error amplifier are on pins; the 5.1 V reference is on the pin VREF (reference_output_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The part has no current sense input, only a shutdown pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of 150 C is given."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The row of the supply current is called total standby current, 14 mA typical (supply_mA)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance from the junction to an alumina substrate for the SO16 package."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9534A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA9534A(?![0-9])",
+ "summary": "TCA9534A: 8-bit I2C port expander without pull-ups, second address range.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9534a.pdf",
+   "revision": "SCPS198C - SEPTEMBER 2014 - REVISED FEBRUARY 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "57d8efb239d4d52b3b4a81b6f20e382d0f9f2f5c02d82736a02659feaf5be684"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 2.2e-05,
+   "cond": "ICC, operating mode, I/O = inputs, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "ICC, operating mode, I/O = inputs, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 8.0,
+   "cond": "Ci of SCL",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 92.2,
+   "max": 122.0,
+   "cond": "junction to ambient, by package: PW 122, DW 92.2",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the supply: 22 uA typ (40 uA max) at 5.5 V, 11 (30) uA at 3.6 V, 8 (19) uA at 2.7 V, with a 400 kHz clock.",
+   "used": "5.5 V"
+  }
+ ]
+}

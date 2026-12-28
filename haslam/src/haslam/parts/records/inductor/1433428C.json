@@ -1,0 +1,137 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1433428C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "330 µH ±10 % unshielded ferrite bobbin core high-current leaded inductor (Murata 1400 series), 25.9 × 24.4 × 15.5 mm (height max), DCR 150 mΩ max, rated 2.8 A (40 % drop or 50 °C rise, whichever comes first); table values only.",
+ "family": "Murata 1400 series, bobbin type inductors, high current",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_1400_PDF_INDUCTOR",
+   "revision": "Murata 1400 series data sheet, KMP_1400C_E01",
+   "retrieved": "2026-12-25",
+   "sha256": "895f053b5dc8dd0fcfb39f926293430c2131585db76aded602eecdeb2c169e90"
+  }
+ ],
+ "package": {
+  "name": "radial bobbin (1400 series)",
+  "body_mm": [
+   25.9,
+   24.4,
+   15.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 3 Mechanical Dimensions with the row's a, b, c: bobbin 24.4 mm diameter, 25.9 mm over the leads, height 14.0 ±1.5 mm, lead spacing 23.4 mm (body_mm: height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 330.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, Inductance",
+   "cond": "1 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, Inductance, tolerance",
+   "cond": "1 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 2.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 60 % of its nominal value or the temperature rises by 50 °C, whichever is sooner, at 25 °C"
+  },
+  "q_ratio": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, Q",
+   "cond": "at 50 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 50.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, f",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 2.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1433428C, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 3, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 3, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 3, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (40 % drop or 50 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (40 % drop or 50 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives holes, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP23S08",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "MCP23S08(?![0-9])",
+ "summary": "MCP23S08: 8-bit I/O expander, SPI.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/167bf2b4fd4545d9a35fc52b8abed8fe.pdf?productCode=C145701",
+   "revision": "DS21919E, 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "573ae3991f57d1291ecddab81fcb249ba8f42e538d5a693d9958417525fea5ad",
+   "note": "copy of the maker's sheet kept by LCSC under C145701"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "supply voltage VDD",
+   "src": "ds",
+   "loc": "p. 24, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum voltage on VDD",
+   "src": "ds",
+   "loc": "p. 23, read by hand from the page"
+  },
+  "supply_A": {
+   "max": 0.001,
+   "cond": "IDD, SCL/SCK = 1 MHz",
+   "src": "ds",
+   "loc": "p. 24, read by hand from the page"
+  },
+  "supply_min_A": {
+   "max": 1e-06,
+   "cond": "IDDS, standby current",
+   "src": "ds",
+   "loc": "p. 24, read by hand from the page"
+  }
+ }
+}

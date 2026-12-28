@@ -1,0 +1,402 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UC3855ADW",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UC3855ADW: power factor controller for a continuous-conduction boost with an external MOSFET and a second gate driver for zero-voltage transition of the main switch, average current mode with multiplier, inductor current rebuilt from one current transformer, clock by a capacitor to 500 kHz, starts at 15.5 V, 0 to 70 C, SOIC-20 wide (DW0020A).",
+ "family": "UC2855A, UC2855B, UC3855A, UC3855B",
+ "variants": [
+  {
+   "mpn": "UC3855ADW",
+   "note": "this record"
+  },
+  {
+   "mpn": "UC2855BDW",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3855ADWTR",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uc3855a.pdf",
+   "revision": "SLUS328B JUNE 1998 - REVISED October 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "24051758f02974528f288a79a302831b9b0ba136ab722bc1668f81e5b3159fdc"
+  }
+ ],
+ "package": {
+  "name": "SOIC-20 wide (DW0020A)",
+  "body_mm": [
+   12.8,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.65,
+    -5.715,
+    2,
+    0.6
+   ],
+   [
+    "2",
+    -4.65,
+    -4.445,
+    2,
+    0.6
+   ],
+   [
+    "3",
+    -4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "4",
+    -4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "5",
+    -4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "6",
+    -4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "7",
+    -4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "8",
+    -4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "9",
+    -4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "10",
+    -4.65,
+    5.715,
+    2,
+    0.6
+   ],
+   [
+    "11",
+    4.65,
+    5.715,
+    2,
+    0.6
+   ],
+   [
+    "12",
+    4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "13",
+    4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "14",
+    4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "15",
+    4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "16",
+    4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "17",
+    4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "18",
+    4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "19",
+    4.65,
+    -4.445,
+    2,
+    0.6
+   ],
+   [
+    "20",
+    4.65,
+    -5.715,
+    2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "ZVTOUT",
+   "2": "ZVS",
+   "3": "CT",
+   "4": "VAOUT",
+   "5": "VSENSE",
+   "6": "SS",
+   "7": "IMO",
+   "8": "IAC",
+   "9": "CA-",
+   "10": "CAO",
+   "11": "RVS",
+   "12": "CI",
+   "13": "ION",
+   "14": "CS",
+   "15": "VRMS",
+   "16": "OVP",
+   "17": "REF",
+   "18": "VCC",
+   "19": "GTOUT",
+   "20": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 16 DW0020A land pattern"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 170.0,
+   "typ": 200.0,
+   "max": 230.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.9,
+   "max": 3.1,
+   "cond": "VSENSE",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 17000.0,
+   "max": 25000.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gate_abs_max_A": {
+   "max": 1.5,
+   "min": -1.5,
+   "cond": "GTOUT, peak",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "startup_uA": {
+   "typ": 150.0,
+   "max": 500.0,
+   "cond": "VCC 0.3 V below the lockout threshold",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "cond": "VCC 18 V, CT 470 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 18.0,
+   "typ": 20.0,
+   "max": 22.0,
+   "cond": "VCC clamp, 5 mA above the supply current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 7.388,
+   "typ": 7.5,
+   "max": 7.613,
+   "cond": "REF pin, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "typ": 7.5,
+   "max": 7.66,
+   "cond": "OVP pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_rising_V": {
+   "typ": 1.8,
+   "max": 2.2,
+   "cond": "OVP pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1250.0,
+   "typ": 1500.0,
+   "max": 1750.0,
+   "cond": "peak limit at CS",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "peak limit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 35.0,
+   "cond": "rise and fall, 1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_current_A": {
+   "min": 0.5,
+   "typ": 1.5,
+   "cond": "GTOUT, peak, 10 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zvt_gate_current_A": {
+   "min": 0.25,
+   "typ": 0.75,
+   "cond": "ZVTOUT, peak, 10 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zvt_threshold_V": {
+   "min": 2.3,
+   "typ": 2.6,
+   "max": 2.9,
+   "cond": "ZVS pin",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zvt_pulse_max_ns": {
+   "typ": 400.0,
+   "cond": "VCC 18 V, CT 470 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 15.5,
+   "max": 17.5,
+   "cond": "VCC 18 V, CT 470 pF, no load, over the ambient range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 1/(11200*C_T), f in Hz, C_T in F from CT to GND, 200 pF or more",
+   "src": "ds",
+   "loc": "p. 5 pin CT",
+   "method": "text",
+   "check": "computed: 470 pF: 190 kHz; the table has 200 kHz",
+   "set_by": "capacitor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1300 kohm, 10 kohm: 393 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 3 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the lockout thresholds and the clamp of VCC."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The pin text names operation to 500 kHz and no lower end."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: 1.5 V at the output CS of the current synthesizer, set by the current transformer and its resistor."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet refers to the packaging databook."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

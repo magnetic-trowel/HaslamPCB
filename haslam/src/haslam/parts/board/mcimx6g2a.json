@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "i.MX 6UltraLite MCIMX6G2AVM07",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "MCIMX6G2AVM07",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/IMX6ULAEC.pdf",
+   "revision": "Rev. 2.2, 05/2017",
+   "retrieved": "2026-12-25",
+   "sha256": "db14d6c9e786f4f3aa7057fcc4bfd4151202a6f569b87ebb96668440fa51e616"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.6,
+   "cond": "VDD_SOC_IN, input of the core regulators, 696 MHz, maximum in a Dhrystone test: max 600 mA",
+   "src": "ds",
+   "loc": "p. 26, Table 13"
+  },
+  "supply_min_A": {
+   "typ": 0.0077,
+   "cond": "VDD_SOC_IN at 1.275 V, system idle: typ 7.7 mA",
+   "src": "ds",
+   "loc": "p. 27, low power mode supply currents"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints only a maximum per supply pin, not a typical running current. VDD_HIGH_IN (analogue, USB and PLL regulators) has its own maximum of 125 mA; the I/O rails follow from their load. VDD_SOC_IN is below 1.5 V, so the converter that makes it draws less from its own input.",
+   "used": "The VDD_SOC_IN maximum as the high end; system idle as the low end."
+  }
+ ],
+ "notes": [
+  "On-chip LDOs make the ARM and SOC core supplies from VDD_SOC_IN."
+ ]
+}

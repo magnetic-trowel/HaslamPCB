@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BA50BC0FP-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "BA50BC0FP-E2: 1 A PNP low-dropout regulator, 5 V fixed output, up to 16 V input, for 22 uF or more at the output, TO-252-3.",
+ "family": "BAxxBC0",
+ "variants": [
+  {
+   "mpn": "BA33BC0FP-E2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BA50BC0FP-E2",
+   "note": "this record"
+  },
+  {
+   "mpn": "BA33BC0WFP-E2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BA50BC0WFP-E2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BA00BC0WFP-E2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/linear_regulator/baxxbc0-e.pdf",
+   "revision": "26.Jun.2012 Rev.001",
+   "retrieved": "2026-12-25",
+   "sha256": "986a4557686a2766341f4d4baaed72a4718933939969d366bd466b102a39d0f2"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "must not exceed the power dissipation",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "output current capacity",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 35.0,
+   "max": 75.0,
+   "cond": "0 to 1 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "cout_min_uF": {
+   "min": 22.0,
+   "max": 1000.0,
+   "cond": "tantalum or aluminum electrolytic with a low ESR",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "theta_ja_K_W": {
+   "typ": 104.2,
+   "cond": "TO-252-3, 70 x 70 x 1.6 mm board with 7 x 7 mm of copper",
+   "src": "ds",
+   "loc": "p. 8 thermal data"
+  },
+  "vin_V": {
+   "max": 16.0,
+   "cond": "the minimum is VOUT + 1.0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.5,
+   "max": 3.5,
+   "cond": "200 mA, VCC from VOUT + 1 V to 16 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "VCC = 0.95*VOUT",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 75.0,
+   "max": 1000.0,
+   "cond": "stable at every point of the figure: 22 uF ceramic with a resistor in series",
+   "src": "ds",
+   "loc": "p. 9 Fig. 22 ESR vs. IO",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  }
+ },
+ "curves": {
+  "esr_min_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     0.075
+    ],
+    [
+     1,
+     0.075
+    ]
+   ],
+   "cond": "22 uF ceramic with a resistor in series",
+   "src": "ds",
+   "loc": "p. 9 Fig. 22 ESR vs. IO",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "BA00BC0WFP-E2"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1,
+     1.0
+    ]
+   ],
+   "cond": "22 uF ceramic with a resistor in series",
+   "src": "ds",
+   "loc": "p. 9 Fig. 22 ESR vs. IO",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "BA00BC0WFP-E2"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.1,
+     105.0
+    ],
+    [
+     0.2,
+     150.0
+    ],
+    [
+     0.3,
+     190.0
+    ],
+    [
+     0.4,
+     225.0
+    ],
+    [
+     0.8,
+     355.0
+    ],
+    [
+     1.0,
+     425.0
+    ],
+    [
+     1.2,
+     515.0
+    ],
+    [
+     1.3,
+     590.0
+    ]
+   ],
+   "cond": "BA50BC0WFP, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 10 mV"
+  }
+ },
+ "package": {
+  "name": "TO-252-3",
+  "pins": {
+   "1": "VCC",
+   "2": "NC",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12",
+  "body_mm": [
+   6.5,
+   5.5,
+   2.3
+  ]
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the table gives the bias current of the variable type only (p. 4)"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "only the figure of p. 5 shows it, about 1.6 A for a 5 V output"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the table gives it for the variable type only (p. 4)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current"
+   ],
+   "says": "At 200 mA the table on p. 4 gives 0.3 V typical, Fig. 8 on p. 6 shows 0.15 V.",
+   "used": "dropout_mV holds the table; the curve holds the figure"
+  }
+ ]
+}

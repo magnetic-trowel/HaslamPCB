@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDR0524PMUTAG",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDR0524PMUTAG: four-line 0.5 pF 5 V ESD protector for HDMI and USB 3.0; stand-off 5 V, clamps at 15 V max at 1 A (8/20 us pulse), 0.5 pF.",
+ "family": "onsemi ESDR0524P, four-line low capacitance ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esdr0524p-d.pdf",
+   "revision": "ESDR0524P/D, February 2024, Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "23961d449afc85f95ac59c5db0c103228ef5013b9a1af7e2f4031990924f4474"
+  }
+ ],
+ "package": {
+  "name": "UDFN-10 2.5 x 1.0 (onsemi CASE 517BB)",
+  "body_mm": [
+   2.5,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    2,
+    -0.4,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    3,
+    -0.4,
+    0.0,
+    0.5,
+    0.45
+   ],
+   [
+    4,
+    -0.4,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    5,
+    -0.4,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    6,
+    0.4,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    7,
+    0.4,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    8,
+    0.4,
+    0.0,
+    0.5,
+    0.45
+   ],
+   [
+    9,
+    0.4,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    10,
+    0.4,
+    -1.0,
+    0.5,
+    0.25
+   ]
+  ],
+  "loc": "case outline 517BB \"Recommended soldering footprint\": pads 0.50 x 0.25 mm (3 and 8: 0.45 mm), pitch 0.50, 1.30 mm over both rows; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "not connected",
+   "7": "not connected",
+   "8": "GND",
+   "9": "not connected",
+   "10": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ],
+   [
+    "avalanche",
+    "4",
+    "3"
+   ],
+   [
+    "avalanche",
+    "5",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "cond": "1 mA, I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V, I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.5,
+   "max": 0.8,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.3,
+   "max": 0.4,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 15.0,
+   "cond": "8/20 us pulse, I/O to GND, maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     5.5
+    ],
+    [
+     1.0,
+     15.0
+    ]
+   ],
+   "cond": "8/20 us pulse, I/O to GND, maximum; the first point is the minimum breakdown voltage",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating; the clamping voltage is given at 1 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "Figure 1, a picture, shows a typical clamping voltage of about 9.2 V at 0.9 A and 11 V at 1.9 A."
+ ]
+}

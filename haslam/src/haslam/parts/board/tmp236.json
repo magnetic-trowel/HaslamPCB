@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP236",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP236(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp236.pdf",
+   "revision": "SBOS857E, September 2017, revised May 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "e2b6826a5304704aec7c18b429f406209f7d5a6fa86f4fd8f9221914f6577c17"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 9e-06,
+   "cond": "quiescent current: typical 9 uA",
+   "src": "ds",
+   "loc": "p. 1, features"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "IDD, TA = -10 to +125 degC, TMP236: max 15 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Analog output. 10 uA max at 25 degC, 15 uA max over temperature; the front page gives 9 uA typ.",
+   "used": "the front-page typical and the maximum over temperature."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90LV018A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90LV018A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90lv018a.pdf",
+   "revision": "SNLS014D, June 1998, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "e6c51f12085470683f993f2cafd6423d1ecac59d75784c7a9b5ed38746cb7457"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0054,
+   "max": 0.009,
+   "cond": "supply current, no load, inputs open: typ 5.4 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "supply current, no load, inputs open: max 9 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Static supply current with open inputs 5.4 mA typ, 9 mA max; switching adds to it.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

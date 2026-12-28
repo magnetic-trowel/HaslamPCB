@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR3899MTRPBF",
+ "manufacturer": "Infineon (formerly International Rectifier)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "IR3899MTRPBF: 1 to 21 V input, 9 A synchronous buck, 17.5/8.5 mohm switches, 300 kHz to 1.5 MHz set by a resistor, synchronizable, voltage-mode control with input feed-forward and external compensation, tracking, power good, PQFN 4 x 5 mm.",
+ "family": "IR3899",
+ "variants": [
+  {
+   "mpn": "IR3899MTRPBF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8714d59468e2aa94fcdfad9684d3059e.pdf?productCode=C537732",
+   "revision": "3.6",
+   "retrieved": "2026-12-25",
+   "sha256": "50f3602feddc5efe1ffcf7e12afac11fd01ef978940cdf3664b71fe9a25d719b",
+   "note": "copy of the maker's sheet kept by LCSC under C537732"
+  }
+ ],
+ "package": {
+  "name": "PQFN-17 4 x 5 mm",
+  "body_mm": [
+   5.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 45: nominal body, greatest height; pins from p. 2, pins 11, 12, 13 and 17 are large pads",
+  "pins": {
+   "1": "Fb",
+   "2": "Vref",
+   "3": "Comp",
+   "4": "Gnd",
+   "5": "Rt/Sync",
+   "6": "S_Ctrl",
+   "7": "PGood",
+   "8": "Vsns",
+   "9": "Vin",
+   "10": "Vcc/LDO_Out",
+   "11": "PGnd",
+   "12": "SW",
+   "13": "PVin",
+   "14": "Boot",
+   "15": "Enable",
+   "16": "Vp",
+   "17": "Gnd"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 21.0,
+   "cond": "at PVin",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "bias_vin_V": {
+   "min": 5.0,
+   "max": 21.0,
+   "cond": "at Vin, the supply of the internal regulator",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_supply_V": {
+   "min": 4.5,
+   "max": 7.5,
+   "cond": "external",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.5,
+   "cond": "highest: 0.86 times Vin",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 9.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 1500.0,
+   "cond": "Vin 6.8 to 21 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 17.5,
+   "max": 22.5,
+   "cond": "6.4 V drive, 9 A, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 8.5,
+   "max": 11.0,
+   "cond": "Vcc 6.4 V, 9 A, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "max": 100.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 540.0,
+   "typ": 600.0,
+   "max": 660.0,
+   "cond": "Rt 39.2 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ramp_V": {
+   "typ": 1.8,
+   "cond": "peak to peak at Vin 12 V, design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "max": 60.0,
+   "cond": "shortest pulse, design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "duty_max_pct": {
+   "min": 86.0,
+   "cond": "300 kHz, 12 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "off_time_min_ns": {
+   "typ": 200.0,
+   "max": 250.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "sync_range_kHz": {
+   "min": 270.0,
+   "max": 1650.0,
+   "cond": "Vin 6.8 to 21 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "typ": 0.5,
+   "cond": "plus or minus 1 % at Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ea_gbw_MHz": {
+   "min": 20.0,
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ea_gain_dB": {
+   "min": 100.0,
+   "typ": 110.0,
+   "max": 120.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ss_rate_V_ms": {
+   "min": 0.16,
+   "typ": 0.2,
+   "max": 0.24,
+   "cond": "Vin 6.8 to 21 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.0,
+   "typ": 4.2,
+   "max": 4.4,
+   "cond": "Vcc rising",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_rising_V": {
+   "min": 1.14,
+   "typ": 1.2,
+   "max": 1.26,
+   "cond": "Vin 6.8 to 21 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_falling_V": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "Vin 6.8 to 21 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "current_limit_A": {
+   "min": 11.0,
+   "typ": 12.7,
+   "max": 15.0,
+   "cond": "Tj 25 C, Vcc 6.4 V, sensed in the lower switch",
+   "src": "ds",
+   "loc": "p. 9",
+   "type": "valley"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -4.0,
+   "max": 25.0,
+   "cond": "SW, 100 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by a resistor from Rt to Gnd, table: 80.6 kohm 300 kHz, 60.4 kohm 400 kHz, 48.7 kohm 500 kHz, 39.2 kohm 600 kHz, 29.4 kohm 800 kHz, 23.2 kohm 1000 kHz, 19.1 kohm 1200 kHz, 15 kohm 1500 kHz",
+   "src": "ds",
+   "loc": "p. 20 table 1",
+   "check": "39.2 kohm: 540 to 660 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R5/R6), R5 from the output to Fb, R6 from Fb to ground",
+   "src": "ds",
+   "loc": "p. 27 eq. 9",
+   "check": "At most 0.86 times Vin."
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the standby current and the current while switching at 600 kHz (12 mA typical, 16 mA at most, 21 V) are printed."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

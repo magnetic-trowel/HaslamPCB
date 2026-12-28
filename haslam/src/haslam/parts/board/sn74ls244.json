@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS244",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS244(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls244.pdf",
+   "revision": "SN54LS240, 241, 244 and SN74LS240, 241, 244 (with S-series) data sheet SDLS144D, revised October 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "21b6835a4f6b31045c2f766692dcb50350f239beb1e605ae87e2ea790b60398f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.027,
+   "cond": "ICC, VCC = MAX, outputs open, outputs low, SNx4LS241 and SNx4LS244: typ 27 mA",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics - SNx4LS24x"
+  },
+  "supply_min_A": {
+   "typ": 0.017,
+   "cond": "ICC, outputs high, all devices: typ 17 mA",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics - SNx4LS24x"
+  },
+  "supply_max_A": {
+   "max": 0.054,
+   "cond": "ICC, outputs disabled, SNx4LS241 and SNx4LS244: max 54 mA",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics - SNx4LS24x"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "ICC at VCC = MAX with the outputs open depends on the output state: all high 17 mA typ (27 mA max); all low 27 mA typ (46 mA max); disabled 32 mA typ (54 mA max) for the 241 and 244. The sheet gives no switching-current figure. The same sheet also covers the SN74LS240 and the S-series, which draw more.",
+   "used": "outputs high as the low end, outputs low as the nominal value and the disabled maximum as the high end."
+  }
+ ]
+}

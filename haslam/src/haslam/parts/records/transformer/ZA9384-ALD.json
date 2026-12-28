@@ -1,0 +1,142 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ZA9384-ALD",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer for the ADP1032 and ADP1034, 4.5 to 60 V in, 6 to 28 V out (ZA9384-AL), turns 1:1, 470 µH, 0.8 A Isat, 2000 V between windings.",
+ "family": "Coilcraft ZA9384-AL, ferrite core, flyback transformer for the ADP1032 and ADP1034",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/cc4df0c9-0883-48fa-b8fb-d5dedac2b455/za9384.pdf",
+   "revision": "Document 1588-1 Revised 05/26/22",
+   "retrieved": "2026-12-25",
+   "sha256": "d89a7813e4dae4467d601c5c0553045be94363067aff025f447dd3aa7b579d32"
+  }
+ ],
+ "package": {
+  "name": "SMT-10 (15.3 x 14.6 mm, ZA9384-AL)",
+  "body_mm": [
+   15.3,
+   14.6,
+   6.7
+  ],
+  "pins": {
+   "2": "primary end",
+   "4": "primary start (dot)",
+   "6": "secondary end",
+   "10": "secondary start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 15.3 mm max x 14.6 mm over the feet (reference), 16.5 mm max over the leads, height 6.7 mm max"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "4",
+    "2",
+    1.0
+   ],
+   [
+    "secondary",
+    "10",
+    "6",
+    1.0
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 4 to 2, secondary 10 to 6, dots at 4 and 10",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 470.0,
+   "cond": "primary, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "leakage_inductance_uH": {
+   "max": 4.0,
+   "cond": "primary, secondary shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "isolation_kV": {
+   "min": 2.0,
+   "cond": "Vrms, one minute, between the windings",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "maximum part temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "magnetizing_inductance_at_0A4_uH": {
+   "min": 423.0,
+   "cond": "primary, 100 kHz, 0.1 Vrms, 0.4 Adc",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "isat_A": {
+   "typ": 0.8,
+   "cond": "DC in the primary, 30 % inductance drop",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "dcr_primary_mohm": {
+   "max": 1100.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "dcr_secondary_mohm": {
+   "max": 1600.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "primary, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row ZA9384-ALD"
+  }
+ },
+ "notes": [
+  "The sheet draws the inductance over the primary current on p. 1; it was not digitized."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints no pin numbers on the outline or the land pattern (only a dot at pin 1): two columns of five pads of 2.5 x 1.75 mm at a pitch of 2.5 mm, 13.0 mm between the columns."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

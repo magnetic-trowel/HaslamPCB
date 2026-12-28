@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-S3",
+ "manufacturer": "Espressif Systems",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ESP32[-_ ]?S3(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf",
+   "revision": "v2.2",
+   "retrieved": "2026-12-24",
+   "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.088,
+   "cond": "Wi-Fi RX 802.11b/g/n HT20, peak value as tabulated, CPU idle and peripherals disabled, 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 66, Table 5-7"
+  },
+  "supply_min_A": {
+   "typ": 0.0329,
+   "cond": "modem-sleep, 240 MHz, both cores waiting (WAITI), peripheral clocks disabled",
+   "src": "ds",
+   "loc": "p. 67, Table 5-9"
+  },
+  "supply_max_A": {
+   "typ": 0.34,
+   "cond": "Wi-Fi TX 802.11b 1 Mbps @21 dBm, 100 % duty cycle, peak",
+   "src": "ds",
+   "loc": "p. 66, Table 5-7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "All values are typical peaks; no maximum is printed. The pins' load currents and an outside flash or PSRAM are not included.",
+   "used": "CPU waiting with the radio off as the low end, receiving as nominal, transmitting as the high end."
+  }
+ ]
+}

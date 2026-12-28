@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL97516IUZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL97516IUZ: 2.3 to 5.5 V input, non-synchronous boost with a 2 A, 200 mohm switch, 620 kHz or 1.25 MHz by a pin, current-mode control with external compensation, 8-lead MSOP.",
+ "family": "ISL97516",
+ "variants": [
+  {
+   "mpn": "ISL97516IUZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl97516-datasheet",
+   "revision": "Rev 6.00",
+   "retrieved": "2026-12-24",
+   "sha256": "92a9ef850954be18f918a55f964c9eb49b097ce5e0af5ef5d6e0f245cf9839b1",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "MSOP, 8 leads",
+  "loc": "pins from p. 2; body (greatest height) and lands from the drawing on p. 9",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    -0.975,
+    1.4,
+    0.4
+   ],
+   [
+    2,
+    -2.2,
+    -0.325,
+    1.4,
+    0.4
+   ],
+   [
+    3,
+    -2.2,
+    0.325,
+    1.4,
+    0.4
+   ],
+   [
+    4,
+    -2.2,
+    0.975,
+    1.4,
+    0.4
+   ],
+   [
+    5,
+    2.2,
+    0.975,
+    1.4,
+    0.4
+   ],
+   [
+    6,
+    2.2,
+    0.325,
+    1.4,
+    0.4
+   ],
+   [
+    7,
+    2.2,
+    -0.325,
+    1.4,
+    0.4
+   ],
+   [
+    8,
+    2.2,
+    -0.975,
+    1.4,
+    0.4
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "EN",
+   "4": "GND",
+   "5": "LX",
+   "6": "VDD",
+   "7": "FSEL",
+   "8": "SS"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 27.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 135.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "cond": "FB 1.3 V, not switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_switching_uA": {
+   "typ": 3000.0,
+   "max": 4000.0,
+   "cond": "FB 1.0 V, switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.272,
+   "typ": 1.294,
+   "max": 1.309,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 1.7,
+   "typ": 2.0,
+   "cond": "peak input current",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 92.0,
+   "cond": "600 kHz setting",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1250.0,
+   "max": 1500.0,
+   "cond": "FSEL at VDD",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_low_kHz": {
+   "min": 500.0,
+   "typ": 620.0,
+   "max": 740.0,
+   "cond": "FSEL at ground",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_mohm": {
+   "typ": 200.0,
+   "cond": "VDD 2.7 V, 1 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "min": 70.0,
+   "typ": 130.0,
+   "max": 150.0,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 2.1,
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_uA": {
+   "min": 4.0,
+   "typ": 6.0,
+   "max": 8.0,
+   "cond": "VIN 3.3 V, VOUT 12 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_range_kHz": {
+   "min": 620.0,
+   "max": 1250.0,
+   "cond": "two steps by the pin FSEL, typical values",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1250 kHz with FSEL at VDD, 620 kHz with FSEL at ground",
+   "src": "ds",
+   "loc": "p. 3 switching frequency accuracy",
+   "check": "1000 to 1500 kHz, 500 to 740 kHz.",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(1 + R1/R2), V_FB 1.294 V, R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 6",
+   "check": "computed: R1 85.2 kohm, R2 10 kohm: 12.32 V"
+  }
+ },
+ "notes": [
+  "The first page is marked as not recommended for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

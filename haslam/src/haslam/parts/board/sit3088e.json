@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT3088E",
+ "manufacturer": "SIT",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SIT3088E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4f8533eac3a7f032cf719015a8b0adba.pdf?productCode=C601076",
+   "revision": "V1.9",
+   "retrieved": "2026-12-24",
+   "sha256": "6ec189282d22eefc2f367755933f849c0b21815f284263ccf66af7544e371412"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00028,
+   "cond": "ICC2, /RE = DE = VCC, VCC = 5 V: typ 280 uA (250 uA at 3.3 V)",
+   "src": "ds",
+   "loc": "p. 4, supply current table"
+  },
+  "supply_min_A": {
+   "typ": 0.00027,
+   "cond": "ICC1, /RE = DE = 0 V, VCC = 5 V: typ 270 uA (240 uA at 3.3 V)",
+   "src": "ds",
+   "loc": "p. 4, supply current table"
+  },
+  "supply_max_A": {
+   "typ": 0.0281,
+   "cond": "computed: 0.28 mA typ plus the bus current of the driver, VOD at least 1.5 V into 54 ohm (p. 3) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 4, supply current table",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the current without a bus load; the current of a driver on a line terminated at both ends (54 ohm) comes on top while it sends. The loaded output voltage is printed as a range from 1.5 V to VCC, so the high end is a lower bound.",
+   "used": "driver enabled without load as nominal, receiving as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

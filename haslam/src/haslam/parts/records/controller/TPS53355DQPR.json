@@ -1,0 +1,433 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS53355DQPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS53355DQPR: 1.5-15 V power input, 30 A synchronous step-down converter with integrated 5/2 mohm switches, 4.5-25 V control supply, D-CAP adaptive on-time, eight steps from 250 to 970 kHz by a resistor, 0.6 V reference, current limit by a resistor, 0.7 to 5.6 ms soft start and pulse skipping by a resistor, power good, LSON-CLIP-22 (DQP), 6 x 5 mm, thermal pad.",
+ "family": "TPS53355",
+ "variants": [
+  {
+   "mpn": "TPS53355DQPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps53355.pdf",
+   "revision": "SLUSAE5G - AUGUST 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "2afb6faed1207127163f7d94f07cbe8fbb126ce538e33ab8da4336825b4271d1"
+  }
+ ],
+ "params": {
+  "vdd_V": {
+   "min": 4.5,
+   "max": 25.0,
+   "cond": "VDD, supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 420.0,
+   "max": 590.0,
+   "cond": "into VDD, not switching, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RF open, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 35.0,
+   "cond": "VIN 17 V, VOUT 0.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 150.0,
+   "typ": 260.0,
+   "max": 400.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.0,
+   "typ": 4.2,
+   "max": 4.33,
+   "cond": "VREG",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_V": {
+   "min": 1.5,
+   "max": 15.0,
+   "cond": "VIN, power conversion input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_max_A": {
+   "max": 30.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "shutdown_uA": {
+   "max": 10.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 2.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.4,
+   "typ": 10.0,
+   "max": 10.6,
+   "cond": "TRIP source, 25 C; 4700 ppm/K",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 68.5,
+   "typ": 75.0,
+   "max": 81.5,
+   "cond": "TRIP at 2.4 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 27.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 17.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 5.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 5.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 1070,
+   "cond": "the lowest and the highest of the eight steps, with tolerance",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "One resistor at RF, eight steps: 0 ohm to GND 250 kHz, 187 kohm to GND 300, 619 kohm to GND 400, open 500, 866 kohm to VREG 650, 309 kohm to VREG 750, 124 kohm to VREG 850, 0 ohm to VREG 970 kHz",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "open: 500 kHz typ, 450 to 550"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT - ripple/2 - 0.6 V)/0.6 V*R2, ripple the output ripple I_ripple*ESR; R1 from the output to VFB, R2 to ground",
+   "src": "ds",
+   "loc": "p. 29 eq. 20",
+   "check": "V_OUT 1.2 V, no ripple, R2 10 kohm: 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_TRIP = (I_OCP - half the ripple current)*32*R_DS(on)/10 uA, with 1.5 mohm for about 30 A and 1.7 mohm for about 10 A; I_OCP the load current at the limit",
+   "src": "ds",
+   "loc": "p. 24 eq. 10",
+   "check": "valley 30 A: 144 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor at TRIP, see equations.current_limit_setting; the table gives only the threshold voltage"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "LSON-CLIP-22 (DQP), 6 x 5 mm, thermal pad",
+  "body_mm": [
+   6,
+   5,
+   1.5
+  ],
+  "pins": {
+   "1": "VFB",
+   "2": "EN",
+   "3": "PGOOD",
+   "4": "VBST",
+   "5": "NC",
+   "6": "LL",
+   "7": "LL",
+   "8": "LL",
+   "9": "LL",
+   "10": "LL",
+   "11": "LL",
+   "12": "VIN",
+   "13": "VIN",
+   "14": "VIN",
+   "15": "VIN",
+   "16": "VIN",
+   "17": "VIN",
+   "18": "VREG",
+   "19": "VDD",
+   "20": "MODE",
+   "21": "TRIP",
+   "22": "RF",
+   "23": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 40 to 42, DQP drawings (images, read by eye): 0.85 x 0.28 mm lands, 0.5 mm pitch, 5.8 mm over the ends, pad 3.24 x 5.48 mm",
+  "lands_mm": [
+   [
+    "1",
+    -2.475,
+    -2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "2",
+    -2.475,
+    -2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "3",
+    -2.475,
+    -1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "4",
+    -2.475,
+    -1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "5",
+    -2.475,
+    -0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "6",
+    -2.475,
+    0.0,
+    0.85,
+    0.28
+   ],
+   [
+    "7",
+    -2.475,
+    0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "8",
+    -2.475,
+    1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "9",
+    -2.475,
+    1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "10",
+    -2.475,
+    2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "11",
+    -2.475,
+    2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "12",
+    2.475,
+    2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "13",
+    2.475,
+    2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "14",
+    2.475,
+    1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "15",
+    2.475,
+    1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "16",
+    2.475,
+    0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "17",
+    2.475,
+    0.0,
+    0.85,
+    0.28
+   ],
+   [
+    "18",
+    2.475,
+    -0.5,
+    0.85,
+    0.28
+   ],
+   [
+    "19",
+    2.475,
+    -1.0,
+    0.85,
+    0.28
+   ],
+   [
+    "20",
+    2.475,
+    -1.5,
+    0.85,
+    0.28
+   ],
+   [
+    "21",
+    2.475,
+    -2.0,
+    0.85,
+    0.28
+   ],
+   [
+    "22",
+    2.475,
+    -2.5,
+    0.85,
+    0.28
+   ],
+   [
+    "23",
+    0,
+    0,
+    3.24,
+    5.48
+   ]
+  ]
+ }
+}

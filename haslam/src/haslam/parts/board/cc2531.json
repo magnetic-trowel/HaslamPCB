@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2531",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2531(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2531.pdf",
+   "revision": "SWRS086A, September 2009, revised June 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "a2d153a0db7533aef3e650b2bb589a9f6589549b09bedd843eb10d7061bb0c12"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0243,
+   "max": 0.0296,
+   "cond": "radio receiving, waiting for signal, CPU idle: typ 24.3 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0065,
+   "max": 0.0089,
+   "cond": "32 MHz crystal running, radio off, medium CPU activity: typ 6.5 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0396,
+   "cond": "radio sending at 4.5 dBm, CPU idle: max 39.6 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V: waiting for a packet 24.3 mA typ, 29.6 mA max, sending at 4.5 dBm 33.5 mA typ, 39.6 mA max, processor running with the radio off 6.5 mA typ, sleeping with the timer on 1 uA.",
+   "used": "receiving as nominal, the processor alone as the low end, sending at 4.5 dBm as the high end."
+  }
+ ]
+}

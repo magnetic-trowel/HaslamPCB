@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASM330LHH",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ASM330LHH(?![XB])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/979f4ba0063d17cc133b979b0927758f.pdf?productCode=C459826",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "5447ee161020bdf3d068f20121de7eae3592279285319d9d6ec696655800d269"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0013,
+   "cond": "GA_Idd, gyroscope and accelerometer, ODR = 1.6 kHz: typ 1.3 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0016,
+   "cond": "GA_Idd, gyroscope and accelerometer, ODR = 1.6 kHz: max 1.6 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00036,
+   "cond": "A_Idd, accelerometer alone: typ 360 uA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Gyroscope and accelerometer 1.3 mA typ, 1.6 mA max; accelerometer alone 360 uA.",
+   "used": "both sensors on; the accelerometer alone as the low end."
+  }
+ ]
+}

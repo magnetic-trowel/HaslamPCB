@@ -1,0 +1,531 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24773RUYR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24773RUYR: 4.5-24 V input step-down battery charge controller for one to four lithium cells with narrow voltage DC power path, processor hot output and power monitor, 600 kHz to 1.2 MHz, external N-channel transistors, set over I2C, 1.2 MHz by default, WQFN-28 (RUY0028A).",
+ "family": "bq24770 and bq24773",
+ "variants": [
+  {
+   "mpn": "BQ24770RUYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24773RUYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24773.pdf",
+   "revision": "SLUSC03C - AUGUST 2014 - REVISED DECEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "19cf3dc93c2116777f1a60b67302c0ac811cf69c0e029842ae0727f7d5349efa"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "input operating range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 30.0,
+   "cond": "PHASE; -4 V at 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vreg_V": {
+   "min": 1.024,
+   "max": 19.2,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vsys_min_V": {
+   "min": 1.024,
+   "max": 19.2,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "charge_sense_mV": {
+   "min": 0.0,
+   "max": 81.28,
+   "cond": "SRP to SRN",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iprecharge_A": {
+   "typ": 0.384,
+   "cond": "clamp of the precharge current",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "regn_V": {
+   "min": 5.0,
+   "typ": 5.5,
+   "max": 6.0,
+   "cond": "VCC above 10 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.5,
+   "typ": 2.7,
+   "max": 2.9,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 22.0,
+   "max": 30.0,
+   "cond": "VBAT 16.8 V, low power mode; 114 typ, 150 max with it off",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 650.0,
+   "max": 815.0,
+   "cond": "adapter standby, 20 V, VBAT 12.6 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "acok_V": {
+   "min": 2.37,
+   "typ": 2.4,
+   "max": 2.43,
+   "cond": "ACDET rising",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "vin_ovp_V": {
+   "min": 24.0,
+   "typ": 26.0,
+   "max": 28.0,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 5.96,
+   "typ": 6.17,
+   "max": 6.37,
+   "cond": "two to four cells, rising; 2.89 min, 3.10 typ, 3.31 max for one cell",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "clock_kHz": {
+   "min": 680.0,
+   "typ": 800.0,
+   "max": 920.0,
+   "cond": "register 0x12[9:8] = 01, default of the bq24770; 1200 typ with 11, default of the bq24773",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 4.0,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 0.65,
+   "max": 1.3,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 5.5,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 1.45,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 29.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 6.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 6.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 510,
+   "max": 1380,
+   "cond": "600, 800, 1000 and 1200 typ over the register settings, with tolerance",
+   "src": "ds",
+   "loc": "p. 11 PWM oscillator",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Register 0x12[9:8]: 600 kHz with 00, 800 kHz with 01, 1 MHz with 10, 1.2 MHz with 11",
+   "set_by": "register",
+   "src": "ds",
+   "loc": "p. 11 PWM oscillator, p. 3 device comparison",
+   "check": "01: 680 to 920 kHz"
+  },
+  "charge_current": {
+   "expr": "ChargeCurrent() register in 64 mA steps, 128 mA to 8.128 A, with a 10 mohm sense resistor; other resistors scale it by 10 mohm/R_SR",
+   "src": "ds",
+   "loc": "p. 32 charge current register",
+   "check": "register 1000h: 4096 mA at 10 mohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "no termination in the chip: the host stops the charge"
+  },
+  {
+   "key": "recharge_drop_V",
+   "reason": "the host restarts the charge"
+  },
+  {
+   "key": "icharge_max_A",
+   "reason": "follows the transistors and the sense resistor: 81.28 mV over R_SR at most"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger with external transistors"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "no ratio: a clamp, see iprecharge_A"
+  },
+  {
+   "key": "battery_leakage_uA",
+   "reason": "see battery_standby_uA"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-28 (RUY0028A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "ACN",
+   "2": "ACP",
+   "3": "CMSRC",
+   "4": "ACDRV",
+   "5": "ACOK",
+   "6": "ACDET",
+   "7": "IADP",
+   "8": "IBAT",
+   "9": "PMON",
+   "10": "PROCHOT",
+   "11": "SDA",
+   "12": "SCL",
+   "13": "CMPIN",
+   "14": "CMPOUT",
+   "15": "BATPRES",
+   "16": "CELL",
+   "17": "BAT",
+   "18": "BATDRV",
+   "19": "SRN",
+   "20": "SRP",
+   "21": "ILIM",
+   "22": "GND",
+   "23": "LODRV",
+   "24": "REGN",
+   "25": "BTST",
+   "26": "HIDRV",
+   "27": "PHASE",
+   "28": "VCC",
+   "29": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "2",
+    -1.9,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "3",
+    -1.9,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "4",
+    -1.9,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "5",
+    -1.9,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "6",
+    -1.9,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "7",
+    -1.9,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "8",
+    -1.2,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "9",
+    -0.8,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "10",
+    -0.4,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "11",
+    0.0,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "12",
+    0.4,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "13",
+    0.8,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "14",
+    1.2,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "15",
+    1.9,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "16",
+    1.9,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "17",
+    1.9,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "18",
+    1.9,
+    -0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "19",
+    1.9,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "20",
+    1.9,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "21",
+    1.9,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "22",
+    1.2,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "23",
+    0.8,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "24",
+    0.4,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "25",
+    -0.0,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "26",
+    -0.4,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "27",
+    -0.8,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "28",
+    -1.2,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "29",
+    0,
+    0,
+    2.6,
+    2.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 52 RUY0028A land pattern"
+ }
+}

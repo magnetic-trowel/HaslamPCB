@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74HC590",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74HC590(?![0-9])",
+ "summary": "74HC590: 8-bit counter with output register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b5820e13bf9c35f07e622b71d0f56821.pdf?productCode=C547118",
+   "revision": "Rev. 5 - 17 January 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "90b719ff94a8bf512611445a65287ee9d7c098e78d26c60b0472f7bc69c5860d",
+   "note": "copy of the maker's sheet kept by LCSC under C547118"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 44.0,
+   "cond": "Cpd, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "output_high_V": {
+   "min": 4.18,
+   "typ": 4.31,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.17,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 17.0,
+   "max": 28.0,
+   "cond": "tpd, CPR to Qn, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

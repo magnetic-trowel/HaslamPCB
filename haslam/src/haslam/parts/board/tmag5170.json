@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMAG5170",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMAG5170(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5170.pdf",
+   "revision": "SBASAF4, September 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "9a888e7e03c7f68c15a6f18b6773a9821fcedb01d236a671fe2e81eeaf3a0d6a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0034,
+   "cond": "IACT, active mode, VCC = 5.5 V: 3.4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.5e-06,
+   "cond": "IVCC_DCM, one channel, 1 Hz, VCC = 5 V: 1.5 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0034,
+   "cond": "IACT, active mode, the busiest state: 3.4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring without a pause 3.4 mA; duty-cycled 245 uA at 1000 readings per second of one axis, 32 uA at 100, 1.5 uA at one; standby 840 uA.",
+   "used": "measuring without a pause as nominal, one reading per second as the low end."
+  }
+ ]
+}

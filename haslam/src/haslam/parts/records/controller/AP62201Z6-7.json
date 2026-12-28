@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP62201Z6-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP62201Z6-7: 4.2 to 18 V input, 2 A synchronous buck, 90/65 mohm switches, 750 kHz, forced continuous conduction, constant on-time control, SOT563.",
+ "family": "AP62201",
+ "variants": [
+  {
+   "mpn": "AP62201Z6-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a91f9ca1fe9131422e3b34840e5f9a86.pdf",
+   "revision": "Rev. 6 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "33d13b59c3ae9208457fab4d71c3c99ccb2dda50076c088cb99ca58f5b80bda7",
+   "note": "copy of the maker's sheet kept by LCSC under C2158024"
+  }
+ ],
+ "package": {
+  "name": "SOT563",
+  "loc": "pins from p. 3; body (greatest height) and lands from the drawing on p. 22",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.635,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    2,
+    -0.635,
+    -0.0,
+    0.67,
+    0.3
+   ],
+   [
+    3,
+    -0.635,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    4,
+    0.635,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    5,
+    0.635,
+    -0.0,
+    0.67,
+    0.3
+   ],
+   [
+    6,
+    0.635,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "BST",
+   "5": "EN",
+   "6": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.2,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "DC, 22 V for 400 ms",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 160.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 7.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 1.3,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 270.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.9,
+   "max": 4.15,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.6,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 65.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.4,
+   "max": 2.8,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "valley"
+  },
+  "clock_kHz": {
+   "typ": 750.0,
+   "cond": "VOUT 5 V, continuous conduction",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "typ": 220.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_rising_V": {
+   "typ": 1.2,
+   "max": 1.25,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_falling_V": {
+   "min": 1.04,
+   "typ": 1.1,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 2.5,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.5,
+   "cond": "SW, 20 ns",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 2.0,
+   "cond": "SW, 20 ns, above the input",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 750 kHz at 5 V output fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "An on-time control; the clock moves with the working point.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "computed: R1 52.3 kohm, R2 10 kohm: 4.984 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

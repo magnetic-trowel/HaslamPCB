@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS61WV5128BLL",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS6[14]WV5128[AB]LL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d47f2d5b28ef25204ca4b6597d46c931.pdf?productCode=C2063534",
+   "revision": "Rev. I",
+   "retrieved": "2026-12-25",
+   "sha256": "8247c7f71d22b22121b5951bc17f731b4a7c7e9573790dbd6ce9043d77fd383e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "ICC, dynamic operating current: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 6, power supply characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "ICC, dynamic operating current, 8 ns, industrial: max 55 mA",
+   "src": "ds",
+   "loc": "p. 6, power supply characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the highest rate 25 mA typ, 55 mA max (8 ns, industrial), 45 mA max (10 ns, industrial); selected without cycling at most 40 mA. The low-power ALS and BLS parts have a table of their own.",
+   "used": "cycling at the highest rate."
+  }
+ ]
+}

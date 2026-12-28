@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24LC1025",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24(AA|LC|FC)1025(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5db9aaebaade99daef954b84e8b7d86b.pdf?productCode=C84770",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "912f93f6c367e2e0ac36ea14b466a3d2dfe8593c5d9853247a9013b289cd6ac2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.00045,
+   "cond": "ICC read, VCC = 5.5 V, SCL = 400 kHz: max 450 uA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICC write, VCC = 5.5 V: max 5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading 450 uA, writing 5 mA, standby 5 uA.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

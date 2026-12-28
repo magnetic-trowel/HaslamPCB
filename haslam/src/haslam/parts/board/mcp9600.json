@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP9600",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MCP9600",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dd321f0dd13824ddf181176cff53a3fa.pdf?productCode=C220851",
+   "revision": "DS20005426C",
+   "retrieved": "2026-12-25",
+   "sha256": "4bd4d5833b693a47701fe42f2d4e625f67ffcc59c39984ce3857f481944ce72b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0015,
+   "max": 0.0025,
+   "cond": "I2C active current or during tCALC, 85 C: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "max": 0.0005,
+   "cond": "I2C inactive current: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "I2C active current or during tCALC, 85 C: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Waiting for the bus 0.3 mA typ, 0.5 mA max; while the bus is active or a result is computed 1.5 mA typ, 2.5 mA max; shut down 2 uA.",
+   "used": "the bus active or computing as nominal and maximum, the bus idle as the low end."
+  }
+ ]
+}

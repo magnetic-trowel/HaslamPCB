@@ -1,0 +1,158 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSR 1-2450",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TSR 1-2450: 6.5 to 36 V input, fixed 5 V output, 1 A buck module with everything inside, 400 to 500 kHz, pin-compatible with a 7805 regulator, SIP-3.",
+ "family": "TSR 1: 1.2 to 15 V",
+ "variants": [
+  {
+   "mpn": "TSR 1-2450",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/2da1/0900766b816ed3da.pdf",
+   "revision": "Rev. June 20. 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "871972f34c4f3bbc2e3a8bac4d7fdcba11d10432a9deb4c95bee78427295cf37",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SIP-3 module, 2.54 mm pitch",
+  "body_mm": [
+   11.7,
+   7.5,
+   10.1
+  ],
+  "loc": "p. 3: nominal, 0.5 mm of tolerance",
+  "pins": {
+   "1": "+VIN",
+   "2": "GND",
+   "3": "+VOUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.5,
+   "max": 36.0,
+   "cond": "above 32 V a 22 uF, 50 V input capacitor is needed",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "cout_uF": {
+   "max": 470.0,
+   "cond": "load capacitance, none is needed",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "cond": "page 1 says 2 mA",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "max": 500.0,
+   "cond": "TA 25 C, nominal input, full load",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "rise_time_ms": {
+   "typ": 2.0,
+   "cond": "10 to 90 %",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "efficiency_pct": {
+   "typ": 94.0,
+   "cond": "6.5 V in, 84 % at 36 V, 1 A",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "ripple_mV": {
+   "max": 50.0,
+   "cond": "20 MHz",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "current_limit_A": {
+   "typ": 2.5,
+   "cond": "TA 25 C, nominal input, full load",
+   "src": "ds",
+   "loc": "p. 2"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 400 to 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 2 switching frequency",
+   "check": "internal.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5 V fixed inside",
+   "src": "ds",
+   "loc": "p. 1",
+   "check": "2 % accuracy at full load (p. 2)."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed inside and the sheet gives no reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet limits the ambient, 85 C with 2.4 %/K of derating above 60 C, not the junction."
+  },
+  {
+   "key": "tj_abs_max_C",
+   "reason": "The sheet limits the ambient, not the junction."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The sheet gives only the input range."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives only a derating slope (p. 2)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

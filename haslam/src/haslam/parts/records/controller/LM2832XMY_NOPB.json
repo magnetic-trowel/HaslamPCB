@@ -1,0 +1,277 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2832XMY/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2832XMY: 3-5.5 V input, 2.0 A non-synchronous step-down converter with an integrated 155 mohm P-channel switch, 1.6 MHz, internally compensated current mode, 0.6 V reference, internal soft start, VSSOP-8 with pad (DGN0008A).",
+ "family": "LM2832",
+ "variants": [
+  {
+   "mpn": "LM2832XMY/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2832YMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2832ZMY/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2832.pdf",
+   "revision": "SNVS455A - AUGUST 2006 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "b6bbd4ba77876f15737381a3232dc2cdf5334710c8cca31513351803a62523dc"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 4.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 30.0,
+   "cond": "front page, \"as low as\"",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.85,
+   "typ": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.03,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.584,
+   "typ": 0.6,
+   "max": 0.616,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 155.0,
+   "max": 240.0,
+   "cond": "P-channel, 25 C typ, over temperature max",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.73,
+   "max": 2.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.4,
+   "typ": 3.25,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "3 x 3 in board, 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 18.0,
+   "cond": "junction to case, soldered to that board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1600.0,
+   "max": 1950.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "supply_switching_mA": {
+   "typ": 3.3,
+   "max": 5.0,
+   "cond": "FB at 0.55 V, switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version, 1.6 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1600 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 225 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 13",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 20 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives the supply current while switching only, see supply_switching_mA"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 with pad (DGN0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VIND",
+   "2": "VINA",
+   "3": "GND",
+   "4": "EN",
+   "5": "GND",
+   "6": "FB",
+   "7": "GND",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 DGN0008A land pattern"
+ }
+}

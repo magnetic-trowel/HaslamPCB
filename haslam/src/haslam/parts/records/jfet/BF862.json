@@ -1,0 +1,335 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BF862",
+ "manufacturer": "NXP",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BF862: low noise N-channel JFET, 20 V, 45 mS, 0.8 nV/√Hz, SOT-23-3 (TO-236AB, NXP SOT23).",
+ "family": "NXP BF862, low noise N-channel JFET",
+ "variants": [
+  {
+   "mpn": "BF862",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/BF862.pdf",
+   "revision": "2000 Jan 05",
+   "retrieved": "2026-12-25",
+   "sha256": "47a21a207fbc5512d39eba2d79aad675fabec208eead62f83834aa54d8de5c06"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236AB, NXP SOT23)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 8 package outline, body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.3,
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "VDS 8 V, ID 1 µA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 10.0,
+   "max": 25.0,
+   "cond": "VDS 8 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 15 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.035,
+   "typ": 0.045,
+   "cond": "VDS 8 V, VGS 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 10.0,
+   "cond": "VDS 8 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 1.9,
+   "cond": "VDS 8 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "noise_nV_rtHz": {
+   "typ": 0.8,
+   "cond": "VDS 8 V, VGS 0, 100 kHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "soldering point of the gate up to 90 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "id_max_mA": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_js_K_W": {
+   "typ": 200.0,
+   "cond": "junction to the soldering point of the gate lead",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vgs": {
+   "x": "vgs_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     17.48
+    ],
+    [
+     0.02584,
+     16.44
+    ],
+    [
+     0.1008,
+     13.59
+    ],
+    [
+     0.1758,
+     10.87
+    ],
+    [
+     0.2376,
+     8.786
+    ],
+    [
+     0.3126,
+     6.477
+    ],
+    [
+     0.3572,
+     5.224
+    ],
+    [
+     0.4094,
+     3.914
+    ],
+    [
+     0.4876,
+     2.265
+    ],
+    [
+     0.5773,
+     0.9062
+    ],
+    [
+     0.6596,
+     0.3179
+    ],
+    [
+     0.733,
+     0.0
+    ]
+   ],
+   "cond": "VDS 8 V, 25 C, typical part",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 7",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0276,
+     0.7444
+    ],
+    [
+     0.05127,
+     1.521
+    ],
+    [
+     0.08606,
+     3.063
+    ],
+    [
+     0.1384,
+     4.181
+    ],
+    [
+     0.1559,
+     4.906
+    ],
+    [
+     0.1907,
+     5.571
+    ],
+    [
+     0.2255,
+     6.509
+    ],
+    [
+     0.243,
+     7.083
+    ],
+    [
+     0.353,
+     9.237
+    ],
+    [
+     0.4518,
+     10.68
+    ],
+    [
+     0.4693,
+     11.01
+    ],
+    [
+     0.5329,
+     11.71
+    ],
+    [
+     0.5882,
+     12.23
+    ],
+    [
+     0.6611,
+     12.8
+    ],
+    [
+     0.6783,
+     12.86
+    ],
+    [
+     0.7131,
+     13.16
+    ],
+    [
+     0.8002,
+     13.52
+    ],
+    [
+     0.8353,
+     13.73
+    ],
+    [
+     0.9049,
+     13.97
+    ],
+    [
+     1.131,
+     14.49
+    ],
+    [
+     1.445,
+     14.97
+    ],
+    [
+     2.002,
+     15.52
+    ],
+    [
+     2.943,
+     16.09
+    ],
+    [
+     3.988,
+     16.51
+    ],
+    [
+     6.586,
+     17.18
+    ],
+    [
+     7.994,
+     17.45
+    ],
+    [
+     9.997,
+     17.72
+    ]
+   ],
+   "cond": "VGS 0, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig. 8",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the thermal resistance to the soldering point of the gate lead."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws the case without a land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

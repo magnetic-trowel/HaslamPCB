@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1032",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1032(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1032-d.pdf",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "fcbe842cd0b75fe90ecc4c5526d94bb272e425982e3d686c1349d05b9a2a71d5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.015,
+   "cond": "ICC, receivers enabled: max 15 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed: 15 mA enabled, 5 mA disabled.",
+   "used": "the enabled maximum."
+  }
+ ]
+}

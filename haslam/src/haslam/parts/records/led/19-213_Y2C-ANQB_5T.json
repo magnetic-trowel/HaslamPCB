@@ -1,0 +1,177 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "19-213/Y2C-ANQB/5T",
+ "manufacturer": "Everlight",
+ "class": "led",
+ "chips": {
+  "yellow": [
+   "1",
+   "2"
+  ]
+ },
+ "status": "research record",
+ "summary": "19-213/Y2C-ANQB/5T: LED, yellow, AlGaInP, 0603 (1608 metric).",
+ "family": "Everlight 19-213",
+ "variants": [
+  {
+   "mpn": "19-213/Y2C-ANQB/5T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlighteurope.com/custom/files/datasheets/DSE-0026009.pdf",
+   "revision": "DSE-0026009 Rev.1",
+   "retrieved": "2026-12-25",
+   "sha256": "552ec80ecb2db3a71e24a1925bb03807e9ceed8d68915d33ec1b55371f4d0df6"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    0.625,
+    0,
+    0.55,
+    0.9
+   ],
+   [
+    2,
+    -0.625,
+    0,
+    0.75,
+    0.9
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.; the pad of the cathode is the longer one, 1.25 between the centres, of a drawing that is a picture",
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 6 recommended pads; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "min": 1.75,
+   "max": 2.35,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 25.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 50.0,
+   "cond": "1/10 duty, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.06,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 120.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "min": 585.5,
+   "max": 594.5,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 591.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 28.5,
+   "max": 112.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure reader does not follow the axes of this figure: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure reader does not follow the axes of this figure: it was not read."
+  },
+  {
+   "key": "vr_max_V",
+   "reason": "The sheet rates no reverse voltage and says the part is not designed for reverse operation; 5 V is that of the leakage test."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN9673QX",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN9673QX: power factor controller for three interleaved continuous-conduction boost channels with external MOSFETs or IGBTs, average current mode, 18 to 40 kHz or 55 to 75 kHz by a resistor, channel management, brown-out, output voltage adjustable from outside, LQFP-32 (case 561AB).",
+ "family": "FAN9673",
+ "variants": [
+  {
+   "mpn": "FAN9673QX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan9673-d.pdf",
+   "revision": "Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "beee43a5a109a85c7db6be957bd66184a17441c05f765b9ede3504a5dd231803"
+  }
+ ],
+ "package": {
+  "name": "LQFP-32 (case 561AB)",
+  "body_mm": [
+   7,
+   7,
+   1.6
+  ],
+  "pins": {
+   "1": "BIBO",
+   "2": "PVO",
+   "3": "ILIMIT",
+   "4": "GC",
+   "5": "RI",
+   "6": "RLPK",
+   "7": "ILIMIT2",
+   "8": "LPK",
+   "9": "RDY",
+   "10": "IEA1",
+   "11": "IEA2",
+   "12": "IEA3",
+   "13": "CM1",
+   "14": "CM2",
+   "15": "CM3",
+   "16": "VIR",
+   "17": "LS",
+   "18": "CS3-",
+   "19": "CS3+",
+   "20": "CS2-",
+   "21": "CS2+",
+   "22": "CS1-",
+   "23": "CS1+",
+   "24": "GND",
+   "25": "OPFC3",
+   "26": "OPFC2",
+   "27": "OPFC1",
+   "28": "VDD",
+   "29": "FBPFC",
+   "30": "VEA",
+   "31": "SS",
+   "32": "IAC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 25"
+ },
+ "params": {
+  "vin_V": {
+   "typ": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 30.0,
+   "typ": 32.0,
+   "max": 34.0,
+   "cond": "25 kohm at RI",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 4000.0,
+   "typ": 6000.0,
+   "max": 7000.0,
+   "cond": "VDD 14 V, no switching, 25 kohm at RI",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 77.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 0.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "startup_uA": {
+   "typ": 30.0,
+   "max": 80.0,
+   "cond": "VDD 0.1 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.7,
+   "typ": 12.8,
+   "max": 13.9,
+   "cond": "VDD 15 V, limits from TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 2.0,
+   "max": 3.0,
+   "cond": "VDD 15 V, limits from TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 23.0,
+   "typ": 24.0,
+   "max": 25.0,
+   "cond": "VDD 15 V, limits from TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_high_range_kHz": {
+   "min": 58.0,
+   "typ": 62.0,
+   "max": 66.0,
+   "cond": "12.5 kohm at RI",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 94.0,
+   "typ": 97.0,
+   "cond": "VDD 15 V, limits from TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "typ": 600.0,
+   "cond": "10.7 kohm at RI",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 100.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "peak_limit_threshold_mV": {
+   "typ": 1480.0,
+   "cond": "30 kohm at ILIMIT2, 25 kohm at RI",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "peak_limit_source_uA": {
+   "typ": 49.5,
+   "cond": "ILIMIT2, 25 kohm at RI",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 250.0,
+   "cond": "VDD 15 V, limits from TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "VDD 15 V, limits from TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.7,
+   "typ": 2.75,
+   "max": 2.8,
+   "cond": "FBPFC",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 1.0,
+   "typ": 1.05,
+   "max": 1.1,
+   "cond": "pin BIBO",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By a resistor from RI to ground, 10.6 to 44.4 kohm: 25 kohm 32 kHz, 12.5 kohm 62 kHz",
+   "src": "ds",
+   "loc": "p. 4 pin RI, p. 6 oscillator",
+   "method": "text",
+   "check": "computed from the table: R*f is 800 and 775 MHz*ohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = (2.5 V - V_PVO/4)*(1 + R1/R2), R1 from the output to FBPFC, R2 to ground, V_PVO 0 with the pin grounded",
+   "src": "ds",
+   "loc": "p. 17 eq. 7",
+   "method": "text",
+   "check": "computed: 3.7 Mohm, 23.7 kohm, V_PVO 1 V: 353.5 V, the sheet names 354 V"
+  },
+  "current_limit_setting": {
+   "expr": "V_ILIMIT2 = R_ILIMIT2*I_ILIMIT2, compared with the current sense signal of each channel. I_ILIMIT2 is 49.5 uA with 25 kohm at RI",
+   "src": "ds",
+   "loc": "p. 7 peak current limit",
+   "method": "text",
+   "check": "computed: 30 kohm: 1.485 V, the table row"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "Two ranges, 18 to 40 kHz and 55 to 75 kHz (p. 6)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a smallest duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the threshold at ILIMIT2 against the shunt of each channel."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The table holds to a junction of 105 C; the operating junction range stands under the absolute maximum ratings. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

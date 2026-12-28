@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M24C04",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "M24C04-[WRF]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4fbaa61ff6a1833272a57cd6ee319938.pdf?productCode=C2061100",
+   "revision": "Rev 5, October 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "acdd2c1e824df5260b9659a1f96caf0ce1b9988fd62f51b5e937533f2624cbae"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.001,
+   "cond": "ICC, read, 400 kHz, M24C04-W: max 1 mA",
+   "src": "ds",
+   "loc": "p. 24, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed: reading 1 mA, writing 0.5 mA, standby 3 uA at 5.5 V.",
+   "used": "the reading maximum."
+  }
+ ]
+}

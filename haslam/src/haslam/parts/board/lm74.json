@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM74",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM74C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm74.pdf",
+   "revision": "SNIS107K, May 2000, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "5240d1cafc8fb691e5f1e3c80f4117b995218bb8d5493df82279b277ee7fcb35"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00031,
+   "max": 0.00052,
+   "cond": "quiescent current, SOIC, serial bus inactive: typ 310 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00052,
+   "cond": "quiescent current, SOIC, serial bus inactive: max 520 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring without pause, 310 uA typ with and without bus traffic, 520 uA max; the DSBGA package 265 uA typ; shut down 7 uA.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

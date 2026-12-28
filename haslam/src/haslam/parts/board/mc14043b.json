@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14043B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14043B?(?![0-9U])",
+ "summary": "MC14043B: quad SR latch with 3-state outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14043b-d.pdf",
+   "revision": "March, 2022 - Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "123c8663be39577775dc06dd26acfb7f9d5643b894267658377006f02bfffd62"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "supply voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.002,
+   "max": 1.0,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "Cin, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 175.0,
+   "max": 350.0,
+   "cond": "tPLH, input to Q, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, switching characteristics"
+  }
+ },
+ "notes": [
+  "Supply current at VDD = 5 V with 50 pF on all outputs: 0.58 uA for each kHz of the input, plus IDD (page 3)."
+ ]
+}

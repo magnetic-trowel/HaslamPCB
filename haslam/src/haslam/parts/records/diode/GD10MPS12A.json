@@ -1,0 +1,221 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD10MPS12A",
+ "manufacturer": "GeneSiC",
+ "class": "diode",
+ "status": "research record",
+ "summary": "GD10MPS12A: 1200 V 10 A silicon carbide Schottky diode in TO-220-2; VF 1.5 V typ (IF 10 A), IR 10 uA max at 25 C, no curves, no SPICE model.",
+ "family": "GeneSiC Gen4 MPS series, silicon carbide (SiC) merged-PiN Schottky diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://genesicsemi.com/sic-schottky-mps/GD10MPS12A/GD10MPS12A.pdf",
+   "revision": "Rev 21/Jul",
+   "retrieved": "2026-12-25",
+   "sha256": "0a60e7397eb31e7886be7feac9097570533685d305c83cf1022bbaea8cdc6f99"
+  }
+ ],
+ "package": {
+  "name": "TO-220-2 (TO-220AC)",
+  "body_mm": [
+   16.0,
+   10.36,
+   4.64
+  ],
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)",
+   "3": "K (cathode, tab)"
+  },
+  "loc": "p. 6 package outline, maxima",
+  "note": "The sheet calls the tab Case; numbered 3 here.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1200.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 10.0,
+   "cond": "continuous, TC 157 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_135C_A": {
+   "max": 16.0,
+   "cond": "continuous, TC 135 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_100C_A": {
+   "max": 24.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 80.0,
+   "cond": "half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_150C_A": {
+   "max": 64.0,
+   "cond": "half sine pulse of 10 ms, TC 150 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_10us_A": {
+   "max": 400.0,
+   "cond": "pulse of 10 us, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 48.0,
+   "cond": "repetitive peak, half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 163.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "typ": 1.5,
+   "max": 1.8,
+   "cond": "IF 10 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_175C_V": {
+   "typ": 1.9,
+   "cond": "IF 10 A, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "VR 1200 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_175C_uA": {
+   "typ": 7.0,
+   "cond": "VR 1200 V, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 367.0,
+   "cond": "total capacitance, VR 1 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_800V_pF": {
+   "typ": 21.0,
+   "cond": "total capacitance, VR 800 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_400V_nC": {
+   "typ": 22.0,
+   "cond": "total capacitive charge, VR 400 V, 200 A/us",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_800V_nC": {
+   "typ": 32.0,
+   "cond": "total capacitive charge, VR 800 V, 200 A/us",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 0.92,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "eas_J": {
+   "max": 0.091,
+   "cond": "single pulse, L 1.8 mH, IAS 10 A",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.9802,
+   "cond": "at TJ 25 C, from the maker's straight-line model VF = VBI + RDIFF*IF with VBI = -0.00119*TJ + 1.01 V",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.05387,
+   "cond": "at TJ 25 C, from the maker's straight-line model VF = VBI + RDIFF*IF with RDIFF = 1.19e-06*TJ^2 + 0.000165*TJ + 0.049 ohm",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.8612,
+   "cond": "at TJ 125 C, from the maker's straight-line model VF = VBI + RDIFF*IF with VBI = -0.00119*TJ + 1.01 V",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.08822,
+   "cond": "at TJ 125 C, from the maker's straight-line model VF = VBI + RDIFF*IF with RDIFF = 1.19e-06*TJ^2 + 0.000165*TJ + 0.049 ohm",
+   "src": "ds",
+   "loc": "p. 5 Forward Curve Model Equation",
+   "method": "computed"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figures are pictures without vector curves; not read. The maker's straight-line forward model stands in the vf_knee and rd rows."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figures are pictures without vector curves; not read. The maker's straight-line forward model stands in the vf_knee and rd rows."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figures are pictures without vector curves; not read. The maker's straight-line forward model stands in the vf_knee and rd rows."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published: a Schottky diode has only the charge of its junction, the qc rows."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

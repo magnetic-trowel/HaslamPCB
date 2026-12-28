@@ -1,0 +1,442 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP170AMX250TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP170AMX250TCG: 150 mA low-dropout regulator with enable and output discharge, 2.5 V fixed output, 2.2-5.5 V input, 0.5 uA quiescent current, XDFN-4 (1.0 x 1.0 mm, case 711AJ).",
+ "family": "NCP170",
+ "variants": [
+  {
+   "mpn": "NCP170AMX250TCG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp170-d.pdf",
+   "revision": "September, 2022 - Rev. 24",
+   "retrieved": "2026-12-25",
+   "sha256": "118ebc24f79033a4d58f4898dc80c88eb5cbea6941a577263f1863a30e0cf6ea"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "max": 2.55,
+   "cond": "VIN 3.5 V, 1 mA, TJ -40 to 85 C; 1 % at 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.25,
+   "max": 5.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.20 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 0.5,
+   "max": 0.9,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.5,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.225,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 125.0,
+   "cond": "rms, VIN 5.5 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "XDFN4",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 10.0,
+   "cond": "ceramic",
+   "src": "ds",
+   "loc": "p. 21 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 6.667,
+   "cond": "0 to 150 mA; -20 to 20 mV are the limits",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/ mV; times 1/0.15"
+  },
+  "psrr_dB": {
+   "typ": 57.0,
+   "cond": "VIN 3.5 V, 150 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 240.0,
+   "max": 330.0,
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001021,
+     12.55
+    ],
+    [
+     0.003434,
+     12.92
+    ],
+    [
+     0.00713,
+     13.85
+    ],
+    [
+     0.008398,
+     14.54
+    ],
+    [
+     0.009151,
+     15.18
+    ],
+    [
+     0.01001,
+     16.09
+    ],
+    [
+     0.01215,
+     18.87
+    ],
+    [
+     0.01999,
+     30.6
+    ],
+    [
+     0.05875,
+     87.65
+    ],
+    [
+     0.15,
+     225.3
+    ]
+   ],
+   "cond": "VOUT 2.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 13 Figure 12 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     9.999e-06,
+     1.309
+    ],
+    [
+     1.336e-05,
+     1.414
+    ],
+    [
+     1.791e-05,
+     1.5
+    ],
+    [
+     2.585e-05,
+     1.598
+    ],
+    [
+     3.725e-05,
+     1.706
+    ],
+    [
+     5.742e-05,
+     1.871
+    ],
+    [
+     7.611e-05,
+     2.023
+    ],
+    [
+     8.905e-05,
+     2.137
+    ],
+    [
+     0.0001002,
+     2.222
+    ],
+    [
+     0.0001258,
+     2.42
+    ],
+    [
+     0.0001756,
+     2.722
+    ],
+    [
+     0.0002345,
+     3.019
+    ],
+    [
+     0.0002804,
+     3.224
+    ],
+    [
+     0.0003232,
+     3.417
+    ],
+    [
+     0.0003594,
+     3.562
+    ],
+    [
+     0.0004605,
+     3.969
+    ],
+    [
+     0.0005124,
+     4.179
+    ],
+    [
+     0.0005907,
+     4.46
+    ],
+    [
+     0.0006579,
+     4.715
+    ],
+    [
+     0.0007596,
+     5.054
+    ],
+    [
+     0.0008825,
+     5.478
+    ],
+    [
+     0.001156,
+     6.31
+    ],
+    [
+     0.001497,
+     7.197
+    ],
+    [
+     0.001912,
+     8.098
+    ],
+    [
+     0.002363,
+     8.917
+    ],
+    [
+     0.002753,
+     9.53
+    ],
+    [
+     0.003422,
+     10.43
+    ],
+    [
+     0.00425,
+     11.35
+    ],
+    [
+     0.00511,
+     12.15
+    ],
+    [
+     0.006427,
+     13.22
+    ],
+    [
+     0.007125,
+     13.82
+    ],
+    [
+     0.008432,
+     14.99
+    ],
+    [
+     0.01065,
+     16.92
+    ],
+    [
+     0.01255,
+     18.25
+    ],
+    [
+     0.01491,
+     19.86
+    ],
+    [
+     0.01969,
+     22.77
+    ],
+    [
+     0.02493,
+     25.63
+    ],
+    [
+     0.03301,
+     29.58
+    ],
+    [
+     0.04117,
+     33.2
+    ],
+    [
+     0.05245,
+     37.82
+    ],
+    [
+     0.07044,
+     44.55
+    ],
+    [
+     0.08677,
+     50.17
+    ],
+    [
+     0.1005,
+     54.59
+    ],
+    [
+     0.1204,
+     60.89
+    ],
+    [
+     0.1506,
+     69.76
+    ]
+   ],
+   "cond": "VIN 3.5 V, VOUT 2.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 14 Figure 19 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  }
+ },
+ "package": {
+  "name": "XDFN-4 (1.0 x 1.0 mm, case 711AJ)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 26",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.43
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the table gives the current into a shorted output only"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no minimum is required and no maximum is stated (p. 21)"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

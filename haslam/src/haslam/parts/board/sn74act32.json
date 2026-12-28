@@ -1,0 +1,84 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ACT32",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74ACT32(?![0-9])",
+ "summary": "SN74ACT32: quad 2-input OR gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74act32.pdf",
+   "revision": "SCAS530E - AUGUST 1995 - REVISED APRIL 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "bc7ac0649d660ed1db71c67ede49967397dc4324941a6947ab33c2280c9e73d2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.6,
+   "cond": "Ci, VI = VCC or GND, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 40.0,
+   "cond": "Cpd, CL = 50 pF, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 7, operating characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "typ": 6.5,
+   "max": 9.0,
+   "cond": "tPLH, input to output, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 76.0,
+   "max": 145.7,
+   "cond": "junction to ambient, by package: BQA 91.3, D 119.9, DB 96, N 80, NS 76, PW 145.7",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

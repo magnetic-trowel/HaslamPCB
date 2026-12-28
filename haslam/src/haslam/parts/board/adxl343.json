@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADXL343",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADXL343(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/616e25eb92e96421d6efe3d8da52fe81.pdf",
+   "revision": "Rev. 0",
+   "retrieved": "2026-12-24",
+   "sha256": "1faa3f94aebebe932c4d0b314f536317e442712cd379266297fa28a545b6472c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "VS operating voltage range",
+   "src": "ds",
+   "loc": "p. 3, Table 1"
+  },
+  "supply_min_A": {
+   "typ": 3e-05,
+   "cond": "supply current, ODR < 10 Hz: typ 30 uA",
+   "src": "ds",
+   "loc": "p. 3, Table 1"
+  },
+  "supply_A": {
+   "typ": 0.00014,
+   "cond": "supply current, ODR >= 100 Hz, VS = 2.5 V: typ 140 uA",
+   "src": "ds",
+   "loc": "p. 3, Table 1"
+  },
+  "supply_max_A": {
+   "typ": 0.00014,
+   "cond": "the typical value is that of the busiest state that the sheet prints: measuring at 100 Hz and above",
+   "src": "ds",
+   "loc": "p. 3, Table 1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only.",
+   "used": "fast sampling as nominal, slow sampling as the low end, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

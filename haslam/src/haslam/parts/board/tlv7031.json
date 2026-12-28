@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV7031",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV70[34]1(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv7031.pdf",
+   "revision": "SLVSE13J, September 2017, revised November 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "07d13b021bc79045f1ca5798bd7f96186b5d0944973f1fc51041d1f30bd8a8e8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.6,
+   "max": 6.5,
+   "cond": "VS, versions without L or S suffix",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 3.35e-07,
+   "cond": "TLV7031, VS = 1.8 V, no load, output low",
+   "src": "ds",
+   "loc": "p. 8, 5.7 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 9e-07,
+   "cond": "TLV7031, VS = 1.8 V, no load, output low, maximum",
+   "src": "ds",
+   "loc": "p. 8, 5.7 Electrical Characteristics"
+  }
+ }
+}

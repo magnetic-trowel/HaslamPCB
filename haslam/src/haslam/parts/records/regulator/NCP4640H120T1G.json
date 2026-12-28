@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP4640H120T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP4640H120T1G: 50 mA low-dropout regulator with enable for up to 36 V input, 12 V fixed output, 9 uA quiescent current, SOT-89-5 (case 528AB).",
+ "family": "NCP4640",
+ "variants": [
+  {
+   "mpn": "NCP4640H033T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP4640H120T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp4640-d.pdf",
+   "revision": "February, 2011 - Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "f49ad24aea2afa944221421cfe962655f6fee920c72edcb10e6b6483c1edae68"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 50.0,
+   "cond": "60 V for 200 ms",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.05,
+   "cond": "VIN 3 V above the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 11.76,
+   "typ": 12.0,
+   "max": 12.24,
+   "cond": "1 mA, VIN 3 V above the output, 25 C; 100 ppm/K typical",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 6.0,
+   "max": 24.0,
+   "cond": "VIN from 1.5 V above the output to 36 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.20 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 20.0,
+   "cond": "no load, VIN 3 V above the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "CE at 0 V, VIN 36 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.05,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "CE",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "CE",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "released at 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 111.0,
+   "cond": "SOT-89-5",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "noise_uV": {
+   "typ": 80.0,
+   "cond": "rms, 2.0 V output, 30 mA, 10 Hz to 100 kHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 512.8,
+   "max": 897.4,
+   "cond": "1 to 40 mA; the row is headed 5.0 V to less than 12.0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/35 mV; times 1000/39"
+  },
+  "psrr_dB": {
+   "typ": 30.0,
+   "cond": "2.0 V output, VIN 5.0 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 200.0,
+   "max": 350.0,
+   "cond": "the row is headed 5.0 V to less than 12.0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.02,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.002,
+     13.0
+    ],
+    [
+     0.008,
+     24.3
+    ],
+    [
+     0.01,
+     31.0
+    ],
+    [
+     0.017,
+     65.5
+    ],
+    [
+     0.02,
+     75.5
+    ],
+    [
+     0.029,
+     117.0
+    ],
+    [
+     0.035,
+     151.0
+    ],
+    [
+     0.05,
+     218.0
+    ]
+   ],
+   "cond": "VOUT 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 8",
+   "method": "digitized",
+   "uncertainty": "points of the vector curve; a ripple of about 5 mV near 5 mA is left out"
+  }
+ },
+ "package": {
+  "name": "SOT-89-5 (case 528AB)",
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "CE",
+   "4": "GND",
+   "5": "VIN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 16",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet says that it is stable without an output capacitor and recommends 100 nF to 10 uF (p. 15)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet gives no limits (p. 15)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the figures show the supply current against temperature and input voltage"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "no figure is titled for the 12 V version"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the middle land of the drawing is not a rectangle"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current"
+   ],
+   "says": "At 20 mA the table on p. 4 gives 200 mV typical, Figure 8 on p. 5 shows about 76 mV at 25 C.",
+   "used": "dropout_mV holds the table; the curve holds the figure"
+  }
+ ]
+}

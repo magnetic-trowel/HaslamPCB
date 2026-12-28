@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CPDQC3V3T-HF",
+ "manufacturer": "Comchip",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CPDQC3V3T-HF: one-line 3.3 V, 20 pF, 17 A bidirectional ESD and surge protection diode in 0402; stand-off 3.3 V, clamps at 8.6 V typical at 17 A (8/20 us pulse), 20 pF.",
+ "family": "Comchip CPDQC3V3T-HF",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ef13693b49ca27862ce18335e2e24c1.pdf?productCode=C2443363",
+   "revision": "CPDQC3V3T-HF, QW-G7068, REV:C",
+   "retrieved": "2026-12-25",
+   "sha256": "96c1a01fc1a4955f5ce1f8e2a00d776453d637f57957ae16250b0a40e5fed62d"
+  }
+ ],
+ "package": {
+  "name": "0402C/SOD-923F (Comchip)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.4,
+    0.6
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.4,
+    0.6
+   ]
+  ],
+  "loc": "p. 4 \"Suggested PAD Layout\": pads 0.40 x 0.60 mm, centres 0.70 mm apart, 1.10 mm over both; body middles, height maximum of p. 1",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 3.6,
+   "typ": 4.1,
+   "max": 4.6,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.15,
+   "cond": "TLP, 100 ns",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_tlp_8A_V": {
+   "typ": 5.0,
+   "cond": "8 A, 100 ns pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_tlp_16A_V": {
+   "typ": 6.2,
+   "cond": "16 A, 100 ns pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 17.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 180.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operation temperature, symbol Tj",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "typ": 8.6,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "max": 10.6
+  },
+  "vclamp_at_A": {
+   "typ": 17.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     4.1
+    ],
+    [
+     17.0,
+     8.6
+    ]
+   ],
+   "cond": "8/20 us pulse, typical; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     21.07
+    ],
+    [
+     0.189,
+     20.06
+    ],
+    [
+     0.5399,
+     19.03
+    ],
+    [
+     1.008,
+     18.02
+    ],
+    [
+     1.545,
+     17.06
+    ],
+    [
+     2.1,
+     16.18
+    ],
+    [
+     2.624,
+     15.41
+    ],
+    [
+     3.069,
+     14.79
+    ],
+    [
+     3.384,
+     14.34
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The typical 4.2 V at 1 A for 8/20 us is left out of the curve: it is 0.1 V above the typical breakdown voltage at 1 mA, too sharp a knee for the diode model."
+ ]
+}

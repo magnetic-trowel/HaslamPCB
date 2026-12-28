@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC6957-2",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LTC6957[A-Z]?[A-Z]?[A-Z]?-2",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/44cf7bcae09aefb079a412406a7135df.pdf",
+   "revision": "6957fb",
+   "retrieved": "2026-12-25",
+   "sha256": "b587b100b39e0d87322beeacc649c686765b9f87b967235adad50d4f39a7adb2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.45,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 0.038,
+   "cond": "both LVDS outputs enabled",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_max_A": {
+   "max": 0.045,
+   "cond": "both LVDS outputs enabled, maximum",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_min_A": {
+   "typ": 0.0007,
+   "cond": "both outputs disabled",
+   "src": "ds",
+   "loc": "p. 6, "
+  }
+ }
+}

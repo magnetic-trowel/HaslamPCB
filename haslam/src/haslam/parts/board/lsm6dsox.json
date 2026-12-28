@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DSOX",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DSOX",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fa6a99ef5791a87a2f52fed9abb2f6b1.pdf?productCode=C481766",
+   "revision": "DS12814 Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "b9609fb50f6c8eea20c7a0ee88354ecd318f4a0552e93224e7bc69adad1eb957"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00055,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.6e-05,
+   "cond": "LA_IddLP, accelerometer, low-power mode, 50 Hz: typ 26 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00055,
+   "cond": "IddHP, both sensors, high-performance mode, the busiest state: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Gyroscope and accelerometer 0.55 mA in high-performance mode; accelerometer alone 170 uA, 4.4 to 26 uA in its low-power modes; powered down 3 uA. The machine learning core adds a little that this table does not give.",
+   "used": "both sensors in high-performance mode as nominal and high end, the accelerometer in low-power mode at 50 Hz as the low end."
+  }
+ ]
+}

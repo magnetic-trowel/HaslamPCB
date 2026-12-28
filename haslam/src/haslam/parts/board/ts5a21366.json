@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A21366",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A21366(?![0-9])",
+ "summary": "TS5A21366: dual SPST analog switch, 0.75 ohm.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a21366.pdf",
+   "revision": "SCDS285B - MARCH 2009 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "308a58e8c91df1e5104dafc0d6df13ff7066704eb3c956548089cd85eb1e154b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 7.6,
+   "max": 9.0,
+   "cond": "ICC, static, VI = 1.95 V or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "CI of the digital inputs, 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 19.0,
+   "cond": "CNO(OFF), 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 33.0,
+   "cond": "CNO(ON), 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 0.75,
+   "max": 1.0,
+   "cond": "rON, VCC = 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 168.0,
+   "max": 211.3,
+   "cond": "junction to ambient, by package: DCU 211.3, RSE 168",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

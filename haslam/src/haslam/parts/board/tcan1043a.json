@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN1043A-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN1043A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1043a-q1.pdf",
+   "revision": "SLLSFD1F, January 2021, revised July 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "ada812fc3b08c920835f357c3d3447a786c1bb4f201a84f65303c2f5b8c17ff5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.06013,
+   "cond": "computed: ICC dominant into 60 ohm 60 mA + ISUP 130 uA, maxima",
+   "src": "ds",
+   "loc": "p. 6, section 5.7",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "max": 0.00513,
+   "cond": "computed: ICC recessive 5 mA + ISUP 130 uA, maxima",
+   "src": "ds",
+   "loc": "p. 6, section 5.7",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.07013,
+   "cond": "computed: ICC dominant into 50 ohm 70 mA + ISUP 130 uA, maxima",
+   "src": "ds",
+   "loc": "p. 6, section 5.7",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. The 5 V supply takes 60 mA dominant into 60 ohm, 70 mA into 50 ohm, 5 mA recessive; the battery pin 130 uA in normal mode, the I/O supply up to 0.2 mA, not added here. With a shorted bus 110 mA. Asleep 30 uA from the battery.",
+   "used": "the dominant maximum into 60 ohm as nominal, into 50 ohm as the high end, recessive as the low end; 5 V supply and battery pin added."
+  }
+ ]
+}

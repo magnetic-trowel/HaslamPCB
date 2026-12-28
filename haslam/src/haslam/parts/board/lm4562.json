@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM4562",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM4562(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4562.pdf",
+   "revision": "SNAS326K, revised December 2013",
+   "retrieved": "2026-12-24",
+   "sha256": "7a5540b028577b5d272ec56d8cbef28020ec039d9620205dfede3e5f7727e5c8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "IS total quiescent current, IOUT = 0: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "IS total quiescent current, IOUT = 0: max 12 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX202",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX202(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/max202.pdf",
+   "revision": "SLLS576G, July 2003, revised February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "e7b8b12ad17eb2f0bf3f301c72054d0e7d9ba897773b4f24eef70211a7a5fa88"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "ICC, no load, VCC = 5 V: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC, no load, VCC = 5 V: max 15 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without a load 8 mA typ, 15 mA max. Each connected receiver (3 to 7 kohm) adds about twice its input current, because the charge pumps make V+ and V- from VCC. Maxim and others sell a MAX202 too; its sheet was not read.",
+   "used": "the printed typical and maximum without load."
+  }
+ ]
+}

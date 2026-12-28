@@ -1,0 +1,84 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AUP2G14",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AUP2G14(?![0-9])",
+ "summary": "SN74AUP2G14: dual Schmitt-trigger inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74aup2g14.pdf",
+   "revision": "SCES749D - SEPTEMBER 2009 - REVISED JUNE 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "6d532adc7d0d186709ab8249cffd4739f3ae010180200009f0f5e5ed6ee20642"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 20.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 0.5,
+   "cond": "ICC, static, VCC = 0.8 to 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 2.6,
+   "cond": "VOH at VCC = 3 V, IOH = -4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.44,
+   "cond": "VOL at VCC = 3 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.5,
+   "typ": 4.7,
+   "max": 6.2,
+   "cond": "tpd, input to output, VCC = 3.3 V, CL = 30 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 132.0,
+   "max": 300.0,
+   "cond": "junction to ambient, by package: DRY 234, DSF 300, YFP 132, DCK 252",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

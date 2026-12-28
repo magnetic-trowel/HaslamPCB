@@ -1,0 +1,235 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JFC2410-1200TS",
+ "manufacturer": "JDT Fuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "JFC2410-1200TS: fuse, time lag, ceramic body with caps, 2 A, 250 V, 2410.",
+ "family": "JDT JFC2410TS, 2410 time lag fuse",
+ "variants": [
+  {
+   "mpn": "JFC2410-1100TS",
+   "note": "own record"
+  },
+  {
+   "mpn": "JFC2410-1200TS",
+   "note": "this record"
+  },
+  {
+   "mpn": "JFC2410-2100TS",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/78acb872b56e3af54129cd832fc9e10b.pdf?productCode=C136391",
+   "revision": "01/17/22",
+   "retrieved": "2026-12-25",
+   "sha256": "1187ca96837c370f0ea2e39c1fddd95d5915aaa44f2bfb88847b854ed07d0b58",
+   "note": "copy of the maker's sheet kept by LCSC under C136391"
+  }
+ ],
+ "package": {
+  "name": "2410",
+  "body_mm": [
+   6.3,
+   2.6,
+   2.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    0,
+    2.5,
+    3.0
+   ],
+   [
+    2,
+    2.75,
+    0,
+    2.5,
+    3.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended pads, length, width and gap 2.5 3.0 3.0 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 2.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 250.0,
+   "cond": "the sheet does not say AC or DC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50.0,
+   "cond": "250 V; 100 A at 125 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 35.6,
+   "cond": "cold, nominal",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 13.365,
+   "cond": "melting, nominal",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_s": {
+   "max": 60.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     3.103,
+     101.0
+    ],
+    [
+     3.668,
+     16.95
+    ],
+    [
+     3.879,
+     6.971
+    ],
+    [
+     4.226,
+     3.28
+    ],
+    [
+     4.586,
+     1.994
+    ],
+    [
+     4.874,
+     1.408
+    ],
+    [
+     5.414,
+     0.7784
+    ],
+    [
+     6.254,
+     0.4987
+    ],
+    [
+     7.06,
+     0.3032
+    ],
+    [
+     10.39,
+     0.09165
+    ],
+    [
+     11.97,
+     0.06421
+    ],
+    [
+     13.48,
+     0.04837
+    ],
+    [
+     14.88,
+     0.0385
+    ],
+    [
+     16.19,
+     0.03201
+    ],
+    [
+     17.41,
+     0.02749
+    ],
+    [
+     19.8,
+     0.02133
+    ],
+    [
+     22.63,
+     0.01642
+    ],
+    [
+     30.77,
+     0.009313
+    ],
+    [
+     40.07,
+     0.005857
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Average Time-Current Curve",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "i2t_A2s",
+    "time_vs_current"
+   ],
+   "says": "The table prints a melting integral of 13.365 A²s; the average curve gives about 9.4 A²s at 6 ms.",
+   "used": "each as its place in the sheet gives it"
+  }
+ ]
+}

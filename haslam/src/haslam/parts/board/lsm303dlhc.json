@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM303DLHC",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM303DLHC",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/LSM303DLHC.PDF",
+   "revision": "Rev 1",
+   "retrieved": "2026-12-25",
+   "sha256": "3212fbd8279f1bc98ff9478b483f286355039e65b8bec9e71062c71ec9ad3849"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.16,
+   "max": 3.6,
+   "cond": "Vdd",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00011,
+   "cond": "Idd, normal mode: typ 110 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "One operating value is printed, 110 uA typ with a slow magnetometer rate; asleep 1 uA.",
+   "used": "that value."
+  }
+ ]
+}

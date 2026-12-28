@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH343G",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH343(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/60ab625effae247ff0bd8e1f7ad25257.pdf?productCode=C2844153",
+   "revision": "CH343 data sheet V2.0 (Chinese)",
+   "retrieved": "2026-12-24",
+   "sha256": "656a3a7bd49d78a412744b91b269e4908b51ee1c0e7a27ca1cff76c8ace65196"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "max": 0.015,
+   "cond": "IVDD, operating current of VDD5 or V3, 25 C: typ 3 mA, max 15 mA",
+   "src": "ds",
+   "loc": "p. 5, 6.2 electrical parameters"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IVDD, operating current of VDD5 or V3, 25 C: max 15 mA",
+   "src": "ds",
+   "loc": "p. 5, 6.2 electrical parameters"
+  },
+  "supply_V": {
+   "min": 4,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VDD5 with V3 on a capacitor only; 3.0 to 3.6 V with VDD5 tied to V3",
+   "src": "ds",
+   "loc": "p. 5, 6.2 electrical parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The VIO supply is separate: its current follows the load on the I/O pins and is not included. Suspended the chip draws 0.09 mA typ.",
+   "used": "the operating current of VDD5 or V3."
+  }
+ ]
+}

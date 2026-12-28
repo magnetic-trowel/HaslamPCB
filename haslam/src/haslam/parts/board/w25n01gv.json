@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25N01GV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25N01GV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5bf0c9e548ad36f1d13cc4b6d89a1f6e.pdf?productCode=C88868",
+   "revision": "Revision K",
+   "retrieved": "2026-12-24",
+   "sha256": "d522a0f7b52133a4e7e8042268e9614c35cd837c192f51a4d5263134b833f692"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "ICC3 read current, 50 MHz: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 57, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC3 read current, 104 MHz: max 35 mA",
+   "src": "ds",
+   "loc": "p. 57, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read, program and erase each take 25 mA typ, 35 mA max; standby 10 uA typ.",
+   "used": "reading as nominal and maximum."
+  }
+ ]
+}

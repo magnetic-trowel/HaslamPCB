@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1086L",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS1086L",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/af4f8591512a4f05794ffe28452237f5.pdf?productCode=C1519863",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "92eb3b35ea350bb491fd174ab3b31bbeed32ae1ada19b42a9914d2afec9b7777"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.01,
+   "cond": "ICC, active, CL = 15 pF, default frequency: max 10 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, active into 15 pF at the default frequency.",
+   "used": "that maximum."
+  }
+ ]
+}

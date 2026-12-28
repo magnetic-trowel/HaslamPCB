@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4536B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4536B?(?![0-9AU])",
+ "summary": "CD4536B: programmable timer, 24-stage counter with oscillator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4536b.pdf",
+   "revision": "SCHS083B - Revised March 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "a341c156ea46ab0f4025ab8d879b4f21790a81f94c949c45c1db22719380e39f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.04,
+   "max": 5.0,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

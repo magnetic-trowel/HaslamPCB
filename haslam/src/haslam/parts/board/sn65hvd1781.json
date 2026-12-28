@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD1781",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN65HVD178[012](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d9babf0bc18e43cc6c031cd19b7e5387.pdf?productCode=C42737",
+   "revision": "SLLS877H, revised March 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "9a6741dc8e2fcb5f21445d533cad74b3debd5762f5c0faa69a0471e462a2a89f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "max": 0.006,
+   "cond": "ICC, no load, driver and receiver enabled: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "max": 0.004,
+   "cond": "ICC, no load, receiver only: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.041,
+   "cond": "computed: 4 mA typ without a bus load plus the bus current of the driver, output voltage typ 2 V into 54 ohm (p. 6) = 37.0 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 4 mA typ, 6 mA max with driver and receiver on, 2 mA with the receiver only. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage typ 2 V (p. 6), 37.0 mA.",
+   "used": "driver and receiver on without load as nominal, receiver only as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

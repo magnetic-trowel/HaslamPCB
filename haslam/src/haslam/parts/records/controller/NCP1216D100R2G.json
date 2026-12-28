@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1216D100R2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1216D100R2G: current-mode flyback controller for an external MOSFET, 100 kHz, duty cycle up to 75 % with jitter, skip cycle with an adjustable level, ramp compensation, 500 V start-up source that can supply the part without a winding, auto-recovery overload protection, SOIC-8.",
+ "family": "NCP1216",
+ "variants": [
+  {
+   "mpn": "NCP1216D65R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1216D100R2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP1216AD65R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1216AD100R2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1216-d.pdf",
+   "revision": "Rev. 16",
+   "retrieved": "2026-12-25",
+   "sha256": "445b6c733792fc70bb9962cc3a21989a455252507e6bd8755097a49536a9a22d"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "Adj",
+   "2": "FB",
+   "3": "CS",
+   "4": "GND",
+   "5": "DRV",
+   "6": "VCC",
+   "7": "NC",
+   "8": "HV"
+  },
+  "src": "ds",
+  "loc": "p. 18 soldering footprint, case 751"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 86.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1025.0,
+   "max": 1180.0,
+   "cond": "no load at DRV, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "hv_abs_max_V": {
+   "max": 500.0,
+   "cond": "pin HV",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.2,
+   "typ": 12.2,
+   "max": 13.4,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_source_on_V": {
+   "min": 9.2,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "the start-up source restarts",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 4.9,
+   "typ": 8.0,
+   "max": 11.0,
+   "cond": "VCC 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 60.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "min": 15.0,
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 18.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 930.0,
+   "typ": 1080.0,
+   "max": 1140.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 80.0,
+   "max": 130.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 220.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.1,
+   "max": 2.4,
+   "cond": "1 nF at DRV, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 69.0,
+   "typ": 75.0,
+   "max": 81.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 100 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.08 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.16 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.08 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 16 V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum junction temperature is given (tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

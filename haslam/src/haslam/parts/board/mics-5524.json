@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MICS-5524",
+ "manufacturer": "Amphenol SGX Sensortech",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)MICS-?5524",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c4ba30a0db4c77edc7f1d4e113d635c.pdf?productCode=C3659348",
+   "revision": "1084 rev 8",
+   "retrieved": "2026-12-25",
+   "sha256": "6550a8597b4c580accd7f57ee1c222929dc4a390a6dfe6fe1755e3a562ee9f6b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.032,
+   "cond": "IH, heating current: typ 32 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The current is that of the heater, 32 mA typ at 2.4 V (76 mW typ, 81 mW max), taken from 5 V through a series resistor; the measuring current is small. No maximum is printed for the current.",
+   "used": "the heater on, its working state; no high end is stated."
+  }
+ ]
+}

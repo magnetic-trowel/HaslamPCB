@@ -1,0 +1,388 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP2980AIM5X-2.5/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP2980AIM5X-2.5: 50 mA low-dropout regulator with enable, 2.5 V fixed output, 2.5-16 V input, 69 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "LP2980",
+ "variants": [
+  {
+   "mpn": "LP2980IM5X-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2980IM5X-3.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2980IM5X-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2980IM5X-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2980AIM5X-2.5/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP2980AIM5X-3.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2980AIM5X-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2980AIM5X-4.7/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2980AIM5X-5.0/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp2980-n.pdf",
+   "revision": "SNOS733R - APRIL 2000 - REVISED FEBRUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "90963cebfc469733dcd1e906c4aa8d3226ea183862f2c04f29cdf9d870977af0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 16.0,
+   "cond": "recommended operating conditions, new chip",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "new chip; 16 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.05,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.05,
+   "max": 0.35,
+   "cond": "VIN from VOUT + 1 V to 16 V, 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/0.014 %/V; times 10*V"
+  },
+  "shutdown_uA": {
+   "typ": 1.12,
+   "max": 2.25,
+   "cond": "ON/OFF below 0.18 V, TJ -40 to 125 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.11,
+   "typ": 0.15,
+   "cond": "peak output current with the output 5 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.15,
+   "cond": "output shorted, steady state",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.6,
+   "cond": "DBV, new chip",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 77.9,
+   "cond": "DBV, new chip, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "typ": 2.2,
+   "max": 200.0,
+   "cond": "new chip; at least 1 uF effective. 2.2 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 1000.0,
+   "cond": "new chip",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "on, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.15,
+   "cond": "off, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.525,
+   "cond": "1 to 50 mA, TJ -40 to 125 C, new chip; the legacy chip has 2.5 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.0% of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 120.0,
+   "max": 145.0,
+   "cond": "output 100 mV low, 25 C, new chip; 184 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.05,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 69.0,
+   "max": 95.0,
+   "cond": "no load, 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "10 uF at the output, new chip; 63 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     11.5
+    ],
+    [
+     0.01,
+     98.0
+    ],
+    [
+     0.05,
+     120.0
+    ]
+   ],
+   "cond": "0.001: output 100 mV low, 25 C, new chip; 0.01: output 100 mV low, 25 C, new chip; 0.05: output 100 mV low, 25 C, new chip; 184 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     14.0
+    ],
+    [
+     0.01,
+     115.0
+    ],
+    [
+     0.05,
+     145.0
+    ]
+   ],
+   "cond": "0.001: output 100 mV low, 25 C, new chip; 0.01: output 100 mV low, 25 C, new chip; 0.05: output 100 mV low, 25 C, new chip; 184 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     69.0
+    ],
+    [
+     0.001,
+     78.0
+    ],
+    [
+     0.01,
+     175.0
+    ],
+    [
+     0.05,
+     380.0
+    ]
+   ],
+   "cond": "0: no load, 25 C, new chip; 0.001: 25 C, new chip; 0.01: 25 C, new chip; 0.05: 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     95.0
+    ],
+    [
+     0.001,
+     110.0
+    ],
+    [
+     0.01,
+     210.0
+    ],
+    [
+     0.05,
+     440.0
+    ]
+   ],
+   "cond": "0: no load, 25 C, new chip; 0.001: 25 C, new chip; 0.01: 25 C, new chip; 0.05: 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     100000.0,
+     45.0
+    ]
+   ],
+   "cond": "1000: 10 uF at the output, new chip; 63 for the legacy chip; 100000: 50 mA, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "notes": [
+  "TI ships two chips under this number. The record holds the new-silicon values where the sheet tells them apart.",
+  "The A grade differs from the standard one in the output tolerance of the legacy chip only."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "ON/OFF",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "the table gives only the total tolerance from 1 to 50 mA"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

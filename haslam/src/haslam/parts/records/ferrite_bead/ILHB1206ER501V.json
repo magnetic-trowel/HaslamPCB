@@ -1,0 +1,420 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ILHB1206ER501V",
+ "manufacturer": "Vishay",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Vishay ILHB high-current multilayer ferrite bead, 500 ohm at 100 MHz, 2.5 A, 60 mohm maximum, 1206 (3216 metric)",
+ "family": "Vishay ILHB high-current multilayer ferrite bead",
+ "variants": [
+  "ILHB1206ER501V: ER is the package code (p. 1), V stands for ±25 %"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a64d032264cb01d0a8b6ddd9cb210e8d.pdf?productCode=C845118",
+   "retrieved": "2026-12-25",
+   "sha256": "69f07e64782c4d6a09ac14c168a835b432febba5d30ddb5c9fee92417837ba2a",
+   "revision": "Vishay Dale ILHB data sheet, document 34102, revision 06-Dec-16 (5 pages)"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.3
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 Dimensions, size 1206; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 375.0,
+   "typ": 500.0,
+   "max": 625.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-1206, 500 ohm"
+  },
+  "dcr_mohm": {
+   "max": 60.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-1206, 500 ohm"
+  },
+  "rated_current_A": {
+   "max": 2.5,
+   "cond": "DC; the sheet does not say what the rating is based on",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-1206, 500 ohm"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 Environmental Specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 Environmental Specifications"
+  },
+  "srf_MHz": {
+   "typ": 132.0,
+   "cond": "frequency of the largest |Z|, 482 ohm",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1206 500 ohm, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 1206"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 1206"
+  },
+  "body_thickness_mm": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 1206"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     3.068,
+     37.3
+    ],
+    [
+     6.694,
+     64.4
+    ],
+    [
+     11.63,
+     97.3
+    ],
+    [
+     17.5,
+     140.0
+    ],
+    [
+     24.81,
+     195.0
+    ],
+    [
+     35.32,
+     263.0
+    ],
+    [
+     44.52,
+     306.0
+    ],
+    [
+     55.03,
+     346.0
+    ],
+    [
+     72.05,
+     393.0
+    ],
+    [
+     96.16,
+     442.0
+    ],
+    [
+     118.5,
+     477.0
+    ],
+    [
+     132.0,
+     482.0
+    ],
+    [
+     150.3,
+     473.0
+    ],
+    [
+     183.6,
+     449.0
+    ],
+    [
+     231.2,
+     408.0
+    ],
+    [
+     326.9,
+     339.0
+    ],
+    [
+     421.7,
+     287.0
+    ],
+    [
+     541.3,
+     239.0
+    ],
+    [
+     701.5,
+     194.0
+    ],
+    [
+     914.9,
+     155.0
+    ],
+    [
+     1106.0,
+     134.0
+    ],
+    [
+     1419.0,
+     112.0
+    ],
+    [
+     2027.0,
+     80.9
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 24 ohm not read",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1206 500 ohm, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-6 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     16.59,
+     50.2
+    ],
+    [
+     21.25,
+     73.0
+    ],
+    [
+     26.2,
+     92.2
+    ],
+    [
+     31.2,
+     122.0
+    ],
+    [
+     36.45,
+     149.0
+    ],
+    [
+     41.7,
+     186.0
+    ],
+    [
+     47.7,
+     222.0
+    ],
+    [
+     54.67,
+     267.0
+    ],
+    [
+     61.45,
+     306.0
+    ],
+    [
+     71.57,
+     355.0
+    ],
+    [
+     83.31,
+     403.0
+    ],
+    [
+     93.67,
+     438.0
+    ],
+    [
+     104.6,
+     460.0
+    ],
+    [
+     122.0,
+     480.0
+    ],
+    [
+     132.4,
+     484.0
+    ],
+    [
+     173.7,
+     452.0
+    ],
+    [
+     216.9,
+     395.0
+    ],
+    [
+     262.0,
+     327.0
+    ],
+    [
+     316.7,
+     259.0
+    ],
+    [
+     335.3,
+     238.0
+    ],
+    [
+     397.1,
+     191.0
+    ],
+    [
+     453.3,
+     156.0
+    ],
+    [
+     540.4,
+     125.0
+    ],
+    [
+     644.1,
+     94.2
+    ],
+    [
+     816.6,
+     73.6
+    ],
+    [
+     1056.0,
+     51.2
+    ],
+    [
+     2027.0,
+     40.9
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 24 ohm not read",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1206 500 ohm, curve R",
+   "method": "digitized",
+   "uncertainty": "+-6 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     1.803,
+     24.6
+    ],
+    [
+     4.537,
+     46.9
+    ],
+    [
+     8.036,
+     71.7
+    ],
+    [
+     10.33,
+     88.9
+    ],
+    [
+     16.52,
+     133.0
+    ],
+    [
+     22.87,
+     167.0
+    ],
+    [
+     26.12,
+     181.0
+    ],
+    [
+     34.12,
+     203.0
+    ],
+    [
+     43.98,
+     214.0
+    ],
+    [
+     56.2,
+     209.0
+    ],
+    [
+     71.53,
+     185.0
+    ],
+    [
+     92.61,
+     133.0
+    ],
+    [
+     98.89,
+     114.0
+    ],
+    [
+     106.0,
+     89.8
+    ],
+    [
+     112.6,
+     61.1
+    ],
+    [
+     116.7,
+     44.4
+    ],
+    [
+     122.3,
+     24.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 24 ohm not read",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1206 500 ohm, curve X",
+   "method": "digitized",
+   "uncertainty": "+-6 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The |Z| curve gives 449 ohm at 100 MHz, the table 500 ohm: both are from the sheet, the difference is inside the tolerance.",
+  "Generated by partgen_vishay_bead.py."
+ ]
+}

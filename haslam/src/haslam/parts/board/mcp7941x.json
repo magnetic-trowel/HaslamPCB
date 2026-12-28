@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP79410",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "MCP7941[012](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9cfc56fba28a9e8a3f8f52eeb2cc5c86.pdf?productCode=C623890",
+   "revision": "DS22266A",
+   "retrieved": "2026-12-25",
+   "sha256": "eaf3b0370612c7766fbffe16ddcbac8aae1c3d954e1e4a94d6eab3cafe87c0dd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 5e-06,
+   "cond": "ICCS, standby, 5.5 V: max 5 uA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC write EEPROM, 5.5 V: max 3 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed on the main supply: idle 5 uA, reading or writing the clock and memory up to 400 uA, writing the EEPROM 3 mA; on the battery 700 nA typ.",
+   "used": "the idle maximum as nominal, the EEPROM write as the high end."
+  }
+ ]
+}

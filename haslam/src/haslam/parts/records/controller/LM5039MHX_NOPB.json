@@ -1,0 +1,417 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5039MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5039MHX/NOPB: 13-105 V input half-bridge controller with 2 A high-side and low-side gate drivers and two synchronous rectifier outputs, voltage mode with feedforward, average current limit that keeps the capacitor divider in balance, clock and dead time by resistors, hiccup, HTSSOP-20 with pad (PWP0020A).",
+ "family": "LM5039",
+ "variants": [
+  {
+   "mpn": "LM5039MHX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5039.pdf",
+   "revision": "SNVS621D - FEBRUARY 2010 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "a662d4b1f77df0cfad1c2e3ae2723e80b10fab8124d8c657acdf192a97d93d34"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "pins": {
+   "1": "RAMP",
+   "2": "UVLO",
+   "3": "ACL",
+   "4": "COMP",
+   "5": "RT",
+   "6": "AGND",
+   "7": "CS",
+   "8": "SS",
+   "9": "DLY",
+   "10": "RES",
+   "11": "HB",
+   "12": "HS",
+   "13": "HO",
+   "14": "LO",
+   "15": "PGND",
+   "16": "VCC",
+   "17": "SR2",
+   "18": "SR1",
+   "19": "REF",
+   "20": "VIN",
+   "21": "no electrical contact, to the ground plane"
+  },
+  "src": "ds",
+  "loc": "p. 32 PWP0020A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 13.0,
+   "max": 105.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "at HO, half the oscillator, RT 25 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 6000.0,
+   "cond": "outputs and COMP open, switching, into VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 105.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vcc_V": {
+   "min": 7.3,
+   "typ": 7.6,
+   "max": 7.9,
+   "cond": "VIN 48 V, VCC 10 V, RT 20 kohm, RDLY 27.4 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.5,
+   "typ": 6.2,
+   "max": 6.9,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "current of the start-up regulator, UVLO 0 V, VIN 90 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "REF pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.212,
+   "typ": 1.25,
+   "max": 1.288,
+   "cond": "UVLO pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 570.0,
+   "typ": 600.0,
+   "max": 630.0,
+   "cond": "cycle by cycle",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "average_limit_threshold_mV": {
+   "min": 475.0,
+   "typ": 500.0,
+   "max": 525.0,
+   "cond": "average current limit",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 65.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 20 kohm, RDLY 27.4 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 50.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 20 kohm, RDLY 27.4 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 80.0,
+   "typ": 110.0,
+   "max": 140.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 20 kohm, RDLY 27.4 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_8k76_kHz": {
+   "min": 430.0,
+   "typ": 500.0,
+   "max": 570.0,
+   "cond": "at HO, RT 8.76 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 15.0,
+   "cond": "HO and LO, 1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 13.0,
+   "cond": "HO and LO, 1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 1.25,
+   "cond": "HO and LO",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 2.0,
+   "cond": "HO and LO",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 65.0,
+   "typ": 88.0,
+   "max": 118.0,
+   "cond": "SR1 falling to HO rising, RDLY 27.4 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 10e9/f_OSC, from RT to AGND, HO and LO each switch at half of f_OSC",
+   "src": "ds",
+   "loc": "p. 15 eq. 3",
+   "method": "text",
+   "check": "computed: 400 kHz: 25 kohm; the sheet names 24.9 kohm",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.6 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names an oscillator of up to 2 MHz and no lower end."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a smallest duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.6 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5022MMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5022MMX: 6-60 V input low-side controller for an external N-channel MOSFET, for boost, SEPIC and flyback converters, peak current mode, up to 2.2 MHz set by a resistor, synchronizable, 1.25 V reference, external compensation, 1 A driver, VSSOP-10 (DGS0010A).",
+ "family": "LM5022",
+ "variants": [
+  {
+   "mpn": "LM5022MMX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5022.pdf",
+   "revision": "SNVS480J - JANUARY 2007 - REVISED JULY 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "81fac7aadae5194f77fd76091a5e66e3097f49afb1b33fb3e393703df7425160"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMAF6",
+   "revision": "SNVMAF6 \"LM5022 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "8eee00f4bc719e957669cd40cf5ca10b1fe8ddf8527e55196ccf451e45198c93",
+   "note": "LM5022_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 60.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 161.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 56.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 81.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 80.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.6,
+   "typ": 7.0,
+   "max": 7.4,
+   "cond": "VIN 10 to 60 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 3500.0,
+   "max": 4000.0,
+   "cond": "supply current at VCC 10 V, no load on OUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_current_limit_mA": {
+   "min": 15.0,
+   "typ": 35.0,
+   "cond": "VCC 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_uvlo_V": {
+   "typ": 5.0,
+   "cond": "VCC rising, 300 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gain_dB": {
+   "typ": 75.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.22,
+   "typ": 1.25,
+   "max": 1.28,
+   "cond": "shutdown threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hyst_uA": {
+   "min": 16.0,
+   "typ": 20.0,
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "cycle by cycle, at CS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "blanking_ns": {
+   "typ": 65.0,
+   "cond": "leading edge",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_current_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 525.0,
+   "typ": 600.0,
+   "max": 675.0,
+   "cond": "RT 27.4 kohm; 200 typ at 84.5 kohm, 990 typ at 16.2 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 95.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "slope_compensation_mV": {
+   "min": 83.0,
+   "typ": 110.0,
+   "max": 137.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_high_drop_V": {
+   "typ": 0.25,
+   "max": 0.75,
+   "cond": "VCC - OUT, 50 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_low_drop_V": {
+   "typ": 0.25,
+   "max": 0.75,
+   "cond": "OUT, 100 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_rise_ns": {
+   "typ": 18.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "25 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "max": 2200,
+   "cond": "printed as an oscillator frequency range up to 2.2 MHz; no lower end",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "model_reference_V": {
+   "typ": 1.25,
+   "cond": "error amplifier",
+   "src": "model",
+   "loc": "LM5022_TRANS.LIB: VDCinp inp 0 1.25",
+   "method": "model"
+  },
+  "model_current_sense_threshold_mV": {
+   "typ": 500.0,
+   "cond": "cycle-by-cycle limit at CS",
+   "src": "model",
+   "loc": "LM5022_TRANS.LIB: V9 34 GND DC=0.5",
+   "method": "model"
+  },
+  "model_uvlo_hyst_uA": {
+   "typ": 20.0,
+   "cond": "switched current at UVLO",
+   "src": "model",
+   "loc": "LM5022_TRANS.LIB: I3 GND 50 DC=20u",
+   "method": "model"
+  },
+  "model_soft_start_current_uA": {
+   "typ": 10.0,
+   "cond": "soft-start current",
+   "src": "model",
+   "loc": "LM5022_TRANS.LIB: ISS 53 GND DC=10u",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1 - 8e-8*f_SW)/(f_SW*5.77e-11) (ohm, Hz)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "600 kHz: 27.5 kohm (computed); the table has 27.4 kohm; the model has f = 1/((R_T + 1386)*5.77e-11), the same law",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 section 7.3.3 and p. 14 figure",
+   "method": "text",
+   "check": "V_OUT 40 V with R_FB1 1 kohm: R_FB2 = 31 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_SNS = L*f_SW*V_CL/((V_O - V_IN)*3*D + L*f_SW*I_LIM), V_CL 0.5 V, L in uH, f_SW in MHz; without the added slope I_LIM = 0.5 V/R_SNS",
+   "src": "ds",
+   "loc": "p. 21 eq. 36",
+   "check": "33 uH, 0.5 MHz, V_O 40 V, V_IN 9 V, D 0.78, 3 A: 0.068 ohm (computed); the sheet goes on with 0.1 ohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAF6",
+   "kind": "spice",
+   "note": "LM5022 PSpice transient model, LM5022_TRANS.LIB; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM336",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet; CS is blanked for 65 ns typ"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-10 (DGS0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "FB",
+   "3": "COMP",
+   "4": "VCC",
+   "5": "OUT",
+   "6": "GND",
+   "7": "UVLO",
+   "8": "CS",
+   "9": "RT/SYNC",
+   "10": "SS"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 DGS0010A land pattern"
+ }
+}

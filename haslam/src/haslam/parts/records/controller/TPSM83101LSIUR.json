@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM83101LSIUR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM83101LSIUR: 1.6-5.5 V input buck-boost module with integrated inductor, output of 1.2 to 5.5 V by a divider, 2 MHz, 3 A switch limit, light load mode by a pin, output discharge while off, no fast ramp, 2.0x2.6 mm uSIP-8, uSIP-8 (SIU0008A).",
+ "family": "TPSM8310x",
+ "variants": [
+  {
+   "mpn": "TPSM83100SIUR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM83101SIUR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM83101LSIUR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm83100.pdf",
+   "revision": "SLVSGY6C - MARCH 2023 - REVISED MARCH 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "6d317eb960b2ffe24a434acada32cefb46edf8d7cf4ac2b7c611c1f77c727837"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "recommended operating conditions; 1.65 V to start",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, EN, FB, MODE",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "standard board; 48.9 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 32.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "cond": "into VOUT, VIN 2.2 V, output 3.3 V; 0.15 into VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 0.9,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 1.5,
+   "typ": 1.55,
+   "max": 1.599,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 45.0,
+   "cond": "Q1, VIN to the inductor; Q4, the inductor to VOUT, 85",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "Q2 and Q3",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.6,
+   "typ": 3.0,
+   "max": 3.35,
+   "cond": "Q1, output sourcing current",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 6.42,
+   "typ": 7.55,
+   "max": 8.68,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2000.0,
+   "max": 2200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 2 MHz",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2000 kHz: period 500 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 8 eq. 1",
+   "check": "V_OUT 3.3 V with R2 91 kohm: R1 = 509.6 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "uSIP-8 (SIU0008A)",
+  "body_mm": [
+   2.6,
+   2.0,
+   1.2
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "GND",
+   "4": "VOUT",
+   "5": "FB",
+   "6": "GND",
+   "7": "MODE",
+   "8": "EN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.6,
+    -0.9,
+    0.53,
+    0.26
+   ],
+   [
+    "2",
+    -0.6,
+    -0.3,
+    0.53,
+    0.26
+   ],
+   [
+    "3",
+    -0.6,
+    0.3,
+    0.53,
+    0.26
+   ],
+   [
+    "4",
+    -0.6,
+    0.9,
+    0.53,
+    0.26
+   ],
+   [
+    "5",
+    0.6,
+    0.9,
+    0.53,
+    0.26
+   ],
+   [
+    "6",
+    0.6,
+    0.3,
+    0.53,
+    0.26
+   ],
+   [
+    "7",
+    0.6,
+    -0.3,
+    0.53,
+    0.26
+   ],
+   [
+    "8",
+    0.6,
+    -0.9,
+    0.53,
+    0.26
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 22 SIU0008A land pattern"
+ }
+}

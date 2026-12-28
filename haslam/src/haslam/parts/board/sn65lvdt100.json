@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDT100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVD[ST]100(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvdt101.pdf",
+   "revision": "SLLS516E, August 2002, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "668dcd080c86a87d3a63e8e94088292312b17678b58ea58915ce336ebf8cc76f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "ICC, LVDx100, no load or input: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC, LVDx100, no load or input: max 30 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "LVDS output part: without load or input 25 mA typ, 30 mA max.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

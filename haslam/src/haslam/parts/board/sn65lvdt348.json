@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDT348",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVD[ST]3(48|52)(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvdt348.pdf",
+   "revision": "SLLS523E, February 2002, revised May 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "fe0ae6fe427111afbe3bf53ec25735ceae5cb485a8a784b40e8d1efff2cfbc4e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "ICC, enabled, no load: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC, enabled, no load: max 20 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Four receivers, enabled without load; disabled 1.1 mA typ. The output load comes on top.",
+   "used": "enabled without load."
+  }
+ ]
+}

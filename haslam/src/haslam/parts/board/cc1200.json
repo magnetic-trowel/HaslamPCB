@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1200",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC1200(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1200.pdf",
+   "revision": "SWRS123D, July 2013, revised October 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "15aa99b56851f86b1846b1e90fd729654b2e8bd790c53515deca3fd8f3e84bd4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0235,
+   "cond": "RX peak current, high-performance mode, 1.2 kbps: typ 23.5 mA",
+   "src": "ds",
+   "loc": "p. 10, current consumption, receive modes"
+  },
+  "supply_min_A": {
+   "typ": 0.0005,
+   "cond": "RX sniff mode, 1.2 kbps, 4-byte preamble: typ 0.5 mA",
+   "src": "ds",
+   "loc": "p. 10, current consumption, receive modes"
+  },
+  "supply_max_A": {
+   "typ": 0.054,
+   "cond": "TX, +15 dBm, 169 MHz: typ 54 mA",
+   "src": "ds",
+   "loc": "p. 9, current consumption, transmit modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving a packet 23.5 mA, 19 mA in low-power mode; transmitting at +14 dBm 46 to 50 mA by band, +15 dBm 54 mA at 169 MHz; receive sniff mode 0.5 to 3.4 mA.",
+   "used": "receiving as nominal, +15 dBm transmit as the high end, sniff mode as the low end."
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AUP1G17",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AUP1G17(?![0-9])",
+ "summary": "SN74AUP1G17: single Schmitt-trigger buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74aup1g17.pdf",
+   "revision": "SCES579J - JUNE 2004 - REVISED SEPTEMBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "b59bfa5c4d9d6b4cd91efd46edec046b94670ebe894f3a46ce8089801ac3f36a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 0.5,
+   "cond": "ICC, static, VCC = 0.8 to 3.6 V, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.6 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "output_high_V": {
+   "min": 2.6,
+   "cond": "VOH at VCC = 3 V, IOH = -4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "output_low_V": {
+   "max": 0.44,
+   "cond": "VOL at VCC = 3 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "min": 2.7,
+   "typ": 3.0,
+   "max": 4.4,
+   "cond": "tpd, A to Y, VCC = 3.3 V, CL = 5 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 146.2,
+   "max": 489.2,
+   "cond": "junction to ambient, by package: DBV 267.2, DCK 284.1, DRL 294.7, DPW 489.2, DRY 347.8, DSF 386.2, YFP 179.3, YZP 146.2",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BU18SD5WG-TL",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "BU18SD5WG-TL: 500 mA CMOS low-dropout regulator with enable and output discharge, 1.8 V fixed output, 1.7-6 V input, SOT-23-5 (SSOP5).",
+ "family": "BUxxSD5",
+ "variants": [
+  {
+   "mpn": "BU18SD5WG-TL",
+   "note": "this record"
+  },
+  {
+   "mpn": "BU33SD5WG-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1c4386c66b12464e07960cdb6d434704.pdf?productCode=C3750265",
+   "revision": "2016.05.31 Rev.003",
+   "retrieved": "2026-12-25",
+   "sha256": "4210d5ec8f9f738bf332786c25e550c090958b19310ec2449875d1c6c5636bf4",
+   "note": "copy of the maker's sheet kept by LCSC under C3750265"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 6.0,
+   "cond": "recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "maximum power supply voltage range",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "typ": 1.8,
+   "max": 1.836,
+   "cond": "1 mA, TA -40 to 105 C, limits as factors of the nominal voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "current_limit_A": {
+   "typ": 0.8,
+   "cond": "output 2 % low, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.18,
+   "cond": "output shorted, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 33.0,
+   "max": 80.0,
+   "cond": "no load, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "max": 2.0,
+   "cond": "STBY at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 5.01,
+   "max": 50.1,
+   "cond": "1 to 500 mA, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2.5/25 mV; times 1/.499"
+  },
+  "noise_uV": {
+   "typ": 30.0,
+   "cond": "rms, 10 Hz to 100 kHz, 25 C; the sheet prints 10 to 100kHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "discharge_ohm": {
+   "min": 20.0,
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "STBY at 0 V, VIN 4.0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "STBY, output on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "STBY, output off, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.47,
+   "typ": 1.0,
+   "cond": "ceramic; the minimum must hold with temperature, bias and ageing",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 185.2,
+   "cond": "70 x 70 x 1.6 mm board, two layers",
+   "src": "ds",
+   "loc": "p. 12 thermal data"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.333,
+   "max": 3.333,
+   "cond": "10 mA, VIN 3.0 to 6.0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /4/10 mV; times 1/3"
+  },
+  "psrr_dB": {
+   "typ": 68.0,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 150.0,
+   "max": 290.0,
+   "cond": "TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "stable at every point of the figure: 0.47 uF in and out, TA -40 to 105 C; stable below the border",
+   "src": "ds",
+   "loc": "p. 11 Figure 26 stability area characteristics",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 20 %"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.005,
+     20.0
+    ],
+    [
+     0.01013,
+     12.45
+    ],
+    [
+     0.01408,
+     8.642
+    ],
+    [
+     0.01724,
+     6.455
+    ],
+    [
+     0.02,
+     5.0
+    ],
+    [
+     0.1,
+     3.2
+    ],
+    [
+     0.5,
+     2.0
+    ]
+   ],
+   "cond": "0.47 uF in and out, TA -40 to 105 C; stable below the border",
+   "src": "ds",
+   "loc": "p. 11 Figure 26 stability area characteristics",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 20 %"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     36.0
+    ],
+    [
+     0.05,
+     53.0
+    ],
+    [
+     0.1,
+     66.0
+    ],
+    [
+     0.15,
+     78.0
+    ],
+    [
+     0.2,
+     91.0
+    ]
+   ],
+   "cond": "VIN 3.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Figure 7 circuit current vs. output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 uA"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (SSOP5)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "STBY",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 16",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.25
+  ]
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the table has one load current, 100 mA"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2642R",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2642R",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2642r.pdf",
+   "revision": "SWRS194J, January 2018, revised November 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "821579d5d9ae9511f1bdc382e5666605631c8b9c512de479887a75bfafb07bde"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0069,
+   "cond": "radio receive current: typ 6.9 mA",
+   "src": "ds",
+   "loc": "p. 11, power consumption, radio modes"
+  },
+  "supply_min_A": {
+   "typ": 0.000675,
+   "cond": "idle, supply systems and RAM powered: typ 675 uA",
+   "src": "ds",
+   "loc": "p. 10, power consumption, power modes"
+  },
+  "supply_max_A": {
+   "typ": 0.0092,
+   "cond": "radio transmit current, 5 dBm: typ 9.2 mA",
+   "src": "ds",
+   "loc": "p. 11, power consumption, radio modes"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V: receiving 6.9 mA, sending 7.0 mA at 0 dBm, 9.2 mA at 5 dBm, processor at 48 MHz 3.39 mA, idle 675 uA, standing by 0.94 uA. No maximum is printed.",
+   "used": "receiving as nominal, idle as the low end, the highest output power as the high end."
+  }
+ ]
+}

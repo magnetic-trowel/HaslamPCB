@@ -1,0 +1,306 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLZ2012N100LT000",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "TDK MLZ2012 multilayer ferrite chip inductor for decoupling, 10 uH ±20 %, 0.5 A, 300 mohm typical, 0805 (2012 metric)",
+ "family": "TDK MLZ2012 multilayer ferrite chip inductor for decoupling",
+ "variants": [
+  "MLZ2012N100LT000: tolerance code M"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1d0debc769bb87c7fa6ba18dce61d74d.pdf?productCode=C383402",
+   "retrieved": "2026-12-25",
+   "sha256": "a48b330c490b15ca814abec6f1f2e5c0e1440f0e98d97f545d21d71524ae851c",
+   "revision": "TDK MLZ2012 series data sheet, 20240402 (12 pages)"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.45
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    0,
+    0.8,
+    1.2
+   ],
+   [
+    2,
+    0.9,
+    0,
+    0.8,
+    1.2
+   ]
+  ],
+  "loc": "p. 11 Shape & Dimensions, Recommended Land Pattern; body: nominal length and width, largest height"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "cond": "2 MHz, temperature not stated; nominal value, tolerance ±20 %",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "±20 %, tolerance code M",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 2000.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000"
+  },
+  "dcr_mohm": {
+   "typ": 300.0,
+   "cond": "DC, temperature not stated; the sheet gives ±30 %",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000"
+  },
+  "irms_A": {
+   "typ": 0.5,
+   "cond": "the temperature has risen by 20 °C (typical, reference value; ambient up to 105 °C); board not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000; meaning: note below the table"
+  },
+  "isat_A": {
+   "max": 0.11,
+   "cond": "DC; inductance is lower by 50 % at most",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000; meaning: note below the table"
+  },
+  "isat_drop_pct": {
+   "typ": 50.0,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000; meaning: note below the table"
+  },
+  "irms_rise_K": {
+   "typ": 20.0,
+   "cond": "temperature rise that defines irms_A",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLZ2012N100LT000; meaning: note below the table"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, own temperature rise included",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "body_thickness_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 11 Shape & Dimensions, height"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     9.879
+    ],
+    [
+     0.01,
+     9.976
+    ],
+    [
+     0.02,
+     10.07
+    ],
+    [
+     0.03,
+     10.08
+    ],
+    [
+     0.04,
+     9.862
+    ],
+    [
+     0.05,
+     9.524
+    ],
+    [
+     0.06,
+     9.145
+    ],
+    [
+     0.08,
+     8.147
+    ],
+    [
+     0.1,
+     7.07
+    ],
+    [
+     0.12,
+     6.03
+    ],
+    [
+     0.15,
+     4.752
+    ],
+    [
+     0.2,
+     3.388
+    ],
+    [
+     0.25,
+     2.53
+    ],
+    [
+     0.3,
+     1.934
+    ],
+    [
+     0.4,
+     1.266
+    ],
+    [
+     0.5,
+     0.9573
+    ]
+   ],
+   "cond": "typical, DC bias; temperature and test frequency not stated",
+   "src": "sheet",
+   "loc": "p. 7 figure, curve of MLZ2012N100LT000",
+   "method": "digitized",
+   "uncertainty": "+-3 %",
+   "note": "Below the 0 A value 9.879 µH by: 10 % at 0.0651 A, 20 % at 0.0845 A, 30 % at 0.103 A, 50 % at 0.146 A."
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.0,
+     63.02
+    ],
+    [
+     1.5,
+     94.65
+    ],
+    [
+     2.0,
+     125.9
+    ],
+    [
+     3.0,
+     190.4
+    ],
+    [
+     5.0,
+     321.6
+    ],
+    [
+     7.0,
+     463.5
+    ],
+    [
+     10.0,
+     706.1
+    ],
+    [
+     15.0,
+     1250.0
+    ],
+    [
+     20.0,
+     1950.0
+    ],
+    [
+     30.0,
+     3615.0
+    ],
+    [
+     38.91,
+     4480.0
+    ],
+    [
+     50.0,
+     3589.0
+    ],
+    [
+     70.0,
+     2211.0
+    ],
+    [
+     100.0,
+     1390.0
+    ],
+    [
+     150.0,
+     866.1
+    ],
+    [
+     200.0,
+     630.4
+    ],
+    [
+     300.0,
+     413.5
+    ],
+    [
+     500.0,
+     249.5
+    ],
+    [
+     700.0,
+     180.8
+    ],
+    [
+     1000.0,
+     127.2
+    ]
+   ],
+   "cond": "typical, no DC current stated",
+   "src": "sheet",
+   "loc": "p. 10 figure, curve of MLZ2012N100LT000",
+   "method": "digitized",
+   "uncertainty": "+-3 %"
+  }
+ },
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "the table gives no self-resonant frequency"
+  },
+  {
+   "key": "loss_model",
+   "reason": "no loss at large signals is published"
+  }
+ ],
+ "notes": [
+  "The figure of L against frequency on p. 5 is not read: its tick labels do not fit its grid.",
+  "Generated by partgen_small_inductors.py."
+ ]
+}

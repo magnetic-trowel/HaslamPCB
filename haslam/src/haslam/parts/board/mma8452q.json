@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMA8452Q",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MMA845[23]Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/MMA8452Q.pdf",
+   "revision": "Rev. 10, 04/2016",
+   "retrieved": "2026-12-25",
+   "sha256": "7fdaac31c912a46d0229120b89d24cb94ced17cfdda1b465473c946cdc6c9d8d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.4e-05,
+   "cond": "Idd, normal mode, ODR 100 Hz: typ 44 uA",
+   "src": "ds",
+   "loc": "p. 7, Table 3"
+  },
+  "supply_min_A": {
+   "typ": 6e-06,
+   "cond": "IddLP, low-power mode, ODR 12.5 Hz or less: typ 6 uA",
+   "src": "ds",
+   "loc": "p. 7, Table 3"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "Idd Boot, during the boot sequence, 0.5 ms: max 1 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 3"
+  },
+  "supply_V": {
+   "min": 1.95,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7, Table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "6 to 165 uA by data rate and mode; the largest current is the 1 mA of the boot sequence, 0.5 ms long.",
+   "used": "normal mode at 100 Hz as nominal, the lowest rates in low-power mode as the low end, the boot sequence as the high end. The MMA8453Q is the 10-bit sister of this family and was not read apart."
+  }
+ ]
+}

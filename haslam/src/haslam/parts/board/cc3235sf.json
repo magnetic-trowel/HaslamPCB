@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC3235SF",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC3235SF",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc3235sf.pdf",
+   "revision": "SWRS215E, April 2019, revised December 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "be1e089cb450b0332f76433784412e81da085d1ed2fff910b3b4c097ba550825"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.074,
+   "cond": "processor active, RX, 54 OFDM: typ 74 mA",
+   "src": "ds",
+   "loc": "p. 33, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.00071,
+   "cond": "network processor idle connected, MCU in LPDS: typ 710 uA",
+   "src": "ds",
+   "loc": "p. 33, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.45,
+   "cond": "peak calibration current, VBAT = 3.3 V: typ 450 mA",
+   "src": "ds",
+   "loc": "p. 33, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V with the processor running: receiving 74 mA, sending 232 to 286 mA at full power, idle but connected 25.2 mA, 0.71 mA with the processor in low-power deep sleep; calibration, at start and after temperature changes, peaks at 450 mA at 3.3 V for up to 24 ms. No maximum is printed. More at lower supply voltages.",
+   "used": "receiving as nominal, connected with the processor asleep as the low end, the calibration peak at 3.3 V as the high end."
+  }
+ ]
+}

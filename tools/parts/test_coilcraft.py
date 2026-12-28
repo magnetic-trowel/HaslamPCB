@@ -36,7 +36,7 @@ class Model(TestCase):
         seen = 0
         for path in sorted((library.ROOT/'inductor').glob('*.json')):
             r = json.loads(path.read_text())
-            if r['manufacturer']!='Coilcraft' or 'impedance_vs_frequency' not in r['curves']:
+            if r['manufacturer']!='Coilcraft' or 'impedance_vs_frequency' not in r.get('curves',{}):
                 continue
             seen += 1
             with self.subTest(r['mpn']):

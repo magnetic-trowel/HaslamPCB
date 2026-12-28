@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MOC3041M",
+ "manufacturer": "onsemi",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "MOC3041M: optocoupler with zero-cross triac output, 4.17 kV, 400 V, on at 15 mA, DIP-6 (CASE 646BX).",
+ "family": "onsemi MOC303XM / MOC304XM, zero-cross triac driver optocoupler",
+ "variants": [
+  {
+   "mpn": "MOC3031M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3031SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3032M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3032SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3033M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3033SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3041M",
+   "note": "this record"
+  },
+  {
+   "mpn": "MOC3041SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3042M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3042SR2M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3043M",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3043SR2M",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/moc3043m-d.pdf",
+   "revision": "September, 2022 − Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "d1e33e935ce5d63923d9fff3d014388fac8e386b6a408ef8f42b7a90c4872ff7"
+  }
+ ],
+ "package": {
+  "name": "DIP-6 (CASE 646BX)",
+  "body_mm": [
+   8.51,
+   6.35,
+   5.08
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "NC",
+   "4": "MAIN2",
+   "5": "SUBSTRATE",
+   "6": "MAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 9 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.25,
+   "max": 1.5,
+   "cond": "IF 30 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 60.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "min": 4.17,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "external creepage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 850.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "on_state_V": {
+   "typ": 1.8,
+   "max": 3.0,
+   "cond": "100 mA peak, either direction",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "holding_uA": {
+   "typ": 400.0,
+   "cond": "either direction",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dvdt_off_state_V_us": {
+   "min": 1000.0,
+   "typ": 2000.0,
+   "cond": "static, no input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "max": 15.0,
+   "cond": "main terminal voltage 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 400.0,
+   "cond": "peak, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     0.09997,
+     0.963
+    ],
+    [
+     0.1698,
+     0.9869
+    ],
+    [
+     0.2713,
+     1.008
+    ],
+    [
+     0.5998,
+     1.043
+    ],
+    [
+     1.167,
+     1.072
+    ],
+    [
+     1.981,
+     1.094
+    ],
+    [
+     5.065,
+     1.135
+    ],
+    [
+     11.41,
+     1.18
+    ],
+    [
+     25.46,
+     1.24
+    ],
+    [
+     40.6,
+     1.287
+    ],
+    [
+     56.75,
+     1.336
+    ],
+    [
+     77.04,
+     1.393
+    ],
+    [
+     100.0,
+     1.442
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 1",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 0.4% of the value; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The output turns on only while the voltage across it is below the inhibit voltage of at most 20 V (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

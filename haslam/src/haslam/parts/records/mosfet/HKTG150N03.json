@@ -1,0 +1,386 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HKTG150N03",
+ "manufacturer": "Hottech",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in PDFN56-8; 2 / 3 mohm typ/max at VGS 10 V, VGS max 20 V, 150 A continuous.",
+ "family": "Hottech HKTG series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cc0c570e2044e2fe67739812eda57bd5.pdf?productCode=C5364298",
+   "revision": "undated (the sheet prints no revision)",
+   "retrieved": "2026-12-25",
+   "sha256": "4840619d36d39c307860cb5c2da387422af23142e1366ab8a717777f55b0bcf1"
+  }
+ ],
+ "package": {
+  "name": "PDFN56-8 (PDFN5x6, Hottech)",
+  "body_mm": [
+   5.75,
+   4.9,
+   1.0
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.905,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    2,
+    -0.635,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    3,
+    0.635,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    4,
+    1.905,
+    2.7,
+    0.8,
+    1.0
+   ],
+   [
+    5,
+    1.905,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    6,
+    0.635,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    7,
+    -0.635,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    8,
+    -1.905,
+    -2.775,
+    0.8,
+    0.85
+   ],
+   [
+    9,
+    0,
+    -0.525,
+    4.6,
+    3.65
+   ]
+  ],
+  "loc": "p. 3 \"Suggested Pad Layout\": leads 0.80 x 1.00 mm, pitch 1.27, 0.90 to the drain land of 4.60 x 4.50 with its four fingers of 0.80 x 0.85 (pads 5 to 8 here), 6.40 over all. Body: middles of D2 4.824-4.976, E2 5.674-5.826 (E 6.05 over the leads), height A is the 1.00 maximum; the drawing is a picture without text; pins from the view on p. 1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 150.0,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 75.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 20.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.1,
+   "typ": 1.6,
+   "max": 2.4,
+   "cond": "VDS 20 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "VGS 10 V, ID 30 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "VGS 4.5 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 4500.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 800.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 640.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 11.0,
+   "cond": "VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 80.0,
+   "cond": "VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 39.0,
+   "cond": "VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 92.0,
+   "cond": "VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "transfer_25C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     0.0002133,
+     0.0
+    ],
+    [
+     1.883,
+     0.009742
+    ],
+    [
+     2.044,
+     0.2554
+    ],
+    [
+     2.114,
+     0.5762
+    ],
+    [
+     2.164,
+     0.9721
+    ],
+    [
+     2.236,
+     1.932
+    ],
+    [
+     2.299,
+     3.27
+    ],
+    [
+     2.325,
+     3.964
+    ],
+    [
+     2.385,
+     6.02
+    ],
+    [
+     2.428,
+     7.8
+    ],
+    [
+     2.467,
+     9.595
+    ],
+    [
+     2.532,
+     13.21
+    ],
+    [
+     2.621,
+     18.6
+    ],
+    [
+     2.727,
+     25.39
+    ],
+    [
+     2.765,
+     27.64
+    ],
+    [
+     2.812,
+     30.06
+    ]
+   ],
+   "cond": "VDS 5 V, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2, \"Transfer Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet draws output, transfer, on-resistance against current and gate voltage, body diode and threshold on p. 2; the curves for 15 A and 30 A are not told apart there, and the logarithmic diode figure could not be fitted to its labels; not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The sheet draws output, transfer, on-resistance against current and gate voltage, body diode and threshold on p. 2; the curves for 15 A and 30 A are not told apart there, and the logarithmic diode figure could not be fitted to its labels; not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The sheet draws output, transfer, on-resistance against current and gate voltage, body diode and threshold on p. 2; the curves for 15 A and 30 A are not told apart there, and the logarithmic diode figure could not be fitted to its labels; not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The sheet draws output, transfer, on-resistance against current and gate voltage, body diode and threshold on p. 2; the curves for 15 A and 30 A are not told apart there, and the logarithmic diode figure could not be fitted to its labels; not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The sheet draws output, transfer, on-resistance against current and gate voltage, body diode and threshold on p. 2; the curves for 15 A and 30 A are not told apart there, and the logarithmic diode figure could not be fitted to its labels; not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate-source charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate-drain charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "body_diode_vf_V",
+   "reason": "No body-diode voltage in the table."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W",
+    "theta_ja_K_W"
+   ],
+   "says": "75 W and 20 K/W together mean a rise of 1500 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time",
+   "used": "the printed values"
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (undated (the sheet prints no revision)); the maker may have issued a later one."
+ ]
+}

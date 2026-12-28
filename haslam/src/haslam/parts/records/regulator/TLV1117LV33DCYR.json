@@ -101,7 +101,7 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 47.2,
    "cond": "DCY, case top",
    "src": "ds",
@@ -167,24 +167,44 @@
      56.27
     ],
     [
+     0.006281,
+     61.87
+    ],
+    [
+     0.009011,
+     64.73
+    ],
+    [
      0.01231,
      67.6
     ],
     [
-     0.04828,
-     91.15
+     0.02081,
+     73.96
+    ],
+    [
+     0.03071,
+     80.56
+    ],
+    [
+     0.06091,
+     98.37
+    ],
+    [
+     0.09909,
+     119.3
     ],
     [
      0.1232,
      132.2
     ],
     [
-     0.2163,
-     177.8
+     0.1738,
+     157.4
     ],
     [
-     0.699,
-     403.3
+     0.6765,
+     392.6
     ],
     [
      0.9991,
@@ -195,7 +215,8 @@
    "src": "ds",
    "loc": "p. 7 Fig. 6-7 quiescent current vs. load",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "TLV1117LV12DCYR"
   },
   "dropout_table_vs_current": {
    "x": "iout_A",
@@ -232,12 +253,76 @@
      2.466
     ],
     [
+     0.001563,
+     2.466
+    ],
+    [
+     0.00276,
+     3.694
+    ],
+    [
+     0.008829,
+     6.168
+    ],
+    [
+     0.01612,
+     8.623
+    ],
+    [
+     0.02582,
+     13.55
+    ],
+    [
+     0.03552,
+     17.25
+    ],
+    [
+     0.04766,
+     22.18
+    ],
+    [
      0.07316,
      33.27
     ],
     [
+     0.08651,
+     38.2
+    ],
+    [
+     0.1229,
+     52.99
+    ],
+    [
+     0.1484,
+     62.83
+    ],
+    [
+     0.2115,
+     88.7
+    ],
+    [
+     0.2224,
+     92.4
+    ],
+    [
+     0.2431,
+     101.0
+    ],
+    [
      0.2673,
      109.6
+    ],
+    [
+     0.3414,
+     141.7
+    ],
+    [
+     0.3668,
+     151.5
+    ],
+    [
+     0.5501,
+     230.4
     ],
     [
      0.6023,
@@ -248,10 +333,6 @@
      327.7
     ],
     [
-     0.8122,
-     345.0
-    ],
-    [
      0.9991,
      428.8
     ]
@@ -260,7 +341,7 @@
    "src": "ds",
    "loc": "p. 6 Fig. 6-5 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
   }
  },
  "models": [
@@ -272,7 +353,7 @@
  ],
  "notes": [
   "The dropout of outputs below 3.3 V was measured on the 2.5 V part (note 1 of the table).",
-  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.2: table 90, figure 83.14; 0.5: table 230, figure 208; 0.8: table 365, figure 339. The figure curve is used between them."
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.2: table 90, figure 83.99; 0.5: table 230, figure 208.8; 0.8: table 365, figure 338.1. The figure curve is used between them."
  ],
  "package": {
   "name": "SOT-223-4 (DCY0004A)",

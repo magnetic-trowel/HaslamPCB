@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51200DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS51200DRCR: memory termination regulator that sources and sinks, 3 A at least before the source limit, output equal to the reference input, 0.5 to 1.8 V, power input 1.1 to 3.5 V, 2.5 or 3.3 V supply, buffered 10 mA reference output, power good, VSON-10 (DRC0010J).",
+ "family": "TPS51200",
+ "variants": [
+  {
+   "mpn": "TPS51200DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51200.pdf",
+   "revision": "SLUS812E - FEBRUARY 2008 - REVISED SEPTEMBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "a8727c076b5d86e298696c260ddb098af15b8ff9589c4e8d6df52373d7874368"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.1,
+   "max": 3.5,
+   "cond": "VLDOIN, the power input",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vbias_V": {
+   "min": 2.375,
+   "max": 3.5,
+   "cond": "VIN, the supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 3.6,
+   "cond": "VIN, VLDOIN, REFIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.5,
+   "max": 1.8,
+   "cond": "equal to REFIN, whose recommended range this is",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": -2.0,
+   "max": 2.0,
+   "cond": "load range of the output tolerance",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tracking_error_mV": {
+   "min": -25.0,
+   "max": 25.0,
+   "cond": "VO against REFOUT, -2 to 2 A; 15 mV without load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "max": 4.5,
+   "cond": "source limit, VOSNS 90 % of REFOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "output overcurrent"
+  },
+  "current_limit_sink_A": {
+   "min": 3.5,
+   "max": 5.5,
+   "cond": "sink limit, VOSNS 110 % of REFOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "max": 1000.0,
+   "cond": "into VIN, EN 3.3 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 65.0,
+   "max": 80.0,
+   "cond": "EN and REFIN at 0 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.2,
+   "typ": 2.3,
+   "max": 2.375,
+   "cond": "VIN, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "cout_min_uF": {
+   "min": 20.0,
+   "cond": "needed for stability; three ceramic 10 uF capacitors recommended",
+   "src": "ds",
+   "loc": "p. 14 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended conditions give only TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 84.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 55.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 30.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 30.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_O = V_REFOUT = V_REFIN; a divider from the memory supply to REFIN sets it",
+   "src": "ds",
+   "loc": "p. 5 output voltage tolerance",
+   "check": "REFIN 0.75 V: 0.75 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet says only that capacitors of higher ESR should not be used"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "the sheet has it as a curve only, not digitised"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "a termination regulator: the sheet gives the error against its reference instead, tracking_error_mV"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "a termination regulator: the sheet gives the error against its reference over load instead, tracking_error_mV"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "not digitised"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "REFIN",
+   "2": "VLDOIN",
+   "3": "VO",
+   "4": "PGND",
+   "5": "VOSNS",
+   "6": "REFOUT",
+   "7": "EN",
+   "8": "GND",
+   "9": "PGOOD",
+   "10": "VIN",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 38 DRC0010J land pattern"
+ }
+}

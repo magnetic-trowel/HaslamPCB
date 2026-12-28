@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS179",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS179(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds179.pdf",
+   "revision": "SLLS301R, April 1998, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "fb98cddf5e453eba8525a36015a58afaa5679adfc62df65279008eb77a203422"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "ICC, driver RL = 100 ohm, no receiver load: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 7, device electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "ICC, driver RL = 100 ohm, no receiver load: max 12 mA",
+   "src": "ds",
+   "loc": "p. 7, device electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed for the LVDS179; the LVDS180, 050 and 051 of the sheet have their own rows.",
+   "used": "driver into 100 ohm, no receiver load."
+  }
+ ]
+}

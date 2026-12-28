@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN1044-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN1044(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1044-q1.pdf",
+   "revision": "SLLSF17D, revised March 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "380f6b3a37fc859c5c889fc93acd2d14f5c0e320b33f5eb61b400c59c322cd6d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.049,
+   "cond": "ICC normal mode, dominant, RL = 50 ohm: typ 49 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "cond": "ICC normal mode, recessive: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.08,
+   "cond": "ICC normal mode, dominant, RL = 50 ohm: max 80 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state. The TCAN1044A versions have their own sheets, which were not opened.",
+   "used": "recessive as the low end, dominant into 50 ohm (two terminations and a heavy bus) as nominal and maximum."
+  }
+ ]
+}

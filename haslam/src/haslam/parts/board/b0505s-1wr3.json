@@ -1,0 +1,128 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B0505S-1WR3",
+ "manufacturer": "Mornsun",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)B0505S-1WR3(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated unregulated DC-DC module, 1 W, SIP4",
+ "family": "Mornsun B_S-1WR3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mornsun-power.com/public/uploads/pdf/B_S-1WR3.pdf",
+   "revision": "2026.09.07-A/7",
+   "retrieved": "2026-12-25",
+   "sha256": "d1f4011a2b090443c7175c338c0970e3a3f4daaf63c7d299558b8837f3cbbb0f"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "rated output current: max 200 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_min_A": {
+   "min": 0.02,
+   "cond": "least load for the stated performance: min 20 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "min": 78.0,
+   "typ": 82.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 2400.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, input to output, 1 minute: min 1500 V",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "input to output, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 105.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 8000.0,
+   "cond": "no load, nominal input: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "input_full_load_A": {
+   "typ": 0.244,
+   "max": 0.257,
+   "cond": "full load, nominal input: typ 244 mA, max 257 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "clock_kHz": {
+   "typ": 270.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "ripple_mV": {
+   "typ": 30.0,
+   "max": 75.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "vin_min_V": {
+   "min": 4.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "SIP4 11.6x6x10.16mm",
+  "body_mm": [
+   11.6,
+   6.0,
+   10.16
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 3, Mechanical Specifications (pins: p. 6)"
+ },
+ "notes": [
+  "The output is not regulated: it follows the input voltage and falls with the load."
+ ]
+}

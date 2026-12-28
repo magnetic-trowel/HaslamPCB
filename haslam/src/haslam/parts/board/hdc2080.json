@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HDC2080",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HDC2080(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hdc2080.pdf",
+   "revision": "SNAS678C, May 2018, revised July 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "e47d6255a65708424f194179a15321af3aca201a5840a1c9650850f6b084af10"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00065,
+   "cond": "IDD during a humidity measurement: typ 650 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 5.5e-07,
+   "cond": "average at one humidity and temperature measurement (11 bit) per second: typ 0.55 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.09,
+   "cond": "heater on, VDD = 3.3 V: typ 90 mA",
+   "src": "ds",
+   "loc": "p. 10, heater"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring once a second it averages 0.55 uA. The integrated heater, when switched on, draws 90 mA at 3.3 V.",
+   "used": "a measurement as nominal, the heater as the high end, the average as the low end."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90LV032A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90LV032A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90lv032a.pdf",
+   "revision": "SNLS011D, July 1999, revised August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "741f449a8e82d93544c7c574775b2c38ebaca5492a1e42ff913cbd570e76319f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "max": 0.015,
+   "cond": "ICC, receivers enabled, inputs open: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC, receivers enabled, inputs open: max 15 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Static supply current of the four receivers with open inputs 10 mA typ, 15 mA max, disabled 3 mA typ; switching adds to it.",
+   "used": "the enabled receivers."
+  }
+ ]
+}

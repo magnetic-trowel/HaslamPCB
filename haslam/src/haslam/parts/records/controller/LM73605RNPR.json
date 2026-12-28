@@ -1,0 +1,520 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM73605RNPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM73605RNPR: 3.5-36 V input, 5 A synchronous step-down converter with integrated 53/31 mohm switches, 350 kHz to 2.2 MHz by a resistor or synchronised, internally compensated peak current mode, 1.006 V reference, bias input, soft start or tracking, power good, WQFN-30 (RNP0030A).",
+ "family": "LM73605 and LM73606",
+ "variants": [
+  {
+   "mpn": "LM73605RNPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM73606RNPR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm73605.pdf",
+   "revision": "SNVSAH5A - SEPTEMBER 2017 - REVISED MAY 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "98c77e8b42ddc52021083dae660e5277705cc82a2c469ae16a4ad4660d904a3c"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "PVIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "bias_uA": {
+   "typ": 21.0,
+   "max": 50.0,
+   "cond": "into BIAS at 3.3 V, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.96,
+   "typ": 3.14,
+   "max": 3.27,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.987,
+   "typ": 1.006,
+   "max": 1.017,
+   "cond": "PWM mode",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "SS/TRK",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 440.0,
+   "typ": 500.0,
+   "max": 560.0,
+   "cond": "RT open",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vin_V": {
+   "min": 3.5,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 14.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 0.6,
+   "max": 12.0,
+   "cond": "into PVIN, not switching, BIAS at 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.8,
+   "max": 10.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 53.0,
+   "max": 90.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 31.0,
+   "max": 55.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "max": 82.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 70.0,
+   "max": 120.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.0,
+   "typ": 7.3,
+   "max": 8.35,
+   "cond": "high side, short circuit",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak"
+  },
+  "current_limit_low_side_A": {
+   "min": 4.79,
+   "typ": 5.5,
+   "max": 6.1,
+   "cond": "valley",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 350,
+   "max": 2200,
+   "cond": "by the resistor at RT, 115 to 17.4 kohm, or a clock at SYNC; nominal",
+   "src": "ds",
+   "loc": "p. 8 oscillator",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature range, table heading",
+   "src": "ds",
+   "loc": "p. 6 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 1/(f*2.675e-5 - 0.0007) (kohm, kHz); 500 kHz with RT open",
+   "src": "ds",
+   "loc": "p. 19 eq. 13",
+   "set_by": "resistor",
+   "check": "500 kHz: 78.9 kohm (computed), the table has 78.7"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.006 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 28 eq. 24",
+   "check": "V_OUT 5 V with R_FBB 20 kohm: R_FBT = 79.4 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1 V/2 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 12",
+   "check": "10 nF: 5 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.196 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 10, with the threshold of p. 6",
+   "check": "on at 6 V with R_ENB 100 kohm: 401.7 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "1 V up to 95 % of the input, no upper figure in volts"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-30 (RNP0030A)",
+  "body_mm": [
+   6,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "SW",
+   "4": "SW",
+   "5": "SW",
+   "6": "CBOOT",
+   "7": "VCC",
+   "8": "BIAS",
+   "9": "RT",
+   "10": "SS/TRK",
+   "11": "FB",
+   "12": "NC",
+   "13": "NC",
+   "14": "NC",
+   "15": "NC",
+   "16": "PGOOD",
+   "17": "SYNC/MODE",
+   "18": "EN",
+   "19": "AGND",
+   "20": "PVIN",
+   "21": "PVIN",
+   "22": "PVIN",
+   "23": "PGND",
+   "24": "PGND",
+   "25": "PGND",
+   "26": "PGND",
+   "27": "NC",
+   "28": "NC",
+   "29": "NC",
+   "30": "NC",
+   "31": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.825,
+    -2.5,
+    0.75,
+    0.25
+   ],
+   [
+    "2",
+    -1.825,
+    -2.0,
+    0.75,
+    0.25
+   ],
+   [
+    "3",
+    -1.825,
+    -1.5,
+    0.75,
+    0.25
+   ],
+   [
+    "4",
+    -1.825,
+    -1.0,
+    0.75,
+    0.25
+   ],
+   [
+    "5",
+    -1.825,
+    -0.5,
+    0.75,
+    0.25
+   ],
+   [
+    "6",
+    -1.825,
+    0.0,
+    0.75,
+    0.25
+   ],
+   [
+    "7",
+    -1.825,
+    0.5,
+    0.75,
+    0.25
+   ],
+   [
+    "8",
+    -1.825,
+    1.0,
+    0.75,
+    0.25
+   ],
+   [
+    "9",
+    -1.825,
+    1.5,
+    0.75,
+    0.25
+   ],
+   [
+    "10",
+    -1.825,
+    2.0,
+    0.75,
+    0.25
+   ],
+   [
+    "11",
+    -1.825,
+    2.5,
+    0.75,
+    0.25
+   ],
+   [
+    "12",
+    -0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    -0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "15",
+    0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "16",
+    1.825,
+    2.5,
+    0.75,
+    0.25
+   ],
+   [
+    "17",
+    1.825,
+    2.0,
+    0.75,
+    0.25
+   ],
+   [
+    "18",
+    1.825,
+    1.5,
+    0.75,
+    0.25
+   ],
+   [
+    "19",
+    1.825,
+    1.0,
+    0.75,
+    0.25
+   ],
+   [
+    "20",
+    1.825,
+    0.5,
+    0.75,
+    0.25
+   ],
+   [
+    "21",
+    1.825,
+    0.0,
+    0.75,
+    0.25
+   ],
+   [
+    "22",
+    1.825,
+    -0.5,
+    0.75,
+    0.25
+   ],
+   [
+    "23",
+    1.825,
+    -1.0,
+    0.75,
+    0.25
+   ],
+   [
+    "24",
+    1.825,
+    -1.5,
+    0.75,
+    0.25
+   ],
+   [
+    "25",
+    1.825,
+    -2.0,
+    0.75,
+    0.25
+   ],
+   [
+    "26",
+    1.825,
+    -2.5,
+    0.75,
+    0.25
+   ],
+   [
+    "27",
+    0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "28",
+    0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "29",
+    -0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "30",
+    -0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "31",
+    0,
+    0,
+    2.2,
+    4.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 52 RNP0030A land pattern"
+ }
+}

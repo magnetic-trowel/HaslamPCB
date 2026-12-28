@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4046B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4046B?(?![0-9AU])",
+ "summary": "CD4046B: phase-locked loop.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4046b.pdf",
+   "revision": "SCHS043B - Revised July 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "08ddf4d70b355d8ce4787e2db9565834bf65b45bd736561964ceba0017226cbe"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended supply voltage of the VCO as a fixed oscillator",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "IDD, pin 5 = VDD (VCO inhibited), pin 14 = VSS or VDD, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "With pin 14 open the part draws 0.1 mA typical, 0.2 mA maximum at 5 V.",
+   "used": "the figure with pin 14 at a rail"
+  }
+ ]
+}

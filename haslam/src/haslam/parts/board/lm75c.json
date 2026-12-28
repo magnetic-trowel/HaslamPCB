@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM75C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM75C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm75b.pdf",
+   "revision": "SNIS153D, October 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "c7c30af8f5b29a41c765a82c9cf0f5457ccbf06007b7d283473db04dbe4fdfbd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00025,
+   "max": 0.001,
+   "cond": "quiescent current, LM75C, I2C inactive: typ 0.25 mA",
+   "src": "ds",
+   "loc": "p. 5, section 6.5"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "quiescent current, LM75C, I2C inactive: max 1 mA",
+   "src": "ds",
+   "loc": "p. 5, section 6.5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring without pause, bus idle, 0.25 mA typ, 1 mA max over temperature; shut down 6 uA at 5 V. Bus traffic is not printed.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

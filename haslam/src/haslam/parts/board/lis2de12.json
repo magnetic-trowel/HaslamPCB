@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS2DE12",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS2DE12(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9ba3037f09404a7ca8ef55ce45357205.pdf?productCode=C155639",
+   "revision": "DocID027326 Rev 2",
+   "retrieved": "2026-12-24",
+   "sha256": "f92fb27b58bec57de8b72b70be5e378b44f07aa2d10755126840b95dc162ea43"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 6e-06,
+   "cond": "IddOd, current consumption at 50 Hz output data rate: typ 6 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "6 uA at 50 Hz; more at higher rates, for which a separate table of the sheet counts.",
+   "used": "50 Hz."
+  }
+ ]
+}

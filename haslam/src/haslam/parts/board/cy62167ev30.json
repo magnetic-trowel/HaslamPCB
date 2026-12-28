@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY62167EV30",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CY62167EV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/280889dce0df4ab8a11273087c136752.pdf?productCode=C115715",
+   "revision": "38-05446 Rev. *P",
+   "retrieved": "2026-12-25",
+   "sha256": "5c52cb812e38e1e636401b01068693e0ea8ac04868b5c2faf92e57993e490c41"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "max": 0.03,
+   "cond": "ICC, f = fmax: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0022,
+   "max": 0.004,
+   "cond": "ICC, f = 1 MHz: typ 2.2 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC, f = fmax: max 30 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the highest rate 25 mA typ, 30 mA max, one access per microsecond 2.2 mA typ, 4 mA max; deselected 1.5 uA typ.",
+   "used": "reading or writing at the highest rate as nominal and maximum, one access per microsecond as the low end."
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3409MY/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3409MY/NOPB: 6-42 V input LED-driver buck controller for an external P-channel MOSFET, peak current control with constant off time, high-side sense resistor, PWM and analog dimming, HVSSOP-10 with pad (DGQ0010A).",
+ "family": "LM3409, LM3409HV",
+ "variants": [
+  {
+   "mpn": "LM3409MY/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3409HVMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3409MYX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3409.pdf",
+   "revision": "SNVS602L - MARCH 2009 - REVISED JUNE 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "7745578a43302ee730bf1cb6e4a4ef7e53e325c100205ea6616e4de1262f33d6"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-10 with pad (DGQ0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.2,
+    3.1
+   ]
+  ],
+  "pins": {
+   "1": "UVLO",
+   "2": "IADJ",
+   "3": "EN",
+   "4": "COFF",
+   "5": "GND",
+   "6": "PGATE",
+   "7": "CSN",
+   "8": "CSP",
+   "9": "VCC",
+   "10": "VIN",
+   "11": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 44 DGQ0010A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.189,
+   "typ": 1.243,
+   "max": 1.297,
+   "cond": "IADJ pin open",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 115.0,
+   "max": 211.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 54.4,
+   "cond": "DGQ package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.7,
+   "cond": "DGQ package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.5,
+   "cond": "DGQ package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 231.0,
+   "typ": 246.0,
+   "max": 261.0,
+   "cond": "IADJ open",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "type": "peak"
+  },
+  "sense_delay_ns": {
+   "typ": 38.0,
+   "cond": "CSN falling to PGATE rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 110.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 2.0,
+   "cond": "sourcing 50 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 2.0,
+   "cond": "sinking 50 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 5.5,
+   "typ": 6.0,
+   "max": 6.5,
+   "cond": "VIN - VCC, VIN above 9 V, 0 to 20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_uvlo_V": {
+   "typ": 3.73,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_max_us": {
+   "typ": 300.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.175,
+   "typ": 1.243,
+   "max": 1.311,
+   "cond": "UVLO pin rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hyst_uA": {
+   "typ": 22.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_rising_V": {
+   "max": 1.74,
+   "cond": "VIN 24 V, TA = TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_OFF = -R_OFF*(C_OFF + 20 pF)*ln(1 - 1.24 V/V_O) (R_OFF from the output to COFF, C_OFF from COFF to GND); in continuous conduction f_SW = (1 - V_O/(eta*V_IN))/t_OFF",
+   "src": "ds",
+   "loc": "p. 13 eq. 4, p. 15 eq. 12",
+   "method": "text",
+   "check": "computed: 24.9 kohm, 470 pF, 35 V from 48 V, eta 0.95: 440 ns, 528 kHz, the example of p. 24",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = V_ADJ/(5*R_SNS) - V_O*t_OFF/(2*L1), V_ADJ 1.24 V with IADJ open, R_SNS from CSP to CSN",
+   "src": "ds",
+   "loc": "p. 14 eq. 10",
+   "method": "text",
+   "check": "computed: 0.099 ohm, 35 V, 440 ns, 15 uH: 1.99 A, the example of p. 25 (1.97 A)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Constant off time: the clock follows the voltages and the off-time network."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables; the off time is set by a resistor from the output and a capacitor."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the peak threshold on the sense resistor above the switch sets the limit; see current_sense_threshold_mV and equations.output_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

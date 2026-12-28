@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA4307",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA4307(?![0-9])",
+ "summary": "TCA4307: hot-swap I2C buffer with stuck-bus recovery.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca4307.pdf",
+   "revision": "SCPS270B - AUGUST 2020 - REVISED NOVEMBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "13e44bd4f1ec13358a643317c2fab6f8b953739bf24b426352024adfc594d3ae"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0025,
+   "cond": "ICC, enabled, bus inputs at 0 V, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0045,
+   "cond": "ICC, enabled, bus inputs at 0 V, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

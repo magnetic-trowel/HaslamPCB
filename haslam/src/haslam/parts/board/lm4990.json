@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM4990",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LM4990",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4990.pdf",
+   "revision": "SNAS184E, December 2002, revised May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "99609ebc1689ea8306149d797d1940ff59d20273d55e0f735bb85c1fc87c3dbf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, Operating Ratings"
+  },
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "no signal, 8 ohm load",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics VDD = 5V"
+  },
+  "supply_max_A": {
+   "typ": 0.354,
+   "cond": "1.25 W into 8 ohm, VDD = 5 V, dissipation 0.52 W (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 12, Power Dissipation vs Output Power",
+   "method": "digitized",
+   "uncertainty": "+-10 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 10 mA max. The packages with an exposed pad also drive 4 ohm: 2 W with 1.05 W dissipation, 0.61 A.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

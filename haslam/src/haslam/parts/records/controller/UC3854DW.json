@@ -1,0 +1,328 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UC3854DW",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UC3854DW: power factor controller for a continuous-conduction boost with an external MOSFET, average current mode with multiplier and line feedforward, 1 A gate driver, 7.5 V reference, clock by a resistor and a capacitor, SOIC-16 wide (DW0016A).",
+ "family": "UC3854",
+ "variants": [
+  {
+   "mpn": "UC3854DW",
+   "note": "this record"
+  },
+  {
+   "mpn": "UC3854DWTR-F",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uc3854.pdf",
+   "revision": "SLUS336A - JUNE 1998 - REVISED DECEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "c78eb08135d1e67baf5b78cd6a2aecae4515872f2bf0a7707a35a064b795cbc4"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (DW0016A)",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.65,
+    -4.445,
+    2,
+    0.6
+   ],
+   [
+    "2",
+    -4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "3",
+    -4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "4",
+    -4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "5",
+    -4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "6",
+    -4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "7",
+    -4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "8",
+    -4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "9",
+    4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "10",
+    4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "11",
+    4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "12",
+    4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "13",
+    4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "14",
+    4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "15",
+    4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "16",
+    4.65,
+    -4.445,
+    2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "PKLMT",
+   "3": "CAOUT",
+   "4": "ISENSE",
+   "5": "MULTOUT",
+   "6": "IAC",
+   "7": "VAOUT",
+   "8": "VRMS",
+   "9": "VREF",
+   "10": "ENA",
+   "11": "VSENSE",
+   "12": "RSET",
+   "13": "SS",
+   "14": "CT",
+   "15": "VCC",
+   "16": "GTDRV"
+  },
+  "src": "ds",
+  "loc": "p. 27 DW0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 46.0,
+   "typ": 55.0,
+   "max": 62.0,
+   "cond": "VCC 18 V, RSET 15 kohm, CT 1.5 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 10000.0,
+   "max": 16000.0,
+   "cond": "VCC 18 V, RSET 15 kohm, CT 1.5 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 70.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.5,
+   "cond": "DW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 32.7,
+   "cond": "DW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1500.0,
+   "max": 2000.0,
+   "cond": "ENA 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.5,
+   "typ": 16.0,
+   "max": 17.5,
+   "cond": "VCC 18 V, RSET 15 kohm, CT 1.5 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "VCC 18 V, RSET 15 kohm, CT 1.5 nF, limits from 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 2.4,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "ENA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 7.4,
+   "typ": 7.5,
+   "max": 7.6,
+   "cond": "VREF pin, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_8k2_kHz": {
+   "min": 86.0,
+   "typ": 102.0,
+   "max": 118.0,
+   "cond": "RSET 8.2 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_current_A": {
+   "typ": 1.0,
+   "cond": "peak, 10 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 35.0,
+   "cond": "rise and fall, 1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 175.0,
+   "cond": "PKLMT to the gate driver",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 1.25/(R_SET*C_T)",
+   "src": "ds",
+   "loc": "p. 4 eq. 1",
+   "method": "text",
+   "check": "computed: 15 kohm, 1.5 nF: 55.6 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 7.5 V*(1 + R1/R2), R1 from the output to VSENSE, R2 from there to GND",
+   "src": "ds",
+   "loc": "p. 14, threshold voltage of the VSENSE input",
+   "method": "text",
+   "check": "computed: 511 kohm, 10 kohm: 391 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The error amplifier compares with the 7.5 V reference at VREF (reference_output_V); the table has no limits for VSENSE."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: PKLMT trips at 0 V, set by the shunt and a divider to VREF."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

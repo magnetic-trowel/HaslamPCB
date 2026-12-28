@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RS3236-1.8YF5",
+ "manufacturer": "Runic Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "RS3236-1.8YF5: 500 mA CMOS low-dropout regulator with enable and noise bypass pin, 1.8 V fixed output, 1.7-7.5 V input, 15 uA quiescent current, SOT-23-5.",
+ "family": "RS3236",
+ "variants": [
+  {
+   "mpn": "RS3236-1.2YF5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RS3236-1.8YF5",
+   "note": "this record"
+  },
+  {
+   "mpn": "RS3236-2.5YF5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RS3236-3.3YF5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RS3236-3.3YC5",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/100e0564285a1a816b17e88312605303.pdf?productCode=C379349",
+   "revision": "REV A.3",
+   "retrieved": "2026-12-25",
+   "sha256": "3b53b4ddc5170c45e33d720a8a9163f2fff2f65b0310e5095582b834b5e0ecf5",
+   "note": "copy of the maker's sheet kept by LCSC under C379349"
+  }
+ ],
+ "params": {
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 1.7,
+   "max": 7.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 8.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.755,
+   "typ": 1.8,
+   "max": 1.845,
+   "cond": "0.1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.5% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VIN from VOUT + 0.5 V to 7.5 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.2 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 66.69,
+   "max": 133.4,
+   "cond": "0.1 to 300 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/40 mV; times 1/.2999"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "typ": 0.8,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.3,
+   "cond": "VIN 7.5 V, the worst case; 1.4 V at VIN 1.7 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 1.7 V, the worst case; 0.8 V at VIN 7.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 268.0,
+   "cond": "SOT23-5",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 171.8,
+   "cond": "SOT23-5, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jb_K_W": {
+   "typ": 64.5,
+   "cond": "SOT23-5",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "30 mA, 0.2 Vpp, with or without a capacitor at BP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     217.0,
+     74.0
+    ],
+    [
+     1000.0,
+     70.0
+    ]
+   ],
+   "cond": "217: 30 mA, 0.01 uF at BP, 0.2 Vpp; 72 dB without a capacitor at BP; 1000: 30 mA, 0.2 Vpp, with or without a capacitor at BP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "RS3236-1.2YF5"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.005,
+     50.0
+    ],
+    [
+     0.02,
+     148.0
+    ],
+    [
+     0.04,
+     245.0
+    ],
+    [
+     0.06,
+     308.0
+    ],
+    [
+     0.08,
+     338.0
+    ],
+    [
+     0.1,
+     347.0
+    ],
+    [
+     0.13,
+     350.0
+    ],
+    [
+     0.17,
+     343.0
+    ],
+    [
+     0.2,
+     345.0
+    ],
+    [
+     0.3,
+     333.0
+    ],
+    [
+     0.4,
+     324.0
+    ],
+    [
+     0.5,
+     324.0
+    ]
+   ],
+   "cond": "25 C, output voltage not named",
+   "src": "ds",
+   "loc": "p. 8 Ground current vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 8 uA",
+   "same_as": "RS3236-1.2YF5"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BP",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 9 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.295,
+    -0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "2",
+    -1.295,
+    0.0,
+    0.99,
+    0.69
+   ],
+   [
+    "3",
+    -1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "4",
+    1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "5",
+    1.295,
+    -0.95,
+    0.99,
+    0.69
+   ]
+  ],
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives the 3.3 V version only"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no minimum; it is characterised with 1 uF"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it asks for a ceramic capacitor"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the recommended junction range ends at 85 C, which looks like an ambient limit (p. 4); 150 C is the absolute maximum (tj_abs_max_C)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the sheet has no figure of the dropout"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

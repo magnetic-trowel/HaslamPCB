@@ -1,0 +1,202 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL494IDR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TL494IDR: voltage-mode PWM controller with two uncommitted 200 mA output transistors, single-ended or push-pull, two error amplifiers, 5 V reference, 1 to 300 kHz, dead-time input, -40 to 85 C, SOIC-16 (D).",
+ "family": "TL494",
+ "variants": [
+  {
+   "mpn": "TL494CDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL494CPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL494CNSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL494IDR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl494.pdf",
+   "revision": "SLVS074J - JANUARY 1983 - REVISED SEPTEMBER 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "8d53248dff1616d187c3dabb157e9837567bd9721f0dac412f2050aa0d296308"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 (D)",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "IN1+",
+   "2": "IN1-",
+   "3": "FEEDBACK",
+   "4": "DTC",
+   "5": "CT",
+   "6": "RT",
+   "7": "GND",
+   "8": "C1",
+   "9": "E1",
+   "10": "E2",
+   "11": "C2",
+   "12": "VCC",
+   "13": "OUTPUT_CTRL",
+   "14": "REF",
+   "15": "IN2-",
+   "16": "IN2+"
+  },
+  "src": "ds",
+  "loc": "pins from the pin table, body p. 28"
+ },
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1620.0,
+   "max": 10000.0,
+   "cond": "RT at REF, other inputs open",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 88.0,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 41.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "output_current_A": {
+   "max": 0.2,
+   "cond": "each transistor, recommended operating conditions, collector current; not the rated output current of the converter",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 1.0,
+   "max": 300.0,
+   "cond": "oscillator, each output at half of it in push-pull",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "REF pin, 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.2,
+   "cond": "dead-time input 2 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 45.0,
+   "cond": "each output, dead-time input 0 V, 10 nF, 12 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_rise_ns": {
+   "typ": 70.0,
+   "max": 200.0,
+   "cond": "common emitter",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_fall_ns": {
+   "typ": 20.0,
+   "max": 100.0,
+   "cond": "common emitter",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating free-air temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1/(R_T*C_T), each output at f_OSC with OUTPUT_CTRL low and at half of it in push-pull",
+   "src": "ds",
+   "loc": "p. 11",
+   "method": "text",
+   "check": "computed: 12 kohm, 10 nF: 8.3 kHz, the table names 10 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_IN2*(1 + R1/R2), V_IN2 the part of the 5 V reference at the other input of the error amplifier, R1 from the output, R2 to GND",
+   "src": "ds",
+   "loc": "error amplifiers with both inputs on pins",
+   "method": "text",
+   "check": "computed: 5 V at the input, 14 kohm, 10 kohm: 12 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "Both inputs of the error amplifiers are on pins; the 5 V reference is at REF (reference_output_V)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; the table gives its spread only, 10 % at 10 kHz."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The dead-time input can bring the duty cycle to zero."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The second error amplifier limits the current with an external shunt and a threshold made outside."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range is given; the 150 C of the ratings is the storage temperature."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "Not in the tables."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

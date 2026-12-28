@@ -1,0 +1,157 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NX3225SA-24.000MHz-STD-CSR-6",
+ "manufacturer": "NDK",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "NX3225SA-24.000MHz-STD-CSR-6: quartz crystal, 24 MHz, 8 pF, 3225 ceramic, 4 pads.",
+ "family": "NDK NX3225SA",
+ "variants": [
+  {
+   "mpn": "NX3225SA-12.000MHz-STD-CSR-6",
+   "note": "own record"
+  },
+  {
+   "mpn": "NX3225SA-16.000MHz-STD-CSR-6",
+   "note": "own record"
+  },
+  {
+   "mpn": "NX3225SA-24.000MHz-STD-CSR-6",
+   "note": "this record"
+  },
+  {
+   "mpn": "NX3225SA-26.000MHz-STD-CSR-6",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/43e4e28cb017d10f160636f62cf6e33d.pdf?productCode=C1985843",
+   "revision": "2008E_NX3225SA_e",
+   "retrieved": "2026-12-25",
+   "sha256": "c2ecf9bcf7f005342031bd0c4b564ed9b0e8e00bed6b527576e1475c8bab2099",
+   "note": "copy of the maker's sheet kept by LCSC under C1985843"
+  }
+ ],
+ "package": {
+  "name": "3225 ceramic, 4 pads",
+  "body_mm": [
+   3.2,
+   2.5,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0.8,
+    1.4,
+    1.2
+   ],
+   [
+    2,
+    1.1,
+    0.8,
+    1.4,
+    1.2
+   ],
+   [
+    3,
+    1.1,
+    -0.8,
+    1.4,
+    1.2
+   ],
+   [
+    4,
+    -1.1,
+    -0.8,
+    1.4,
+    1.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "GND",
+   "3": "XTAL2",
+   "4": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawings, land pattern pads 1.4 x 1.2, pitch 2.2 and 1.6 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 24000000.0,
+   "cond": "the frequency named in the order",
+   "src": "ds",
+   "loc": "p. 1 specifications",
+   "method": "computed"
+  },
+  "load_capacitance_pF": {
+   "typ": 8.0,
+   "cond": "STD-CSR-6",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 50.0,
+   "cond": "20 to 64 MHz, fundamental",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "typ": 10.0,
+   "max": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 15.0,
+   "min": -15.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 25.0,
+   "min": -25.0,
+   "cond": "over the operating range against 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "shunt_capacitance_pF",
+   "reason": "The sheet prints no shunt capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

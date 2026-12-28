@@ -1,0 +1,161 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KA4823-CL",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer for a grid-connected solar microinverter (AN1338), ferrite (JA4635 and KA4823), turns 1:12:12, 28 µH, 10.5 A Isat, 3000 V between windings.",
+ "family": "Coilcraft JA4635 and KA4823, ferrite core, flyback transformer for a grid-connected solar microinverter (AN1338)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/bf866ea4-2079-4c16-a5ce-87ab161660fa/ja4635.pdf",
+   "revision": "Document 901 Revised 11/18/21",
+   "retrieved": "2026-12-25",
+   "sha256": "c1f541226184af1715c6c99e88445f42ea97f11e6985f64771660349f3e76a19"
+  }
+ ],
+ "package": {
+  "name": "THT-10 (45.72 x 45.72 mm, JA4635)",
+  "body_mm": [
+   45.72,
+   45.72,
+   30.48
+  ],
+  "pins": {
+   "1": "primary start (dot)",
+   "2": "primary start, to be joined with 1",
+   "3": "primary start, to be joined with 1",
+   "4": "secondary1 end",
+   "6": "secondary2 end",
+   "7": "secondary2 start (dot)",
+   "9": "secondary1 start (dot)",
+   "10": "primary end",
+   "11": "primary end, to be joined with 10",
+   "12": "primary end, to be joined with 10"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 45.72 x 45.72 mm max, height 30.48 mm max"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "1",
+    "10",
+    1.0
+   ],
+   [
+    "secondary1",
+    "9",
+    "4",
+    12.0
+   ],
+   [
+    "secondary2",
+    "7",
+    "6",
+    12.0
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 1, 2, 3 to 10, 11, 12, secondaries 9 to 4 and 7 to 6, dots at 1, 9 and 7",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 28.0,
+   "cond": "primary, 150 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.115,
+   "cond": "the three windings of the primary in parallel, secondaries shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL"
+  },
+  "isolation_kV": {
+   "min": 3.0,
+   "cond": "Vrms, one minute, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "ambient temperature; no limit of the part itself is given",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dcr_primary_mohm": {
+   "max": 8.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL"
+  },
+  "srf_MHz": {
+   "typ": 0.36,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL"
+  },
+  "isat_A": {
+   "typ": 10.5,
+   "cond": "DC in the primary, 10 % inductance drop, typical",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL"
+  },
+  "dcr_secondary1_mohm": {
+   "max": 944.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL",
+   "method": "computed",
+   "note": "2 times the 472 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_secondary2_mohm": {
+   "max": 944.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL",
+   "method": "computed",
+   "note": "2 times the 472 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "primary, 150 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row KA4823-CL"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part, pins of 0.60 mm square in holes of 1.20 mm; the board layout is drawn on a 2.54 mm grid turned by 45 degrees, without dimensions."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

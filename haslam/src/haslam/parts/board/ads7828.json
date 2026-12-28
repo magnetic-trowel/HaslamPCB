@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS7828",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS7828(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads7828.pdf",
+   "revision": "SBAS181C, November 2001, revised March 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "5d561f2383b6725bfeed3d9ee3623eb61f79a0bed2fd41daddd053fcf15cd99a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "quiescent current, fast mode, SCL = 400 kHz, VDD = 2.7 V: 100 uA typ",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS: +2.7V"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "quiescent current, high-speed mode, SCL = 3.4 MHz, VDD = 5 V: 1000 uA max",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS: +5V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the I2C clock: at 100 kHz 60 uA, at 400 kHz 100 uA, at 3.4 MHz 225 uA typ with a 2.7 V supply; at 5 V 150, 300 and 750 uA. The internal reference adds 850 uA (2.7 V) or 1300 uA (5 V) typ when it is on.",
+   "used": "2.7 V, 400 kHz, reference off as nominal; the largest printed maximum, 3.4 MHz at 5 V, as the high end."
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBC9-1R0-982",
+ "manufacturer": "KEMET",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1 µH ±20 % unshielded NiZn ferrite drum core radial leaded inductor (KEMET SBC9), 12 × 12 × 12 mm (height max), DCR 10 mΩ max, Isat at 10 % drop 31.1 A, Irms at 20 °C rise 9.8 A; table values only.",
+ "family": "KEMET SBC9, SBC coils, through-hole inductors, nickel-zinc ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.kemet.com/datasheets/KEM_L9007_SBC.pdf",
+   "revision": "KEMET L9007_SBC, 3/12/2025",
+   "retrieved": "2026-12-25",
+   "sha256": "bfcca4c12e14f8b14833eaedabcd28394714b5ce98523a8af17523a2849ec562"
+  }
+ ],
+ "package": {
+  "name": "radial (12 mm diameter, SBC9)",
+  "body_mm": [
+   12.0,
+   12.0,
+   12.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 5 Dimensions, SBC9: radial leaded, soft leads, diameter 12 mm max, height 12 mm max, lead pitch 8.5 (reference) mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, Inductance at 10 kHz, 1 mA",
+   "cond": "10 kHz, 1 mA; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, Inductance, tolerance",
+   "cond": "10 kHz, 1 mA"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, test condition of the inductance",
+   "cond": "1 mA"
+  },
+  "dcr_mohm": {
+   "max": 10.0,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, DC Resistance Maximum",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 31.1,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, L Change Rate -10%",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_A": {
+   "max": 9.8,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, Rated Current ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 13.7,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, Current (Reference Value) ΔT = 40 °C",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; reference value"
+  },
+  "mass_g": {
+   "typ": 4.04,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, Weight",
+   "cond": "column not marked typ or max"
+  },
+  "isat_10pct_A": {
+   "typ": 31.1,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, L Change Rate -10%",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_20K_rise_A": {
+   "max": 9.8,
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, Rated Current ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, L Change Rate -10%"
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, Rated Current ΔT = 20 °C"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "src": "ds",
+   "loc": "p. 7 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 7 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     31.1,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 10, specification table, row SBC9-1R0-982, L Change Rate -10%",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

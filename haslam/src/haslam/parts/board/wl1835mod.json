@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WL1835MOD",
+ "manufacturer": "Texas Instruments",
+ "class": "module",
+ "status": "board record",
+ "match": "WL18[03][15]MOD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/wl1835mod.pdf",
+   "revision": "SWRS152O, June 2013, revised January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "22f7b065b13aec6cdd65fe03db8e78291eb1dd28b6d8a738932fd46479d24bfc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.065,
+   "cond": "RX current (SISO20), MCS7, 2.4 GHz: typ 65 mA",
+   "src": "ds",
+   "loc": "p. 26, table 8-1, WLAN performance parameters"
+  },
+  "supply_min_A": {
+   "typ": 0.00075,
+   "cond": "connected idle, no traffic: typ 750 uA",
+   "src": "ds",
+   "loc": "p. 26, table 8-1, WLAN performance parameters"
+  },
+  "supply_max_A": {
+   "max": 0.85,
+   "cond": "peak current during calibration, at wake-up and every 5 minutes: max 850 mA",
+   "src": "ds",
+   "loc": "p. 26, table 8-1, WLAN performance parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving (MCS7) 65 mA, transmitting 238 mA, idle connected 0.75 mA; the calibration at wake-up and every 5 minutes peaks at 850 mA with a 30 percent margin.",
+   "used": "receiving as nominal, the peak of the calibration as the high end, idle connected as the low end."
+  }
+ ]
+}

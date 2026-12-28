@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIMXRT1061/MIMXRT1062",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MIMXRT106[12]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.pjrc.com/teensy/IMXRT1060CEC_rev0_1.pdf",
+   "revision": "Rev. 0.1, 04/2019",
+   "retrieved": "2026-12-25",
+   "sha256": "37c145c3feb6099bfd2becdb1fba98490c1328f1b35f6862dfc3bf8780cc9652"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.1,
+   "cond": "DCDC_IN, greatest power of the chip at 95 C: max 100 mA",
+   "src": "ds",
+   "loc": "p. 25, maximum supply currents",
+   "type": "greatest power of the chip"
+  },
+  "supply_min_A": {
+   "typ": 0.00404,
+   "cond": "DCDC_IN at 3.3 V, system idle: typ 4.04 mA",
+   "src": "ds",
+   "loc": "p. 26, low power mode supply currents"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet is an early edition (Rev. 0.1, April 2019); later ones may print other values. The sheet prints only a maximum per supply pin, not a typical running current. DCDC_IN feeds the on-chip switching converter of the core. VDD_HIGH_IN (analogue, USB and PLL regulators) has its own maximum of 50 mA; the I/O rails follow from their load.",
+   "used": "The DCDC_IN maximum as the high end; system idle as the low end. The maximum is not of running code, so no nominal value is given."
+  }
+ ],
+ "notes": [
+  "The core supply is made by the on-chip DC-DC converter with an external inductor on DCDC_LX."
+ ]
+}

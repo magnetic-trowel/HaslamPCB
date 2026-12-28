@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPL3115A2",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MPL3115A2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/MPL3115A2.pdf",
+   "revision": "Rev. 8.1, 17 May 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "7760eddebc1d4a16dca6981168f76a97be5980783f1aa4bf27d35204c713bac3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.95,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 4e-05,
+   "cond": "IDD, one update per second, standard mode: typ 40 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 8.5e-06,
+   "cond": "IDD, one update per second, highest speed mode: typ 8.5 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.002,
+   "cond": "IDDMAX, during acquisition or conversion: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One update a second takes 8.5 to 265 uA on average by oversampling; during a conversion 2 mA flow.",
+   "used": "standard mode at one update a second as nominal, the highest speed mode as the low end, the current during a conversion as the high end."
+  }
+ ]
+}

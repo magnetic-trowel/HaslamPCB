@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL83078E",
+ "manufacturer": "Renesas (Intersil)",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ISL8307[0-8]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6d7ef87166804fb69981e42118ab3174.pdf?productCode=C152659",
+   "revision": "Rev 5.00, October 5, 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "3d5342e01464d2171221a2ef300b5e9910acf9e7d7f05b44b54099c3818721e1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00051,
+   "max": 0.0008,
+   "cond": "ICC, no load, driver on: typ 510 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.00048,
+   "max": 0.0007,
+   "cond": "ICC, no load, driver off: typ 480 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.03751,
+   "cond": "computed: 0.51 mA typ without a bus load plus the bus current of the driver, output voltage typ 2 V into 54 ohm (p. 5) = 37.0 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without a load 510 uA typ, 800 uA max with the driver on, 480 uA typ, 700 uA max receiving; shut down 0.01 uA. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage typ 2 V (p. 5), 37.0 mA.",
+   "used": "driver on without a bus load as nominal, receiving as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

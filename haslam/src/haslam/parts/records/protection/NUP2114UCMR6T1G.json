@@ -1,0 +1,254 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NUP2114UCMR6T1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NUP2114UCMR6T1G: two-line 0.8 pF USB 2.0 ESD protector with supply clamp in TSOP-6; stand-off 5 V, clamps at 12 V max at 1 A (8/20 us pulse), 0.8 pF.",
+ "family": "onsemi NUP2114, two-line ESD protection array with supply clamp",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nup2114-d.pdf",
+   "revision": "NUP2114/D, November 2025, Rev. 4",
+   "retrieved": "2026-12-24",
+   "sha256": "36711b3a1957e2d9c35a9bc037fcd3ed8e7b17f16886c6056fc5f9c1f731dc8d"
+  }
+ ],
+ "package": {
+  "name": "TSOP-6 (onsemi CASE 318G)",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.125,
+    -0.95,
+    0.95,
+    0.6
+   ],
+   [
+    2,
+    -1.125,
+    0.0,
+    0.95,
+    0.6
+   ],
+   [
+    3,
+    -1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    4,
+    1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    5,
+    1.125,
+    0.0,
+    0.95,
+    0.6
+   ],
+   [
+    6,
+    1.125,
+    -0.95,
+    0.95,
+    0.6
+   ]
+  ],
+  "loc": "case outline 318G \"Recommended mounting footprint\": pads 0.95 x 0.60 mm, pitch 0.95, 3.20 mm over both rows; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "not connected",
+   "4": "not connected",
+   "5": "VP",
+   "6": "I/O 2"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "typ": 7.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "max": 0.5,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 12.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_supply_5A_V": {
+   "typ": 9.0,
+   "cond": "5 A, 8/20 us, VP to VN",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_supply_8A_V": {
+   "typ": 10.0,
+   "cond": "8 A, 8/20 us, VP to VN",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 13.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 12.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     7.5
+    ],
+    [
+     1.0,
+     12.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the first point is the typical breakdown voltage",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the two clamping voltages of the supply clamp are 1 V apart over 3 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "Note 3 of the table gives the clamping voltages at 5 A and 8 A for pin 5 to pin 2, which are VP and VN of the TSOP-6; they are taken for VP to VN of both packages."
+ ]
+}

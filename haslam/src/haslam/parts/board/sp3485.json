@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP3485",
+ "manufacturer": "MaxLinear (Exar)",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SP3485(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/621d20e6d635fc4ea92a536db4271ee0.pdf",
+   "revision": "SP3485_100_061912, June 2012",
+   "retrieved": "2026-12-24",
+   "sha256": "b01eb091aab969e31fba045bcf3958a22f43d9f6bff9cee9019c767e0c78ba27"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.0008,
+   "cond": "supply current, no load, RE = DE = 0 V: 800 uA",
+   "src": "ds",
+   "loc": "p. 3, power requirements"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "supply current, no load, DE = VCC: 1000 uA",
+   "src": "ds",
+   "loc": "p. 3, power requirements"
+  },
+  "supply_max_A": {
+   "max": 0.0621,
+   "cond": "computed: 1 mA plus the bus current of the largest differential output, VCC = 3.3 V across 54 ohm (61.1 mA)",
+   "src": "ds",
+   "loc": "p. 2, driver DC characteristics (VOD with RS-485 load), p. 3 (supply current)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current is printed without a bus load; the loaded differential output is printed as 1.5 V minimum and VCC maximum, so the bus current is 28 to 61 mA. Comparable 3.3 V transceivers with a graph draw 60 to 66 mA.",
+   "used": "receiving as the low end, driver enabled without load as nominal, sending into a line terminated at both ends as the high end."
+  }
+ ]
+}

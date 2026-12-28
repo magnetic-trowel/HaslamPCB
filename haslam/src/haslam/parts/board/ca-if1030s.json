@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CA-IF1030S",
+ "manufacturer": "Chipanalog",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "CA-IF103[034](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/10a1f50e7a492919b63743daaac661a7.pdf?productCode=C26003520",
+   "revision": "V1.0, 2023/11/29",
+   "retrieved": "2026-12-25",
+   "sha256": "cf1740e1bc10678072ce160d7922403db8f7cca748d9a065f475d9609a12b439"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.04,
+   "max": 0.055,
+   "cond": "Icc, dominant, 60 ohm: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0009,
+   "max": 0.002,
+   "cond": "Icc, recessive: typ 0.9 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "Icc, dominant, 60 ohm: max 55 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 40 mA typ, 55 mA max, into 50 ohm 44 and 60 mA; recessive or silent 0.9 mA; a shorted bus up to 180 mA.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

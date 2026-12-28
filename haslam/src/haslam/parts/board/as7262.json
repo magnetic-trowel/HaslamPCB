@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS7262",
+ "manufacturer": "ams OSRAM",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS7262(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/f/b/c/c/f/AS7262.pdf",
+   "revision": "v1-01, 2017-Mar-17",
+   "retrieved": "2026-12-25",
+   "sha256": "0b0c8929e883d3a272ede7e5b8a73ab346448bd44c58d0138aefff23703eac57"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.97,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD1, VDD2 operating supply, UART interface",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_A": {
+   "max": 0.005,
+   "cond": "IVDD, operating current: 5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "One value is printed, as a maximum. The LED drivers can sink up to 8 mA and 100 mA more for LEDs of their own.",
+   "used": "that maximum, without LEDs."
+  }
+ ]
+}

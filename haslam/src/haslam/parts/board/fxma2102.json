@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FXMA2102",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FXMA2102(?![0-9])",
+ "summary": "FXMA2102: 2-bit open-drain level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fxma2102-d.pdf",
+   "revision": "April, 2024 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "ccb0646cc4bcdd638941115e8c28cd1364eb7bcb9ddb5aac33b1341928e0c87b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 5.0,
+   "cond": "ICCA, static, VI = VCCI or GND, IO = 0; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 5.0,
+   "cond": "ICCB, static, VI = VCCI or GND, IO = 0",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.2,
+   "cond": "CIN of the control pin OE",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 13.0,
+   "cond": "CI/O, An, Bn, OE = GND, VCCA = VCCB = 5.0 V",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 13.5,
+   "cond": "Cpd, VCCA = VCCB = 5.0 V, 400 kHz",
+   "src": "ds",
+   "loc": "p. 11"
+  }
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22925CYPHR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22925CYPHR: 0.65 to 3.6 V, 3 A, 9.2 mOhm N-channel load switch with controlled rise and reverse blocking when off, 810 us rise time at 3.6 V, with output discharge, DSBGA-6 (YPH0006).",
+ "family": "Texas Instruments TPS229xx, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22925BYPHR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22925BNYPHR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22925CYPHR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS22925CNYPHR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22925.pdf",
+   "revision": "SLVS840D - NOVEMBER 2015 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "9b772b96095f73da6c54992f83f01a80cf4a88efbe98a56526391c6060fc09e5"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-6 (YPH0006)",
+  "body_mm": [
+   1.3625,
+   0.862,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.25,
+    -0.5,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.25,
+    -0.5,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.25,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.25,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.25,
+    0.5,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.25,
+    0.5,
+    0.23,
+    0.23
+   ]
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VIN",
+   "B1": "VOUT",
+   "B2": "VIN",
+   "C1": "GND",
+   "C2": "ON"
+  },
+  "src": "ds",
+  "loc": "p. 27 YPH0006 land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.65,
+   "max": 3.6,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 4.0,
+   "cond": "VIN, ON, VOUT",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "absolute maximum continuous current, 60 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 9.2,
+   "max": 13.0,
+   "cond": "VIN 3.6 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 29.0,
+   "max": 71.0,
+   "cond": "VIN 3.6 V, no load, -40 to 85 C; 84 max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 5.0,
+   "cond": "VIN 3.6 V, output at ground, -40 to 85 C; 9 max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 810.0,
+   "cond": "VIN 3.6 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 150.0,
+   "max": 205.0,
+   "cond": "VIN 3.6 V, off, -40 to 85 C; 215 max to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.2,
+   "max": 2.5,
+   "cond": "out of the input at 0 V, output at 3.6 V, off, -40 to 85 C; the sheet prints it negative",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.9,
+   "cond": "YPH, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 4.0,
+   "cond": "100 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.45,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 3.6,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 16.0,
+   "cond": "VIN 3.6 V, 200 mA, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 3.0,
+   "cond": "VIN 3.6 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.2,
+   "cond": "YPH",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 30.4,
+   "cond": "YPH",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "turn_on_us": {
+   "typ": 900.0,
+   "cond": "VIN 3.6 V, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.65,
+     13.1
+    ],
+    [
+     1.0,
+     10.2
+    ],
+    [
+     1.2,
+     9.5
+    ],
+    [
+     1.8,
+     9.2
+    ],
+    [
+     2.5,
+     9.2
+    ],
+    [
+     3.6,
+     9.2
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 5 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS22925BNYPHR"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     7.5
+    ],
+    [
+     25.0,
+     9.3
+    ],
+    [
+     85.0,
+     10.9
+    ],
+    [
+     150.0,
+     12.5
+    ]
+   ],
+   "cond": "typical, VIN 3.6 V, 200 mA; x = junction temperature",
+   "method": "digitized",
+   "loc": "p. 8 Figure 5, 3.6 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "TPS22925BNYPHR"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

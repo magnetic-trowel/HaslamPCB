@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LVC08A",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74LVC08A?(?!\\d|\\w\\w?\\w?[RT])",
+ "summary": "74LVC08A: quad 2-input AND gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a65b43591cb738773c90fa38ace35406.pdf?productCode=C6052",
+   "revision": "Rev. 11 - 8 February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "d95a840ae04df82cbbd4c1b4909d9d89bd4a2a6e77e4cccc5d69b5c340307153",
+   "note": "copy of the maker's sheet kept by LCSC under C6052"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "ICC, static, VCC = 3.6 V, VI = VCC or GND, IO = 0 A, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VCC = 0 V to 3.6 V, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_high_V": {
+   "min": 2.2,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "typ": 2.3,
+   "max": 4.1,
+   "cond": "tpd, input to output, VCC = 3.3 V, CL = 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

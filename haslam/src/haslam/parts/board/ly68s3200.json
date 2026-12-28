@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LY68S3200",
+ "manufacturer": "Lyontek",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "LY68S3200(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f181a6134f23b74ac675bd9263d5401f.pdf?productCode=C261882",
+   "revision": "Rev. 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "70ae43fe483e766bda41c1a32da03f7efda10b307199f64fb8d8c66b48f1ca68"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "max": 0.03,
+   "cond": "ICC1, QPI at 100 MHz: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 4, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.015,
+   "cond": "ICC1, SPI at 33 MHz: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 4, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC1, QPI at 100 MHz: max 30 mA",
+   "src": "ds",
+   "loc": "p. 4, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "A 1.8 V part. Four data lines at 100 MHz 20 mA typ, 30 mA max, one data line at 33 MHz 6 mA typ, 15 mA max; standing by 150 uA max.",
+   "used": "four data lines at 100 MHz as nominal and maximum, one data line at 33 MHz as the low end."
+  }
+ ]
+}

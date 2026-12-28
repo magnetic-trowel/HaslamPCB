@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP38693MP-2.5/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP38693MP-2.5: 500 mA CMOS low-dropout regulator, 2.5 V fixed output, 2.7-10 V input, 55 uA quiescent current, SOT-223 (5 pins, NDC0005A).",
+ "family": "LP3869x",
+ "variants": [
+  {
+   "mpn": "LP38691DT-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38691DT-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38691DT-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38691DT-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693MP-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693MP-2.5/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP38693MP-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693MP-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-5.0/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp38693.pdf",
+   "revision": "SNVS321O - JANUARY 2005 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "e1ddbff534ca01593da979db22560f95226a8dd67b7df8f4de53172e3b705350"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 10.0,
+   "cond": "recommended operating conditions; at least VOUT + 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "every pin",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "0.1 mA to 0.5 A, VIN from VOUT + 1 V to 10 V, over the operating temperature; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±4% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.75,
+   "max": 2.5,
+   "cond": "VIN from VOUT + 0.5 V to 10 V, 25 mA, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 45.0,
+   "max": 125.0,
+   "cond": "1 mA to 0.5 A, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.8/5 %/A; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 100.0,
+   "cond": "0.1 mA to 0.5 A, VIN up to 10 V, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.85,
+   "cond": "foldback limit with less than 4 V from input to output; 350 above 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic, for stability; 10 in the tables",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 5.0,
+   "max": 500.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
+  },
+  "theta_ja_K_W": {
+   "typ": 68.5,
+   "cond": "SOT-223, JEDEC high-K board",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.2,
+   "cond": "SOT-223, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "shutdown_uA": {
+   "typ": 0.001,
+   "max": 1.0,
+   "cond": "EN at 0.4 V or less",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "enabled, VIN 4 V; 3 at 6 V, 4 at 10 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 55.0,
+   "cond": "VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 430.0,
+   "max": 725.0,
+   "cond": "output 100 mV low, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     80.0
+    ],
+    [
+     0.5,
+     430.0
+    ]
+   ],
+   "cond": "output 100 mV low, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP38691DT-2.5/NOPB"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     145.0
+    ],
+    [
+     0.5,
+     725.0
+    ]
+   ],
+   "cond": "output 100 mV low, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP38691DT-2.5/NOPB"
+  }
+ },
+ "notes": [
+  "The sheet numbers the tab as pin 5."
+ ],
+ "package": {
+  "name": "SOT-223 (5 pins, NDC0005A)",
+  "pins": {
+   "1": "EN",
+   "2": "NC",
+   "3": "OUT",
+   "4": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 33 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -2.25,
+    1.5,
+    1.0
+   ],
+   [
+    "2",
+    -3.15,
+    -0.75,
+    1.5,
+    1.0
+   ],
+   [
+    "3",
+    -3.15,
+    0.75,
+    1.5,
+    1.0
+   ],
+   [
+    "4",
+    -3.15,
+    2.25,
+    1.5,
+    1.0
+   ],
+   [
+    "TAB",
+    3.15,
+    0,
+    1.5,
+    3.3
+   ]
+  ],
+  "body_mm": [
+   6.5,
+   3.56,
+   1.8
+  ]
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

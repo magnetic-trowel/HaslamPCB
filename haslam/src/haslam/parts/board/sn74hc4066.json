@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HC4066",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74HC4066(?![0-9])",
+ "summary": "SN74HC4066: quad analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hc4066.pdf",
+   "revision": "SCLS325K - MARCH 1996 - REVISED FEBRUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "eecba13e80cd18e1d9e5e7e4675f08d17df6beab0e7a0ad259950b29f26c8fc8"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "supply_V": {
+   "min": 1.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage; at 2 V and below the switch resistance is very nonlinear",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, static, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci of the control inputs, VCC = 5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 45.0,
+   "cond": "Cpd per gate, CL = 50 pF, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 6, operating characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 127.8,
+   "max": 150.6,
+   "cond": "junction to ambient, by package: D 127.8, PW 150.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

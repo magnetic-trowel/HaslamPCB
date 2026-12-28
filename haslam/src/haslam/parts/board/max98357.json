@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX98357A",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX98357(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/product-files/3006/MAX98357A-MAX98357B.pdf",
+   "revision": "Maxim Integrated data sheet as hosted by Adafruit (revision not printed on the page)",
+   "retrieved": "2026-12-24",
+   "sha256": "abac92d3522a204f093c911257c0e0ffa958d8f8acc1da3103a291d0403e8cd9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD supply voltage range, guaranteed by PSRR test",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.3913,
+   "cond": "computed: input current at the output power of the efficiency row: POUT 1.8 W (THD+N 10 %, ZSPK = 8 ohm + 68 uH, gain 12 dB, VDD = 5 V) / (efficiency 92 % x VDD 5 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics (continued): 1.8 W / (0.92 x 5 V)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.744,
+   "cond": "computed: input current at POUT 3.2 W (THD+N 10 %, ZSPK = 4 ohm + 33 uH, gain 12 dB, VDD = 5 V) / (efficiency about 86 % x VDD 5 V)",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics (continued): 3.2 W / (0.86 x 5 V); efficiency from the 4 ohm graph on p. 11",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00275,
+   "cond": "quiescent current IDD, VDD = 5 V, 25 C, no signal: typ 2.75 mA",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current of a class D amplifier follows the output power. The sheet gives quiescent 2.75 mA typ (3.35 mA max) at VDD = 5 V (2.4 mA at 3.7 V), shutdown 0.6 uA typ, output power at THD+N = 10 % of 1.8 W into 8 ohm and 3.2 W into 4 ohm at 5 V (0.93 W into 8 ohm at 3.7 V), and an efficiency of 92 % typ at 8 ohm; the graph for 4 ohm on p. 11 shows about 86 % at 3.2 W.",
+   "used": "range from the quiescent current (no signal) to the computed input current at 3.2 W into 4 ohm at 5 V, with 1.8 W into 8 ohm as the nominal value; the speaker load and the playing level of the board are not known."
+  }
+ ]
+}

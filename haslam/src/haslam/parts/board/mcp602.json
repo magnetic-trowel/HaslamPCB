@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP602",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MCP602(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/159e4a64deae46d2ae4782a8b2a9dec0.pdf",
+   "revision": "DS21314F_CN (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "50a461af34f4728e8cd294ab19ca7661f8bb03364fb5532002fb18439523610d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 0.00046,
+   "cond": "quiescent current per amplifier 230 uA typ x 2, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 2, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00065,
+   "cond": "quiescent current per amplifier 325 uA max x 2, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 2, ",
+   "method": "computed"
+  }
+ }
+}

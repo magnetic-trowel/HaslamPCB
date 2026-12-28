@@ -1,0 +1,113 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "R-78K5.0-1.0",
+ "manufacturer": "RECOM",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)R-?78K5(\\.0)?-1\\.0L?(?![A-Z\\d])",
+ "summary": "non-isolated step-down module, 1 A, pins of a 78xx",
+ "family": "RECOM R-78K-1.0",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://recom-power.com/pdf/Innoline/R-78K-1.0.pdf",
+   "revision": "Rev. 6-2025",
+   "retrieved": "2026-12-25",
+   "sha256": "cd5d711b279b4585e38b052655d3a080323979ad400fc177381230f2b77783d7"
+  }
+ ],
+ "params": {
+  "vin_min_V": {
+   "min": 6.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_min_pct": {
+   "typ": 92.0,
+   "cond": "full load, lowest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_max_pct": {
+   "typ": 85.0,
+   "cond": "full load, highest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "quiescent_uA": {
+   "max": 1000.0,
+   "cond": "no load: max 1 mA",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "clock_kHz": {
+   "typ": 400.0,
+   "cond": "internal operating frequency",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ambient_max_C": {
+   "max": 100.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 5, Environmental"
+  },
+  "case_max_C": {
+   "max": 110.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 5, Environmental"
+  },
+  "ripple_mV": {
+   "typ": 50.0,
+   "cond": "peak to peak, 20 MHz bandwidth, full load",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  }
+ },
+ "package": {
+  "name": "SIP3 11.5x7.55x10.2mm",
+  "body_mm": [
+   11.5,
+   7.55,
+   10.2
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 1, Dimensions"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  },
+  {
+   "key": "cout_max_uF",
+   "reason": "The sheet states no largest capacitive load."
+  }
+ ]
+}

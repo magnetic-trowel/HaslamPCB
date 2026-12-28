@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3243",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX3243(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/max3243.pdf",
+   "revision": "SLLS350Q, April 1999, revised August 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "e31345252c069abf37895ef7995e664c96ecf95546e2b0b1f972af190536b573"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "ICC, no load, auto-powerdown disabled: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "computed: 1.2 mA max without load plus 3 drivers at 5.4 V (p. 6) into 3 kohm, 1.8 mA each, times two for the doubling charge pump",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.3 mA typ, 1.2 mA max; the charge pumps feed the outputs, so each of the three driver outputs held at about 5.4 V into 3 kohm takes at least 1.8 mA from V+ or V-, twice that from VCC. Asleep 1 uA.",
+   "used": "without load as nominal, all three driver outputs loaded with 3 kohm as the high end."
+  }
+ ]
+}

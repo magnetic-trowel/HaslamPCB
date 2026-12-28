@@ -1,0 +1,168 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECS-.327-7-17X-TR",
+ "manufacturer": "ECS Inc.",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ECS-.327-7-17X-TR: quartz crystal, 32.768 kHz tuning fork, 7 pF, 8038 moulded, 4 leads.",
+ "family": "ECS ECX-306X",
+ "variants": [
+  {
+   "mpn": "ECS-.327-12.5-17X-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-.327-9-17X-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-.327-7-17X-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "ECS-.327-6-17X-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ecsxtal.com/store/pdf/ecx-306x.pdf",
+   "revision": "Rev.2020",
+   "retrieved": "2026-12-25",
+   "sha256": "510384a8033c204953c48d06f2cf6d86abdd2e14e5deb390928ccb9036c4a7a2"
+  }
+ ],
+ "package": {
+  "name": "8038 moulded, 4 leads",
+  "body_mm": [
+   8.0,
+   3.8,
+   2.5
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    1.6,
+    1.3,
+    1.9
+   ],
+   [
+    2,
+    2.75,
+    1.6,
+    1.3,
+    1.9
+   ],
+   [
+    3,
+    2.75,
+    -1.6,
+    1.3,
+    1.9
+   ],
+   [
+    4,
+    -2.75,
+    -1.6,
+    1.3,
+    1.9
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "NC",
+   "3": "NC",
+   "4": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawings, land pattern pads 1.3 x 1.9, gaps 4.2 and 1.3 mm; maximum body"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 32768.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "load_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "chosen by the part number",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 50000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "typ": 1.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "max": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C2": {
+   "min": -0.04,
+   "typ": -0.034,
+   "max": -0.028,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "turnover_C": {
+   "min": 20.0,
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Pins 2 and 3 are joined inside the case and lead nowhere, so the drawing."
+ ],
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

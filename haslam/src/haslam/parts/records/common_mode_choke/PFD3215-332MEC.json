@@ -1,0 +1,919 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PFD3215-332MEC",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, low profile, shielded, ferrite, for data and power lines (PFD3215), turns 1:1, 2.6/3.3 µH, 360 mohm each winding, 0.55 A, 250 V between windings.",
+ "family": "Coilcraft PFD3215, low profile, shielded, ferrite, for data and power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/5619fb0a-2a49-4855-889a-768b243e7115/pfd3215_cm.pdf",
+   "revision": "Document 982C-1 Revised 03/25/22",
+   "retrieved": "2026-12-25",
+   "sha256": "7c39ad4d84638c8b447f33f865988f204263fcfce1aca68daae28927061202fe"
+  }
+ ],
+ "package": {
+  "name": "1210 (3.32 x 2.33 mm, PFD3215)",
+  "body_mm": [
+   3.32,
+   2.33,
+   1.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.425,
+    -0.7365,
+    0.61,
+    0.711
+   ],
+   [
+    "3",
+    1.425,
+    -0.7365,
+    0.61,
+    0.711
+   ],
+   [
+    "2",
+    1.425,
+    0.7365,
+    0.61,
+    0.711
+   ],
+   [
+    "1",
+    -1.425,
+    0.7365,
+    0.61,
+    0.711
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.32 x 2.33 x 1.5 mm max; land pattern: pads 0.610 x 0.711 mm, 2.24 mm and 0.762 mm between them; pins numbered in the land pattern"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 360.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-332ME"
+  },
+  "rated_current_A": {
+   "max": 0.55,
+   "cond": "in each winding, 40 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-332ME"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 6510.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-332ME"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 230.0,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-332ME"
+  },
+  "differential_mode_cutoff_MHz": {
+   "typ": 260.0,
+   "cond": "where the differential attenuation is 3 dB",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-332ME"
+  },
+  "common_mode_inductance_uH": {
+   "min": 2.6,
+   "typ": 3.3,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-332ME"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.99883,
+     19.15
+    ],
+    [
+     1.2288,
+     23.65
+    ],
+    [
+     1.2986,
+     25.02
+    ],
+    [
+     1.4909,
+     28.81
+    ],
+    [
+     1.7596,
+     34.11
+    ],
+    [
+     2.1057,
+     40.96
+    ],
+    [
+     2.135,
+     41.54
+    ],
+    [
+     2.6577,
+     51.72
+    ],
+    [
+     2.9249,
+     56.92
+    ],
+    [
+     3.4469,
+     67.09
+    ],
+    [
+     3.8458,
+     74.85
+    ],
+    [
+     4.7113,
+     91.39
+    ],
+    [
+     4.9726,
+     96.36
+    ],
+    [
+     6.3398,
+     122.2
+    ],
+    [
+     6.6017,
+     127.2
+    ],
+    [
+     7.879,
+     150.8
+    ],
+    [
+     8.2078,
+     156.8
+    ],
+    [
+     9.6659,
+     183.4
+    ],
+    [
+     10.633,
+     201.0
+    ],
+    [
+     11.711,
+     220.2
+    ],
+    [
+     14.009,
+     260.8
+    ],
+    [
+     14.204,
+     264.2
+    ],
+    [
+     19.406,
+     354.3
+    ],
+    [
+     20.206,
+     368.0
+    ],
+    [
+     23.431,
+     423.0
+    ],
+    [
+     27.579,
+     493.6
+    ],
+    [
+     29.517,
+     526.4
+    ],
+    [
+     36.704,
+     648.2
+    ],
+    [
+     37.722,
+     665.6
+    ],
+    [
+     48.259,
+     844.7
+    ],
+    [
+     50.975,
+     890.7
+    ],
+    [
+     60.393,
+     1058.0
+    ],
+    [
+     66.235,
+     1170.0
+    ],
+    [
+     71.69,
+     1275.0
+    ],
+    [
+     84.951,
+     1554.0
+    ],
+    [
+     88.512,
+     1636.0
+    ],
+    [
+     100.12,
+     1910.0
+    ],
+    [
+     110.14,
+     2177.0
+    ],
+    [
+     116.92,
+     2362.0
+    ],
+    [
+     134.79,
+     2929.0
+    ],
+    [
+     152.85,
+     3633.0
+    ],
+    [
+     167.12,
+     4348.0
+    ],
+    [
+     183.84,
+     5288.0
+    ],
+    [
+     202.14,
+     6083.0
+    ],
+    [
+     209.92,
+     6332.0
+    ],
+    [
+     222.63,
+     6481.0
+    ],
+    [
+     235.73,
+     6368.0
+    ],
+    [
+     249.86,
+     6025.0
+    ],
+    [
+     292.42,
+     4638.0
+    ],
+    [
+     317.48,
+     3998.0
+    ],
+    [
+     329.3,
+     3743.0
+    ],
+    [
+     347.86,
+     3390.0
+    ],
+    [
+     372.37,
+     3013.0
+    ],
+    [
+     394.75,
+     2723.0
+    ],
+    [
+     414.43,
+     2503.0
+    ],
+    [
+     464.43,
+     2076.0
+    ],
+    [
+     511.21,
+     1783.0
+    ],
+    [
+     528.21,
+     1694.0
+    ],
+    [
+     557.81,
+     1557.0
+    ],
+    [
+     630.94,
+     1302.0
+    ],
+    [
+     638.04,
+     1281.0
+    ],
+    [
+     728.93,
+     1065.0
+    ],
+    [
+     805.97,
+     931.8
+    ],
+    [
+     971.68,
+     728.0
+    ],
+    [
+     1003.9,
+     714.1
+    ],
+    [
+     1062.3,
+     766.2
+    ],
+    [
+     1101.9,
+     767.5
+    ],
+    [
+     1192.1,
+     702.9
+    ],
+    [
+     1426.7,
+     528.7
+    ],
+    [
+     1442.3,
+     519.8
+    ],
+    [
+     1638.5,
+     436.7
+    ],
+    [
+     1686.8,
+     422.6
+    ],
+    [
+     1804.9,
+     398.1
+    ],
+    [
+     2311.7,
+     324.1
+    ],
+    [
+     2366.8,
+     314.8
+    ],
+    [
+     2683.1,
+     254.1
+    ],
+    [
+     2735.2,
+     246.9
+    ],
+    [
+     2994.4,
+     224.9
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, PFD3215-332ME",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.5443,
+     1.045
+    ],
+    [
+     2.327,
+     1.309
+    ],
+    [
+     2.4244,
+     1.338
+    ],
+    [
+     3.4612,
+     1.64
+    ],
+    [
+     3.7071,
+     1.708
+    ],
+    [
+     5.0135,
+     2.044
+    ],
+    [
+     5.2964,
+     2.111
+    ],
+    [
+     7.0731,
+     2.539
+    ],
+    [
+     7.6824,
+     2.676
+    ],
+    [
+     12.04,
+     3.604
+    ],
+    [
+     16.418,
+     4.455
+    ],
+    [
+     18.539,
+     4.868
+    ],
+    [
+     21.22,
+     5.373
+    ],
+    [
+     26.338,
+     6.29
+    ],
+    [
+     27.799,
+     6.543
+    ],
+    [
+     37.426,
+     8.246
+    ],
+    [
+     45.837,
+     9.654
+    ],
+    [
+     51.767,
+     10.68
+    ],
+    [
+     60.883,
+     12.21
+    ],
+    [
+     66.026,
+     13.05
+    ],
+    [
+     79.775,
+     15.33
+    ],
+    [
+     92.551,
+     17.46
+    ],
+    [
+     114.87,
+     21.11
+    ],
+    [
+     133.59,
+     24.73
+    ],
+    [
+     137.31,
+     25.45
+    ],
+    [
+     168.7,
+     31.56
+    ],
+    [
+     193.33,
+     38.1
+    ],
+    [
+     227.11,
+     47.61
+    ],
+    [
+     251.53,
+     57.21
+    ],
+    [
+     281.16,
+     69.9
+    ],
+    [
+     283.78,
+     71.08
+    ],
+    [
+     305.25,
+     84.15
+    ],
+    [
+     333.18,
+     103.0
+    ],
+    [
+     351.09,
+     120.0
+    ],
+    [
+     372.12,
+     142.2
+    ],
+    [
+     394.46,
+     174.2
+    ],
+    [
+     419.76,
+     216.3
+    ],
+    [
+     434.53,
+     229.3
+    ],
+    [
+     449.12,
+     220.8
+    ],
+    [
+     465.26,
+     199.2
+    ],
+    [
+     483.53,
+     170.1
+    ],
+    [
+     502.82,
+     141.3
+    ],
+    [
+     529.27,
+     109.6
+    ],
+    [
+     551.03,
+     90.12
+    ],
+    [
+     564.87,
+     80.19
+    ],
+    [
+     569.17,
+     77.48
+    ],
+    [
+     593.4,
+     64.13
+    ],
+    [
+     603.04,
+     60.06
+    ],
+    [
+     643.41,
+     46.1
+    ],
+    [
+     662.33,
+     40.89
+    ],
+    [
+     676.19,
+     37.54
+    ],
+    [
+     709.98,
+     30.55
+    ],
+    [
+     764.03,
+     22.21
+    ],
+    [
+     810.76,
+     17.1
+    ],
+    [
+     839.83,
+     14.72
+    ],
+    [
+     846.52,
+     14.23
+    ],
+    [
+     871.19,
+     12.8
+    ],
+    [
+     881.55,
+     12.41
+    ],
+    [
+     892.04,
+     12.02
+    ],
+    [
+     910.49,
+     11.78
+    ],
+    [
+     929.33,
+     11.98
+    ],
+    [
+     950.39,
+     12.61
+    ],
+    [
+     955.04,
+     12.81
+    ],
+    [
+     992.48,
+     14.82
+    ],
+    [
+     1000.0,
+     15.3
+    ],
+    [
+     1029.1,
+     17.59
+    ],
+    [
+     1061.4,
+     20.76
+    ],
+    [
+     1064.6,
+     21.12
+    ],
+    [
+     1112.4,
+     27.24
+    ],
+    [
+     1183.0,
+     39.4
+    ],
+    [
+     1203.1,
+     43.53
+    ],
+    [
+     1234.1,
+     50.4
+    ],
+    [
+     1295.8,
+     65.29
+    ],
+    [
+     1331.3,
+     73.51
+    ],
+    [
+     1365.7,
+     80.18
+    ],
+    [
+     1399.3,
+     84.55
+    ],
+    [
+     1432.7,
+     86.0
+    ],
+    [
+     1460.8,
+     84.28
+    ],
+    [
+     1489.9,
+     79.9
+    ],
+    [
+     1519.6,
+     73.76
+    ],
+    [
+     1580.7,
+     59.51
+    ],
+    [
+     1623.2,
+     50.3
+    ],
+    [
+     1673.5,
+     41.39
+    ],
+    [
+     1681.6,
+     40.07
+    ],
+    [
+     1740.6,
+     31.15
+    ],
+    [
+     1770.8,
+     27.54
+    ],
+    [
+     1774.8,
+     27.11
+    ],
+    [
+     1824.4,
+     23.89
+    ],
+    [
+     1832.2,
+     23.52
+    ],
+    [
+     1870.0,
+     22.61
+    ],
+    [
+     1917.2,
+     22.3
+    ],
+    [
+     1971.3,
+     23.34
+    ],
+    [
+     2028.4,
+     26.28
+    ],
+    [
+     2109.3,
+     33.13
+    ],
+    [
+     2217.7,
+     45.59
+    ],
+    [
+     2287.0,
+     53.87
+    ],
+    [
+     2359.6,
+     60.6
+    ],
+    [
+     2435.4,
+     63.32
+    ],
+    [
+     2511.1,
+     61.16
+    ],
+    [
+     2583.4,
+     55.88
+    ],
+    [
+     2653.2,
+     49.18
+    ],
+    [
+     2766.3,
+     38.45
+    ],
+    [
+     2857.2,
+     32.07
+    ],
+    [
+     2927.2,
+     29.09
+    ],
+    [
+     3000.4,
+     27.82
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, PFD3215-332ME, normal mode",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

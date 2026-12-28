@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75DP126",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN75DP126(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75dp126.pdf",
+   "revision": "SLLSEA9B, February 2012, revised August 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "fe783c0bd45e90e4fe82aabc43eaacec8652acd90849b7f37c462da1e331bdc3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.138,
+   "cond": "normal operation, 4 DP lanes, 5.4 Gbps, VOD = 510 mVpp: typ 138 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.042,
+   "cond": "normal operation, 1 DP lane, 5.4 Gbps: typ 42 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.242,
+   "cond": "normal operation, 4 DP lanes, 5.4 Gbps, VOD = 510 mVpp: max 242 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Four DisplayPort lanes at 5.4 Gbps with the largest swing 138 mA typ, 242 mA max; HDMI sink at 3.4 Gbps 130 and 160 mA; one lane 42 mA; output squelched 53 mA.",
+   "used": "four lanes as nominal and maximum, one lane as the low end."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9665",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9665",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9665_PCA9665A.pdf",
+   "revision": "Rev. 4, 29 September 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "06b3ef950a7491c5feca6eff5452686c19c029b677298f3ddb60b8952c36acee"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.008,
+   "cond": "IDD, operating mode, no load: max 8.0 mA",
+   "src": "ds",
+   "loc": "p. 73, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed for the working chip, 8 mA without load; standby 0.1 mA typ, 3 mA max.",
+   "used": "that maximum."
+  }
+ ]
+}

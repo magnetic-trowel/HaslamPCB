@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMA8451Q",
+ "manufacturer": "NXP (Freescale)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MMA8451(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/MMA8451Q-1.pdf",
+   "revision": "Rev. 8.1, 10/2013",
+   "retrieved": "2026-12-25",
+   "sha256": "55ccf4471b9a693e6ed388faec74cc93dccbe2a4882db863974612cbba4d8fed"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.4e-05,
+   "cond": "Idd, normal mode, ODR 100 Hz: typ 44 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6e-06,
+   "cond": "IddLP, low-power mode, ODR 12.5 Hz or less: typ 6 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "Idd Boot, during the boot sequence, 0.5 ms: max 1 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 1.95,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "It follows the output rate: normal mode 24 uA up to 50 Hz, 44 uA at 100 Hz, 165 uA at 400 and 800 Hz; low-power mode from 6 uA; the boot sequence takes 1 mA for 0.5 ms.",
+   "used": "normal mode at 100 Hz as nominal, the lowest rates in low-power mode as the low end, the boot sequence as the high end."
+  }
+ ]
+}

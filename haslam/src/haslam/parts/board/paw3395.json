@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAW3395",
+ "manufacturer": "PixArt",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "PAW3395(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/94bfd7daa6dc320ed6cfc6110ca24519.pdf?productCode=C41346211",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "7c0187623a41eadefb5c4f1c991e73d966538f5c10dd13587fec5aac5a78f9aa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "IDDRUN, high performance mode, up to 200 ips, 1 ms polling: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 11, DC electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.01,
+   "cond": "IDDRUN, corded gaming mode, up to 650 ips: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 11, DC electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.00058,
+   "cond": "IDDREST1, high performance mode: typ 580 uA",
+   "src": "ds",
+   "loc": "p. 11, DC electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Average with the LED at 50 mA: high performance mode 1.7 mA up to 200 ips, 0.58 mA at rest 1; corded gaming mode 10 mA up to 650 ips.",
+   "used": "high performance mode as nominal, corded gaming mode as the high end, rest 1 as the low end."
+  }
+ ]
+}

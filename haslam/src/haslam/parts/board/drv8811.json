@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8811",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8811",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8811.pdf",
+   "revision": "SLVS865J, September 2008, revised April 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "0b8de04cb904145e781848295c7cb33c7cac7f83631113a0d09cbf4e2b73f108"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 38,
+   "cond": "VMx",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0049,
+   "cond": "PWM below 50 kHz: VM 4.5 mA + VCC 0.4 mA",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "same state, maximum: VM 8 mA + VCC 4 mA",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics",
+   "method": "computed"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500,
+   "cond": "VM = 24 V, 2.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500,
+   "cond": "VM = 24 V, 2.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "VMA, VMB",
+   "src": "ds",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 31.4,
+   "cond": "PWP, 28 pins",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, VM and the logic supply VCC.",
+   "used": "the sum of both supplies in one state; the parts sit on two rails"
+  }
+ ]
+}

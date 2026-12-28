@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5569",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "LP5569",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5569.pdf",
+   "revision": "SNVSAP8A, July 2017, revised September 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "6e41d099953e061b7effc712245e201a2bba8f35f4deb8bd47e512b4c0f21079"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 6.5e-05,
+   "max": 9e-05,
+   "cond": "IVIN, charge pump 1x, sinks disabled: typ 65 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "max": 1.5e-05,
+   "cond": "IVIN, power-save: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0018,
+   "cond": "IVIN, charge pump 1.5x, sinks disabled: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Charge pump in 1x mode without load 65 uA typ, 90 uA max, in 1.5x mode 1.8 mA typ, power-save 10 uA typ. The LED current is a load of its own, not in it.",
+   "used": "1x mode as nominal, power-save as the low end, 1.5x mode as the high end."
+  }
+ ]
+}

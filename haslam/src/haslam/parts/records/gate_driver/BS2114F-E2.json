@@ -1,0 +1,273 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BS2114F-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "BS2114F-E2: 500 mA source / 500 mA sink (typical) high-side and low-side driver, 600 V, 8.9 V lockout on both supplies, interlock and 160 ns of dead time, SOIC-8.",
+ "family": "ROHM BS2114F, 600 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "BS2114F-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/gate_driver/bs2114f-e.pdf",
+   "revision": "26.Jan.2017 Rev.001",
+   "retrieved": "2026-12-25",
+   "sha256": "0b8458d8d2dbc85110f232002ad99626fbc03fd734cfcfd6deb019bf714a45e5"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   5.0,
+   4.4,
+   1.71
+  ],
+  "pins": {
+   "1": "LIN",
+   "2": "HIN",
+   "3": "VCC",
+   "4": "COM",
+   "5": "LO",
+   "6": "VS",
+   "7": "HO",
+   "8": "VB"
+  },
+  "src": "ds",
+  "loc": "p. 1 greatest height and p. 18 outline of SOP8 (EX112-5001-1), nominal length and width; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.9,
+   "max": 9.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.4,
+   "typ": 8.2,
+   "max": 9.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.5,
+   "cond": "output at 0 V, pulse of 10 us at most",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 0.5,
+   "cond": "output at 15 V, pulse of 10 us at most",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "max": 25.0,
+   "cond": "drop from the supply at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "max": 25.0,
+   "cond": "drop at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 150.0,
+   "typ": 250.0,
+   "max": 370.0,
+   "cond": "VS at 0 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 150.0,
+   "typ": 250.0,
+   "max": 370.0,
+   "cond": "VS at 0 V or 600 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 30.0,
+   "max": 70.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 30.0,
+   "max": 70.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC and VB to VS of the tables",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 50.0,
+   "typ": 120.0,
+   "max": 240.0,
+   "cond": "input at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 109.8,
+   "cond": "four-layer board of JESD 51-7; 197.4 K/W on one layer",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "VB to VS, recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "hs_max_V": {
+   "max": 600.0,
+   "cond": "VS, recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 625.0,
+   "cond": "VB to COM",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on VS",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.9,
+   "max": 9.8,
+   "cond": "VB to VS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 7.4,
+   "typ": 8.2,
+   "max": 9.0,
+   "cond": "VB to VS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 50.0,
+   "cond": "VB and VS at 600 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "min": 20.0,
+   "typ": 60.0,
+   "max": 150.0,
+   "cond": "input at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 80.0,
+   "typ": 160.0,
+   "max": 240.0,
+   "cond": "internal, fixed",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 50.0,
+   "cond": "high side against low side, turn-on and turn-off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "notes": [
+  "A bootstrap diode is needed outside."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a greatest junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

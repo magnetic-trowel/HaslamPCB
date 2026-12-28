@@ -1,0 +1,2313 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CL31A226MOCLNNC",
+ "manufacturer": "Samsung Electro-Mechanics",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "Samsung Electro-Mechanics 22 uF +-20 % 16 V X5R MLCC in 1206",
+ "family": "Samsung CL31 X5R multilayer ceramic capacitor",
+ "variants": [
+  "CL31A226MOCLNNE",
+  "CL31A226MOCLNNL"
+ ],
+ "sources": [
+  {
+   "id": "page",
+   "kind": "web",
+   "url": "https://product.samsungsem.com/mlcc/CL31A226MOCLNN.do",
+   "retrieved": "2026-12-24",
+   "sha256": "950b32c2459dbea45e0d26cce904440f6f1ce42eb86640984a78552bc794335b",
+   "revision": "Samsung Electro-Mechanics product page \"CL31A226MOCLNN#\", \"Created : 2026/12/25 05:55:10 KST\"; chart data embedded as JSON (var datasheetData)"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   0.95
+  ],
+  "src": "page",
+  "loc": "Size table; body height: the maximum; no land pattern on the page"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 17.6,
+   "typ": 22.0,
+   "max": 26.4,
+   "cond": "25 °C, no DC bias; test level not in the table",
+   "src": "page",
+   "loc": "Characteristics table \"Capacitance\", \"Tolerance\"; limits computed as nominal x (1 +- tolerance)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "25 °C",
+   "src": "page",
+   "loc": "Characteristics table \"Tolerance\""
+  },
+  "rated_V": {
+   "max": 16.0,
+   "cond": "rated DC voltage",
+   "src": "page",
+   "loc": "Characteristics table \"Rated Voltage\""
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "X5R temperature characteristic range",
+   "src": "page",
+   "loc": "Characteristics table \"Temperature Characteristic X5R(-55 ~ +85)\""
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "X5R temperature characteristic range",
+   "src": "page",
+   "loc": "Characteristics table \"Temperature Characteristic X5R(-55 ~ +85)\""
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "page",
+   "loc": "Size table"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "page",
+   "loc": "Size table"
+  },
+  "body_thickness_mm": {
+   "min": 0.75,
+   "typ": 0.85,
+   "max": 0.95,
+   "cond": "",
+   "src": "page",
+   "loc": "Size table"
+  },
+  "capacitance_bias_3p3V_uF": {
+   "typ": 14.57,
+   "cond": "3.3 V DC, 25 °C, 0.12 kHz, 0.5 Vrms",
+   "src": "page",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 3.3 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_5V_uF": {
+   "typ": 10.42,
+   "cond": "5 V DC, 25 °C, 0.12 kHz, 0.5 Vrms",
+   "src": "page",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 5 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_9V_uF": {
+   "typ": 5.274,
+   "cond": "9 V DC, 25 °C, 0.12 kHz, 0.5 Vrms",
+   "src": "page",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 9 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_12V_uF": {
+   "typ": 3.942,
+   "cond": "12 V DC, 25 °C, 0.12 kHz, 0.5 Vrms",
+   "src": "page",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 12 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_16V_uF": {
+   "typ": 2.583,
+   "cond": "16 V DC, 25 °C, 0.12 kHz, 0.5 Vrms",
+   "src": "page",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 16 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_change_ac10mV_pct": {
+   "typ": -18.18,
+   "cond": "0.01 Vrms, 0 V DC, 25 °C, relative to the catalogue level",
+   "src": "page",
+   "loc": "AC Voltage chart data, vendor point at 0.01 V",
+   "method": "vendor-data"
+  },
+  "srf_MHz": {
+   "typ": 1.37,
+   "cond": "frequency of the smallest |Z|, 3.28 mohm, 0 V DC, 25 °C",
+   "src": "page",
+   "loc": "|Z|, R chart, lowest vendor point of 300",
+   "method": "vendor-data"
+  },
+  "esl_nH": {
+   "typ": 0.868,
+   "src": "page",
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 C, component only: L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 7 curve points from 1.74 to 2.65 MHz (0.742 to 0.877 nH), C = 14.3 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 1.43 MHz against the SRF of 1.37 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
+  },
+  "esl_100MHz_nH": {
+   "typ": 0.247,
+   "src": "page",
+   "method": "computed",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)",
+   "cond": "series inductance at 100 MHz, 0 V, 25 C, component only: (Im Z + 1/(2 pi f C))/(2 pi f) with C = 14.3 uF"
+  },
+  "esr_100kHz_mohm": {
+   "typ": 4.71,
+   "cond": "100 kHz, 0 V, 25 °C",
+   "src": "page",
+   "loc": "|Z|, R chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_400kHz_mohm": {
+   "typ": 2.64,
+   "cond": "400 kHz, 0 V, 25 °C",
+   "src": "page",
+   "loc": "|Z|, R chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 2.61,
+   "cond": "500 kHz, 0 V, 25 °C",
+   "src": "page",
+   "loc": "|Z|, R chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_600kHz_mohm": {
+   "typ": 2.63,
+   "cond": "600 kHz, 0 V, 25 °C",
+   "src": "page",
+   "loc": "|Z|, R chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_1MHz_mohm": {
+   "typ": 2.8,
+   "cond": "1000 kHz, 0 V, 25 °C",
+   "src": "page",
+   "loc": "|Z|, R chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_2MHz_mohm": {
+   "typ": 5.07,
+   "cond": "2000 kHz, 0 V, 25 °C",
+   "src": "page",
+   "loc": "|Z|, R chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "capacitance_smallsignal_model_1kHz_uF": {
+   "typ": 15.76,
+   "cond": "1 kHz, 0 V DC, 25 °C, small signal",
+   "src": "page",
+   "loc": "-1/(2 pi f Im Z) of the |Z|, R chart at 1 kHz",
+   "method": "computed"
+  },
+  "ripple_current_20K_10kHz_A": {
+   "typ": 1.72,
+   "cond": "10 kHz ripple, 25 °C; DC bias and board not stated by Samsung",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 10 kHz data, linear interpolation at 20 K",
+   "method": "computed"
+  },
+  "ripple_current_20K_100kHz_A": {
+   "typ": 3.36,
+   "cond": "100 kHz ripple, 25 °C; DC bias and board not stated by Samsung",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 100 kHz data, linear interpolation at 20 K",
+   "method": "computed"
+  },
+  "ripple_current_20K_500kHz_A": {
+   "typ": 3.67,
+   "cond": "500 kHz ripple, 25 °C; DC bias and board not stated by Samsung",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 500 kHz data, linear interpolation at 20 K",
+   "method": "computed"
+  },
+  "ripple_current_20K_1MHz_A": {
+   "typ": 2.98,
+   "cond": "1000 kHz ripple, 25 °C; DC bias and board not stated by Samsung",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 1000 kHz data, linear interpolation at 20 K",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "capacitance_vs_dc_bias": {
+   "x": "dc_bias_V",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     0.0,
+     22.0
+    ],
+    [
+     0.3,
+     22.43
+    ],
+    [
+     0.5,
+     22.77
+    ],
+    [
+     0.8,
+     23.07
+    ],
+    [
+     1.1,
+     22.79
+    ],
+    [
+     1.4,
+     21.87
+    ],
+    [
+     1.6,
+     21.05
+    ],
+    [
+     1.9,
+     19.76
+    ],
+    [
+     2.2,
+     18.61
+    ],
+    [
+     2.4,
+     17.81
+    ],
+    [
+     2.7,
+     16.63
+    ],
+    [
+     3.0,
+     15.54
+    ],
+    [
+     3.3,
+     14.57
+    ],
+    [
+     3.5,
+     13.97
+    ],
+    [
+     3.8,
+     13.13
+    ],
+    [
+     4.099,
+     12.35
+    ],
+    [
+     4.386,
+     11.67
+    ],
+    [
+     4.578,
+     11.25
+    ],
+    [
+     4.888,
+     10.63
+    ],
+    [
+     5.116,
+     10.2
+    ],
+    [
+     5.479,
+     9.547
+    ],
+    [
+     5.737,
+     9.112
+    ],
+    [
+     6.01,
+     8.682
+    ],
+    [
+     6.3,
+     8.26
+    ],
+    [
+     6.452,
+     8.051
+    ],
+    [
+     6.771,
+     7.632
+    ],
+    [
+     7.106,
+     7.219
+    ],
+    [
+     7.279,
+     7.016
+    ],
+    [
+     7.634,
+     6.624
+    ],
+    [
+     7.816,
+     6.436
+    ],
+    [
+     8.17,
+     6.085
+    ],
+    [
+     8.452,
+     5.777
+    ],
+    [
+     8.731,
+     5.491
+    ],
+    [
+     8.898,
+     5.349
+    ],
+    [
+     9.339,
+     5.05
+    ],
+    [
+     9.637,
+     4.887
+    ],
+    [
+     10.0,
+     4.711
+    ],
+    [
+     10.44,
+     4.522
+    ],
+    [
+     10.94,
+     4.323
+    ],
+    [
+     11.51,
+     4.116
+    ],
+    [
+     12.11,
+     3.902
+    ],
+    [
+     12.75,
+     3.684
+    ],
+    [
+     13.41,
+     3.462
+    ],
+    [
+     14.07,
+     3.24
+    ],
+    [
+     14.74,
+     3.018
+    ],
+    [
+     15.38,
+     2.798
+    ],
+    [
+     16.0,
+     2.583
+    ]
+   ],
+   "cond": "25 °C, LCR meter 0.12 kHz, 0.5 Vrms",
+   "src": "page",
+   "loc": "DC Bias chart data, thinned",
+   "method": "vendor-data",
+   "note": "Samsung gives the change from the 0 V value in percent; converted to uF with the nominal 22 uF at 0 V."
+  },
+  "capacitance_vs_temperature": {
+   "x": "temperature_C",
+   "y": "capacitance_change_pct",
+   "points": [
+    [
+     -55.0,
+     -7.012
+    ],
+    [
+     -51.0,
+     -6.836
+    ],
+    [
+     -47.0,
+     -6.693
+    ],
+    [
+     -43.0,
+     -6.533
+    ],
+    [
+     -39.0,
+     -6.31
+    ],
+    [
+     -35.0,
+     -5.976
+    ],
+    [
+     -31.0,
+     -5.488
+    ],
+    [
+     -27.0,
+     -4.876
+    ],
+    [
+     -23.0,
+     -4.207
+    ],
+    [
+     -19.0,
+     -3.547
+    ],
+    [
+     -15.0,
+     -2.965
+    ],
+    [
+     -11.0,
+     -2.448
+    ],
+    [
+     -7.0,
+     -1.952
+    ],
+    [
+     -3.0,
+     -1.494
+    ],
+    [
+     1.0,
+     -1.089
+    ],
+    [
+     5.0,
+     -0.7529
+    ],
+    [
+     9.0,
+     -0.4954
+    ],
+    [
+     13.0,
+     -0.3061
+    ],
+    [
+     17.0,
+     -0.1702
+    ],
+    [
+     21.0,
+     -0.07304
+    ],
+    [
+     25.0,
+     0.0
+    ],
+    [
+     29.0,
+     0.04216
+    ],
+    [
+     31.0,
+     0.04736
+    ],
+    [
+     33.0,
+     0.04367
+    ],
+    [
+     37.0,
+     0.01468
+    ],
+    [
+     41.0,
+     -0.03464
+    ],
+    [
+     45.0,
+     -0.09412
+    ],
+    [
+     49.0,
+     -0.108
+    ],
+    [
+     53.0,
+     -0.0832
+    ],
+    [
+     57.0,
+     -0.1032
+    ],
+    [
+     61.0,
+     -0.2515
+    ],
+    [
+     65.0,
+     -0.6118
+    ],
+    [
+     69.0,
+     -1.206
+    ],
+    [
+     73.0,
+     -1.978
+    ],
+    [
+     77.0,
+     -2.895
+    ],
+    [
+     81.0,
+     -3.925
+    ],
+    [
+     85.0,
+     -5.035
+    ]
+   ],
+   "cond": "0 V DC, LCR meter 0.12 kHz, 0.5 Vrms; change relative to 25 °C",
+   "src": "page",
+   "loc": "TCC chart data, thinned",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_temperature_dc8V": {
+   "x": "temperature_C",
+   "y": "capacitance_change_pct",
+   "points": [
+    [
+     -55.0,
+     -72.68
+    ],
+    [
+     -51.0,
+     -72.72
+    ],
+    [
+     -47.0,
+     -72.77
+    ],
+    [
+     -43.0,
+     -72.81
+    ],
+    [
+     -39.0,
+     -72.84
+    ],
+    [
+     -37.0,
+     -72.84
+    ],
+    [
+     -35.0,
+     -72.83
+    ],
+    [
+     -31.0,
+     -72.79
+    ],
+    [
+     -27.0,
+     -72.71
+    ],
+    [
+     -23.0,
+     -72.62
+    ],
+    [
+     -19.0,
+     -72.51
+    ],
+    [
+     -15.0,
+     -72.41
+    ],
+    [
+     -11.0,
+     -72.31
+    ],
+    [
+     -7.0,
+     -72.2
+    ],
+    [
+     -3.0,
+     -72.08
+    ],
+    [
+     1.0,
+     -71.97
+    ],
+    [
+     5.0,
+     -71.88
+    ],
+    [
+     9.0,
+     -71.8
+    ],
+    [
+     13.0,
+     -71.75
+    ],
+    [
+     17.0,
+     -71.7
+    ],
+    [
+     21.0,
+     -71.63
+    ],
+    [
+     25.0,
+     -71.53
+    ],
+    [
+     29.0,
+     -71.36
+    ],
+    [
+     33.0,
+     -71.12
+    ],
+    [
+     37.0,
+     -70.88
+    ],
+    [
+     41.0,
+     -70.69
+    ],
+    [
+     45.0,
+     -70.61
+    ],
+    [
+     49.0,
+     -70.68
+    ],
+    [
+     53.0,
+     -70.85
+    ],
+    [
+     57.0,
+     -71.08
+    ],
+    [
+     61.0,
+     -71.31
+    ],
+    [
+     65.0,
+     -71.49
+    ],
+    [
+     69.0,
+     -71.62
+    ],
+    [
+     73.0,
+     -71.73
+    ],
+    [
+     77.0,
+     -71.83
+    ],
+    [
+     81.0,
+     -71.93
+    ],
+    [
+     85.0,
+     -72.03
+    ]
+   ],
+   "cond": "8 V DC, LCR meter 0.12 kHz, 0.5 Vrms; change relative to 0 V at 25 °C",
+   "src": "page",
+   "loc": "Bias TCC chart data, thinned",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_ac_voltage": {
+   "x": "ac_rms_V",
+   "y": "capacitance_change_pct",
+   "points": [
+    [
+     0.01,
+     -18.18
+    ],
+    [
+     0.01148,
+     -18.21
+    ],
+    [
+     0.01317,
+     -18.2
+    ],
+    [
+     0.01349,
+     -18.21
+    ],
+    [
+     0.01503,
+     -18.17
+    ],
+    [
+     0.01725,
+     -18.09
+    ],
+    [
+     0.0198,
+     -17.98
+    ],
+    [
+     0.02272,
+     -17.84
+    ],
+    [
+     0.02608,
+     -17.67
+    ],
+    [
+     0.02994,
+     -17.48
+    ],
+    [
+     0.03415,
+     -17.24
+    ],
+    [
+     0.0392,
+     -16.94
+    ],
+    [
+     0.04499,
+     -16.6
+    ],
+    [
+     0.05164,
+     -16.24
+    ],
+    [
+     0.05927,
+     -15.82
+    ],
+    [
+     0.06762,
+     -15.35
+    ],
+    [
+     0.07761,
+     -14.8
+    ],
+    [
+     0.08907,
+     -14.23
+    ],
+    [
+     0.1022,
+     -13.59
+    ],
+    [
+     0.1173,
+     -12.82
+    ],
+    [
+     0.1347,
+     -11.98
+    ],
+    [
+     0.1537,
+     -11.12
+    ],
+    [
+     0.1764,
+     -10.09
+    ],
+    [
+     0.2024,
+     -8.935
+    ],
+    [
+     0.2323,
+     -7.59
+    ],
+    [
+     0.2666,
+     -6.471
+    ],
+    [
+     0.306,
+     -5.198
+    ],
+    [
+     0.3492,
+     -3.818
+    ],
+    [
+     0.4007,
+     -2.197
+    ],
+    [
+     0.46,
+     -0.7422
+    ],
+    [
+     0.5279,
+     0.8169
+    ],
+    [
+     0.6059,
+     2.44
+    ],
+    [
+     0.6913,
+     3.901
+    ],
+    [
+     0.7934,
+     5.533
+    ],
+    [
+     0.9107,
+     7.068
+    ],
+    [
+     1.045,
+     9.247
+    ],
+    [
+     1.2,
+     10.51
+    ],
+    [
+     1.377,
+     11.34
+    ],
+    [
+     1.571,
+     11.89
+    ],
+    [
+     1.75,
+     12.12
+    ],
+    [
+     1.803,
+     12.11
+    ],
+    [
+     2.069,
+     11.57
+    ]
+   ],
+   "cond": "0 V DC, 25 °C, LCR meter 0.12 kHz; change relative to the catalogue level",
+   "src": "page",
+   "loc": "AC Voltage chart data, thinned",
+   "method": "vendor-data"
+  },
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     1034.0,
+     216.6
+    ],
+    [
+     1166.0,
+     192.3
+    ],
+    [
+     1395.0,
+     161.8
+    ],
+    [
+     1573.0,
+     144.5
+    ],
+    [
+     1882.0,
+     122.1
+    ],
+    [
+     2122.0,
+     109.1
+    ],
+    [
+     2392.0,
+     97.29
+    ],
+    [
+     2863.0,
+     81.59
+    ],
+    [
+     3227.0,
+     72.36
+    ],
+    [
+     3638.0,
+     64.07
+    ],
+    [
+     4354.0,
+     53.34
+    ],
+    [
+     4908.0,
+     47.28
+    ],
+    [
+     5874.0,
+     39.66
+    ],
+    [
+     6622.0,
+     35.45
+    ],
+    [
+     7464.0,
+     31.82
+    ],
+    [
+     8934.0,
+     27.28
+    ],
+    [
+     10070.0,
+     24.71
+    ],
+    [
+     12050.0,
+     21.39
+    ],
+    [
+     13590.0,
+     19.44
+    ],
+    [
+     15320.0,
+     17.65
+    ],
+    [
+     18330.0,
+     15.23
+    ],
+    [
+     20670.0,
+     13.78
+    ],
+    [
+     23300.0,
+     12.45
+    ],
+    [
+     27880.0,
+     10.71
+    ],
+    [
+     31430.0,
+     9.709
+    ],
+    [
+     37620.0,
+     8.436
+    ],
+    [
+     42400.0,
+     7.728
+    ],
+    [
+     47800.0,
+     7.118
+    ],
+    [
+     57210.0,
+     6.357
+    ],
+    [
+     64490.0,
+     5.93
+    ],
+    [
+     77190.0,
+     5.38
+    ],
+    [
+     87010.0,
+     5.056
+    ],
+    [
+     98080.0,
+     4.756
+    ],
+    [
+     117400.0,
+     4.341
+    ],
+    [
+     132300.0,
+     4.082
+    ],
+    [
+     149200.0,
+     3.837
+    ],
+    [
+     178500.0,
+     3.5
+    ],
+    [
+     201300.0,
+     3.3
+    ],
+    [
+     240900.0,
+     3.043
+    ],
+    [
+     271500.0,
+     2.904
+    ],
+    [
+     306100.0,
+     2.792
+    ],
+    [
+     366400.0,
+     2.675
+    ],
+    [
+     413000.0,
+     2.631
+    ],
+    [
+     494300.0,
+     2.607
+    ],
+    [
+     557200.0,
+     2.616
+    ],
+    [
+     628100.0,
+     2.637
+    ],
+    [
+     751700.0,
+     2.681
+    ],
+    [
+     847400.0,
+     2.72
+    ],
+    [
+     955300.0,
+     2.773
+    ],
+    [
+     1143000.0,
+     2.912
+    ],
+    [
+     1289000.0,
+     3.075
+    ],
+    [
+     1453000.0,
+     3.332
+    ],
+    [
+     1543000.0,
+     3.522
+    ],
+    [
+     1739000.0,
+     4.038
+    ],
+    [
+     1846000.0,
+     4.379
+    ],
+    [
+     1960000.0,
+     4.857
+    ],
+    [
+     2081000.0,
+     5.506
+    ],
+    [
+     2210000.0,
+     6.307
+    ],
+    [
+     2346000.0,
+     7.027
+    ],
+    [
+     2645000.0,
+     8.003
+    ],
+    [
+     3165000.0,
+     9.262
+    ],
+    [
+     3568000.0,
+     10.34
+    ],
+    [
+     4022000.0,
+     11.24
+    ],
+    [
+     4270000.0,
+     11.4
+    ],
+    [
+     4814000.0,
+     11.19
+    ],
+    [
+     5427000.0,
+     10.94
+    ],
+    [
+     5762000.0,
+     10.97
+    ],
+    [
+     6495000.0,
+     11.4
+    ],
+    [
+     7321000.0,
+     12.17
+    ],
+    [
+     8253000.0,
+     13.06
+    ],
+    [
+     9878000.0,
+     14.2
+    ],
+    [
+     11140000.0,
+     14.77
+    ],
+    [
+     12550000.0,
+     15.3
+    ],
+    [
+     15020000.0,
+     16.34
+    ],
+    [
+     16940000.0,
+     17.33
+    ],
+    [
+     20270000.0,
+     19.29
+    ],
+    [
+     22850000.0,
+     20.85
+    ],
+    [
+     25760000.0,
+     22.53
+    ],
+    [
+     30830000.0,
+     25.17
+    ],
+    [
+     34750000.0,
+     26.94
+    ],
+    [
+     41590000.0,
+     29.52
+    ],
+    [
+     46880000.0,
+     31.21
+    ],
+    [
+     52850000.0,
+     32.88
+    ],
+    [
+     63260000.0,
+     35.46
+    ],
+    [
+     71310000.0,
+     37.3
+    ],
+    [
+     80380000.0,
+     39.3
+    ],
+    [
+     96200000.0,
+     42.78
+    ],
+    [
+     108400000.0,
+     45.52
+    ],
+    [
+     129800000.0,
+     50.44
+    ],
+    [
+     146300000.0,
+     54.34
+    ],
+    [
+     164900000.0,
+     58.79
+    ],
+    [
+     197400000.0,
+     66.5
+    ],
+    [
+     222500000.0,
+     72.28
+    ],
+    [
+     266300000.0,
+     81.71
+    ],
+    [
+     300200000.0,
+     88.36
+    ],
+    [
+     338400000.0,
+     95.17
+    ],
+    [
+     405100000.0,
+     105.5
+    ],
+    [
+     456600000.0,
+     112.4
+    ],
+    [
+     514700000.0,
+     119.4
+    ],
+    [
+     616100000.0,
+     130.3
+    ],
+    [
+     694500000.0,
+     138.2
+    ],
+    [
+     831200000.0,
+     151.9
+    ],
+    [
+     937000000.0,
+     163.0
+    ],
+    [
+     1056000000.0,
+     176.4
+    ],
+    [
+     1264000000.0,
+     203.1
+    ],
+    [
+     1425000000.0,
+     227.4
+    ],
+    [
+     1706000000.0,
+     279.3
+    ],
+    [
+     1923000000.0,
+     329.3
+    ],
+    [
+     2167000000.0,
+     398.3
+    ],
+    [
+     2301000000.0,
+     442.6
+    ],
+    [
+     2443000000.0,
+     495.6
+    ],
+    [
+     2594000000.0,
+     559.0
+    ],
+    [
+     2754000000.0,
+     635.5
+    ],
+    [
+     2924000000.0,
+     728.1
+    ],
+    [
+     3105000000.0,
+     840.4
+    ],
+    [
+     3296000000.0,
+     976.5
+    ],
+    [
+     3500000000.0,
+     1140.0
+    ],
+    [
+     3716000000.0,
+     1335.0
+    ],
+    [
+     3945000000.0,
+     1560.0
+    ],
+    [
+     4447000000.0,
+     2056.0
+    ],
+    [
+     4722000000.0,
+     2272.0
+    ],
+    [
+     5013000000.0,
+     2408.0
+    ],
+    [
+     5323000000.0,
+     2430.0
+    ],
+    [
+     5651000000.0,
+     2332.0
+    ],
+    [
+     6000000000.0,
+     2140.0
+    ]
+   ],
+   "cond": "0 V DC, 25 °C, small signal, component only (Samsung \"Precise\" model)",
+   "src": "page",
+   "loc": "|Z|, R chart data, R, thinned",
+   "method": "vendor-data"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     1034.0,
+     9766.0
+    ],
+    [
+     1166.0,
+     8677.0
+    ],
+    [
+     1395.0,
+     7267.0
+    ],
+    [
+     1573.0,
+     6457.0
+    ],
+    [
+     1882.0,
+     5409.0
+    ],
+    [
+     2122.0,
+     4807.0
+    ],
+    [
+     2392.0,
+     4272.0
+    ],
+    [
+     2863.0,
+     3579.0
+    ],
+    [
+     3227.0,
+     3180.0
+    ],
+    [
+     3638.0,
+     2826.0
+    ],
+    [
+     4354.0,
+     2367.0
+    ],
+    [
+     4908.0,
+     2103.0
+    ],
+    [
+     5874.0,
+     1761.0
+    ],
+    [
+     6622.0,
+     1565.0
+    ],
+    [
+     7464.0,
+     1390.0
+    ],
+    [
+     8934.0,
+     1164.0
+    ],
+    [
+     10070.0,
+     1034.0
+    ],
+    [
+     12050.0,
+     866.2
+    ],
+    [
+     13590.0,
+     769.7
+    ],
+    [
+     15320.0,
+     684.1
+    ],
+    [
+     18330.0,
+     573.2
+    ],
+    [
+     20670.0,
+     509.4
+    ],
+    [
+     23300.0,
+     452.7
+    ],
+    [
+     27880.0,
+     379.3
+    ],
+    [
+     31430.0,
+     337.0
+    ],
+    [
+     37620.0,
+     282.2
+    ],
+    [
+     42400.0,
+     250.7
+    ],
+    [
+     47800.0,
+     222.7
+    ],
+    [
+     57210.0,
+     186.4
+    ],
+    [
+     64490.0,
+     165.6
+    ],
+    [
+     77190.0,
+     138.6
+    ],
+    [
+     87010.0,
+     123.1
+    ],
+    [
+     98080.0,
+     109.4
+    ],
+    [
+     117400.0,
+     91.53
+    ],
+    [
+     132300.0,
+     81.25
+    ],
+    [
+     149200.0,
+     72.1
+    ],
+    [
+     178500.0,
+     60.18
+    ],
+    [
+     201300.0,
+     53.28
+    ],
+    [
+     240900.0,
+     44.27
+    ],
+    [
+     271500.0,
+     39.04
+    ],
+    [
+     306100.0,
+     34.34
+    ],
+    [
+     366400.0,
+     28.17
+    ],
+    [
+     413000.0,
+     24.56
+    ],
+    [
+     494300.0,
+     19.8
+    ],
+    [
+     557200.0,
+     17.01
+    ],
+    [
+     628100.0,
+     14.47
+    ],
+    [
+     751700.0,
+     11.07
+    ],
+    [
+     847400.0,
+     9.025
+    ],
+    [
+     955300.0,
+     7.139
+    ],
+    [
+     1077000.0,
+     5.433
+    ],
+    [
+     1143000.0,
+     4.677
+    ],
+    [
+     1214000.0,
+     4.026
+    ],
+    [
+     1289000.0,
+     3.536
+    ],
+    [
+     1368000.0,
+     3.284
+    ],
+    [
+     1453000.0,
+     3.337
+    ],
+    [
+     1543000.0,
+     3.709
+    ],
+    [
+     1638000.0,
+     4.339
+    ],
+    [
+     1739000.0,
+     5.082
+    ],
+    [
+     1846000.0,
+     6.002
+    ],
+    [
+     1960000.0,
+     7.059
+    ],
+    [
+     2081000.0,
+     8.198
+    ],
+    [
+     2210000.0,
+     9.286
+    ],
+    [
+     2346000.0,
+     10.11
+    ],
+    [
+     2645000.0,
+     11.41
+    ],
+    [
+     3165000.0,
+     13.35
+    ],
+    [
+     3568000.0,
+     14.75
+    ],
+    [
+     4022000.0,
+     15.65
+    ],
+    [
+     4814000.0,
+     16.17
+    ],
+    [
+     5427000.0,
+     17.13
+    ],
+    [
+     6495000.0,
+     19.82
+    ],
+    [
+     7321000.0,
+     21.94
+    ],
+    [
+     8253000.0,
+     24.03
+    ],
+    [
+     9878000.0,
+     27.09
+    ],
+    [
+     11140000.0,
+     29.28
+    ],
+    [
+     12550000.0,
+     31.84
+    ],
+    [
+     15020000.0,
+     36.57
+    ],
+    [
+     16940000.0,
+     40.31
+    ],
+    [
+     20270000.0,
+     46.65
+    ],
+    [
+     22850000.0,
+     51.28
+    ],
+    [
+     25760000.0,
+     56.22
+    ],
+    [
+     30830000.0,
+     64.27
+    ],
+    [
+     34750000.0,
+     70.16
+    ],
+    [
+     41590000.0,
+     80.02
+    ],
+    [
+     46880000.0,
+     87.46
+    ],
+    [
+     52850000.0,
+     95.78
+    ],
+    [
+     63260000.0,
+     110.2
+    ],
+    [
+     71310000.0,
+     121.4
+    ],
+    [
+     80380000.0,
+     134.0
+    ],
+    [
+     96200000.0,
+     156.0
+    ],
+    [
+     108400000.0,
+     173.0
+    ],
+    [
+     129800000.0,
+     202.3
+    ],
+    [
+     146300000.0,
+     224.7
+    ],
+    [
+     164900000.0,
+     249.5
+    ],
+    [
+     197400000.0,
+     291.7
+    ],
+    [
+     222500000.0,
+     323.6
+    ],
+    [
+     266300000.0,
+     377.6
+    ],
+    [
+     300200000.0,
+     418.5
+    ],
+    [
+     338400000.0,
+     463.9
+    ],
+    [
+     405100000.0,
+     541.8
+    ],
+    [
+     456600000.0,
+     601.6
+    ],
+    [
+     514700000.0,
+     668.9
+    ],
+    [
+     616100000.0,
+     786.4
+    ],
+    [
+     694500000.0,
+     877.8
+    ],
+    [
+     831200000.0,
+     1038.0
+    ],
+    [
+     937000000.0,
+     1164.0
+    ],
+    [
+     1056000000.0,
+     1306.0
+    ],
+    [
+     1264000000.0,
+     1557.0
+    ],
+    [
+     1425000000.0,
+     1753.0
+    ],
+    [
+     1706000000.0,
+     2099.0
+    ],
+    [
+     1923000000.0,
+     2371.0
+    ],
+    [
+     2167000000.0,
+     2680.0
+    ],
+    [
+     2594000000.0,
+     3228.0
+    ],
+    [
+     2924000000.0,
+     3653.0
+    ],
+    [
+     3296000000.0,
+     4122.0
+    ],
+    [
+     3945000000.0,
+     4837.0
+    ],
+    [
+     4447000000.0,
+     5179.0
+    ],
+    [
+     4722000000.0,
+     5249.0
+    ],
+    [
+     5323000000.0,
+     5150.0
+    ],
+    [
+     6000000000.0,
+     4967.0
+    ]
+   ],
+   "cond": "0 V DC, 25 °C, small signal, component only (Samsung \"Precise\" model)",
+   "src": "page",
+   "loc": "|Z|, R chart data, |Z|, thinned",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_10kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     1.0,
+     8.3
+    ],
+    [
+     1.1,
+     9.349
+    ],
+    [
+     1.2,
+     10.56
+    ],
+    [
+     1.3,
+     11.96
+    ],
+    [
+     1.4,
+     13.55
+    ],
+    [
+     1.5,
+     15.33
+    ],
+    [
+     1.6,
+     17.31
+    ],
+    [
+     1.7,
+     19.47
+    ],
+    [
+     1.8,
+     21.78
+    ],
+    [
+     1.9,
+     24.21
+    ],
+    [
+     2.0,
+     26.7
+    ],
+    [
+     2.1,
+     29.18
+    ],
+    [
+     2.2,
+     31.63
+    ],
+    [
+     2.3,
+     34.07
+    ],
+    [
+     2.4,
+     36.5
+    ],
+    [
+     2.5,
+     38.96
+    ],
+    [
+     2.6,
+     41.49
+    ],
+    [
+     2.7,
+     44.14
+    ],
+    [
+     2.8,
+     46.98
+    ],
+    [
+     2.9,
+     50.1
+    ],
+    [
+     3.0,
+     53.6
+    ]
+   ],
+   "cond": "10 kHz ripple, RMS current, 25 °C; DC bias and board not stated",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 10 kHz, thinned",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_100kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     1.0,
+     1.9
+    ],
+    [
+     1.25,
+     2.543
+    ],
+    [
+     1.5,
+     3.412
+    ],
+    [
+     1.75,
+     4.555
+    ],
+    [
+     2.0,
+     6.0
+    ],
+    [
+     2.25,
+     7.845
+    ],
+    [
+     2.5,
+     10.2
+    ],
+    [
+     2.75,
+     12.99
+    ],
+    [
+     3.0,
+     16.0
+    ],
+    [
+     3.25,
+     18.84
+    ],
+    [
+     3.5,
+     21.41
+    ],
+    [
+     3.75,
+     23.91
+    ],
+    [
+     4.0,
+     26.7
+    ],
+    [
+     4.25,
+     29.9
+    ],
+    [
+     4.5,
+     33.29
+    ],
+    [
+     4.75,
+     36.84
+    ],
+    [
+     5.0,
+     40.5
+    ],
+    [
+     5.25,
+     44.13
+    ],
+    [
+     5.5,
+     47.71
+    ],
+    [
+     5.75,
+     51.42
+    ],
+    [
+     6.0,
+     55.5
+    ]
+   ],
+   "cond": "100 kHz ripple, RMS current, 25 °C; DC bias and board not stated",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 100 kHz, thinned",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_500kHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     1.0,
+     1.7
+    ],
+    [
+     1.25,
+     2.402
+    ],
+    [
+     1.5,
+     3.427
+    ],
+    [
+     1.75,
+     4.796
+    ],
+    [
+     2.0,
+     6.4
+    ],
+    [
+     2.25,
+     8.01
+    ],
+    [
+     2.5,
+     9.576
+    ],
+    [
+     2.75,
+     11.19
+    ],
+    [
+     3.0,
+     13.1
+    ],
+    [
+     3.25,
+     15.43
+    ],
+    [
+     3.5,
+     18.07
+    ],
+    [
+     3.75,
+     20.99
+    ],
+    [
+     4.0,
+     24.1
+    ],
+    [
+     4.25,
+     27.3
+    ],
+    [
+     4.5,
+     30.56
+    ],
+    [
+     4.75,
+     33.96
+    ],
+    [
+     5.0,
+     37.6
+    ],
+    [
+     5.25,
+     41.43
+    ],
+    [
+     5.5,
+     45.37
+    ],
+    [
+     5.75,
+     49.56
+    ],
+    [
+     6.0,
+     54.2
+    ]
+   ],
+   "cond": "500 kHz ripple, RMS current, 25 °C; DC bias and board not stated",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 500 kHz, thinned",
+   "method": "vendor-data"
+  },
+  "temperature_rise_vs_ripple_current_1MHz": {
+   "x": "ripple_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     1.0,
+     3.3
+    ],
+    [
+     1.2,
+     4.165
+    ],
+    [
+     1.4,
+     5.293
+    ],
+    [
+     1.6,
+     6.704
+    ],
+    [
+     1.8,
+     8.372
+    ],
+    [
+     2.0,
+     10.2
+    ],
+    [
+     2.2,
+     12.06
+    ],
+    [
+     2.4,
+     13.95
+    ],
+    [
+     2.6,
+     15.89
+    ],
+    [
+     2.8,
+     17.96
+    ],
+    [
+     3.0,
+     20.3
+    ],
+    [
+     3.2,
+     22.96
+    ],
+    [
+     3.4,
+     25.85
+    ],
+    [
+     3.6,
+     28.95
+    ],
+    [
+     3.8,
+     32.22
+    ],
+    [
+     4.0,
+     35.6
+    ],
+    [
+     4.2,
+     38.95
+    ],
+    [
+     4.4,
+     42.21
+    ],
+    [
+     4.6,
+     45.51
+    ],
+    [
+     4.8,
+     49.0
+    ],
+    [
+     5.0,
+     52.9
+    ]
+   ],
+   "cond": "1000 kHz ripple, RMS current, 25 °C; DC bias and board not stated",
+   "src": "page",
+   "loc": "Temperature Rise by Ripple Current chart, 1000 kHz, thinned",
+   "method": "vendor-data"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://weblib.samsungsem.com/mlcc/mlcc-ec.do?partNumber=CL31A226MOCLNN",
+   "note": "Samsung SPICE and S-parameter download page; the files come from a form (HTTP POST) and were not read."
+  }
+ ],
+ "gaps": [],
+ "notes": [
+  "At converter ripple of some 10 mV the capacitance is that of the small signal: -18.2 % against the catalogue level. The DC-bias and temperature charts are at the levels in their conditions; the impedance curves are small signal.",
+  "Land pattern, dissipation factor and insulation resistance are in the specification sheet and the impedance under DC bias in the SPICE models; Samsung serves both to a form only, they were not read.",
+  "Generated by partgen_samsung.py."
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSM6N55NU",
+ "manufacturer": "Toshiba",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V dual N-channel MOSFET in UDFN6 dual; 48 / 64 mohm typ/max at VGS 4.5 V, Qg 2.5 nC at 4.5 V, VGS max 20 V, 4 A continuous.",
+ "family": "Toshiba SSM6N series, silicon N-channel MOS",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c2bd56c949017ef280a6296037473e73.pdf?productCode=C7088776",
+   "revision": "2014-04-04",
+   "retrieved": "2026-12-25",
+   "sha256": "6459784c4136abc6022959ed329ac64ef3526fe17b50517a4327c730cace3817"
+  }
+ ],
+ "package": {
+  "name": "UDFN6 dual (Toshiba)",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.8
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "G1",
+   "3": "D2",
+   "4": "S2",
+   "5": "G2",
+   "6": "D1",
+   "7": "D1 (pad)",
+   "8": "D2 (pad)"
+  },
+  "loc": "p. 8 outline UDFN6: 2.0 +-0.1 x 2.0 +-0.1 x 0.75 +-0.05; leads at 0.65 pitch, rows 1.72 apart, two drain pads 0.95 apart. The sheet numbers the leads only, 7 and 8 are given here to the pads; pins from p. 1. The height in body_mm, 0.8 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 4.0,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 10.0,
+   "cond": "pulse up to 10 ms, duty up to 1 %",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "both transistors, FR-4 board 25.4 x 25.4 x 1.6 mm, 25.4 x 25.4 mm Cu",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_10s_W": {
+   "max": 2.0,
+   "cond": "the same board, t up to 10 s",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "channel temperature, under \"Absolute Maximum Ratings\"",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 10000.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.3,
+   "max": 2.5,
+   "cond": "VDS 10 V, ID 0.1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 33.0,
+   "max": 46.0,
+   "cond": "VGS 10 V, ID 4.0 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 48.0,
+   "max": 64.0,
+   "cond": "VGS 4.5 V, ID 2.0 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 3.4,
+   "typ": 6.8,
+   "cond": "VDS 10 V, ID 1.0 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 280.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 20.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 53.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 15.0,
+   "cond": "VDD 15 V, ID 0.5 A, VGS 0 to 4.5 V, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 12.0,
+   "cond": "VDD 15 V, ID 0.5 A, VGS 0 to 4.5 V, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 2.5,
+   "cond": "VDS 15 V, ID 4.0 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.6,
+   "cond": "VDS 15 V, ID 4.0 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.5,
+   "cond": "VDS 15 V, ID 4.0 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.85,
+   "max": 1.2,
+   "cond": "IS 4.0 A, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (2014-04-04); the maker may have issued a later one.",
+  "Two equal transistors in one package. Every current, resistance, charge and capacitance is for one transistor. The power dissipation is for both together."
+ ]
+}

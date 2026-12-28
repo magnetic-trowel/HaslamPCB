@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF52820",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "NRF52820(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0d96f3090d34f6afba72d609ab7592cd.pdf?productCode=C3015612",
+   "revision": "Product Brief Version 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "9dff056580aed82785427350856859b0975d8e80b5102b614ec82dc8e23f1a30"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0047,
+   "cond": "receiving, 1 Mbps, DC/DC at 3 V: typ 4.7 mA",
+   "src": "ds",
+   "loc": "p. 2, radio current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.0144,
+   "cond": "transmitting at +8 dBm, DC/DC at 3 V: typ 14.40 mA",
+   "src": "ds",
+   "loc": "p. 2, radio current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "From the product brief, the full specification was not read: at 3 V with the DC/DC converter receiving 4.7 mA, transmitting 6 mA at 0 dBm, 9.4 mA at +4 dBm, 14.4 mA at +8 dBm. The mean current of a Bluetooth device is far below, since the radio sleeps most of the time.",
+   "used": "receiving as nominal, transmission at +8 dBm as the high end."
+  }
+ ]
+}

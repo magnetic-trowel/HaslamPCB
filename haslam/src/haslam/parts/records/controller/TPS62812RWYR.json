@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62812RWYR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62812RWYR: 2.75-6 V input, 2 A synchronous step-down converter with integrated 37/15 mohm switches, 2.25 MHz fixed or 1.8 to 4 MHz by a resistor, synchronizable, TJ to 150 C, 0.6 V reference, power good, soft start and tracking, VQFN-HR-9 (RWY0009B).",
+ "family": "TPS62810",
+ "variants": [
+  {
+   "mpn": "TPS62811RWYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62812RWYR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62813RWYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62810RWYR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62810.pdf",
+   "revision": "SLVSGY0A - NOVEMBER 2022 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "24d54af52fd7ba7f64ce967b4c55d71318c1a11b0d926449c8eb7a4da25ba622"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.75,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 37.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 26.0,
+   "cond": "EN at 0 V, typ at 25 C, max at 150 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.5,
+   "typ": 2.6,
+   "max": 2.75,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.25,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 2.1,
+   "typ": 2.5,
+   "max": 2.8,
+   "cond": "SS/TR",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 37.0,
+   "max": 60.0,
+   "cond": "VIN at least 5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 15.0,
+   "max": 35.0,
+   "cond": "VIN at least 5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2025.0,
+   "typ": 2250.0,
+   "max": 2475.0,
+   "cond": "COMP/FSET at VIN or GND",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 1800.0,
+   "max": 4000.0,
+   "cond": "by a resistor at COMP/FSET",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "high-side switch, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "1 % in PWM mode",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "device comparison table",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "current_limit_A": {
+   "min": 2.8,
+   "typ": 3.4,
+   "max": 4.2,
+   "cond": "VIN 3 to 6 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_CF from COMP/FSET to GND: f = 18 MHz*kohm/R_CF (4.5 to 10 kohm), 60 MHz*kohm/R_CF (15 to 33 kohm) or 180 MHz*kohm/R_CF (45 to 100 kohm); the range also picks the compensation; COMP/FSET at GND or VIN: 2.25 MHz",
+   "src": "ds",
+   "loc": "p. 12 and 13 eq. 1 to 3",
+   "set_by": "resistor",
+   "check": "10 kohm: 1.8 MHz; 45 kohm: 4 MHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 17 eq. 7",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 200 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "pads 1, 5, 7 and 8 are L-shaped; the land pattern was not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-9 (RWY0009B)",
+  "body_mm": [
+   3,
+   2,
+   1
+  ],
+  "pins": {
+   "1": "MODE/SYNC",
+   "2": "VIN",
+   "3": "SW",
+   "4": "GND",
+   "5": "FB",
+   "6": "SS/TR",
+   "7": "COMP/FSET",
+   "8": "EN",
+   "9": "PG"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65MLVD200A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65MLVD20[0245]A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65mlvd200a.pdf",
+   "revision": "SLLS573E, December 2003, revised March 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "edb09c24772becfb61c4208d305362f02da87570bdecbe62594f4162dbfdedfe"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "ICC, both enabled, RL = 50 ohm: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "ICC, receiver only: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.024,
+   "cond": "ICC, both enabled, RL = 50 ohm: max 24 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Driver and receiver on into 50 ohm 16 mA typ, 24 mA max; receiver only 4 mA; both off 1 mA.",
+   "used": "driver into 50 ohm with the receiver on; receiver only as the low end."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83822I",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83822(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83822i.pdf",
+   "revision": "SNLS505H, July 2016, revised July 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "d73d83c018e6dab3f935ea45ca1771bbc34c030b6b24de45fccd1dfa6998a2d3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.079,
+   "cond": "computed: centre tap 22 mA + AVD 36 mA + VDDIO 21 mA, MII, full traffic, 25 C",
+   "src": "ds",
+   "loc": "p. 109, table 9-4, power supply characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.064,
+   "cond": "computed: centre tap 22 mA + AVD 36 mA + VDDIO 6 mA, RMII, no traffic",
+   "src": "ds",
+   "loc": "p. 109, table 9-4, power supply characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.096,
+   "cond": "computed: centre tap 22 mA + AVD 52 mA + VDDIO 22 mA, MII, full traffic, 125 C",
+   "src": "ds",
+   "loc": "p. 109, table 9-4, power supply characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measured by the maker at 3.3 V on all rails, 100BASE-TX, typical, sum of the centre tap of the transformer (22 mA), the analog and the I/O supply: MII with full traffic 79 mA at 25 C and 96 mA at 125 C, RMII without traffic 64 mA. No maximum is printed.",
+   "used": "chip and transformer: MII with full traffic as nominal, at 125 C as the high end, RMII without traffic as the low end."
+  }
+ ]
+}

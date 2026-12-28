@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD25Q32C",
+ "manufacturer": "GigaDevice",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "GD25Q32C(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bd0c029ebce7e5eb866480e487bf3052.pdf?productCode=C318845",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "0d8e1516de769ea88f3561ecbbf67884e93a68722f62093a8955cd97ecb66a0d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "max": 0.02,
+   "cond": "ICC3, read at 120 MHz: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 48, section 8.6"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC3, read at 120 MHz: max 20 mA",
+   "src": "ds",
+   "loc": "p. 48, section 8.6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 15 mA typ, 20 mA max at 120 MHz with one, two or four data lines, 13 mA at 80 MHz; program and erase 20 mA max; standby 1 uA.",
+   "used": "the read at 120 MHz as nominal and maximum."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25L25645G",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25L25645G(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/09bb43c3e7d1fa43568dc46a6c38cf6d.pdf?productCode=C190799",
+   "revision": "Rev. 1.6, November 07, 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "f13b889019f1a0035a52dca934b6ad1d5211d615320c0de8e23630f40f52085a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.02,
+   "cond": "ICC1, quad I/O read at 104 MHz: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 104, table 24"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC1, quad I/O DTR read at 100 MHz: max 30 mA",
+   "src": "ds",
+   "loc": "p. 104, table 24"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 12 mA typ, 20 mA max at 104 MHz, 14 and 25 mA at 133 MHz, 16 and 30 mA with double data rate at 100 MHz; program 12 mA typ, 25 mA max; standby 15 uA.",
+   "used": "the quad read at 104 MHz as nominal, the double data rate read maximum as the high end."
+  }
+ ]
+}

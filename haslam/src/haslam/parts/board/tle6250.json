@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE6250GV33",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TLE6250(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/dgdl/Infineon-TLE6250-DataSheet-v04_20-EN.pdf?fileId=5546d46259d9a4bf015a3d3687956174",
+   "revision": "Rev. 4.2, February 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "29d52fb6c037b54b8dadfdbcd1ec2ceac9496add7e8f894d21fd7383ac130552"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "ICC dominant state, VTxD = 0 V, RL = 60 ohm: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "cond": "ICC recessive state, VTxD = VCC: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC dominant state: max 70 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state.",
+   "used": "recessive as the low end, dominant as nominal and maximum."
+  }
+ ]
+}

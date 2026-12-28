@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CZT955",
+ "manufacturer": "Central Semiconductor",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "CZT955: 140 V 4 A low-saturation PNP transistor in SOT-223; hFE 100-300 (IC 1 A), VCE(sat) 0.12 V max (IC 1 A, IB 100 mA), no SPICE model.",
+ "family": "Central Semiconductor CZT955",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://central.aeminc.com/datasheets/CZT955.PDF",
+   "revision": "R4 (10-May 2019)",
+   "retrieved": "2026-12-25",
+   "sha256": "40cbf0ff10da784333e552a9388e299a9d51b90674651f8146b665f073c3731d"
+  }
+ ],
+ "package": {
+  "name": "SOT-223 (Central)",
+  "body_mm": [
+   6.58,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E",
+   "4": "C (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.3,
+    3.15,
+    1.5,
+    2.0
+   ],
+   [
+    2,
+    0,
+    3.15,
+    1.5,
+    2.0
+   ],
+   [
+    3,
+    2.3,
+    3.15,
+    1.5,
+    2.0
+   ],
+   [
+    4,
+    0,
+    -3.15,
+    3.8,
+    2.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "loc": "p. 4 mounting pad geometry: leads 1.5 x 2.0 mm, pitch 2.3, tab 3.8 x 2.0, rows 6.3 between centres; p. 2 lead code and outline, middles of G (6.30-6.85), I (3.30-3.70) and B (1.50-1.80); the height is the largest value of the outline",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 140.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 180.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 7.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 4.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 10.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "TA 25 C, FR-4 board, mounting pad copper 4 square inches",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 41.7,
+   "cond": "junction to ambient, FR-4 board, mounting pad copper 4 square inches",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_10mA_ratio": {
+   "min": 100.0,
+   "typ": 250.0,
+   "cond": "IC 10 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "typ": 220.0,
+   "max": 300.0,
+   "cond": "IC 1 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_3A_ratio": {
+   "min": 35.0,
+   "cond": "IC 3 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_10A_ratio": {
+   "typ": 5.0,
+   "cond": "IC 10 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.085,
+   "max": 0.12,
+   "cond": "IC 1 A, IB 100 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_100mA_V": {
+   "typ": 0.04,
+   "max": 0.06,
+   "cond": "IC 100 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_500mA_V": {
+   "typ": 0.055,
+   "max": 0.08,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_3A_V": {
+   "typ": 0.21,
+   "max": 0.36,
+   "cond": "IC 3 A, IB 300 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "typ": 0.96,
+   "max": 1.04,
+   "cond": "IC 3 A, IB 300 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "typ": 0.83,
+   "max": 0.93,
+   "cond": "IC 3 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 33.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 200.0,
+   "cond": "IC 100 mA, VCE 10 V, f 50 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 20.0,
+   "cond": "VCB 150 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 10.0,
+   "cond": "VEB 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 25.0,
+   "cond": "VCC 50 V, IC 1 A, IB1 = IB2 = 100 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 410.0,
+   "cond": "VCC 50 V, IC 1 A, IB1 = IB2 = 100 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives the sums only: t_on_ns, t_off_ns."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives the sums only: t_on_ns, t_off_ns."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

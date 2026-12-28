@@ -1,0 +1,338 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BK1608TS431-T",
+ "manufacturer": "Taiyo Yuden",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Taiyo Yuden BK TS multilayer chip ferrite bead (low resistance, for supplies), 430 ohm at 100 MHz, 0.4 A, 210 mohm typical, 0603 (1608 metric)",
+ "family": "Taiyo Yuden BK TS multilayer chip ferrite bead",
+ "variants": [
+  "BK1608TS431: the table leaves out the packing code -T (tape)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://nonprod.docs.rs-online.com/ca0c/0900766b80c1db6e.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "12d896d0050dc61b1fcf7e5f537bb18d2ef944878a19d449d45edc75eebf3b6d",
+   "revision": "Taiyo Yuden 2009 catalogue, \"Multilayer Ferrite Chip Beads, BK Series\" (information as of October 2008), printed pages 218 to 256; page numbers here are those of the file"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.7,
+    0.7
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 External Dimensions, BK1608; p. 21 land dimensions for reflow-soldering, type 1608: gap A 0.6 to 0.8, length B 0.6 to 0.8, width C 0.6 to 0.8 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 322.5,
+   "typ": 430.0,
+   "max": 537.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK1608TS431"
+  },
+  "dcr_mohm": {
+   "min": 147.0,
+   "typ": 210.0,
+   "max": 273.0,
+   "cond": "DC, temperature not stated; the sheet gives a value ±30 %",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK1608TS431"
+  },
+  "rated_current_A": {
+   "max": 0.4,
+   "cond": "DC; temperature of the element rises by at most 20 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK1608TS431; meaning: p. 17 Definition of rated current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 2 Operating Temp."
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 2 Operating Temp."
+  },
+  "srf_MHz": {
+   "typ": 230.0,
+   "cond": "frequency of the largest |Z|, 475 ohm",
+   "src": "sheet",
+   "loc": "p. 12 figure BK1608TS431, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK1608"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK1608"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK1608"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.263,
+     45.0
+    ],
+    [
+     3.249,
+     109.0
+    ],
+    [
+     5.597,
+     157.0
+    ],
+    [
+     8.82,
+     203.0
+    ],
+    [
+     12.61,
+     241.0
+    ],
+    [
+     23.46,
+     304.0
+    ],
+    [
+     38.78,
+     353.0
+    ],
+    [
+     64.13,
+     401.0
+    ],
+    [
+     97.94,
+     439.0
+    ],
+    [
+     127.1,
+     457.0
+    ],
+    [
+     169.4,
+     470.0
+    ],
+    [
+     230.5,
+     475.0
+    ],
+    [
+     318.7,
+     467.0
+    ],
+    [
+     445.7,
+     442.0
+    ],
+    [
+     627.2,
+     399.0
+    ],
+    [
+     781.9,
+     354.0
+    ],
+    [
+     984.2,
+     309.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 40 ohm not read",
+   "src": "sheet",
+   "loc": "p. 12 figure BK1608TS431, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     4.313,
+     46.9
+    ],
+    [
+     6.084,
+     83.5
+    ],
+    [
+     7.928,
+     116.0
+    ],
+    [
+     11.49,
+     167.0
+    ],
+    [
+     15.35,
+     206.0
+    ],
+    [
+     19.8,
+     240.0
+    ],
+    [
+     33.29,
+     308.0
+    ],
+    [
+     51.78,
+     363.0
+    ],
+    [
+     81.99,
+     415.0
+    ],
+    [
+     116.9,
+     448.0
+    ],
+    [
+     192.7,
+     472.0
+    ],
+    [
+     280.2,
+     468.0
+    ],
+    [
+     371.5,
+     441.0
+    ],
+    [
+     440.4,
+     408.0
+    ],
+    [
+     557.0,
+     351.0
+    ],
+    [
+     754.1,
+     276.0
+    ],
+    [
+     997.7,
+     206.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 40 ohm not read",
+   "src": "sheet",
+   "loc": "p. 12 figure BK1608TS431, curve R",
+   "method": "digitized",
+   "uncertainty": "+-10 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     2.662,
+     90.9
+    ],
+    [
+     4.706,
+     128.0
+    ],
+    [
+     7.119,
+     148.0
+    ],
+    [
+     11.09,
+     161.0
+    ],
+    [
+     17.91,
+     167.0
+    ],
+    [
+     29.58,
+     160.0
+    ],
+    [
+     49.33,
+     138.0
+    ],
+    [
+     81.99,
+     97.9
+    ],
+    [
+     112.7,
+     54.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 40 ohm not read",
+   "src": "sheet",
+   "loc": "p. 12 figure BK1608TS431, curve X",
+   "method": "digitized",
+   "uncertainty": "+-10 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The catalogue is of 2009: ask the maker whether the part is still made.",
+  "Generated by partgen_taiyo_bead.py."
+ ]
+}

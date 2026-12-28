@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DA16200MOD",
+ "manufacturer": "Renesas",
+ "class": "module",
+ "status": "board record",
+ "match": "DA16200MOD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/da16200mod-datasheet",
+   "revision": "Rev. 3.9",
+   "retrieved": "2026-12-25",
+   "sha256": "f4f74853d88fa15bca879924c2d767ce6960bbb4102ffda64a6be920eedd1e8e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0375,
+   "max": 0.054,
+   "cond": "active, RX, 1 Mbps DSSS: typ 37.5 mA",
+   "src": "ds",
+   "loc": "p. 12, table 12"
+  },
+  "supply_max_A": {
+   "typ": 0.28,
+   "max": 0.32,
+   "cond": "active, TX, 1 Mbps DSSS at 19 dBm: typ 280 mA",
+   "src": "ds",
+   "loc": "p. 11, table 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving at 1 Mbps 37.5 mA typ, 54 mA max; transmitting 280 mA typ, 320 mA max at 1 Mbps and 19 dBm, 200 mA typ at 54 Mbps; asleep 1.8 uA.",
+   "used": "receiving as nominal, transmission at 19 dBm as the high end."
+  }
+ ]
+}

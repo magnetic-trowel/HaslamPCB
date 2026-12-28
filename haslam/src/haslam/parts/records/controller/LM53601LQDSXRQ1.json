@@ -1,0 +1,376 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM53601LQDSXRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM53601LQDSXRQ1: 3.8-36 V input, 1 A synchronous step-down converter with integrated 220/200 mohm switches, 2.1 MHz fixed frequency that folds back at high input, 5 V fixed output, spread spectrum, 6.5 uA quiescent current, synchronisation, reset output, automotive, WSON-10 (DSX0010).",
+ "family": "LM53600-Q1 and LM53601-Q1",
+ "variants": [
+  {
+   "mpn": "LM53600AQDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM536003QDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM536005QDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM53600MQDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM53600NQDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM53600LQDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM53601AQDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM536013QDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM536015QDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM53601MQDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM53601NQDSXRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM53601LQDSXRQ1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm53601-q1.pdf",
+   "revision": "SNAS660D - JUNE 2015 - REVISED MAY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "92d9fdfbe8a311eecffad0eaa1ec01267607bc09369cbf75468f6a4ac95dd3bb"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 36.0,
+   "cond": "recommended operating conditions, after start-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.2,
+   "typ": 3.6,
+   "max": 3.75,
+   "cond": "minimum input voltage to operate",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 6.5,
+   "cond": "not switching, BIAS at 5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.8,
+   "cond": "EN at 0 V, 25 C; 3 max at 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1890.0,
+   "typ": 2100.0,
+   "max": 2400.0,
+   "cond": "VIN 13.5 V, PWM operation",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 1900.0,
+   "typ": 2100.0,
+   "max": 2300.0,
+   "cond": "VIN from 1 V above the output to 18 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "max": 80.5,
+   "cond": "VIN 18 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 90.0,
+   "max": 125.0,
+   "cond": "500 mA",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 220.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.7,
+   "max": 2.0,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 76.0,
+   "cond": "2.1 MHz; 96 in frequency foldback",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "min": 151.0,
+   "typ": 167.0,
+   "max": 185.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 31.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 21.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VIN 5.8 to 36 V, full load",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 1.83,
+   "max": 2.1,
+   "cond": "duty cycle near 0",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.43,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "valley (low-side switch)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2.1 MHz typ, lower at a high input voltage; an external clock at SYNC/MODE overrides it; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2100 kHz, V_IN 12 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 198 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output of the version, 3.3 or 5 V, FB to the output",
+   "src": "ds",
+   "loc": "p. 3 device comparison",
+   "check": "LM536x5 suffix 5 or L: 5 V, 3 or N: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSX0010)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BOOT",
+   "3": "VCC",
+   "4": "FB",
+   "5": "AGND",
+   "6": "RESET",
+   "7": "EN",
+   "8": "VIN",
+   "9": "SYNC/MODE",
+   "10": "GND",
+   "11": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 43 land pattern DSX0010A, the same in the DSX0010C and DSX0010D drawings; four tabs 0.25 by 0.5 mm at the ends of the pad are left out",
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ]
+ }
+}

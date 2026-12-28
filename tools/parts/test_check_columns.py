@@ -59,5 +59,5 @@ class Columns(TestCase):
         self.assertEqual(self.check('quiescent_uA',max=12,method='model'),([],0))
 
     def test_turned_heading_is_no_table(self):
-        self.assertEqual(cc.heading(page(dict(min='MAX',typ='TYP',max='MIN'))),{})
-        self.assertEqual(set(cc.heading(page(dict(min='Min.',typ='Nom',max='(Max)')))),{'min','typ','max'})
+        self.assertEqual(cc.heading(page(dict(min='MAX',typ='TYP',max='MIN'))),[])
+        self.assertEqual([k for k,_ in cc.heading(page(dict(min='Min.',typ='Nom',max='(Max)')))],['min','typ','max'])

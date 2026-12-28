@@ -1,0 +1,202 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L5973AD",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L5973AD: 4 to 36 V input, 2 A non-synchronous (external Schottky) buck, 250 mohm P-channel switch, 500 kHz, synchronizable, voltage-mode control with input feed-forward and external compensation, 100 % duty, 3.3 V reference output, SO-8 with exposed pad.",
+ "family": "L5973",
+ "variants": [
+  {
+   "mpn": "L5973AD",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/06bcbb6b5c37e439c212249834428947.pdf?productCode=C262897",
+   "revision": "Doc ID 9552 Rev 9",
+   "retrieved": "2026-12-25",
+   "sha256": "5657968dab13e3055b4c3f9bcb9298c3b400e8d00906713e33889db39beb8ea7",
+   "note": "copy of the maker's sheet kept by LCSC under C262897"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 with exposed pad (HSOP8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "loc": "p. 19: nominal body, greatest height; exposed pad 3.10 x 2.41; no land pattern. Pins from p. 3",
+  "pins": {
+   "1": "OUT",
+   "2": "SYNC",
+   "3": "INH",
+   "4": "COMP",
+   "5": "FB",
+   "6": "VREF",
+   "7": "GND",
+   "8": "VCC",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 40.0,
+   "cond": "OUT, dc",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 40.0,
+   "cond": "mounted on a board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.3,
+   "max": 3.5,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "max": 100.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 1.22,
+   "typ": 1.235,
+   "max": 1.25,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "max": 2700.0,
+   "cond": "duty 0, VFB 1.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "INH above 2.2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_source_uA": {
+   "min": 200.0,
+   "typ": 300.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_sink_uA": {
+   "min": 1000.0,
+   "typ": 1500.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gain_dB": {
+   "min": 50.0,
+   "typ": 57.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "typ": 2300.0,
+   "cond": "printed in mS",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 40.0,
+   "cond": "OUT, 0.1 us",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "typical, no limits; a clock at SYNC above 500 kHz replaces it (p. 9).",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.235 V*(1 + R1/R2), the 3.3 V board of the sheet, R1 the upper resistor",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 5.6 kohm, R2 3.3 kohm: 3.331 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

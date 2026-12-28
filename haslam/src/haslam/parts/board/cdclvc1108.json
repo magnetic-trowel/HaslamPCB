@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCLVC1108",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCLVC1108(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdclvc1108.pdf",
+   "revision": "SCAS895B, May 2010, revised February 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "7b5ccb44b8bc0016ad2ccc11335aaed807d6dd04dce0078dc0ea0fc196be7820"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0302,
+   "cond": "computed: static 6 mA + 8 outputs x 10 mW / 3.3 V, 120 MHz, 2 pF",
+   "src": "ds",
+   "loc": "p. 13, power considerations",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "cond": "IDD, static device current, VDD = 3.6 V: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0342,
+   "cond": "computed: static max 10 mA + 8 outputs x 10 mW / 3.3 V (p. 13), 120 MHz, 2 pF",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Static 6 mA typ, 10 mA max at 3.3 V (p. 6); each switching output adds 10 mW at 120 MHz into 2 pF by the example of the sheet, which is 3.03 mA. It follows the frequency and the load.",
+   "used": "all 8 outputs at 120 MHz into 2 pF; static as the low end."
+  }
+ ]
+}

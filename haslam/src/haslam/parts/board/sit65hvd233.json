@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT65HVD233",
+ "manufacturer": "SITCORES",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SIT65HVD233(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/086905bb0c935102af39e587c1806dca.pdf?productCode=C496620",
+   "revision": "October 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "1074159207b1b023bc58884c94246b8f473c7cca248bd66d70f922034fc4e7d0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 50 mA typ, 70 mA max; recessive 6 mA; standby 650 uA.",
+   "used": "dominant as nominal and maximum."
+  }
+ ]
+}

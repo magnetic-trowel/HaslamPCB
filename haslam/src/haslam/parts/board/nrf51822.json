@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF51822",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "NRF51822(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e48806dbb7ec773c5dff6ef1e847c368.pdf?productCode=C267287",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "6a8a9e9c0061b8b0d96637968fdd2f4b7d2c2382fedbadf63c1b40d6d760bd29"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "cond": "IRX,1M, receiving, 1 Mbps, without DC/DC: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 50, radio current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.00411,
+   "cond": "ICPU,FLASH, executing from flash memory: typ 4.11 mA",
+   "src": "ds",
+   "loc": "p. 49, CPU specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.016,
+   "cond": "ITX,+4dBm, transmitting at +4 dBm, without DC/DC: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 50, radio current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "CPU running from flash 4.11 mA; radio alone without the DC/DC converter: receiving at 1 Mbps 13 mA, transmitting at 0 dBm 10.5 mA, at +4 dBm 16 mA; with it 9.7, 8 and 11.8 mA; all typical. The mean current of a Bluetooth device is far below, since CPU and radio sleep most of the time.",
+   "used": "receiving without the converter as nominal, transmission at +4 dBm as the high end, the CPU alone as the low end."
+  }
+ ]
+}

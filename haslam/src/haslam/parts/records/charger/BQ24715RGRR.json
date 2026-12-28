@@ -1,0 +1,469 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24715RGRR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24715RGRR: 6-24 V input step-down battery charge controller for two or three lithium cells with narrow voltage DC power path, set over SMBus, 600 kHz, 800 kHz or 1 MHz, external N-channel transistors and a P-channel battery switch, VQFN-20 (RGR0020A).",
+ "family": "bq24715",
+ "variants": [
+  {
+   "mpn": "BQ24715RGRR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24715.pdf",
+   "revision": "SLUSBD1B - MARCH 2013 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "9176ef0b3a3a294c70670ef1fcb16761ede21e3e2b5eccbfee86236b254127fa"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 24.0,
+   "cond": "VCC operating range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.5,
+   "max": 30.0,
+   "cond": "PHASE",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vreg_V": {
+   "min": 4.096,
+   "max": 14.5,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vsys_min_V": {
+   "min": 4.096,
+   "max": 14.5,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "charge_sense_mV": {
+   "min": 0.0,
+   "max": 81.28,
+   "cond": "SRP to SRN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "input_sense_mV": {
+   "min": 0.0,
+   "max": 80.64,
+   "cond": "ACP to ACN",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "sense_gain_V_V": {
+   "typ": 40.0,
+   "cond": "IOUT pin over the input sense voltage",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 13.3,
+   "max": 20.0,
+   "cond": "system on the battery, 12.6 V, low power mode, TJ -20 to 85 C; 50 typ, 70 max without it",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 540.0,
+   "max": 700.0,
+   "cond": "into VCC, ACP, ACN and CMSRC, 20 V, not switching, TJ -20 to 85 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "acok_V": {
+   "min": 2.376,
+   "typ": 2.4,
+   "max": 2.424,
+   "cond": "ACDET rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vin_ovp_V": {
+   "min": 24.0,
+   "typ": 26.0,
+   "max": 28.0,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "regn_V": {
+   "min": 5.5,
+   "typ": 6.0,
+   "max": 6.5,
+   "cond": "VCC above 6.5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 4.0,
+   "max": 5.5,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 0.65,
+   "max": 1.3,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 4.0,
+   "max": 6.2,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 0.9,
+   "max": 1.4,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 49.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "clock_kHz": {
+   "min": 720,
+   "typ": 800,
+   "max": 880,
+   "cond": "default, printed as 800 kHz with 10 % either way",
+   "src": "ds",
+   "loc": "p. 9 PWM oscillator",
+   "method": "computed"
+  },
+  "clock_range_kHz": {
+   "min": 540,
+   "max": 1100,
+   "cond": "600, 800 and 1000 typ, the three register settings, with 10 % tolerance",
+   "src": "ds",
+   "loc": "p. 9 PWM oscillator",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Register: ChargeOption() bits [9:8] = 00: 600 kHz, 01: 800 kHz (default), 10: 1 MHz",
+   "set_by": "register",
+   "src": "ds",
+   "loc": "p. 9 PWM oscillator, p. 23 charge option register",
+   "check": "default: 720 to 880 kHz"
+  },
+  "charge_current": {
+   "expr": "ChargeCurrent() register in 64 mA steps, 128 mA to 8.128 A, with a 10 mohm sense resistor; other resistors scale it by 10 mohm/R_SR",
+   "src": "ds",
+   "loc": "p. 24 charge current register",
+   "check": "register 1000h: 4096 mA at 10 mohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "below the minimum system voltage the current follows the register up to 384 mA with 10 mohm, no ratio"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "the threshold is the minimum system voltage register, see vsys_min_V"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "no termination in the chip: the host stops the charge"
+  },
+  {
+   "key": "recharge_drop_V",
+   "reason": "the host restarts the charge"
+  },
+  {
+   "key": "icharge_max_A",
+   "reason": "follows the transistors and the sense resistor: 81.28 mV over R_SR at most"
+  },
+  {
+   "key": "battery_leakage_uA",
+   "reason": "the sheet gives the battery current only with the system on the battery, see battery_standby_uA"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger with external transistors"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-20 (RGR0020A)",
+  "body_mm": [
+   3.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "ACN",
+   "2": "ACP",
+   "3": "CMSRC",
+   "4": "ACDRV",
+   "5": "ACOK",
+   "6": "ACDET",
+   "7": "IOUT",
+   "8": "SDA",
+   "9": "SCL",
+   "10": "CELL",
+   "11": "BATDRV",
+   "12": "SRN",
+   "13": "SRP",
+   "14": "GND",
+   "15": "LODRV",
+   "16": "REGN",
+   "17": "BTST",
+   "18": "HIDRV",
+   "19": "PHASE",
+   "20": "VCC",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.65,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.65,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.65,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.65,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.65,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -1.0,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    -0.5,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.0,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    0.5,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "10",
+    1.0,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "11",
+    1.65,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.65,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    1.65,
+    -0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "14",
+    1.65,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "15",
+    1.65,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "16",
+    1.0,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0.5,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "18",
+    -0.0,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "19",
+    -0.5,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "20",
+    -1.0,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "21",
+    0,
+    0,
+    2.05,
+    2.05
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 43 RGR0020A land pattern"
+ }
+}

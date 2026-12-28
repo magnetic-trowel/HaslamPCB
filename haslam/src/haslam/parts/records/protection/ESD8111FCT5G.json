@@ -1,0 +1,298 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD8111FCT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD8111FCT5G: one-line 0.2 pF 3.3 V bidirectional snapback ESD protector in a 0201 chip-scale package; stand-off 3.3 V, clamps at 10 V typical at 16 A (100 ns transmission line pulse), 0.2 pF.",
+ "family": "onsemi ESD8101 / ESD8111, bidirectional snapback ESD protection diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd8101-d.pdf",
+   "revision": "ESD8101/D, March 2025, Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "4f6557839902563643f2a6e732cfaa6a779bf2ca671ec10439db2eb422d3b5e9"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-2 0.6 x 0.3 (onsemi CASE 567AV)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.24,
+    0,
+    0.33,
+    0.28
+   ],
+   [
+    2,
+    0.24,
+    0,
+    0.33,
+    0.28
+   ]
+  ],
+  "loc": "case outline 567AV \"Recommended solder footprint\": pads 0.33 x 0.28 mm, 0.81 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "typ": 7.9,
+   "max": 8.6,
+   "cond": "1 mA, before the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 2.1,
+   "cond": "after the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ihold_A": {
+   "typ": 0.017,
+   "cond": "holding current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.46,
+   "cond": "I/O to GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 8.0,
+   "cond": "7.1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.2,
+   "max": 0.4,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 6.5,
+   "cond": "8 A, 100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 10.0,
+   "cond": "100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     2.475
+    ],
+    [
+     1,
+     2.826
+    ],
+    [
+     2,
+     3.484
+    ],
+    [
+     3,
+     4.075
+    ],
+    [
+     4,
+     4.595
+    ],
+    [
+     5,
+     5.081
+    ],
+    [
+     6,
+     5.556
+    ],
+    [
+     8,
+     6.508
+    ],
+    [
+     10,
+     7.444
+    ],
+    [
+     12,
+     8.391
+    ],
+    [
+     14,
+     9.295
+    ],
+    [
+     16,
+     10.23
+    ],
+    [
+     18,
+     11.23
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either polarity, typical, Figure 8",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     -3.479,
+     0.2591
+    ],
+    [
+     -2.968,
+     0.2463
+    ],
+    [
+     -1.773,
+     0.2255
+    ],
+    [
+     -0.8511,
+     0.1964
+    ],
+    [
+     -0.3903,
+     0.194
+    ],
+    [
+     0.2201,
+     0.1967
+    ],
+    [
+     0.5442,
+     0.1938
+    ],
+    [
+     1.004,
+     0.2006
+    ],
+    [
+     1.815,
+     0.2268
+    ],
+    [
+     3.503,
+     0.2596
+    ]
+   ],
+   "cond": "typical, Figure 2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating; the clamping voltage is given at 7.1 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to 2.1 V (holding voltage, 17 mA) once it triggers: a line whose driver can hold more than that current above 2.1 V stays shorted."
+ ]
+}

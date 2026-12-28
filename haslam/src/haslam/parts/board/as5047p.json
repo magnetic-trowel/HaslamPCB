@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS5047P",
+ "manufacturer": "ams OSRAM",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS5047P",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/776f6a6e308f70089cb2114042c7e177.pdf?productCode=C962063",
+   "revision": "v2-00, 2021-Jul-22",
+   "retrieved": "2026-12-24",
+   "sha256": "c90169cd83d2e06b95b17f2cc30b6fbce685f1c77a57624a180f65c64d91c97e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.015,
+   "cond": "IDD supply current: max 15 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed. The AS5047D has a sheet of its own, not read.",
+   "used": "that maximum."
+  }
+ ]
+}

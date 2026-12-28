@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD8011MUT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD8011MUT5G: one-line 0.1 pF 5.5 V bidirectional snapback ESD protector in 0201; stand-off 5.5 V, clamps at 17.2 V typical at 16 A (100 ns transmission line pulse), 0.1 pF.",
+ "family": "onsemi ESD8011, bidirectional snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd8011-d.pdf",
+   "revision": "ESD8011/D, June 2025, Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "7f829695599b042d826f4377c443d9a46094d0650cfb00f760b95a9f0fbdb032"
+  }
+ ],
+ "package": {
+  "name": "X3DFN-2 (onsemi CASE 152AF)",
+  "body_mm": [
+   0.62,
+   0.32,
+   0.33
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.215,
+    0,
+    0.31,
+    0.3
+   ],
+   [
+    2,
+    0.215,
+    0,
+    0.31,
+    0.3
+   ]
+  ],
+  "loc": "case outline 152AF \"Recommended mounting footprint\": pads 0.31 x 0.30 mm, 0.74 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.5,
+   "typ": 7.3,
+   "cond": "1 mA, before the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 2.05,
+   "cond": "after the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ihold_A": {
+   "typ": 0.017,
+   "cond": "holding current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.0,
+   "cond": "either polarity, TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.6,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 34.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 10.1,
+   "cond": "8 A, 100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 17.2,
+   "cond": "100 ns transmission line pulse, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     2.873
+    ],
+    [
+     1,
+     3.47
+    ],
+    [
+     2,
+     4.532
+    ],
+    [
+     3,
+     5.471
+    ],
+    [
+     4,
+     6.394
+    ],
+    [
+     5,
+     7.282
+    ],
+    [
+     6,
+     8.103
+    ],
+    [
+     8,
+     9.835
+    ],
+    [
+     10,
+     11.61
+    ],
+    [
+     12,
+     13.41
+    ],
+    [
+     14,
+     15.27
+    ],
+    [
+     16,
+     17.18
+    ],
+    [
+     18,
+     19.15
+    ],
+    [
+     20,
+     21.26
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either polarity, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to 2.05 V (holding voltage, 17 mA) once it triggers: a line whose driver can hold more than that current above 2.05 V stays shorted."
+ ]
+}

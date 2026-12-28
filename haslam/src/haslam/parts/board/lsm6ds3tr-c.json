@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM6DS3TR-C",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM6DS3TR-?C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/176463bae17f4a667a4792d02c6297f0.pdf",
+   "revision": "LSM6DS3TR-C DocID030071 Rev 3 (LCSC-hosted copy of the STMicroelectronics document)",
+   "retrieved": "2026-12-24",
+   "sha256": "352f35643f90772781540cf625ee574eb41d8249707440ac200632294b3b773c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "Vdd 1.71 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 24, Table 4 Electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00045,
+   "cond": "IddNM gyroscope and accelerometer current consumption in normal mode, ODR = 208 Hz, Vdd = 1.8 V, 25 C: typ 0.45 mA",
+   "src": "ds",
+   "loc": "p. 24, Table 4 Electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00029,
+   "cond": "IddLP gyroscope and accelerometer current consumption in low-power mode, ODR = 52 Hz: typ 0.29 mA",
+   "src": "ds",
+   "loc": "p. 24, Table 4 Electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0009,
+   "cond": "IddHP gyroscope and accelerometer current consumption in high-performance mode, ODR = 1.6 kHz: typ 0.90 mA; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 24, Table 4 Electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Table 4 gives typical values only (not guaranteed): gyroscope and accelerometer 0.90 mA (high performance, 1.6 kHz), 0.45 mA (normal, 208 Hz), 0.29 mA (low power, 52 Hz); accelerometer alone 150 to 160 uA (high performance), 85 uA (normal, 208 Hz), 9 uA (low power, 12.5 Hz); power-down 3 uA.",
+   "used": "low-power mode as the low end, normal mode as the nominal value and high-performance mode as the high end."
+  }
+ ]
+}

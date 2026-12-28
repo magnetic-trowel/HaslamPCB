@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT24C512C",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT24C512C(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/973b932604944454a1e12883ae040947.pdf?productCode=C54668",
+   "revision": "Atmel-8720C, 7/12",
+   "retrieved": "2026-12-25",
+   "sha256": "9a744ba063c1f9eee4f4a2f4cc1db77dee4225a88c0d8b8caaa39cfb4828e313"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICC1, VCC = 5.0 V, read at 400 kHz: max 2.0 mA",
+   "src": "ds",
+   "loc": "p. 4, table 5-2"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC2, VCC = 5.0 V, write at 400 kHz: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 4, table 5-2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading 2 mA, writing 3 mA at 400 kHz; idle 6 uA at 5.5 V.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

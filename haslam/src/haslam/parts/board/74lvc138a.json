@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LVC138A",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74LVC138A?(?!\\d|\\w\\w?\\w?[RT])",
+ "summary": "74LVC138A: 3-to-8 decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f0aa6dba8258d4e9fd15564819a9c59c.pdf?productCode=C6061",
+   "revision": "Rev. 10 - 12 February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "5be08e238780f5006960636eb03aacb2c0a18e0f3cd2939066ccf0f8f1ff8740",
+   "note": "copy of the maker's sheet kept by LCSC under C6061"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "ICC, static, VCC = 3.6 V, VI = VCC or GND, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VCC = 0 V to 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "output_high_V": {
+   "min": 2.2,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "typ": 2.7,
+   "max": 5.8,
+   "cond": "tpd, An to Yn, VCC = 3.3 V, CL = 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

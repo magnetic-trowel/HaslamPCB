@@ -1,0 +1,175 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CEP125NP-5R6MC-H",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "5.6 µH ±20 % magnetically shielded power inductor (Sumida CEP125), 12.5 × 12.5 × 5.6 mm (height max), DCR 9.5/11.4 mΩ typ/max, Isat at 25 % drop 8.8 A, Irms at 40 °C rise 8.2 A; table values only.",
+ "family": "Sumida CEP125, magnetically shielded power inductor (CEP125 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CEP125.pdf",
+   "revision": "Sumida CEP125 type data sheet, revision date 10-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "9248695fc0209d0641ea1536170895e6a9801e67ab5ef3a5df86d40515c48cf6"
+  }
+ ],
+ "package": {
+  "name": "125 (12.5 x 12.5 mm, CEP125)",
+  "body_mm": [
+   12.5,
+   12.5,
+   5.6
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: body 12.5 × 12.5 mm nominal, height 5.6 mm max (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 5.6,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 11.4,
+   "typ": 9.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 8.8,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 25 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 8.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_100C_A": {
+   "typ": 7.7,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Saturation current at 100 °C (note 2)",
+   "cond": "DC current at which the inductance falls to 75 % of its nominal value, at 100 °C; column not marked typ or max"
+  },
+  "isat_25pct_A": {
+   "typ": 8.8,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 25 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 8.2,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 25,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 2.7,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     8.8,
+     0.25
+    ]
+   ],
+   "cond": "drop relative to the nominal inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CEP125NP-5R6MC-H, Saturation current (note 2)",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet prints the L against current panel of this part as a picture; it was not read. Known: the 25 % drop point of the table."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet prints the temperature rise panel of this part as a picture; it was not read."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern has three pads (pin 3 is a dummy) that the sheet draws without a full set of positions."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

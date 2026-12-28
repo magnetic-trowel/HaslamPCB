@@ -1,0 +1,113 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCU15XH103F6SRC",
+ "manufacturer": "Murata",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "NCU15XH103F6SRC: NTC thermistor for sensing, chip, 10 kohm, B 3380 K, 0402.",
+ "family": "Murata NCU15, chip NTC thermistor for cars",
+ "variants": [
+  {
+   "mpn": "NCU15XH103F6SRC",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bd2ef1b47c2f9eb24b6623b14120de0f.pdf?productCode=C333993",
+   "revision": "2018/12/04",
+   "retrieved": "2026-12-25",
+   "sha256": "6ca0e3cc4efffbdf8802d860d5cc5504a6aa7f34f01ffa097a5a4acb46f1b515",
+   "note": "copy of the maker's sheet kept by LCSC under C333993"
+  }
+ ],
+ "package": {
+  "name": "0402",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimensions, 1.0 x 0.5 mm, no height"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 10000.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "b25_50_K": {
+   "typ": 3380.0,
+   "cond": "25 to 50 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "b25_85_K": {
+   "typ": 3434.0,
+   "cond": "25 to 85 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "b25_50_K",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_constant_s",
+   "reason": "The sheet gives no time constant."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet gives no power."
+  },
+  {
+   "key": "resistance_vs_temperature",
+   "reason": "The sheet has the curve as a picture only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The product page gives no drawing with numbers."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

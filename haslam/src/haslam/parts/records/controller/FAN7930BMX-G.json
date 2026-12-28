@@ -1,0 +1,369 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN7930BMX-G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN7930BMX-G: power factor controller for a critical-conduction boost with an external MOSFET, voltage mode with fixed on time, input voltage absent detection by the zero-current pin, second over-voltage input, soft start, highest frequency 300 kHz, SOIC-8 (case 751EB).",
+ "family": "FAN7930B",
+ "variants": [
+  {
+   "mpn": "FAN7930BMX-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan7930b-d.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "76e9d3bdc86edb82231329b8c5f88b61fa4240e17e60015a517a4845d3ba488d"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (case 751EB)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.8,
+    -1.905,
+    1.75,
+    0.65
+   ],
+   [
+    2,
+    -2.8,
+    -0.635,
+    1.75,
+    0.65
+   ],
+   [
+    3,
+    -2.8,
+    0.635,
+    1.75,
+    0.65
+   ],
+   [
+    4,
+    -2.8,
+    1.905,
+    1.75,
+    0.65
+   ],
+   [
+    5,
+    2.8,
+    1.905,
+    1.75,
+    0.65
+   ],
+   [
+    6,
+    2.8,
+    0.635,
+    1.75,
+    0.65
+   ],
+   [
+    7,
+    2.8,
+    -0.635,
+    1.75,
+    0.65
+   ],
+   [
+    8,
+    2.8,
+    -1.905,
+    1.75,
+    0.65
+   ]
+  ],
+  "pins": {
+   "1": "INV",
+   "2": "OVP",
+   "3": "COMP",
+   "4": "CS",
+   "5": "ZCD",
+   "6": "GND",
+   "7": "OUT",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 21 land pattern, case 751EB, numbers in the drawing, pins p. 3"
+ },
+ "params": {
+  "vin_V": {
+   "min": 13.0,
+   "max": 20.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.465,
+   "typ": 2.5,
+   "max": 2.535,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "printed in the column of the lowest value",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 20.0,
+   "typ": 22.0,
+   "max": 24.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_abs_max_A": {
+   "min": -0.8,
+   "max": 0.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.5,
+   "max": 9.5,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 3.0,
+   "typ": 3.5,
+   "max": 4.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 120.0,
+   "max": 190.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.5,
+   "max": 4.0,
+   "cond": "50 kHz, 1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "min": 90.0,
+   "typ": 160.0,
+   "max": 230.0,
+   "cond": "VINV 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 90.0,
+   "typ": 115.0,
+   "max": 140.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 35.5,
+   "typ": 41.5,
+   "max": 47.5,
+   "cond": "VZCD 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 700.0,
+   "typ": 800.0,
+   "max": 900.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 350.0,
+   "max": 500.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "zcd_threshold_V": {
+   "min": 1.35,
+   "typ": 1.5,
+   "max": 1.65,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 11.5,
+   "typ": 13.0,
+   "max": 14.5,
+   "cond": "highest, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 50.0,
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 250.0,
+   "typ": 300.0,
+   "max": 350.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 3.0,
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.62,
+   "typ": 2.675,
+   "max": 2.73,
+   "cond": "INV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp2_V": {
+   "min": 2.74,
+   "typ": 2.845,
+   "max": 2.96,
+   "cond": "OVP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 125.0,
+   "typ": 140.0,
+   "max": 155.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 60.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "The highest frequency is 300 kHz.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 4 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1550 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.8 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.6 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Clamped inside, up to 20 mA (vcc_zener_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.8 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range of -40 to 125 C and the absolute maximum are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

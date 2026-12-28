@@ -1,0 +1,178 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM84205EAB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM84205EAB: 7-28 V input, 1.5 A step-down module with integrated inductor and capacitors on a three-pin through-hole board in the TO-220 footprint, 5 V fixed output, 400 kHz, pulse skipping at light load, TO-220 footprint, 3 pins (EAB0003A).",
+ "family": "TPSM842xx",
+ "variants": [
+  {
+   "mpn": "TPSM84203EAB",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM84205EAB",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPSM84212EAB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm84205.pdf",
+   "revision": "SLUSCV7A - JULY 2017 - REVISED AUGUST 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "f9eba62c11309dc7a21cd3a4271012b03003e65b13c6f381af64190a183d98a7"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "input",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 56.0,
+   "cond": "test board of the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 1.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.1,
+   "max": 4.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 3.1,
+   "cond": "output overcurrent threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "output overcurrent"
+  },
+  "soft_start_ms": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 290.0,
+   "typ": 400.0,
+   "max": 510.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_V": {
+   "min": 7.0,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "output_V": {
+   "typ": 5.0,
+   "cond": "3 % set-point tolerance at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 400 kHz",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "400 kHz, V_IN 12 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 1042 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output, 5 V",
+   "src": "ds",
+   "loc": "p. 5 output voltage",
+   "check": "5 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives no supply current"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole: three 0.635 mm square pins 2.54 mm apart, plated holes of at least 1.01 mm, 1.71 mm lands; the record holds surface lands only"
+  }
+ ],
+ "package": {
+  "name": "TO-220 footprint, 3 pins (EAB0003A)",
+  "body_mm": [
+   11.1,
+   10,
+   7.8
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

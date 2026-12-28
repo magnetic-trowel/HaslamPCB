@@ -1,0 +1,237 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NA6223-ALD",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer for PoE, 10 W (TPS23753A), with bias and gate windings, ferrite (NA6223), turns 1:0.167:0.361:0.167, 180 µH, 1.1 A Isat, 1500 V between windings.",
+ "family": "Coilcraft NA6223, ferrite core, flyback transformer for PoE, 10 W (TPS23753A), with bias and gate windings",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/d9dd9517-0191-43db-b3c9-3d6a463f8f56/na6223.pdf",
+   "revision": "Document 1139 Revised 12/02/20",
+   "retrieved": "2026-12-25",
+   "sha256": "16dd0dfd8f1c068381a8fc53f1907845298e64fa68bd40c9178848e26d406abf"
+  }
+ ],
+ "package": {
+  "name": "SMT-10 (13.46 x 13.00 mm, NA6223)",
+  "body_mm": [
+   13.46,
+   13.0,
+   12.7
+  ],
+  "lands_mm": [
+   [
+    "5",
+    -8.51,
+    -5.0,
+    2.03,
+    1.27
+   ],
+   [
+    "4",
+    -8.51,
+    -2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "3",
+    -8.51,
+    0.0,
+    2.03,
+    1.27
+   ],
+   [
+    "2",
+    -8.51,
+    2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "1",
+    -8.51,
+    5.0,
+    2.03,
+    1.27
+   ],
+   [
+    "6",
+    8.51,
+    -5.0,
+    2.03,
+    1.27
+   ],
+   [
+    "7",
+    8.51,
+    -2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "8",
+    8.51,
+    0.0,
+    2.03,
+    1.27
+   ],
+   [
+    "9",
+    8.51,
+    2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "10",
+    8.51,
+    5.0,
+    2.03,
+    1.27
+   ]
+  ],
+  "pins": {
+   "1": "primary end",
+   "2": "primary start (dot)",
+   "3": "bias start (dot)",
+   "4": "bias end",
+   "5": "primary tap, joins the windings W1B and W1A; the sheet does not say how the turns divide",
+   "6": "sync end",
+   "7": "secondary end, sync start (dot)",
+   "8": "not connected in the schematic",
+   "9": "not connected in the schematic",
+   "10": "secondary start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 13.46 mm max x 13.00 mm, 17.75 mm max over the leads, height 12.70 mm max; land pattern: pads 2.03 x 1.27 mm, 14.99 mm between the columns, pitch 2.50 mm, pin 1 at bottom left; pins as in the view from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "2",
+    "1",
+    1.0
+   ],
+   [
+    "secondary",
+    "10",
+    "7",
+    0.167
+   ],
+   [
+    "bias",
+    "3",
+    "4",
+    0.361
+   ],
+   [
+    "sync",
+    "7",
+    "6",
+    0.167
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 2 to 1 (two windings joined at 5), secondary 10 to 7, bias 3 to 4, synchronous-rectifier winding 7 to 6, dots at 2, 5, 10, 3 and 7",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 180.0,
+   "cond": "primary, 1 kHz, 0.5 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "leakage_inductance_uH": {
+   "max": 1.2,
+   "cond": "pins 1 to 2, all other windings shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vrms, primary and bias to secondary and sync; no time is given",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "ambient temperature; no limit of the part itself is given",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "magnetizing_inductance_at_isat_uH": {
+   "min": 162.0,
+   "cond": "primary, at the peak current Ipk (isat_A)",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "dcr_primary_mohm": {
+   "max": 330.0,
+   "cond": "pins 1 to 2, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "dcr_secondary_mohm": {
+   "max": 13.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "dcr_bias_mohm": {
+   "max": 230.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "dcr_sync_mohm": {
+   "max": 190.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "isat_A": {
+   "min": 1.1,
+   "cond": "peak current of the primary at the least input voltage; the inductance there is at least 90 % of the value without current",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "primary, 1 kHz, 0.5 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row NA6223-AL"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

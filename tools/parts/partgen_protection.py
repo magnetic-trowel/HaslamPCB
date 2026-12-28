@@ -25,6 +25,7 @@ import numpy as np
 
 import figcurves
 import figvec
+import modelcheck
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from haslam.parts import spicediode
@@ -88,12 +89,12 @@ P = dict(
     'example board layout DBV0005A: pads 1.1 x 0.6 mm, pitch 0.95, rows 2.6 mm apart; body nominal, height maximum'),
  DMX=package('X2SON-3 (DMX0003A)',[1.0,.6,.4],[[1,-.15,0,.2,.2],[2,.15,.34,.2,.2],[3,.15,-.34,.2,.2]],'example board layout DMX0003A: pads 0.2 x 0.2 mm, pins 2 and 3 0.68 mm apart, 0.3 mm from the column of pin 1; body nominal, height maximum'),
  DMY=package('X2SON-3 (DMY0003A)',[1.3,.6,.4],[[1,-.125,0,.2,.2],[2,.125,.5,.2,.2],[3,.125,-.5,.2,.2]],'example board layout DMY0003A: pads 0.2 x 0.2 mm, pins 2 and 3 1 mm apart, 0.25 mm from the column of pin 1; body nominal, height maximum'),
- DXA=package('DFN1110-3 (DXA0003A)',[1.0,1.1,.55],[[1,-.45,-.325,.5,.25],[2,-.45,.325,.5,.25],[3,.2,0,.4,.9],[3,.55,0,.3,.25]],
+ DXA=package('DFN1110-3 (DXA0003A)',[1.1,1.0,.55],[[1,-.45,-.325,.5,.25],[2,-.45,.325,.5,.25],[3,.2,0,.4,.9],[3,.55,0,.3,.25]],
     'example board layout DXA0003A: pads 1 and 2 0.5 x 0.25 mm, 0.65 mm apart; pad 3 0.4 x 0.9 mm with a 0.3 x 0.25 mm tab, here two rectangles; body nominal, height maximum'),
  DRV=package('WSON-6 (DRV0006A)',[2.0,2.0,.8],SIX(1.95,.65,.45,.3)+[[7,0,0,1.,1.6]],'example board layout DRV0006A: pads 0.45 x 0.3 mm, pitch 0.65, rows 1.95 mm apart, thermal pad 1 x 1.6 mm (7); body nominal, height maximum'),
  DRB=package('VSON-8 (DRB0008A)',[3.0,3.0,1.0],grid(range(1,9),2.8,.65,.6,.31)+[[9,0,0,1.5,1.75]],
     'example board layout DRB0008A: pads 0.6 x 0.31 mm, pitch 0.65, rows 2.8 mm apart, thermal pad 1.5 x 1.75 mm (9 here, without number in the drawing; its four 0.23 mm wide fingers are left out); body nominal, height maximum'),
- YZF=package('DSBGA-4 (YZF0004)',[1.062,1.116,.625],[['A1',-.25,-.25,.245,.245],['A2',.25,-.25,.245,.245],['B1',-.25,.25,.245,.245],['B2',.25,.25,.245,.245]],
+ YZF=package('DSBGA-4 (YZF0004)',[1.116,1.062,.625],[['A1',-.25,-.25,.245,.245],['A2',.25,-.25,.245,.245],['B1',-.25,.25,.245,.245],['B2',.25,.25,.245,.245]],
     'example board layout YZF0004: round pads of 0.245 mm, pitch 0.5; body E 1.032-1.092, D 1.086-1.146 mm, middles, height maximum'),
  LF23P4=package('SOT-23-3 (Littelfuse)',[2.92,1.3,1.12],SOT23(2.29,1.9,.78,.78),'p. 4 "Recommended pad layout": pads 0.78 x 0.78 mm, 0.95 mm to the centre line, rows 2.29 mm apart; body middles, height maximum'),
  MDD23=package('SOT-23 (MDD)',[2.9,1.4,1.4],SOT23(2.,1.9,.9,.8),'p. 4 "Suggested Pad Layout": pads 0.9 x 0.8 mm, 0.95 mm to the centre line, rows 2.0 mm apart; body middles, height maximum'),
@@ -170,27 +171,39 @@ def both(a='1',b='2',na='I/O (either way round)',nb='I/O (either way round)'):
     return dict(pins={a:na,b:nb},elements=[['bidirectional',a,b]],lines=[a],reference=b)
 
 
-def lines(io,ground,kind='avalanche',count=None,names=None,extra=()):
+def _named(pins,names,count,nc):
+    """The pins in order. A pin is called not connected only where the caller read that in the sheet (`nc`).
+    `names` may also name pins which are neither lines nor supplies."""
+    pins,nc = pins|(names or {}),nc.split()
+    if (twice := set(nc)&set(pins)):
+        raise ValueError(f'pins {sorted(twice)} are both named and stated as not connected')
+    pins = pins|{k:NC for k in nc}
+    if (open_ := [str(k) for k in range(1,(count or len(pins))+1) if str(k) not in pins]) or len(pins) != (count or len(pins)):
+        raise ValueError(f'pins {open_} of {count} have no name ({len(pins)} named): state each from the sheet, as nc= if it says not connected')
+    return dict(sorted(pins.items(),key=lambda q:int(q[0])))
+
+
+def lines(io,ground,kind='avalanche',count=None,names=None,nc=''):
     """Each line clamps to the ground pins. Pins of one name are joined by the board."""
     io,ground = io.split(),ground.split()
     pins = {k:(names or {}).get(k,f'I/O {n}') for n,k in enumerate(io,1)}|{k:'GND' for k in ground}
-    pins |= {str(k):NC for k in range(1,(count or len(pins))+1) if str(k) not in pins}
-    return dict(pins=dict(sorted(pins.items(),key=lambda q:int(q[0]))),elements=[[kind,k,ground[0]] for k in io],lines=io,reference=ground[0])
+    return dict(pins=_named(pins,names,count,nc),elements=[[kind,k,ground[0]] for k in io],lines=io,reference=ground[0])
 
 
-def rails(io,ground,supply,count=None,names=None,rail='VCC'):
-    """Steering diodes from ground to each line and from each line to the supply pin, one clamp across the supply."""
-    io = io.split()
+def rails(io,ground,supply,count=None,names=None,rail='VCC',nc=''):
+    """Steering diodes from ground to each line and from each line to the supply pin, one clamp across the supply.
+    Several ground or supply pins carry one name and are joined by the board."""
+    io,grounds,supplies = io.split(),ground.split(),supply.split()
+    ground,supply = grounds[0],supplies[0]
     seen,elements = set(),[]
-    pins = {k:(names or {}).get(k,f'I/O {n}') for n,k in enumerate(io,1)}|{ground:'GND',supply:rail}
+    pins = {k:(names or {}).get(k,f'I/O {n}') for n,k in enumerate(io,1)}|{k:'GND' for k in grounds}|{k:rail for k in supplies}
     for k in io:
         if pins[k] in seen:             # the second pin of a line is joined to the first inside
             continue
         seen.add(pins[k])
         elements += [['steering',ground,k],['steering',k,supply]]
-    pins |= {str(k):NC for k in range(1,(count or len(pins))+1) if str(k) not in pins}
     first = [k for i,k in enumerate(io) if pins[k] not in [pins[j] for j in io[:i]]]
-    return dict(pins=dict(sorted(pins.items(),key=lambda q:int(q[0]))),elements=elements+[['avalanche',supply,ground]],lines=first,reference=ground,supply=supply)
+    return dict(pins=_named(pins,names,count,nc),elements=elements+[['avalanche',supply,ground]],lines=first,reference=ground,supply=supply)
 
 
 PARTS = {}
@@ -314,10 +327,10 @@ ppk_W|6|//{ppk}|1|8/20 us'''
 _no = dict(cj_vs_vr='The sheet has no figure of capacitance against voltage; the table gives one bias.',tj_max_C='Only the ambient temperature range is given (-40 to 125 C).')
 _e05 = sheet('TI','tpd4e05u06','SLVSBO7O, December 2012, revised August 2024',rows=E05,clamp=[7,TLP+', I/O to GND, typical','typ',(1,'10'),(5,'14')],negative=[7,TLP+', GND to I/O, typical','typ',(1,'3'),(5,'7')],
     tlp=(9,3,TLP+', I/O to GND, typical'),tln=(9,4,TLP+', GND to I/O, typical'),gaps=_no)
-_e05('TPD4E05U06DQAR',package='DQA',net=lines('1 2 4 5','3 8',count=10),what='four-line 0.5 pF ESD protector',col=dict(neg='0.8',ja='327',c='0.5',esd='12000',ipp='2.5',ppk='40'))
+_e05('TPD4E05U06DQAR',package='DQA',net=lines('1 2 4 5','3 8',count=10,nc='6 7 9 10'),what='four-line 0.5 pF ESD protector',col=dict(neg='0.8',ja='327',c='0.5',esd='12000',ipp='2.5',ppk='40'))
 _e05('TPD1E05U06DPYR',package='DPY',net=one(k='I/O',a='GND'),what='one-line 0.42 pF ESD protector in 0402',col=dict(neg='0.8',ja='697.3',c='0.42',esd='12000',ipp='2.5',ppk='40'))
 _e05('TPD1E05U06DYAR',package='DYA',net=one(k='I/O',a='GND'),what='one-line 0.42 pF ESD protector in SOD-523',col=dict(neg='0.7',ja='772.1',c='0.42',esd='12000',ipp='2.5',ppk='40'))
-_e05('TPD6E05U06RVZR',package='RVZ',net=lines('14 13 12 11 9 8','5 10',count=14),what='six-line 0.47 pF ESD protector',col=dict(neg='0.8',ja='197.9',c='0.47',esd='12000',ipp='2.5',ppk='40'))
+_e05('TPD6E05U06RVZR',package='RVZ',net=lines('14 13 12 11 9 8','5 10',count=14,nc='1 2 3 4 6 7'),what='six-line 0.47 pF ESD protector',col=dict(neg='0.8',ja='197.9',c='0.47',esd='12000',ipp='2.5',ppk='40'))
 sheet('TI','tpd4e02b04','SLVSD85B, November 2015, revised July 2016',what='four-line 0.25 pF bidirectional ESD protector for 10 Gb/s lines',rows='''vrwm_V|5|//3.6|1|either polarity, leakage below 10 nA
 vbr_V|5|5.5/6.4/7.5|1|1 mA, before the snapback, either polarity
 vbr_at_mA|5|/1/|1|
@@ -330,7 +343,7 @@ theta_ja_K_W|4|/348.7/|1|
 ipp_A|4|//2|1|8/20 us
 ppk_W|4|//17|1|8/20 us
 esd_contact_kV|4|12000//|1e-3|IEC 61000-4-2 contact discharge''',clamp=[5,TLP+', I/O to GND, typical','typ',(1,'6.6'),(5,'8.8')],tlp=(6,0,TLP+', I/O to GND, typical'),
-    cj=(6,5,0,'I/O to GND, typical'),gaps=dict(tj_max_C=_no['tj_max_C']),notes=['The line snaps back from VBR to about VHOLD once it triggers: do not put it on a line held above 5.8 V.'])('TPD4E02B04DQAR',package='DQA',net=lines('1 2 4 5','3 8','bidirectional',count=10))
+    cj=(6,5,0,'I/O to GND, typical'),gaps=dict(tj_max_C=_no['tj_max_C']),notes=['The line snaps back from VBR to about VHOLD once it triggers: do not put it on a line held above 5.8 V.'])('TPD4E02B04DQAR',package='DQA',net=lines('1 2 4 5','3 8','bidirectional',count=10,nc='6 7 9 10'))
 _b04 = sheet('TI','tpd1e0b04','SLVSDG9C, March 2016, revised June 2025',rows='''vrwm_V|5|//3.6|1|either polarity, leakage below 10 nA
 vbr_V|5|/6.7/|1|the highest voltage before the snapback, either polarity
 vhold_V|5|5/5.7/6.5|1|1 mA, after the snapback
@@ -361,7 +374,7 @@ theta_ja_K_W|4|/{ja}/|1|
 ipp_A|4|//5|1|8/20 us
 ppk_W|4|//45|1|8/20 us
 esd_contact_kV|4|8000//|1e-3|IEC 61000-4-2 contact discharge''',clamp=[5,'pulse shape not stated, maximum','max',(1,'8')],gaps=dict(tj_max_C='Only the ambient temperature range is given (-40 to 85 C).'))
-_u30('TPD4EUSB30DQAR',package='DQA',net=lines('1 2 4 5','3 8',count=10),what='four-line 0.8 pF USB 3.0 ESD protector',cj=(6,1,0,'I/O to GND, DQA package, typical',1e12),col=dict(vrm='5.5',vbr='7',c='0.8',ja='162.2'))
+_u30('TPD4EUSB30DQAR',package='DQA',net=lines('1 2 4 5','3 8',count=10,nc='6 7 9 10'),what='four-line 0.8 pF USB 3.0 ESD protector',cj=(6,1,0,'I/O to GND, DQA package, typical',1e12),col=dict(vrm='5.5',vbr='7',c='0.8',ja='162.2'))
 _u30('TPD2EUSB30DRTR',package='DRT',net=lines('1 2','3'),what='two-line 0.7 pF USB 3.0 ESD protector',cj=(6,1,1,'I/O to GND, DRT package, typical',1e12),tlp=(6,4,TLP+', I/O to GND, typical',((1,7.2),(2,7.52),(5,8.79),(8,9.97),(10,10.97))),col=dict(vrm='5.5',vbr='7',c='0.7',ja='610.2'))
 _u30('TPD2EUSB30ADRTR',package='DRT',net=lines('1 2','3'),what='two-line 0.7 pF USB 3.0 ESD protector for 3.6 V lines',cj=(6,1,1,'I/O to GND, DRT package, typical',1e12),col=dict(vrm='3.6',vbr='4.5',c='0.7',ja='610.2'))
 _e009 = sheet('TI','tpd2e009','SLVS953B, June 2009, revised August 2015',net=lines('1 2','3'),rows='''vrwm_V|4|//5.5|1|
@@ -396,8 +409,8 @@ ppk_W|3|//{w}|1|8/20 us, 25 C
 esd_contact_kV|1|25//|1|IEC 61000-4-2 contact discharge''',clamp=[4,TLP+', I/O to GND, typical','typ',(1,'9.7'),(5,'12.4')],negative=[4,TLP+', GND to I/O, typical','typ',(1,'1.9'),(5,'4')],
     tlp=(6,0,TLP+', I/O to GND, typical'),tln=(6,1,TLP+', GND to I/O, typical'),cj=(7,0,0,'I/O to GND, typical'),gaps=dict(tj_max_C=_no['tj_max_C']))
 _2u06('TPD2E2U06DCKR',package='DCK3',net=lines('1 2','3'),what='two-line 1.5 pF ESD protector in SC-70',col=dict(r='0.6',rn='0.4',ja='308.3',w='75'))
-_2u06('TPD2E2U06DRLR',package='DRL5',net=lines('3 5','4',count=5),what='two-line 1.5 pF ESD protector in SOT-553',col=dict(r='0.5',rn='0.25',ja='286.8',w='85'))
-_1u06 = sheet('TI','tpd4e1u06','SLVSBQ9E, December 2012, revised October 2026',net=lines('1 6 4 3','2',count=6),rows='''vrwm_V|5|//5.5|1|10 uA
+_2u06('TPD2E2U06DRLR',package='DRL5',net=lines('3 5','4',count=5,nc='1 2'),what='two-line 1.5 pF ESD protector in SOT-553',col=dict(r='0.5',rn='0.25',ja='286.8',w='85'))
+_1u06 = sheet('TI','tpd4e1u06','SLVSBQ9E, December 2012, revised October 2026',net=lines('1 6 4 3','2',count=6,nc='5'),rows='''vrwm_V|5|//5.5|1|10 uA
 vbr_V|5|6.5//8.5|1|1 mA
 vbr_at_mA|5|/1/|1|
 ir_uA|5|/1/10|1e-3|2.5 V
@@ -443,7 +456,7 @@ _d001 = dict(rdyn_ohm='Not in the table.')
 E001_CJ = ((0.,1.66),(1.,1.53),(2.,1.49),(2.5,1.49),(3.,1.5),(4.,1.56),(5.,1.73))      # the same curve in all three sheets
 E001_AXIS = '; the voltage axis is unequal: 0, 1, 2, 2.5, 3, 4 and 5 V are printed at equal distances, and the points are the vertices of the line at these labels'
 sheet('TI','tpd2e001','SLLS684I, July 2006, revised March 2016',what='two-line 1.5 pF ESD protector with supply clamp',cj=(5,0,E001_CJ,'I/O to GND, VCC 5 V, typical, Figure 1'+E001_AXIS,1.,VERTICES),rows=E001,tlp=(5,1,TLP+', I/O to GND, DRS package, VCC open, typical'),tln=(5,2,TLP+', GND to I/O, DRS package, typical'),
-    gaps=_d001|dict(ipp_A='No surge current rating.',ppk_W='No pulse power rating.'),notes=[_why])('TPD2E001DRLR',package='DRL5',net=rails('3 5','4','1',count=5),col=dict(vcc='5',t=4,ja='257.6'))
+    gaps=_d001|dict(ipp_A='No surge current rating.',ppk_W='No pulse power rating.'),notes=[_why])('TPD2E001DRLR',package='DRL5',net=rails('3 5','4','1',count=5,nc='2'),col=dict(vcc='5',t=4,ja='257.6'))
 sheet('TI','tpd3e001','SLLS683F, July 2006, revised October 2015',what='three-line 1.5 pF ESD protector with supply clamp',cj=(5,0,E001_CJ,'I/O to GND, VCC 5 V, typical, Figure 1'+E001_AXIS,1.,VERTICES),rows=E001+'''
 rdyn_ohm|5|/1.2/|1|1 A, I/O to GND
 ipp_A|4|//5.5|1|8/20 us; the sheet prints the symbol of power beside it
@@ -550,11 +563,11 @@ _204 = _3+'''rdyn_ohm|5|/{r}/|1|either polarity, 100 ns TLP
 cj_pF|5|/{c}/{cm}|1|I/O to GND, 0 V, 1 MHz
 cj_line_line_pF|5|/{cl}|1|I/O to I/O, 0 V, 1 MHz
 '''+_sh
-sheet('TI','esd204','SLVSEE2A, February 2018, revised April 2018',net=lines('1 2 4 5','3 8','bidirectional',count=10),rows=_204+'''
+sheet('TI','esd204','SLVSEE2A, February 2018, revised April 2018',net=lines('1 2 4 5','3 8','bidirectional',count=10,nc='6 7 9 10'),rows=_204+'''
 vclamp_8_20us_V|5|/8.5/|1|5.5 A, 8/20 us, either polarity''',clamp=[5,TLP+', I/O to GND, typical','typ',(5,'8.2'),(16,'11.5')],tlp=(6,0,TLP+', I/O to GND, typical'),cj=(6,5,0,'I/O to GND, typical'),
     gaps=_g(ir_uA='The table gives no leakage current; the stand-off voltage is defined at less than 10 nA. Figure 7 draws it against temperature.'),notes=[hold('6.2')],family='TI ESD204, bidirectional snapback ESD protection array')('ESD204DQAR',package='DQA',what='four-line 0.55 pF bidirectional ESD protector for USB 3.x and HDMI 2.0',
     col=dict(vr='either polarity, leakage below 10 nA',lo='5',t='',hi='7.9',e=', either polarity',h='6.2',r='0.3',c='0.55',cm='0.65',cl='0.25/0.35',ipp='5.5',w='50',tp=4,ja='262.1',esd='30'))
-sheet('TI','esd224','SLVSEB4A, February 2018, revised March 2018',net=lines('1 2 4 5','3 8','bidirectional',names={k:f'I/O {n} (connector side)' for n,k in enumerate('1245',1)}|{},count=10),rows=_204+'''
+sheet('TI','esd224','SLVSEB4A, February 2018, revised March 2018',net=lines('1 2 4 5','3 8','bidirectional',names={k:f'I/O {n} (connector side)' for n,k in enumerate('1245',1)}|{},count=10,nc='6 7 9 10'),rows=_204+'''
 ir_uA|5|/0.1/10|1e-3|3.6 V, either polarity
 insertion_loss_dB|5|/0.3/|1|DC, connector side to system side''',clamp=[5,TLP+', connector side pin to GND, typical','typ',(1,'7'),(5,'9'),(16,'14')],tlp=(6,0,TLP+', connector side pin to GND, typical'),cj=(6,5,0,'I/O to GND, 25 C, typical'),gaps=_g(),
     notes=[hold('6.3'),'Each line has two pins with a series resistor between them inside the package (functional block diagram, p. 9): connector side pins 1, 2, 4, 5 with the clamp, system side pins 10, 9, 7, 6. The sheet does not give the resistance; the topology holds the clamps at the connector side pins and leaves the resistors out. For 8 kV contact discharge the sheet gives 8 V at 30 ns on the system side.'],
@@ -575,14 +588,14 @@ _xx = '\ncj_line_line_pF|5|/{cl}|1|I/O to I/O, 0 V, 1 MHz'
 _302a = sheet('TI','esds302','SLVSEG8B, May 2018, revised January 2024',package='DBV5',rows=_302+_xx+'\nvclamp_tlp_16A_V|5|/5.8/|1|16 A, 100 ns transmission line pulse, I/O to GND',clamp=[5,SURGE+', I/O to GND, typical','typ',(1,'5.1'),(12,'6')],
     negative=[5,SURGE+', GND to I/O, typical','typ',(1,'1.2'),(12,'3')],cj=(7,4,0,'I/O to GND, 25 C, typical'),gaps=_g(rdyn_ohm='Not in the table; the slope of vclamp_vs_ipp gives it.'),notes=[hold('5')],family='TI ESDS302 / ESDS304, snapback surge and ESD protection array')
 _k = dict(vr='leakage below 500 nA',lo='4.5',t='',hi='7.5',e='',h='5',i='3',c='2.3',cm='2.8',cl='1.25/1.5',ipp='12',w='85',tp=4,esd='30')
-_302a('ESDS302DBVR',net=lines('4 5','2',count=5),what='two-line 2.3 pF surge and ESD protector in SOT-23-5',col=dict(_k,ja='176.2'))
+_302a('ESDS302DBVR',net=lines('4 5','2',count=5,nc='1 3'),what='two-line 2.3 pF surge and ESD protector in SOT-23-5',col=dict(_k,ja='176.2'))
 _302a('ESDS304DBVR',net=lines('1 3 4 5','2'),what='four-line 2.3 pF surge and ESD protector in SOT-23-5',col=dict(_k,ja='133.5'))
 _312a = sheet('TI','esds312','SLVSEG9C, May 2018, revised February 2024',gaps=_g(rdyn_ohm='Not in the table; the slope of vclamp_vs_ipp gives it.'),notes=[hold('5')],cj=(7,4,0,'I/O to GND, 25 C, typical'),family='TI ESDS311 / ESDS312 / ESDS314, snapback surge and ESD protection device')
 _k |= dict(i='5',c='4.5',cm='5.5',cl='2.25/2.75',ipp='25',w='170')
 _312a('ESDS311DYFR',package='DYF',net=one(k='I/O',a='GND'),rows=_302+'\nvclamp_tlp_16A_V|5|/6.5/|1|16 A, 100 ns transmission line pulse, I/O to GND',what='one-line 4.5 pF surge and ESD protector in SOD-323',col=dict(_k,ja='739.2'),
     clamp=[5,SURGE+', I/O to GND, typical','typ',(12,'6.3'),(25,'7.7')],negative=[5,SURGE+', GND to I/O, typical','typ',(12,'3'),(25,'4.9')])
-for _m,_io,_n,_ja in (('ESDS312DBVR','4 5','two','163.9'),('ESDS314DBVR','1 3 4 5','four','127.6')):
-    _312a(_m,package='DBV5',net=lines(_io,'2',count=5),rows=_302+_xx+'\nvclamp_tlp_16A_V|5|/5.5/|1|16 A, 100 ns transmission line pulse, I/O to GND',what=f'{_n}-line 4.5 pF surge and ESD protector in SOT-23-5',col=dict(_k,ja=_ja),
+for _m,_io,_nc,_n,_ja in (('ESDS312DBVR','4 5','1 3','two','163.9'),('ESDS314DBVR','1 3 4 5','','four','127.6')):
+    _312a(_m,package='DBV5',net=lines(_io,'2',count=5,nc=_nc),rows=_302+_xx+'\nvclamp_tlp_16A_V|5|/5.5/|1|16 A, 100 ns transmission line pulse, I/O to GND',what=f'{_n}-line 4.5 pF surge and ESD protector in SOT-23-5',col=dict(_k,ja=_ja),
         clamp=[5,SURGE+', I/O to GND, typical','typ',(1,'5'),(12,'5.6'),(25,'6.5')],negative=[5,SURGE+', GND to I/O, typical','typ',(1,'1'),(12,'2.1'),(25,'3.6')])
 # 24 V bidirectional lines for CAN, LIN and supply lines; all of them snap back
 _24 = '''vrwm_V|4|//24|1|either polarity
@@ -756,7 +769,7 @@ ppk_W|3|//150|1|8/20 us
 esd_contact_kV|3|12//|1|IEC 61000-4-2 contact discharge, rating
 tj_max_C|3|-55//125|1|printed as operating temperature, symbol TJ'''
 _norm = 'The figure is relative to 0 V, where the table gives a maximum only; relative to it the capacitance falls to about 0.93 at 5 V.'
-_524 = dict(lcsc=True,package='SLP2510',net=lines('1 2 4 5','3 8',count=10),what='four-line 0.8 pF (maximum) ESD protector with flow-through pin-out for HDMI and DisplayPort',rows=_rc,clamp=[3,SURGE+', any I/O pin to GND, maximum','max',(1,'15')],
+_524 = dict(lcsc=True,package='SLP2510',net=lines('1 2 4 5','3 8',count=10,nc='6 7 9 10'),what='four-line 0.8 pF (maximum) ESD protector with flow-through pin-out for HDMI and DisplayPort',rows=_rc,clamp=[3,SURGE+', any I/O pin to GND, maximum','max',(1,'15')],
     tlp=(4,3,SURGE+', I/O to GND, typical',1),gaps=dict(cj_vs_vr=_norm,rdyn_ohm=_slope),notes=['Pins 6, 7, 9 and 10 have no connection inside: each line runs through the package from pin 1, 2, 4 or 5.'])
 _dio = lambda r,c,i,m,v:dict(bv=100,cjo=c,rs=r,m=m,vj=v,**{'is':i,'n':1.1})
 sheet('Semtech','C132263','RClamp0522P / RClamp0524P, Revision 03/11/2009 (preliminary)',**_524,family='Semtech RailClamp RClamp0524P, steering diodes with internal TVS',
@@ -859,7 +872,7 @@ vclamp_8_20us_V|4|/12.3/|1|3.5 A, 8/20 us, I/O to GND
 ipp_A|3|//3.5|1|8/20 us
 esd_contact_kV|3|12//|1|IEC 61000-4-2 contact discharge''',tlp=(4,2,TLP+', I/O to GND, typical'),tln=(5,0,TLP+', GND to I/O, typical'),cj=(4,1,0,'I/O to GND, typical'),gaps=dict(ppk_W='No pulse power rating.',tj_max_C='Only the ambient temperature range is given (-55 to 150 C).'),
     notes=['Pins 1 and 6 are one line and pins 3 and 4 the other: route the data lines through the package.'],family='Nexperia PESD2ETH-AD, rail-to-rail ESD protection diodes with supply clamp')('PESD2ETH-ADX')
-sheet('Nexperia','C503418','PUSB3FR4, 12 July 2018',lcsc=True,package='SOT1176',net=lines('1 2 4 5','3 8',count=10),what='four-line 0.29 pF ESD protector for USB 3.2, HDMI and DisplayPort',rows='''vrwm_V|3|//3.3|1|input voltage rating
+sheet('Nexperia','C503418','PUSB3FR4, 12 July 2018',lcsc=True,package='SOT1176',net=lines('1 2 4 5','3 8',count=10,nc='6 7 9 10'),what='four-line 0.29 pF ESD protector for USB 3.2, HDMI and DisplayPort',rows='''vrwm_V|3|//3.3|1|input voltage rating
 vbr_V|3|5.5/9/|1|1 mA, before the snapback
 vbr_at_mA|3|/1/|1|
 vhold_V|3|/1.5/|1|1 A, 100 ns TLP, after the snapback
@@ -1055,7 +1068,7 @@ for _v,_lo,_hi,_it,_im,_ia,_va,_ib,_vb,_c,_cm in (('5.0','6.2','7.2','0.07','5.0
         ('15','17','19','0.01','1.0','1','23','5.0','29','33','45'),('24','26.7','32','0.01','1.0','1','40','2.5','44','21','25')):
     _smf(f"SMF{_v.replace('5.0','05')}CT1G",**(dict(library='smf05ct1g') if _v=='5.0' else {}),col=dict(v=_v,lo=_lo,hi=_hi,it=_it,im=_im,ipp=_ib,c=_c,cm=_cm),clamp=[2,SURGE+', maxima','max',(float(_ia),_va),(float(_ib),_vb)],
         cj=(3,3,('5.0','12','15','24').index(_v),'line to common anode, 25 C, typical'))
-sheet('onsemi','esd7004','ESD7004/D, as served December 2026',library='esd7004mutag',package='UDFN10',what='four-line 0.4 pF ESD protector for USB 3.0 and HDMI',net=lines('1 2 4 5','3 8',count=10),rows='''vrwm_V|2|//5.0|1|
+sheet('onsemi','esd7004','ESD7004/D, as served December 2026',library='esd7004mutag',package='UDFN10',what='four-line 0.4 pF ESD protector for USB 3.0 and HDMI',net=lines('1 2 4 5','3 8',count=10,nc='6 7 9 10'),rows='''vrwm_V|2|//5.0|1|
 vbr_V|2|5.5//|1|1 mA
 vbr_at_mA|2|/1/|1|
 ir_uA|2|//1.0|1|5 V
@@ -1063,7 +1076,8 @@ cj_pF|2|/0.4/0.5|1|I/O to GND, 0 V, 1 MHz
 cj_line_line_pF|2|/0.2/0.3|1|I/O to I/O, 0 V, 1 MHz
 esd_contact_kV|1|15//|1|IEC 61000-4-2 contact discharge
 tj_max_C|1|-55//125|1|''',clamp=[2,TLP+', I/O to GND, typical','typ',(8,'11.4'),(16,'15.6')],negative=[2,TLP+', GND to I/O, typical','typ',(8,'4.5'),(16,'8.1')],tlp=(4,2,TLP+', I/O to GND, typical'),tln=(4,3,TLP+', GND to I/O, typical'),
-    cj=(3,1,0,'I/O to GND, typical'),gaps=dict(ipp_A='No surge current rating; clamping is limited at 1 A (8/20 us, 10 V).',ppk_W='No pulse power rating.',rdyn_ohm='Not in the table; the slope of vclamp_vs_ipp gives it.'))('ESD7004MUTAG')
+    cj=(3,1,((0,.332),(.25,.327),(.5,.32),(.75,.313),(1,.309),(1.5,.306),(2,.305),(2.5,.305),(3,.307),(3.5,.31),(4,.312),(4.5,.314),(5,.321),(5.5,.33),(6,.345)),'I/O to GND, typical',1.,
+        'middle of the drawn line, whose ripple of up to 0.009 pF is left out: straight fits over 0.8 V of the vertices read from the PDF vectors, axis from the grid lines; about 1 % of full scale'),gaps=dict(ipp_A='No surge current rating; clamping is limited at 1 A (8/20 us, 10 V).',ppk_W='No pulse power rating.',rdyn_ohm='Not in the table; the slope of vclamp_vs_ipp gives it.'))('ESD7004MUTAG')
 
 # Nexperia
 sheet('Nexperia','C12333','PRTR5V0U2X, 1 April 2023',lcsc=True,package='SOT143',what='two-line 1 pF USB 2.0 ESD protector with supply clamp',net=rails('2 3','1','4'),rows='''vrwm_V|3|//5.5|1|
@@ -1091,7 +1105,7 @@ esd_contact_kV|3|8//|1|IEC 61000-4-2 contact discharge''',
     cll=(5,1,((0.,.61),(1.,.575),(2.,.555),(3.,.545),(4.,.54),(5.,.55)),'I/O to I/O, 1 MHz, typical'),
     gaps=dict(vbr_at_mA='The sheet gives no test current.',vclamp_V='The sheet gives no clamping voltage; the record of PRTR5V0U2X (SOT143B), a sister part, has one.',vclamp_vs_ipp='The sheet gives no clamping voltage.',vclamp_at_A='No clamping voltage is given.',
         ipp_A='No surge current rating.',ppk_W='No pulse power rating.',rdyn_ohm='Not in the table.',tj_max_C='Only the ambient temperature range is given (-40 to 85 C).'))('PRTR5V0U2F,115')
-sheet('Nexperia','C478121','PUSB3F96, Rev. 3, 29 September 2014',lcsc=True,package='SOT1176',what='four-line 0.5 pF USB 3.0 / HDMI 2.0 ESD protector',net=lines('1 2 4 5','3 8',count=10),rows='''vrwm_V|2|//5.5|1|input voltage rating
+sheet('Nexperia','C478121','PUSB3F96, Rev. 3, 29 September 2014',lcsc=True,package='SOT1176',what='four-line 0.5 pF USB 3.0 / HDMI 2.0 ESD protector',net=lines('1 2 4 5','3 8',count=10,nc='6 7 9 10'),rows='''vrwm_V|2|//5.5|1|input voltage rating
 vbr_V|3|6//|1|1 mA, before the snapback
 vbr_at_mA|3|/1/|1|
 ir_uA|3|//1|1|3 V
@@ -1501,7 +1515,7 @@ def surge(pdf,spec):
     page,index = spec[:2]
     fig = figvec.figures(str(pdf),page,tol=.006,crossing=True)[index]
     c, = figcurves.curves(fig,.25)
-    return [[sig(x),sig(y)] for x,y in c[::3]]
+    return [[sig(x),sig(y)] for x,y in c[::3] if x>0]     # a line drawn over the axis starts below 0 A
 
 
 def breakdown(card,amps):
@@ -1817,7 +1831,7 @@ for _n in '5.0 6.0 6.5 7.0 7.5 8.0 8.5 9.0 10 11 12 13 14 15 16 17 18 20 22 24 2
 
 def record(mpn,cache):
     s = PARTS[mpn]
-    pdf = cache/('lcsc' if s.get('lcsc') else s['maker'].lower())/(s['file']+'.pdf')
+    pdf = cache/(s.get('dir') or ('lcsc' if s.get('lcsc') else s['maker'].lower()))/(s['file']+'.pdf')
     if 'series' in s:
         if s['series'].startswith('MDD'):
             s,p,C,gaps,notes = mdd_tvs(mpn,s,pdf)
@@ -1840,7 +1854,7 @@ def record(mpn,cache):
             p['ir_uA'] = {**p['ir_uA'],'max':sig(p['ir_uA']['max']*1e3)}
         p |= s.get('read',{})                           # numbers whose font has no character map, read from the rendered page
         C,gaps,notes = {},{**s.get('gaps',{}),'stock':'No distributor listing looked up.'},list(s.get('notes',[]))
-        url = (cache/'lcsc'/(s['file']+'.url')).read_text().strip() if s.get('lcsc') else {'ST':f"https://www.st.com/resource/en/datasheet/{s['file']}.pdf",
+        url = (cache/'lcsc'/(s['file']+'.url')).read_text().strip() if s.get('lcsc') else pdf.with_name(pdf.name+'.url').read_text().strip() if s.get('dir') else {'ST':f"https://www.st.com/resource/en/datasheet/{s['file']}.pdf",
             'TI':f"https://www.ti.com/lit/ds/symlink/{s['file']}.pdf",'onsemi':f"https://www.onsemi.com/pdf/datasheet/{s['file']}-d.pdf"}[s['maker']]
         how = 'line vertices read from the PDF vectors, axes from the grid; '
         def table(key,spec):
@@ -1865,12 +1879,18 @@ def record(mpn,cache):
             if 'limit' in s:
                 declared(pdf,f"vclamp_V|{page}|//{s['limit'][1]}|1|")
                 p['vclamp_V']['max'] = float(s['limit'][1])
+            for i,typ,most in s.get('both',()):            # typical and highest value printed at one current: (A, typical, highest)
+                key = 'vclamp_V' if i==pts[-1][0] else f'vclamp_{i:g}A_V'.replace('.','p')
+                row = declared(pdf,f'{key}|{page}|/{typ}/{most}|1|{i:g} A, 8/20 us pulse')[key]
+                p[key] = {**p.get(key,row),**{q:row[q] for q in ('typ','max') if q in row}}
             if len(pts)==1 and not ({'tlp','surge'} & set(s)):
                 b = p['vbr_V']
                 v0 = b.get('typ') or (((b['min']+b['max'])/2) if {'min','max'}<=set(b) else b['min'])+float((s.get('start') or ('0',))[0])
                 C['vclamp_vs_ipp']['points'] = [[p.get('vbr_at_mA',{}).get('typ',1.)/1e3,sig(v0)],*pts]
                 if 'first point' not in C['vclamp_vs_ipp']['cond']:
                     C['vclamp_vs_ipp']['cond'] += '; the first point is the '+('typical breakdown voltage' if 'typ' in b else 'middle of the breakdown voltage limits' if {'min','max'}<=set(b) else 'minimum breakdown voltage')+' at its test current, not a pulse'
+        if 'surge2' in s:
+            table('vclamp_8_20us_vs_ipp',s['surge2'])
         if 'negative' in s:
             table('vclamp_negative_vs_ipp',s['negative'])
             C['vclamp_negative_vs_ipp']['cond'] += ', magnitudes'
@@ -1890,12 +1910,20 @@ def record(mpn,cache):
             C[key] = new
         if 'vclamp_V' not in p and 'vclamp_vs_ipp' in C:
             i,v = min(C['vclamp_vs_ipp']['points'],key=lambda q:abs(q[0]-5))
-            p['vclamp_V'] = dict(typ=v,cond=C['vclamp_vs_ipp']['cond'],src='ds',loc=C['vclamp_vs_ipp']['loc'],method='digitized',note='Read from the figure; the table has no value.')
+            printed = [f"{q.get('typ',q.get('max')):g} V {'typical' if 'typ' in q else 'maximum'} ({q['cond']})" for k,q in p.items() if k.startswith('vclamp_')] if s.get('tabled') else []
+            p['vclamp_V'] = dict(typ=v,cond=C['vclamp_vs_ipp']['cond'],src='ds',loc=C['vclamp_vs_ipp']['loc'],method='digitized',note='Read from the figure; the table '+('prints '+'; '.join(printed)+'.' if printed else 'has no value.'))
             p['vclamp_at_A'] = dict(typ=float(i),cond='',src='ds',loc=C['vclamp_vs_ipp']['loc'])
+        if 'cjtab' in s:                                   # capacitance printed at several voltages: [page, condition, (V, pF), ...]
+            page,cond,*pts = s['cjtab']
+            for v,c in pts:
+                declared(pdf,f'cj_pF|{page}|/{c}/|1|')
+            C['cj_vs_vr'] = dict(x='vr_V',y='cj_pF',points=[[float(v),float(c)] for v,c in pts],cond=cond,method='table',src='ds',loc=f'p. {page} electrical characteristics')
         for key,spec,unit in (('cj_vs_vr',s.get('cj'),'cj_pF'),('cj_line_line_vs_vr',s.get('cll'),'cj_line_line_pF')):
             if spec:
                 pts = capacitance(pdf,spec,spec[4] if len(spec)>4 else 1.)
                 C[key] = dict(x='vr_V',y=unit,points=pts,cond=spec[3],method='digitized',src='ds',loc=f'p. {spec[0]} figure',uncertainty=spec[5] if len(spec)>5 else 'read by eye from the rendered page, about 1 % of full scale' if isinstance(spec[2],tuple) else how+'about 1 % of full scale')
+                if key in s.get('uneven',{}):            # compared with the figure: the reason why curvecheck finds it
+                    C[key]['note'] = f"As drawn: {s['uneven'][key]}"
                 want,at = p.get(unit),p.get('cj_at_V',{}).get('typ',0.)
                 if want and pts[0][0]-.1<=at<=pts[-1][0]:            # a curve drawn from 0.1 V is compared with the 0 V of the table
                     at = max(at,pts[0][0])
@@ -1964,7 +1992,7 @@ def main(argv=None):
     for mpn in PARTS if 'all' in a.part else a.part:
         try:
             rec = json.loads(json.dumps(record(mpn,a.cache)))
-            problems = partlib.check(partlib.annotate(rec),a.out/partlib.filename(mpn))+[f'missing {k}' for k in partlib.missing(rec)]
+            problems = partlib.check(modelcheck.state(rec),a.out/partlib.filename(mpn))+[f'missing {k}' for k in partlib.missing(rec)]
         except (ValueError,IndexError) as e:
             problems = [f'{type(e).__name__} {e}']
         if problems:

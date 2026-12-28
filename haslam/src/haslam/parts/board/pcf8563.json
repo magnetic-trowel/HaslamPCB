@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCF8563",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "PCF8563(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3b09de05c4e5ccce816cc22dd362f020.pdf",
+   "revision": "Chinese-language edition, 26 October 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "7b3ec2fd30712273a6fd0f0576d2b757d6b89289d3751974b1f3499a32268f26"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2.5e-07,
+   "cond": "bus inactive, CLKOUT disabled, VDD = 3.0 V, 25 C: typ 250 nA",
+   "src": "ds",
+   "loc": "p. 28, Table 29"
+  },
+  "supply_max_A": {
+   "max": 0.0008,
+   "cond": "interface active, fSCL = 400 kHz: max 800 uA (200 uA at 100 kHz)",
+   "src": "ds",
+   "loc": "p. 28, Table 29"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current is 250 nA (500 nA maximum) while the clock runs alone and up to 800 uA while the bus is active at 400 kHz.",
+   "used": "time keeping as nominal, the active bus as the high end."
+  }
+ ]
+}

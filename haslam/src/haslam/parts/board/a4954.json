@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A4954",
+ "manufacturer": "Allegro",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)A4954(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/a4954-datasheet.pdf",
+   "revision": "A4954-DS, Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "f420013fe5ff099d85116ba2902744cfed58a49a205533ac67b3072545fa9277"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 40,
+   "cond": "VBB",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "IBB, fPWM < 30 kHz, TJ = 25 C (typical only)",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current of one bridge, duty cycle 100 %, absolute maximum; may need thermal derating",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "sw_abs_max_V": {
+   "max": 42,
+   "cond": "motor outputs, absolute maximum (VBB 40 V)",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "theta_ja_K_W": {
+   "typ": 34,
+   "cond": "4-layer JEDEC board; 43 on 2 layers with 3.8 in2 of 2 oz copper each side",
+   "src": "ds",
+   "loc": "p. 2, THERMAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The motor current passes through the supply pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ],
+ "notes": [
+  "The sheet prints only the sum of source and sink on-resistance, 0.8 ohm typ, 1.12 max at 1.5 A and 25 C (p. 4); no value per switch is recorded."
+ ]
+}

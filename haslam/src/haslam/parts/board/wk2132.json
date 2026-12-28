@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WK2132",
+ "manufacturer": "WeiKai",
+ "class": "ic",
+ "status": "board record",
+ "match": "WK2132(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3d52206cf4131a45e53164542f3a699e.pdf?productCode=C401039",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "3b5c70dab40a96b7446ddcdc18552c287009bb880f7b54c38f3d6963aa0f4387"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.001,
+   "max": 0.002,
+   "cond": "ICC, 3.6864 MHz crystal, 3.3 V: 1 to 2 mA",
+   "src": "ds",
+   "loc": "p. 32, static parameters"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC, 3.6864 MHz crystal, 5 V: 2 to 3 mA",
+   "src": "ds",
+   "loc": "p. 32, static parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed as a minimum and a maximum by supply, 3.6864 MHz crystal: 1 to 2 mA at 3.3 V, 2 to 3 mA at 5 V.",
+   "used": "the 3.3 V range, the 5 V maximum as the high end."
+  }
+ ]
+}

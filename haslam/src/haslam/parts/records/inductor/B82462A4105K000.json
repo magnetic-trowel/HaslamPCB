@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82462A4105K000",
+ "manufacturer": "TDK Electronics (EPCOS)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1000 µH ±10 % unshielded ferrite drum core power inductor (TDK Electronics (EPCOS) B82462A4), 6 × 6 × 3 mm (height max), DCR 11400/13000 mΩ typ/max, Isat at 10 % drop 0.19 A, Irms at 40 °C rise 0.11 A; saturation curve from the sheet.",
+ "family": "TDK Electronics (EPCOS) B82462A4, SMT power inductor, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82462a4.pdf",
+   "revision": "TDK Electronics B82462A4 data sheet, June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "085e4a4bc0810cf600d7c613accf57ea2aa3eabcef3322cf2b3f8c4b43be37a5"
+  }
+ ],
+ "package": {
+  "name": "6x6 (3 mm high, B82462A4)",
+  "body_mm": [
+   6.0,
+   6.0,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    0,
+    1.5,
+    2.4
+   ],
+   [
+    2,
+    2.75,
+    0,
+    1.5,
+    2.4
+   ]
+  ],
+  "loc": "p. 3 Dimensional drawing and layout recommendation: 6 ±0.2 × 6 mm max, height 3 mm max (body_mm: height maximum); land pattern: two 1.5 × 2.4 mm pads, 7 mm overall, 4 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1000.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, LR",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Tolerance and ordering code",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, fL and the measuring conditions on p. 4",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, fL and the measuring conditions on p. 4",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 13000.0,
+   "typ": 11400.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Rmax, Rtyp",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 0.19,
+   "min": 0.18,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_A": {
+   "typ": 0.11,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Itemp",
+   "cond": "DC current for a temperature rise of 40 °C, at 85 °C; typical; test board not stated"
+  },
+  "isat_10pct_A": {
+   "typ": 0.19,
+   "min": 0.18,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.11,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Itemp",
+   "cond": "DC current for a temperature rise of 40 °C, at 85 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Itemp"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Storage conditions (mounted) and Climatic category",
+   "cond": "lower category temperature"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category and p. 2 Features",
+   "cond": "upper category temperature, above 85 °C with derated current"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.19,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82462A4105K000, Isat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1015.0
+    ],
+    [
+     0.08921,
+     1015.0
+    ],
+    [
+     0.1295,
+     1005.0
+    ],
+    [
+     0.172,
+     985.4
+    ],
+    [
+     0.1931,
+     964.0
+    ],
+    [
+     0.2057,
+     944.1
+    ],
+    [
+     0.2159,
+     920.1
+    ],
+    [
+     0.2306,
+     873.0
+    ],
+    [
+     0.2397,
+     835.8
+    ],
+    [
+     0.252,
+     774.1
+    ],
+    [
+     0.2588,
+     730.5
+    ],
+    [
+     0.2618,
+     708.3
+    ],
+    [
+     0.2753,
+     582.7
+    ],
+    [
+     0.286,
+     477.4
+    ],
+    [
+     0.2895,
+     447.0
+    ],
+    [
+     0.2931,
+     418.7
+    ],
+    [
+     0.2971,
+     392.2
+    ],
+    [
+     0.3035,
+     355.8
+    ],
+    [
+     0.3082,
+     333.5
+    ],
+    [
+     0.3157,
+     302.8
+    ],
+    [
+     0.3208,
+     285.4
+    ],
+    [
+     0.3269,
+     270.8
+    ],
+    [
+     0.343,
+     246.0
+    ],
+    [
+     0.3646,
+     226.6
+    ],
+    [
+     0.4,
+     209.3
+    ]
+   ],
+   "cond": "DC bias; 20 °C; typical values",
+   "src": "ds",
+   "loc": "p. 6, Inductance L versus DC load current, the curve labelled 1000 µH",
+   "method": "digitized",
+   "uncertainty": "±6.9% of the inductance and ±4.1% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.4 A, 209.3 µH (79.4% below its own low-current value of 1015 µH, which is +1.5% from nominal). The figure's current axis is logarithmic and starts at 0.01 A; the 0 A point repeats the value there. 10 % below at 0.218 A. 20 % below at 0.245 A. 30 % below at 0.261 A. At the table's saturation current (0.19 A for 10 %, typical column) the curve is 4.7% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws |Z| against frequency for a few values of the series."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

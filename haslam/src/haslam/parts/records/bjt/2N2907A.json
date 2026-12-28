@@ -23,14 +23,14 @@
   "body_mm": [
    4.6,
    3.6,
-   4.5
+   4.7
   ],
   "pins": {
    "1": "C",
    "2": "B",
    "3": "E"
   },
-  "loc": "p. 1 pinning and p. 4 dimensions A, C, B, middles",
+  "loc": "p. 1 pinning and p. 4 dimensions A, C (middles) and B (maximum)",
   "note": "Through-hole; leads 1.27 mm apart; the sheet gives no hole pattern.",
   "src": "ds"
  },
@@ -65,10 +65,10 @@
    "src": "ds",
    "loc": "p. 2 Maximum ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55.0,
    "max": 150.0,
-   "cond": "junction 150 C; storage from -55 C",
+   "cond": "junction temperature 150 C; storage from -55 C, maximum ratings",
    "src": "ds",
    "loc": "p. 2 Maximum ratings"
   },
@@ -229,6 +229,10 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": [

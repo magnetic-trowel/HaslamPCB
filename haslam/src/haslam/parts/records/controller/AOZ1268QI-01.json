@@ -1,0 +1,283 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ1268QI-01",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AOZ1268QI-01: 6.5 to 28 V input, 10 A synchronous buck, 28/8 mohm switches, on time by a resistor, constant on-time control, light-load mode, 23-lead QFN.",
+ "family": "AOZ1268QI-01",
+ "variants": [
+  {
+   "mpn": "AOZ1268QI-01",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/datasheets/AOZ1268QI-01.pdf",
+   "revision": "Rev. 2.0",
+   "retrieved": "2026-12-24",
+   "sha256": "9f558ba51f40db48a91739f24c33efbe13d49a0f4c697c66b17478c45260e500",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN 4x4, 23 leads, pads for IN and LX",
+  "loc": "pins from p. 3; body (greatest height) from the drawing on p. 13",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "pins": {
+   "1": "PGOOD",
+   "2": "EN",
+   "3": "PFM",
+   "4": "AGND",
+   "5": "FB",
+   "6": "TON",
+   "7": "IN",
+   "8": "IN",
+   "9": "IN",
+   "10": "LX",
+   "11": "LX",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "PGND",
+   "16": "LX",
+   "17": "LX",
+   "18": "LX",
+   "19": "PGND",
+   "20": "BST",
+   "21": "VCC",
+   "22": "IN",
+   "23": "SS",
+   "IN": "IN",
+   "LX": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.5,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum, the only junction limit printed",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: 0.85 times VIN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.0,
+   "max": 4.4,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 3.2,
+   "typ": 3.7,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "VFB 1 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 20.0,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_100k_ns": {
+   "min": 200.0,
+   "typ": 250.0,
+   "max": 300.0,
+   "cond": "100 kohm, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_100k_high_vin_ns": {
+   "typ": 150.0,
+   "cond": "100 kohm, VIN 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 250.0,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 11.0,
+   "max": 15.0,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 28.0,
+   "max": 35.0,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 8.0,
+   "max": 10.0,
+   "cond": "Ta 25 C, VIN 12 V, VCC 5 V, EN 5 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 12.0,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "valley"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 10.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "1.8 V output with 137 kohm from IN to TON",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 1000.0,
+   "cond": "resistor from IN to TON",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -7.0,
+   "cond": "LX, below 20 ns",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 7.0,
+   "cond": "LX, below 20 ns, above the input",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW[kHz] = 38000*V_OUT/R_TON[kohm]",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 1.8 V, 137 kohm: 499 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to AGND",
+   "src": "ds",
+   "loc": "p. 2 typical application",
+   "check": "The sheet draws the divider and prints no equation. Its 2.5 kohm and 8 kohm give 1.05 V."
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The printed land pattern leaves the position of several pads without a dimension."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

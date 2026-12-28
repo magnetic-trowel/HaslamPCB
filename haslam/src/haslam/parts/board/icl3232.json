@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICL3232",
+ "manufacturer": "Renesas (Intersil)",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ICL3232(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/icl3221-icl3222-icl3223-icl3232-icl3241-icl3243-datasheet",
+   "revision": "FN4805 Rev.23.00, Apr.26.19",
+   "retrieved": "2026-12-24",
+   "sha256": "d89c3c88cfbe8620f963a8eb85b7ea0b2d2151e78630f4e433c1d762f473b47e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "VCC system power supply 3.0 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 8, Recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0099,
+   "cond": "transmitting at 20 kbps, 1000 pF load, VCC = 3.3 V, 25 C: typ about 9.9 mA",
+   "src": "ds",
+   "loc": "p. 12, Figure 4 Supply current vs load capacitance when transmitting data, ICL3222 to ICL3232, curve 20 kbps",
+   "method": "digitized",
+   "uncertainty": "+-0.5 mA"
+  },
+  "supply_max_A": {
+   "typ": 0.0275,
+   "cond": "transmitting at 250 kbps, 2500 pF load, VCC = 3.3 V, 25 C: typ about 27.5 mA; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 12, Figure 4 Supply current vs load capacitance when transmitting data, ICL3222 to ICL3232, curve 250 kbps",
+   "method": "digitized",
+   "uncertainty": "+-0.5 mA"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "supply current, automatic power-down disabled, all outputs unloaded, VCC = 3.15 V, 25 C: typ 0.3 mA (max 1 mA)",
+   "src": "ds",
+   "loc": "p. 10, DC Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table gives the supply current with unloaded outputs only: 0.3 mA typ, 1.0 mA max. With a loaded line the charge pump draws the output current from VCC: Figure 4 shows, when transmitting data, 9.5 mA (20 kbps) to 11 mA (250 kbps) at 0 pF, about 10 / 13.5 / 17.5 mA at 1000 pF and 11 / 18.5 / 27.5 mA at 2500 pF for 20 / 120 / 250 kbps, up to 40 mA at 5000 pF (read from the graph, about +-0.5 mA).",
+   "used": "unloaded typical as the low end (nothing plugged in), 20 kbps into 1000 pF as the nominal value and 250 kbps into 2500 pF as the high end; the cable and the data rate of the board are not known."
+  }
+ ]
+}

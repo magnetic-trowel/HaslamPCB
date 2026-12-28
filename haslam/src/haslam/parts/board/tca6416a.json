@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA6416A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA6416A?(?![0-9])",
+ "summary": "TCA6416A: 16-bit I2C port expander with separate bus supply.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca6416a.pdf",
+   "revision": "SCPS194F - MAY 2009 - REVISED JANUARY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "a7deab846f35a9f1377c260b3e517fbac90683416bab1aa28028b45e53fc292b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended VCCP, port supply",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended VCCI, bus supply",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "ICCI + ICCP, operating mode, fSCL = 400 kHz, VCCP = 3.6 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 2e-05,
+   "cond": "ICCI + ICCP, operating mode, fSCL = 400 kHz, VCCP = 3.6 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "max": 7.0,
+   "cond": "Ci of SCL",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "10 uA typ (20 uA max) at VCCP = 3.6 to 5.5 V and 6.5 (15) uA at 2.3 to 3.6 V.",
+   "used": "3.6 to 5.5 V"
+  }
+ ]
+}

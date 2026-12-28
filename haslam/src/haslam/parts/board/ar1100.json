@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AR1100-I/SS, AR1100-I/SO, AR1100-I/MQ",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)AR1100(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e1dac27ee61adb5bd5b4569ffc85f503.pdf",
+   "revision": "DS41606B",
+   "retrieved": "2026-12-25",
+   "sha256": "f314bf0e177b68acacbed608eabf4664034d5b4f105bac5ebd9ce525e66f4695"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.135,
+   "max": 5.25,
+   "cond": "VDD, 3.3 to 5.0 V +-5 %",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_A": {
+   "max": 0.017,
+   "cond": "operating, no touch: below 17 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "max": 1e-05,
+   "cond": "standby, UART: below 10 uA; 325 uA with USB",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "operating, with a touch: below 25 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ }
+}

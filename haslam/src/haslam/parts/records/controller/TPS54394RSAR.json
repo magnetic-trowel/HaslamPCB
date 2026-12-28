@@ -1,0 +1,369 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54394RSAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54394RSAR: 4.5-18 V input, dual 3 A synchronous step-down converter with integrated 90/60 mohm switches, D-CAP2 adaptive on-time, 700 kHz, 0.765 V reference, 1 ms soft start, separate enable and power good for each output, VQFN-16 (RSA0016B).",
+ "family": "TPS54394",
+ "variants": [
+  {
+   "mpn": "TPS54394PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS54394RSAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54394.pdf",
+   "revision": "SLVSBE6B - JUNE 2012 - REVISED AUGUST 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "ef4a7238b555ce7bf1160d274d748902d1186fc979acc998389991555ee4d1e9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN1, VIN2",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.76,
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "each output, title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_total_A": {
+   "max": 6.0,
+   "cond": "all outputs together: 3 + 3",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 2000.0,
+   "cond": "both enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "both disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.758,
+   "typ": 0.765,
+   "max": 0.773,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 700.0,
+   "cond": "by the internal on-time",
+   "src": "ds",
+   "loc": "p. 7 text",
+   "method": "text"
+  },
+  "on_time_ns": {
+   "typ": 165.0,
+   "cond": "SW 12 V, output 1.2 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 220.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.7,
+   "max": 6.5,
+   "cond": "inductor 2.2 uH",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "valley (low side)"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.83,
+   "cond": "VREG5",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 35.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 10.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 700 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 PWM operation",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "700 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 393 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 2",
+   "check": "V_OUT 1.2 V with R2 10 kohm: R1 = 5.686 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet gives the on-time at one point only, see on_time_ns"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RSA0016B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "VBST2",
+   "2": "VIN2",
+   "3": "VIN1",
+   "4": "VBST1",
+   "5": "SW1",
+   "6": "PGND1",
+   "7": "EN1",
+   "8": "PG1",
+   "9": "VFB1",
+   "10": "GND",
+   "11": "VREG5",
+   "12": "VFB2",
+   "13": "PG2",
+   "14": "EN2",
+   "15": "PGND2",
+   "16": "SW2",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "2",
+    -1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "3",
+    -1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "4",
+    -1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "5",
+    -0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "6",
+    -0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "7",
+    0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "8",
+    0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "9",
+    1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "10",
+    1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "11",
+    1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "12",
+    1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "13",
+    0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "14",
+    0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "15",
+    -0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "16",
+    -0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 RSA0016B land pattern"
+ }
+}

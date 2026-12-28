@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATSAMD10/ATSAMD11",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(AT)?SAMD1[01][CD]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d9f4ec0c4ba66cb53de32ab68392bd55.pdf",
+   "revision": "Atmel-42363H-SAM-D11-Datasheet_09/2016",
+   "retrieved": "2026-12-25",
+   "sha256": "14de77838f9be189d8ecb742aba0682d2491119de6fb010f62df1bdfd4895471"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00395,
+   "cond": "active, CoreMark from Flash, 48 MHz, VDD = 3.3 V, 25 C, most peripheral clocks off: typ 3.95 mA",
+   "src": "ds",
+   "loc": "p. 864, Table 35-7"
+  },
+  "supply_min_A": {
+   "typ": 0.00128,
+   "cond": "sleep mode IDLE1, 48 MHz, VDD = 3.3 V, 25 C: typ 1.28 mA",
+   "src": "ds",
+   "loc": "p. 864, Table 35-7"
+  },
+  "supply_max_A": {
+   "max": 0.00407,
+   "cond": "active, CoreMark from Flash, 48 MHz, VDD = 3.3 V, 85 C, most peripheral clocks off: max 4.07 mA",
+   "src": "ds",
+   "loc": "p. 864, Table 35-7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table is of the SAM D11 with nearly all peripheral clocks stopped; each one that runs adds to it. The D10 has the same core and Flash. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "IDLE1 as the low end, CoreMark typical as the nominal value and its 85 C maximum as the high end, at 48 MHz."
+  }
+ ],
+ "notes": [
+  "An on-chip regulator makes the core supply; the parts without a VDDCORE pin need no capacitor for it."
+ ]
+}

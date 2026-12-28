@@ -1,0 +1,108 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SLH0704S2R2MTT",
+ "manufacturer": "Sunltech",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % shielded ferrite drum core power inductor (Sunltech SLH0704S), 7.3 × 7.3 × 4.5 mm (height max), DCR 29 mΩ max, rated 6.2 A (25 % drop or 40 °C rise, whichever is smaller); table values only.",
+ "family": "Sunltech SLH0704S, SLH series shielded high current SMD power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dd934036e68dc9b33bd9225793b0f557.pdf?productCode=C181847",
+   "revision": "Sunltech SLH series, Rev.02, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "a190ceb8aa97e03fa1d9928468afd6d09c59fa472ed4b295e2b5854f5fdd0024"
+  }
+ ],
+ "package": {
+  "name": "0704 (7.3 x 7.3 mm, SLH0704S)",
+  "body_mm": [
+   7.3,
+   7.3,
+   4.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions, SLH0704S: 7.3 ±0.3 mm square, height 4.5 mm max (body_mm: height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 3, specification table, row SLH0704S2R2MTT, Inductance",
+   "cond": "1 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 3, specification table, row SLH0704S2R2MTT, Inductance, tolerance",
+   "cond": "1 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 3, specification table, row SLH0704S2R2MTT, test condition of the inductance",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row SLH0704S2R2MTT, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 29.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row SLH0704S2R2MTT, DCR max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 6.2,
+   "src": "ds",
+   "loc": "p. 3, specification table, row SLH0704S2R2MTT, IDC max.",
+   "cond": "DC current at which the inductance falls 25 % or the temperature rises 40 °C, whichever is smaller; ambient 25 °C"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever is smaller): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever is smaller): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives the size of the bottom terminals, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

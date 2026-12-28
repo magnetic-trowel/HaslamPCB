@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1421DMR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1421DMR2G: 1.0 to 5.0 V input, 600 mA synchronous boost up to 5.0 V, 0.3/0.3 ohm switches, pulse-frequency control, low-battery detector, Micro8 (MSOP-8).",
+ "family": "NCP1421",
+ "variants": [
+  {
+   "mpn": "NCP1421DMR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1421-d.pdf",
+   "revision": "Rev. 8",
+   "retrieved": "2026-12-24",
+   "sha256": "fef56faf288a546633c97543887517a2a5553075f483aaacc4b7e9f6038d2ae2",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "Micro8 (MSOP-8)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 14",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.225,
+    -0.975,
+    0.8,
+    0.48
+   ],
+   [
+    2,
+    -2.225,
+    -0.325,
+    0.8,
+    0.48
+   ],
+   [
+    3,
+    -2.225,
+    0.325,
+    0.8,
+    0.48
+   ],
+   [
+    4,
+    -2.225,
+    0.975,
+    0.8,
+    0.48
+   ],
+   [
+    5,
+    2.225,
+    0.975,
+    0.8,
+    0.48
+   ],
+   [
+    6,
+    2.225,
+    0.325,
+    0.8,
+    0.48
+   ],
+   [
+    7,
+    2.225,
+    -0.325,
+    0.8,
+    0.48
+   ],
+   [
+    8,
+    2.225,
+    -0.975,
+    0.8,
+    0.48
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "LBI/EN",
+   "3": "LBO",
+   "4": "REF",
+   "5": "BAT",
+   "6": "GND",
+   "7": "LX",
+   "8": "OUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.0,
+   "max": 5.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 240.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vout_V": {
+   "min": 1.5,
+   "max": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 1.192,
+   "typ": 1.2,
+   "max": 1.208,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_mohm": {
+   "typ": 300.0,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "rectifier_mohm": {
+   "typ": 300.0,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 1.5,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 8.5,
+   "max": 14.0,
+   "cond": "into OUT, FB 1.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_input_uA": {
+   "typ": 1.3,
+   "max": 3.0,
+   "cond": "into BAT, 1.8 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 120.0,
+   "max": 220.0,
+   "cond": "FB 1.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_max_us": {
+   "min": 0.46,
+   "typ": 0.72,
+   "max": 1.15,
+   "cond": "FB 1.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 1.5,
+   "max": 20.0,
+   "cond": "VIN 2.5 V, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "cond": "into BAT, 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.67,
+   "cond": "LBI/EN, Ta 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "max": 145.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "VIN 2.5 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "all input and output pins, LX among them",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "R1 = R2*(V_OUT/V_REF - 1), V_REF 1.20 V, R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: 3.3 V, R2 200 kohm: 350 kohm"
+  },
+  "clock_setting": {
+   "expr": "No fixed clock: pulse-frequency control.",
+   "src": "ds",
+   "loc": "p. 1 \"PFM\"",
+   "check": "No clock to compute.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "No fixed clock: pulse-frequency control with a longest on time (on_time_max_us) and a shortest off time (off_time_min_ns)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the longest on time (on_time_max_us)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

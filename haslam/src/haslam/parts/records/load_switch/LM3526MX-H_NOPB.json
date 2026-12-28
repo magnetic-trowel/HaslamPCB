@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3526MX-H/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "LM3526MX-H/NOPB: 2.7 to 5.5 V, dual 0.5 A, 100 mOhm power switch with fixed current limit, enabled by a high level, SOIC-8 (D0008A).",
+ "family": "Texas Instruments LM3526, USB power switch",
+ "variants": [
+  {
+   "mpn": "LM3526MX-H/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3526MX-L/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3526.pdf",
+   "revision": "SNVS054E - FEBRUARY 2000 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "13528c6d32d03d554817a1248d81b41e1834008b51898ab9ade715b2872140f9"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "ENA",
+   "2": "FLAGA",
+   "3": "FLAGB",
+   "4": "ENB",
+   "5": "OUTB",
+   "6": "GND",
+   "7": "IN",
+   "8": "OUTA"
+  },
+  "src": "ds",
+  "loc": "p. 19 D0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two switches, one input",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "supply and outputs; the other pins 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.5,
+   "cond": "continuous current of each output, printed as a minimum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "VIN 5 V, 500 mA, each switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 115.0,
+   "max": 200.0,
+   "cond": "on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 1.0,
+   "cond": "off, 25 C; 2 max to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "typ": 1.2,
+   "max": 1.9,
+   "cond": "enabled into a load, VOUT 4.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 100.0,
+   "cond": "10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "note 3 of the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_2V7_mohm": {
+   "typ": 110.0,
+   "max": 180.0,
+   "cond": "VIN 2.7 V, 500 mA, each switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 10.0,
+   "cond": "outputs, off",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "enabled into a load, VOUT 0.1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trip_current_A": {
+   "typ": 2.2,
+   "max": 3.2,
+   "cond": "overcurrent threshold",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.4,
+   "cond": "1.9 typ",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "1.7 typ",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "no output shorted; 145 with a short",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "typ": 135.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 150.0,
+   "cond": "10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 5.0,
+   "cond": "10 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.7,
+     110.0
+    ],
+    [
+     5.0,
+     100.0
+    ]
+   ],
+   "cond": "typical, 500 mA, 25 C",
+   "method": "table",
+   "loc": "p. 3 electrical characteristics",
+   "src": "ds"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     83.0
+    ],
+    [
+     0.0,
+     93.0
+    ],
+    [
+     25.0,
+     100.0
+    ],
+    [
+     40.0,
+     105.0
+    ],
+    [
+     60.0,
+     113.0
+    ],
+    [
+     80.0,
+     121.0
+    ],
+    [
+     100.0,
+     129.0
+    ]
+   ],
+   "cond": "typical, VIN 5 V, 500 mA",
+   "method": "digitized",
+   "loc": "p. 5 Figure 4, switch A",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rds_on_hot_mohm",
+   "reason": "The sheet prints limits over temperature in bold type; the text of the table does not keep which of its two rows are bold."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

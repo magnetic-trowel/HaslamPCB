@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX2771",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX2771(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b50b9dd561128c86f9d1c1b2efc7b9da.pdf?productCode=C400143",
+   "revision": "Rev 0",
+   "retrieved": "2026-12-25",
+   "sha256": "b2910d5391cb45c1f7ac4609c1495b2f58f8c445f03d79c6f2f98781c1cfb30a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.026,
+   "cond": "supply current, default mode, high-band LNA and mixer active: typ 26 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.027,
+   "cond": "supply current, default mode, low-band LNA and mixer active: typ 27 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 26 mA in the high band and 27 mA in the low band, typical; idle 5 mA; no maximum is printed.",
+   "used": "the high band as nominal, the low band as the high end."
+  }
+ ]
+}

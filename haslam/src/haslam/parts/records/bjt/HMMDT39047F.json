@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HMMDT39047F",
+ "manufacturer": "HXY",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "HMMDT39047F: Two 40 V 200 mA NPN switching transistors in SOT-363; hFE 100-300 (IC 10 mA), VCE(sat) 0.2 V max (IC 10 mA, IB 1 mA), no SPICE model.",
+ "family": "HXY HMMDT39047F",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/54fd2e59125627a3be334154658349c1.pdf?productCode=C42389334",
+   "revision": "undated; copy of LCSC part page C42389334",
+   "retrieved": "2026-12-25",
+   "sha256": "c287d9fcfd7cc912a84067faa82d9681b9e76e4109cadde6945d59139194b604"
+  }
+ ],
+ "package": {
+  "name": "SOT-363 (HXY)",
+  "body_mm": [
+   2.1,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "E1",
+   "2": "B1",
+   "3": "C2",
+   "4": "E2",
+   "5": "B2",
+   "6": "C1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0.97,
+    0.4,
+    0.8
+   ],
+   [
+    2,
+    0.0,
+    0.97,
+    0.4,
+    0.8
+   ],
+   [
+    3,
+    0.65,
+    0.97,
+    0.4,
+    0.8
+   ],
+   [
+    4,
+    0.65,
+    -0.97,
+    0.4,
+    0.8
+   ],
+   [
+    5,
+    0.0,
+    -0.97,
+    0.4,
+    0.8
+   ],
+   [
+    6,
+    -0.65,
+    -0.97,
+    0.4,
+    0.8
+   ]
+  ],
+  "loc": "p. 3 suggested pad layout: pads 0.40 x 0.80, pitch 0.65, rows 1.94 apart; same page: outline (middles of D and E, maximum of A); p. 1 circuit",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 40.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 60.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.2,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 625.0,
+   "cond": "junction to ambient, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_0A1m_ratio": {
+   "min": 40.0,
+   "cond": "IC 0.1 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 70.0,
+   "cond": "IC 1 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "IC 10 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_50mA_ratio": {
+   "min": 60.0,
+   "cond": "IC 50 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_100mA_ratio": {
+   "min": 30.0,
+   "cond": "IC 100 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.2,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_50mA_V": {
+   "max": 0.3,
+   "cond": "IC 50 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "min": 0.65,
+   "max": 0.85,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_sat_50mA_V": {
+   "max": 0.95,
+   "cond": "IC 50 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 300.0,
+   "cond": "IC 10 mA, VCE 20 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 4.0,
+   "cond": "VCB 5 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "noise_figure_dB": {
+   "max": 5.0,
+   "cond": "VCE 5 V, IC 0.1 mA, source 1 k ohm, f 1 kHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "delay_time_ns": {
+   "max": 35.0,
+   "cond": "VCC 3 V, IC 10 mA, VBE(off) 0.5 V, IB1 = IB2 = 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 35.0,
+   "cond": "VCC 3 V, IC 10 mA, VBE(off) 0.5 V, IB1 = IB2 = 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "max": 200.0,
+   "cond": "VCC 3 V, IC 10 mA, IB1 = IB2 = 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 50.0,
+   "cond": "VCC 3 V, IC 10 mA, IB1 = IB2 = 1 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icex_nA": {
+   "max": 50.0,
+   "cond": "VCE 30 V, VBE 3 V in reverse",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 50.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 50.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance curve."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Two transistors in one package; every value is for one of them unless its condition says otherwise."
+ ]
+}

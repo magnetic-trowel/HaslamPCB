@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AVR128DB28/32/48/64",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "AVR128DB",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5eb1a48505df49f4dc13c18e26ef94d2.pdf",
+   "revision": "DS40002247A",
+   "retrieved": "2026-12-25",
+   "sha256": "9a87cbce668ce80670d7e4e87a73896a9cdcec1ee8ba7cd19cf9b0898f47fb50"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0041,
+   "cond": "active, internal oscillator at 24 MHz, VDD = VDDIO2 = 3 V, peripherals disabled: typ 4.1 mA",
+   "src": "ds",
+   "loc": "p. 600, Table 39-5"
+  },
+  "supply_min_A": {
+   "typ": 0.0019,
+   "cond": "idle, internal oscillator at 24 MHz, VDD = VDDIO2 = 3 V, peripherals disabled: typ 1.9 mA",
+   "src": "ds",
+   "loc": "p. 601, Table 39-5, continued"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical active currents only, with the peripherals disabled, no maximum. At 4 MHz it is 1.0 mA. The sheet is a preliminary edition. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at 24 MHz as the nominal value, idle mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "Port C has its own supply pin VDDIO2."
+ ]
+}

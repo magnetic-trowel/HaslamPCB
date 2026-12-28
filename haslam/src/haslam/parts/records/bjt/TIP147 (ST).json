@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TIP147 (ST)",
+ "manufacturer": "STMicroelectronics",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "TIP147 (ST): 100 V 10 A PNP Darlington transistor in TO-247; hFE 1000 or more (IC 5 A), VCE(sat) 2 V max (IC 5 A, IB 10 mA), no SPICE model.",
+ "family": "STMicroelectronics TIP147 (ST)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/be7d6fa7e5874097a7b8992e62d469e6.pdf?productCode=C31254",
+   "revision": "Doc ID 4132 Rev 8, April 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "19fd2344abb6da97e86b1949165bdb1867fed76ccc14af5ca6bd4b625e15d420"
+  }
+ ],
+ "package": {
+  "name": "TO-247 (ST)",
+  "body_mm": [
+   20.0,
+   15.6,
+   5.15
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 internal schematic with pin numbers; p. 7 and 8 outline (middles of E 15.45-15.75, D 19.85-20.15 and A 4.85-5.15); the height is the largest value of the outline",
+  "note": "Through-hole; front view, leads down, 1 to 3 from left to right, pitch 5.45.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 100.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 100.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 10.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 20.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.5,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 125.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 1000.0,
+   "cond": "IC 5 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 5.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_10A_ratio": {
+   "min": 500.0,
+   "cond": "IC 10 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 2.0,
+   "cond": "IC 5 A, IB 10 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 5.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 500.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_10A_V": {
+   "max": 3.0,
+   "cond": "IC 10 A, IB 40 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "max": 3.0,
+   "cond": "IC 10 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 900.0,
+   "cond": "IC 10 A, RL 3 ohm, IB1 = -IB2 = 40 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 4000.0,
+   "cond": "IC 10 A, RL 3 ohm, IB1 = -IB2 = 40 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "icbo_mA": {
+   "max": 1.0,
+   "cond": "VCB 100 V, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iceo_mA": {
+   "max": 2.0,
+   "cond": "VCE 50 V, base open, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iebo_mA": {
+   "max": 2.0,
+   "cond": "VEB 5 V, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "r_base_emitter_1_kohm": {
+   "typ": 8.0,
+   "cond": "base to emitter of the driver transistor (Figure 1)",
+   "src": "ds",
+   "loc": "p. 1 Figure 1"
+  },
+  "r_base_emitter_2_ohm": {
+   "typ": 100.0,
+   "cond": "base to emitter of the output transistor (Figure 1)",
+   "src": "ds",
+   "loc": "p. 1 Figure 1"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the case only."
+  },
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The table gives turn-on and turn-off times only (t_on_ns, t_off_ns)."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The table gives turn-on and turn-off times only (t_on_ns, t_off_ns)."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws the safe operating area only."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws the safe operating area only."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws the safe operating area only."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws the safe operating area only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  }
+ ],
+ "notes": [
+  "Darlington pair with built-in base-emitter resistors and a diode from emitter to collector."
+ ]
+}

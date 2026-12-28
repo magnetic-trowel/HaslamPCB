@@ -1,0 +1,375 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HZ0603D102R-10",
+ "manufacturer": "Laird",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Laird HZ high impedance chip ferrite bead, 1000 ohm at 100 MHz, 0.4 A, 350 mohm maximum, 0603 (1608 metric)",
+ "family": "Laird HZ high impedance multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c11c650469aba32ae4159abbde0e0bb.pdf?productCode=C2442196",
+   "retrieved": "2026-12-25",
+   "sha256": "9c6765661cf24f2dda7da8866b5b049631922e0c1fb6b61532b4dac03e521f9e",
+   "revision": "Laird Technologies catalogue \"EMI Filtering & RF Inductors\", SIP-CAT-EMI FILTERING RF 0413, 68 pages (April 2013)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.8
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 30 Dimension, row (0603): A, B, C nominal, terminal length D 0.36 mm; \"dimension (height) may vary with current and impedance rating requirements\". The catalogue has no land pattern for chip beads"
+ },
+ "params": {
+  "impedance_25MHz_ohm": {
+   "typ": 453.0,
+   "cond": "25 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "impedance_100MHz_ohm": {
+   "typ": 1000.0,
+   "cond": "100 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "impedance_500MHz_ohm": {
+   "typ": 380.0,
+   "cond": "500 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 193.0,
+   "cond": "1000 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "impedance_peak_ohm": {
+   "typ": 970.0,
+   "cond": "largest |Z|, at 140 MHz",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "srf_MHz": {
+   "typ": 140.0,
+   "cond": "frequency of the largest |Z|, 970 ohm",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "dcr_mohm": {
+   "max": 350.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "rated_current_A": {
+   "max": 0.4,
+   "cond": "DC, continuous; \"most current ratings are based upon a 40 °C temperature rise\" (p. 4 note); the catalogue gives no derating with ambient temperature",
+   "src": "sheet",
+   "loc": "p. 6 table for signal lines, row HZ0603D102R-10"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature, where no other is defined for the part",
+   "src": "sheet",
+   "loc": "p. 4 Test conditions"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, where no other is defined for the part",
+   "src": "sheet",
+   "loc": "p. 4 Test conditions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     2.9,
+     60.2
+    ],
+    [
+     8.194,
+     169.0
+    ],
+    [
+     17.66,
+     358.0
+    ],
+    [
+     30.67,
+     516.0
+    ],
+    [
+     53.84,
+     718.0
+    ],
+    [
+     82.99,
+     885.0
+    ],
+    [
+     107.6,
+     955.0
+    ],
+    [
+     130.7,
+     982.0
+    ],
+    [
+     164.1,
+     946.0
+    ],
+    [
+     201.5,
+     870.0
+    ]
+   ],
+   "cond": "no DC bias, temperature not stated; parts of the curve below 60 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 14 figure HZ0603D102R-10, curve 0 A",
+   "method": "digitized",
+   "uncertainty": "+-18 ohm (1.5% of the axis)",
+   "same_as": "HZ0603B102R-10"
+  },
+  "impedance_vs_frequency_dc0p05A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     7.847,
+     60.4
+    ],
+    [
+     16.92,
+     135.0
+    ],
+    [
+     39.34,
+     297.0
+    ],
+    [
+     71.33,
+     493.0
+    ],
+    [
+     117.3,
+     716.0
+    ],
+    [
+     144.1,
+     801.0
+    ],
+    [
+     178.9,
+     857.0
+    ],
+    [
+     217.4,
+     850.0
+    ],
+    [
+     239.6,
+     817.0
+    ],
+    [
+     278.8,
+     740.0
+    ],
+    [
+     381.5,
+     553.0
+    ],
+    [
+     522.2,
+     395.0
+    ],
+    [
+     684.4,
+     292.0
+    ],
+    [
+     978.0,
+     200.0
+    ]
+   ],
+   "cond": "0.05 A DC, temperature not stated; parts of the curve below 60 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 14 figure HZ0603D102R-10, curve 0.05 A",
+   "method": "digitized",
+   "uncertainty": "+-18 ohm (1.5% of the axis)",
+   "same_as": "HZ0603B102R-10"
+  },
+  "impedance_vs_frequency_dc0p15A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     21.7,
+     60.3
+    ],
+    [
+     52.68,
+     131.0
+    ],
+    [
+     108.8,
+     269.0
+    ],
+    [
+     167.7,
+     426.0
+    ],
+    [
+     237.0,
+     636.0
+    ],
+    [
+     291.1,
+     769.0
+    ],
+    [
+     373.4,
+     733.0
+    ],
+    [
+     420.6,
+     653.0
+    ],
+    [
+     533.6,
+     469.0
+    ],
+    [
+     669.7,
+     337.0
+    ],
+    [
+     754.3,
+     287.0
+    ]
+   ],
+   "cond": "0.15 A DC, temperature not stated; parts of the curve below 60 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 14 figure HZ0603D102R-10, curve 0.15 A",
+   "method": "digitized",
+   "uncertainty": "+-18 ohm (1.5% of the axis)",
+   "same_as": "HZ0603B102R-10"
+  },
+  "impedance_vs_frequency_dc0p2A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     31.01,
+     60.4
+    ],
+    [
+     77.77,
+     144.0
+    ],
+    [
+     153.8,
+     288.0
+    ],
+    [
+     217.4,
+     436.0
+    ],
+    [
+     307.3,
+     697.0
+    ],
+    [
+     365.4,
+     782.0
+    ],
+    [
+     394.1,
+     767.0
+    ],
+    [
+     439.2,
+     699.0
+    ],
+    [
+     533.6,
+     527.0
+    ],
+    [
+     648.3,
+     389.0
+    ],
+    [
+     813.7,
+     283.0
+    ],
+    [
+     978.0,
+     223.0
+    ]
+   ],
+   "cond": "0.2 A DC, temperature not stated; parts of the curve below 60 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 14 figure HZ0603D102R-10, curve 0.2 A",
+   "method": "digitized",
+   "uncertainty": "+-18 ohm (1.5% of the axis)",
+   "same_as": "HZ0603B102R-10"
+  },
+  "impedance_vs_dc_bias": {
+   "x": "dc_bias_A",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     0.0,
+     938.0
+    ],
+    [
+     0.05,
+     642.0
+    ],
+    [
+     0.15,
+     247.0
+    ],
+    [
+     0.2,
+     184.0
+    ]
+   ],
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 14 figure HZ0603D102R-10, curves read at 100 MHz",
+   "method": "digitized",
+   "uncertainty": "+-18 ohm (1.5% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "resistance_vs_frequency",
+   "reason": "the catalogue draws |Z| only"
+  },
+  {
+   "key": "reactance_vs_frequency",
+   "reason": "the catalogue draws |Z| only"
+  }
+ ],
+ "notes": [
+  "Curves of the figure not recorded because they could not be told apart or read around 100 MHz: 0.1 A.",
+  "The recorded bias data end at 0.2 A, below the rated 0.4 A.",
+  "Generated by partgen_laird_bead.py."
+ ]
+}

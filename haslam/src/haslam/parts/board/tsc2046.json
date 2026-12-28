@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSC2046",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TSC2046",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tsc2046.pdf",
+   "revision": "SBAS265G, October 2002, revised January 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "88219477cf1d73aef9436aec731794217f5e41d865fb4646c2bfea2151a32aa5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00028,
+   "cond": "internal reference off, +VCC = 2.7 V, 125 kHz sampling",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.00065,
+   "cond": "internal reference off, +VCC = 2.7 V, 125 kHz sampling, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With the internal reference on about 500 uA more (p. 3). The current through the touch panel while a point is measured comes on top.",
+   "used": "the chip alone, reference off"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS7846",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS7846",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads7846.pdf",
+   "revision": "SBAS125H, September 1999, revised January 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "2bb9324ddfaf59022d21d0dc65c6f1ba1469db5ae73dc2c6a1e6071abf9e9f8c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "+VCC, specified performance (2.2 to 5.25 V operating)",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.00028,
+   "cond": "quiescent current, internal reference off, fSAMPLE = 125 kHz, VCC = 2.7 V",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.00065,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With the internal reference on: 780 uA typ.",
+   "used": "internal reference off"
+  }
+ ]
+}

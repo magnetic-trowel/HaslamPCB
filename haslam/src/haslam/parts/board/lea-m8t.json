@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LEA-M8T",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "LEA-M8T",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/96734dacb7e762f662e73408333e8a91.pdf?productCode=C2763452",
+   "revision": "UBX-15025193 R08",
+   "retrieved": "2026-12-25",
+   "sha256": "7af1d305db35116b5f2880591af8a974d48d150eea540dc9ee59b3dbf88ad47a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.028,
+   "cond": "Icc, average, GPS / GLONASS / QZSS / SBAS, LEA-M8T, 3 V: 28 mA",
+   "src": "ds",
+   "loc": "p. 24, indicative power requirements"
+  },
+  "supply_min_A": {
+   "typ": 0.021,
+   "cond": "Icc, average, GPS, LEA-M8T, 3 V: 21 mA",
+   "src": "ds",
+   "loc": "p. 24, indicative power requirements"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "Iccp, maximum supply current: 67 mA",
+   "src": "ds",
+   "loc": "p. 24, indicative power requirements"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "GPS and GLONASS 28 mA on average, GPS only 21 mA (LEA); the NEO-M8T 32 and 25 mA; the most is 67 mA. An active antenna comes on top.",
+   "used": "the LEA-M8T: GPS only as the low end, two systems as nominal."
+  }
+ ]
+}

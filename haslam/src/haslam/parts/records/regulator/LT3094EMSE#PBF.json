@@ -1,0 +1,477 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT3094EMSE#PBF",
+ "manufacturer": "Analog Devices",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "LT3094EMSE: 500 mA low-noise, high-PSRR negative low-dropout regulator set by one resistor, adjustable output to -19.5 V, input to -20 V, needs a 10 uF ceramic output capacitor, MSOP-12 with pad (MSE, 05-08-1666).",
+ "family": "LT3094",
+ "variants": [
+  {
+   "mpn": "LT3094EDD#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT3094IDD#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT3094HDD#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT3094MPDD#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT3094EMSE#PBF",
+   "note": "this record"
+  },
+  {
+   "mpn": "LT3094IMSE#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LT3094HMSE#PBF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1a8bfd511d8ae1f9056ba9136e868838.pdf?productCode=C670492",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "c82438ca3359a588f6f1ad5ab5160b3f2223ec78f723be17bda753f8dc71694d",
+   "note": "copy of the maker's sheet kept by LCSC under C670492"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 20.0,
+   "cond": "magnitude, 500 mA, over the full operating temperature range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 22.0,
+   "cond": "magnitude, IN pin",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.0,
+   "max": 19.5,
+   "cond": "magnitude",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "set_current_uA": {
+   "min": 98.0,
+   "typ": 100.0,
+   "max": 102.0,
+   "cond": "SET pin, over input, output, load and the full operating temperature range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "offset_mV": {
+   "max": 2.0,
+   "cond": "VOUT less VSET, either way, over the full operating temperature range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "test range of the output voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.0001,
+   "max": 0.006,
+   "cond": "of the offset; the SET current adds 0.5 typ, 5 max nA/V times the SET resistor",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 0.06012,
+   "max": 1.002,
+   "cond": "1 to 500 mA, of the offset",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/0.5 mV; times 1/.499"
+  },
+  "current_short_A": {
+   "min": 0.55,
+   "typ": 0.75,
+   "cond": "VIN -2.3 V, output shorted; 85 mA typ at VIN -20 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 8.0,
+   "cond": "VIN -6 V, EN/UV at ground, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "typ": 1.26,
+   "max": 1.35,
+   "cond": "magnitude, EN/UV trip point, rising; below ground 1.20 to 1.33 V; hysteresis 0.2 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "thermal_shutdown_C": {
+   "typ": 167.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "minimum output capacitor, ceramic, with less than 1.5 nH of series inductance",
+   "src": "ds",
+   "loc": "p. 18 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 30.0,
+   "cond": "below, for stability",
+   "src": "ds",
+   "loc": "p. 18 output capacitor"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, E grade",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.0,
+   "cond": "MSE package",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.0,
+   "cond": "MSE package",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 235.0,
+   "max": 410.0,
+   "cond": "output 1 % low, typical at 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 2350.0,
+   "cond": "VIN at the nominal output voltage, the worst case",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 108.0,
+   "cond": "500 mA, VIN - VOUT 2 V, output beyond -1.5 V, 10 uF, CSET 4.7 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     185.0
+    ],
+    [
+     0.1,
+     185.0
+    ],
+    [
+     0.5,
+     235.0
+    ]
+   ],
+   "cond": "output 1 % low, typical at 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT3094EDD#PBF"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     275.0
+    ],
+    [
+     0.1,
+     280.0
+    ],
+    [
+     0.5,
+     410.0
+    ]
+   ],
+   "cond": "output 1 % low, typical at 25 C, max over temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT3094EDD#PBF"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     1e-05,
+     2350.0
+    ],
+    [
+     0.001,
+     2400.0
+    ],
+    [
+     0.05,
+     3100.0
+    ],
+    [
+     0.1,
+     3800.0
+    ],
+    [
+     0.5,
+     12000.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage, the worst case",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT3094EDD#PBF"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     4000.0
+    ],
+    [
+     0.05,
+     5500.0
+    ],
+    [
+     0.1,
+     6500.0
+    ],
+    [
+     0.5,
+     23000.0
+    ]
+   ],
+   "cond": "VIN at the nominal output voltage, the worst case",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT3094EDD#PBF"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     108.0
+    ],
+    [
+     10000.0,
+     94.0
+    ],
+    [
+     100000.0,
+     75.0
+    ],
+    [
+     1000000.0,
+     74.0
+    ],
+    [
+     10000000.0,
+     28.0
+    ]
+   ],
+   "cond": "120: 500 mA, VIN - VOUT 2 V, output beyond -1.5 V, 10 uF, CSET 4.7 uF; 10000: 500 mA, VIN - VOUT 2 V, output beyond -1.5 V, 10 uF, CSET 0.47 uF; 100000: 500 mA, VIN - VOUT 2 V, output beyond -1.5 V, 10 uF, CSET 0.47 uF; 1e+06: 500 mA, VIN - VOUT 2 V, output beyond -1.5 V, 10 uF, CSET 0.47 uF; 1e+07: 500 mA, VIN - VOUT 2 V, output beyond -1.5 V, 10 uF, CSET 0.47 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LT3094EDD#PBF"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = -I_SET*R_SET, I_SET 100 uA, R_SET from SET to ground",
+   "loc": "p. 17",
+   "check": "R_SET 33.2 kohm: 100 uA * 33.2 kohm = 3.32 V (computed); table 1 gives it for -3.3 V"
+  }
+ },
+ "notes": [
+  "EN/UV works with either sign: on beyond 1.26 V above or below ground.",
+  "A resistor from ILIM to ground sets the current limit: 3.75 A*kohm / R (p. 5)."
+ ],
+ "package": {
+  "name": "MSOP-12 with pad (MSE, 05-08-1666)",
+  "pins": {
+   "1": "IN",
+   "2": "IN",
+   "3": "EN/UV",
+   "4": "PG",
+   "5": "PGFB",
+   "6": "ILIM",
+   "7": "VIOC",
+   "8": "SET",
+   "9": "GND",
+   "10": "OUTS",
+   "11": "OUT",
+   "12": "OUT",
+   "13": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 32 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -2.1055,
+    -1.625,
+    0.889,
+    0.42
+   ],
+   [
+    "2",
+    -2.1055,
+    -0.975,
+    0.889,
+    0.42
+   ],
+   [
+    "3",
+    -2.1055,
+    -0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "4",
+    -2.1055,
+    0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "5",
+    -2.1055,
+    0.975,
+    0.889,
+    0.42
+   ],
+   [
+    "6",
+    -2.1055,
+    1.625,
+    0.889,
+    0.42
+   ],
+   [
+    "7",
+    2.1055,
+    1.625,
+    0.889,
+    0.42
+   ],
+   [
+    "8",
+    2.1055,
+    0.975,
+    0.889,
+    0.42
+   ],
+   [
+    "9",
+    2.1055,
+    0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "10",
+    2.1055,
+    -0.325,
+    0.889,
+    0.42
+   ],
+   [
+    "11",
+    2.1055,
+    -0.975,
+    0.889,
+    0.42
+   ],
+   [
+    "12",
+    2.1055,
+    -1.625,
+    0.889,
+    0.42
+   ],
+   [
+    "13",
+    0,
+    0,
+    1.651,
+    2.845
+   ]
+  ],
+  "body_mm": [
+   4.039,
+   3,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

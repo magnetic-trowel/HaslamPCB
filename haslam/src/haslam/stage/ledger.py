@@ -170,6 +170,12 @@ class _Ctx:
         d = self.part(uuid)
         return f"{d.get('value') or ''} {d.get('lib_id') or ''}"
 
+    def part_numbers(self, uuid):
+        """Its value with its part-number fields: what names the part, without the footprint."""
+        from haslam.circuit.roles import part_number_text
+        p = self.by_uuid.get(uuid)
+        return part_number_text(p) if p is not None else str(self.part(uuid).get("value") or "")
+
     def value(self, uuid):
         return self.part(uuid).get("value")
 
@@ -420,7 +426,7 @@ def stage_facts(board, cell, sources=None):
                        ("programmable range, set by a resistor the ledger does not read: " if prog else "") + v[4][:100], v[3])
     if rec is None and ctrl and "part table" in use:
         from haslam.excite.beliefs import lookup
-        table = lookup(ctext)
+        table = lookup(ctext, value=ctx.part_numbers(ctrl))
         t = table.get("f_sw_Hz")
         if t:
             rec = _rec(t[0], t[1], t[2], "part table", t[3][:120])
@@ -457,7 +463,7 @@ def stage_facts(board, cell, sources=None):
             rec = _rec(r[0], r[0], r[0], "datasheet", f"lowest switch rating: {r[1]}", r[2])
     if rec is None and ctrl and "part table" in use:
         from haslam.excite.beliefs import lookup
-        t = lookup(ctext).get("v_sw_max_V")
+        t = lookup(ctext, value=ctx.part_numbers(ctrl)).get("v_sw_max_V")
         if t:
             rec = _rec(t[1], t[1], t[2], "part table", t[3][:120])
     if rec is None and vin_rng and top != "boost":

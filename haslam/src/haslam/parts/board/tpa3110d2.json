@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA3110D2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TPA3110D2",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa3110d2.pdf",
+   "revision": "SLOS528F, July 2009, revised April 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "82c6edae17cca0e55a21f19aab3e304f6df5a16a20382a305e40b04d0c42cbf9"
+  }
+ ],
+ "params": {
+  "clock_kHz": {
+   "min": 250,
+   "typ": 310,
+   "max": 350,
+   "cond": "oscillator frequency",
+   "src": "ds",
+   "loc": "p. 7, AC Characteristics: 12 V"
+  },
+  "switch_high_side_mohm": {
+   "typ": 240,
+   "cond": "drain-source on-resistance, VCC = 12 V, IO = 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, DC Characteristics: 24 V"
+  },
+  "switch_low_side_mohm": {
+   "typ": 240,
+   "cond": "drain-source on-resistance, VCC = 12 V, IO = 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, DC Characteristics: 24 V"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.3,
+   "cond": "PWP package, 28 pins, exposed pad soldered",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  },
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "no load, SD = 2 V, PVCC = 12 V",
+   "src": "ds",
+   "loc": "p. 7, DC Characteristics: 12 V"
+  },
+  "supply_max_A": {
+   "typ": 2.0833,
+   "cond": "2 x 15 W into 8 ohm (THD+N 10 %, VCC = 16 V) / (efficiency 90 % x 16 V)",
+   "src": "ds",
+   "loc": "p. 7, AC Characteristics: 24 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The efficiency of 90 % stands on the first page.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

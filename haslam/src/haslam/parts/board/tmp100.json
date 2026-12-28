@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP10[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp100.pdf",
+   "revision": "SBOS231I, January 2002, revised November 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "4099b7e562d9333140b60526c32908a082ef300d019266161e9a2b118e52fc29"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.5e-05,
+   "cond": "IQ, serial bus inactive: typ 45 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00015,
+   "cond": "IQ, serial bus active, SCL frequency = 3.4 MHz: typ 150 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With traffic on the bus the current rises: 70 uA at 400 kHz, 150 uA at 3.4 MHz (typical). One sheet covers TMP100 and TMP101.",
+   "used": "bus idle as nominal, traffic at 3.4 MHz as the high end."
+  }
+ ]
+}

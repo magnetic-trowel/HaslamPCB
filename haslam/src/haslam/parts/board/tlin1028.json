@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLIN1028-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TLIN1028[35]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlin1028-q1.pdf",
+   "revision": "SLLSEX4B, August 2019, revised June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "241348755798a875730201a2ef2a2550136fd02cb6eafe70c46e36ccbb5c05df"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0012,
+   "max": 0.005,
+   "cond": "ISUPTRXDOM, transceiver only, normal mode, bus dominant: typ 1.2 mA",
+   "src": "ds",
+   "loc": "p. 5, section 7.6"
+  },
+  "supply_min_A": {
+   "typ": 0.00045,
+   "max": 0.000775,
+   "cond": "ISUPTRXREC, transceiver only, normal mode, bus recessive: typ 450 uA",
+   "src": "ds",
+   "loc": "p. 6, section 7.6"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ISUPTRXDOM, transceiver only, normal mode, bus dominant: max 5 mA",
+   "src": "ds",
+   "loc": "p. 5, section 7.6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With a voltage regulator inside: transceiver alone, normal mode, bus dominant 1.2 mA typ, 5 mA max, recessive 450 uA typ, 775 uA max. What the regulator output feeds, up to 70 or 125 mA by the package, flows through the supply pin too and is not in this number; state it as a load of its own.",
+   "used": "the transceiver alone, dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

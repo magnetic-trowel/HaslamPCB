@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VS40VUA1VWM",
+ "manufacturer": "ROHM",
+ "class": "protection",
+ "status": "research record",
+ "summary": "VS40VUA1VWM: 40 V 200 W unidirectional TVS diode in PMDE; stand-off 40 V, clamps at 64.5 V max at 3.1 A (10/1000 us pulse).",
+ "family": "ROHM VS40VUA1VWM",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0c2453d3f604155f5cb90f190bb75bea.pdf?productCode=C3699784",
+   "revision": "VS40VUA1VWM, Rev. 001, 2022-02-08",
+   "retrieved": "2026-12-25",
+   "sha256": "e5e46d508aaaa128bd7f157935fff70fdb7894cffd7e3d593de5aec05611910d"
+  }
+ ],
+ "package": {
+  "name": "PMDE (ROHM)",
+  "body_mm": [
+   2.2,
+   1.3,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0,
+    1.45,
+    1.1
+   ],
+   [
+    2,
+    0.975,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "loc": "p. 7 land pattern: cathode land 1.45 x 1.1 mm (l1, b4), anode land 0.8 x 0.8 mm (l2, b5), 2.75 mm over both (l3); body average, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 40.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 44.0,
+   "max": 50.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "40 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_10_1000us_W": {
+   "max": 200.0,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_10_1000us_A": {
+   "max": 3.1,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "on glass epoxy substrate",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 64.5,
+   "cond": "10/1000 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     47.0
+    ],
+    [
+     3.1,
+     64.5
+    ]
+   ],
+   "cond": "10/1000 us pulse, maximum; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     100.0
+    ],
+    [
+     1.0,
+     72.0
+    ],
+    [
+     2.0,
+     61.0
+    ],
+    [
+     3.0,
+     56.0
+    ],
+    [
+     5.0,
+     47.0
+    ],
+    [
+     10.0,
+     39.0
+    ],
+    [
+     20.0,
+     30.5
+    ],
+    [
+     30.0,
+     27.0
+    ],
+    [
+     40.0,
+     24.0
+    ]
+   ],
+   "cond": "1 MHz, typical, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page on a logarithmic axis, about 5 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "No table value; the figure of capacitance against voltage starts at about 100 pF."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not printed; the clamping figure at 10/1000 us is not a pulse resistance."
+  },
+  {
+   "key": "vf_V",
+   "reason": "Only a figure up to 1 A, no table value."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The sheet rates 10/1000 us only: see ipp_10_1000us_A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "The sheet rates 10/1000 us only: see ppk_10_1000us_W."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

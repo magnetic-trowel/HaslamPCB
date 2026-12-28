@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AVC1T45",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AVC1T45(?![0-9])",
+ "summary": "SN74AVC1T45: single level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74avc1t45.pdf",
+   "revision": "SCES530L - DECEMBER 2003 - REVISED JANUARY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "de9ae63b763d0829fef536a3ddcdbfa15e853a98e5ec371cdb976047d7d7a8e8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.7,
+   "cond": "VOL at VCC = 3 V, IOL = 12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 1.2 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "Ci of the control input, VI = 3.3 V or GND, VCCA = VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 130.0,
+   "max": 236.2,
+   "cond": "junction to ambient, by package: DBV 183.4, DCK 211.4, DRL 236.2, YZP 130",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC4067",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD|(?=74HC4067\\w?\\w?[EMR]))74HC4067(?!\\d)",
+ "summary": "CD74HC4067: 16-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf",
+   "revision": "SCHS209D - NOVEMBER 1998 - REVISED DECEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "be0091cbec79831f5ced7d5d42016eadb88b8fad431a1d460a94b9f4f98a421d"
+  }
+ ],
+ "params": {
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "switch_on_ohm": {
+   "typ": 90.0,
+   "max": 180.0,
+   "cond": "RON, IO = 1 mA, VIS = VCC to GND, VCC = 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 93.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

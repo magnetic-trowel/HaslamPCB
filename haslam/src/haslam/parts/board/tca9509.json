@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9509",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA9509(?![0-9])",
+ "summary": "TCA9509: I2C bus repeater with level shift.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9509.pdf",
+   "revision": "SCPS225E - AUGUST 2011 - REVISED OCTOBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "10c352d8f53701628efc9b9888e3d4901355d2ed436519cda22e2d8a8e60d186"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.9,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "min": 0.0002,
+   "typ": 0.0005,
+   "max": 0.0011,
+   "cond": "ICC of VCCB, quiescent, port B static high",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0011,
+   "cond": "ICC of VCCB, quiescent, port B static high",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "output_low_V": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "VOLB, SDAB and SCLB, IOL = 6 mA",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

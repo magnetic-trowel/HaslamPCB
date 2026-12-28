@@ -1,0 +1,289 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CJBA3134K",
+ "manufacturer": "JSCJ",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "20 V N-channel MOSFET in DFN1006-3; 250 / 500 mohm typ/max at VGS 4.5 V, VGS max 12 V, 0.75 A continuous.",
+ "family": "JSCJ CJBA series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.jscj-elec.com/uploads/20250805/e90f32e3bf23611f9b716a9d95e3445b.pdf",
+   "revision": "Rev. - 2.5",
+   "retrieved": "2026-12-25",
+   "sha256": "a03f5084652be6cc06719423cc8efb5a9a176bccb15da8b013b7ef8288ede425"
+  }
+ ],
+ "package": {
+  "name": "DFN1006-3 (DFN1006-3L, JSCJ)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "pins": {
+   "G": "G",
+   "S": "S",
+   "D": "D"
+  },
+  "lands_mm": [
+   [
+    "D",
+    -0.3,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    "S",
+    0.35,
+    -0.2,
+    0.5,
+    0.2
+   ],
+   [
+    "G",
+    0.35,
+    0.2,
+    0.5,
+    0.2
+   ]
+  ],
+  "loc": "p. 4 \"DFN1006-3L Suggested Pad Layout\": drain pad 0.50 x 0.60 mm, gate and source pads 0.50 x 0.20 mm with 0.20 between them, 0.65 from the drain pad. The sheet names the pads in the top view of p. 1 and numbers none. Body: middles of D 0.95-1.05, E 0.55-0.65, height is the 0.55 maximum; origin at the body centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 12.0,
+   "min": -12.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 0.75,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 1.8,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 0.275,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 455.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.35,
+   "typ": 0.75,
+   "max": 1.1,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 20000.0,
+   "cond": "VGS 10 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "VGS 4.5 V, ID 0.15 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 300.0,
+   "max": 700.0,
+   "cond": "VGS 2.5 V, ID 0.15 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 370.0,
+   "max": 900.0,
+   "cond": "VGS 1.8 V, ID 0.15 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_1V5_mohm": {
+   "typ": 460.0,
+   "cond": "VGS 1.5 V, ID 20 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_1V2_mohm": {
+   "typ": 1200.0,
+   "cond": "VGS 1.2 V, ID 10 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.15,
+   "cond": "VDS 10 V, ID 0.15 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 0.15 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 79.0,
+   "max": 120.0,
+   "cond": "VDS 16 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 13.0,
+   "max": 20.0,
+   "cond": "VDS 16 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 9.0,
+   "max": 15.0,
+   "cond": "VDS 16 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 6.7,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 4.8,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 17.3,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 7.4,
+   "cond": "VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet has no RDS(on) against temperature figure that could be read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The sheet has no capacitance figure that could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The sheet has no capacitance figure that could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The sheet has no gate-charge figure that could be read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The RDS(on) against VGS figure gave 0 curves instead of two."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate-source charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate-drain charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [],
+   "says": "package.lands_mm: the suggested pad layout on p. 4 prints 0.350 mm between the middles of the gate and source pads, but 0.200 mm wide pads with 0.200 mm between them are 0.400 mm apart; the 0.600 mm over all agrees with 0.400",
+   "used": "0.400 mm between the middles, from the pad width, the space between the pads and the size over all"
+  }
+ ],
+ "notes": []
+}

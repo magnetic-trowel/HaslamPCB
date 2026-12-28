@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1402SN33T1G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1402SN33T1G: 0.8 V start-up, 3.3 V fixed output boost up to 200 mA, internal switch, external Schottky, pulse-frequency control, TSOP-5.",
+ "family": "NCP1402",
+ "variants": [
+  {
+   "mpn": "NCP1402SN33T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1402-d.pdf",
+   "revision": "Rev. 10",
+   "retrieved": "2026-12-24",
+   "sha256": "0e5e048a441d2e593cfaadc88d9aaf1e9d6b7a61efa181cc0f9f578292d61c12",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOP-5 (SOT-23-5)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 19",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "CE",
+   "2": "OUT",
+   "3": "NC",
+   "4": "GND",
+   "5": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "at OUT",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vout_V": {
+   "min": 3.218,
+   "typ": 3.3,
+   "max": 3.383,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_max_us": {
+   "min": 3.6,
+   "typ": 5.5,
+   "max": 7.6,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "min": 1000.0,
+   "typ": 1450.0,
+   "max": 1900.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "typ": 78.0,
+   "max": 85.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "start_V": {
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "hold_V": {
+   "min": 0.3,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 0.3,
+   "typ": 2.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_voltage_limit_V": {
+   "min": 0.45,
+   "typ": 0.65,
+   "max": 0.9,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_sink_mA": {
+   "min": 130.0,
+   "typ": 200.0,
+   "cond": "0.4 V at LX",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 13.0,
+   "max": 15.0,
+   "cond": "VOUT 0.5 V above its setting",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "supply_switching_uA": {
+   "typ": 45.0,
+   "max": 60.0,
+   "cond": "VOUT 0.96 times its setting",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "Ta -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V fixed",
+   "src": "ds",
+   "loc": "p. 5 output voltage",
+   "check": "The last two digits before T1G name the voltage."
+  },
+  "clock_setting": {
+   "expr": "No fixed clock: pulse-frequency control.",
+   "src": "ds",
+   "loc": "p. 2 \"PFM\"",
+   "check": "No clock to compute.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start-up and the hold voltage and no operating range of the input."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Fixed output voltage; see vout_V."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The switch is limited by its voltage (switch_voltage_limit_V), not by a current in the table."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "No fixed clock: pulse-frequency control with a longest on time (on_time_max_us) and a shortest off time (off_time_min_ns)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the longest on time (on_time_max_us)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51216RUKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51216RUKR: 3-28 V conversion input DDR memory supply: synchronous step-down controller for external N-channel transistors (0.7 to 1.8 V), 2 A sink and source termination regulator and buffered reference, 300 or 400 kHz by a resistor, low-side on-resistance current limit, WQFN-20 (RUK0020B).",
+ "family": "TPS51216",
+ "variants": [
+  {
+   "mpn": "TPS51216RUKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51216.pdf",
+   "revision": "SLUSAB9A - NOVEMBER 2010 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "b2f0a2f807a6f6eb007d64e604a9fd0f54c1d36c4aa65a100951a927ec4c5cf0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 28.0,
+   "cond": "conversion input; the chip runs from 5 V at V5IN",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.7,
+   "max": 1.8,
+   "cond": "VDDQ",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 94.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 58.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 64.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 31.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 58.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 590.0,
+   "cond": "V5IN, no load, S3 and S5 high",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "V5IN, S3 and S5 low",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vref_V": {
+   "min": 1.782,
+   "typ": 1.8,
+   "max": 1.818,
+   "cond": "VREF output, to 300 uA, TA -40 to 85 C; it feeds the divider at REFIN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 300.0,
+   "cond": "MODE 100 kohm, VIN 12 V, VDDQ 1.8 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_200k_kHz": {
+   "typ": 400.0,
+   "cond": "MODE 200 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TRIP source",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 190.0,
+   "typ": 200.0,
+   "max": 210.0,
+   "cond": "TRIP at 1.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.2,
+   "typ": 4.4,
+   "max": 4.5,
+   "cond": "V5IN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "clock_range_kHz": {
+   "min": 300,
+   "max": 400,
+   "cond": "typical values of the two settings",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Resistor from MODE to ground: 200 or 47 kohm 400 kHz, 100 or 68 kohm 300 kHz; it also picks the discharge mode",
+   "src": "ds",
+   "loc": "p. 16 table 2",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "100 kohm: 300 kHz"
+  },
+  "output_setting": {
+   "expr": "VDDQ follows REFIN: V = 1.8 V*R2/(R1 + R2), R1 from VREF to REFIN, R2 from REFIN to ground; VTT and VTTREF are half of VDDQSNS",
+   "src": "ds",
+   "loc": "p. 17 figure",
+   "check": "R1 10 kohm, R2 49.9 kohm: 1.50 V (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "V_TRIP = R_TRIP*10 uA, 0.2 to 3 V; valley current V_TRIP/(8*R_DS(on))",
+   "src": "ds",
+   "loc": "p. 20 eq. 4",
+   "check": "100 kohm, 5 mohm: 25 A valley (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output follows REFIN, set by a divider from the 1.8 V VREF output"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "WQFN-20 (RUK0020B)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "VTTSNS",
+   "2": "VLDOIN",
+   "3": "VTT",
+   "4": "VTTGND",
+   "5": "VTTREF",
+   "6": "VREF",
+   "7": "GND",
+   "8": "REFIN",
+   "9": "VDDQSNS",
+   "10": "PGND",
+   "11": "DRVL",
+   "12": "V5IN",
+   "13": "SW",
+   "14": "DRVH",
+   "15": "VBST",
+   "16": "S5",
+   "17": "S3",
+   "18": "TRIP",
+   "19": "MODE",
+   "20": "PGOOD",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "2",
+    -1.4,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "4",
+    -1.4,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "5",
+    -1.4,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "6",
+    -0.8,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "7",
+    -0.4,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "8",
+    0.0,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "9",
+    0.4,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "10",
+    0.8,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "11",
+    1.4,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "12",
+    1.4,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "13",
+    1.4,
+    -0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "14",
+    1.4,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "15",
+    1.4,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "16",
+    0.8,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "17",
+    0.4,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "18",
+    -0.0,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "19",
+    -0.4,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "20",
+    -0.8,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "21",
+    0,
+    0,
+    1.7,
+    1.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 RUK0020B land pattern"
+ }
+}

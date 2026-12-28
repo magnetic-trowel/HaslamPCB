@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SCD30",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SCD30(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/media/documents/4EAF6AF8/61652C3C/Sensirion_CO2_Sensors_SCD30_Datasheet.pdf",
+   "revision": "Version 1.0, D1, May 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "8c47d6e4ca180ec893d8f47e24e175d9e81df42a2d26c16a6e9770c48f962a22"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.3,
+   "max": 5.5,
+   "cond": "DC supply voltage",
+   "src": "ds",
+   "loc": "p. 3, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "average current, update interval 2 s: 19 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.075,
+   "cond": "maximum current during a measurement: 75 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "On average 19 mA with one reading every 2 s, up to 75 mA during a measurement.",
+   "used": "the average as nominal, the maximum during a measurement as the high end."
+  }
+ ]
+}

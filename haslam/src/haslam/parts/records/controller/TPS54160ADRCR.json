@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54160ADRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54160ADRCR: 3.5-60 V input, 1.5 A step-down converter with an integrated 200 mohm high-side switch, external diode, 100 kHz to 2.5 MHz by a resistor, synchronizable, 0.8 V reference, peak current mode control, pulse skipping at light load, soft start and tracking, VSON-10 (DRC0010J).",
+ "family": "TPS54160",
+ "variants": [
+  {
+   "mpn": "TPS54160ADRCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS54160ADGQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS54160DGQR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54160a.pdf",
+   "revision": "SLVSB56C - MAY 2012 - REVISED FEBRUARY 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "7ff4a98bb1452df8c34e56edb354b9dd9074bb6f9475c143ebcf0da097e82514"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 60.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.3,
+   "max": 4.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "max": 410.0,
+   "cond": "VIN 12 V, BOOT-PH 6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 58.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 116.0,
+   "max": 136.0,
+   "cond": "not switching, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.8,
+   "typ": 2.7,
+   "cond": "VIN 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "tsd_C": {
+   "typ": 182.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2500.0,
+   "cond": "by a resistor",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 581.0,
+   "max": 720.0,
+   "cond": "RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 2.0,
+   "cond": "SS/TR",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 130.0,
+   "cond": "typical, from the text",
+   "src": "ds",
+   "loc": "p. 23 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 65.0,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 8.0,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.5,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.8,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 206033/f_SW^1.0888 kohm (f_SW in kHz) from RT/CLK to ground",
+   "src": "ds",
+   "loc": "p. 23 eq. 11",
+   "set_by": "resistor",
+   "check": "581 kHz: 201 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 31.25 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V*0.8/2 uA, C_SS from the soft-start pin to ground; the sheet counts from 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 18 eq. 6",
+   "check": "10 nF: 3.2 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 = (V_START - V_STOP)/2.9 uA, R2 = 1.25 V/((V_START - 1.25 V)/R1 + 0.9 uA), R1 from the input to EN, R2 from EN to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 2 and 3",
+   "check": "on at 8 V, off at 7 V: 344.8 and 61.1 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "EN",
+   "4": "SS/TR",
+   "5": "RT/CLK",
+   "6": "PWRGD",
+   "7": "VSENSE",
+   "8": "COMP",
+   "9": "GND",
+   "10": "PH",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 59 DRC0010J land pattern"
+ }
+}

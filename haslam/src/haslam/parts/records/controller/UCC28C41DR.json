@@ -1,0 +1,532 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28C41DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28C41DR: 18 V max supply, single-output low-side gate driver controller for flyback, boost, forward and SEPIC converters: fixed-frequency peak-current-mode PWM with a 1 V sense threshold, RC-set clock up to 1 MHz, 48 % maximum duty cycle, starts at 7 V, SOIC-8 (D0008A).",
+ "family": "UCC28C40-45 and UCC38C40-45 (low-power UCx84x)",
+ "variants": [
+  {
+   "mpn": "UCC28C40DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C40DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C41DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28C41DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C42DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C42DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C43DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C43DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C44DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C44DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C45DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C45DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C40DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C40DGK",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C41DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C41DGK",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C42DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C42DGK",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C43DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C43DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C44DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C44DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C45DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC38C45DGK",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28c43.pdf",
+   "revision": "SLUS458I - JULY 2000 - REVISED JUNE 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "16fbbfbdfd240eb243d7c15970b84642ea595e362fa2b7d2f8e500ef5ea069fb"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUM521",
+   "revision": "SLUM521 \"UCC28C43 unencrypted PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "e246d10eb469cfc46d2fe5ffe19e4f304cfca19bf0ccab92934a0a8d2a456379",
+   "note": "ucc28c43_trans_unencrypted.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 18.0,
+   "cond": "supply pin; the lower end is uvlo_falling_V, and a start resistor lets the converter run from a higher input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "feedback input over temperature, VCOMP 2.5 V; 2.475 to 2.525 V at 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vref_out_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VREF pin, 1 mA, 25 C; 4.82 to 5.18 V in all",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 100.0,
+   "max": 2000.0,
+   "cond": "VFB 5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gain_dB": {
+   "min": 65.0,
+   "typ": 90.0,
+   "cond": "open loop",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "min": 1.0,
+   "typ": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_sink_mA": {
+   "min": 2.0,
+   "typ": 14.0,
+   "cond": "VFB 2.7 V, COMP 1.1 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_source_mA": {
+   "min": 0.5,
+   "typ": 1.0,
+   "cond": "VFB 2.3 V, COMP 5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "CS, VFB below 2.4 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_sense_gain_V_V": {
+   "min": 2.85,
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "COMP to CS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "comp_offset_V": {
+   "typ": 1.15,
+   "cond": "COMP to CS, VCS 0 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "cs_to_output_delay_ns": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 5.5,
+   "max": 15.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_pullup_ohm": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "1 nF, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "startup_current_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "VDD 0.5 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2300.0,
+   "max": 3000.0,
+   "cond": "FB and CS at 0 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 6.5,
+   "typ": 7.0,
+   "max": 7.5,
+   "cond": "start threshold",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 6.1,
+   "typ": 6.6,
+   "max": 7.1,
+   "cond": "minimum operating voltage after the start",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 47.0,
+   "typ": 48.0,
+   "cond": "VFB below 2.4 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "note": "the output runs at half the oscillator frequency"
+  },
+  "theta_ja_K_W": {
+   "typ": 128.9,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 71.7,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 72.3,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 23.4,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 71.5,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "oscillator_kHz": {
+   "min": 50.5,
+   "typ": 53.0,
+   "max": 55.0,
+   "cond": "oscillator, RT 10 kohm and CT 3.3 nF, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 25.25,
+   "typ": 26.5,
+   "max": 27.5,
+   "cond": "the switching frequency of the output, half of oscillator_kHz",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "method": "computed"
+  },
+  "oscillator_range_kHz": {
+   "max": 1000.0,
+   "cond": "oscillator, set by RT and CT; the sheet says above 1 MHz",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "clock_range_kHz": {
+   "max": 500.0,
+   "cond": "the switching frequency of the output, half of oscillator_range_kHz",
+   "src": "ds",
+   "loc": "p. 14 Specifications",
+   "method": "computed"
+  },
+  "model_clock_discharge_mA": {
+   "typ": 8.4,
+   "cond": "timing capacitor discharge current",
+   "src": "model",
+   "loc": "ucc28c43_trans_unencrypted.lib: GBDISCH RTCT GND Value = { IF ( V(8,GND) < 2.5 & V(13,GND) > 2.5, 8.4M",
+   "method": "model"
+  },
+  "model_current_sense_threshold_mV": {
+   "typ": 1000.0,
+   "cond": "limit of the COMP signal at the PWM comparator",
+   "src": "model",
+   "loc": "ucc28c43_trans_unencrypted.lib: IF ( V(11,GND) > 1, 1, V(11,GND) )",
+   "method": "model"
+  },
+  "model_current_sense_gain_V_V": {
+   "typ": 3.0,
+   "cond": "divider of 2 Mohm over 1 Mohm",
+   "src": "model",
+   "loc": "ucc28c43_trans_unencrypted.lib: R4 12 11 2MEG",
+   "method": "computed"
+  },
+  "model_gate_pullup_ohm": {
+   "typ": 10.0,
+   "cond": "drain resistance of the upper switch",
+   "src": "model",
+   "loc": "ucc28c43_trans_unencrypted.lib: _NMOS NMOS KP=1 NSUB=1E9 RD=10",
+   "method": "model"
+  },
+  "model_gate_pulldown_ohm": {
+   "typ": 5.5,
+   "cond": "drain resistance of the lower switch",
+   "src": "model",
+   "loc": "ucc28c43_trans_unencrypted.lib: _PMOS PMOS KP=1 RD=5.5",
+   "method": "model"
+  },
+  "model_vref_out_ohm": {
+   "typ": 0.158,
+   "cond": "series resistance of the 5 V reference",
+   "src": "model",
+   "loc": "ucc28c43_trans_unencrypted.lib: RREG 10 VREF 0.158",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT from VREF to RT/CT and CT from RT/CT to ground set the oscillator by the curves of Fig. 6-1; the 50 % versions switch at half that rate. For this version the law gives oscillator_kHz, and clock_kHz is half of it",
+   "src": "ds",
+   "loc": "p. 9 Fig. 6-1, p. 15",
+   "method": "graph",
+   "check": "printed points: 10 kohm and 3.3 nF give 53 kHz (p. 7), 15.4 kohm and 1 nF give 110 kHz (p. 15)",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "FB is held at 2.5 V: V = 2.5 V*(1 + R_top/R_bottom) for a divider on the output or on an auxiliary winding; with an optocoupler the error amplifier outside sets it",
+   "src": "ds",
+   "loc": "p. 15 FB",
+   "method": "text",
+   "check": "R_top = R_bottom: 5 V (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_peak = V_CS/R_CS, V_CS 1 V typ (0.9 to 1.1 V)",
+   "src": "ds",
+   "loc": "p. 19 eq. 2",
+   "check": "R_CS 0.1 ohm: 10 A (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM521",
+   "kind": "spice",
+   "note": "UCC28C43 unencrypted PSpice transient model, ucc28c43_trans_unencrypted.lib; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM033",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside: 1 V typ over R_CS; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet; the CS to output delay is 35 ns typ"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "The vendor model is of the UCC28C43; the versions differ in the start and stop thresholds and in the duty limit, which are left out of the model values."
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "CS",
+   "4": "RT/CT",
+   "5": "GND",
+   "6": "OUT",
+   "7": "VDD",
+   "8": "VREF"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 54 D0008A land pattern"
+ }
+}

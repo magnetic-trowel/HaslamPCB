@@ -1,0 +1,129 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RI-0515S",
+ "manufacturer": "RECOM",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)RI-0515S(/P)?(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated unregulated DC-DC module, 2 W, SIP4",
+ "family": "RECOM RI",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://recom-power.com/pdf/Econoline/RI.pdf",
+   "revision": "REV.: 2/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "525f13a7992733257945bd1e3e60f16c94215c65b656022f07a9486daf91ed6c"
+  }
+ ],
+ "params": {
+  "clock_kHz": {
+   "min": 20.0,
+   "typ": 50.0,
+   "max": 85.0,
+   "cond": "internal operating frequency",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ripple_mV": {
+   "max": 200.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "isolation_kV": {
+   "min": 1.0,
+   "cond": "DC, input to output, tested 1 s",
+   "src": "ds",
+   "loc": "p. 3, Protections"
+  },
+  "isolation_capacitance_pF": {
+   "min": 30.0,
+   "max": 85.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 3, Protections"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, full load",
+   "src": "ds",
+   "loc": "p. 4, Environmental"
+  },
+  "vin_nominal_V": {
+   "typ": 5.0,
+   "cond": "nominal input",
+   "src": "ds",
+   "loc": "p. 1, selection table"
+  },
+  "vin_tolerance_pct": {
+   "max": 10.0,
+   "cond": "input voltage range about the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "vin_min_V": {
+   "min": 4.5,
+   "cond": "5 V nominal less 10 %",
+   "src": "ds",
+   "loc": "p. 1, selection table"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "5 V nominal plus 10 %",
+   "src": "ds",
+   "loc": "p. 1, selection table"
+  },
+  "vout_V": {
+   "typ": 15.0,
+   "cond": "nominal output, not regulated",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 0.133,
+   "cond": "rated output current: max 133 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "min": 80.0,
+   "max": 85.0,
+   "cond": "full load, nominal input, range over the input voltages of the series",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 680.0,
+   "cond": "largest capacitive load, start within 1 s",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "SIP4 11.5x7.6x10.2mm",
+  "body_mm": [
+   11.5,
+   7.6,
+   10.2
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 4, Dimension and Physical Characteristics"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states no input current without load."
+  }
+ ],
+ "notes": [
+  "The output is not regulated: it follows the input voltage and falls with the load."
+ ]
+}

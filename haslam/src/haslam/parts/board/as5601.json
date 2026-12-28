@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS5601",
+ "manufacturer": "ams",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS5601(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/719b6fbdf0b9c43dcd12c3e81c03581d.pdf?productCode=C2655200",
+   "revision": "v1-07, 2016-Sep-09",
+   "retrieved": "2026-12-25",
+   "sha256": "3f6497b43697f18a97aacacb57db5687a73fc7876fe0707fb864f8aa150f8653"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0065,
+   "cond": "IDD, PM = 00, always on: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 5, figure 6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: always on 6.5 mA, polling every 5 ms 3.4 mA, every 20 ms 1.8 mA, every 100 ms 1.5 mA; without the load on the output.",
+   "used": "always on as nominal and maximum, the sheet prints no typical value."
+  }
+ ]
+}

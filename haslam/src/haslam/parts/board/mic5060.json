@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC5060",
+ "manufacturer": "Micrel (Microchip)",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)MIC5060",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b8e9bcf7e36bbc166190f1150cd1db72.pdf",
+   "revision": "M9999-021610-C, February 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "0c8804a8344425ad95287c0088a114b1a0125f9e6fcf91ff19399cfc0fa5c9cc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.75,
+   "max": 30,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "V+ = 30 V, input asserted",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "V+ = 30 V, input asserted, maximum",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "V+ = 30 V, input not asserted",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

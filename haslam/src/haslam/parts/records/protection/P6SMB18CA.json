@@ -1,0 +1,212 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P6SMB18CA",
+ "manufacturer": "Littelfuse",
+ "class": "protection",
+ "status": "research record",
+ "summary": "P6SMB18CA: 15.3 V 600 W bidirectional TVS diode in SMB; stand-off 15.3 V, clamps at 25.5 V max at 24.2 A (10/1000 us pulse), 1240 pF.",
+ "family": "Littelfuse P6SMB, TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c816237501df7c54234ecb75a86d6e91.pdf?productCode=C126829",
+   "revision": "P6SMB Series, Revised: 10/15/18",
+   "retrieved": "2026-12-25",
+   "sha256": "b6348253de2b99e68d0c20a297d53ecd60386a4b3c0824999b22426b16e63dc5"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA, Littelfuse)",
+  "body_mm": [
+   4.75,
+   3.94,
+   2.61
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.45,
+    0,
+    2.16,
+    2.26
+   ],
+   [
+    2,
+    2.45,
+    0,
+    2.16,
+    2.26
+   ]
+  ],
+  "loc": "p. 5 \"Solder Pads\": gap 2.74 mm MAX, pads 2.16 mm MIN long, 2.26 mm MIN high; body maxima of the outline",
+  "note": "The solder pads are given only as limits; the lands are the smallest pads at the largest gap. Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 15.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 17.1,
+   "max": 18.9,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "15.30 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 24.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "steady state, infinite heat sink at 50 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "cj_pF": {
+   "typ": 1240.0,
+   "cond": "0 V, 1 MHz, 25 C, typical of the series at this voltage",
+   "src": "ds",
+   "loc": "p. 4 Figure 5 typical junction capacitance, the bidirectional lines at VBR 18 V, the middle of its limits",
+   "method": "digitized",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 8 %"
+  },
+  "vclamp_V": {
+   "max": 25.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 24.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     18.9
+    ],
+    [
+     24.2,
+     25.5
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     1240.0
+    ],
+    [
+     15.3,
+     714.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points, 0 V and VR, taken as the stand-off voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 8 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve.",
+  "The sheet claims 30 kV air and contact discharge (IEC 61000-4-2) in its feature list."
+ ]
+}

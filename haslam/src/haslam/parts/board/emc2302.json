@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EMC2302",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)EMC2302",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ea6fc0a0c2d145bd600d2b3ae7ae45c3.pdf",
+   "revision": "DS20006532A, 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "6cb6c487d2a6d82796c8a3e4815222f1b1c65c641b6bbf9d334d63cc70e1e344"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "both channels active",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.00055,
+   "cond": "both channels active, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ }
+}

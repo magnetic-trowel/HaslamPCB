@@ -1,0 +1,184 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PHR1ELB391MC10LL50WPE3",
+ "manufacturer": "Jianghai",
+ "class": "capacitor",
+ "technology": "aluminium hybrid",
+ "status": "research record",
+ "summary": "Jianghai PH LB conductive polymer hybrid aluminium electrolytic, radial leads, 125 °C, 390 uF +-20 % 25 V, radial can 10 x 10 mm, 5 mm pitch, 20 mohm ESR at 100 kHz, 2 A ripple at 100kHz, 125 °C, 4000 h",
+ "family": "Jianghai PH LB conductive polymer hybrid aluminium electrolytic, radial leads, 125 °C",
+ "variants": [
+  "PHR1ELB391MC10CE50WPE3 (leads cut to 3.5 mm)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://jianghai-europe.com/wp-content/uploads/JE26_PH_LB_LB.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "d91c9dc6cd90a9350cce3d5241084482c379b7c1abdff8f794a7a2d39b7a3149",
+   "revision": "Jianghai PH LB series data sheet, v2026.1"
+  }
+ ],
+ "package": {
+  "name": "radial can 10 x 10 mm, 5 mm pitch",
+  "body_mm": [
+   10.0,
+   10.0,
+   11.5
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-)"
+  },
+  "src": "sheet",
+  "loc": "p. 5 \"Dimensions for loose, long-lead type\" and p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3; diameter nominal, +0.5 mm at most; body height: the maximum, length +1.5 mm; the longer lead is the anode"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 312.0,
+   "typ": 390.0,
+   "max": 468.0,
+   "cond": "120 Hz, 20 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "rated_V": {
+   "max": 25.0,
+   "cond": "rated voltage",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3"
+  },
+  "surge_V": {
+   "max": 28.75,
+   "cond": "1.15 x rated voltage",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\"",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.14,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3"
+  },
+  "esr_100kHz_mohm": {
+   "max": 20.0,
+   "cond": "100 kHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3",
+   "shared_as": "EEHZA1E331P"
+  },
+  "ripple_current_100kHz_125C_A": {
+   "max": 2.0,
+   "cond": "100 kHz, 125 °C, rms (100 kHz to 500 kHz)",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3",
+   "shared_as": "EEHZC1E331P"
+  },
+  "leakage_current_uA": {
+   "max": 98.0,
+   "cond": "after 2 minutes, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3"
+  },
+  "endurance_s": {
+   "min": 14400000.0,
+   "cond": "4000 h, rated voltage with the rated ripple current at 125 °C",
+   "src": "sheet",
+   "loc": "p. 2 lifetime table"
+  },
+  "ripple_factor_120Hz_fraction": {
+   "typ": 0.13,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.45,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_5kHz_fraction": {
+   "typ": 0.65,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.75,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_20kHz_fraction": {
+   "typ": 0.85,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_30kHz_fraction": {
+   "typ": 0.85,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_100kHz_fraction": {
+   "typ": 1.0,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "impedance_ratio_m25C_ratio": {
+   "max": 1.5,
+   "cond": "Z(-25 °C)/Z(+20 °C) at a frequency the sheet does not give",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "impedance_ratio_m55C_ratio": {
+   "max": 2.0,
+   "cond": "Z(-55 °C)/Z(+20 °C) at a frequency the sheet does not give",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "lead_pitch_mm": {
+   "typ": 5.0,
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "straight leads",
+   "src": "sheet",
+   "loc": "p. 5 \"Dimensions for loose, long-lead type\""
+  },
+  "body_height_mm": {
+   "typ": 10.0,
+   "max": 11.5,
+   "cond": "length without the leads",
+   "src": "sheet",
+   "loc": "p. 5 \"Dimensions for loose, long-lead type\" and p. 3 ratings table, row PHR1ELB391MC10◊◊50WPE3"
+  }
+ },
+ "notes": [
+  "Generated by partgen_bulkcap.py; the sheet gives no curve of impedance or ESR over frequency for this part."
+ ]
+}

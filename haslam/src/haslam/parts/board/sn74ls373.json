@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS373",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS373(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls373.pdf",
+   "revision": "SDLS165B, revised August 2002",
+   "retrieved": "2026-12-24",
+   "sha256": "0264fa802e49a9a7713c900cb813bd218082649e3bc3d76b53e355cc2ba0cc94"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions, SN74LS column"
+  },
+  "supply_A": {
+   "typ": 0.024,
+   "cond": "ICC, VCC = MAX, output control at 4.5 V (outputs disabled), 'LS373: typ 24 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, SN74LS column"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "ICC, VCC = MAX, output control at 4.5 V (outputs disabled), 'LS373: max 40 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, SN74LS column"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the static supply current of the whole package only, no switching-current figure. The 'LS374 on the same line is a different part (27 mA typ).",
+   "used": "the typical value as nominal and the maximum as the high end; the evaluator takes the low end as a third of the nominal value"
+  }
+ ]
+}

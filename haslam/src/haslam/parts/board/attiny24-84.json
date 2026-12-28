@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny24/44/84 (not the A types)",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny[248]4([^0-9A]|AT|$)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://wiki.rtsys.informatik.uni-kiel.de/bin/download/Projects/Archive/Real-Time%20Project%20SS%2016%20Home/REdS%20Lecture/Serie%202/WebHome/attiny84.pdf?rev=1.2&rev=1.2",
+   "revision": "8006K-AVR-10/10",
+   "retrieved": "2026-12-25",
+   "sha256": "304cec529f98f09c38f0dd70c7db169c76579ce214bd41f098ca0e3d62095be7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "active, 8 MHz, VCC = 5 V: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 175, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0015,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 175, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "active, 8 MHz, VCC = 5 V, maximum: max 9 mA",
+   "src": "ds",
+   "loc": "p. 175, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet is of the ATtiny24/44/84; the A types have their own sheet with other values. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ]
+}

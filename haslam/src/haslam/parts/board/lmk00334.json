@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK00334",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK00334",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk00334.pdf",
+   "revision": "SNAS635F, December 2013, revised August 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "f9eaa8e130fedb7b6aa96c1db5e7534aacf930a4ae58743bea30eafd4fbbb1a5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1235,
+   "cond": "computed: 8.5 mA + 50 mA + 65 mA, core + HCSL banks + HCSL outputs, typ",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.169,
+   "cond": "computed: 13.5 mA + 58.5 mA + 81.5 mA + 5.5 mA + 10 mA, core with crystal, HCSL banks, HCSL outputs, LVCMOS core and output, maxima",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core 8.5 mA typ, both HCSL banks 50 mA in the core and 65 mA at the outputs; the LVCMOS output adds 3.5 mA and 9 mA. The load current of the outputs is in it (50 ohm).",
+   "used": "all HCSL outputs as nominal, every output with the crystal oscillator at the maxima as the high end."
+  }
+ ]
+}

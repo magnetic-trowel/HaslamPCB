@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1253BSN65T1G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1253BSN65T1G: current-mode flyback controller for an external MOSFET, 65 kHz with frequency foldback, auto-recovery overload protection, TSOP-6.",
+ "family": "NCP1253",
+ "variants": [
+  {
+   "mpn": "NCP1253BSN65T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/be6a132e569953777c281aab42e1e5a6.pdf",
+   "revision": "Rev. 1",
+   "retrieved": "2026-12-24",
+   "sha256": "86777131de829dd620fce500f86d59d4a53007f68cb5fecf65407c896f56fe3e",
+   "note": "copy of the maker's sheet kept by LCSC under C190290"
+  }
+ ],
+ "package": {
+  "name": "TSOP-6 (SOT-23-6)",
+  "loc": "pins from p. 1; body (greatest height) and lands from the drawing on p. 15",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.125,
+    -0.95,
+    0.95,
+    0.6
+   ],
+   [
+    2,
+    -1.125,
+    -0.0,
+    0.95,
+    0.6
+   ],
+   [
+    3,
+    -1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    4,
+    1.125,
+    0.95,
+    0.95,
+    0.6
+   ],
+   [
+    5,
+    1.125,
+    -0.0,
+    0.95,
+    0.6
+   ],
+   [
+    6,
+    1.125,
+    -0.95,
+    0.95,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "FB",
+   "3": "NC",
+   "4": "CS",
+   "5": "VCC",
+   "6": "DRV"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 360.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 16.0,
+   "typ": 18.0,
+   "max": 20.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 8.2,
+   "typ": 8.8,
+   "max": 9.4,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_uA": {
+   "max": 15.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "max": 2200.0,
+   "cond": "65 kHz, no load at DRV",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_threshold_mV": {
+   "min": 744.0,
+   "typ": 800.0,
+   "max": 856.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "blanking_ns": {
+   "typ": 300.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 61.0,
+   "typ": 65.0,
+   "max": 71.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 76.0,
+   "typ": 80.0,
+   "max": 84.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_ovp_V": {
+   "min": 24.0,
+   "typ": 25.5,
+   "max": 27.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "fault_timer_ms": {
+   "min": 100.0,
+   "typ": 130.0,
+   "max": 160.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "Folds back to 26 kHz at light load.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.8 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "check": "computed: 0.5 ohm: 1.6 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 28 V."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.8 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and the delay (sense_delay_ns)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum junction temperature of 150 C is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STGB19NC60KDT4",
+ "manufacturer": "STMicroelectronics",
+ "class": "igbt",
+ "status": "research record",
+ "summary": "STGB19NC60KDT4: short-circuit rugged IGBT with diode, 600 V, 20 A, D2PAK, TO-263 (D2PAK type B).",
+ "family": "STMicroelectronics PowerMESH STGx19NC60KD, short-circuit rugged IGBT with diode",
+ "variants": [
+  {
+   "mpn": "STGB19NC60KDT4",
+   "note": "this record"
+  },
+  {
+   "mpn": "STGP19NC60KD",
+   "note": "own record"
+  },
+  {
+   "mpn": "STGF19NC60KD",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f06dcd5a8e32b3b4f17f5eda8305d1ed.pdf?productCode=C314017",
+   "revision": "DocID14701 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "234da19c18bc26c347e4e3ab7e927dcd3df85c05aa6a16ac211af41af84bfaf3",
+   "note": "copy of the maker's sheet kept by LCSC under C314017"
+  }
+ ],
+ "package": {
+  "name": "TO-263 (D2PAK type B)",
+  "body_mm": [
+   10.35,
+   8.8,
+   4.56
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.54,
+    6.7,
+    1.6,
+    3.5
+   ],
+   [
+    3,
+    2.54,
+    6.7,
+    1.6,
+    3.5
+   ],
+   [
+    4,
+    0,
+    -3.575,
+    12.2,
+    9.75
+   ]
+  ],
+  "pins": {
+   "1": "G",
+   "2": "C",
+   "3": "E",
+   "4": "C (tab)"
+  },
+  "src": "ds",
+  "loc": "p. 16 recommended footprint"
+ },
+ "params": {
+  "switches_count": {
+   "typ": 1,
+   "cond": "counted in the circuit diagram",
+   "src": "ds",
+   "loc": "p. 1 circuit diagram",
+   "method": "computed"
+  },
+  "vces_max_V": {
+   "max": 600.0,
+   "cond": "absolute maximum, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vge_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum, ±",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vge_th_V": {
+   "min": 4.5,
+   "max": 6.5,
+   "cond": "VCE = VGE, 250 µA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ic_max_A": {
+   "max": 20.0,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icm_A": {
+   "max": 75.0,
+   "cond": "pulsed, limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 2.0,
+   "max": 2.75,
+   "cond": "VGE 15 V, 12 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "eon_mJ": {
+   "typ": 0.165,
+   "cond": "inductive load, 480 V, 12 A, VGE 15 V, RG 10 ohm, 25 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "eoff_mJ": {
+   "typ": 0.255,
+   "cond": "inductive load, 480 V, 12 A, VGE 15 V, RG 10 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_at_A": {
+   "typ": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_at_V": {
+   "typ": 480.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rg_test_ohm": {
+   "typ": 10.0,
+   "cond": "gate resistor of the switching test",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 55.0,
+   "cond": "480 V, 12 A, VGE 0 to 15 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cies_pF": {
+   "typ": 1170.0,
+   "cond": "25 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "coes_pF": {
+   "typ": 127.0,
+   "cond": "25 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cres_pF": {
+   "typ": 28.0,
+   "cond": "25 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_us": {
+   "min": 10.0,
+   "cond": "300 V, VGE 12 V, RG 10 ohm, 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_vf_V": {
+   "typ": 1.9,
+   "cond": "12 A, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "diode_vf_at_A": {
+   "typ": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "diode_qrr_nC": {
+   "typ": 30.0,
+   "cond": "12 A, 40 V, 100 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "diode_trr_ns": {
+   "typ": 31.0,
+   "cond": "12 A, 40 V, 100 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 1.0,
+   "cond": "junction to case, IGBT",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "diode_theta_jc_K_W": {
+   "max": 3.0,
+   "cond": "junction to case, diode",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_25C_A": {
+   "max": 20.0,
+   "cond": "diode, RMS forward current, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 62.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vce_sat_125C_V": {
+   "typ": 1.65,
+   "cond": "VGE 15 V, 12 A, 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "eon_125C_mJ": {
+   "typ": 0.25,
+   "cond": "inductive load, 480 V, 12 A, VGE 15 V, RG 10 ohm, 125 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "eoff_125C_mJ": {
+   "typ": 0.445,
+   "cond": "inductive load, 480 V, 12 A, VGE 15 V, RG 10 ohm, 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "diode_vf_125C_V": {
+   "typ": 1.6,
+   "cond": "12 A, 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "diode_trr_125C_ns": {
+   "typ": 50.0,
+   "cond": "12 A, 40 V, 100 A/µs, 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "diode_qrr_125C_nC": {
+   "typ": 70.0,
+   "cond": "12 A, 40 V, 100 A/µs, 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ic_25C_A": {
+   "max": 35.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 125.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Figure 8 (p. 8) could not be read from the page."
+  },
+  {
+   "key": "eon_vs_ic",
+   "reason": "Figure 12 (p. 8) could not be read from the page."
+  },
+  {
+   "key": "eoff_vs_ic",
+   "reason": "Figure 12 (p. 8) could not be read from the page."
+  },
+  {
+   "key": "diode_vf_vs_if",
+   "reason": "Figure 14 (p. 9) could not be read from the page."
+  },
+  {
+   "key": "diode_erec_mJ",
+   "reason": "The sheet gives no recovery energy of the diode."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

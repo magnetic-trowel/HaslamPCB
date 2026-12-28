@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CYPD3177",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CYPD3177(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1edf09408162d7b67ae7049454a5de13.pdf",
+   "revision": "CYPD3177 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "13e4e9cfb789d2097e3612705802abcca470156fa88e7a8172ab6a9d90695b61"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.003,
+   "cond": "IDD_S sleep, all blocks except the CPU on: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 12, DC specifications, SID25A"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "IDD_A supply current from VBUS or VDDD, 5 V, 25 C, CC in Tx or Rx: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 12, DC specifications, SID.PWR#8"
+  },
+  "supply_max_A": {
+   "typ": 0.01,
+   "cond": "the typical value is that of the busiest state that the sheet prints: active, all blocks on",
+   "src": "ds",
+   "loc": "p. 12, DC specifications, SID.PWR#8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only.",
+   "used": "active as nominal, CPU asleep as the low end."
+  }
+ ]
+}

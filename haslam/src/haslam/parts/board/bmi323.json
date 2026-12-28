@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI323",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI323(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ff79948038995216d66cbdb81c4944d1.pdf",
+   "revision": "BMI323 flyer",
+   "retrieved": "2026-12-24",
+   "sha256": "bd9ab9e7ace1985e7e894ebe5c574c3bed81e48ee2f9eb25c32b0abdcfc9f7e8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00079,
+   "cond": "current consumption, high performance mode, accelerometer and gyroscope: 790 uA",
+   "src": "ds",
+   "loc": "p. 1, technical data"
+  },
+  "supply_max_A": {
+   "typ": 0.00079,
+   "cond": "the typical value is that of the busiest state that the sheet prints: both sensors in high performance mode",
+   "src": "ds",
+   "loc": "p. 1, technical data"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The document in hand is the two-page product flyer, which prints this one value.",
+   "used": "that value, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

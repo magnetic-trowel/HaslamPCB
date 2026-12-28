@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN7447A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "SN7447A?(?![0-9])",
+ "summary": "SN7447A: BCD to seven-segment decoder, open-collector outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn7447a.pdf",
+   "revision": "SDLS111 - MARCH 1974 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "884bb6d40cf1c123a2dc9f8d83dcee03a1a55b4340432405b8b22fc7f3bea755"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.064,
+   "cond": "ICC, VCC = MAX, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.103,
+   "cond": "ICC, VCC = MAX",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "output_voltage_max_V": {
+   "max": 15.0,
+   "cond": "off-state output voltage, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "max": 100.0,
+   "cond": "turn-on and turn-off time, A to segment, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  }
+ }
+}

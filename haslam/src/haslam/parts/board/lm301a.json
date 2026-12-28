@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM301A-N",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LM301A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm101a-n.pdf",
+   "revision": "SNOSBS0D, September 1999, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "a584c78ba09e89f25a1e3b4e98b90a5795ac6dd189274cffab95eb17923a1e02"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 10,
+   "max": 30,
+   "cond": "computed: total of +-5 to +-15 V (LM301A, note 1)",
+   "src": "ds",
+   "loc": "p. 3, ",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.0018,
+   "cond": "quiescent current 1.8 mA typ, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "quiescent current 3 mA max, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ }
+}

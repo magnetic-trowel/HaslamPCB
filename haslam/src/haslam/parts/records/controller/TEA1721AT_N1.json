@@ -1,0 +1,250 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA1721AT/N1",
+ "manufacturer": "NXP Semiconductors",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TEA1721AT/N1: flyback switcher with primary-side voltage and current regulation, integrated 700 V, 15.5 ohm MOSFET, start-up source, 22.5 to 50.5 kHz with jitter, burst mode with 430 Hz, 5 W, SO7 (SOT1175-1).",
+ "family": "TEA1721AT",
+ "variants": [
+  {
+   "mpn": "TEA1721AT/N1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA1721AT.pdf",
+   "revision": "Rev. 2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "f86eebdf8bc32997fe17df8b4f3934af77417e949687a4f70a46279fb55d15d6"
+  }
+ ],
+ "package": {
+  "name": "SO7 (SOT1175-1)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "GND1",
+   "2": "GND2",
+   "3": "GND3",
+   "4": "FB",
+   "5": "VCC",
+   "6": "SOURCE",
+   "7": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 10"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.5,
+   "typ": 2.55,
+   "max": 2.6,
+   "cond": "constant voltage mode",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 90.0,
+   "typ": 130.0,
+   "max": 170.0,
+   "cond": "energy save, FB 2.8 V, not switching",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 136.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 15.0,
+   "typ": 17.0,
+   "max": 19.0,
+   "cond": "TJ 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.5,
+   "max": 9.5,
+   "cond": "TJ 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_mA": {
+   "min": 0.53,
+   "typ": 0.75,
+   "max": 0.97,
+   "cond": "constant current mode, 50 kHz",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "typ": 150.0,
+   "max": 160.0,
+   "cond": "TJ 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 50.0,
+   "cond": "TJ 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 3.1,
+   "typ": 3.2,
+   "max": 3.3,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 48.0,
+   "typ": 50.5,
+   "max": 53.0,
+   "cond": "without jitter",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 21.0,
+   "typ": 22.5,
+   "max": 24.0,
+   "cond": "without jitter",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 72.0,
+   "typ": 75.0,
+   "max": 78.0,
+   "cond": "TJ 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switch_mohm": {
+   "min": 13000.0,
+   "typ": 15500.0,
+   "max": 17000.0,
+   "cond": "30 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "switch_breakdown_V": {
+   "min": 700.0,
+   "cond": "TJ 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "0.2 V/us",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 290.0,
+   "typ": 325.0,
+   "max": 360.0,
+   "cond": "TJ 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 525.0,
+   "typ": 555.0,
+   "max": 585.0,
+   "cond": "SOURCE, highest",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 22.5 kHz at light load rising to 50.5 kHz at full load",
+   "src": "ds",
+   "loc": "p. 5 and p. 8",
+   "method": "text",
+   "check": "The jitter is 7 %.",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.555 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.11 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load between clock_min_kHz and clock_max_kHz."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 35 V."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The FB divider at the auxiliary winding sets it (reference_V); the sheet prints no formula."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.555 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

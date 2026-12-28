@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH569",
+ "manufacturer": "WCH (Nanjing Qinheng Microelectronics)",
+ "class": "ic",
+ "status": "board record",
+ "match": "CH569",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ab7100c0a49ca366667944853ac6af5.pdf",
+   "revision": "V1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "940cdfe2c9dbaa7d532e1fedb34ab83b3caf96476cda3de6de4bd287a8a0a9e1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.037,
+   "cond": "total supply current while working, Fsys = 80 MHz: typ 37 mA",
+   "src": "ds",
+   "loc": "p. 117, table 19-2 of the Chinese edition, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.026,
+   "cond": "idle mode with all peripheral clocks on, Fsys = 80 MHz: typ 26 mA",
+   "src": "ds",
+   "loc": "p. 117, table 19-2 of the Chinese edition, ISLP"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints one typical running value in its general test condition; the USB 3.0 and Gigabit transceivers take more when they transmit, which it does not list. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode as the low end, the working current as the nominal value; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MB2S",
+ "manufacturer": "onsemi",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "MB2S: bridge rectifier, 0.5 A, 200 V, SOIC4-W (case 751EP).",
+ "family": "onsemi MB1S to MB8S, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "MB2S",
+   "note": "this record"
+  },
+  {
+   "mpn": "MB4S",
+   "note": "own record"
+  },
+  {
+   "mpn": "MB6S",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mb8s-d.pdf",
+   "revision": "August, 2021 − Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "ebeb1bdccbadaff1e13c73370645dbc0304ba712bcb90e8080caca86bf8839e1"
+  }
+ ],
+ "package": {
+  "name": "SOIC4-W (case 751EP)",
+  "body_mm": [
+   4.95,
+   4.2,
+   2.9
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.25,
+    -1.27,
+    2.1,
+    1.55
+   ],
+   [
+    "2",
+    -3.25,
+    1.27,
+    2.1,
+    1.55
+   ],
+   [
+    "3",
+    3.25,
+    1.27,
+    2.1,
+    1.55
+   ],
+   [
+    "4",
+    3.25,
+    -1.27,
+    2.1,
+    1.55
+   ]
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "MINUS",
+   "3": "AC1",
+   "4": "AC2"
+  },
+  "src": "ds",
+  "loc": "p. 4 mounting pad layout"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 200.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 0.5,
+   "cond": "output of the bridge, TA 50 C, on glass-epoxy board",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 35.0,
+   "cond": "one half sine wave of 8.3 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 5.0,
+   "cond": "per diode, t < 8.3 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "0.5 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 13.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 85.0,
+   "cond": "junction to ambient, per diode, on a board of 13 x 13 mm",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 500.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 20.0,
+   "cond": "junction to lead, per diode, on a board of 13 x 13 mm",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "pd_W": {
+   "max": 1.4,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.009838,
+     0.6902
+    ],
+    [
+     0.021,
+     0.7251
+    ],
+    [
+     0.04361,
+     0.7604
+    ],
+    [
+     0.08729,
+     0.7968
+    ],
+    [
+     0.1688,
+     0.8354
+    ],
+    [
+     0.3159,
+     0.8774
+    ],
+    [
+     0.5735,
+     0.9241
+    ],
+    [
+     1.012,
+     0.9766
+    ],
+    [
+     1.739,
+     1.036
+    ],
+    [
+     3.005,
+     1.12
+    ],
+    [
+     4.828,
+     1.222
+    ],
+    [
+     7.209,
+     1.329
+    ],
+    [
+     10.0,
+     1.426
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     20.51,
+     0.034
+    ],
+    [
+     93.8,
+     0.06953
+    ],
+    [
+     200.0,
+     0.1268
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     23.9,
+     12.48
+    ],
+    [
+     59.72,
+     18.55
+    ],
+    [
+     93.99,
+     23.12
+    ],
+    [
+     138.1,
+     26.43
+    ],
+    [
+     200.0,
+     26.71
+    ]
+   ],
+   "cond": "125 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     24.04
+    ],
+    [
+     0.1772,
+     22.63
+    ],
+    [
+     0.315,
+     21.08
+    ],
+    [
+     0.5601,
+     19.43
+    ],
+    [
+     0.9935,
+     17.72
+    ],
+    [
+     1.753,
+     15.99
+    ],
+    [
+     3.066,
+     14.26
+    ],
+    [
+     5.304,
+     12.58
+    ],
+    [
+     9.048,
+     10.98
+    ],
+    [
+     12.84,
+     9.982
+    ],
+    [
+     18.83,
+     8.937
+    ],
+    [
+     28.15,
+     7.887
+    ],
+    [
+     42.28,
+     6.874
+    ],
+    [
+     62.85,
+     5.942
+    ],
+    [
+     91.16,
+     5.135
+    ],
+    [
+     127.1,
+     4.496
+    ],
+    [
+     168.0,
+     4.069
+    ]
+   ],
+   "cond": "25 C, 1 MHz, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_vs_vr"
+   ],
+   "says": "The voltage labels of Figure 4 (p. 3) stand up to 1.6 % of the frame off the decade lines of its grid: read by the labels a voltage near 100 V comes out about 11 % higher.",
+   "used": "the grid lines"
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "vf_V"
+   ],
+   "says": "The table prints the forward voltage of 1.0 V at 0.5 A as \"per Bridge\"; Figure 5 gives 0.91 V at 0.5 A per leg, and two diodes conduct in series.",
+   "used": "per diode"
+  }
+ ]
+}

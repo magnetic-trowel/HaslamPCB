@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR204-A",
+ "manufacturer": "Everlight",
+ "class": "led",
+ "chips": {
+  "infrared": [
+   "1",
+   "2"
+  ]
+ },
+ "status": "research record",
+ "summary": "IR204-A: LED, infrared emitter, 940 nm, GaAlAs, Radial, 3 mm round, 2.54 mm pitch.",
+ "family": "Everlight IR204-A",
+ "variants": [
+  {
+   "mpn": "IR204-A",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/IR204-A.pdf",
+   "revision": "DIR-0000132 . Rev.6",
+   "retrieved": "2026-12-25",
+   "sha256": "4fba846c248370bda8d6e39cc335f199ef6cdb25f3b4dace11b0af229d5af18a"
+  }
+ ],
+ "package": {
+  "name": "Radial, 3 mm round, 2.54 mm pitch",
+  "body_mm": [
+   4.2,
+   4.2,
+   5.5
+  ],
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimensions, width over the rim and height without leads, maximum"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 100.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 1000.0,
+   "cond": "pulse of 100 us at most, duty 1 % at most",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.15,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 35.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "radiant_intensity_mW_sr": {
+   "min": 4.0,
+   "typ": 5.6,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Pulses of 100 us with a duty of 1 %: 1.4 V and 38 mW/sr typically at 100 mA, 2.6 V and 350 mW/sr at 1 A.",
+  "The anode is the longer lead."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The axis of the figure is printed in powers of ten that the figure reader does not know: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure draws its line as an outline in pieces: it was not read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet draws leads at 2.54 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

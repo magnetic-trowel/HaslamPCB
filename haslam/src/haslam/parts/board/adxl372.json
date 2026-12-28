@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADXL372",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADXL372(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/45a4b06b2fc6c25264bcd55969d9430b.pdf?productCode=C579465",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "eeecdc393c6afca651eecde8b87960df71a12c2f53aee99601ba2e9d0b228e0f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2.2e-05,
+   "cond": "supply current, 3200 Hz, normal operation: typ 22 uA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  },
+  "supply_min_A": {
+   "typ": 1.4e-06,
+   "cond": "supply current, instant-on mode: typ 1.4 uA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  },
+  "supply_max_A": {
+   "typ": 3.3e-05,
+   "cond": "supply current, 3200 Hz, low noise mode: typ 33 uA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring at 3200 Hz 22 uA, in the low noise mode 33 uA, instant-on mode 1.4 uA, all typical.",
+   "used": "normal operation as nominal, the low noise mode as the high end, instant-on mode as the low end."
+  }
+ ]
+}

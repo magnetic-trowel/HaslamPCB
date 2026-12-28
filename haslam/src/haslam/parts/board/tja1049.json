@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1049",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TJA1049(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1049.pdf",
+   "revision": "Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "b29acd56a6f550caf851897f73e80a8de4dda5da0a4c45040797223a1cdca32b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, quick reference data"
+  },
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "ICC, normal mode, bus dominant: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 2, quick reference data"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "ICC, normal mode, bus recessive: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 2, quick reference data"
+  },
+  "supply_max_A": {
+   "max": 0.065,
+   "cond": "ICC, normal mode, bus dominant: max 65 mA",
+   "src": "ds",
+   "loc": "p. 2, quick reference data"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant 45 mA typ, 65 mA max, recessive 5 mA typ.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

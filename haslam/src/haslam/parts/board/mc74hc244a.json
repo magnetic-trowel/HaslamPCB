@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HC244A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74HC244A?(?![0-9])",
+ "summary": "MC74HC244A: octal buffer with 3-state outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc244a-d.pdf",
+   "revision": "July, 2024 - Rev. 18",
+   "retrieved": "2026-12-25",
+   "sha256": "44a0dfb49848a6dc512bd074fa9d7513627aee6bb44889ff8c113d432e8fa1e7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Cin, upper limit",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 34.0,
+   "cond": "CPD, per enabled output, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "propagation_delay_ns": {
+   "max": 18.0,
+   "cond": "tPLH, tPHL, A to YA or B to YB, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "transition_time_ns": {
+   "max": 12.0,
+   "cond": "tTLH, tTHL, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "theta_ja_K_W": {
+   "min": 96.0,
+   "max": 150.0,
+   "cond": "junction to ambient, by package: SOIC-20W 96, WQFN20 99, QFN20 111, TSSOP-20 150",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,703 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PFD3215-102MEC",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, low profile, shielded, ferrite, for data and power lines (PFD3215), turns 1:1, 0.8/1 µH, 123 mohm each winding, 0.85 A, 250 V between windings.",
+ "family": "Coilcraft PFD3215, low profile, shielded, ferrite, for data and power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/5619fb0a-2a49-4855-889a-768b243e7115/pfd3215_cm.pdf",
+   "revision": "Document 982C-1 Revised 03/25/22",
+   "retrieved": "2026-12-25",
+   "sha256": "7c39ad4d84638c8b447f33f865988f204263fcfce1aca68daae28927061202fe"
+  }
+ ],
+ "package": {
+  "name": "1210 (3.32 x 2.33 mm, PFD3215)",
+  "body_mm": [
+   3.32,
+   2.33,
+   1.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.425,
+    -0.7365,
+    0.61,
+    0.711
+   ],
+   [
+    "3",
+    1.425,
+    -0.7365,
+    0.61,
+    0.711
+   ],
+   [
+    "2",
+    1.425,
+    0.7365,
+    0.61,
+    0.711
+   ],
+   [
+    "1",
+    -1.425,
+    0.7365,
+    0.61,
+    0.711
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.32 x 2.33 x 1.5 mm max; land pattern: pads 0.610 x 0.711 mm, 2.24 mm and 0.762 mm between them; pins numbered in the land pattern"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 123.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-102ME"
+  },
+  "rated_current_A": {
+   "max": 0.85,
+   "cond": "in each winding, 40 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-102ME"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 2460.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-102ME"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 420.0,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-102ME"
+  },
+  "differential_mode_cutoff_MHz": {
+   "typ": 240.0,
+   "cond": "where the differential attenuation is 3 dB",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-102ME"
+  },
+  "common_mode_inductance_uH": {
+   "min": 0.8,
+   "typ": 1.0,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row PFD3215-102ME"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0003,
+     6.171
+    ],
+    [
+     1.2949,
+     7.936
+    ],
+    [
+     1.6537,
+     10.07
+    ],
+    [
+     1.746,
+     10.62
+    ],
+    [
+     2.0552,
+     12.45
+    ],
+    [
+     2.5197,
+     15.17
+    ],
+    [
+     2.5542,
+     15.37
+    ],
+    [
+     3.2177,
+     19.22
+    ],
+    [
+     3.6859,
+     21.93
+    ],
+    [
+     4.2223,
+     25.02
+    ],
+    [
+     5.1772,
+     30.47
+    ],
+    [
+     6.6121,
+     38.61
+    ],
+    [
+     6.9815,
+     40.69
+    ],
+    [
+     8.7972,
+     50.89
+    ],
+    [
+     9.1637,
+     52.94
+    ],
+    [
+     11.867,
+     67.98
+    ],
+    [
+     12.361,
+     70.71
+    ],
+    [
+     14.955,
+     85.02
+    ],
+    [
+     17.612,
+     99.6
+    ],
+    [
+     18.598,
+     105.0
+    ],
+    [
+     21.607,
+     121.4
+    ],
+    [
+     22.818,
+     128.0
+    ],
+    [
+     27.615,
+     154.0
+    ],
+    [
+     33.43,
+     185.4
+    ],
+    [
+     36.787,
+     203.5
+    ],
+    [
+     46.408,
+     255.2
+    ],
+    [
+     52.482,
+     287.7
+    ],
+    [
+     62.717,
+     342.5
+    ],
+    [
+     65.352,
+     356.6
+    ],
+    [
+     83.661,
+     454.5
+    ],
+    [
+     85.988,
+     466.9
+    ],
+    [
+     111.69,
+     604.7
+    ],
+    [
+     116.41,
+     630.1
+    ],
+    [
+     147.2,
+     795.8
+    ],
+    [
+     159.91,
+     864.2
+    ],
+    [
+     187.66,
+     1029.0
+    ],
+    [
+     203.21,
+     1136.0
+    ],
+    [
+     217.14,
+     1234.0
+    ],
+    [
+     257.36,
+     1550.0
+    ],
+    [
+     260.52,
+     1575.0
+    ],
+    [
+     305.88,
+     1946.0
+    ],
+    [
+     347.87,
+     2249.0
+    ],
+    [
+     383.16,
+     2417.0
+    ],
+    [
+     419.63,
+     2471.0
+    ],
+    [
+     456.87,
+     2382.0
+    ],
+    [
+     565.33,
+     1906.0
+    ],
+    [
+     648.74,
+     1574.0
+    ],
+    [
+     749.42,
+     1261.0
+    ],
+    [
+     764.43,
+     1222.0
+    ],
+    [
+     851.15,
+     1023.0
+    ],
+    [
+     948.09,
+     848.7
+    ],
+    [
+     1016.0,
+     855.0
+    ],
+    [
+     1174.9,
+     666.0
+    ],
+    [
+     1208.6,
+     635.0
+    ],
+    [
+     1259.9,
+     601.7
+    ],
+    [
+     1319.9,
+     579.2
+    ],
+    [
+     1391.5,
+     569.8
+    ],
+    [
+     1543.3,
+     573.2
+    ],
+    [
+     1581.5,
+     569.3
+    ],
+    [
+     1619.4,
+     559.5
+    ],
+    [
+     1806.5,
+     481.7
+    ],
+    [
+     1844.2,
+     470.6
+    ],
+    [
+     1972.7,
+     436.6
+    ],
+    [
+     2208.0,
+     370.3
+    ],
+    [
+     2338.2,
+     342.0
+    ],
+    [
+     2387.6,
+     333.2
+    ],
+    [
+     2777.7,
+     273.5
+    ],
+    [
+     2793.8,
+     271.7
+    ],
+    [
+     2994.4,
+     258.4
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, PFD3215-102ME",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0064,
+     4.033
+    ],
+    [
+     2.8892,
+     3.999
+    ],
+    [
+     7.0244,
+     4.253
+    ],
+    [
+     16.545,
+     4.71
+    ],
+    [
+     29.703,
+     5.033
+    ],
+    [
+     44.292,
+     5.52
+    ],
+    [
+     67.123,
+     6.671
+    ],
+    [
+     81.391,
+     7.519
+    ],
+    [
+     101.45,
+     8.622
+    ],
+    [
+     113.02,
+     9.352
+    ],
+    [
+     150.05,
+     11.58
+    ],
+    [
+     191.33,
+     14.28
+    ],
+    [
+     213.16,
+     15.67
+    ],
+    [
+     263.54,
+     19.25
+    ],
+    [
+     281.61,
+     20.52
+    ],
+    [
+     353.34,
+     26.21
+    ],
+    [
+     397.05,
+     30.51
+    ],
+    [
+     449.5,
+     37.97
+    ],
+    [
+     499.0,
+     46.72
+    ],
+    [
+     517.42,
+     50.59
+    ],
+    [
+     568.31,
+     62.57
+    ],
+    [
+     620.15,
+     77.07
+    ],
+    [
+     650.4,
+     85.81
+    ],
+    [
+     676.12,
+     91.89
+    ],
+    [
+     698.18,
+     94.13
+    ],
+    [
+     724.04,
+     92.51
+    ],
+    [
+     749.66,
+     87.84
+    ],
+    [
+     776.62,
+     80.52
+    ],
+    [
+     842.1,
+     60.75
+    ],
+    [
+     859.8,
+     55.98
+    ],
+    [
+     911.75,
+     44.43
+    ],
+    [
+     972.75,
+     34.51
+    ],
+    [
+     990.02,
+     32.24
+    ],
+    [
+     1050.4,
+     25.77
+    ],
+    [
+     1065.3,
+     24.48
+    ],
+    [
+     1127.9,
+     20.03
+    ],
+    [
+     1133.3,
+     19.71
+    ],
+    [
+     1195.0,
+     16.7
+    ],
+    [
+     1248.0,
+     14.91
+    ],
+    [
+     1302.8,
+     13.65
+    ],
+    [
+     1359.2,
+     12.89
+    ],
+    [
+     1463.2,
+     12.75
+    ],
+    [
+     1560.6,
+     13.8
+    ],
+    [
+     1634.9,
+     15.26
+    ],
+    [
+     1675.7,
+     16.22
+    ],
+    [
+     1745.4,
+     18.15
+    ],
+    [
+     1894.3,
+     23.17
+    ],
+    [
+     1923.9,
+     24.28
+    ],
+    [
+     2040.4,
+     29.35
+    ],
+    [
+     2239.9,
+     40.14
+    ],
+    [
+     2310.0,
+     43.94
+    ],
+    [
+     2379.4,
+     47.1
+    ],
+    [
+     2449.9,
+     49.24
+    ],
+    [
+     2523.6,
+     50.05
+    ],
+    [
+     2577.6,
+     49.48
+    ],
+    [
+     2631.9,
+     47.85
+    ],
+    [
+     2686.9,
+     45.36
+    ],
+    [
+     2743.0,
+     42.26
+    ],
+    [
+     2800.7,
+     38.8
+    ],
+    [
+     2989.7,
+     28.17
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, PFD3215-102ME, normal mode",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.7% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

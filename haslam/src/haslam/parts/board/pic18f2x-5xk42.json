@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC18F26/27/45/46/47/55/56/57K42",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC18L?F([24][67]|5[567]|45)K42",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e3707e751882f2acae90225b30c51071.pdf",
+   "revision": "DS40001919E",
+   "retrieved": "2026-12-25",
+   "sha256": "e07dfdf5c6a24cf5f9b823bb799283e7720080c78531b955349fa7a42d2721be"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0116,
+   "cond": "64 MHz from the internal oscillator with PLL, VDD = 3.0 V, F types: typ 11.6 mA",
+   "src": "ds",
+   "loc": "p. 743, supply current table, D102, IDDHFOPLL"
+  },
+  "supply_min_A": {
+   "typ": 0.0019,
+   "cond": "idle mode, 16 MHz, VDD = 3.0 V, F types: typ 1.9 mA",
+   "src": "ds",
+   "loc": "p. 743, supply current table, D104, IDDIDLE"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "64 MHz from the internal oscillator with PLL, VDD = 3.0 V, F types: max 14 mA",
+   "src": "ds",
+   "loc": "p. 743, supply current table, D102, IDDHFOPLL"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The enabled peripherals add their own currents, listed in the table of the power-down currents. The LF types draw nearly the same: 11.5 mA typical, 13.9 mA maximum. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest clock: typical as the nominal value, maximum as the high end; idle mode at 16 MHz as the low end."
+  }
+ ]
+}

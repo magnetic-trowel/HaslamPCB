@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS259B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS259B?(?![0-9])",
+ "summary": "SN74LS259B: 8-bit addressable latch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls259b.pdf",
+   "revision": "SDLS086 - DECEMBER 1983 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "00b6c80ec30108fe2cc9feeaac805f15091086a1e9c68b5f63f89b5fd5b9a28f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.022,
+   "cond": "ICC, VCC = MAX, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.036,
+   "cond": "ICC, VCC = MAX",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 19.0,
+   "max": 30.0,
+   "cond": "tPLH, data to Q, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

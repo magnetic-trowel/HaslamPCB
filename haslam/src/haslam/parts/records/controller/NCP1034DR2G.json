@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1034DR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1034DR2G: synchronous buck controller for a bus up to 100 V, external N-MOSFETs, 25 to 500 kHz by a resistor, voltage mode, SOIC-16.",
+ "family": "NCP1034",
+ "variants": [
+  {
+   "mpn": "NCP1034DR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1034-d.pdf",
+   "revision": "Rev. 15",
+   "retrieved": "2026-12-24",
+   "sha256": "442a6d3eb60903f7f6aa041a6afff0b79a37634b1e31334da06dd17172f6fdcb",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 25",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.64,
+    -4.445,
+    1.12,
+    0.58
+   ],
+   [
+    2,
+    -2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    3,
+    -2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    4,
+    -2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    5,
+    -2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    6,
+    -2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    7,
+    -2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    8,
+    -2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    9,
+    2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    10,
+    2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    11,
+    2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    12,
+    2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    13,
+    2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    14,
+    2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    15,
+    2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    16,
+    2.64,
+    -4.445,
+    1.12,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "OCset",
+   "2": "FB",
+   "3": "COMP",
+   "4": "SS/SD",
+   "5": "SYNC",
+   "6": "PGND",
+   "7": "LDRV",
+   "8": "DRVVCC",
+   "9": "VB",
+   "10": "HDRV",
+   "11": "VS",
+   "12": "VCC",
+   "13": "OCIN",
+   "14": "GND",
+   "15": "RT",
+   "16": "UVLO"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "max": 100.0,
+   "cond": "converter input",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_V": {
+   "min": 10.0,
+   "max": 18.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "reference_V": {
+   "typ": 1.25,
+   "cond": "tolerance 1.5 %",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "VCC, not switching, 10 kohm at RT",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 7.9,
+   "typ": 8.9,
+   "max": 9.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 7.3,
+   "typ": 8.2,
+   "max": 9.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.19,
+   "typ": 1.25,
+   "max": 1.31,
+   "cond": "UVLO",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_falling_V": {
+   "min": 1.1,
+   "typ": 1.15,
+   "max": 1.2,
+   "cond": "UVLO",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 170.0,
+   "typ": 200.0,
+   "max": 230.0,
+   "cond": "20 kohm at RT",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_10k_kHz": {
+   "min": 320.0,
+   "typ": 375.0,
+   "max": 430.0,
+   "cond": "10 kohm at RT",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "max": 200.0,
+   "cond": "200 kHz",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "cond": "400 kHz",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gm_uS": {
+   "min": 1500.0,
+   "typ": 3150.0,
+   "max": 4000.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_uA": {
+   "min": 15.0,
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "dead_time_ns": {
+   "min": 30.0,
+   "typ": 60.0,
+   "max": 120.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_range_kHz": {
+   "min": 25.0,
+   "max": 500.0,
+   "cond": "resistor at RT",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW from the curve against R_T, R_T from RT to GND",
+   "src": "ds",
+   "loc": "p. 12 Figure 20",
+   "check": "No formula in the sheet; the table gives 20 kohm: 200 kHz and 10 kohm: 375 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "computed: R1 30 kohm, R2 10 kohm: 5.0 V"
+  },
+  "current_limit_setting": {
+   "expr": "R7 = R8/(3.56*R_DS(on)*I_pk), R8 10 kohm",
+   "src": "ds",
+   "loc": "p. 17 eq. 17",
+   "check": "computed: 10 mohm, 20 A: 14.0 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the drop across the lower MOSFET is compared through a divider at OCset; see equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VX78012-1000",
+ "manufacturer": "CUI Inc",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)VX78012-1000(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, 1 A, 36 V input, pins of a 78xx",
+ "family": "CUI VX78-1000",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/power-supplies/VX78-1000.pdf",
+   "revision": "03/30/2023",
+   "retrieved": "2026-12-25",
+   "sha256": "0496b948d30a9575f7831e837974bfea44491794a6793b753a8dee246ec91153"
+  }
+ ],
+ "params": {
+  "cout_max_uF": {
+   "max": 680.0,
+   "cond": "positive output",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "cin_uF": {
+   "typ": 22.0,
+   "cond": "input capacitor, 50 V, required for an input above 30 V",
+   "src": "ds",
+   "loc": "p. 1, Model, note 1"
+  },
+  "vin_min_V": {
+   "min": 16.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vout_V": {
+   "typ": 12.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "efficiency_vin_min_pct": {
+   "typ": 96.0,
+   "cond": "full load, lowest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "ripple_mV": {
+   "max": 75.0,
+   "cond": "peak to peak, 20 MHz bandwidth, nominal input, 10 uF electrolytic and 1 uF ceramic capacitor at the output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 1000.0,
+   "cond": "no load, positive output: typ 0.1 mA, max 1 mA",
+   "src": "ds",
+   "loc": "p. 2, Input"
+  },
+  "clock_kHz": {
+   "min": 580.0,
+   "typ": 680.0,
+   "max": 780.0,
+   "cond": "nominal input, full load",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  }
+ },
+ "package": {
+  "name": "SIP3 11.5x9x17.5mm",
+  "body_mm": [
+   11.5,
+   9.0,
+   17.5
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 3, Mechanical"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ],
+ "notes": [
+  "The module can also be wired for a negative output, with less current: page 1 of the sheet."
+ ]
+}

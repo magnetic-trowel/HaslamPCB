@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3485E",
+ "manufacturer": "HGSEMI",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX3485(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/58e191425d18b57e366060381339661e.pdf",
+   "revision": "V1.5 (Chinese)",
+   "retrieved": "2026-12-24",
+   "sha256": "2c206ef20fa97d7ef14c84b1ba97b97fce3d153f297876407253e1bdc14f1ce4"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.00052,
+   "cond": "ICC1, receiving, no load: typ 520 uA",
+   "src": "ds",
+   "loc": "p. 5, supply current"
+  },
+  "supply_A": {
+   "typ": 0.00054,
+   "cond": "ICC2, driver enabled, no load, VCC = 3.3 V, 25 C: typ 540 uA",
+   "src": "ds",
+   "loc": "p. 5, supply current"
+  },
+  "supply_max_A": {
+   "max": 0.06164,
+   "cond": "computed: 0.54 mA plus the bus current of the largest differential output, VCC = 3.3 V across 54 ohm (61.1 mA)",
+   "src": "ds",
+   "loc": "p. 4, driver (VOD2), p. 5 (supply current)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet is that of a second source; the part is made by several makers under this number. The supply current is printed without a bus load; the loaded differential output is printed as 1.5 V minimum and VCC maximum, so the bus current is 28 to 61 mA. Comparable 3.3 V transceivers with a graph draw 60 to 66 mA.",
+   "used": "receiving as the low end, driver enabled without load as nominal, sending into a line terminated at both ends as the high end."
+  }
+ ]
+}

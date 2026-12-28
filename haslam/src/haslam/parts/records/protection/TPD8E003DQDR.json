@@ -1,0 +1,329 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD8E003DQDR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD8E003DQDR: eight-line 9 pF ESD protector; stand-off 5.5 V, clamps at 10 V max at 2 A (pulse shape not stated), 9 pF.",
+ "family": "TI TPD8E003, eight-line ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd8e003.pdf",
+   "revision": "SLLSE38B, June 2010, revised March 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "038cb2de9f6432c780aafb3120b28c4f28e1ceb9053cb2f2a08e460c3f965982"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (DQD, R-PWSON-N8)",
+  "body_mm": [
+   1.7,
+   1.35,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.625,
+    -0.6,
+    0.5,
+    0.2
+   ],
+   [
+    2,
+    -0.625,
+    -0.2,
+    0.5,
+    0.2
+   ],
+   [
+    3,
+    -0.625,
+    0.2,
+    0.5,
+    0.2
+   ],
+   [
+    4,
+    -0.625,
+    0.6,
+    0.5,
+    0.2
+   ],
+   [
+    5,
+    0.625,
+    0.6,
+    0.5,
+    0.2
+   ],
+   [
+    6,
+    0.625,
+    0.2,
+    0.5,
+    0.2
+   ],
+   [
+    7,
+    0.625,
+    -0.2,
+    0.5,
+    0.2
+   ],
+   [
+    8,
+    0.625,
+    -0.6,
+    0.5,
+    0.2
+   ],
+   [
+    9,
+    0,
+    0,
+    0.4,
+    1.2
+   ]
+  ],
+  "loc": "p. 17 land pattern data, drawing 4211174-2: pads 0.50 x 0.20 mm, pitch 0.40, 0.75 mm between the rows, 1.75 mm over both, thermal pad 0.40 x 1.20 mm (9 here, without number in the drawing); body middles, height maximum of p. 15",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "I/O 3",
+   "4": "I/O 4",
+   "5": "I/O 5",
+   "6": "I/O 6",
+   "7": "I/O 7",
+   "8": "I/O 8",
+   "9": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "9"
+   ],
+   [
+    "avalanche",
+    "2",
+    "9"
+   ],
+   [
+    "avalanche",
+    "3",
+    "9"
+   ],
+   [
+    "avalanche",
+    "4",
+    "9"
+   ],
+   [
+    "avalanche",
+    "5",
+    "9"
+   ],
+   [
+    "avalanche",
+    "6",
+    "9"
+   ],
+   [
+    "avalanche",
+    "7",
+    "9"
+   ],
+   [
+    "avalanche",
+    "8",
+    "9"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "reference": "9"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "recommended operating voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "voltage not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "min": 7.0,
+   "typ": 9.0,
+   "max": 12.0,
+   "cond": "2.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 55.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 98.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vclamp_V": {
+   "max": 10.0,
+   "cond": "pulse shape not stated, maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     6.0
+    ],
+    [
+     2.0,
+     10.0
+    ]
+   ],
+   "cond": "pulse shape not stated, maximum; the first point is the minimum breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     13.4
+    ],
+    [
+     0.5,
+     11.8
+    ],
+    [
+     1.0,
+     10.7
+    ],
+    [
+     2.0,
+     9.6
+    ],
+    [
+     3.0,
+     8.9
+    ],
+    [
+     4.0,
+     8.4
+    ],
+    [
+     5.0,
+     8.0
+    ],
+    [
+     6.0,
+     7.7
+    ]
+   ],
+   "cond": "line to GND, typical, Figure 1",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.2 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": []
+}

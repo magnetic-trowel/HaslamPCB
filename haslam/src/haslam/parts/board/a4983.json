@@ -1,0 +1,91 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A4983",
+ "manufacturer": "Allegro",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)A4983(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/a4983-datasheet.pdf",
+   "revision": "MCO-0000818",
+   "retrieved": "2026-12-25",
+   "sha256": "bf16d2397a71ea23b92b91e146cef2026ae7f072b1e4fc66a29f373e13d9b646"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 35,
+   "cond": "VBB load supply, operating",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "max": 0.012,
+   "cond": "fPWM < 50 kHz: IBB 4 mA + IDD 8 mA, maximum only",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350,
+   "max": 450,
+   "cond": "source driver, IOUT = -1.5 A, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300,
+   "max": 370,
+   "cond": "sink driver, IOUT = 1.5 A, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "sw_abs_max_V": {
+   "max": 35,
+   "cond": "load supply voltage VBB, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "theta_ja_K_W": {
+   "typ": 32,
+   "cond": "ET (QFN) package, 4-layer JEDEC board",
+   "src": "ds",
+   "loc": "p. 5, THERMAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Two supplies, VBB and the logic supply VDD; no typical value.",
+   "used": "the sum of both supplies in one state; the parts sit on two rails"
+  }
+ ]
+}

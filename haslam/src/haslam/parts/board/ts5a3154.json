@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A3154",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A3154(?![0-9])",
+ "summary": "TS5A3154: SPDT analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a3154.pdf",
+   "revision": "SCDS191C - MARCH 2005 - REVISED FEBRUARY 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "57452064b3c49cdf11819fe7c5715bdedd386d177c863444e20e02dc7c76597f"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "input capacitance, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "on-resistance, V+ = 4.5 V, ICOM = -100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 19.0,
+   "cond": "switch off, NC, NO, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 57.0,
+   "cond": "switch on, COM, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

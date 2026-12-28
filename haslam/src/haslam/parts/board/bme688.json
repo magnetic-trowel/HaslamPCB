@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BME688",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BME688(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme688-ds000.pdf",
+   "revision": "BST-BME688-DS000-03, revision 1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "fce73ae028a985b3265ce3dbc17ab5b7bea1ae31b7ea84c6698c7694083e2478"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "IDD during heater operation, 320 C, constant operation, VDD <= 1.8 V, 25 C: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 8, gas sensor electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0009,
+   "cond": "average supply current, low power mode: 0.9 mA",
+   "src": "ds",
+   "loc": "p. 8, gas sensor electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.018,
+   "cond": "IPeak, first millisecond after switching on the hotplate: max 18 mA",
+   "src": "ds",
+   "loc": "p. 8, gas sensor electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The gas heater sets the current: 12 mA typ (13 max) at 320 C, 18 mA max in the first millisecond; average 0.9 mA in low-power mode; without gas measurement a few microamperes at 1 Hz.",
+   "used": "heater operation as nominal and maximum, the low-power average as the low end."
+  }
+ ]
+}

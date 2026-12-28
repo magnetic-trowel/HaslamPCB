@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT25SF041B",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT25SF041B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/at25sf041b-datasheet",
+   "revision": "Rev. K",
+   "retrieved": "2026-12-25",
+   "sha256": "ef12f0de6113d7f15ea326135b1ecc92fb315eb1e2b3c2e934ada423288a2a23"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0038,
+   "cond": "ICC1, read, 50 MHz: typ 3.8 mA",
+   "src": "ds",
+   "loc": "p. 50, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.016,
+   "cond": "ICC4, program: max 16 mA",
+   "src": "ds",
+   "loc": "p. 50, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 3.3 to 4.5 mA typ by clock (one line); program 11 mA typ, 16 mA max, erase 7 mA typ; standby 13.3 uA typ.",
+   "used": "reading at 50 MHz as nominal, the maximum of programming as the high end."
+  }
+ ]
+}

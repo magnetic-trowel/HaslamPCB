@@ -1,0 +1,175 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBL2012T220M",
+ "manufacturer": "Taiyo Yuden",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % ferrite wound chip power inductor (Taiyo Yuden CBL2012), 2 × 1.25 × 1 mm (height max), DCR 2100 mΩ typ, Isat at 30 % drop 0.15 A, Irms at 40 °C rise 0.25 A; table values only.",
+ "family": "Taiyo Yuden CBL2012, CB series wound chip power inductor, low profile type",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/40bc80736bec9547589b582c08612b7f.pdf?productCode=C90321",
+   "revision": "Taiyo Yuden 2017 general catalogue, wound chip power inductors (CB series), i_wound_CB_e-E05R01, distributor copy",
+   "retrieved": "2026-12-22",
+   "sha256": "180015fba15f2c00a8f9c97e7319ba16e1e56a07131ba3e49c04039c39738b5c"
+  }
+ ],
+ "package": {
+  "name": "2012 (2 x 1.25 mm, CBL2012)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -0.8,
+    0,
+    0.6,
+    1.45
+   ],
+   [
+    2,
+    0.8,
+    0,
+    0.6,
+    1.45
+   ]
+  ],
+  "loc": "p. 2 dimension table, CBL2012: 2 × 1.25 mm, height 0.9 ±0.1 mm (body_mm: height maximum); p. 2 recommended land pattern: gap 1.0, pads 0.6, 1.45 mm across; land pattern: two 0.6 × 1.45 mm pads, 2.2 mm overall, 1 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Nominal inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "typ": 2100.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, DC Resistance (±30 %)",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.15,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Saturation current Idc1",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Temperature rise current Idc2",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "srf_MHz": {
+   "min": 23.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Self-resonant frequency (min.)",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_30pct_A": {
+   "typ": 0.15,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Saturation current Idc1",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Temperature rise current Idc2",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Saturation current Idc1"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Temperature rise current Idc2"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 2 Operating temperature",
+   "cond": "including self-generated heat"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 2 Operating temperature",
+   "cond": "including self-generated heat"
+  },
+  "dcr_tolerance_pct": {
+   "min": -30.0,
+   "max": 30.0,
+   "src": "ds",
+   "loc": "table head, DC Resistance",
+   "cond": "about the table value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.15,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 3, specification table, row CBL2012T220M, Saturation current Idc1",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The catalogue gives no L against current figure and refers to the maker for the characteristics. Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The catalogue is the edition of 2017 and lists representative values only; check the present status of the part."
+ ]
+}

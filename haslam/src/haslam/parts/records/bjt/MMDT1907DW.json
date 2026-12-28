@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMDT1907DW",
+ "manufacturer": "Semtech",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MMDT1907DW: Two 50 V 100 mA NPN transistors with built-in 10 k ohm series and 47 k ohm base-emitter resistor in SOT-363; hFE 80 or more (IC 10 mA), VCE(sat) 0.3 V max (IC 5 mA, IB 0.25 mA into the input pin), no SPICE model.",
+ "family": "Semtech digital transistors, two in one case",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8793863f30d279f9bb796d81eb81f6d2.pdf?productCode=C2859173",
+   "revision": "Rev. 01, 09/04/2021",
+   "retrieved": "2026-12-25",
+   "sha256": "52ee1f1eed299fd42461d9da0172876da12fb005f95f5bae42397ccc8c28c54d"
+  }
+ ],
+ "package": {
+  "name": "SOT-363 (Semtech)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.0
+  ],
+  "pins": {
+   "1": "E1",
+   "2": "B1 (input, through R1)",
+   "3": "C2",
+   "4": "E2",
+   "5": "B2 (input, through R1)",
+   "6": "C1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    2,
+    0.0,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    3,
+    0.65,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    4,
+    0.65,
+    -0.95,
+    0.42,
+    0.6
+   ],
+   [
+    5,
+    0.0,
+    -0.95,
+    0.42,
+    0.6
+   ],
+   [
+    6,
+    -0.65,
+    -0.95,
+    0.42,
+    0.6
+   ]
+  ],
+  "loc": "p. 9 recommended soldering footprint: pads 0.42 x 0.6, pitch 0.65, 1.3 between the rows, 2.5 over all; same page: outline (body middles, height maximum); p. 1 circuit and pin list",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "collector to emitter",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vi_rev_max_V": {
+   "max": 6.0,
+   "cond": "input, reverse: across R1 and R2 or the emitter junction; printed as VEBO",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, FR-4 board, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 625.0,
+   "cond": "junction to ambient, FR-4 board, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 80.0,
+   "cond": "IC 10 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 0.3,
+   "cond": "IC 5 mA, IB 0.25 mA into the input pin",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.005,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vi_off_V": {
+   "max": 0.5,
+   "cond": "VCE 5 V, IC 100 uA; the part is off at or below this; printed as a smallest value",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_off_highest_V": {
+   "max": 1.0,
+   "cond": "VCE 5 V, IC 100 uA; some parts are off up to this",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_on_V": {
+   "min": 1.8,
+   "cond": "VCE 0.2 V, IC 5 mA; the part is on at or above this; printed as a largest value",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_on_lowest_V": {
+   "min": 0.7,
+   "cond": "VCE 0.2 V, IC 5 mA; some parts are on from this",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "min": 81.0,
+   "max": 150.0,
+   "cond": "VEB 6 V, through both resistors",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iceo_uA": {
+   "max": 0.5,
+   "cond": "VCE 50 V, input open",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r1_kohm": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "built in, from the input pin to the base",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "r2_kohm": {
+   "typ": 47.0,
+   "cond": "built in, from the base to the emitter; nominal, its spread is that of r1_kohm and r1_r2_ratio",
+   "src": "ds",
+   "loc": "p. 1 Summary"
+  },
+  "r1_r2_ratio": {
+   "min": 0.191,
+   "typ": 0.213,
+   "max": 0.232,
+   "cond": "R1 divided by R2",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 250.0,
+   "cond": "IC 5 mA, VCE 10 V; the sheet states no frequency",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "vebo_max_V",
+   "reason": "The base is not a pin; the reverse limit of the input is vi_rev_max_V."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The base is behind R1; the input voltages are vi_off_V and vi_on_V."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The base is behind R1; the input voltage against current is a figure of the sheet."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "hFE, the saturation voltage and the input voltages are those of the whole part, its resistors included.",
+  "Two transistors in one package; every value is for one of them unless its condition says otherwise.",
+  "The sheet does not say whether the power limit is for one transistor or for both."
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP3078E",
+ "manufacturer": "MaxLinear (Exar)",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SP307[0-8]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/192a6a223f7d59bd9498ecb9cb4a9176.pdf?productCode=C5925015",
+   "revision": "Rev 1.0.3",
+   "retrieved": "2026-12-25",
+   "sha256": "24efa6b28f4cec32d82dfaae77cf60e841e11f80897ad40c65c3cf1235954fa0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0008,
+   "max": 0.0015,
+   "cond": "ICC, no load, driver on: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0286,
+   "cond": "computed: 0.8 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 9) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.8 mA typ, 1.5 mA max with driver and receiver on or off. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 9), 27.8 mA, so the high end is a lower bound.",
+   "used": "no load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

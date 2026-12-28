@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 import figcurves
+import junction
 import figvec
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
@@ -210,6 +211,108 @@ vf_at_mA|3|//10|1|test current of vf_V''',
  why=dict(zzk_ohm='the table of the tight-tolerance types gives the impedance at one current only',zzk_at_mA='the table of the tight-tolerance types gives the impedance at one current only'))
 
 
+def _checked(name,r,nominal):
+    if not r['vmin']<r['nom']<r['vmax'] or abs(r['nom']-nominal)>1e-9:
+        raise ValueError(f'{name}: row does not hold together: {r}')
+    return r
+
+
+def parse_1n47(pdf,f):
+    out,row = {},re.compile(r'^\s*(1N47\d\dA)\s+'+r'\s+'.join([NUM]*10)+r'\s*$',re.M)
+    for page in (2,3):
+        for m in row.finditer(text(pdf,page)):
+            lo,nom,hi,izt,zzt,zzk,izk,ir,vr,izsm = map(_f,m.groups()[1:])
+            out[m[1]] = _checked(m[1],dict(nom=nom,vmin=lo,vmax=hi,izt=izt,zzt=zzt,zzk=zzk,izk=izk,ir=ir,vr=vr,izsm=izsm/1e3,page=page),nom)
+    return out
+
+
+def parse_bzx585(pdf,f):
+    out = {}
+    first = re.compile(r'^\s*(\d+V?\d*)\s+B\s+'+r'\s+'.join([NUM]*13)+r'\s*$')
+    more = re.compile(r'^\s*C\s+([\d.]+)\s+([\d.]+)\s*$')
+    for page,izt,izk in ((4,5.,1.),(5,5.,1.),(6,2.,.5)):
+        shared = None
+        for line in text(pdf,page).splitlines():
+            if m:=first.match(line):
+                name,(lo,hi,kt,kx,tt,tx,ir,vr,tc0,tct,tc1,cd,iz) = m[1],map(_f,m.groups()[1:])
+                shared = dict(nom=voltage(name),izt=izt,izk=izk,zzt=tx,zzt_typ=tt,zzk=kx,zzk_typ=kt,ir=ir,vr=vr,tc0=tc0,tct=tct,tc1=tc1,tcat=izt,cmax=cd,izsm=iz,page=page)
+                kind = 'B'
+            elif m:=more.match(line):
+                kind,(lo,hi) = 'C',map(_f,m.groups())
+            else:
+                continue
+            out[f'BZX585-{kind}{name}'] = _checked(name,dict(shared,vmin=lo,vmax=hi),voltage(name))
+    return out
+
+
+def parse_zmm(pdf,f):
+    out = {}
+    row = re.compile(r'^\s*ZMM (\d+V?\d*)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\.\.\.([\d.]+)\s+<([\d.]+)\s+<([\d.]+)\s+([\d.]+)\s+<([\d.]+)\s+<([\d.]+)\s+([\d.]+)\s+'+NUM+r'\.\.\.\+?'+NUM+r'\s*$',re.M)
+    for page in (2,3):
+        for m in row.finditer(text(pdf,page)):
+            nom,izt,lo,hi,zzt,zzk,izk,ir,hot,vr,tc0,tc1 = map(_f,m.groups()[1:])
+            out['ZMM'+m[1]] = _checked(m[1],dict(nom=nom,vmin=lo,vmax=hi,izt=izt,zzt=zzt,zzk=zzk,izk=izk,ir=ir,ir_hot=hot,vr=vr,tc0=sig(tc0*nom*10,4),tc1=sig(tc1*nom*10,4),tcat=izt,page=page),voltage(m[1]))
+    return out
+
+
+def parse_mm1w(pdf,f):
+    out,row = {},re.compile(r'^\s*(MM1W(\d+V?\d*))\s+(F\w\w)\s+'+r'\s+'.join([NUM]*7)+r'\s*$',re.M)
+    for page in (2,3):
+        for m in row.finditer(re.sub(r'(?<=\d) ?\. ?(?=\d)','.',text(pdf,page))):       # digits are set apart around the point
+            lo,nom,hi,izt,zzt,ir,vr = map(_f,m.groups()[3:])
+            out[m[1]] = _checked(m[1],dict(nom=nom,vmin=lo,vmax=hi,izt=izt,zzt=zzt,ir=ir,vr=vr,page=page),voltage(m[2]))
+    return out
+
+
+SOD523_NX = dict(name='SOD-523 (SC-79, Nexperia SOD523)',body_mm=[1.2,.8,.65],pins=KA,lands_mm=TWO(1.4,.5,.6))
+T['C140851'] = dict(maker='onsemi',revision='Fairchild 1N4728A - 1N4758A Rev. H3, April 2009, with an onsemi cover page',printed='Rev. H3',parse=parse_1n47,suffix='',hz='',
+ family='onsemi (Fairchild) 1N4728A to 1N4758A, Zener diode, 1 W, DO-41 glass',what='1 W Zener diode',
+ package=dict(name='DO-41 axial (glass case)',pins=KA),land='p. 2, case and the band that marks the cathode; pin numbers assigned here (cathode = 1). The sheet has no dimensioned drawing',
+ rows="""pd_W|2|//1.0|1|lead at 50 C, lead length 3/8 inch; derate 6.67 mW/K above
+tj_max_C|2|-65//200|1|operating and storage""",
+ test='junction in thermal equilibrium, lead at 30 C, 3/8 inch lead length (note 1)',izsm='square wave surge, 8.3 ms (note 2)',
+ why=dict(zz_vs_iz='the sheet gives maxima at two currents and no figures',vz_vs_iz='the sheet has no figures',cj_pF='the sheet gives no capacitance',cj_vs_vr='the sheet gives no capacitance',tempco_mV_K='the sheet gives no temperature coefficient',
+  vf_V='the sheet gives no forward voltage; without it no simulation model can be built from this record',vf_at_mA='the sheet gives no forward voltage',theta_ja_K_W='the sheet gives only a derating of 6.67 mW/K against the lead temperature above 50 C',body_mm='the sheet has no dimensioned drawing of the case',
+  lands_mm='axial leads; the sheet has no dimensioned drawing',spice_model="no model under these names was in the maker's files at hand; the sheet names none"))
+T['C426826'] = dict(maker='Nexperia',revision='BZX585_SER Rev. 6, 4 December 2020',printed='Rev. 6',parse=parse_bzx585,suffix='',
+ family='Nexperia BZX585 series, voltage regulator diodes, planar, 300 mW',what='300 mW Zener diode',package=SOD523_NX,
+ land='p. 9 Fig. 11 outline: body 1.15-1.25 x 0.75-0.85 x 0.58-0.65 mm, middles, height the maximum. p. 10 Fig. 12 reflow footprint: solder lands 0.5 x 0.6 mm, centres 1.4 mm apart',
+ rows="""ppk_W|3|//40|1|non-repetitive, tp 100 us square wave, Tamb 25 C before the surge (PZSM)
+pd_W|3|//300|.001|Tamb 25 C, FR4 board, 35 mm2 copper at the cathode tab
+theta_ja_K_W|3|//350|1|in free air, FR4 board, 35 mm2 copper at the cathode tab
+theta_jl_K_W|3|//65|1|junction to the solder point of the cathode tab
+tj_max_C|3|-65//150|1|junction temperature
+vf_V|4|//0.9|1|10 mA, 25 C, pulse test tp up to 300 us
+vf_at_mA|4|//10|1|test current of vf_V
+vf_100mA_V|4|//1.1|1|100 mA, 25 C, pulse test tp up to 300 us""",
+ test='25 C',izsm='non-repetitive, tp 100 us square wave, Tj 25 C before the surge',
+ why=dict(zz_vs_iz='the sheet gives the resistance at two test currents only and no figure over current',vz_vs_iz='the sheet draws no breakdown curve',cj_vs_vr='the sheet gives capacitance at VR 0 V only',
+   spice_model="the maker's product pages and its folder of SPICE models refuse automated requests (403)"))
+T['C8062'] = dict(maker='Semtech Electronics',revision='ZMM 1...ZMM200, dated 20/09/2005',printed='20/09/2005',parse=parse_zmm,suffix='',hz='',
+ family='Semtech Electronics ZMM series, silicon planar Zener diode, 500 mW',what='500 mW Zener diode',
+ package=dict(name='MiniMELF (LL-34)',body_mm=[3.5,1.45,1.5],pins=KA),land='p. 1 drawing: 3.5 +/- 0.1 mm long, 1.45 +/- 0.05 mm in diameter, the last figure the maximum; the band marks the cathode, pin numbers assigned here (cathode = 1). No land pattern is given',
+ rows="""pd_W|1|//500|.001|electrodes kept at 25 C ambient
+tj_max_C|1|//175|1|junction temperature
+vf_V|1|//1|1|100 mA, 25 C
+vf_at_mA|1|//100|1|test current of vf_V""",
+ theta=dict(max=300.,cond='electrodes kept at ambient temperature; printed 0.3 K/mW',src='ds',loc='p. 1 characteristics'),test='pulse of 20 ms, 25 C',tc_note='; the table prints percent per kelvin, converted here with the nominal voltage',
+ notes=['The table is headed "smaller than" for the resistances and leakage currents; they are stored as maxima.'],
+ why=dict(zz_vs_iz='p. 5 and 6 draw typical curves for some types; they are not digitized here',vz_vs_iz='p. 3 and 4 draw typical breakdown curves for some types; they are not digitized here',cj_pF='p. 5 draws the capacitance over the nominal voltage at VR 1 V and 2 V; it is not digitized here',
+  cj_vs_vr='the sheet draws the capacitance at VR 1 V and 2 V only',lands_mm='the sheet gives no land pattern',spice_model='the sheet names no SPICE model; none was looked for elsewhere'))
+T['C22435086'] = dict(maker='Zhuhai Hongjiacheng (R+O)',revision='MM1W3V3 THRU MM1W330, Rev:2.1',printed='Rev:2.1',parse=parse_mm1w,suffix='',hz='',
+ family='Zhuhai Hongjiacheng (R+O) MM1W3V3 to MM1W330, silicon Zener diode, 1 W',what='1 W Zener diode',
+ package=dict(name='SOD-123 (Zhuhai Hongjiacheng)',body_mm=[2.7,1.6,1.35],pins=KA,lands_mm=TWO(3.27,.91,1.22)),
+ land='p. 4 outline: B 2.55-2.85, C 1.40-1.80 mm, middles, D 1.35 mm maximum; suggested pads J 0.91 mm least, K (gap) 2.36 mm most, M 1.22 mm least. The band marks the cathode (p. 1 diagram: terminal 1)',
+ rows="""pd_W|1|//1000|.001|case at 75 C
+theta_ja_K_W|1|/375/|1|the sheet states no board
+tj_max_C|1|-55//150|1|junction temperature
+vf_V|1|//1.2|1|200 mA, 25 C
+vf_at_mA|1|//200|1|test current of vf_V""",test='25 C',
+ notes=['1 W holds for a case at 75 C; with the 375 K/W to ambient of the same table the junction reaches 150 C at 0.33 W in 25 C air.'],
+ why=dict(zzk_ohm='the table has no impedance at a low current, although p. 1 defines it',zzk_at_mA='the table has no impedance at a low current',zz_vs_iz='the sheet gives one maximum and no figure',vz_vs_iz='the sheet draws no breakdown curve',cj_pF='the sheet gives no capacitance',
+  cj_vs_vr='the sheet gives no capacitance',tempco_mV_K='the sheet gives no temperature coefficient',spice_model='the sheet names no SPICE model; none was looked for elsewhere'))
+
+
 @functools.lru_cache(maxsize=None)
 def table_rows(cache):
     return {m:(k,r) for k,t in T.items() for m,r in t['parse'](cache/'lcsc'/(k+'.pdf'),t).items()}
@@ -234,7 +337,7 @@ def table_record(mpn,cache,file,r):
     f,pdf = T[file],cache/'lcsc'/(file+'.pdf')
     if f['printed'] not in ' '.join(re.sub(r'\s+',' ',text(pdf,i)) for i in (1,2)).replace('−','-').replace('Rev. 28 -2','Rev. 28 - 2'):
         raise ValueError(f'{mpn}: {f["printed"]} is not on p. 1 or 2')
-    v,P,C,notes,doubts,why = r['nom'],{},{},[],[],dict(f['why'])
+    v,P,C,notes,doubts,why = r['nom'],{},{},list(f.get('notes',[])),[],dict(f['why'])
     loc = f"p. {r['page']} electrical characteristics"
     def put(key,cond,**k):
         P[key] = dict(**{a:sig(b,6) for a,b in k.items()},cond=cond,src='ds',loc=loc)
@@ -243,24 +346,28 @@ def table_record(mpn,cache,file,r):
         P['vz_V']['note'] = 'the table prints the minimum and maximum only; the typical value is the voltage of the type designation'
         P['vz_V']['cond'] += ', tolerance sub-row of the type'
     put('vz_at_mA','test current of vz_V and zz_ohm',typ=r['izt'])
-    put('zz_ohm',f"{r['izt']:g} mA, 1 kHz" if f['maker']!='Nexperia' else f"{r['izt']:g} mA",max=r['zzt'])
+    hz = f.get('hz','' if f['maker']=='Nexperia' else ', 1 kHz')
+    put('zz_ohm',f"{r['izt']:g} mA{hz}",**({'typ':r['zzt_typ']} if 'zzt_typ' in r else {}),max=r['zzt'])
     if 'zzk' in r:
-        put('zzk_ohm',f"{r['izk']:g} mA"+(', 1 kHz' if f['maker']!='Nexperia' else ''),max=r['zzk'])
+        put('zzk_ohm',f"{r['izk']:g} mA{hz}",**({'typ':r['zzk_typ']} if 'zzk_typ' in r else {}),max=r['zzk'])
         put('zzk_at_mA','test current of zzk_ohm',typ=r['izk'])
     put('ir_uA',f"VR {r['vr']:g} V, 25 C",max=r['ir'])
     put('ir_at_V','test voltage of ir_uA',typ=r['vr'])
-    tc = {k:r[a] for k,a in (('min','tc0'),('max','tc1')) if a in r}
-    put('tempco_mV_K',f"at {r['tcat']:g} mA"+('' if 'tc1' in r else '; the sheet prints no maximum (-)'),**tc)
+    if 'ir_hot' in r:
+        put('ir_125C_uA',f"VR {r['vr']:g} V, 125 C",max=r['ir_hot'])
+    tc = {k:r[a] for k,a in (('min','tc0'),('typ','tct'),('max','tc1')) if a in r}
+    if tc:
+        put('tempco_mV_K',f"at {r['tcat']:g} mA"+('' if 'tc1' in r else '; the sheet prints no maximum (-)')+f.get('tc_note',''),**tc)
     if 'cmax' in r:
         put('cj_pF','VR 0 V, 1 MHz',max=r['cmax'])
     if 'izsm' in r:
-        put('izsm_A','non-repetitive, tp 100 us square wave, Tj 25 C',max=r['izsm'])
+        put('izsm_A',f.get('izsm','non-repetitive, tp 100 us square wave, Tj 25 C'),max=r['izsm'])
     for i,lo,hi,z in r.get('more',()):
         at = f'{i:g}mA'.replace('.','p')
         put(f'vz_{at}_V',f"{i:g} mA, {f['test']}",min=lo,max=hi)
         if z:
             put(f'zz_{at}_ohm',f'{i:g} mA, 1 kHz',max=z)
-    P.update(declared(pdf,f['rows']))
+    P.update(declared(pdf,f['rows']),**({'theta_ja_K_W':dict(f['theta'])} if 'theta' in f else {}))
     figures_over_voltage(cache,file,f,r,P,C,notes,doubts,loc)
     if 'drawn' in f:
         got = f['drawn'](cache,file,r)
@@ -270,7 +377,7 @@ def table_record(mpn,cache,file,r):
     if 'more' in r and 'vz_vs_iz' in C:
         compare_limits(mpn,r,C['vz_vs_iz'],notes)
     models = []
-    if f['maker']=='onsemi':
+    if f['maker']=='onsemi' and 'spice_model' not in why:
         why['spice_model'] = f"onsemi's model library path returned no file under this part's name ({mpn[:-1].lower()}.lib)"
         lib = cache/'onsemi'/(mpn[:-1].lower()+'.lib')
         if lib.exists():
@@ -410,8 +517,7 @@ def outlines(pdf,page,colour):
             if 'matrix' in tag:
                 raise ValueError(f'p. {page}: a filled shape under a transform')
             for part in re.search(r'\sd="([^"]*)"',tag)[1].split('M')[1:]:
-                n = [float(x) for x in re.findall(r'-?\d*\.?\d+',part)]
-                out.append(list(zip(n[::2],n[1::2])))
+                out.append(figvec.outline(part))
     return out
 
 
@@ -701,7 +807,7 @@ def main(argv=None):
     folder = partlib.ROOT/'zener'
     folder.mkdir(exist_ok=True)
     for mpn in every if a.mpn==['all'] else a.mpn:
-        partlib.write(folder/partlib.filename(mpn),record(mpn,a.cache))
+        partlib.write(folder/partlib.filename(mpn),junction.absolute(record(mpn,a.cache)))
     if DEVIATION:
         far = max(DEVIATION)
         print(f'{len(DEVIATION)} voltage curves read; largest deviation from the nominal voltage at the test current {far[0]:.1%}: {far[1]:.4g} V for {far[2]:g} V in {far[3]}')

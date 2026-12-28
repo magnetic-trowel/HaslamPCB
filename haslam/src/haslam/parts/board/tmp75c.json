@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP75C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP75C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp75c.pdf",
+   "revision": "SBOS707B, April 2014, revised August 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "7109e859025cdfc43527a48e17c2e2c207518dda485eedf9b2fe6e4c40681fc3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.5e-05,
+   "cond": "IQ, serial bus inactive: typ 15 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 4.5e-05,
+   "cond": "active quiescent current during a conversion, 25 degC: typ 45 uA",
+   "src": "ds",
+   "loc": "p. 15, continuous conversion mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "15 uA typ, 37 uA max on average; 45 uA typ during a conversion, 1 uA between; shut down 0.3 uA.",
+   "used": "the average as nominal, a conversion as the high end."
+  }
+ ]
+}

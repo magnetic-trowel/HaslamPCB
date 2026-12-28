@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXS0101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXS0101(?![0-9])",
+ "summary": "TXS0101: 1-bit open-drain level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txs0101.pdf",
+   "revision": "SCES638G - OCTOBER 2007 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "d1e39e15eec6d1d64d7238e2938b7e1dc5e9215b7c19a85b4b938966113bdddc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 14.4,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA = 1.65 V to VCCB, VCCB = 2.3 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 3.5,
+   "cond": "Ci of OE, VCCA = VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 195.3,
+   "max": 277.6,
+   "cond": "junction to ambient, by package: DCK 222.9, DRY 277.6, DRL 207.5, DBV 195.3",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

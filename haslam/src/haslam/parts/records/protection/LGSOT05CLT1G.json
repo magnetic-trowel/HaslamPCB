@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LGSOT05CLT1G",
+ "manufacturer": "LRC (Leshan Radio)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "LGSOT05CLT1G: two-line 5 V, 220 pF (maximum), 17 A unidirectional ESD and surge protector in SOT-23; stand-off 5 V, clamps at 12.5 V max at 5 A (8/20 us pulse), 220 pF.",
+ "family": "LRC LGSOT05CLT1G",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0c1b14233f5d458580e14cb927ec1f14.pdf?productCode=C136182",
+   "revision": "LGSOT05CLT1G, June,2015 Rev.A",
+   "retrieved": "2026-12-25",
+   "sha256": "df8616cdf4985c01bdac9ca640e2440c127126e2e9368dababb47473baeb3649"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (LRC, LGSOT05CLT1G)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.11
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.9,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 footprint: pads 0.8 x 0.9 mm, 0.95 mm to the centre line, rows 2.0 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 220.0,
+   "cond": "the sheet states neither bias nor frequency",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 17.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 300.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 9.8,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 12.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     9.8
+    ],
+    [
+     5.0,
+     12.5
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     134.5
+    ],
+    [
+     0.3477,
+     118.5
+    ],
+    [
+     0.7743,
+     106.5
+    ],
+    [
+     1.276,
+     97.07
+    ],
+    [
+     1.874,
+     89.26
+    ],
+    [
+     3.3,
+     77.56
+    ],
+    [
+     4.95,
+     69.4
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, about 1.5 % between them"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "vf_V",
+   "reason": "Not in the table; the sheet has a forward figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

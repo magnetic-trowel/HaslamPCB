@@ -10,6 +10,18 @@
   {
    "mpn": "TPS61200DRCR",
    "note": "this record"
+  },
+  {
+   "mpn": "TPS61201DRCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61202DRCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61202DSCR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -66,25 +78,25 @@
   },
   "theta_ja_K_W": {
    "typ": 41.2,
-   "cond": "JEDEC board, DRC",
+   "cond": "board not stated in the sheet, DRC",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 62.8,
-   "cond": "JEDEC board, DRC",
+   "cond": "board not stated in the sheet, DRC",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 16.6,
-   "cond": "JEDEC board, DRC",
+   "cond": "board not stated in the sheet, DRC",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 4.1,
-   "cond": "JEDEC board, DRC",
+   "cond": "board not stated in the sheet, DRC",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
@@ -186,6 +198,13 @@
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "L",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
   "inductor_uH": {
    "min": 1.5,
    "max": 4.7,
@@ -208,11 +227,11 @@
    "src": "ds",
    "loc": "p. 6 oscillator frequency",
    "method": "table",
-   "check": "1450 kHz (middle of the range), V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 188 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "1450 kHz (middle of the range), V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 188 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
-   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground). Fixed versions: FB goes to V_OUT",
    "src": "ds",
    "loc": "p. 15 programming the output voltage",
    "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 1008 kohm (computed)"
@@ -256,7 +275,7 @@
    "8": "PS",
    "9": "GND",
    "10": "FB",
-   "11": "EP"
+   "11": "PGND (exposed pad)"
   },
   "lands_mm": [
    [

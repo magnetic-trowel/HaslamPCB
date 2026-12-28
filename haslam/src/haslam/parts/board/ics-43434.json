@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICS-43434",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICS-?43434(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/71ad5077f354aad3d252d8bdaf2401d5.pdf?productCode=C5656610",
+   "revision": "DS-000069, revision 1.2",
+   "retrieved": "2026-12-24",
+   "sha256": "6f87312bec5078aef44866f4e765137aad0a085b144f3a4f27d697f28f68b0c8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.63,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00049,
+   "cond": "IS, high-performance mode, 48 kHz, 1.8 V, no load: typ 490 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00023,
+   "cond": "IS, low-power mode, 1.8 V, no load: typ 230 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00055,
+   "cond": "IS, high-performance mode, 48 kHz, 1.8 V, no load: max 550 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High-performance mode 490 uA typ, 550 uA max; low-power mode 230 uA typ; asleep 12 uA; at 1.8 V without load.",
+   "used": "high-performance mode as nominal and maximum, low-power mode as the low end."
+  }
+ ]
+}

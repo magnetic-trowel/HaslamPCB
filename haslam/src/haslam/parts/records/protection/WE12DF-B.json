@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WE12DF-B",
+ "manufacturer": "Wayon",
+ "class": "protection",
+ "status": "research record",
+ "summary": "WE12DF-B: one-line 12 V, 7 pF, 4 A bidirectional ESD and surge protection diode in DFN1006; stand-off 12 V, clamps at 18 V typical at 4 A (8/20 us pulse), 7 pF.",
+ "family": "Wayon WE12DF-B",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a6e67ef5fce8cfec6349b76286186b3d.pdf?productCode=C3039405",
+   "revision": "WE12DF-B, Document: W03010016, Rev: E",
+   "retrieved": "2026-12-25",
+   "sha256": "1e37e00d66324e250d61cb49e5cfba23f576c934ba5a78a92ce2d04a9e6810c5"
+  }
+ ],
+ "package": {
+  "name": "DFN1006-2L (Wayon)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.325,
+    0,
+    0.35,
+    0.6
+   ],
+   [
+    2,
+    0.325,
+    0,
+    0.35,
+    0.6
+   ]
+  ],
+  "loc": "p. 5 \"Land Pattern\": pads 0.35 x 0.60 mm, gap 0.30 mm, 1.00 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.3,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 7.0,
+   "max": 12.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.36,
+   "cond": "TLP, 0.2/100 ns, best fit from 4 A to 16 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 100.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_tlp_4A_V": {
+   "typ": 13.7,
+   "cond": "4 A, 0.2/100 ns pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_tlp_16A_V": {
+   "typ": 18.0,
+   "cond": "16 A, 0.2/100 ns pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 18.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 25.0
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     13.3
+    ],
+    [
+     4.0,
+     18.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical; the first point is the minimum breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     6.999
+    ],
+    [
+     0.691,
+     6.263
+    ],
+    [
+     1.206,
+     5.893
+    ],
+    [
+     2.142,
+     5.381
+    ],
+    [
+     2.704,
+     5.147
+    ],
+    [
+     3.335,
+     4.95
+    ],
+    [
+     4.837,
+     4.642
+    ],
+    [
+     7.877,
+     4.176
+    ],
+    [
+     9.376,
+     4.015
+    ],
+    [
+     12.0,
+     3.861
+    ]
+   ],
+   "cond": "1 MHz, normalised figure times the typical 7 pF",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC1865",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)LTC186[45](?!L)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/808a4d96e715d07ed6ab6cabad4ad6a3.pdf",
+   "revision": "18645fb",
+   "retrieved": "2026-12-25",
+   "sha256": "87107e34c32b06b0e936bcc3f024dc016c44df590162d429d2713812a1a24adc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 0.00085,
+   "cond": "converting at 250 kSPS, 5 V",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "max": 0.0013,
+   "cond": "converting at 250 kSPS, 5 V, maximum",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_min_A": {
+   "typ": 1e-09,
+   "cond": "shut down after the conversion",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ }
+}

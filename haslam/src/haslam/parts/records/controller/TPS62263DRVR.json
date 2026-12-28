@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62263DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62263DRVR: 2-6 V input, 600 mA synchronous step-down converter with integrated 240/185 mohm switches, 2.25 MHz fixed frequency, pulse-frequency mode at light load, 15 uA quiescent current, 2.5 V fixed output, mode pin, WSON-6 (DRV0006A).",
+ "family": "TPS62260",
+ "variants": [
+  {
+   "mpn": "TPS62260DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62261DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62262DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62262DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62263DRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62260.pdf",
+   "revision": "SLVS763E - JUNE 2007 - REVISED JULY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "0b5f19e7bce2c86e55b7813f9496b0c755158cd6e8c4ff52863a32ddcecca4a4"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "VIN 2.5 to 6 V; 300 mA from 2.3 to 2.5 V, 150 mA from 2 to 2.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "cond": "PFM mode, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.85,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.95,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 240.0,
+   "max": 480.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 185.0,
+   "max": 380.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (both switches)"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2000.0,
+   "typ": 2250.0,
+   "max": 2500.0,
+   "cond": "VIN 2 to 6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 67.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 88.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 37.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 37.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "output_V": {
+   "typ": 2.5,
+   "cond": "fixed output",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2.25 MHz typ (2 to 2.5 MHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2250 kHz, V_IN 5 V, V_OUT 2.5 V: on time (V_OUT/V_IN)/f = 222 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable part: V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground); fixed parts have no divider outside",
+   "src": "ds",
+   "check": "R1 360 kohm, R2 180 kohm: 1.8 V (computed)",
+   "loc": "p. 11 output voltage setting"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output: the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "MODE",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "GND",
+   "7": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DRV0006A land pattern"
+ }
+}

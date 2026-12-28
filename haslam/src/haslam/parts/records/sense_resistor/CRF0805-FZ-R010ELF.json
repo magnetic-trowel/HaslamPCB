@@ -1,0 +1,139 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CRF0805-FZ-R010ELF",
+ "manufacturer": "Bourns",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "CRF0805-FZ-R010ELF: current-sense resistor, metal alloy chip, 10 mohm, 0805.",
+ "family": "Bourns CRF, metal alloy sense resistors",
+ "variants": [
+  {
+   "mpn": "CRF0805-FZ-R010ELF",
+   "note": "this record"
+  },
+  {
+   "mpn": "CRF1206-FZ-R005ELF",
+   "note": "own record"
+  },
+  {
+   "mpn": "CRF2512-FZ-R001ELF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/crf.pdf",
+   "revision": "CRF Series - High Power Current Sense Chip Resistor",
+   "retrieved": "2026-12-25",
+   "sha256": "fa5b67054a70894da77feff5ebe5db2e562b7615adf271a02f822714663129e5"
+  }
+ ],
+ "package": {
+  "name": "0805",
+  "body_mm": [
+   2,
+   1.25,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.175,
+    0,
+    1.15,
+    1.4
+   ],
+   [
+    2,
+    1.175,
+    0,
+    1.15,
+    1.4
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended solder pads, length, width and gap 1.15 1.4 1.2 mm. Body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 10,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 how to order",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esl_nH": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "emf_uV_C": {
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

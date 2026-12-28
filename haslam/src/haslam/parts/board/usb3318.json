@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB3318",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB331[89](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/64c8482067f6c88c9101c92f6b98f0f9.pdf?productCode=C622617",
+   "revision": "Revision 2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "481523771bc97efd591be2d59112c63b6a617181cfdecf55e9ae8c720acfe3d8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.041,
+   "cond": "computed: 10.0 mA + 28.0 mA + 3.0 mA, high speed transfer, typical",
+   "src": "ds",
+   "loc": "p. 14, operating current, table 4.1",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.052,
+   "cond": "computed: 14.0 mA + 34.0 mA + 4.0 mA, high speed transfer, maxima",
+   "src": "ds",
+   "loc": "p. 14, operating current, table 4.1",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0078,
+   "cond": "computed: 5.5 mA + 2.2 mA + 0.1 mA, serial mode, typical",
+   "src": "ds",
+   "loc": "p. 14, operating current, table 4.1",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Three supplies (3.3 V, 1.8 V, I/O); the values are the sum of all. High speed 41 mA typ, 52 mA max, full speed 33.5 mA, synchronous mode without transfer 30.5 mA, serial mode 7.8 mA.",
+   "used": "high speed transfer as nominal and maximum, serial mode as the low end."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "iCE5LP4K",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ICE5LP[124]K",
+ "summary": "FPGA, 1.2 V core, hard I2C, SPI and LED drivers",
+ "family": "Lattice iCE40 Ultra",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "web",
+   "url": "https://www.latticesemi.com/products/fpgaandcpld/ice40ultra",
+   "revision": "iCE40 Ultra",
+   "retrieved": "2026-12-25",
+   "sha256": "78fa1129db917df7f34df136e2c6e835a32913b875ab0963de907b9b88c8cae8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.001,
+   "max": 0.01,
+   "cond": "active current \"for most applications\", as the maker states it for the family: min 1 mA, max 10 mA",
+   "src": "ds",
+   "loc": "p. 1, product page, features",
+   "type": "range over designs"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The product page names neither the supply rail, the clock nor the design of the range.",
+   "used": "Applies to typical low-power applications in the maker's own words; a design that clocks most of the logic fast can draw more. The estimator of the maker gives the current of one design."
+  }
+ ]
+}

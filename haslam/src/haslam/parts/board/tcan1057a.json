@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN1057A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN1057A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1057a-q1.pdf",
+   "revision": "SLLSFM8C, February 2021, revised October 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "a3e276a7879d64c0939cafe1a65784f6f6990fdc97e38426a2e8719c4488f4b5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "ICC, normal mode, dominant, 60 ohm: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "cond": "ICC, normal mode, recessive: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.08,
+   "cond": "ICC, normal mode, dominant, 50 ohm: max 80 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 45 mA typ, 70 mA max; into 50 ohm at most 80 mA; recessive 4.5 mA typ; the I/O supply adds at most 0.3 mA. A shorted bus takes up to 130 mA.",
+   "used": "a dominant bit as nominal and high end (60 ohm typical, 50 ohm maximum), recessive as the low end."
+  }
+ ]
+}

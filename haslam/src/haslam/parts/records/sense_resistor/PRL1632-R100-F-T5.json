@@ -1,0 +1,122 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PRL1632-R100-F-T5",
+ "manufacturer": "Susumu",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "PRL1632-R100-F-T5: current-sense resistor, chip with long side terminals, 100 mohm, 0612.",
+ "family": "Susumu PRL and RL, sense resistors with long side terminals",
+ "variants": [
+  {
+   "mpn": "PRL1632-R100-F-T5",
+   "note": "this record"
+  },
+  {
+   "mpn": "PRL3264-R010-F-T5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RL3720WT-R002-F",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.susumu.co.jp/common/pdf/n_catalog_partition07_en.pdf",
+   "revision": "Low resistance chip resistors",
+   "retrieved": "2026-12-25",
+   "sha256": "7496e87161c5d6e8435dd84c160515843d1b6c1e42d53c5250ee9431ed2f40a8"
+  }
+ ],
+ "package": {
+  "name": "0612",
+  "body_mm": [
+   3.2,
+   1.6,
+   0.6
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions, body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 100,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 part numbering system",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 125.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives the inductance only in a figure over the frequency, for groups by the distance between the terminals."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

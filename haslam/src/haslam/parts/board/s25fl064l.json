@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S25FL064L",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "S25FL064L",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c9f39d7fc87d083d5e37b19107dd428.pdf?productCode=C2951282",
+   "revision": "Rev. *H",
+   "retrieved": "2026-12-25",
+   "sha256": "2353fffff6875d7328f332753ad1c44fae1edf80d1a6434e236ac4ad83889401"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "max": 0.03,
+   "cond": "ICC1, quad read at 108 MHz: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 146, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC1, quad read at 108 MHz, above programming: max 30 mA",
+   "src": "ds",
+   "loc": "p. 146, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 20 mA typ, 30 mA max at 108 MHz, serial read 10 mA at 20 MHz and below; program 17 mA typ, 25 mA max; standby 20 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

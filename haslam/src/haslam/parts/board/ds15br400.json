@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS15BR400",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS15BR40[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds15br400.pdf",
+   "revision": "SNLS224G",
+   "retrieved": "2026-12-25",
+   "sha256": "d2f51d86ec9c5b5ffb8a8330dc226fade2f7a2518651efe5375e9fe987f90150"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.175,
+   "max": 0.215,
+   "cond": "ICC, all inputs and outputs active, 100 ohm loads: typ 175 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.215,
+   "cond": "ICC, all inputs and outputs active, 100 ohm loads: max 215 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All outputs on into 100 ohm 175 mA typ, 215 mA max; powered down 20 uA.",
+   "used": "all outputs on as nominal and maximum."
+  }
+ ]
+}

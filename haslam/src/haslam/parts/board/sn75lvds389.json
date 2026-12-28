@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75LVDS389",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN(65|75)LVDS389(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75lvds389.pdf",
+   "revision": "SLLS362G, September 1999, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0f1613a3d18c924dc693f9b72d434487506e5b158cff2c2c4370c18dc594406b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "ICC, enabled, RL = 100 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, enabled, RL = 100 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Eight drivers into 100 ohm 50 mA typ, 70 mA max; disabled 0.5 mA.",
+   "used": "enabled and loaded."
+  }
+ ]
+}

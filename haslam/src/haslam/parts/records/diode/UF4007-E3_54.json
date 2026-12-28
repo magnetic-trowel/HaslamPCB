@@ -1,0 +1,650 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UF4007-E3/54",
+ "manufacturer": "Vishay",
+ "class": "diode",
+ "status": "research record",
+ "summary": "UF4007-E3/54: 1000 V 1 A ultrafast rectifier in DO-41; VF 1.7 V max (IF 1.0 A), IR 10 uA max at 25 C, CJ 17 pF, no SPICE model.",
+ "family": "Vishay UF4001 to UF4007, ultrafast plastic rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9647b13fedaab526097d4d36f0a9d1a8.pdf?productCode=C241900",
+   "revision": "88755, 15-Aug-13",
+   "retrieved": "2026-12-25",
+   "sha256": "9b00a0d20383f84d39a1dea3ea2a92eabbcfd8eedd99a1445984e81ef3bb939c"
+  }
+ ],
+ "package": {
+  "name": "DO-41 axial (DO-204AL, Vishay)",
+  "body_mm": [
+   5.2,
+   2.7,
+   2.7
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "loc": "p. 4 package outline DO-204AL",
+  "note": "Axial leads: no land pattern is given; the hole spacing is the designer's choice. Lead diameter 0.71-0.86 mm. body_mm is length x diameter x diameter, maxima. Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1000.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average forward rectified current, 9.5 mm leads at TA 55 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 30.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 1.7,
+   "cond": "IF 1.0 A, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_100C_uA": {
+   "max": 50.0,
+   "cond": "rated VR, 100 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 75.0,
+   "cond": "IF 0.5 A, IR 1.0 A, recovered to 0.25 A",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 17.0,
+   "cond": "VR 4.0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 15.0,
+   "cond": "junction to lead, 9.5 mm leads",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "junction to ambient, 9.5 mm leads",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.858,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 97.2 V",
+   "src": "ds",
+   "loc": "p. 3 Fig. 7 - Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.8839,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 77.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.538,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 77.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.6397,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 62.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.5027,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 62.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01005,
+     0.3698
+    ],
+    [
+     0.02746,
+     0.4445
+    ],
+    [
+     0.04492,
+     0.4916
+    ],
+    [
+     0.07325,
+     0.5423
+    ],
+    [
+     0.1193,
+     0.6002
+    ],
+    [
+     0.1607,
+     0.6432
+    ],
+    [
+     0.2416,
+     0.7112
+    ],
+    [
+     0.3448,
+     0.7793
+    ],
+    [
+     0.599,
+     0.8972
+    ],
+    [
+     0.7627,
+     0.9608
+    ],
+    [
+     1.159,
+     1.082
+    ],
+    [
+     1.402,
+     1.146
+    ],
+    [
+     1.696,
+     1.209
+    ],
+    [
+     2.47,
+     1.356
+    ],
+    [
+     3.669,
+     1.546
+    ],
+    [
+     4.242,
+     1.622
+    ],
+    [
+     4.844,
+     1.691
+    ],
+    [
+     6.045,
+     1.801
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01005,
+     0.4101
+    ],
+    [
+     0.01509,
+     0.4399
+    ],
+    [
+     0.02331,
+     0.4749
+    ],
+    [
+     0.0361,
+     0.5167
+    ],
+    [
+     0.06059,
+     0.5697
+    ],
+    [
+     0.08388,
+     0.6068
+    ],
+    [
+     0.1294,
+     0.6657
+    ],
+    [
+     0.1651,
+     0.703
+    ],
+    [
+     0.2483,
+     0.7752
+    ],
+    [
+     0.3176,
+     0.8239
+    ],
+    [
+     0.4176,
+     0.878
+    ],
+    [
+     0.7256,
+     1.017
+    ],
+    [
+     0.8889,
+     1.074
+    ],
+    [
+     1.266,
+     1.188
+    ],
+    [
+     1.641,
+     1.277
+    ],
+    [
+     2.33,
+     1.411
+    ],
+    [
+     3.291,
+     1.57
+    ],
+    [
+     4.14,
+     1.689
+    ],
+    [
+     5.133,
+     1.802
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01005,
+     0.4618
+    ],
+    [
+     0.01509,
+     0.4916
+    ],
+    [
+     0.02395,
+     0.5302
+    ],
+    [
+     0.0361,
+     0.572
+    ],
+    [
+     0.06059,
+     0.6287
+    ],
+    [
+     0.08388,
+     0.6685
+    ],
+    [
+     0.1607,
+     0.766
+    ],
+    [
+     0.2416,
+     0.84
+    ],
+    [
+     0.3007,
+     0.8846
+    ],
+    [
+     0.4063,
+     0.946
+    ],
+    [
+     0.6781,
+     1.073
+    ],
+    [
+     0.8307,
+     1.13
+    ],
+    [
+     1.129,
+     1.225
+    ],
+    [
+     1.353,
+     1.288
+    ],
+    [
+     1.592,
+     1.345
+    ],
+    [
+     2.523,
+     1.529
+    ],
+    [
+     3.497,
+     1.687
+    ],
+    [
+     4.348,
+     1.8
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01005,
+     0.6055
+    ],
+    [
+     0.01682,
+     0.6475
+    ],
+    [
+     0.03418,
+     0.7225
+    ],
+    [
+     0.05586,
+     0.7815
+    ],
+    [
+     0.07325,
+     0.8191
+    ],
+    [
+     0.1403,
+     0.9221
+    ],
+    [
+     0.2226,
+     1.009
+    ],
+    [
+     0.2926,
+     1.068
+    ],
+    [
+     0.3847,
+     1.127
+    ],
+    [
+     0.7172,
+     1.287
+    ],
+    [
+     1.097,
+     1.413
+    ],
+    [
+     1.443,
+     1.503
+    ],
+    [
+     2.469,
+     1.707
+    ],
+    [
+     2.988,
+     1.795
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     101.4,
+     0.0339
+    ],
+    [
+     401.8,
+     0.06929
+    ],
+    [
+     600.9,
+     0.08387
+    ],
+    [
+     815.4,
+     0.1136
+    ],
+    [
+     1002.0,
+     0.1556
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 1000 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 6 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     101.4,
+     3.8
+    ],
+    [
+     401.8,
+     6.12
+    ],
+    [
+     702.3,
+     7.767
+    ],
+    [
+     1002.0,
+     10.33
+    ]
+   ],
+   "cond": "TJ 100 C, typical; x converted from percent of rated VRRM, 1000 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 6 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     101.4,
+     14.43
+    ],
+    [
+     300.5,
+     20.15
+    ],
+    [
+     803.6,
+     29.51
+    ],
+    [
+     1002.0,
+     35.68
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 1000 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 6 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     101.4,
+     45.32
+    ],
+    [
+     300.5,
+     63.27
+    ],
+    [
+     949.5,
+     102.7
+    ]
+   ],
+   "cond": "TJ 150 C, typical; x converted from percent of rated VRRM, 1000 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 6 - Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1028,
+     29.32
+    ],
+    [
+     0.2485,
+     26.49
+    ],
+    [
+     0.5081,
+     24.11
+    ],
+    [
+     1.125,
+     21.43
+    ],
+    [
+     3.824,
+     16.74
+    ],
+    [
+     7.129,
+     14.06
+    ],
+    [
+     10.47,
+     12.47
+    ],
+    [
+     19.15,
+     10.33
+    ],
+    [
+     30.58,
+     8.847
+    ],
+    [
+     43.75,
+     7.849
+    ],
+    [
+     59.23,
+     7.093
+    ],
+    [
+     97.24,
+     6.011
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 7 - Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time is published, no charge."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Axial part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The captions of Fig. 4 and Fig. 5 are exchanged in the sheet: by its axes Fig. 4 is the forward figure of UF4005 to UF4007 and Fig. 5 the leakage figure of UF4001 to UF4004."
+ ]
+}

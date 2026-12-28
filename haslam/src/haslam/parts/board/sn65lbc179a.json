@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LBC179A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN[67]5LBC179A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lbc179a.pdf",
+   "revision": "SLLS377E, May 2000, revised January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "b0fb4af85d169309debce473c963885fdd99c7b7544d5626ecf09d99a82c0aa8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0085,
+   "max": 0.015,
+   "cond": "ICC, no load: typ 8.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0363,
+   "cond": "computed: 8.5 mA typ without a bus load plus the bus current of the driver, output voltage typ 1.5 V into 54 ohm (p. 5) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 8.5 mA typ, 15 mA max. Full duplex. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage typ 1.5 V (p. 5), 27.8 mA.",
+   "used": "no load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

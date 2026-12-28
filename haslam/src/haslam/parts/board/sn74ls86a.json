@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS86A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS86A?(?![0-9])",
+ "summary": "SN74LS86A: quad 2-input exclusive-OR gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls86a.pdf",
+   "revision": "SDLS124 - DECEMBER 1972 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "393936bee8f6b253150f8b10ba2c71c0a74a72ea30a888a3026569a8c8ab76fd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0061,
+   "max": 0.01,
+   "cond": "ICC, VCC = MAX, inputs grounded, outputs open",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, VCC = MAX, inputs grounded, outputs open",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 12.0,
+   "max": 23.0,
+   "cond": "tPLH, A or B to Y with the other input low, VCC = 5 V, CL = 15 pF, RL = 2 kohm, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

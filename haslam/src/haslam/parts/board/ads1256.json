@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1256",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS125[56](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1256.pdf",
+   "revision": "SBAS288K, June 2003, revised September 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "9da3323db162b59329ec1a865829441ff1605279cd802fe879649b6f54e100e6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0139,
+   "cond": "computed: normal mode, PGA = 1, buffer on: AVDD 13 mA typ + DVDD 0.9 mA typ (3.3 V, CLKOUT off), AVDD = 5 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0079,
+   "cond": "computed: normal mode, PGA = 1, buffer off: AVDD 7 mA typ + DVDD 0.9 mA typ",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.052,
+   "cond": "computed: normal mode, PGA = 64, buffer on: AVDD 50 mA max + DVDD 2 mA max",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, 5 V analog and 1.8 to 3.6 V digital. With PGA = 64 and buffer on AVDD takes 36 mA typ.",
+   "used": "the sum of both supplies: gain 1 without buffer as the low end, gain 1 with buffer as nominal, gain 64 with buffer as the high end."
+  }
+ ]
+}

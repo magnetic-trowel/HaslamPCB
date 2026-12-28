@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6729IBZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6729IBZ: current-mode PWM controller for one external MOSFET driven by the clock of a microcontroller, 5 V supply, 1 A gate driver, no oscillator, reference or error amplifier inside, SOIC-8 (M8.15).",
+ "family": "ISL6729",
+ "variants": [
+  {
+   "mpn": "ISL6729IBZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6729IBZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6729-datasheet",
+   "revision": "FN9152 Rev 3.00",
+   "retrieved": "2026-12-25",
+   "sha256": "e8611998473fc72c88687cfc063e2c6a8fb4ef7e751766c50d1f0718101f5772"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (M8.15)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "7",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "NC",
+   "3": "CS",
+   "4": "CLKS",
+   "5": "GND",
+   "6": "OUT",
+   "7": "VDD",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 7 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "supply voltage range, typical",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3300.0,
+   "max": 5500.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "SOIC package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "startup_uA": {
+   "typ": 400.0,
+   "max": 12000.0,
+   "cond": "VDD below the start threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.15,
+   "typ": 4.5,
+   "max": 4.75,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.0,
+   "typ": 4.3,
+   "max": 4.6,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 910.0,
+   "typ": 970.0,
+   "max": 1030.0,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_offset_mV": {
+   "min": 95.0,
+   "typ": 100.0,
+   "max": 105.0,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 2.5,
+   "typ": 3.0,
+   "max": 3.5,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 99.0,
+   "cond": "VDD 5 V, clock 50 kHz, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = the clock applied to CLKS, whose high time sets the longest on time",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "A clock rate to 2 MHz.",
+   "set_by": "pin"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.97 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.94 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by the clock at CLKS."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The table gives 2 MHz as the highest clock rate and no lower end."
+  },
+  {
+   "key": "reference_V",
+   "reason": "No voltage error amplifier inside: the error signal comes from outside at COMP."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "No voltage error amplifier inside: the error signal comes from outside at COMP."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.97 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

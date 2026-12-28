@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2378",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPS2378(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2378.pdf",
+   "revision": "SLVSB99C, March 2012, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "17777f924476f1ac197e4ccb02c08468dfac8d3d4504a8786446f23bfcd0c692"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 40,
+   "max": 57,
+   "cond": "VVDD, the range of the operating current",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000285,
+   "cond": "operating current, 40 to 57 V: typ 285 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "operating current, 40 to 57 V: max 500 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current of the load passes through the part too and is not in these numbers.",
+   "used": "the part's own current"
+  }
+ ]
+}

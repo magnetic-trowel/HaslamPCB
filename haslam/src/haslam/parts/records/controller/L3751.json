@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L3751",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L3751: 6 to 75 V input, synchronous buck controller for two external N-channel MOSFETs, 100 kHz to 1 MHz set by a resistor, synchronizable, 40 ns minimum on time, voltage-mode control with input feed-forward and external compensation, valley current limit across the lower switch or a resistor, QFN-20 3.5 x 4.5 mm.",
+ "family": "L3751",
+ "variants": [
+  {
+   "mpn": "L3751",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/b448/A700000009524583.pdf",
+   "revision": "DS13841 - Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "571e84f514c6439f520bd9acf16d74d891401e31f955ff25ed9c5863254ca8b6",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-20 3.5 x 4.5 mm, exposed pad",
+  "body_mm": [
+   4.5,
+   3.5,
+   1.0
+  ],
+  "loc": "p. 35: nominal body, greatest height; the footprint on p. 36 leaves the distance of the side pads open. Pins from p. 3 and 4",
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "RT",
+   "3": "SS/TRK",
+   "4": "COMP",
+   "5": "FB",
+   "6": "AGND",
+   "7": "SYNCOUT",
+   "8": "SYNCIN",
+   "9": "NC",
+   "10": "PGOOD",
+   "11": "ILIM",
+   "12": "PGND",
+   "13": "LO",
+   "14": "VCC",
+   "15": "EP (internally connected to the exposed pad, electrically isolated; connect to the PGND plane)",
+   "16": "NC",
+   "17": "BST",
+   "18": "HO",
+   "19": "SW",
+   "20": "VIN",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.0,
+   "cond": "FR4 board, 1 square inch of copper",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "vin_V": {
+   "min": 6.0,
+   "max": 75.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 8 recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2300.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "shutdown_uA": {
+   "typ": 8.5,
+   "max": 21.0,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_V": {
+   "min": 7.3,
+   "typ": 7.5,
+   "max": 7.7,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.8,
+   "typ": 4.93,
+   "max": 5.2,
+   "cond": "VCC, rising",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_rising_V": {
+   "min": 1.16,
+   "typ": 1.2,
+   "max": 1.25,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ea_gain_dB": {
+   "typ": 94.0,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ea_gbw_MHz": {
+   "typ": 6.5,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_uA": {
+   "min": 7.5,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 380.0,
+   "typ": 400.0,
+   "max": 420.0,
+   "cond": "25 kohm at RT",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "off_time_min_ns": {
+   "typ": 180.0,
+   "max": 250.0,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 94.0,
+   "cond": "400 kHz",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "ramp_ratio_V_V": {
+   "typ": 30.0,
+   "cond": "VIN over the ramp",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "ilim_source_uA": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "sensing at the lower switch, 100 uA with a resistor",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "gate_pullup_ohm": {
+   "typ": 1.5,
+   "cond": "HO and LO",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 0.9,
+   "cond": "HO and LO",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "dead_time_ns": {
+   "typ": 14.0,
+   "cond": "both edges, by design",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 48 V, 24.9 kohm at RT, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 60.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "resistor at RT",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 10500/f_SW + 0.004*(400 - f_SW), kohm and kHz, from RT to AGND",
+   "src": "ds",
+   "loc": "p. 13 eq. 2",
+   "check": "computed: 400 kHz: 26.3 kohm; the table on p. 9 gives 25 kohm. 800 kHz: 11.5 kohm, table 11.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_U/R_D), R_U from the output to FB, R_D from FB to AGND",
+   "src": "ds",
+   "loc": "p. 29 eq. 25",
+   "check": "computed: 14 and 1 kohm: 12 V"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/10 uA",
+   "src": "ds",
+   "loc": "p. 14 text",
+   "check": "computed: 100 nF: 8 ms"
+  }
+ },
+ "notes": [
+  "The sheet prints no order code with a package suffix."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The lockout watches VCC, see vcc_uvlo_V; a divider at EN/UVLO sets one for the input."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the resistor at ILIM times 200 uA over the resistance of the lower switch, valley (p. 22); see ilim_source_uA."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 36); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74AHC1G02",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74AHC1G02(?!\\d|[DY][BCPRSZ]\\w)",
+ "summary": "74AHC1G02: single 2-input NOR gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1eb9be1f2b5cced55ea7bd5506d28621.pdf?productCode=C554271",
+   "revision": "Rev. 9 - 8 September 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "1b8adc489eaf14f84a526aa13797289499afa9309f090583e7dcdac5bcb2a15f",
+   "note": "copy of the maker's sheet kept by LCSC under C554271"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "max": 10.0,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 18.0,
+   "cond": "Cpd, CL = 50 pF, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 5, dynamic characteristics"
+  },
+  "output_high_V": {
+   "min": 3.94,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

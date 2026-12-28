@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP23016",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "MCP23016",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/388bad6fe5c3c6753f6b826ff55fc7f7.pdf?productCode=C219882",
+   "revision": "DS20090C",
+   "retrieved": "2026-12-25",
+   "sha256": "3fd8ff891f25ae4cc8da54de03559b74a8ed733cd34ddbf65ffa114e5cccffe7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "IDD, standby current, IARES = 1: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 20, table 2-1, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.5e-05,
+   "cond": "IPD, standby current, IARES = 0: typ 25 uA",
+   "src": "ds",
+   "loc": "p. 20, table 2-1, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Only standby currents are printed, as typical values: 0.4 mA with fast sampling of the inputs (IARES = 1), 25 uA with slow sampling (IARES = 0). A bus transfer is not printed. Loads on the pins come on top.",
+   "used": "fast input sampling as nominal, slow sampling as the low end; no high end is stated."
+  }
+ ]
+}

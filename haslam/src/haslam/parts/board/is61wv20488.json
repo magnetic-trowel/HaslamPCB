@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS61WV20488BLL",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS6[14]WV20488(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7bc66a392a7bbf5c75c23da4a935c045.pdf?productCode=C412835",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-25",
+   "sha256": "99e3b16c14a512e8f398adf8b07a25b2dc10263c1e8b127e154e4e038bea8b93"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.06,
+   "cond": "Icc, dynamic operating current, f = fmax: typ 60 mA",
+   "src": "ds",
+   "loc": "p. 7, power supply characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.1,
+   "cond": "Icc, dynamic operating current, f = fmax, 10 ns, industrial: max 100 mA",
+   "src": "ds",
+   "loc": "p. 7, power supply characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the highest rate 60 mA typ, 100 mA max (10 ns, industrial); selected without cycling at most 40 mA.",
+   "used": "cycling at the highest rate."
+  }
+ ]
+}

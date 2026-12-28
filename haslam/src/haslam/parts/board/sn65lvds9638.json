@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS9638",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS9638(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds9638.pdf",
+   "revision": "SLLS261N, July 1997, revised April 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a2a6f06aefcce793eab17b65cbbb004a65a0558609d14de91da76b458e90fe61"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "ICC, RL = 100 ohm: typ 9 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0047,
+   "cond": "ICC, no load: typ 4.7 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.013,
+   "cond": "ICC, RL = 100 ohm: max 13 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two drivers, both into 100 ohm; without load 4.7 mA typ.",
+   "used": "enabled and loaded; no load as the low end."
+  }
+ ]
+}

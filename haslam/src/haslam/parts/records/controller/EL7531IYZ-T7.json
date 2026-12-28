@@ -1,0 +1,295 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EL7531IYZ-T7",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "EL7531IYZ-T7: 2.5 to 5.5 V input, 1 A synchronous buck, 70/45 mohm switches, 1.4 MHz, synchronizable up to 12 MHz, voltage-mode control with internal compensation, automatic PFM or PWM, 120 uA quiescent current, power good, MSOP-10.",
+ "family": "EL7531",
+ "variants": [
+  {
+   "mpn": "EL7531IYZ-T7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/el7531-datasheet",
+   "revision": "Rev 10.00",
+   "retrieved": "2026-12-25",
+   "sha256": "d41ede481f6fa186c9c9f161c9196a06c145d24826cb9ce47442c3c59c150a15",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "MSOP-10",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    -1.0,
+    1.4,
+    0.3
+   ],
+   [
+    2,
+    -2.2,
+    -0.5,
+    1.4,
+    0.3
+   ],
+   [
+    3,
+    -2.2,
+    -0.0,
+    1.4,
+    0.3
+   ],
+   [
+    4,
+    -2.2,
+    0.5,
+    1.4,
+    0.3
+   ],
+   [
+    5,
+    -2.2,
+    1.0,
+    1.4,
+    0.3
+   ],
+   [
+    6,
+    2.2,
+    1.0,
+    1.4,
+    0.3
+   ],
+   [
+    7,
+    2.2,
+    0.5,
+    1.4,
+    0.3
+   ],
+   [
+    8,
+    2.2,
+    -0.0,
+    1.4,
+    0.3
+   ],
+   [
+    9,
+    2.2,
+    -0.5,
+    1.4,
+    0.3
+   ],
+   [
+    10,
+    2.2,
+    -1.0,
+    1.4,
+    0.3
+   ]
+  ],
+  "loc": "p. 12: nominal body, greatest height; \"Typical Recommended Land Pattern\": pads 1.40 x 0.30, rows 4.40 apart, 0.50 pitch. Pins from p. 3",
+  "pins": {
+   "1": "SGND",
+   "2": "PGND",
+   "3": "LX",
+   "4": "VIN",
+   "5": "VDD",
+   "6": "SYNC",
+   "7": "EN",
+   "8": "PG",
+   "9": "VO",
+   "10": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "4-layer board, 125 on a 2-layer board",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "reference_V": {
+   "min": 0.79,
+   "typ": 0.8,
+   "max": 0.81,
+   "cond": "PWM",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "max": 2.2,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "uvlo_rising_V": {
+   "min": 2.2,
+   "max": 2.4,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "typ": 120.0,
+   "max": 145.0,
+   "cond": "PFM, SYNC 0",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 6500.0,
+   "max": 7500.0,
+   "cond": "SYNC 3.3 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "switch_high_side_mohm": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "VDD 5 V, wafer test",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "switch_low_side_mohm": {
+   "typ": 45.0,
+   "max": 75.0,
+   "cond": "VDD 5 V, wafer test",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "current_limit_A": {
+   "typ": 1.5,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_kHz": {
+   "min": 1250.0,
+   "typ": 1400.0,
+   "max": 1600.0,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "soft_start_ms": {
+   "typ": 0.65,
+   "cond": "VIN 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "en_high_V": {
+   "typ": 1.8,
+   "max": 2.4,
+   "cond": "threshold, rising",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "typ": 1.4,
+   "cond": "threshold, falling",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 2 switching frequency",
+   "check": "1.25 to 1.6 MHz; a clock at SYNC replaces it, up to 12 MHz (p. 1).",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), the values of the typical application: 1.8 V",
+   "src": "ds",
+   "loc": "p. 1",
+   "check": "computed: R1 124 kohm, R2 100 kohm: 1.792 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

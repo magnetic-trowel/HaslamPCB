@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD25Q80E",
+ "manufacturer": "GigaDevice",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "GD25Q80(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/aa399f55054c57351173e2a757141fa1.pdf",
+   "revision": "Rev 1.3, July 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "0b2fc591114bffead0247a9d24cb70f7ca54329dd68fa15a9ced9787d82921e3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "ICC3 operating current (read) at 80 MHz: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC4 to ICC8 operating current (program, erase): max 25 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the operation: standby 11 uA, program and erase typ 15 mA.",
+   "used": "reading as nominal, the largest printed maximum (program or erase) as the high end."
+  }
+ ]
+}

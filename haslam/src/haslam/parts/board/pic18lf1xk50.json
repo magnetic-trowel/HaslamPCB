@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC18LF13K50/PIC18LF14K50",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC18LF1[34]K50",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b6307b8c826ffa11a44d230da6bbc6a8.pdf",
+   "revision": "DS40001350F",
+   "retrieved": "2026-12-25",
+   "sha256": "3c1c4c251345843f121589e69193dd005967cb16c718f01ab7c455235c5f9b6b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "48 MHz from a 12 MHz crystal with PLL, VDD = 3.0 V: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 360, supply current table, D026A"
+  },
+  "supply_min_A": {
+   "typ": 0.0015,
+   "cond": "idle mode, 16 MHz from the internal oscillator, VDD = 3.0 V: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 359, supply current table, D023A"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "48 MHz from a 12 MHz crystal with PLL, VDD = 3.0 V: max 12 mA",
+   "src": "ds",
+   "loc": "p. 360, supply current table, D026A"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest clock: typical as the nominal value, maximum as the high end; a idle mode at 16 MHz as the low end."
+  }
+ ]
+}

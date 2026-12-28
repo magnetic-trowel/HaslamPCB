@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ALS04B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74ALS04B(?![0-9])",
+ "summary": "SN74ALS04B: hex inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74als04b.pdf",
+   "revision": "SDAS063B - APRIL 1982 - REVISED DECEMBER 1994",
+   "retrieved": "2026-12-25",
+   "sha256": "90d017d242149cef094924008ea20b2466ffeb82f6638f1bf795ad4898bde88a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0029,
+   "cond": "ICCL, all outputs low, VCC = 5.5 V, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0042,
+   "cond": "ICCL, all outputs low, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00065,
+   "max": 0.0011,
+   "cond": "ICCH, all outputs high, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 3.0,
+   "max": 11.0,
+   "cond": "tPLH, A to Y, VCC = 4.5 to 5.5 V, CL = 50 pF, 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3, switching characteristics"
+  }
+ }
+}

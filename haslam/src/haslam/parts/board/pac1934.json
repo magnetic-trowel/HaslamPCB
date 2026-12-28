@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAC1931, PAC1932, PAC1933, PAC1934",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)PAC193[1-4](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7c2d270210718256e6f9dd115f2a1031.pdf",
+   "revision": "DS20005850E",
+   "retrieved": "2026-12-25",
+   "sha256": "7a4bb54c2f04b178fc42d2499f75314196eb377a3dcd6de335389bd77e20a3da"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000585,
+   "cond": "IDD, 1024 samples a second: typ 585 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.6e-05,
+   "cond": "IDD SLOW, 8 samples a second: typ 16 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000677,
+   "cond": "IDD, 1024 samples a second, max 675 uA + VDD I/O 2 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics",
+   "method": "computed"
+  }
+ }
+}

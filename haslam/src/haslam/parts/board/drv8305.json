@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8305",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8305",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8305.pdf",
+   "revision": "SLVSCX2B, August 2015, revised February 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "ad5e0f54dab211be26d7f0b055ef9744dc9448351912ce76e4ef6abfd166fc8e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.4,
+   "max": 45,
+   "cond": "PVDD",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "PVDD operating, gate drive enabled, no gate load (typical only)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 45,
+   "cond": "power supply voltage PVDD, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 26.6,
+   "cond": "PHP (HTQFP), 48 pins",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.6,
+   "cond": "junction to case bottom (thermal pad)",
+   "src": "ds",
+   "loc": "p. 6, Thermal Information"
+  }
+ },
+ "notes": [
+  "The bridges are external MOSFETs: on-resistance and motor current belong to them."
+ ]
+}

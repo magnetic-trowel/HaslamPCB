@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP2820",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NC[PV]2820",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp2820-d.pdf",
+   "revision": "NCP2820/D, Rev. 9, October 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "0fe2c5a3120e8cdb3824972b0aaf00b31654622aa71c174bdecb5669de276824"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "Vp",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.00261,
+   "cond": "Vp = 5.5 V, no load",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "typ": 0.4878,
+   "cond": "2.0 W into 4 ohm, Vp = 5 V, efficiency 82 %",
+   "src": "ds",
+   "loc": "p. 5, ",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "typ": 50,
+   "cond": "UDFN8; 9-pin flip-chip: 90",
+   "src": "ds",
+   "loc": "p. 3, MAXIMUM RATINGS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 4.6 mA max from -40 to 85 C.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

@@ -34,8 +34,20 @@ when the record gives a typical value and a limit:
     v_ds_max_V   vds_max_V of a MOSFET                                one number: max, else typ, else min
     I_d_max_A    id_A                                                 one number: typ, else max, else min
     I_f_max_A    if_avg_A                                             the same
-    I_supply_A   supply_A, supply_max_A                               [typ/3, typ, max]; max is 3 typ where the sheet gives
-                                                                      none or one over 10 typ (a driver's load current)
+    I_supply_A   supply_A, supply_min_A, supply_max_A                 [low, typ, high]. low: supply_min_A's typ (the typical current of
+                                                                      the quietest state in use), or the assumed share of its max where
+                                                                      the sheet prints that alone, when 0 < it <= typ; else typ/3. high:
+                                                                      supply_max_A's max, or its typ (the typical current of the busiest
+                                                                      state, as a radio's transmission), when not below typ; else 3 typ.
+                                                                      supply_max_A typ = supply_A typ says that supply_A already is the
+                                                                      busiest state: the high end is then not multiplied.
+                                                                      supply_max_A is the part's own supply current whatever its size: a load's
+                                                                      current that passes through the part is recorded as iout_max_A.
+                                                                      A supply_A of `type` DESIGN_RANGE: [supply_min_A typ or min, max].
+                                                                      A supply_A with a max and no typ (the sheet prints none): typ is
+                                                                      TYP_OF_MAX max, assumed and said so in the source, high that max.
+                                                                      A max of `type` CHIP_MAX is no running state: [low, high] without a
+                                                                      typ, and nothing without a printed quiet state
     L_H, C_F     inductance_uH, capacitance_uF                       exact passive part numbers only
     DCR_ohm      dcr_mohm with a stated typical value. DCR_max_ohm keeps a maximum separate
 
@@ -50,7 +62,7 @@ from bisect import bisect_left,bisect_right
 from functools import lru_cache
 from math import exp, expm1, isclose, log, log1p, sqrt
 from pathlib import Path
-from statistics import median
+from statistics import median,quantiles
 import re
 import json
 
@@ -71,9 +83,25 @@ RATINGS = (('v_sw_max_V','sw_abs_max_V',SWITCHING,('max','typ','min')),('I_out_m
            ('I_sw_max_A','current_limit_A',('controller',),('min','typ','max')),
            ('v_ds_max_V','vds_max_V',('mosfet',),('max','typ','min')),
            ('I_d_max_A','id_A',('mosfet',),('typ','max','min')),('I_f_max_A','if_avg_A',('diode',),('typ','max','min')))
-CONSUMERS = ('mcu','module')
-FULL_CLASSES = ('controller','mosfet','diode')          # full records with facts the evaluator reads
+CONSUMERS = ('mcu','module','ic','driver','supervisor')
+DESIGN_RANGE = 'range over designs'     # `type` of a supply_A that programmable logic gets: its least (or supply_min_A) and largest published figure, no nominal value
+# typical over maximum supply current of one operating state, as printed: {group: (median, number of parts, lower and upper
+# quartile)}. `python -m haslam.parts shares` prints it from the records; a test holds the medians to those of the records
+# (`moved_shares`: within SHARE_TOLERANCE or half the quartile range), so records can be added until they really move a median
+TYP_OF_MAX = {'other parts':(0.7,245,0.53,0.79),'amplifier':(0.72,171,0.6,0.8),'can':(0.69,51,0.64,0.71),'classic AVR':(0.61,34,0.47,0.67),
+              'converter':(0.67,71,0.55,0.75),'driver':(0.6,10,0.5,0.68),'led':(0.65,30,0.54,0.71),'logic':(0.58,115,0.53,0.63),
+              'mcu':(0.82,150,0.73,0.88),'memory':(0.6,99,0.5,0.71),'motor driver':(0.63,38,0.5,0.75),'port expander':(0.59,35,0.52,0.68),
+              'rs485':(0.58,46,0.5,0.63),'rtc':(0.57,15,0.4,0.68),'sensor':(0.7,160,0.55,0.78),'usb or ethernet':(0.77,38,0.5,0.89)}
+SHARE_TOLERANCE = 0.05
+OTHER = 'other parts'           # all groups without a share of their own
+PAIRS_MIN = 10                  # a group of fewer parts belongs to them
+CHIP_MAX = 'greatest power of the chip'                 # `type` of a maximum for the supply design, not of running code
+_CLASSIC_AVR = re.compile(r'AT(tiny|mega|90)',re.I)     # their sheets print maxima far above the typical value, unlike XMEGA and AVR Dx
+FULL_CLASSES = ('controller','mosfet','diode','supervisor')          # full records with facts the evaluator reads
 _SET = re.compile(r'\bR[A-Z]* ?=? ?[\d.]+ ?k[oOΩ]')    # a clock given at a stated setting resistor
+# A number that several makers sell under the first maker's prefix: such a name alone does not say whose part is fitted, so the records of the others
+# answer for it only together with one of the first maker
+ORIGIN = {'MAX':('Maxim','Analog Devices')}
 _IF = re.compile(r'\bI_?F *=? *([\d.]+) *(m?)A\b',re.I)    # the forward current a printed drop holds at
 _AT_C = re.compile(r'vf_vs_if(?:_(\d+)C)?$')               # the measured curves from 25 C up; a maker's model has another name
 VT_PER_K = 8.617333e-5                                  # V/K, k/q
@@ -106,6 +134,12 @@ def _settable(record):
     return by not in ('fixed','none') if by else bool(_SET.search(clock)) and 'range' not in clock
 
 
+def _consumes(params):
+    """Do the records' names give a supply current to work with? A CHIP_MAX alone does not."""
+    a = params.get('supply_A',{})
+    return bool(a.get('typ') or a.get('max') and (a.get('type')!=CHIP_MAX or params.get('supply_min_A',{}).get('typ')))
+
+
 def _sources(record):
     """{fact: the record names it comes from}."""
     params,kind,out = record.get('params',{}),record.get('class'),{}
@@ -131,8 +165,8 @@ def _sources(record):
         out['f_bw_ohm_Hz'] = ['bandwidth_kHz','bandwidth_load_kohm']
     if kind=='diode' and 'vf_V' in params:
         out['vf_V'] = ['vf_V']
-    if kind in CONSUMERS and params.get('supply_A',{}).get('typ'):
-        out['I_supply_A'] = [k for k in ('supply_A','supply_max_A') if k in params]
+    if kind in CONSUMERS and _consumes(params):
+        out['I_supply_A'] = [k for k in ('supply_A','supply_min_A','supply_max_A') if k in params]
     if kind == 'inductor':
         winding = params.get('dcr_mohm', {})
         if winding.get('typ', 0) > 0:
@@ -322,10 +356,90 @@ def facts(record,amps=None):
             out[name] = next(params[keys[0]][n] for n in order[name] if params[keys[0]].get(n,0)>0)
         elif name=='vf_V':
             out[name] = forward_V(record,amps)
+        elif params['supply_A'].get('type')==DESIGN_RANGE:
+            out[name] = [params.get('supply_min_A',params['supply_A']).get('typ') or params['supply_A']['min'],params['supply_A']['max']]
         else:
-            typ,top = params['supply_A']['typ'],params.get('supply_max_A',{}).get('max')
-            out[name] = [typ/3,typ,top if top and typ<=top<=10*typ else 3*typ]
+            if params['supply_A'].get('type')==CHIP_MAX and not params['supply_A'].get('typ'):
+                out[name] = [params['supply_min_A']['typ'],params['supply_A']['max']]
+                continue
+            printed,most = params['supply_A'].get('typ'),params['supply_A'].get('max')
+            typ = printed or _si(most,share(record)[0])
+            quiet,top = params.get('supply_min_A',{}),params.get('supply_max_A',{})
+            low = quiet.get('typ') or _si(quiet.get('max',0),share(record)[0])
+            limit,busiest = top.get('max'),top.get('typ')
+            out[name] = [low if low and 0<low<=typ else typ/3,typ,
+                         limit if limit and typ<=limit else busiest if busiest and typ<=busiest else
+                         3*typ if printed else most]
     return out
+
+
+def _group(record):
+    """The parts whose sheets print typical and maximum alike: those of one function, else of one class."""
+    if record.get('class')=='mcu' and _CLASSIC_AVR.match(record.get('mpn','')):
+        return 'classic AVR'
+    return record.get('function') or record.get('class')
+
+
+def share(record):
+    """(assumed typical over maximum supply current, the group it is the median of) for a record that prints a maximum alone."""
+    g = _group(record)
+    g = g if g in TYP_OF_MAX else OTHER
+    return TYP_OF_MAX[g][0],g
+
+
+# what a condition may say of a maximum without naming another state: a remark in brackets, uA/MHz x MHz, the temperature
+_ASIDE = [re.compile(x) for x in (r'\([^()]*\)',r'[\d.]+ ?ua/mhz x [\d.]+ ?mhz',r'\bover [^,;:]*temperature( range)?',r'\bfull temperature range',
+                                  r'(\b(ta|tj|tamb)\b *=? *|\bup to )?[-+]?\d+((\.\.| to )[-+]?\d+)? ?c\b',r'[\d.]+ [mun]?a (typ|max)\b( x \d+)?')]
+_QUOTED = re.compile(r':? *\(?\b(?:typ|max)\b[^a-z]*[\d.]+ *[mun]?a\b')         # the state ends at its first quoted current
+
+
+def _state(cond):
+    """The words and numbers that name the operating state in a `cond`."""
+    text = re.sub(r'(typ|max)(ical|imum)',r'\1',cond.lower())
+    for x in _ASIDE:
+        text = x.sub(' ',text)
+    text = re.sub(r'\bv(cc|dd)\w*','vcc',re.sub(r'(?<=\d)(?=[a-z])',' ',_QUOTED.split(text)[0]))
+    return {f'{float(x):g}' if x[0].isdigit() else x for x in re.findall(r'[a-z_]\w*|\d+(?:\.\d+)?',text)}-\
+        {'typ','max','value','values','the','of','at','and','a'}
+
+
+def same_state(a,b):
+    """True when the `cond` texts of a typical and a maximum current name one operating state: neither says something that the
+    other contradicts, so the words of one are among those of the other. Temperature and the word maximum are no difference."""
+    a,b = _state(a),_state(b)
+    if 'same' in b:
+        return b-{'same','condition','conditions','state','mode','row','line'}<=a
+    return bool(a) and a==b or (a<b or b<a) and bool(min(a,b,key=len)-{'supply','current'})
+
+
+def typ_of_max(records,own=None):
+    """TYP_OF_MAX of these records: parts whose sheet prints a typical and a maximum supply current of the same operating state.
+    `own`: the groups that have a share of their own, else those of at least PAIRS_MIN parts."""
+    groups = {}
+    for r in records:
+        p = r['params']
+        a = p.get('supply_A',{})
+        top = a if 'max' in a else p.get('supply_max_A',{})
+        if r['class'] in CONSUMERS and a.get('typ') and top.get('max') and 'computed' not in (a.get('method'),top.get('method')) \
+                and top.get('type')!=CHIP_MAX and (top is a or same_state(a['cond'],top['cond'])):
+            groups.setdefault(_group(r),[]).append(a['typ']/top['max'])
+    if own is None:
+        own = {g for g,v in groups.items() if len(v)>=PAIRS_MIN and g!='ic'}
+    rest = [x for g,v in groups.items() if g not in own for x in v]
+    out = {}
+    for g,v in ({OTHER:rest}|{g:groups[g] for g in sorted(own) if g in groups}).items():
+        if len(v)>1:
+            q = quantiles(v,n=4,method='inclusive')
+            out[g] = (round(q[1],2),len(v),round(q[0],2),round(q[2],2))
+    return out
+
+
+def moved_shares(records):
+    """{group: (median in TYP_OF_MAX, median of these records)} where the two differ by more than SHARE_TOLERANCE and by more than
+    half the group's quartile range: within that spread another choice of sheets gives the same answer."""
+    now = typ_of_max(records,set(TYP_OF_MAX)-{OTHER})
+    return {g:(x,now[g][0] if g in now else None) for g,(x,_,lo,hi) in TYP_OF_MAX.items()
+            if g not in now or abs(now[g][0]-x)>max(SHARE_TOLERANCE,(hi-lo)/2)}
 
 
 def doubts(record,keys):
@@ -338,15 +452,33 @@ def doubts(record,keys):
                     for a in record.get('ambiguities',[]) if set(a['keys'])&set(keys))
 
 
+def _basis(record):
+    x,g = share(record)
+    _,n,lo,hi = TYP_OF_MAX[g]
+    return f"{x} of it, the median for {g} ({n} sheets that print both for one state, quartiles {lo} and {hi})"
+
+
 def sources(record,amps=None):
     """{fact: one line naming the document, the place of the values, and what is ambiguous or assumed about them}. amps: as for facts."""
     out = {}
     for name,keys in _sources(record).items():
         p = record['params'][keys[0]]
+        if name=='I_supply_A' and p.get('type')==DESIGN_RANGE:
+            said = {k:record['params'][k] for k in keys}
+            urls = dict.fromkeys(next(x['url'] for x in record['sources'] if x['id']==v['src']) for v in said.values())
+            out[name] = (f"{record['manufacturer']} {record['mpn']} {' and '.join(urls)} ("+'; '.join(f"{k} {v['loc']}: {v['cond']}" for k,v in said.items())+
+                         '). RANGE: the current depends on the design loaded into the part; no nominal value is published.'+
+                         ' '*bool(d := doubts(record,keys))+d)
+            continue
         s = next(x for x in record['sources'] if x['id']==p['src'])
         out[name] = (f"{record['manufacturer']} {record['mpn']} {s['kind']} {s['url']} (" +
                      '; '.join(f"{k} {record['params'][k]['loc']}" for k in keys)+')'+
                      ' AMBIGUOUS (setting): a part on the board sets the clock; this is the range it can be set to.'*(keys==['clock_range_kHz'])+
+                     f' ASSUMED (typical): the sheet prints only a maximum; the nominal value is {_basis(record)}.'*(name=='I_supply_A' and not p.get('typ') and p.get('type')!=CHIP_MAX)+
+                     ' The sheet prints no current of running code, only the greatest one of the chip: no nominal value is assumed.'*
+                     (name=='I_supply_A' and not p.get('typ') and p.get('type')==CHIP_MAX)+
+                     f' ASSUMED (quiet state): the sheet prints only a maximum; the low end is {_basis(record)}.'*
+                     (name=='I_supply_A' and 'supply_min_A' in keys and not record['params']['supply_min_A'].get('typ'))+
                      ' '*bool(d := doubts(record,keys))+d+(_outside(record,amps)+_remarks(record) if name=='vf_V' else ''))
     return out
 
@@ -360,9 +492,19 @@ def records(root=ROOT):
 
 @lru_cache(maxsize=4)
 def table(root=ROOT):
-    """The board records as ({match, mpn, data, source, sources, record}, ...). Read once per process: do not change it."""
+    """The board records as ({match, mpn, data, source, sources, record}, ...). Read once per process: do not change it.
+    A record that gives the evaluator nothing stays in, with empty data: it still names its part, so that a broader pattern of a
+    sister part does not answer for it."""
     return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
-                 for r in records(root).values() if (d := facts(r)) for s in (sources(r),))
+                 for r in records(root).values() for d,s in ((facts(r),sources(r)),))
+
+
+@lru_cache(maxsize=512)
+def entry(name):
+    """The entry of table() of one board record, by its file name: the record that lookuptable.candidates and its pattern chose."""
+    r = library.load(ROOT/f'{name}.json')
+    s = sources(r)
+    return dict(match=r['match'],mpn=r['mpn'],data=facts(r),source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
 
 
 @lru_cache(maxsize=2)
@@ -392,22 +534,35 @@ def _files(kind):
     return {plain(p.stem):p for p in (library.ROOT/kind).glob('*.json')}
 
 
+def _fits(text,kinds):
+    """The paths of the full records that a board's text may name, the best first: [those of one whole part number], then for each word that
+    may be a part number, the longest first, [those whose part number it starts]."""
+    at = {n:p for k in kinds for n,p in _files(k).items()}
+    words = sorted(dict.fromkeys(_words(text)),key=len,reverse=True)
+    yield from ([at[w]] for w in words if w in at)
+    for w in words:
+        if len(w)>=FAMILY_MIN and re.search(r'[A-Z]',w) and re.search(r'\d',w):
+            hits = [p for n,p in at.items() if n.startswith(w) and not (len(n)>len(w) and w[-1].isdigit() and n[len(w)].isdigit())]
+            if hits:
+                yield hits
+
+
 @lru_cache(maxsize=512)
 def record(text,kinds,same=None):
     """The full record (haslam.part/1, any class of `kinds`) whose whole part number a board's text holds, else the only one whose
     part number it starts; None when none or several fit. same: a function of a record; when it gives one and the same answer for
     every record that fits (the packages of one part), the first of them is the record."""
-    at = {n:p for k in kinds for n,p in _files(k).items()}
-    words = sorted(dict.fromkeys(_words(text)),key=len,reverse=True)
-    hit = next((at[w] for w in words if w in at),None)
-    for w in () if hit else words:
-        if len(w)>=FAMILY_MIN and re.search(r'[A-Z]',w) and re.search(r'\d',w):
-            hits = [p for n,p in at.items() if n.startswith(w) and not (w[-1].isdigit() and n[len(w)].isdigit())]
-            if hits:
-                one = len(hits)==1 or same and (a := same(library.load(hits[0]))) is not None and all(same(library.load(p))==a for p in hits[1:])
-                hit = hits[0] if one else None
-                break
-    return library.load(hit) if hit else None
+    hits = next(_fits(text,kinds),())
+    one = len(hits)==1 or len(hits)>1 and same and (a := same(library.load(hits[0]))) is not None and all(same(library.load(p))==a for p in hits[1:])
+    return library.load(hits[0]) if one else None
+
+
+@lru_cache(maxsize=512)
+def alike(text,kinds,use):
+    """The full records that a board's text may name and that `use` can answer for: the one with the whole part number, else all whose part
+    number the text starts (its packages, reels and makers); () when there is none. A record without the fact asked for does not hide its
+    relatives' answer."""
+    return next((tuple(r) for hits in _fits(text,kinds) if (r := [x for x in map(library.load,hits) if use(x)])),())
 
 
 @lru_cache(maxsize=1)
@@ -481,7 +636,7 @@ def capacitor(text):
 @lru_cache(maxsize=512)
 def _read(path,amps=None):
     r = _record(path)
-    return r['mpn'],facts(r,amps),sources(r,amps)
+    return r['mpn'],facts(r,amps),sources(r,amps),r.get('manufacturer','')
 
 
 @lru_cache(maxsize=1)
@@ -612,10 +767,14 @@ def lookup(text,best,amps=None,maker='',*,supplement=None):
     paths,exact,word = full(text)
     out = {}
     if exact:
-        _,data,src = _read(paths[0],amps)
+        _,data,src,_ = _read(paths[0],amps)
         out = {k:(v,src[k]) for k,v in data.items()}
     elif paths:
         family = [_read(p,amps) for p in paths]
+        first = next((makers for start,makers in ORIGIN.items() if word.startswith(start)),None)
+        if first and not any(maker.startswith(first) for *_,maker in family):
+            family = []
+        family = [x[:3] for x in family]
         whole = best and plain(best['mpn'])==word       # the board record is of the very part the text names: it comes first
         if whole:
             out = {k:(v,best['sources'][k]) for k,v in best['data'].items()}
@@ -637,7 +796,7 @@ def lookup(text,best,amps=None,maker='',*,supplement=None):
                 out[k] = (_join([x for _,x,_ in have]),'AMBIGUOUS (variant): the board text names a family, not one part; range over '+
                           _spread(have))
     if 'vf_V' in out and paths and paths[0].parent.name=='diode' and (of := _of_type(word,paths,maker,text)):
-        have = [(m,d['vf_V'],s['vf_V']) for m,d,s in (_read(p,amps) for p in sorted(of[0],key=lambda p:p not in paths)) if 'vf_V' in d]
+        have = [(m,d['vf_V'],s['vf_V']) for m,d,s,_ in (_read(p,amps) for p in sorted(of[0],key=lambda p:p not in paths)) if 'vf_V' in d]
         out['vf_V'] = (_join([x for _,x,_ in have]),f'AMBIGUOUS (maker): {of[2]}; range over '*bool(of[2])+f"the record{'s'*(len(have)>1)} of {of[1]}: "+_spread(have))
     for k,v in (best['data'] if best else {}).items():
         out.setdefault(k,(v,best['sources'][k]))

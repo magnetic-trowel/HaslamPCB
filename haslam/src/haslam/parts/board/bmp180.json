@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMP180",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMP180(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/BST-BMP180-DS000-09.pdf",
+   "revision": "BST-BMP180-DS000-09, Revision 2.5, April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "d7d40e48ecdd33e8b6bb78f54e4025560e1531d473e7a551be7bfd3d2b68e04f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-06,
+   "cond": "IDDSTD, standard mode, 1 sample/s: typ 5 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3e-06,
+   "cond": "IDDLOW, ultra low power mode, 1 sample/s: typ 3 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "Ipeak during a conversion: max 1000 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "On average 5 uA typ at one standard-mode reading per second, 3 uA in ultra low power mode; 650 uA typ, 1000 uA max during a conversion.",
+   "used": "the average in standard mode as nominal, ultra low power as the low end, the conversion as the high end."
+  }
+ ]
+}

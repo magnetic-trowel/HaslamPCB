@@ -1,0 +1,264 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SCT2A10STER",
+ "manufacturer": "Silicon Content Technology (SCT)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SCT2A10STER: 4.5 to 85 V input, 0.6 A synchronous buck, 750/500 mohm switches, 300 to 800 kHz set by a resistor, internal compensation, SOP-8 with exposed pad.",
+ "family": "SCT2A10",
+ "variants": [
+  {
+   "mpn": "SCT2A10STER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fdf504afb68bc475651e477005958c02.pdf?productCode=C509053",
+   "revision": "Revision 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "864935163937d99b4189851d73774a4fee82419ee8992e224dc980f1adda5e7f",
+   "note": "copy of the maker's sheet kept by LCSC under C509053"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad (ESOP-8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "loc": "p. 17: body at mid tolerance, greatest height; pins from p. 2",
+  "pins": {
+   "1": "GND",
+   "2": "VIN",
+   "3": "EN",
+   "4": "RT",
+   "5": "FB",
+   "6": "NC",
+   "7": "BST",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 90.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 90.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 85.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 24.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 45.8,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.2,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.4,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "cond": "EN 0, no load",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "cond": "EN open, no load, not switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 750.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gm_uS": {
+   "typ": 50.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "typ": 1.21,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "typ": 1.05,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_current_uA": {
+   "typ": 1.0,
+   "cond": "EN 1 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 800.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "RRT 500 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 200.0,
+   "max": 260.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_valley_A": {
+   "typ": 0.8,
+   "cond": "lower switch, source to drain",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 167.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by a resistor from RT to GND: 500 kohm gives 500 kHz",
+   "src": "ds",
+   "loc": "p. 4 table, p. 8 text",
+   "check": "420 to 600 kHz at 500 kohm.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 105 kohm, R2 20 kohm: 5.0 V"
+  }
+ },
+ "notes": [
+  "Doubt: p. 8 eq. 4 prints R_T[kohm] = f_SW[kHz], which would raise the frequency with the resistor; the curves on p. 5 show a lower frequency for a larger resistor. Only the point of the table is used here.",
+  "The thermal table is headed DFN-20L."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Only the limit of the lower switch is printed (current_limit_valley_A)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

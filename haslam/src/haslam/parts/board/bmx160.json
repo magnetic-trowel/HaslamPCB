@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMX160",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMX160",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/81933b6dafd0973fb90a2ebee69f9c37.pdf?productCode=C2655104",
+   "revision": "Revision 1.2, January 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "3e00e4eac9c3f672468c5c3dfaf0cd77d1c608748b39ff00e3d5591caeac7421"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.001585,
+   "cond": "IDD, gyro, accel and mag full operation mode: typ 1585 uA",
+   "src": "ds",
+   "loc": "p. 7, table 2"
+  },
+  "supply_max_A": {
+   "typ": 0.003925,
+   "cond": "computed: magnetometer 3 mA at the high-accuracy preset + gyroscope and accelerometer 0.925 mA (p. 16), typical",
+   "src": "ds",
+   "loc": "p. 19, table 11",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00018,
+   "cond": "accelerometer normal, gyroscope suspended: typ 180 uA",
+   "src": "ds",
+   "loc": "p. 16, table 8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Gyroscope, accelerometer and magnetometer in full operation 1585 uA; gyroscope and accelerometer 925 uA, accelerometer alone 180 uA; the magnetometer at its high-accuracy preset averages 3 mA; all typical; the sheet calls these values preliminary.",
+   "used": "all three sensors as nominal, all three with the high-accuracy magnetometer preset as the high end, the accelerometer alone as the low end."
+  }
+ ]
+}

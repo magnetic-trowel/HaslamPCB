@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS34",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVD[ST]34(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds34.pdf",
+   "revision": "SLLS490B, March 2001, revised November 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "6c33a93682d79b88735336173ceb2972c0b9ea02aec56d4f029dcf7675bb62ae"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "ICC, SN65LVDx34, no load, steady state: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "ICC, SN65LVDx34, no load, steady state: max 12 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two receivers without load in a steady state. The output load comes on top.",
+   "used": "no load."
+  }
+ ]
+}

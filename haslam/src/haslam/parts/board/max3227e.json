@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3227E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX3227E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/max3227e.pdf",
+   "revision": "SLLS715A, February 2006, revised June 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "18ca41dfeff52178384f1403546e482d27bce67fe55665eaba6fab5df263218f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "ICC, no load, auto-powerdown plus disabled: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "ICC, no load, auto-powerdown plus disabled: max 2 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.3 mA typ, 2 mA max; asleep 1 uA. A driver output at about 5.4 V into 3 kohm takes 1.8 mA from V+ or V-, twice that from VCC.",
+   "used": "the printed typical and maximum without load."
+  }
+ ]
+}

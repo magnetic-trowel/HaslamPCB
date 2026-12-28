@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX1204",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX1204(?![0-9])",
+ "summary": "TMUX1204: 4-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1204.pdf",
+   "revision": "SCDS393A - APRIL 2019 - REVISED OCTOBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "af8b20aaed8f7373755e20e89529c7297513b560af3441c43bf23e10521a728d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.08,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "cond": "IDD, logic inputs = 0 V or 5.5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "input capacitance, logic, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "cond": "on-resistance, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 13.0,
+   "cond": "switch off, source, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 42.0,
+   "cond": "switch on, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 173.0,
+   "max": 193.9,
+   "cond": "junction to ambient, by package: DGS 193.9, DQA 173.0",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

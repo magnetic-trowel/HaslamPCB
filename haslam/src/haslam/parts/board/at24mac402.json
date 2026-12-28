@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT24MAC402",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT24MAC[46]02(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4793a194768859a42ee7e601d90388ec.pdf?productCode=C2061068",
+   "revision": "DS20006430A",
+   "retrieved": "2026-12-25",
+   "sha256": "07384d2ed03d89d2cffd63dc3d4aa71a1c7f72b0f6d57e0b87c1da089981aa49"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "max": 0.001,
+   "cond": "ICC1, read, 400 kHz, 5 V: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC2, write, 400 kHz, 5 V: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 0.4 mA typ, 1 mA max, writing 2 mA typ, 3 mA max, at 5 V; standby 6 uA max.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

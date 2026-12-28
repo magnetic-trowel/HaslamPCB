@@ -1,0 +1,131 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY75-220K",
+ "manufacturer": "SHOU HAN",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±10 % unshielded drum core power inductor (SHOU HAN CY75), 7.8 × 7 × 5.5 mm (height max), DCR 91 mΩ max, rated 1.5 A (30 % drop or 40 °C rise, not said which); table values only.",
+ "family": "SHOU HAN CY75, unshielded SMD power inductor, drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a9a81cd07a485538c1e9568e394ad44e.pdf?productCode=C2929444",
+   "revision": "SHOU HAN CY75 specification for approval, distributor copy, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "0f499e82a3e1709319ab52c5e6ab63349a6c69df23abde2c6b05ab7c38e9e43a"
+  }
+ ],
+ "package": {
+  "name": "75 (7.8 x 7 mm, CY75)",
+  "body_mm": [
+   7.8,
+   7.0,
+   5.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.5,
+    0,
+    3.0,
+    7.5
+   ],
+   [
+    2,
+    2.5,
+    0,
+    3.0,
+    7.5
+   ]
+  ],
+  "loc": "p. 2 Dimensions, CY75: 7.8 × 7 mm, height 5.0 ±0.5 mm (body_mm: height maximum); land pattern: two 3 × 7.5 mm pads, 8 mm overall, 2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CY75-220K, L",
+   "cond": "100 kHz, 0.25 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CY75-220K, Inductance, tolerance",
+   "cond": "100 kHz, 0.25 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CY75-220K, test condition of the inductance",
+   "cond": "0.25 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CY75-220K, test condition of the inductance",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 91.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CY75-220K, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 1.5,
+   "src": "ds",
+   "loc": "p. 3, specification table, row CY75-220K, rated current",
+   "cond": "IDC column of the table; the notes define an Irms (40 °C rise) and an Isat (30 % drop) at 25 °C without saying which of the two the column is"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "Notes 2",
+   "cond": "operating"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "Notes 2 and 5",
+   "cond": "operating; ambient plus temperature rise"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (30 % drop or 40 °C rise, not said which): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (30 % drop or 40 °C rise, not said which): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The feature list of the sheet speaks of a metal dust core; the drawing shows an open ferrite-style drum. The core material is not stated."
+ ]
+}

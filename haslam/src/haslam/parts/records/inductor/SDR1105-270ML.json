@@ -1,0 +1,176 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SDR1105-270ML",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "27 µH ±20 % unshielded ferrite drum power inductor (Bourns SDR1105), 11.1 × 10 × 5 mm (height max), DCR 90 mΩ max, Isat at 10 % drop 5 A, Irms at 40 °C rise 2.8 A; table values only.",
+ "family": "Bourns SDR1105, unshielded ferrite drum power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/sdr1105.pdf",
+   "revision": "Bourns SDR1105 series data sheet, REV. 08/20",
+   "retrieved": "2026-12-25",
+   "sha256": "1f647487e29ae14d6b1ae804255998adbc609ee574d9bd379cbeba010de6163a"
+  }
+ ],
+ "package": {
+  "name": "1105 (11.1 x 10 mm, SDR1105)",
+  "body_mm": [
+   11.1,
+   10.0,
+   5.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -4.6,
+    0,
+    2.4,
+    2.4
+   ],
+   [
+    2,
+    4.6,
+    0,
+    2.4,
+    2.4
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 11.1 ±0.2 × 10.0 mm max, height 4.8 ±0.2 mm (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 2.4 × 2.4 mm pads, 11.6 mm overall, 6.8 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 27.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, Inductance",
+   "cond": "1 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, Inductance, tolerance",
+   "cond": "1 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, table header and General Specifications",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, table header and General Specifications",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 90.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 5.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "max": 2.8,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "isat_10pct_A": {
+   "typ": 5.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "max": 2.8,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, I rms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.0,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR1105-270ML, I sat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

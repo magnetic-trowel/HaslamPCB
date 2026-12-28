@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC2758",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)LTC2758",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/79d752baa4d4e4bdf856e9548a4771ca.pdf",
+   "revision": "2758fb",
+   "retrieved": "2026-12-25",
+   "sha256": "aac4bdf659911b7935ba099222705380a132169e7cc7ad718c7d2aa7dc9fc489"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 5e-07,
+   "cond": "digital inputs at 0 V or VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 2e-06,
+   "cond": "digital inputs at 0 V or VDD, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "A multiplying converter: the reference current is not in this number.",
+   "used": "the VDD pin"
+  }
+ ]
+}

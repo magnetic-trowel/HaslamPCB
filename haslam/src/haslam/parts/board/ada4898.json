@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADA4898-1",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)ADA4898(?!-?2)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ba2a78992c082eac3bef393e99d04a05.pdf",
+   "revision": "Rev. D (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "7e8a9ab1498b6c269f940bad642ac74ae4e0bc996870514fad107918e627ccad"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 9,
+   "max": 33,
+   "cond": "total supply, printed +-4.5 to +-16.5 V",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.0079,
+   "cond": "quiescent current 7.9 mA typ, +-15 V, enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.0087,
+   "cond": "quiescent current 8.7 mA max, +-15 V, enabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

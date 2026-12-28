@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM63610RDFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM63610RDFR: 3-36 V input, 8 A step-down power module with inductor and 21/13 mohm switches inside, output 1 to 20 V by a divider, 200 kHz to 2.2 MHz by a resistor, synchronizable, spread spectrum by a pin, power good, 6.5 mm x 7.5 mm x 4 mm, B3QFN-22 (RDF0022A).",
+ "family": "TPSM63610",
+ "variants": [
+  {
+   "mpn": "TPSM63610RDFR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm63610.pdf",
+   "revision": "SLVSGU1A - NOVEMBER 2022 - REVISED DECEMBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "5f50a5e943156726c4f0111028bce41e7641535a4339ea4d2bdd5c2b685baca1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions; 3.7 V needed to start",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN, transient; 36 V continuous",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "by a resistor at RT or a clock",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 8.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 18.0,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 12.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 0.5,
+   "max": 10.0,
+   "cond": "into VIN, not switching, bias from 5 V; the bias input draws 18.5 uA more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.57,
+   "max": 7.5,
+   "cond": "EN at 0 V, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "VIN 3 to 36 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 11.5,
+   "typ": 13.8,
+   "max": 15.7,
+   "cond": "duty cycle near 0",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 8.0,
+   "typ": 9.2,
+   "max": 10.5,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 630.0,
+   "typ": 700.0,
+   "max": 770.0,
+   "cond": "R_T 22.6 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 62.0,
+   "max": 81.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 21.0,
+   "max": 39.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 13.0,
+   "max": 25.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T (kohm) = 16.4/f (MHz) - 0.633, from RT to AGND",
+   "src": "ds",
+   "loc": "p. 16 eq. 5",
+   "set_by": "resistor",
+   "check": "0.7 MHz: 22.8 kohm (computed); the table gives 0.7 MHz with 22.6 kohm"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 1",
+   "check": "V_OUT 5 V with R2 25 kohm: R1 = 100 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.263 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 17 eq. 6, with the threshold of p. 6",
+   "check": "on at 6 V with R_ENB 100 kohm: 375.1 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the module has many lands of several sizes; they were not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "B3QFN-22 (RDF0022A)",
+  "body_mm": [
+   7.5,
+   6.5,
+   4.05
+  ],
+  "pins": {
+   "1": "VIN1",
+   "2": "RBOOT",
+   "3": "CBOOT",
+   "4": "SW",
+   "5": "VLDOIN",
+   "6": "VCC",
+   "7": "AGND",
+   "8": "FB",
+   "9": "VOUT1",
+   "10": "VOUT2",
+   "11": "AGND",
+   "12": "RT",
+   "13": "PG",
+   "14": "SPSP",
+   "15": "SYNC/MODE",
+   "16": "NC",
+   "17": "EN",
+   "18": "VIN2",
+   "19": "PGND",
+   "20": "PGND",
+   "21": "AGND",
+   "22": "AGND"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

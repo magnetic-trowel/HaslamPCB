@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTS0102",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NTS0102(?![0-9])",
+ "summary": "NTS0102: 2-bit open-drain level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/NTS0102.pdf",
+   "revision": "Rev. 4.5 - 6 July 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "60740be530bbccc6779bc71845e7799ded495fe83b7510aaac5c3a7dcb2eb6a9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "VCC(A), supply of port A",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VCC(B), supply of port B",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 14.4,
+   "cond": "ICC(A) + ICC(B), static, VCC(A) = 1.65 to 3.6 V, VCC(B) = 2.3 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "CI of the OE input",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 5.0,
+   "cond": "CI/O of port A, switch off",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "io_capacitance_b_pF": {
+   "typ": 8.5,
+   "cond": "CI/O of port B, switch off",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ }
+}

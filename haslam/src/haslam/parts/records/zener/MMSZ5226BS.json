@@ -1,0 +1,230 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSZ5226BS",
+ "manufacturer": "Panjit",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMSZ5226BS: 3.3 V, 3.14 to 3.47 V, 200 mW Zener diode, SOD-323, at most 28 ohm at 20 mA.",
+ "family": "Panjit MMSZ52xxBS series, planar die construction Zener diode, 200 mW",
+ "variants": [
+  {
+   "mpn": "MMSZ5226BS",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/MMSZ5221BS_SERIES.pdf",
+   "revision": "MMSZ5221BS_SERIES-REV.06, March 28, 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "29418bdafdfea1c369df2eb81103b73e38d8f876c40f80b303121842a7a6e299",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 3.14,
+   "typ": 3.3,
+   "max": 3.47,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5226B"
+  },
+  "vz_at_mA": {
+   "typ": 20.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5226B"
+  },
+  "zz_ohm": {
+   "max": 28.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5226B"
+  },
+  "zzk_ohm": {
+   "max": 1600.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5226B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5226B"
+  },
+  "ir_uA": {
+   "max": 25.0,
+   "cond": "VR 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5226B"
+  },
+  "ir_at_V": {
+   "typ": 1.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5226B"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, mounted on 5 mm2 land areas of 0.013 mm copper (note A)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     2,
+     0.6921
+    ],
+    [
+     3,
+     0.7048
+    ],
+    [
+     5,
+     0.7217
+    ],
+    [
+     7,
+     0.7341
+    ],
+    [
+     10,
+     0.7495
+    ],
+    [
+     20,
+     0.7865
+    ],
+    [
+     30,
+     0.8097
+    ],
+    [
+     50,
+     0.8417
+    ],
+    [
+     70,
+     0.8662
+    ],
+    [
+     100,
+     0.898
+    ],
+    [
+     200,
+     0.9879
+    ],
+    [
+     300,
+     1.058
+    ],
+    [
+     400,
+     1.108
+    ]
+   ],
+   "cond": "25 C, typical, one curve for the series",
+   "loc": "p. 4 Fig.4",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZX84B10LT1G"
+  }
+ },
+ "package": {
+  "name": "SOD-323 (Panjit)",
+  "body_mm": [
+   1.95,
+   1.35,
+   0.9
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.085,
+    0,
+    0.73,
+    0.5
+   ],
+   [
+    2,
+    1.085,
+    0,
+    0.73,
+    0.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 package drawing SOD-323, maxima, pin 1 cathode; p. 5 mounting pad layout: pads 0.73 x 0.50 mm, centres 2.17, 2.90 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "the figures of the temperature coefficient do not cover this voltage: p. 4 Fig.2"
+  },
+  {
+   "key": "vf_V",
+   "reason": "the sheet gives forward voltage as typical curves only (Fig. 4)"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "no forward voltage limit, so no test current"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the ratings table has no thermal resistance; see pd_W and tj_max_C"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no impedance figure"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet draws neither impedance nor breakdown curves"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

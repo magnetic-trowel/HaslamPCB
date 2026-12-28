@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6387ED",
+ "manufacturer": "STMicroelectronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "L6387ED: 400 mA source / 650 mA sink half-bridge driver with interlock, no dead time of its own, 580 V, bootstrap switch on chip, SOIC-8.",
+ "family": "ST L6387E, 600 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "L6387ED",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ab523dd6e8b935ea1edca2a4263cb9b2.pdf?productCode=C155554",
+   "revision": "DocID13990 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "64ba451a43fc2340b479e3772e4636d82f6702a702c90554ea485f485f0eb5dc",
+   "note": "copy of the maker's sheet kept by LCSC under C155554"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "LIN",
+   "2": "HIN",
+   "3": "VCC",
+   "4": "GND",
+   "5": "LVG",
+   "6": "OUT",
+   "7": "HVG",
+   "8": "VBOOT"
+  },
+  "src": "ds",
+  "loc": "p. 15 SO-8 mechanical data, typical length and width, maximum height"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 5 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "max": 17.0,
+   "cond": "recommended operating conditions; the lockout sets the lower end",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 5.5,
+   "typ": 6.0,
+   "max": 6.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.0,
+   "typ": 5.5,
+   "max": 6.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.3,
+   "typ": 0.4,
+   "cond": "short circuit, pulse shorter than 10 us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.45,
+   "typ": 0.65,
+   "cond": "short circuit, pulse shorter than 10 us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 110.0,
+   "cond": "bridge at 0 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 105.0,
+   "cond": "bridge at 0 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 30.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC of the tables",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 320.0,
+   "cond": "VCC 15 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -45.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "SO-8",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_supply_V": {
+   "max": 17.0,
+   "cond": "boot to bridge, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -3.0,
+   "max": 580.0,
+   "cond": "bridge pin, while boot to bridge stays below 18 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on the bridge pin",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 150.0,
+   "max": 220.0,
+   "cond": "VCC up to 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "max": 100.0,
+   "cond": "boot to bridge, high output on",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 10.0,
+   "cond": "boot and bridge at 600 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_switch_ohm": {
+   "typ": 125.0,
+   "cond": "bootstrap switch on chip, VCC 12.5 V or more",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 3.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "notes": [
+  "The two inputs lock each other out when both are high; there is no dead time in the driver."
+ ],
+ "gaps": [
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The driver has an interlock and no dead time."
+  },
+  {
+   "key": "boot_uvlo_rising_V",
+   "reason": "The sheet states no lockout of the boot supply."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

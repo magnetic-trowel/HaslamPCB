@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP9808",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MCP9808(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/00165cb4e99f7b3946dbc1795422881a.pdf?productCode=C129490",
+   "revision": "DS25095A_CN (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "a93d9db540b46d879831120c0830e9582e56f4087aab1a246ff364c709656613"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0002,
+   "cond": "IDD, operating: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0004,
+   "cond": "IDD, operating: max 400 uA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting continuously 200 uA typ, 400 uA max; shut down 0.1 uA.",
+   "used": "converting."
+  }
+ ]
+}

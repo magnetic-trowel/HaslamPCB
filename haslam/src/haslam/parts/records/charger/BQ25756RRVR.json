@@ -1,0 +1,597 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25756RRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25756RRVR: 4.2-70 V input buck-boost charge controller for lithium batteries of up to 70 V, four external N-channel transistors, up to 20 A, 200 to 600 kHz by a resistor, input current and solar maximum power point regulation, reverse mode of 3.3 to 65 V, set over I2C or by pins, VQFN-36 (RRV0036A).",
+ "family": "BQ25756",
+ "variants": [
+  {
+   "mpn": "BQ25756RRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25756.pdf",
+   "revision": "SLUSEN5A - AUGUST 2023 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "75faf67e43da19bb009862ce2f33909600b9aed4e2a521134d8be52686583b0e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.2,
+   "max": 70.0,
+   "cond": "VAC, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 85.0,
+   "cond": "VAC",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 85.0,
+   "cond": "SW1, SW2",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vbat_V": {
+   "min": 0.0,
+   "max": 70.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "icharge_max_A": {
+   "min": 0.4,
+   "max": 20.0,
+   "cond": "register range, 5 mohm sense resistor",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "charge_gain_A_kohm": {
+   "min": 48.0,
+   "typ": 50.0,
+   "max": 52.0,
+   "cond": "charge current times R_ICHG, 5 mohm sense resistor",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "input_gain_A_kohm": {
+   "min": 48.0,
+   "typ": 50.0,
+   "max": 52.0,
+   "cond": "input current times R_ILIM_HIZ, 2 mohm sense resistor",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "vreg_fb_V": {
+   "min": 1.504,
+   "max": 1.566,
+   "cond": "register range at FB; 1.536 nominal, 0.7 % over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iprecharge_A": {
+   "min": 0.25,
+   "max": 10.0,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iterm_A": {
+   "min": 0.25,
+   "max": 10.0,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "vprecharge_fb_pct": {
+   "min": 69.0,
+   "typ": 71.7,
+   "max": 73.8,
+   "cond": "of the regulated FB voltage, VBAT_LOWV = 3",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "recharge_fb_pct": {
+   "typ": 97.6,
+   "cond": "of the regulated FB voltage, VRECHG = 3",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 1000.0,
+   "cond": "into VAC, not switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 17.0,
+   "cond": "VBAT 28 V, VAC 0 V, converter ADC off, below 105 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.2,
+   "cond": "VAC rising, no battery, converter enable; printed in the minimum column",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 425.0,
+   "typ": 500.0,
+   "max": 575.0,
+   "cond": "R_FSW 50 kohm; 212/250/288 with 133 kohm",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 3.4,
+   "cond": "HIDRV1 and HIDRV2",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.0,
+   "cond": "HIDRV1 and HIDRV2",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 3.4,
+   "cond": "LODRV1 and LODRV2",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.0,
+   "cond": "LODRV1 and LODRV2",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "falling 135 C",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 29.4,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 18.8,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.9,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.8,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 600,
+   "cond": "by the resistor at FSW_SYNC or an external clock",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions, p. 22 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FSW = 1/(10*(f*5e-12 - 500e-9)) (ohm, Hz), from FSW_SYNC to PGND",
+   "src": "ds",
+   "loc": "p. 22 eq. 3",
+   "set_by": "resistor",
+   "check": "500 kHz: 50 kohm (computed), as in the characteristics table"
+  },
+  "charge_current": {
+   "expr": "I_CHG = 50 A*kohm/R_ICHG with a 5 mohm sense resistor, or 100 mA steps in a register; the lower one holds",
+   "src": "ds",
+   "loc": "p. 23 and p. 24 eq. 4",
+   "check": "R_ICHG 10 kohm: 5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "recharge_drop_V",
+   "reason": "printed at the feedback pin, see recharge_drop_fb_V; the battery side follows the divider"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "printed at the feedback pin, see vprecharge_fb_V; the battery side follows the divider"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger with external transistors"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "vreg_V",
+   "reason": "set by the divider at FB; printed at the pin, see vreg_fb_V"
+  },
+  {
+   "key": "prog_gain_V",
+   "reason": "printed as a current times a resistance with a 5 mohm sense resistor, see charge_gain_A_kohm"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set in a register as a current, see iprecharge_A"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set in a register as a current, see iterm_A"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "a controller; the sheet gives no peak limit threshold"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-36 (RRV0036A)",
+  "body_mm": [
+   6,
+   5,
+   1
+  ],
+  "pins": {
+   "1": "SCL",
+   "2": "SDA",
+   "3": "INT",
+   "4": "STAT1",
+   "5": "STAT2",
+   "6": "PG",
+   "7": "CE",
+   "8": "TS",
+   "9": "ICHG",
+   "10": "ILIM_HIZ",
+   "11": "FBG",
+   "12": "FB",
+   "13": "SRN",
+   "14": "SRP",
+   "15": "NC",
+   "16": "NC",
+   "17": "PGND",
+   "18": "SW2",
+   "19": "HIDRV2",
+   "20": "BTST2",
+   "21": "LODRV2",
+   "22": "PGND",
+   "23": "DRV_SUP",
+   "24": "REGN",
+   "25": "LODRV1",
+   "26": "BTST1",
+   "27": "HIDRV1",
+   "28": "SW1",
+   "29": "ACN",
+   "30": "ACP",
+   "31": "NC",
+   "32": "VAC",
+   "33": "VAC",
+   "34": "ACUV",
+   "35": "ACOV",
+   "36": "FSW_SYNC",
+   "37": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.4,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -2.4,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -2.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -2.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -2.4,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -2.4,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    -1.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    -1.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    -0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    -0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "15",
+    0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "16",
+    0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "17",
+    1.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "18",
+    1.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "19",
+    2.4,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "20",
+    2.4,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "21",
+    2.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "22",
+    2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "23",
+    2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "24",
+    2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "25",
+    2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "26",
+    2.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "27",
+    2.4,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "28",
+    2.4,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "29",
+    1.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "30",
+    1.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "31",
+    0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "32",
+    0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "33",
+    -0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "34",
+    -0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "35",
+    -1.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "36",
+    -1.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "37",
+    0,
+    0,
+    3.6,
+    4.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 81 RRV0036A land pattern"
+ }
+}

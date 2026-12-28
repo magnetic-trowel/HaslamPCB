@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA8418",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA8418E?(?![0-9])",
+ "summary": "TCA8418: I2C keypad scanner and port expander.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca8418.pdf",
+   "revision": "SCPS215G - SEPTEMBER 2009 - REVISED JUNE 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "fdd74a30911f0a92a592be42f5f040600ce41609a1ce5d87b287ce435df6a944"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 9e-05,
+   "cond": "ICC, operating mode, fSCL = 400 kHz, one key pressed, VCC = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.000153,
+   "cond": "ICC, operating mode, fSCL = 1 MHz, one key pressed, VCC = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "max": 1e-05,
+   "cond": "ICC, standby, oscillator off, VCC = 3.6 V, upper limit",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "max": 8.0,
+   "cond": "Ci of SCL",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.9,
+   "cond": "junction to ambient, package RTW 38.9",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "90 uA max at a 400 kHz clock, 153 uA max at 1 MHz; no typical figure is printed.",
+   "used": "400 kHz as the nominal value, 1 MHz as the high end"
+  }
+ ]
+}

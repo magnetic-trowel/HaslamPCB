@@ -14,7 +14,9 @@ An output is a resistance that cannot carry more than the published peak current
 switching_load_nF from switching_supply_V takes the published rise or fall time over the span its condition names; where the peak
 current alone explains the time, or the sheet gives no time, rout_*_ohm is used. Typical values; charge in nC, frequency in kHz,
 resistance in ohm. `assumed` lists what the record did not give. A supply or an ambient temperature outside the record is refused; a junction
-above its limit is computed and flagged (`too_hot`). propagation_delay_on_ns and _off_ns are the delays to the rising and falling OUTPUT.
+above its limit is computed and flagged (`too_hot`). A record whose `control` is 'drain voltage' (a synchronous rectifier
+controller) is refused by all but output(): it has no logic input and drives its gate at a voltage of its own. With `control` 'oscillator' the
+frequency is that of the part's own oscillator, and so is the dead time. propagation_delay_on_ns and _off_ns are the delays to the rising and falling OUTPUT.
 """
 import argparse
 from math import log
@@ -77,8 +79,15 @@ def output(record,side):
     return dict(ohm=ohm or 0.,limit=limit,how=rout if ohm else current,assumed=assumed)
 
 
+def driven(record):
+    """Raise for a part that switches its MOSFET by itself, from the drain voltage."""
+    if record.get('control')=='drain voltage':
+        raise ValueError(f"{record['mpn']}: a synchronous rectifier controller, not a driver with a logic input: the drain voltage of its MOSFET switches the gate")
+
+
 def edge_ns(record,side,qsw_nC,vplateau,vdd=None,rg_ext=0.,rg_fet=0.):
     """(ns, ampere) to move the switching charge with the gate held at the plateau voltage."""
+    driven(record)
     o = output(record,side)
     vdd = supply(record,vdd)
     drive = vdd-vplateau if side=='source' else vplateau
@@ -90,9 +99,12 @@ def edge_ns(record,side,qsw_nC,vplateau,vdd=None,rg_ext=0.,rg_fet=0.):
 
 
 def supply(record,vdd=None):
-    s = record['params']['supply_V']
     if vdd is None:
-        return s.get('typ',typ(record,'switching_supply_V') or s.get('max'))
+        s = record['params'].get('supply_V',{})
+        vdd = s.get('typ',typ(record,'switching_supply_V') or s.get('max'))
+        if vdd is None:
+            raise ValueError(f"{record['mpn']}: the record names no supply to work at, give one (--vdd)")
+        return vdd
     refuse.within(record,'a supply',vdd,'supply_V','V')
     refuse.within(record,'a supply',vdd,'supply_abs_max_V','V')
     return vdd
@@ -100,6 +112,7 @@ def supply(record,vdd=None):
 
 def loss(record,qg_nC,f_kHz,vdd=None,rg_on=0.,rg_off=0.,rg_fet=0.,ta=25.,theta=None,outputs=None):
     """Drive power of `outputs` outputs (default: all), each switching a gate of qg_nC at f_kHz."""
+    driven(record)
     vdd = supply(record,vdd)
     refuse.ambient(record,ta)
     if f_kHz<=0 or qg_nC<0:
@@ -110,7 +123,7 @@ def loss(record,qg_nC,f_kHz,vdd=None,rg_on=0.,rg_off=0.,rg_fet=0.,ta=25.,theta=N
     for side,r in (('source',rg_on),('sink',rg_off)):          # each edge burns half the energy in the resistances in series
         o = output(record,side)['ohm']
         share += .5*(o/(o+r+rg_fet) if o+r+rg_fet else 1.)
-    assumed = []
+    assumed = ['no logic input: f is the clock of its own oscillator (equations.clock_setting)']*(record.get('control')=='oscillator')
     iq = typ(record,'quiescent_uA')
     if iq is None:
         assumed.append('no quiescent current in the record: left out')
@@ -152,6 +165,9 @@ def bootstrap(record,qg_nC,f_kHz,cboot_uF,vdd=None,duty=.9,vf=None,leakage_uA=0.
 def dead_time(record,set_ns=None,edge_off_ns=0.,edge_on_ns=0.):
     """Time in ns with both gates off: the set dead time (or the driver's own) plus on-delay less off-delay, less the off edge, less the
     matching error (that of the turn-on where the sheet tells it from the turn-off: delay_matching_ns). The on edge adds to it: the other transistor conducts only after its gate has risen."""
+    driven(record)
+    if set_ns is not None and record.get('control')=='oscillator':
+        raise ValueError(f"{record['mpn']}: no logic input, its own oscillator sets the dead time (dead_time_ns)")
     own = typ(record,'dead_time_ns')
     if set_ns is None and own is None:
         raise ValueError(f"{record['mpn']}: no dead time of its own, give set_ns")

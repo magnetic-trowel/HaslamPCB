@@ -1,0 +1,212 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM350T/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM350T: 3 A bipolar regulator, adjustable output 1.2-33 V, 3-35 V from input to output, TO-220-3 (NDE).",
+ "family": "LM350",
+ "variants": [
+  {
+   "mpn": "LM350AT/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM350T/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm350-n.pdf",
+   "revision": "SNVS772B - MAY 1998 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "49f74b7e8fff3ad781d40924446481025866cd68f5a696de6080a242db6f9c3e"
+  }
+ ],
+ "params": {
+  "vin_minus_vout_V": {
+   "min": 3.0,
+   "max": 35.0,
+   "cond": "range of the reference voltage test; 35 V is also the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 33.0,
+   "cond": "output range",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "range of the reference voltage test, up to 30 W",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 3.5,
+   "max": 10.0,
+   "cond": "VIN - VOUT 35 V, minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "typ": 4.5,
+   "cond": "VIN - VOUT up to 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "NDE, no heat sink",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "max": 4.0,
+   "cond": "NDE, junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.25,
+   "max": 1.3,
+   "cond": "between OUT and ADJ, 10 mA to 3 A, over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "VOUT 10 V, no capacitor at ADJ; 86 dB typ with 10 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.02,
+     1470.0
+    ],
+    [
+     0.2,
+     1540.0
+    ],
+    [
+     0.5,
+     1680.0
+    ],
+    [
+     2.0,
+     1980.0
+    ],
+    [
+     3.0,
+     2330.0
+    ]
+   ],
+   "cond": "25 C, output 100 mV low; one point from each of the five curves over temperature",
+   "src": "ds",
+   "loc": "p. 4 Figure 6 dropout voltage",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 30 mV",
+   "same_as": "LM350AT/NOPB"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 50 uA typ",
+   "loc": "p. 6 equation 1",
+   "check": "R1 240 ohm, R2 390 ohm: 1.25*(1 + 1.625) + 0.0195 = 3.30 V (computed)"
+  }
+ },
+ "package": {
+  "name": "TO-220-3 (NDE)",
+  "pins": {
+   "1": "ADJ",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the limit is on the input-to-output difference, vin_minus_vout_V; the part has no ground pin"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives no dropout; the curve does"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.07 %/V max over temperature (p. 3): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "1.5 % max from 10 mA to 3 A over temperature (p. 3): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the part is stable without one; 1 uF of tantalum or 25 uF of aluminium stops the ringing that 500 to 5000 pF can cause (p. 6)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the output capacitor is optional"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

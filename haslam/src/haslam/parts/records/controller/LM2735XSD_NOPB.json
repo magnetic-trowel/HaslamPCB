@@ -1,0 +1,380 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2735XSD/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2735XSD: 2.7-5.5 V input, 3-24 V output non-synchronous (external Schottky) step-up (boost) and SEPIC converter with an integrated 0.17 ohm switch, 1.6 MHz fixed-frequency peak current mode, 1.255 V reference, internal compensation and soft start, WSON-6 (NGG0006A).",
+ "family": "LM2735X (1.6 MHz) and LM2735Y (520 kHz)",
+ "variants": [
+  {
+   "mpn": "LM2735XMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2735XMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2735XSD/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2735YMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2735YMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2735YSD/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2735.pdf",
+   "revision": "SNVS485I - JUNE 2007 - REVISED SEPTEMBER 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "7564bb2f7164071f1c3971e935d19b47ae6a12891da12858004a9c48f907682e"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM838",
+   "revision": "SNVM838 \"LM2735X PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "7ee6fa3f23b98b9805afa511ee1e30fc4356de1e692c711e8d522285181d9262",
+   "note": "LM2735X_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 26.5,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "switch_rating_V": {
+   "min": 3.0,
+   "max": 24.0,
+   "cond": "recommended SW voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "fb_bias_nA": {
+   "typ": 100.0,
+   "max": 1000.0,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "typ": 3.0,
+   "cond": "min over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (switch)"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.08,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.65,
+   "cond": "VIN rising, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "typ": 1.9,
+   "cond": "VIN falling, min over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.255,
+   "max": 1.285,
+   "cond": "TJ -40 to 125 C, this package",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1600.0,
+   "max": 2000.0,
+   "cond": "X version, limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 88.0,
+   "typ": 96.0,
+   "cond": "X version, min over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_min_pct": {
+   "typ": 5.0,
+   "cond": "X version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 190.0,
+   "max": 350.0,
+   "cond": "this package, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 7000.0,
+   "max": 11000.0,
+   "cond": "switching, X version, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 54.9,
+   "cond": "3 in x 3 in, 4 layers, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 50.9,
+   "cond": "3 in x 3 in, 4 layers, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 29.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 9.3,
+   "cond": "case bottom",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "model_reference_V": {
+   "typ": 1.255,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LM2735X_TRANS.LIB: VREF NODE4 GND DC=1.255",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 170.0,
+   "cond": "power switch",
+   "src": "model",
+   "loc": "LM2735X_TRANS.LIB: RON=170.00M",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 1600.0,
+   "cond": "period 625 ns",
+   "src": "model",
+   "loc": "LM2735X_TRANS.LIB: VCLK CLK GND PULSE 0 1 0 1N 1N 25N 0.625U",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version: X 1.6 MHz (1.2 to 2), Y 520 kHz (360 to 680); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 FSW",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1600 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 170 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.255 V*(1 + R2/R1) (R2 from V_OUT to FB, R1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 17 setting the output voltage",
+   "check": "V_OUT 12 V with R1 10 kohm: R2 = 85.62 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM838",
+   "kind": "spice",
+   "note": "LM2735X PSpice transient model, LM2735X_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet gives a minimum duty cycle and no time, see duty_min_pct"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no output range as one row in the sheet: the switch rating sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (NGG0006A)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "EN",
+   "4": "FB",
+   "5": "AGND",
+   "6": "SW",
+   "7": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "2",
+    -1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "3",
+    -1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "4",
+    1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "5",
+    1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "6",
+    1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.6,
+    2.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 57 NGG0006A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "model_switch_low_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 190/max 350 (this package, max over temperature; p. 5 Specifications), the maker's model typ 170 (power switch)."
+  }
+ ]
+}

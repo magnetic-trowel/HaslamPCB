@@ -1,0 +1,405 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS53219ARGTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS53219ARGTR: 3-28 V conversion input synchronous step-down controller for external N-channel transistors, 4.5-25 V control supply, output 0.6 to 5.5 V, D-CAP adaptive on-time, eight steps from 250 to 970 kHz by a resistor, 0.6 V reference, low-side on-resistance current limit by a resistor, soft start time and pulse skipping by a resistor, power good, VQFN-16 (RGT0016A).",
+ "family": "TPS53219A",
+ "variants": [
+  {
+   "mpn": "TPS53219ARGTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps53219a.pdf",
+   "revision": "SLUSAU4B - DECEMBER 2011 - REVISED FEBRUARY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "2aee47feccbc24a8d03fe5b8fdac1b645546f633b9494ce0222855d7c54046c5"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 28.0,
+   "cond": "conversion input voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vdd_V": {
+   "min": 4.5,
+   "max": 25.0,
+   "cond": "VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vdd_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 30.0,
+   "cond": "SW; -7 V below 20 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended table gives only an ambient range, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 420.0,
+   "max": 590.0,
+   "cond": "into VDD, not switching, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 10.0,
+   "cond": "into VDD, EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 35.0,
+   "cond": "VIN 17 V, VOUT 0.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 150.0,
+   "typ": 260.0,
+   "max": 400.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 1.5,
+   "max": 3.0,
+   "cond": "DRVH",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 0.7,
+   "max": 1.8,
+   "cond": "DRVH",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 1.0,
+   "max": 2.2,
+   "cond": "DRVL",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 0.5,
+   "max": 1.2,
+   "cond": "DRVL",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RF open, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TRIP source, 25 C; 4700 ppm/K",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 185.0,
+   "typ": 200.0,
+   "max": 215.0,
+   "cond": "TRIP at 1.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.0,
+   "typ": 4.18,
+   "max": 4.5,
+   "cond": "VREG",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 51.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 85.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 1070,
+   "cond": "the lowest and the highest of the eight steps, with tolerance",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "One resistor at RF, eight steps: 0 ohm to GND 250 kHz, 187 kohm to GND 300, 619 kohm to GND 400, open 500, 866 kohm to VREG 650, 309 kohm to VREG 750, 124 kohm to VREG 850, 0 ohm to VREG 970 kHz",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "open: 500 kHz typ, 450 to 550"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT - ripple/2 - 0.6 V)/0.6 V*R2, ripple the output ripple I_ripple*ESR; R1 from the output to VFB, R2 to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 12",
+   "check": "V_OUT 1.2 V, no ripple, R2 10 kohm: 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP = V_TRIP/(8*R_DS(on)) + half the ripple current, V_TRIP = R_TRIP*10 uA, 0.2 to 3 V",
+   "src": "ds",
+   "loc": "p. 15 eq. 6, p. 6 threshold, p. 18 eq. 10",
+   "check": "100 kohm, 5 mohm: 25 A valley (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RGT0016A)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "TRIP",
+   "2": "EN",
+   "3": "VFB",
+   "4": "RF",
+   "5": "MODE",
+   "6": "VDD",
+   "7": "GND",
+   "8": "PGND",
+   "9": "VREG",
+   "10": "VDRV",
+   "11": "DRVL",
+   "12": "SW",
+   "13": "DRVH",
+   "14": "VBST",
+   "15": "NC",
+   "16": "PGOOD",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    1.45,
+    1.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 RGT0016A land pattern"
+ }
+}

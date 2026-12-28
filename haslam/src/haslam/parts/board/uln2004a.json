@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ULN2004A",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)ULN2004",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uln2004a.pdf",
+   "revision": "SLRS027T, December 1976, revised March 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "fea9230aff7048dcfaf07a27de3be5c5b8abec3cbb23f31b8700a98077a11969"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "peak collector current of one output",
+   "src": "ds",
+   "loc": "p. 4, 5.1 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 50,
+   "cond": "collector-emitter voltage, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, 5.1 Absolute Maximum Ratings"
+  },
+  "vce_sat_V": {
+   "typ": 1,
+   "max": 1.3,
+   "cond": "II = 350 uA, IC = 200 mA, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating virtual junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, 5.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 88.6,
+   "cond": "D (SOIC), 16 pins",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  }
+ },
+ "notes": [
+  "Seven Darlington low-side switches with common clamp diodes, no supply pin; inputs for 6 to 15 V CMOS."
+ ]
+}

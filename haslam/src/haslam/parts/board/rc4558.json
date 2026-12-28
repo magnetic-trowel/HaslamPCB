@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RC4558",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)RC4558",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/rc4558.pdf",
+   "revision": "SLOS073H, March 1976, revised October 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "1a82aa3a0ed4c4756c0f496f255001bdb8d5fc39ebafc3961b2ba6327358e101"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0025,
+   "cond": "both amplifiers, VCC = +-15 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0056,
+   "cond": "both amplifiers, VCC = +-15 V, no load, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  }
+ }
+}

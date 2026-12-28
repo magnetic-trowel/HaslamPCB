@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si4705",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI470[45](?![0-9]|D[YNUC])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4eff166a639269b24e5c24f37f52a2b8.pdf?productCode=C1526114",
+   "revision": "Rev. 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "dc1dd5b95f9bb8d6e754586df743553af87633b341b0602877b888c3015a47ac"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0187,
+   "cond": "computed: analog supply 8.2 mA + digital supply 10.5 mA, FM mode, QFN, typical",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.023,
+   "cond": "computed: analog supply 9.5 mA + digital supply 13.5 mA, FM mode, QFN, maxima",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "FM radio; two supplies, the values are the sum of both for the QFN package. Analog output 8.2 + 10.5 mA typ, digital output 9.1 + 9.9 mA typ; powered down 7 uA.",
+   "used": "analog output."
+  }
+ ]
+}

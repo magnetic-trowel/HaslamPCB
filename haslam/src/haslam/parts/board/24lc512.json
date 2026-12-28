@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24LC512",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24(LC|AA|FC)512(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ac976338259dea37e87c05d707d114a4.pdf?productCode=C455433",
+   "revision": "DS20001754Q",
+   "retrieved": "2026-12-25",
+   "sha256": "670c214376cc74c67c9bd311a5c86dcd92f497fff6a0ff759fce42d086145f27"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0004,
+   "cond": "ICC read operating current, VCC = 5.5 V, SCL = 400 kHz: max 400 uA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, D8"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICC write operating current, VCC = 5.5 V: max 5 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, D8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 400 uA, write 5 mA, standby 1 uA.",
+   "used": "read as the nominal state, write as the busiest one."
+  }
+ ]
+}

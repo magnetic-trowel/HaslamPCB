@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECP5-BGA256",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ECP5(U.\\d\\d.|.)(CA)?BGA",
+ "summary": "FPGA, 1.1 V core, 2.5 V auxiliary",
+ "family": "Lattice ECP5",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.latticesemi.com/api/document/download?id=50461",
+   "revision": "FPGA-DS-02012-3.4",
+   "retrieved": "2026-12-25",
+   "sha256": "26570f8bb2b800123120829cacd75d818d7a985d573797610521b5bda2e293c3"
+  },
+  {
+   "id": "ds2",
+   "kind": "other",
+   "url": "https://ftp.libre-soc.org/FPGA-EB-02021-2-3-ECP5-Versa-Development-Board.pdf",
+   "revision": "FPGA-EB-02021",
+   "retrieved": "2026-12-25",
+   "sha256": "07b8fa666c63a7e2b6b7a9eca0f9d6da14ccf06717447ff7ca38d0706d56e597"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.077,
+   "cond": "core rail, static: test bitstream of least static power, 0 Hz, outputs three-stated, 85 C junction, nominal voltage: typ 77 mA",
+   "src": "ds",
+   "loc": "p. 54, Table 3.8, ICC"
+  },
+  "supply_vccaux_static_A": {
+   "typ": 0.016,
+   "cond": "as ICC, auxiliary rail: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 54, Table 3.8, ICCAUX"
+  },
+  "supply_vccio_static_A": {
+   "typ": 0.0005,
+   "cond": "as ICC, each I/O bank: typ 0.5 mA",
+   "src": "ds",
+   "loc": "p. 54, Table 3.8, ICCIO"
+  },
+  "supply_A": {
+   "max": 1.35,
+   "cond": "rating of the core supply on the maker's Versa board, which takes every ECP5 in 381-ball caBGA; not a measured current",
+   "src": "ds2",
+   "loc": "p. 3, Figure 2, VCC Core",
+   "type": "range over designs"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_min_A"
+   ],
+   "says": "The board names the family alone; static core current is 77 mA (12F, 25F), 116 mA (45F) or 212 mA (85F).",
+   "used": "The smallest density."
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "used": "The current of the rail that feeds the core alone; auxiliary and I/O rails are not included. From the static current to the rating of the supply on the maker's board.",
+   "says": "The maker prints no current of a running design; it refers to its Power Calculator tool."
+  }
+ ]
+}

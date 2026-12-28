@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMAG5273",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMAG5273(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5273.pdf",
+   "revision": "SLYS045C, June 2021, revised April 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "3fed45fde64b43affb501a9cc1408e527741df93c576987180c02f3bd5738a88"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0023,
+   "cond": "IACTIVE, conversion, LP_LN = 0b: typ 2.3 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.003,
+   "cond": "IACTIVE, conversion, LP_LN = 1b: typ 3.0 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting without pause 2.3 mA, 3.0 mA in low-noise mode; with pauses (wake-up and sleep mode) down to microamperes. Typical values only.",
+   "used": "continuous conversion in the low-power setting as nominal, in the low-noise setting as the high end."
+  }
+ ]
+}

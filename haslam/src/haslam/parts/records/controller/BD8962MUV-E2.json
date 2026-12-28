@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD8962MUV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD8962MUV-E2: 2.7 to 5.5 V input, 3 A synchronous buck, 82/70 mohm N-channel switches, 1 MHz, current-mode control with external compensation, pulse skipping at light load, VQFN020V4040.",
+ "family": "BD8962",
+ "variants": [
+  {
+   "mpn": "BD8962MUV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd8962muv-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "9b78316d650da13298ff426bcf9df1a0c82c122e2156a35451808da12110ec11",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN020V4040, exposed pad",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 21: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "SW",
+   "4": "SW",
+   "5": "SW",
+   "6": "PVCC",
+   "7": "PVCC",
+   "8": "PVCC",
+   "9": "BST",
+   "10": "VCC",
+   "11": "GND",
+   "12": "ADJ",
+   "13": "ITH",
+   "14": "NC",
+   "15": "NC",
+   "16": "NC",
+   "17": "EN",
+   "18": "PGND",
+   "19": "PGND",
+   "20": "PGND",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 35.1,
+   "cond": "4 layers with 5505 mm2 of copper each",
+   "src": "ds",
+   "loc": "p. 12 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 2.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 82.0,
+   "max": 115.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "max": 98.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_sink_uA": {
+   "min": 10.0,
+   "typ": 18.0,
+   "cond": "VADJ 1 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_source_uA": {
+   "min": 10.0,
+   "typ": 18.0,
+   "cond": "VADJ 0.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_falling_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 2.425,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "min": 2.5,
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "Ta 25 C, VCC and PVCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "hiccup_trigger_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "short circuit, then latched off",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = (R2/R1 + 1)*V_ADJ, V_ADJ 0.8 V, R2 from the output to ADJ, R1 from ADJ to GND, R1 1 to 100 kohm",
+   "src": "ds",
+   "loc": "p. 15 eq. 6",
+   "check": "R1 10 kohm, R2 5 kohm: 1.2 V."
+  }
+ },
+ "notes": [
+  "V_CC of at least V_OUT + 1.2 V for outputs of 1.6 V or more (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

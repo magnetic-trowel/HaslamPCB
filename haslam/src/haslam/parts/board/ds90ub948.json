@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB948-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB948",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub948-q1.pdf",
+   "revision": "SNLS477D, October 2014, revised February 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "ebb7858aaf88c0f69036055967bd675664411bc783d3447d25424c45fe1f1757"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.351,
+   "cond": "computed: 169 mA + 168 mA + 14 mA, IDD12 + IDD33 + IDDIO, 170 MHz, typ",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.464,
+   "cond": "computed: 223 mA + 222 mA + 19 mA, IDD12 + IDD33 + IDDIO, 170 MHz, maxima",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 170 MHz pixel clock: 1.2 V supply 169 mA typ, 223 mA max, 3.3 V supply 168 and 222 mA, VDDIO 14 and 19 mA. At 192 MHz typical values only: 189, 188 and 16 mA.",
+   "used": "the sum of the supplies at 170 MHz as nominal and maximum."
+  }
+ ]
+}

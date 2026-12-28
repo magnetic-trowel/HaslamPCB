@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS18B20",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DS18B20(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/22fb43f920ff16a594b4be5dee55a953.pdf",
+   "revision": "DS18B20 data sheet 19-7487, Rev 6, 7/19 (LCSC-hosted copy of the Maxim document)",
+   "retrieved": "2026-12-24",
+   "sha256": "066c8a3c7e9222c49e84488840d5cfe9dd109cf0da6ab4a55480cebac8f97f76"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "VDD supply voltage 3.0 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 2, DC Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "IDD active current, VDD = 5 V, during temperature conversions or EEPROM writes: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 2, DC Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 7.5e-07,
+   "cond": "IDDS standby current: typ 750 nA",
+   "src": "ds",
+   "loc": "p. 2, DC Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0015,
+   "cond": "IDD active current, VDD = 5 V: max 1.5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Active current 1 mA typ (1.5 mA max) during temperature conversions (up to 750 ms) and EEPROM writes; standby current 750 nA typ (1000 nA max, specified up to 70 C). The sensor can also run from the data line (parasite power).",
+   "used": "standby typical as the low end, active typical as the nominal value and the active maximum as the high end; the share of time in conversions depends on how often the board reads it."
+  }
+ ]
+}

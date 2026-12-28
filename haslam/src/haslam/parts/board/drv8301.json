@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8301",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "DRV8301(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8301.pdf",
+   "revision": "SLOS719F, revised January 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "a076588a46178d215b3172f60dfa2635bf31869b3722086ac77bd713203bdd52"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "IPVDD1_OP operating, no load on the gate drive outputs, switching at 10 kHz, 100 nC gate charge: 15 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "IPVDD1_HIZ, gates not switching: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The current grows with the PWM clock and the gate charge of the transistors; the buck regulator of the chip has its own input pin and is not included.",
+   "used": "not switching as the low end, 10 kHz as nominal; the evaluator bounds the high end at 3 times nominal."
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25180NGUR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25180NGUR: 4.5-42 V input primary-side regulated flyback converter with an integrated 0.4 ohm, 65 V, 1.5 A switch, variable frequency 12 to 350 kHz with boundary conduction at heavy load, internal compensation, WSON-8 (NGU0008B).",
+ "family": "LM25180",
+ "variants": [
+  {
+   "mpn": "LM25180NGUR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25180.pdf",
+   "revision": "SNVSB79B - NOVEMBER 2018 - REVISED MAY 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "20705d74f29ba76590e608696acac07ac9ece19af6b95d7925ee03420d3c4d15"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (NGU0008B)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.98,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "FB",
+   "3": "VIN",
+   "4": "EN/UVLO",
+   "5": "SS/BIAS",
+   "6": "TC",
+   "7": "RSET",
+   "8": "GND",
+   "9": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 46 NGU0008B land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.191,
+   "typ": 1.21,
+   "max": 1.224,
+   "cond": "RSET pin, 12.1 kohm to ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.23,
+   "typ": 1.5,
+   "max": 1.73,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 140.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 260.0,
+   "max": 350.0,
+   "cond": "active, EN/UVLO 2.5 V, RSET 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.3,
+   "cond": "NGU package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 70.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "switch_rating_V": {
+   "max": 65.0,
+   "cond": "SW voltage, recommended",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.7,
+   "cond": "NGU package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.2,
+   "cond": "NGU package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "cond": "EN/UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_standby_V": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.45,
+   "typ": 1.5,
+   "max": 1.53,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hyst_uA": {
+   "min": 4.2,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "EN/UVLO 1.6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "typ": 12.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "typ": 350.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_current_uA": {
+   "typ": 5.0,
+   "cond": "into an external capacitor",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 6.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 6.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: the frequency follows the load, boundary conduction at heavy load, discontinuous at the highest frequency, foldback at light load",
+   "src": "ds",
+   "loc": "p. 5 and p. 10",
+   "method": "text",
+   "check": "350 kHz: period 2.86 us",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "R_FB = (V_OUT + V_D)*N_PS*R_SET/1.21 V, R_SET 12.1 kohm (R_FB from SW to FB, N_PS turns ratio, V_D drop of the secondary diode)",
+   "src": "ds",
+   "loc": "p. 11 eq. 8",
+   "method": "text",
+   "check": "computed: 5 V, 0.3 V, N_PS 3: 159 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load between clock_min_kHz and clock_max_kHz."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

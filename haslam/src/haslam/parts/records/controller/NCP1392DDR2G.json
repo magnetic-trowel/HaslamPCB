@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1392DDR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1392DDR2G: resonant half-bridge controller with two gate drivers, 600 V bridge, clock by a resistor from 25 to 480 kHz, dead time 305 ns, brown-out and enable input, SOIC-8.",
+ "family": "NCP1392B, NCP1392D",
+ "variants": [
+  {
+   "mpn": "NCP1392BDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1392DDR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1392-d.pdf",
+   "revision": "Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "0d26d37365181a8d0fa2e91845eeb20df406d25990646639aa74ea13b3fba417"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "Rt",
+   "3": "BO",
+   "4": "GND",
+   "5": "Mlower",
+   "6": "HB",
+   "7": "Mupper",
+   "8": "Vboot"
+  },
+  "src": "ds",
+  "loc": "p. 21 soldering footprint, case 751"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 24.2,
+   "typ": 25.0,
+   "max": 25.7,
+   "cond": "lowest, 70 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2200.0,
+   "cond": "100 kHz, no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.0,
+   "cond": "50 mm2 of 35 um copper",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -1.0,
+   "max": 600.0,
+   "cond": "bridge pin",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "boot_abs_max_V": {
+   "min": 0.0,
+   "max": 20.0,
+   "cond": "Vboot to bridge",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 10.0,
+   "typ": 11.0,
+   "max": 12.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.0,
+   "typ": 9.0,
+   "max": 10.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "max": 50.0,
+   "cond": "0 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "\"Max TJ\" in the head of the table",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "supply_mA": {
+   "typ": 3.4,
+   "cond": "100 kHz, 1 nF on each driver",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 15.4,
+   "typ": 16.0,
+   "max": 17.5,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 7.8,
+   "typ": 8.8,
+   "max": 9.8,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_rt_V": {
+   "min": 3.33,
+   "typ": 3.5,
+   "max": 3.67,
+   "cond": "pin Rt",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 48.0,
+   "typ": 50.0,
+   "max": 52.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 12.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 5.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "pin BO, with a hysteresis current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 408.0,
+   "typ": 480.0,
+   "max": 552.0,
+   "cond": "3.5 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 260.0,
+   "typ": 305.0,
+   "max": 360.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_t = 3.5*478.9e6/(f_SW - 1053), R_t from Rt to ground, f_SW in Hz",
+   "src": "ds",
+   "loc": "p. 19 eq. 5",
+   "method": "text",
+   "check": "computed: 25 kHz: 70.0 kohm, the table row",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The part has no current sensing."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Each switch is on for half a period less the dead time."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The sheet has no recommended range; VCC is held by a 16 V clamp."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The tables hold from -40 to 125 C; no operating range is named. See tj_abs_max_C."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "clock_kHz and clock_max_kHz give the two ends of the table."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

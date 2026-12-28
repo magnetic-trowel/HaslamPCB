@@ -1,0 +1,79 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A4982",
+ "manufacturer": "Allegro MicroSystems",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)A4982",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/a4982-datasheet.pdf",
+   "revision": "4982-DS Rev. 7, April 5, 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "90e24571ed959e2a9b8e16f8f7239fdb6d4270d668e950cc28f8b49a2298a6d4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 35,
+   "cond": "VBB",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "switch_high_side_mohm": {
+   "typ": 320,
+   "max": 430,
+   "cond": "1.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "switch_low_side_mohm": {
+   "typ": 320,
+   "max": 430,
+   "cond": "1.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "supply_A": {
+   "max": 0.012,
+   "cond": "fPWM < 50 kHz: IBB 4 mA + IDD 8 mA, maximum only",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Two supplies, VBB and the logic supply VDD; no typical value.",
+   "used": "the sum of both supplies in one state; the parts sit on two rails"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Z0603C751DSMST",
+ "manufacturer": "KEMET",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "KEMET Z-SMS multilayer chip ferrite bead, material D (around 200 MHz), 750 ohm at 100 MHz, 0.3 A, 600 mohm maximum, 0603 (1608 metric)",
+ "family": "KEMET Z-SMS multilayer chip ferrite bead, material D",
+ "variants": [
+  "Z0603C751DSMST: T is tape and reel"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/70b619520dbd8a1acb6889901798b453.pdf?productCode=C7398404",
+   "retrieved": "2026-12-25",
+   "sha256": "1c657d3a7d8a45d121f85076cb65873798c3bb2180a6172083fbe11ccc7341b7",
+   "revision": "KEMET FB0004_Z-SMS, 8/8/2023, 27 pages"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.8,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    2,
+    0.8,
+    0,
+    0.7,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 3 Dimensions, size 0603 and Land Pattern; body height: the maximum; lands from the middle of the ranges"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 562.5,
+   "typ": 750.0,
+   "max": 937.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 5 Table 1, row Z0603C751DSMST"
+  },
+  "dcr_mohm": {
+   "max": 600.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 5 Table 1, row Z0603C751DSMST"
+  },
+  "rated_current_A": {
+   "max": 0.3,
+   "cond": "DC; the sheet does not say what the rating is based on",
+   "src": "sheet",
+   "loc": "p. 5 Table 1, row Z0603C751DSMST"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 3 Performance Characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 3 Performance Characteristics"
+  },
+  "srf_MHz": {
+   "typ": 204.0,
+   "cond": "frequency of the largest |Z|, 993 ohm",
+   "src": "sheet",
+   "loc": "p. 19 figure Z0603C751DSMST, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Dimensions, size 0603"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Dimensions, size 0603"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Dimensions, size 0603"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     10.13,
+     50.9
+    ],
+    [
+     15.29,
+     88.5
+    ],
+    [
+     21.61,
+     137.0
+    ],
+    [
+     28.49,
+     193.0
+    ],
+    [
+     37.58,
+     270.0
+    ],
+    [
+     46.25,
+     347.0
+    ],
+    [
+     53.11,
+     408.0
+    ],
+    [
+     76.14,
+     601.0
+    ],
+    [
+     92.09,
+     711.0
+    ],
+    [
+     107.6,
+     799.0
+    ],
+    [
+     127.9,
+     884.0
+    ],
+    [
+     149.5,
+     944.0
+    ],
+    [
+     171.6,
+     979.0
+    ],
+    [
+     197.1,
+     992.0
+    ],
+    [
+     222.5,
+     983.0
+    ],
+    [
+     242.6,
+     964.0
+    ],
+    [
+     278.6,
+     914.0
+    ],
+    [
+     319.9,
+     843.0
+    ],
+    [
+     373.8,
+     746.0
+    ],
+    [
+     450.7,
+     623.0
+    ],
+    [
+     517.7,
+     538.0
+    ],
+    [
+     594.5,
+     462.0
+    ],
+    [
+     682.7,
+     395.0
+    ],
+    [
+     783.9,
+     338.0
+    ],
+    [
+     1000.0,
+     256.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 47 ohm not read",
+   "src": "sheet",
+   "loc": "p. 19 figure Z0603C751DSMST, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-12 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     43.16,
+     60.6
+    ],
+    [
+     53.11,
+     122.0
+    ],
+    [
+     65.36,
+     219.0
+    ],
+    [
+     80.2,
+     361.0
+    ],
+    [
+     95.33,
+     509.0
+    ],
+    [
+     113.3,
+     671.0
+    ],
+    [
+     130.2,
+     795.0
+    ],
+    [
+     146.9,
+     887.0
+    ],
+    [
+     160.2,
+     939.0
+    ],
+    [
+     171.6,
+     969.0
+    ],
+    [
+     183.9,
+     987.0
+    ],
+    [
+     197.1,
+     991.0
+    ],
+    [
+     211.2,
+     983.0
+    ],
+    [
+     226.3,
+     960.0
+    ],
+    [
+     242.6,
+     922.0
+    ],
+    [
+     260.0,
+     873.0
+    ],
+    [
+     278.6,
+     815.0
+    ],
+    [
+     319.9,
+     678.0
+    ],
+    [
+     354.9,
+     570.0
+    ],
+    [
+     386.9,
+     483.0
+    ],
+    [
+     450.7,
+     346.0
+    ],
+    [
+     491.5,
+     283.0
+    ],
+    [
+     554.8,
+     210.0
+    ],
+    [
+     648.2,
+     141.0
+    ],
+    [
+     757.3,
+     92.8
+    ],
+    [
+     900.2,
+     56.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 47 ohm not read",
+   "src": "sheet",
+   "loc": "p. 19 figure Z0603C751DSMST, curve R",
+   "method": "digitized",
+   "uncertainty": "+-12 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     10.13,
+     50.9
+    ],
+    [
+     16.39,
+     96.5
+    ],
+    [
+     26.59,
+     176.0
+    ],
+    [
+     37.58,
+     265.0
+    ],
+    [
+     50.05,
+     362.0
+    ],
+    [
+     61.0,
+     434.0
+    ],
+    [
+     74.84,
+     495.0
+    ],
+    [
+     85.94,
+     515.0
+    ],
+    [
+     98.69,
+     509.0
+    ],
+    [
+     105.8,
+     493.0
+    ],
+    [
+     113.3,
+     469.0
+    ],
+    [
+     121.5,
+     434.0
+    ],
+    [
+     130.2,
+     389.0
+    ],
+    [
+     141.9,
+     319.0
+    ],
+    [
+     154.7,
+     236.0
+    ],
+    [
+     163.0,
+     180.0
+    ],
+    [
+     171.6,
+     120.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 47 ohm not read",
+   "src": "sheet",
+   "loc": "p. 19 figure Z0603C751DSMST, curve X",
+   "method": "digitized",
+   "uncertainty": "+-12 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The sheet of 2023-08-08 is marked OBSOLETE.",
+  "Generated by partgen_kemet_bead.py."
+ ]
+}

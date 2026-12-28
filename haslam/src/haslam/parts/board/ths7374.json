@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THS7374",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)THS7374",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ths7374.pdf",
+   "revision": "SLOS590B, July 2008, revised January 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "42897659aab757f7e6a72a138f2d6a2771e3837d14c2f796c2d49d041e7535d5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0096,
+   "cond": "all four channels, VS+ = 3.3 V, VIN = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS VS+ = +3.3 V"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "all four channels, VS+ = 3.3 V, VIN = 0 V, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS VS+ = +3.3 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VS+ = 5 V: 10 mA typ, 12.5 mA max at 25 C. The current into the video loads is not in it.",
+   "used": "the 3.3 V row"
+  }
+ ]
+}

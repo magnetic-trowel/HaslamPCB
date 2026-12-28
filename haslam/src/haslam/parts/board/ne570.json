@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NE570",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NE570",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ne570-d.pdf",
+   "revision": "NE570/D, Rev. 4, May 2006 (old edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "b61102136be1ba3b275791edfa15965e68f9a0ea0b033f2d3beeb7640f6ed31f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 6,
+   "max": 24,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.0043,
+   "cond": "no signal, 15 V",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0048,
+   "cond": "no signal, 15 V, maximum",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82432T1105K000",
+ "manufacturer": "TDK Electronics (EPCOS)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1000 µH ±10 % unshielded ferrite drum core inductor, moulded (TDK Electronics (EPCOS) B82432T (SIMID)), 4.5 × 3.2 × 3.4 mm (height max), DCR 30000 mΩ max, rated 0.07 A (10 % drop and 40 K rise at 85 °C together); saturation curve from the sheet.",
+ "family": "TDK Electronics (EPCOS) B82432T, SIMID 1812-T series SMT inductor, ferrite drum core, laser-welded winding, flame-retardant moulding",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82432t.pdf",
+   "revision": "TDK Electronics B82432T data sheet, June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "fe7995c7ea4630f2cc58c309568a73d1f9817b03426a5266e1517740bf9a05e7"
+  }
+ ],
+ "package": {
+  "name": "1812-T (4.5 x 3.2 mm, B82432T)",
+  "body_mm": [
+   4.5,
+   3.2,
+   3.4
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.25,
+    0,
+    1.3,
+    3.6
+   ],
+   [
+    2,
+    2.25,
+    0,
+    1.3,
+    3.6
+   ]
+  ],
+  "loc": "p. 3 Dimensional drawing and layout recommendation: 4.5 ±0.2 × 3.2 ±0.2 mm, height 3.2 ±0.2 mm (body_mm: length and width nominal, height maximum); land pattern: two 1.3 × 3.6 mm pads, 5.8 mm overall, 3.2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1000.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, LR",
+   "cond": "252 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, Tolerance and ordering code",
+   "cond": "252 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 252.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, fL; fQ",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, fL; fQ",
+   "cond": "rms not stated, at 252 kHz"
+  },
+  "dcr_mohm": {
+   "max": 30000.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, Rmax",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 0.07,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, IR",
+   "cond": "maximum permissible DC with an inductance decrease of at most 10 % and a temperature increase of at most 40 K, at 85 °C"
+  },
+  "q_ratio": {
+   "min": 20.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, Qmin",
+   "cond": "at 252 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 252.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, fL; fQ",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 2.3,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82432T1105K000, fres,min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category 55/150/56",
+   "cond": "lower category temperature"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category 55/150/56 and p. 2 Features",
+   "cond": "upper category temperature; derated current above the rated temperature"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1096.0
+    ],
+    [
+     0.071,
+     1095.0
+    ],
+    [
+     0.08285,
+     1083.0
+    ],
+    [
+     0.09659,
+     1055.0
+    ],
+    [
+     0.09928,
+     1047.0
+    ],
+    [
+     0.1033,
+     1030.0
+    ],
+    [
+     0.1099,
+     987.8
+    ],
+    [
+     0.1148,
+     944.5
+    ],
+    [
+     0.1225,
+     861.7
+    ],
+    [
+     0.1285,
+     802.3
+    ],
+    [
+     0.1318,
+     775.5
+    ],
+    [
+     0.136,
+     748.5
+    ]
+   ],
+   "cond": "DC bias; 20 °C; typical values",
+   "src": "ds",
+   "loc": "p. 6, Inductance L versus DC load current, the curve labelled 1000 µH",
+   "method": "digitized",
+   "uncertainty": "±6.9% of the inductance and ±4.1% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.136 A, 748.5 µH (31.7% below its own low-current value of 1096 µH, which is +9.6% from nominal). The figure's current axis is logarithmic and starts at 0.01 A; the 0 A point repeats the value there. 10 % below at 0.11 A. 20 % below at 0.121 A. 30 % below at 0.133 A."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop and 40 K rise at 85 °C together): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop and 40 K rise at 85 °C together): rated_current_A."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws |Z| and Q against frequency for a few values of the series."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

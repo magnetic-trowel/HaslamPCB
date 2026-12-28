@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADL5380",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ADL5380",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bf8548a955a883bc90ac6cb6dcbfbea6.pdf",
+   "revision": "Rev. B, December 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "937d1e2a9db6bc84e9c35359b2325a51769c7f73e88202e842f6195be5536274"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.245,
+   "cond": "1.5 kohm from ADJ to VS, enabled",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_min_A": {
+   "typ": 0.145,
+   "cond": "1.5 kohm from ADJ to VS, disabled",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

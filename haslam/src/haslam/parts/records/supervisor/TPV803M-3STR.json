@@ -1,0 +1,231 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPV803M-3STR",
+ "manufacturer": "3PEAK",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TPV803M-3STR: Reset chip for one supply, 4.38 V, open drain, active low, 200 ms, SOT-23.",
+ "family": "TPV803, TPV809, TPV810",
+ "variants": [
+  {
+   "mpn": "TPV809V-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809W-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809Y-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809Z-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809R-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809S-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809T-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809M-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV809L-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV803R-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV803S-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV803T-3STR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV803M-3STR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPV803L-3STR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d8c0fd14f33a118c640ea7986526f572.pdf?productCode=C2842356",
+   "revision": "Rev.1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "1d69b8d6ae985c81a29316824363ab5b78335d0ae1f7e703caecd09478489e84",
+   "note": "copy of the maker's sheet kept by LCSC under C2842356"
+  }
+ ],
+ "package": {
+  "name": "SOT-23",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.15
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 12 package outline SOT-23"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 4.25,
+   "typ": 4.38,
+   "max": 4.5,
+   "cond": "falling supply, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.97,
+   "cond": "the limits of the threshold from its typical 4.38 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 8.76,
+   "cond": "printed as 2 x VTH in mV",
+   "src": "ds",
+   "loc": "p. 8 reset threshold hysteresis",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "typ": 200.0,
+   "max": 280.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "50 uA; supply of 1 V or more",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "3.2 mA, supply at the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 5.5,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "supply_A": {
+   "typ": 6e-06,
+   "max": 1.5e-05,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 20.0,
+   "cond": "100 mV below the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 60.0,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  }
+ },
+ "gaps": [
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet prints a delay to the output, no curve and no duration of a dip that is ignored."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "open_drain_leakage_uA",
+   "reason": "The sheet prints no leakage current of the open-drain output."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives the outline, no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

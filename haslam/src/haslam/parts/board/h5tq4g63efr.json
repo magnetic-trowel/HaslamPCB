@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "H5TQ4G63EFR",
+ "manufacturer": "SK hynix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "H5TQ4G63E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/193df02d291fe65adc5d21b118fc3c22.pdf?productCode=C2803259",
+   "revision": "Rev. 1.2, Sep. 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "2b42ffb06b9a6194466b45bb178857db6b8f494f604adc52fb13a799b8c2d5d3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.125,
+   "cond": "IDD4W write burst, x16, DDR3-1600: max 125 mA",
+   "src": "ds",
+   "loc": "p. 24, IDD specification"
+  },
+  "supply_max_A": {
+   "max": 0.175,
+   "cond": "IDD7 all banks interleaved read, x16, DDR3-1600: max 175 mA",
+   "src": "ds",
+   "loc": "p. 24, IDD specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16, DDR3-1600: write burst 125 mA, read burst 130 mA, all banks interleaved 175 mA, one bank activate-read 50 mA, idle 30 mA, refresh burst 195 mA; the 2133 grade up to 230 mA. The older AFR die was not read.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8418",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8418(?!A)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/47c9367f08b1544689ed7bc95dd0ac80.pdf",
+   "revision": "Rev. 0 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "54f86bb972456c8fa077c77b3aa0bc18af0e4456f29b8eed2cc1180c69442c88"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "max": 0.0026,
+   "cond": "quiescent, VOUT = 0.1 V, whole temperature range, maximum only",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

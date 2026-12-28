@@ -1,0 +1,384 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5156DSSR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5156DSSR: 2.97-60 V supply low-side controller for an external N-channel MOSFET, for boost, SEPIC and flyback converters, peak current mode, 100 kHz to 2.2 MHz set by a resistor, synchronizable, spread spectrum, 1 V reference, external compensation, no hiccup mode, WSON-12 (DSS0012B).",
+ "family": "LM5156 and LM51561 (hiccup mode protection)",
+ "variants": [
+  {
+   "mpn": "LM5156DSSR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM51561DSSR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5156.pdf",
+   "revision": "SNVSBI6 - JANUARY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "aa38b954598d567fd6f004354402218135189c97426340035ba4894a924bb601"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.97,
+   "max": 60.0,
+   "cond": "BIAS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "BIAS to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 63.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 62.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 31.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 31.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.6,
+   "max": 5.0,
+   "cond": "BIAS 12 V, UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 490.0,
+   "max": 550.0,
+   "cond": "operating, BIAS 12 V, UVLO 2 V, FB at the reference, RT 220 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.5,
+   "typ": 6.85,
+   "max": 7.0,
+   "cond": "BIAS 8 V, no load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.75,
+   "typ": 2.85,
+   "max": 2.95,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "min": 0.4,
+   "typ": 0.52,
+   "max": 0.7,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.425,
+   "typ": 1.5,
+   "max": 1.575,
+   "cond": "UVLO rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1980.0,
+   "typ": 2200.0,
+   "max": 2420.0,
+   "cond": "RT 9.09 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_220k_kHz": {
+   "min": 85.0,
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "RT 220 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2200.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "RT 9.09 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "typ": 85.0,
+   "max": 90.0,
+   "cond": "RT 9.09 kohm; 93 typ (90 to 96) at 220 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 93.0,
+   "typ": 100.0,
+   "max": 107.0,
+   "cond": "CS to GND",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "slope_compensation_uA": {
+   "min": 22.5,
+   "typ": 30.0,
+   "max": 37.5,
+   "cond": "peak current out of CS, RT 220 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ovp_pct": {
+   "min": 107.0,
+   "typ": 110.0,
+   "max": 113.0,
+   "cond": "of the reference, FB rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 2.21e10/f_RT(typ) - 955 (ohm, Hz), R_T from RT to GND",
+   "src": "ds",
+   "loc": "p. 17 eq. 5",
+   "set_by": "resistor",
+   "check": "2200 kHz: 9.09 kohm (computed), as in the table"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 23 eq. 14",
+   "check": "V_OUT 12 V with R_FBB 10 kohm: R_FBT = 110 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_PEAK-CL = (100 mV - 30 uA*R_SL*(f_RT/f_SYNC)*D)/R_S",
+   "src": "ds",
+   "loc": "p. 22 eq. 10",
+   "check": "R_S 8 mohm, R_SL 0: 12.5 A (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1 V/10 uA*(1 - V_IN/V_OUT), C_SS from SS to ground; without the bracket as SEPIC",
+   "src": "ds",
+   "loc": "p. 17 eq. 3 and 4",
+   "check": "10 nF, V_IN 3 V, V_OUT 5 V: 0.4 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DSS0012B)",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "BIAS",
+   "2": "VCC",
+   "3": "GATE",
+   "4": "GND",
+   "5": "CS",
+   "6": "COMP",
+   "7": "DITHOFF",
+   "8": "FB",
+   "9": "SS",
+   "10": "RT",
+   "11": "PGOOD",
+   "12": "UVLO/SYNC",
+   "13": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    -0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "10",
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "11",
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "12",
+    0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    1,
+    2.65
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 48 DSS0012B land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 14 eq. 1 and 2); it is not stored in this record"
+ ]
+}

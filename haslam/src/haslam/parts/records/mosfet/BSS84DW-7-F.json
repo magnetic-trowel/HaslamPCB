@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BSS84DW-7-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "50 V dual P-channel MOSFET in SOT363; 6 / 10 ohm typ/max at VGS 5 V, VGS max 20 V, 0.13 A continuous.",
+ "family": "Diodes Incorporated BSS series enhancement mode MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8163301fc3119c8b25a3b187577b7850.pdf?productCode=C161617",
+   "revision": "DS30204 Rev. 20 - 2, September 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "e9ead855f0efd5c8cd3d0aa548dca834776fdf6a07df539234d7f47b2af3dbad"
+  }
+ ],
+ "package": {
+  "name": "SOT363 (Diodes Incorporated)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "G1",
+   "3": "D2",
+   "4": "S2",
+   "5": "G2",
+   "6": "D1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    2,
+    0.0,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    3,
+    0.65,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    4,
+    0.65,
+    -0.95,
+    0.42,
+    0.6
+   ],
+   [
+    5,
+    0.0,
+    -0.95,
+    0.42,
+    0.6
+   ],
+   [
+    6,
+    -0.65,
+    -0.95,
+    0.42,
+    0.6
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": pads 0.42 x 0.60 mm, pitch 0.65, rows 1.90 apart, 2.50 over all. Body: middles of the outline, height maximum 1.00 (A2) over a standoff of 0.10 (A1). The sheet names the leads by place and the case is the same turned by 180 degrees; counted from the source S1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 50.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "bvdss_V": {
+   "min": 50.0,
+   "typ": 75.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.8,
+   "typ": 1.6,
+   "max": 2.0,
+   "cond": "VDS = VGS, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 10.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 50 V, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 2.0,
+   "cond": "VDS 50 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 6000.0,
+   "max": 10000.0,
+   "cond": "VGS 5 V, ID 0.1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.05,
+   "cond": "VDS 25 V, ID 0.1 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "max": 45.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "max": 25.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "max": 12.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 10.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 18.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_A": {
+   "max": 0.13,
+   "cond": "continuous, TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 417.0,
+   "cond": "junction to ambient, 1 in x 0.85 in FR-4 board, suggested pads",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate-source charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate-drain charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "body_diode_vf_V",
+   "reason": "No body-diode voltage in the table."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (DS30204 Rev. 20 - 2, September 2021); the maker may have issued a later one.",
+  "Two equal transistors in one package. Every current, resistance, charge and capacitance is for one transistor. The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.",
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

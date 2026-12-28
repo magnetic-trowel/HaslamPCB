@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB947-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB947",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub947-q1.pdf",
+   "revision": "SNLS454A, November 2014, revised March 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "82aeea848e268e08a8d15a5532e3d8fdca050fd2f3714121c76dd00314c0a4ed"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.385,
+   "cond": "computed: 335 mA + 50 mA, IDD11 + IDD18, normal operation, typ",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.544,
+   "cond": "computed: 469 mA + 75 mA, IDD11 + IDD18, normal operation, maxima",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Checkerboard pattern: 1.1 V supply 335 mA typ, 469 mA max, 1.8 V supply 50 and 75 mA; powered down 5 mA each.",
+   "used": "the sum of both supplies as nominal and maximum."
+  }
+ ]
+}

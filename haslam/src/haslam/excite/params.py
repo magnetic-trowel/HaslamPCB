@@ -41,12 +41,12 @@ from haslam.parts import ring as ring_form
 from haslam.physics import converter as CV
 from haslam.physics import criteria as CR
 
-from .beliefs import Param, charge_time, intent_value, lookup
+from .beliefs import Param, charge_time, intent_value, lookup, part_text
 
 FOM_RC = (4.0, 15.0)          # ohm pF: R_on x C_oss of low-voltage silicon power switches (class range)
 # ohm C: R_on x Q_g at a 4.5-10 V gate drive, (typ, lo, hi) = median and 10-90 % of the parts library's records up to
-# 100 V: 139 N-channel, 60 P-channel (haslam.parts.switches.on_resistance and gate_charge at one gate drive)
-FOM_RQ = {"N": (92e-12, 54e-12, 495e-12), "P": (346e-12, 237e-12, 739e-12)}
+# 100 V: 707 N-channel, 293 P-channel (haslam.parts.switches.on_resistance and gate_charge at one gate drive)
+FOM_RQ = {"N": (135e-12, 46e-12, 672e-12), "P": (416e-12, 256e-12, 1260e-12)}
 C_RECT = (30e-12, 300e-12)    # F: junction capacitance of a small Schottky rectifier at a few volts
 T_I = {"integrated": (1e-9, 10e-9), "discrete": commutation.DISCRETE_S, "gan": (0.5e-9, 3e-9)}
 I_FRAC = (0.15, 1.0)          # operating current as a fraction of the rating, when nobody states it
@@ -72,7 +72,7 @@ def fet_on_resistance(q, intent=None):
     if iv:
         return (*iv, "intent", "the intent file")
     text = f"{q.get('value') or ''} {q.get('lib_id') or ''}"
-    tab = lookup(text)
+    tab = lookup(text, value=str(q.get("value") or ""))
     if "r_on_ohm" in tab:
         t, lo, hi, src = tab["r_on_ohm"]
         return t, lo, hi, "part_table", src
@@ -162,16 +162,12 @@ def external_fets(st, brief, bd=None):
         u = sw.get(side)
         p = parts.get(u) or {}
         if u and u not in (st.get("controller"), sw.get("rectifier")) and p.get("kind") == "transistor":
-            text, power = _text(p), _power_nets(st, bd)
+            text, power = part_text(p), _power_nets(st, bd)
             rest = _nets_of(bd, p["ref"], power)[1]
-            twins = [q["ref"] for q in parts.values() if q.get("kind") == "transistor" and q["ref"] != p["ref"] and _text(q) == text
+            twins = [q["ref"] for q in parts.values() if q.get("kind") == "transistor" and q["ref"] != p["ref"] and part_text(q) == text
                      and not q.get("dnp") and len(rest) > 1 and _nets_of(bd, q["ref"], power)[1] == rest]
             out[role] = (p["ref"], text, (p["ref"], *sorted(twins)))
     return out
-
-
-def _text(p):
-    return " ".join(str(p.get(k) or "") for k in ("value", "lib_id"))
 
 
 # an IC's pads that drive no gate, by name: supplies, grounds, inputs, sense and feedback pins, the switch node, bootstrap
@@ -224,6 +220,18 @@ def _gate_paths(bd, gate, power):
     return out
 
 
+def _pins(record):
+    return (record.get("package") or {}).get("pins")
+
+
+def _pin_name(text, pads, number):
+    """What the records say of a driver's pin number: '' when the text names none. Of several records that the text starts, those whose package has
+    all the pads on the board; where they still differ, a name that may be an output comes first, so that no way to the gate is lost."""
+    pins = [_pins(r) for r in part_records.alike(text, DRIVERS, _pins)]
+    pins = pins if len(pins) == 1 else [p for p in pins if pads <= p.keys()]
+    return min((p.get(number) or "" for p in pins), key=lambda n: bool(NO_OUTPUT.match(n)), default="")
+
+
 def _drive(bd, brief, st, ref, channel="N"):
     """(text of the IC that drives transistor ref's gate, (ohm at turn-on, ohm at turn-off) between them, its supply's volts on the board
     or None) as the circuit has them, or (None, None, None). A driver is an IC with an output pad (or one whose name says nothing) on the gate's
@@ -238,11 +246,10 @@ def _drive(bd, brief, st, ref, channel="N"):
                 u, number = t.rsplit(".", 1)
                 if (parts.get(u) or {}).get("kind") not in ("ic", "module"):
                     continue
-                rec = part_records.record(_text(parts[u]), DRIVERS)
-                name = (fn.get(t) or ((rec or {}).get("package") or {}).get("pins", {}).get(number) or "").strip()
+                name = (fn.get(t) or _pin_name(part_text(parts[u]), {q.rsplit(".", 1)[1] for q in net_of if q.rsplit(".", 1)[0] == u}, number)).strip()
                 if NO_OUTPUT.match(name) or ptype.get(t, "") in ("input", "power_in"):
                     continue
-                known = part_records.record(_text(parts[u]), DRIVERS, commutation.outputs) is not None
+                known = part_records.record(part_text(parts[u]), DRIVERS, commutation.outputs) is not None
                 found.setdefault(u, dict(known=known, ways=[]))["ways"].append((name, r, to, fro))
     if not found:
         return None, None, None
@@ -270,7 +277,7 @@ def _drive(bd, brief, st, ref, channel="N"):
     volts = [v for v, named in rails if named] or [v for v, _ in rails]
     if str(parts[u].get("subtype") or "").startswith(("regulator", "charger", "pmic")):
         volts = []
-    return _text(parts[u]), ohms[u], max(volts, default=None)
+    return part_text(parts[u]), ohms[u], max(volts, default=None)
 
 
 def bus_known(P):
@@ -316,29 +323,48 @@ def assumed_bus_questions(P, brief, bd, harms=(), limits=()):
 def _edges(bd, brief, st, main, ctrl_text, amps):
     """(haslam.parts.commutation.Edges, whether they rest on known parts, basis) of a cell's external main switch."""
     ref, text, refs = main
-    fet = part_records.record(text, ("mosfet",))
-    driver, ohm, volts = _drive(bd, brief, st, ref, (fet or {}).get("polarity", "N"))
+    fits = part_records.alike(text, ("mosfet",), commutation.gate) or (None,)
+    driver, ohm, volts = _drive(bd, brief, st, ref, (fits[0] or {}).get("polarity", "N"))
     if ohm and len(refs) > 1 and len({frozenset(_nets_of(bd, q, _power_nets(st, bd))[0]) for q in refs}) > 1:
         ohm = tuple(r / len(refs) for r in ohm)         # each has a gate resistor of its own
-    rec = part_records.record(driver or ctrl_text, DRIVERS, commutation.outputs)
+    ctrl = part_text((brief.get("parts") or {}).get(st.get("controller")) or {}) or ctrl_text
+    rec = part_records.record(driver or ctrl, DRIVERS, commutation.outputs)
     own = rec and rec["class"] == "controller" and commutation.outputs(rec)
     if own and own["source"].volts:
         volts = None            # a controller makes its gate supply itself: its record's, not what a net name says
-    t = commutation.commutate(fet, rec, amps, ohm, len(refs), volts)
+    t = commutation.over([commutation.commutate(fet, rec, amps, ohm, len(refs), volts) for fet in fits], [(f or {}).get("mpn") for f in fits])
     return t, t.known and driver is not None, f"{ref}: {t.basis}" + (
         "" if driver else "; nothing that drives its gate was found in the circuit, so no gate resistor is counted")
 
 
-def ring_estimate(bd, brief, st, fets, ctrl_text, gan=False):
+def _middle(pairs, driver, ohm, n, volts, at):
+    """haslam.parts.ring.model of a half bridge whose switches may each be one of several records (alike): the pair whose ring with the packages'
+    inductance alone is the middle one, of two the higher. pairs: [(main, sync)]; at: ring_estimate's."""
+    got = [ring_form.model(*p, driver, ohm, n, volts) for p in pairs]
+    if len(got) == 1:
+        return got[0]
+    known = sorted(((ring_form.ring(m, **at)["volts"], i) for i, (m, _) in enumerate(got) if m))
+    if not known:
+        return got[0]
+    m, why = got[known[len(known) // 2][1]]
+    return m, (f"AMBIGUOUS (variant): the board text names a family, not one part: of {len(known)} pairs of records the one with the middle ring, "
+               f"which with the packages' inductance alone is {known[0][0]:.3g}-{known[-1][0]:.3g} V; {why}")
+
+
+def ring_estimate(bd, brief, st, fets, ctrl_text, gan, at):
     """How a cell's ring is estimated: dict(model, edge, basis, missing, settle). model: haslam.parts.ring.model's numbers, where both switches are
     MOSFETs with records and what drives the main one is known, else None and the simple L I / t stands (haslam.excite.harm.ring_volts):
-    its basis says that it reads low, and missing what the records lack."""
+    its basis says that it reads low, and missing what the records lack. at: the arguments V, L, I_on, I_off, didt and t_off of haslam.parts.ring.ring that choose
+    among the records of a switch whose name fits several."""
     if "main" not in fets:
         return dict(model=None, edge="integrated", basis=ring_form.simple_basis("integrated"), missing=["a switch inside its controller has no record of its own"],
                     settle="a measurement of the switch node's peak on this loop")
     (ref, text, refs), sync = fets["main"], fets.get("sync")
-    main = part_records.record(text, ("mosfet",))
-    other = part_records.record(sync[1], ("mosfet",)) if sync else None
+    known = lambda t, use: part_records.alike(t, ("mosfet",), use) or (part_records.record(t, ("mosfet",)),)      # noqa: E731
+    mains = known(text, commutation.gate)
+    others = known(sync[1], ring_form.recovery) if sync else (None,)
+    pairs = [(x, x) for x in mains if x in others] if sync and sync[1] == text else []
+    pairs, main = pairs or [(x, y) for x in mains for y in others], mains[0]
     drv, ohm, volts = _drive(bd, brief, st, ref, (main or {}).get("polarity", "N"))
     rec = part_records.record(drv, DRIVERS, commutation.outputs) if drv else None
     out = rec and commutation.outputs(rec)
@@ -347,7 +373,7 @@ def ring_estimate(bd, brief, st, fets, ctrl_text, gan=False):
     if ohm and len(refs) > 1 and len({frozenset(_nets_of(bd, q, _power_nets(st, bd))[0]) for q in refs}) > 1:
         ohm = tuple(r / len(refs) for r in ohm)
     m, why = (None, ["a silicon switch (a GaN transistor has no body diode's recovery charge)"]) if gan else \
-        ring_form.model(main, other, rec, ohm, (len(refs), len(sync[2]) if sync else 1), volts)
+        _middle(pairs, rec, ohm, (len(refs), len(sync[2]) if sync else 1), volts, at)
     if m:
         return dict(model=m, edge="record", missing=[], settle="a measurement of the switch node's peak on this loop",
                     basis=f"{ring_form.FORMULA}; {why}; it gives {ring_form.compared('new')}, and no board's own ring has confirmed it. The peak is that between "
@@ -366,7 +392,7 @@ def _under_rating(v, lo, hi, rated):
     return min(v, hi), min(lo, hi), hi, f"; at most the switches' rating {hi:g} V"
 
 
-def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
+def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=None, fets=None):
     """Add the parameters of commutation-cell source s to ledger L; returns {name: Param}. text: the controller's;
     fets: the switches outside it (external_fets)."""
     fets = fets or {}
@@ -375,7 +401,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     st = next((x for x in brief.get("structures") or [] if x.get("id") == sid), {})
     ex = st.get("excite") or {}
     evidence = getattr(bd, "controller_evidence", {}).get(sid, {})
-    tab = {**lookup(text), **evidence}
+    tab = {**lookup(text, value=(brief.get("parts") or {}).get(st.get("controller"), {}).get("value") or None), **evidence}
     out = {}
     fi = cell_facts(intent, sid, (brief.get("parts") or {}).get(st.get("controller"), {}).get("ref"))
     cls = s.meta.get("cls") or ""
@@ -399,7 +425,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
             raise ValueError(f"parts.{device_ref}.R_on_ohm must be positive")
         tab["r_on_ohm"] = (*ron,f"parts.{device_ref}.R_on_ohm (the intent file)")
     elif device_ref and "r_on_ohm" not in evidence:
-        measured = lookup(device_text).get("r_on_ohm")
+        measured = lookup(device_text, value=str(device.get("value") or "")).get("r_on_ohm")
         if measured:
             tab["r_on_ohm"] = measured
     sync_ref = switch("low" if main=="high" else "high").get("ref")
@@ -596,7 +622,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
         # not the controller's or an integrated switch's
         co, why, known = [], [], True
         for r, q in outside.items():
-            f = lookup(f"{q.get('value') or ''} {q.get('lib_id') or ''}")
+            f = lookup(f"{q.get('value') or ''} {q.get('lib_id') or ''}", value=str(q.get("value") or ""))
             if "c_sw_F" in f:
                 co.append(f["c_sw_F"][:3])
                 why.append(f"{r} C_oss {f['c_sw_F'][0] * 1e12:.0f} pF ({f['c_sw_F'][3]})")
@@ -606,7 +632,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
                 known = False
                 why.append(f"{r} C_oss {a * 1e12:.0f}-{b * 1e12:.0f} pF from its R_on by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF")
         if rect_text:
-            rt = lookup(rect_text)
+            rt = lookup(rect_text, value=rect_value)
             cd = rt["cj_F"][:3] if "cj_F" in rt else (math.sqrt(C_RECT[0] * C_RECT[1]), *C_RECT)
             known = known and "cj_F" in rt
             co.append(cd)
@@ -617,7 +643,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
         t, lo, hi, src = tab["c_sw_F"]
         out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table", src)
     else:
-        rt = lookup(rect_text)
+        rt = lookup(rect_text, value=rect_value)
         if "r_on_ohm" in tab:
             r = tab["r_on_ohm"][0]
             co = (FOM_RC[0] / r * 1e-12, FOM_RC[1] / r * 1e-12)
@@ -703,7 +729,9 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, fets=None):
     else:
         why = f"input rail {vin_net} has no voltage" if vin_net else "input rail not identified"
         out["D"] = _p(L, sid, "D", 0.5, 0.1, 0.9, "", "prior", f"duty unknown ({why})")
-    s.meta["ring"] = ring_estimate(bd, brief, st, fets, text, gan)
+    i, t_i = out["I"].typ, max(out["t_i"].typ, 1e-12)
+    s.meta["ring"] = ring_estimate(bd, brief, st, fets, text, gan, dict(
+        V=out["V"].typ, L=0.0, I_on=i, I_off=i, didt=abs(i) / max(out["t_on"].typ, 1e-12) if "t_on" in out else abs(i) / t_i, t_off=t_i))
     # the switches' voltage rating, for the overshoot requirement
     rated = switch_limit(intent, sid, st, brief, bd, tab, fets)
     if rated:

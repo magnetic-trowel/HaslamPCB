@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CPDU12V-HF",
+ "manufacturer": "Comchip",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CPDU12V-HF: one-line 12 V, 12 pF bidirectional ESD protection diode in 0603; stand-off 12 V, clamps at 25 V max at 1 A (8/20 us pulse), 12 pF.",
+ "family": "Comchip CPDU, bidirectional ESD protection diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0d86bde803435d9718f76733a39eae86.pdf?productCode=C2443680",
+   "revision": "CPDU Series-HF, QW-G7004, REV:F",
+   "retrieved": "2026-12-25",
+   "sha256": "cbda9b052075472d3c511b19b7813258a0c56e43735321f3e8fa3172f9b9d428"
+  }
+ ],
+ "package": {
+  "name": "0603/SOD-523F (Comchip)",
+  "body_mm": [
+   1.7,
+   0.9,
+   0.775
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.85,
+    0,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.85,
+    0,
+    0.6,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 \"Suggested PAD Layout\": pads 0.60 x 0.80 mm, centres 1.70 mm apart, 2.30 mm over both; body middles, height maximum of p. 1",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "the voltage of the leakage row; the sheet gives no stand-off voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.0,
+   "typ": 17.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 12.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 25.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "max": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge, printed as a maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "max": 16.0,
+   "cond": "IEC 61000-4-2 air discharge, printed as a maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operation temperature, symbol Tj",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 25.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     17.0
+    ],
+    [
+     1.0,
+     25.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1703,
+     12.03
+    ],
+    [
+     1.469,
+     11.35
+    ],
+    [
+     2.035,
+     11.08
+    ],
+    [
+     2.829,
+     10.75
+    ],
+    [
+     3.351,
+     10.55
+    ],
+    [
+     3.911,
+     10.35
+    ],
+    [
+     4.455,
+     10.19
+    ],
+    [
+     5.244,
+     10.0
+    ],
+    [
+     5.6,
+     9.928
+    ],
+    [
+     6.448,
+     9.763
+    ],
+    [
+     6.912,
+     9.691
+    ],
+    [
+     7.279,
+     9.633
+    ],
+    [
+     8.67,
+     9.418
+    ],
+    [
+     10.18,
+     9.234
+    ],
+    [
+     11.82,
+     9.056
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The sheet gives a pulse power and no pulse current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The CPDUR series in the same package has the same table."
+ ]
+}

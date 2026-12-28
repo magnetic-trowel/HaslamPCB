@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1579DR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1579DR2G: synchronous buck controller for 4.5 to 13.2 V supply, external N-MOSFETs, 275 kHz, voltage mode, SOIC-8.",
+ "family": "NCP1579",
+ "variants": [
+  {
+   "mpn": "NCP1579DR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1579-d.pdf",
+   "revision": "Rev. 5",
+   "retrieved": "2026-12-24",
+   "sha256": "33d56f80e7d7dfc1388d1944647555c941782ccaea00b0b1787a54536b47d6f5",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 12",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "TG",
+   "3": "GND",
+   "4": "BG",
+   "5": "VCC",
+   "6": "FB",
+   "7": "COMP/DIS",
+   "8": "PHASE"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 13.2,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 165.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 45.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "quiescent_uA": {
+   "min": 1000.0,
+   "max": 8000.0,
+   "cond": "VCC 13.2 V, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "max": 4.2,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.3,
+   "typ": 0.37,
+   "max": 0.44,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 233.0,
+   "typ": 275.0,
+   "max": 317.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "typ": 75.0,
+   "max": 80.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gm_uS": {
+   "min": 3000.0,
+   "max": 4400.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "max": 14.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "overcurrent_set_uA": {
+   "typ": 10.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sw_abs_max_V": {
+   "min": -0.7,
+   "max": 26.0,
+   "cond": "PHASE, supply return of the upper driver",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "cond": "PHASE, below 50 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 275 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R2 = R1*V_REF/(V_OUT - V_REF), V_REF 0.8 V, R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 3.3 V, R1 30 kohm: 9.6 kohm"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCth = I_OCSET*R_OCSET/R_DS(on)",
+   "src": "ds",
+   "loc": "p. 7 eq. 1",
+   "check": "computed: 10 uA, 20 kohm, 10 mohm: 20 A"
+  }
+ },
+ "notes": [
+  "The first page is marked as discontinued."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the drop across the lower MOSFET against a threshold of 50 to 550 mV set by a resistor at BG; see equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

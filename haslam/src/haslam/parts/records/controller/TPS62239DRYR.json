@@ -1,0 +1,282 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62239DRYR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62239DRYR: 2.05-6 V input, 500 mA synchronous step-down converter with integrated 600/350 mohm switches, fixed 1 V fixed output, adaptive on-time, pulse-frequency mode at light load, 22 uA quiescent current, 1 mm x 1.45 mm USON, USON-6 (DRY0006A).",
+ "family": "TPS62230",
+ "variants": [
+  {
+   "mpn": "TPS62230DRYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62231DRYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62232DRYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62233DRYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62237DRYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62239DRYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62230.pdf",
+   "revision": "SLVS941G - APRIL 2009 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "fce5d1b1e07565071c5ea5ec058e1f73f12369b9b7920bb331dc8d1429a43413"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.05,
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN and SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "VIN at least 3 to 3.6 V, output at least 1 V below; 350 mA from 2.5 V",
+   "src": "ds",
+   "loc": "p. 6 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 294.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 166.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 166.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 27.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 159.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 22.0,
+   "max": 40.0,
+   "cond": "PFM mode, not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.8,
+   "max": 1.9,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.9,
+   "max": 2.05,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 600.0,
+   "max": 850.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350.0,
+   "max": 480.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.69,
+   "typ": 0.85,
+   "max": 1.05,
+   "cond": "VIN 3.6 V, open loop",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 0.55,
+   "typ": 0.84,
+   "max": 1.22,
+   "cond": "VIN 3.6 V, open loop",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 135.0,
+   "cond": "PWM mode, no load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "output_V": {
+   "typ": 1.0,
+   "cond": "fixed output; 2 % at 25 C in PWM mode",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "typ": 3000.0,
+   "cond": "device comparison table; the converter has no oscillator",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, nominally 2 or 3 MHz with the part number; no setting pin",
+   "src": "ds",
+   "loc": "p. 4 device comparison table",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "3000 kHz, V_IN 5 V, V_OUT 1 V: on time (V_OUT/V_IN)/f = 67 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output, set inside the part; FB is the sense input",
+   "src": "ds",
+   "loc": "p. 4 device comparison table",
+   "check": "TPS62231: 1.8 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "fixed output: the 0.7 V reference and the divider are inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "USON-6 (DRY0006A)",
+  "body_mm": [
+   1.45,
+   1,
+   0.6
+  ],
+  "pins": {
+   "1": "MODE",
+   "2": "SW",
+   "3": "VIN",
+   "4": "GND",
+   "5": "EN",
+   "6": "FB"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.275,
+    -0.5,
+    0.35,
+    0.2
+   ],
+   [
+    "2",
+    -0.3,
+    0,
+    0.3,
+    0.2
+   ],
+   [
+    "3",
+    -0.3,
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    "4",
+    0.3,
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    "5",
+    0.3,
+    0,
+    0.3,
+    0.2
+   ],
+   [
+    "6",
+    0.3,
+    -0.5,
+    0.3,
+    0.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 40 DRY0006A land pattern"
+ }
+}

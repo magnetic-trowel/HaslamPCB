@@ -1,0 +1,419 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5020MMX-2/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5020MMX-2: 13-90 V input low-side controller for an external N-channel MOSFET, for flyback, forward, boost and SEPIC converters, peak current mode, up to 1 MHz set by a resistor, synchronizable, 50 % maximum duty, no slope compensation, 1.25 V reference, 100 V start-up regulator, 1 A driver, VSSOP-10 (DGS0010A).",
+ "family": "LM5020-1 (80 % duty) and LM5020-2 (50 % duty)",
+ "variants": [
+  {
+   "mpn": "LM5020MMX-1/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5020MMX-2/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5020SDX-1/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5020SDX-2/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5020.pdf",
+   "revision": "SNVS275F - MAY 2004 - REVISED APRIL 2006",
+   "retrieved": "2026-12-24",
+   "sha256": "b8a952100c1b77342c11d73a32cb8136595cc1cd0de3db042b5895bbded1bd61"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM011",
+   "revision": "SNVM011 \"LM5020-1 and LM5020-2 PSpice models\"",
+   "retrieved": "2026-12-24",
+   "sha256": "9f97566c65c354b667876413a38c500fedb0dc76e53d78f4b98d4b2c116808e5",
+   "note": "LM5020_2.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 13.0,
+   "max": 90.0,
+   "cond": "operating ratings, VIN",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vcc_V": {
+   "min": 7.4,
+   "typ": 7.7,
+   "max": 8.0,
+   "cond": "VCC open",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vcc_current_limit_mA": {
+   "min": 15.0,
+   "typ": 22.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vcc_uvlo_falling_V": {
+   "min": 5.3,
+   "typ": 6.0,
+   "max": 6.7,
+   "cond": "the rising threshold is 100 to 300 mV below the regulated VCC",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 250.0,
+   "max": 350.0,
+   "cond": "UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "at VCC, no load on OUT",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "ea_gain_dB": {
+   "typ": 75.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "FB connected to COMP",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "shutdown threshold",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_hyst_uA": {
+   "min": 16.0,
+   "typ": 20.0,
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "cycle by cycle, at CS",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "blanking_ns": {
+   "typ": 50.0,
+   "cond": "leading edge",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_current_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "gate_peak_A": {
+   "typ": 1.0,
+   "cond": "source and sink",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "gate_high_drop_V": {
+   "typ": 0.25,
+   "max": 0.75,
+   "cond": "VCC - OUT, 50 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "gate_low_drop_V": {
+   "typ": 0.25,
+   "max": 0.75,
+   "cond": "OUT, 100 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "gate_rise_ns": {
+   "typ": 18.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "25 C hysteresis",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 50.0,
+   "cond": "LM5020-2",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "oscillator_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "oscillator, RT 31.6 kohm; 630 typ (560 to 700) at 9.76 kohm; the output switches at half of it",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 87.5,
+   "typ": 100.0,
+   "max": 112.5,
+   "cond": "the switching frequency of the output, half of oscillator_kHz",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "method": "computed"
+  },
+  "oscillator_range_kHz": {
+   "max": 1000,
+   "cond": "printed as an oscillator frequency range to 1 MHz; no lower end",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "clock_range_kHz": {
+   "max": 500.0,
+   "cond": "the switching frequency of the output, half of oscillator_range_kHz",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "computed"
+  },
+  "model_reference_V": {
+   "typ": 1.25,
+   "cond": "error amplifier",
+   "src": "model",
+   "loc": "LM5020_2.lib: Ereference POS 0 TABLE { V(vdd) } ( (0,0) (1.25,1.25) )",
+   "method": "model"
+  },
+  "model_current_sense_threshold_mV": {
+   "typ": 500.0,
+   "cond": "cycle-by-cycle limit at CS",
+   "src": "model",
+   "loc": "LM5020_2.lib: V(csramp)>0.5",
+   "method": "model"
+  },
+  "model_gate_pullup_ohm": {
+   "typ": 5.0,
+   "cond": "driver switch",
+   "src": "model",
+   "loc": "LM5020_2.lib: SWdriverH VSWITCH RON=5 ",
+   "method": "model"
+  },
+  "model_gate_pulldown_ohm": {
+   "typ": 2.6,
+   "cond": "driver switch",
+   "src": "model",
+   "loc": "LM5020_2.lib: SWdriverL VSWITCH RON=2.6",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R_top/R_bottom) with the internal amplifier; in isolated converters the error amplifier is on the secondary side and drives COMP",
+   "src": "ds",
+   "loc": "p. 2 FB and COMP pins",
+   "method": "text",
+   "check": "V_OUT 12 V with R_bottom 10 kohm: R_top = 86 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_SW(peak) = 0.5 V/R_CS",
+   "src": "ds",
+   "loc": "p. 8 current limit",
+   "check": "0.235 ohm (2 x 0.47 ohm in parallel, p. 9): 2.1 A (computed)"
+  },
+  "clock_setting": {
+   "expr": "R_T = 1/(F*316e-12) (ohm, Hz), F the output frequency, half the oscillator frequency",
+   "src": "ds",
+   "loc": "p. 8 eq. 2",
+   "check": "100 kHz: 31.6 kohm (computed); the table gives 200 kHz for the oscillator there",
+   "set_by": "resistor"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM011",
+   "kind": "spice",
+   "note": "LM5020-1 and LM5020-2 PSpice models, LM5020_2.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet; CS is blanked for 50 ns typ"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "no thermal table in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-10 (DGS0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "FB",
+   "3": "COMP",
+   "4": "VCC",
+   "5": "OUT",
+   "6": "GND",
+   "7": "UVLO",
+   "8": "CS",
+   "9": "RT/SYNC",
+   "10": "SS"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 16 DGS0010A land pattern"
+ }
+}

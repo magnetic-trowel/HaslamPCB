@@ -1,0 +1,478 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACM2012-121-2P-T002",
+ "manufacturer": "TDK",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for USB 2.0 and other data lines (ACM2012), turns 1:1, 90/120 ohm at 100 MHz, 220 mohm each winding, 0.37 A.",
+ "family": "TDK ACM2012, wire-wound chip, ferrite, for USB 2.0 and other data lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6a2c00aa9eb7ffd1a4546562ee70e739.pdf?productCode=C19972",
+   "revision": "20220113",
+   "retrieved": "2026-12-25",
+   "sha256": "a183c6d1d816b4812446102de7ea4726ffedc5ff4c21859a23544c9729021dea",
+   "note": "copy of the maker's sheet kept by LCSC under C19972"
+  }
+ ],
+ "package": {
+  "name": "0805 (2 x 1.2 mm, ACM2012)",
+  "body_mm": [
+   2.0,
+   1.2,
+   1.3
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.925,
+    -0.4,
+    0.75,
+    0.4
+   ],
+   [
+    "4",
+    0.925,
+    -0.4,
+    0.75,
+    0.4
+   ],
+   [
+    "3",
+    0.925,
+    0.4,
+    0.75,
+    0.4
+   ],
+   [
+    "2",
+    -0.925,
+    0.4,
+    0.75,
+    0.4
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawing: 2.0 +-0.2 x 1.2 +-0.2 mm, height 1.2 +-0.1 mm (body_mm holds the maximum); land pattern: 2.6 x 1.2 mm over all, 1.1 mm and 0.4 mm between the pads; pins numbered in the view from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 3 circuit diagram: 1 to 4 and 2 to 3, \"no polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 220.0,
+   "cond": "each winding (\"per 1 line\"), 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ACM2012-121-2P-T002"
+  },
+  "rated_current_A": {
+   "max": 0.37,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 table, row ACM2012-121-2P-T002"
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "min": 90.0,
+   "typ": 120.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row ACM2012-121-2P-T002"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0367,
+     1.869
+    ],
+    [
+     1.3557,
+     2.442
+    ],
+    [
+     1.4326,
+     2.581
+    ],
+    [
+     1.9132,
+     3.452
+    ],
+    [
+     2.3366,
+     4.221
+    ],
+    [
+     2.4936,
+     4.506
+    ],
+    [
+     2.9679,
+     5.369
+    ],
+    [
+     3.1738,
+     5.743
+    ],
+    [
+     3.9642,
+     7.181
+    ],
+    [
+     4.9292,
+     8.933
+    ],
+    [
+     5.6178,
+     10.18
+    ],
+    [
+     5.9299,
+     10.72
+    ],
+    [
+     7.1333,
+     12.77
+    ],
+    [
+     9.089,
+     16.0
+    ],
+    [
+     10.05,
+     17.55
+    ],
+    [
+     12.564,
+     21.53
+    ],
+    [
+     13.878,
+     23.57
+    ],
+    [
+     15.327,
+     25.78
+    ],
+    [
+     18.692,
+     30.86
+    ],
+    [
+     19.109,
+     31.48
+    ],
+    [
+     24.321,
+     39.05
+    ],
+    [
+     26.842,
+     42.65
+    ],
+    [
+     30.948,
+     48.37
+    ],
+    [
+     33.048,
+     51.24
+    ],
+    [
+     39.369,
+     59.75
+    ],
+    [
+     42.04,
+     63.29
+    ],
+    [
+     58.41,
+     83.79
+    ],
+    [
+     60.383,
+     86.06
+    ],
+    [
+     83.363,
+     110.7
+    ],
+    [
+     92.211,
+     119.3
+    ],
+    [
+     118.9,
+     143.1
+    ],
+    [
+     158.93,
+     175.2
+    ],
+    [
+     166.12,
+     180.6
+    ],
+    [
+     229.04,
+     225.0
+    ],
+    [
+     273.85,
+     253.9
+    ],
+    [
+     309.65,
+     275.9
+    ],
+    [
+     361.7,
+     306.0
+    ],
+    [
+     399.7,
+     327.1
+    ],
+    [
+     499.59,
+     379.2
+    ],
+    [
+     510.92,
+     384.9
+    ],
+    [
+     646.51,
+     449.5
+    ],
+    [
+     683.64,
+     466.2
+    ],
+    [
+     966.21,
+     584.3
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ACM2012-121-2P-T002",
+   "uncertainty": "read from the vector drawing to 0.3% of the frame height, 2.3% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     9.287,
+     1.039
+    ],
+    [
+     12.205,
+     1.333
+    ],
+    [
+     12.479,
+     1.36
+    ],
+    [
+     16.489,
+     1.751
+    ],
+    [
+     16.675,
+     1.768
+    ],
+    [
+     21.347,
+     2.211
+    ],
+    [
+     23.07,
+     2.371
+    ],
+    [
+     26.922,
+     2.725
+    ],
+    [
+     33.571,
+     3.325
+    ],
+    [
+     34.328,
+     3.393
+    ],
+    [
+     41.025,
+     3.983
+    ],
+    [
+     48.487,
+     4.629
+    ],
+    [
+     59.068,
+     5.528
+    ],
+    [
+     59.717,
+     5.582
+    ],
+    [
+     75.157,
+     6.862
+    ],
+    [
+     81.191,
+     7.353
+    ],
+    [
+     101.82,
+     8.993
+    ],
+    [
+     108.34,
+     9.499
+    ],
+    [
+     140.31,
+     11.99
+    ],
+    [
+     144.89,
+     12.35
+    ],
+    [
+     172.11,
+     14.46
+    ],
+    [
+     187.87,
+     15.69
+    ],
+    [
+     216.82,
+     17.92
+    ],
+    [
+     279.86,
+     22.76
+    ],
+    [
+     282.91,
+     22.99
+    ],
+    [
+     389.0,
+     31.22
+    ],
+    [
+     401.4,
+     32.25
+    ],
+    [
+     441.19,
+     35.58
+    ],
+    [
+     526.32,
+     43.48
+    ],
+    [
+     550.15,
+     45.88
+    ],
+    [
+     659.4,
+     57.75
+    ],
+    [
+     738.39,
+     67.91
+    ],
+    [
+     820.99,
+     80.69
+    ],
+    [
+     901.35,
+     96.59
+    ],
+    [
+     971.71,
+     116.2
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ACM2012-121-2P-T002, normal mode",
+   "uncertainty": "read from the vector drawing to 0.3% of the frame height, 2.3% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The maker does not recommend these parts for new designs (p. 1)."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives an insulation resistance at the rated voltage but no withstanding voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF0905-472Y",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound, ferrite core (SRF0905), turns 1:1, 4700 µH, 900 mohm each winding, 0.4 A, 500 V between windings.",
+ "family": "Bourns SRF0905, wire-wound, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srf0905.pdf",
+   "revision": "REV. 04/21",
+   "retrieved": "2026-12-25",
+   "sha256": "4a9d164841d5aaeca300cad53d747ca71571f71098f575213cde430c2d520daa"
+  }
+ ],
+ "package": {
+  "name": "0905 (9.2 x 6 mm, SRF0905)",
+  "body_mm": [
+   9.2,
+   6.0,
+   5.3
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.75,
+    -1.27,
+    2.0,
+    1.2
+   ],
+   [
+    "4",
+    3.75,
+    -1.27,
+    2.0,
+    1.2
+   ],
+   [
+    "3",
+    3.75,
+    1.27,
+    2.0,
+    1.2
+   ],
+   [
+    "2",
+    -3.75,
+    1.27,
+    2.0,
+    1.2
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n2 start (dot)",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 9.20 x 6.00 mm, height 5.00 +-0.30 mm (body_mm holds the maximum); land pattern: pads 2.0 x 1.2 mm, 9.5 mm over all, pitch 2.54 mm; pins numbered in the view from below"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 4, N2 between 2 and 3, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 900.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0905-472Y"
+  },
+  "rated_current_A": {
+   "max": 0.4,
+   "cond": "DC, 45 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0905-472Y"
+  },
+  "rated_V": {
+   "max": 80.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.5,
+   "cond": "Vrms, 60 Hz, 3 s, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 4700.0,
+   "cond": "each winding, 100 kHz, 5 mV, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0905-472Y"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_band_ohm": {
+   "min": 4000.0,
+   "cond": "least value from 0.3 to 3 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0905-472Y"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -50.0,
+   "max": 50.0,
+   "cond": "each winding, 100 kHz, 5 mV, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0905-472Y"
+  }
+ },
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The sheet draws it on p. 2 for all parts together, in black curves that cross each other; not digitized."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The sheet draws the common-mode impedance only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

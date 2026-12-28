@@ -1,0 +1,230 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CPDQC17VE-HF",
+ "manufacturer": "Comchip",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CPDQC17VE-HF: one-line 17 V, 23 pF (maximum), 3 A bidirectional ESD protection diode in 0402; stand-off 17 V, clamps at 38 V typical at 3 A (8/20 us pulse), 23 pF.",
+ "family": "Comchip CPDQC17VE-HF",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a2a68511b027ad40ecd28ba8130f3f14.pdf?productCode=C2444999",
+   "revision": "CPDQC17VE-HF, QW-G7114, REV:A",
+   "retrieved": "2026-12-25",
+   "sha256": "a9c9835f70d4cac4b65d39cd107e5ddd0956783b05b021f2b260cd53a016e022"
+  }
+ ],
+ "package": {
+  "name": "0402C/SOD-923F (Comchip)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.4,
+    0.6
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.4,
+    0.6
+   ]
+  ],
+  "loc": "p. 4 \"Suggested PAD Layout\": pads 0.40 x 0.60 mm, centres 0.70 mm apart, 1.10 mm over both; body middles, height maximum of p. 1",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 17.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 20.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "17 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 23.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 138.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "typ": 32.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "max": 36.0
+  },
+  "vclamp_V": {
+   "typ": 38.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "max": 46.0
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     32.0
+    ],
+    [
+     3.0,
+     38.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     13.08
+    ],
+    [
+     2.67,
+     10.81
+    ],
+    [
+     5.98,
+     9.18
+    ],
+    [
+     9.33,
+     8.11
+    ],
+    [
+     12.1,
+     7.46
+    ],
+    [
+     15.1,
+     6.91
+    ],
+    [
+     18.2,
+     6.46
+    ],
+    [
+     21.2,
+     6.09
+    ],
+    [
+     24.0,
+     5.77
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

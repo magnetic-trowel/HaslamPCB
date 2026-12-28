@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FSL336LRLX",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FSL336LRLX: offline switcher with a 650 V, 3.5 ohm MOSFET and a 1.8 A peak limit for buck, buck-boost and flyback without isolation, 50 kHz with jitter and foldback, transconductance error amplifier, supplied from the drain, peak limit by a resistor, LSOP-7 (case 707AA).",
+ "family": "FSL336LR",
+ "variants": [
+  {
+   "mpn": "FSL336LRN",
+   "note": "own record"
+  },
+  {
+   "mpn": "FSL336LRLX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fsl336lr-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "98c046ed9dadf42d9024434d696e2c402fd2a876b86c891fb212d769fa1ecc22"
+  }
+ ],
+ "package": {
+  "name": "LSOP-7 (case 707AA)",
+  "body_mm": [
+   9.55,
+   6.4,
+   3.7
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VCC",
+   "3": "ILIMIT",
+   "4": "FB",
+   "5": "COMP",
+   "6": "DRAIN",
+   "7": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body p. 13"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 45.0,
+   "typ": 50.0,
+   "max": 55.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "1.2 A/us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 350.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature; TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 650.0,
+   "cond": "drain",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vcc_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "switch_mohm": {
+   "typ": 3500.0,
+   "max": 4000.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 11.2,
+   "typ": 13.3,
+   "max": 15.4,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.2,
+   "typ": 8.0,
+   "max": 8.8,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.3,
+   "typ": 7.0,
+   "max": 7.7,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 200.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 23.0,
+   "typ": 24.5,
+   "max": 26.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 125.0,
+   "typ": 135.0,
+   "max": 150.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 380.0,
+   "typ": 480.0,
+   "max": 580.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 0.8,
+   "max": 1.3,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "typ": 6.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 120.0,
+   "max": 155.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "typ": 35.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 50 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "Folds back at light load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to the ground pin",
+   "src": "ds",
+   "loc": "p. 8 feedback control, p. 5 voltage feedback reference",
+   "method": "text",
+   "check": "computed: 50 kohm, 10 kohm: 15 V"
+  },
+  "current_limit_setting": {
+   "expr": "1.8 A : I_LIM = (46 kohm + R_X) : R_X, R_X from ILIMIT to ground",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "method": "text",
+   "check": "computed: 92 kohm: 1.2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain (drain_supply_min_V, breakdown 650 V) or from an external bias above 10 V."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "See vcc_abs_max_V and sw_abs_max_V."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern on p. 13 does not say where the narrower end pads lie across their pins."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

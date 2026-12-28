@@ -1,0 +1,386 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92640PWPR/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92640PWPR/NOPB: 7-85 V input LED-driver synchronous buck controller for two external MOSFETs, controlled on time, low-side LED sense, PWM and analog dimming to zero current, HTSSOP-14 with pad (PWP0014A).",
+ "family": "TPS92640, TPS92641",
+ "variants": [
+  {
+   "mpn": "TPS92640PWPR/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92641PWPR/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS92640PWP/NOPB",
+   "note": "tube"
+  },
+  {
+   "mpn": "TPS92640PWPT/NOPB",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92640.pdf",
+   "revision": "SNVS902A - OCTOBER 2012 - REVISED OCTOBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8e72a5f46676ab29491186957d4723533e657d339b08101e03cefb691086e952"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "RON",
+   "3": "UDIM",
+   "4": "VOUT",
+   "5": "VREF",
+   "6": "IADJ",
+   "7": "COMP",
+   "8": "GND",
+   "9": "CS",
+   "10": "LG",
+   "11": "VCC",
+   "12": "BOOT",
+   "13": "SW",
+   "14": "HG",
+   "15": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 37 PWP0014A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 85.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 235.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.1,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 90.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vcc_V": {
+   "min": 7.86,
+   "typ": 8.5,
+   "max": 9.14,
+   "cond": "VCC regulator",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 100.0,
+   "cond": "UDIM 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.04,
+   "max": 5.9,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.5,
+   "typ": 4.9,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 2.97,
+   "typ": 3.03,
+   "max": 3.09,
+   "cond": "VREF pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 500.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 230.0,
+   "cond": "CS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.85,
+   "typ": 3.05,
+   "max": 3.25,
+   "cond": "VOUT pin rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 1.5,
+   "max": 6.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 4.5,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 3.9,
+   "max": 6.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.1,
+   "max": 4.5,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "typ": 60.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iadj_clamp_V": {
+   "min": 2.46,
+   "typ": 2.54,
+   "max": 2.62,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.21,
+   "typ": 1.276,
+   "max": 1.342,
+   "cond": "UDIM rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 24 V, TA = TJ = 25 C, limits over the operating range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 24.6,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = (R_VOUT1 + R_VOUT2)/R_VOUT2/(R_ON*C_ON), R_ON from VIN to RON, C_ON from there to GND, the divider from the output to VOUT",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "method": "text",
+   "check": "computed: 120 kohm, 10 kohm, 26 kohm, 1 nF: 500 kHz, the example of p. 26",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = V_IADJ/(10*R_CS), R_CS from CS to GND",
+   "src": "ds",
+   "loc": "p. 13 eq. 3 and 4",
+   "method": "text",
+   "check": "computed: 2 V, 0.2 ohm: 1 A, the example of p. 26"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Controlled on time: the clock is set by R_ON, C_ON and the output divider."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables; the first page names operation up to 1 MHz."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The threshold at CS is a tenth of the voltage at IADJ; the 3.03 V reference is on the pin VREF (reference_output_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The table gives the off time after a current limit (270 us) and no limit."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

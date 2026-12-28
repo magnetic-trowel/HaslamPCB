@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SC7A20",
+ "manufacturer": "Silan",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SC7A20(?!H)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cb3f81cb7184f8526c664ffdd22fa485.pdf?productCode=C5126709",
+   "revision": "0.4",
+   "retrieved": "2026-12-25",
+   "sha256": "89ae1261ceff21d6e0833704ff0139b814336c64691473ab74334a9b279bb307"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2e-05,
+   "cond": "IDD, normal mode, 100 Hz: typ 20 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "IDDLP, low-power mode, 100 Hz: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "At 100 Hz 20 uA in normal and 10 uA in low-power mode, power-down 0.5 uA; all typical.",
+   "used": "normal mode as nominal, low-power mode as the low end; no busier state is printed."
+  }
+ ]
+}

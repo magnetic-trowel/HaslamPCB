@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9517A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9517A?(?![0-9])",
+ "summary": "PCA9517A: level translating I2C repeater.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9517A.pdf",
+   "revision": "Rev. 4.1 - 24 May 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "7a7be74ba0cf6f7c7238dad170ac429b6b412ad95d627ef7ceabdbe1f077a50e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC(B), supply of port B",
+   "src": "ds",
+   "loc": "p. 10, static characteristics"
+  },
+  "supply_b_V": {
+   "min": 0.9,
+   "max": 5.5,
+   "cond": "VCC(A), supply of port A",
+   "src": "ds",
+   "loc": "p. 10, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "ICCH, both channels HIGH, VCC = 5.5 V; ICCL, both LOW, is the same",
+   "src": "ds",
+   "loc": "p. 10, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICCH, both channels HIGH, VCC = 5.5 V; ICCL, both LOW, is the same",
+   "src": "ds",
+   "loc": "p. 10, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Texas Instruments and onsemi also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  }
+ ]
+}

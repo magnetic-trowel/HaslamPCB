@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM8S103F2/F3/K3",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM8S103",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d26121319a1d487197aaf00fd0d50c76.pdf",
+   "revision": "DocID15441 Rev 12",
+   "retrieved": "2026-12-25",
+   "sha256": "28b66f540088b1884df98561dce4c1546351df47ec4215f30df0dab8c8e74048"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0037,
+   "cond": "Run mode from Flash, internal 16 MHz oscillator, fCPU = 16 MHz, VDD = 5 V, all peripherals disabled: typ 3.7 mA",
+   "src": "ds",
+   "loc": "p. 56, Table 21"
+  },
+  "supply_min_A": {
+   "typ": 0.00084,
+   "cond": "Run mode from Flash, fCPU = 2 MHz (the clock after reset), VDD = 5 V, all peripherals disabled: typ 0.84 mA",
+   "src": "ds",
+   "loc": "p. 56, Table 21"
+  },
+  "supply_max_A": {
+   "max": 0.00475,
+   "cond": "Run mode from Flash, external 16 MHz clock, fCPU = 16 MHz, VDD = 5 V, all peripherals disabled: max 4.75 mA",
+   "src": "ds",
+   "loc": "p. 56, Table 21"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With a 16 MHz crystal 4.5 mA typical. The sheet prints it with the peripherals disabled only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Internal oscillator at 16 MHz as the nominal value, the 2 MHz clock after reset as the low end, the largest maximum as the high end."
+  }
+ ],
+ "notes": [
+  "An internal regulator makes the core supply; its capacitor is on the VCAP pin."
+ ]
+}

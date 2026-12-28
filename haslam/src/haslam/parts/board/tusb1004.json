@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB1004",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB1004(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1004.pdf",
+   "revision": "SLLSFL3A, April 2022, revised May 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "319f8bae14b509cf0c6b4bf7c061a279a29b015111c9e4c68baafddd52336f75"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0833,
+   "cond": "computed: 275 mW / 3.3 V, one port active, typical",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.167,
+   "cond": "computed: 550 mW / 3.3 V, both ports active, typical",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed as power: 550 mW with both ports active, 275 mW with one, U2 or U3 2.8 mW, nothing connected 1.7 mW; typical values.",
+   "used": "one port as nominal, both ports as the high end, each divided by 3.3 V."
+  }
+ ]
+}

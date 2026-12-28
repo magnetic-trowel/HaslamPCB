@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CS4272",
+ "manufacturer": "Cirrus Logic",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)CS4272",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://statics.cirrus.com/pubs/proDatasheet/CS4272_F1.pdf",
+   "revision": "DS593F1",
+   "retrieved": "2026-12-25",
+   "sha256": "327f2c90d446aece634ab2c5d6436ca00e75bfc64c27b85dbadf43564cbbbada"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.069,
+   "cond": "computed: normal operation: VA 45 mA (5 V) + VL and VD 24 mA (3.3 V)",
+   "src": "ds",
+   "loc": "p. 17, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.081,
+   "cond": "computed: normal operation: VA 53 mA max + VL and VD 28 mA max (3.3 V)",
+   "src": "ds",
+   "loc": "p. 17, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With VL and VD at 5 V: 41.5 mA typ, 49 mA max. MCLK 12.288 MHz, master mode.",
+   "used": "the sum with 3.3 V digital supplies"
+  }
+ ]
+}

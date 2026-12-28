@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD7794",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD779[45]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c21124187db96a11f9eefa362c3b7bfe.pdf",
+   "revision": "Rev. D (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "cb6598b491518bd1d3d2cb00c957823fa3291fc2c700edebaad24affaa741f36"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.25,
+   "cond": "AVDD",
+   "src": "ds",
+   "loc": "p. 7, AD7794/AD7795"
+  },
+  "supply_A": {
+   "typ": 0.00045,
+   "cond": "5 V, gain 4 to 128, internal reference",
+   "src": "ds",
+   "loc": "p. 7, AD7794/AD7795"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "gain 4 to 128, internal reference, maximum",
+   "src": "ds",
+   "loc": "p. 7, AD7794/AD7795"
+  }
+ }
+}

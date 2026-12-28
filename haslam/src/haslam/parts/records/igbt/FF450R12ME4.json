@@ -1,0 +1,333 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FF450R12ME4",
+ "manufacturer": "Infineon",
+ "class": "igbt",
+ "status": "research record",
+ "summary": "FF450R12ME4: half bridge module of two IGBT4 with diodes and a thermistor, 1200 V, 450 A, EconoDUAL 3 module.",
+ "family": "Infineon EconoDUAL 3, trench field stop IGBT4 half bridge",
+ "variants": [
+  {
+   "mpn": "FF450R12ME4",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8f9b3511ac0342b99375c74a1842dea4.pdf?productCode=C541072",
+   "revision": "revision: 3.1",
+   "retrieved": "2026-12-25",
+   "sha256": "67633d638276891b90de5f0cdd00e4243fe0956001f42feb16a8c822ed522676",
+   "note": "copy of the maker's sheet kept by LCSC under C541072"
+  }
+ ],
+ "package": {
+  "name": "EconoDUAL 3 module",
+  "body_mm": [
+   152.1,
+   62,
+   20.8
+  ],
+  "pins": {
+   "1": "G2",
+   "2": "E2 (sense)",
+   "3": "E2",
+   "4": "C1",
+   "5": "NTC",
+   "6": "NTC",
+   "7": "G1",
+   "8": "E1 (sense)",
+   "9": "C1 (sense)",
+   "10": "E1C2",
+   "11": "E1C2"
+  },
+  "src": "ds",
+  "loc": "p. 8 package outline"
+ },
+ "params": {
+  "switches_count": {
+   "typ": 2,
+   "cond": "counted in the circuit diagram",
+   "src": "ds",
+   "loc": "p. 8 circuit diagram",
+   "method": "computed"
+  },
+  "vces_max_V": {
+   "max": 1200.0,
+   "cond": "absolute maximum, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum, ±",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_th_V": {
+   "min": 5.2,
+   "typ": 5.8,
+   "max": 6.4,
+   "cond": "VCE = VGE, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ic_max_A": {
+   "max": 450.0,
+   "cond": "TC 100 C, junction at 175 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "icm_A": {
+   "max": 900.0,
+   "cond": "repetitive peak, 1 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 1.75,
+   "max": 2.1,
+   "cond": "VGE 15 V, 450 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 450.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eon_mJ": {
+   "typ": 15.0,
+   "cond": "inductive load, 600 V, 450 A, VGE 15 V, RG 1.3 ohm, 25 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eoff_mJ": {
+   "typ": 38.0,
+   "cond": "inductive load, 600 V, 450 A, VGE 15 V, RG 1.3 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "switching_at_A": {
+   "typ": 450.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "switching_at_V": {
+   "typ": 600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_test_ohm": {
+   "typ": 1.3,
+   "cond": "gate resistor of the switching test",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 3300.0,
+   "cond": "VGE -15 to 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cies_pF": {
+   "typ": 28000.0,
+   "cond": "25 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cres_pF": {
+   "typ": 1550.0,
+   "cond": "25 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "short_circuit_us": {
+   "min": 10.0,
+   "cond": "permitted for VGE up to 15 V, VCC 800 V, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_vf_V": {
+   "typ": 1.65,
+   "max": 2.1,
+   "cond": "450 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_vf_at_A": {
+   "typ": 450.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_qrr_nC": {
+   "typ": 48000.0,
+   "cond": "450 A, 600 V, 7000 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature (Tvj op) under switching conditions; the sheet allows 175 C for the current ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 0.066,
+   "cond": "junction to case, one IGBT; face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "diode_theta_jc_K_W": {
+   "max": 0.1,
+   "cond": "junction to case, one diode",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ic_25C_A": {
+   "max": 675.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_A": {
+   "max": 450.0,
+   "cond": "diode, DC, case temperature not stated",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 2250.0,
+   "cond": "TC 25 C, one switch, junction at 175 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_125C_V": {
+   "typ": 2.0,
+   "cond": "VGE 15 V, 450 A, 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_150C_V": {
+   "typ": 2.05,
+   "cond": "VGE 15 V, 450 A, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eon_125C_mJ": {
+   "typ": 26.0,
+   "cond": "inductive load, 600 V, 450 A, VGE 15 V, RG 1.3 ohm, 125 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eoff_125C_mJ": {
+   "typ": 55.5,
+   "cond": "inductive load, 600 V, 450 A, VGE 15 V, RG 1.3 ohm, 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eon_150C_mJ": {
+   "typ": 28.5,
+   "cond": "inductive load, 600 V, 450 A, VGE 15 V, RG 1.3 ohm, 150 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eoff_150C_mJ": {
+   "typ": 61.5,
+   "cond": "inductive load, 600 V, 450 A, VGE 15 V, RG 1.3 ohm, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_int_ohm": {
+   "typ": 1.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "diode_vf_150C_V": {
+   "typ": 1.65,
+   "cond": "450 A, 150 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_qrr_125C_nC": {
+   "typ": 92000.0,
+   "cond": "450 A, 600 V, 7000 A/µs, 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_qrr_150C_nC": {
+   "typ": 105000.0,
+   "cond": "450 A, 600 V, 7000 A/µs, 150 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_erec_mJ": {
+   "typ": 26.5,
+   "cond": "recovery loss in the diode, 450 A, 600 V, 7000 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_erec_125C_mJ": {
+   "typ": 48.5,
+   "cond": "recovery loss in the diode, 450 A, 600 V, 7000 A/µs, 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_erec_150C_mJ": {
+   "typ": 55.0,
+   "cond": "recovery loss in the diode, 450 A, 600 V, 7000 A/µs, 150 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Switch 1 is the upper one, between terminals 4 and 10/11; switch 2 the lower one, between 10/11 and 3.",
+  "eon_mJ is at VGE ±15 V.",
+  "The thermistor between 5 and 6: 5 kohm at 25 C, B25/50 3375 K (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "coes_pF",
+   "reason": "The sheet gives no output capacitance."
+  },
+  {
+   "key": "diode_trr_ns",
+   "reason": "The sheet gives no recovery time."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "eon_vs_ic",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "eoff_vs_ic",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "diode_vf_vs_if",
+   "reason": "The figures of the module were not read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The power terminals are screwed: a bus bar or a board with rings, no land pattern in the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

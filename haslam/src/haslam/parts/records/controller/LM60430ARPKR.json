@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM60430ARPKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM60430ARPKR: 3.8-36 V input, 3 A synchronous step-down converter, 400 kHz, output of 1 to 24 V, 1 V reference, 24 uA quiescent current, 3x2 mm QFN-13, WQFN-HR-13 (RPK0013A).",
+ "family": "LM60430/LM60440",
+ "variants": [
+  {
+   "mpn": "LM60440ARPKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM60440DRPKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM60430ARPKR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM60430DRPKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm60440.pdf",
+   "revision": "SNVSBN5A - FEBRUARY 2020 - REVISED JUNE 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "5c1e73175db53cd71b621a6bcec5af304757475238caa9aa8dd00084551de85d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 24.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 54.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 37.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 24.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 24.0,
+   "max": 34.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 76.0,
+   "max": 146.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 51.0,
+   "max": 96.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 55.0,
+   "max": 80.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.85,
+   "typ": 4.5,
+   "max": 5.05,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 2.9,
+   "typ": 3.5,
+   "max": 4.1,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 340.0,
+   "typ": 400.0,
+   "max": 460.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "front page, operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 18 eq. 3",
+   "check": "V_OUT 5 V with R2 24.9 kohm: R1 = 99.6 kohm (computed)"
+  },
+  "clock_setting": {
+   "expr": "Fixed 400 kHz",
+   "src": "ds",
+   "loc": "p. 3 device comparison table",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 688 ns without the switch and diode drops (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the corner lands are L-shaped, which the record cannot hold; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "WQFN-HR-13 (RPK0013A)",
+  "body_mm": [
+   3,
+   2,
+   1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "SW",
+   "4": "BOOT",
+   "5": "VCC",
+   "6": "AGND",
+   "7": "FB",
+   "8": "PG",
+   "9": "EN",
+   "10": "VIN",
+   "11": "PGND",
+   "12": "SW",
+   "13": "PGND"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT7456E",
+ "manufacturer": "Zhongke Microelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "AT7456E?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/05e3e037fbf1dab52895a7a9e3a9c97c.pdf",
+   "revision": "V1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "bc0500dff1b12afbb80dda24d048333eabeb80d354a412cc44eb6f606230fc51"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.15,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VAVDD, VDVDD, VPVDD",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0513,
+   "cond": "computed: IAVDD typ 2.2 mA + IDVDD typ 43.1 mA + IPVDD typ 6.0 mA, white picture, 150 ohm load",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.022,
+   "cond": "computed: sum of the printed minima 2.0 + 16 + 4.0 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0725,
+   "cond": "computed: sum of the printed maxima 2.5 + 60 + 10 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Three supply pins with a current each.",
+   "used": "the sum of the three, minimum, typical and maximum as printed."
+  }
+ ]
+}

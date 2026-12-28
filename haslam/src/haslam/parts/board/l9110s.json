@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L9110S",
+ "manufacturer": "Wuxi I-CORE",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)(?<![A-Z])L9110",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/558243cb6589e9ce0fc90d028f71b590.pdf",
+   "revision": "2025-01-C1 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "3c70eeab0862bcc8245a8160b9695bad6e19f59513a6635e4208c8d1aaa70cba"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VDD1 and VDD2",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 0.00027,
+   "cond": "computed: VDD1 170 uA + VDD2 100 uA, one input high, output open, 5 V",
+   "src": "ds",
+   "loc": "p. 6, ",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 5e-07,
+   "cond": "standby, both inputs low",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "iout_max_A": {
+   "typ": 0.4,
+   "cond": "output current, up to, at 4.5 V",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V",
+    "supply_A",
+    "iout_max_A"
+   ],
+   "says": "Many makers sell an L9110 or L9110S, some for 12 V and up to 800 mA.",
+   "used": "the Wuxi I-CORE sheet"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The motor current flows through VDD2 and is not in the supply current.",
+   "used": "output open"
+  }
+ ]
+}

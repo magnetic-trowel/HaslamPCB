@@ -1,0 +1,384 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STD60NF06T4",
+ "manufacturer": "STMicroelectronics",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "60 V N-channel MOSFET in TO-252; 14 / 16 mohm typ/max at VGS 10 V, Qg 49 nC at 10 V, VGS max 20 V, 60 A continuous.",
+ "family": "STMicroelectronics STD series STripFET II Power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1703b066677c4a7f9726fa5b79bbe2a4.pdf?productCode=C46132",
+   "revision": "Rev 2, July 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "3324e0839f03e769d4a40b54f263aa4daed5597a593ffcef2e96e435a838da80"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, STMicroelectronics)",
+  "body_mm": [
+   6.5,
+   6.1,
+   2.4
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.3,
+    4.25,
+    1.6,
+    3.0
+   ],
+   [
+    3,
+    2.3,
+    4.25,
+    1.6,
+    3.0
+   ],
+   [
+    4,
+    0,
+    -2.4,
+    6.7,
+    6.7
+   ]
+  ],
+  "loc": "p. 11 \"DPAK FOOTPRINT\": tab 6.7 x 6.7 mm, leads 1.6 x 3.0 mm, 2.3 to each side of the middle, 1.8 from the tab. Body: middles of E 6.40-6.60, D 6.00-6.20, A 2.20-2.40 mm; leads 2.28 apart. Lead 2 is cut short and has no land; origin at the pattern centre, y down. The height in body_mm, 2.4 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "temperature not stated",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_A": {
+   "max": 60.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_tc100_A": {
+   "max": 42.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 240.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 110.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.36,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "ias_A": {
+   "max": 30.0,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.35,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "is_A": {
+   "max": 60.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 2.0,
+   "max": 4.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 60 V (maximum rating), VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_175C_uA": {
+   "max": 10.0,
+   "cond": "VDS 60 V (maximum rating), VGS 0 V, TJ 175 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 14.0,
+   "max": 16.0,
+   "cond": "VGS 10 V, ID 30 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 20.0,
+   "cond": "VDS 15 V, ID 30 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1810.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 360.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 125.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 49.0,
+   "max": 66.0,
+   "cond": "VDS 48 V, ID 60 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 18.0,
+   "cond": "VDS 48 V, ID 60 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 14.0,
+   "cond": "VDS 48 V, ID 60 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 16.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 108.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 43.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 20.0,
+   "cond": "VDS 30 V, VGS 10 V, ID 30 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 100.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.3,
+   "cond": "IS 60 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 240.0,
+   "cond": "pulsed body diode current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 73.0,
+   "cond": "IF 60 A, di/dt 100 A/us, VDD 25 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 182.0,
+   "cond": "IF 60 A, di/dt 100 A/us, VDD 25 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "irrm_A": {
+   "typ": 5.0,
+   "cond": "IF 60 A, di/dt 100 A/us, VDD 25 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vgs_plateau_V": {
+   "typ": 5.62,
+   "cond": "VDS 48 V, ID 60 A; VGS at Qgs + Qgd/2 = 25 nC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Gate Charge\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -47.93,
+     0.5729
+    ],
+    [
+     -23.02,
+     0.7067
+    ],
+    [
+     -2.476,
+     0.8206
+    ],
+    [
+     16.35,
+     0.932
+    ],
+    [
+     36.07,
+     1.058
+    ],
+    [
+     59.34,
+     1.217
+    ],
+    [
+     88.78,
+     1.426
+    ],
+    [
+     176.7,
+     2.063
+    ]
+   ],
+   "cond": "VGS 10 V, ID 30 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"On-Resistance vs. Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.0% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.1421,
+     0.0
+    ],
+    [
+     17.97,
+     5.621
+    ],
+    [
+     32.08,
+     5.621
+    ],
+    [
+     57.49,
+     12.0
+    ]
+   ],
+   "cond": "VDS 48 V, ID 60 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Gate Charge\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.0% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 49.5 against 49 typ in the table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The capacitance figure on p. 7 starts at 500 pF by its labels and draws Coss near 700 pF at 25 V, where the table gives 360; it was left out."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The capacitance figure on p. 7 starts at 500 pF by its labels and draws Coss near 700 pF at 25 V, where the table gives 360; it was left out."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The sheet has no RDS(on) against VGS figure."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure draws the voltage against the current for each temperature and was not digitized."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (Rev 2, July 2006); the maker may have issued a later one."
+ ]
+}

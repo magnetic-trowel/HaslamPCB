@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NLSV1T34",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NLV?SV1T34(?![0-9])",
+ "summary": "NLSV1T34: 1-bit dual-supply level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nlsv1t34-d.pdf",
+   "revision": "May, 2024 - Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "7992485f08c6c12d876fc4a0af2a7a78bd7a58d71aafed63455e7cb29fa4eb03"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.9,
+   "max": 4.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 0.9,
+   "max": 4.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICCA + ICCB, static, IO = 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 5.0,
+   "cond": "CI/O, VCCA = VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "CPD, VCCA = VCCB = 3.3 V, 10 MHz",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ }
+}

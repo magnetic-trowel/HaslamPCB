@@ -1,0 +1,175 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD5B5.0ST1G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD5B5.0ST1G: one-line 32 pF bidirectional 5 V ESD protector in SOD-523; stand-off 5 V, clamping voltage not given, 32 pF.",
+ "family": "onsemi ESD5B, bidirectional ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd5b5.0st1-d.pdf",
+   "revision": "ESD5B5.0ST1/D, November 2026, Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "3a3a508f93c09bfa81a09fcd4c591ed1132e92ec8e069c51ded24cf564da82d1"
+  }
+ ],
+ "package": {
+  "name": "SOD-523 (onsemi CASE 502)",
+  "body_mm": [
+   1.3,
+   0.9,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.66,
+    0,
+    0.48,
+    0.4
+   ],
+   [
+    2,
+    0.66,
+    0,
+    0.48,
+    0.4
+   ]
+  ],
+  "loc": "case outline 502 \"Recommended mounting footprint\": pads 0.48 x 0.40 mm, 1.80 mm over both; body maxima",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.8,
+   "max": 7.8,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 32.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 50.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_10_1000us_W": {
+   "max": 10.0,
+   "cond": "10/1000 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "FR-5 board 1.0 x 0.75 in, 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No current rating beside the 50 W pulse power."
+  },
+  {
+   "key": "vclamp_V",
+   "reason": "No clamping voltage at a stated current, only screenshots of an 8 kV discharge."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "No clamping voltage."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "No clamping voltage at a stated current."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

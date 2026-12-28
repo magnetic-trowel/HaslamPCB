@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "APA102-2020",
+ "manufacturer": "Led-Color",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)APA102",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fe91b562081a80e9de367035680254a6.pdf",
+   "revision": "APA102-2020 Super LED (no revision printed)",
+   "retrieved": "2026-12-25",
+   "sha256": "d5ae0e04e28a481e77753f6f6d27ce4acd5d768f049b46767c0c0edd339d53cd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0735,
+   "cond": "computed: 3 colours x 24.5 mA sink current, all three on, 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0795,
+   "cond": "computed: 3 colours x 26.5 mA max, all three on, 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The product table (p. 2) gives 0.1 W, 0.5 W at most; 5 V x 73.5 mA is 0.37 W.",
+   "used": "the sink current table"
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The 5050 size of the APA102 may be set to another current.",
+   "used": "the 2020 size"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One LED package. Brightness is set by pulse width, so the mean current is between dark and full white.",
+   "used": "full white"
+  }
+ ]
+}

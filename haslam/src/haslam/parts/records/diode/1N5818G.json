@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "1N5818G: 30 V 1 A Schottky rectifier, axial DO-41; VF 0.55 V max (IF 1.0 A), IR 1000 uA max at 25 C, CJ 107 pF.",
+ "summary": "1N5818G: 30 V 1 A Schottky rectifier, axial DO-41; VF 0.55 V max (IF 1.0 A), IR 1000 uA max at 25 C, CJ 108 pF.",
  "family": "onsemi 1N5817G, 1N5818G, 1N5819G",
  "variants": [],
  "sources": [
@@ -60,7 +60,7 @@
   "tj_max_C": {
    "min": -65.0,
    "max": 125.0,
-   "cond": "with reverse voltage applied",
+   "cond": "operating and storage junction temperature with reverse voltage applied",
    "src": "ds",
    "loc": "p. 2 Maximum ratings"
   },
@@ -114,7 +114,7 @@
    "loc": "p. 2 Electrical characteristics"
   },
   "cj_pF": {
-   "typ": 107.0,
+   "typ": 108.0,
    "cond": "VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value",
    "src": "ds",
    "loc": "p. 6 Figure 10",
@@ -122,36 +122,36 @@
    "uncertainty": "+/- 3 %"
   },
   "qc_nC": {
-   "typ": 1.93,
+   "typ": 1.92,
    "cond": "junction charge, integral of the typical capacitance curve from 0 to 29.6 V, held constant below 0.4066 V",
    "src": "ds",
    "loc": "p. 6 Figure 10",
    "method": "computed"
   },
   "vf_knee_fit_V": {
-   "typ": 0.2811,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.1 mV",
+   "typ": 0.2786,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 12.8 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.1-1 A",
    "method": "fit"
   },
   "rd_fit_ohm": {
-   "typ": 0.1435,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 13.1 mV",
+   "typ": 0.1437,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 12.8 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.1-1 A",
    "method": "fit"
   },
   "vf_knee_fit_100C_V": {
-   "typ": 0.1845,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 14.5 mV",
+   "typ": 0.1847,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 15.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
    "method": "fit"
   },
   "rd_fit_100C_ohm": {
-   "typ": 0.1949,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 14.5 mV",
+   "typ": 0.1914,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 15.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
    "method": "fit"
@@ -167,28 +167,44 @@
      0.1107
     ],
     [
-     0.1288,
-     0.202
+     0.03198,
+     0.1335
     ],
     [
-     0.3618,
-     0.2597
+     0.04688,
+     0.1523
     ],
     [
-     0.4594,
-     0.2747
+     0.09032,
+     0.1845
     ],
     [
-     0.5967,
-     0.3003
+     0.1697,
+     0.2172
     ],
     [
-     1.008,
-     0.373
+     0.2636,
+     0.2415
     ],
     [
-     2.067,
-     0.5233
+     0.9565,
+     0.3651
+    ],
+    [
+     1.909,
+     0.5035
+    ],
+    [
+     2.548,
+     0.579
+    ],
+    [
+     3.236,
+     0.6426
+    ],
+    [
+     4.05,
+     0.7022
     ],
     [
      4.993,
@@ -199,7 +215,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5 Figure 7",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "1N5819G"
   },
   "vf_vs_if": {
    "x": "if_A",
@@ -210,43 +227,56 @@
      0.2325
     ],
     [
-     0.1228,
-     0.2888
+     0.03687,
+     0.2513
     ],
     [
-     0.2517,
-     0.3168
+     0.06031,
+     0.2666
     ],
     [
-     0.409,
-     0.3459
+     0.141,
+     0.2942
     ],
     [
-     0.5595,
-     0.3669
+     0.4507,
+     0.3524
     ],
     [
-     1.058,
-     0.4201
+     1.436,
+     0.466
     ],
     [
-     1.402,
-     0.4622
-    ],
-    [
-     1.894,
+     1.911,
      0.5114
+    ],
+    [
+     2.281,
+     0.5551
+    ],
+    [
+     2.795,
+     0.6027
     ],
     [
      3.664,
      0.6663
+    ],
+    [
+     3.689,
+     0.6727
+    ],
+    [
+     4.929,
+     0.7394
     ]
    ],
    "cond": "TJ 25 C, typical",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5 Figure 7",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "1N5819G"
   },
   "ir_vs_vr": {
    "x": "vr_V",
@@ -261,64 +291,12 @@
      58.22
     ],
     [
-     5.869,
-     67.97
-    ],
-    [
-     6.616,
-     71.39
-    ],
-    [
-     7.962,
-     83.34
-    ],
-    [
      8.888,
      86.57
     ],
     [
-     10.56,
-     101.1
-    ],
-    [
-     13.12,
-     120.9
-    ],
-    [
-     13.81,
-     123.9
-    ],
-    [
-     15.62,
-     141.6
-    ],
-    [
-     16.55,
-     146.7
-    ],
-    [
-     18.41,
-     165.3
-    ],
-    [
      19.28,
      171.2
-    ],
-    [
-     21.14,
-     193.0
-    ],
-    [
-     21.84,
-     197.8
-    ],
-    [
-     24.16,
-     222.9
-    ],
-    [
-     26.01,
-     251.2
     ],
     [
      29.86,
@@ -340,42 +318,6 @@
      326.9
     ],
     [
-     4.849,
-     421.0
-    ],
-    [
-     7.216,
-     534.7
-    ],
-    [
-     8.983,
-     626.0
-    ],
-    [
-     9.635,
-     648.4
-    ],
-    [
-     11.21,
-     730.8
-    ],
-    [
-     20.26,
-     1138.0
-    ],
-    [
-     22.2,
-     1238.0
-    ],
-    [
-     23.14,
-     1269.0
-    ],
-    [
-     27.36,
-     1481.0
-    ],
-    [
      30.01,
      1573.0
     ]
@@ -395,72 +337,8 @@
      1415.0
     ],
     [
-     3.871,
-     1612.0
-    ],
-    [
-     4.659,
-     1692.0
-    ],
-    [
-     6.006,
-     1928.0
-    ],
-    [
-     6.847,
-     2025.0
-    ],
-    [
-     8.372,
-     2282.0
-    ],
-    [
-     9.214,
-     2397.0
-    ],
-    [
      12.74,
      3011.0
-    ],
-    [
-     13.58,
-     3085.0
-    ],
-    [
-     15.2,
-     3348.0
-    ],
-    [
-     16.03,
-     3430.0
-    ],
-    [
-     17.8,
-     3732.0
-    ],
-    [
-     18.78,
-     3783.0
-    ],
-    [
-     21.18,
-     4206.0
-    ],
-    [
-     22.86,
-     4465.0
-    ],
-    [
-     23.88,
-     4576.0
-    ],
-    [
-     28.11,
-     5227.0
-    ],
-    [
-     28.84,
-     5227.0
     ],
     [
      30.0,
@@ -482,64 +360,12 @@
      6171.0
     ],
     [
-     3.87,
-     6880.0
-    ],
-    [
-     6.195,
-     8343.0
-    ],
-    [
-     7.025,
-     8644.0
-    ],
-    [
-     8.425,
-     9637.0
-    ],
-    [
-     9.487,
-     9982.0
-    ],
-    [
-     11.81,
-     11370.0
-    ],
-    [
-     13.25,
-     12370.0
-    ],
-    [
-     16.91,
-     14140.0
-    ],
-    [
      18.35,
      15010.0
     ],
     [
-     19.28,
-     15170.0
-    ],
-    [
-     20.72,
-     16110.0
-    ],
-    [
      25.64,
      18200.0
-    ],
-    [
-     26.57,
-     18400.0
-    ],
-    [
-     28.05,
-     19060.0
-    ],
-    [
-     28.94,
-     18850.0
     ],
     [
      30.0,
@@ -561,44 +387,40 @@
      158.1
     ],
     [
-     0.9176,
-     158.1
-    ],
-    [
      1.214,
      154.7
     ],
     [
-     1.616,
-     148.4
+     3.029,
+     120.0
     ],
     [
-     2.343,
-     132.3
+     4.766,
+     98.15
     ],
     [
-     3.26,
-     116.7
+     6.546,
+     83.64
     ],
     [
-     4.597,
-     99.87
+     7.85,
+     75.34
     ],
     [
-     6.428,
-     84.52
+     11.0,
+     61.96
     ],
     [
-     9.079,
-     69.3
+     14.44,
+     52.42
     ],
     [
-     12.95,
-     56.26
+     18.81,
+     44.0
     ],
     [
-     18.5,
-     44.53
+     22.24,
+     39.06
     ],
     [
      29.56,

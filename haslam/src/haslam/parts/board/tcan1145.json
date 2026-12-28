@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN1145",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN114[456](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1145-q1.pdf",
+   "revision": "SLLSF80B",
+   "retrieved": "2026-12-25",
+   "sha256": "e46126c1ff0b2ec1db7a60730963967d519c2e8b098c78044f21add707c86689"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0615,
+   "cond": "computed: ICC dominant into 60 ohm 60 mA + ISUP 1.5 mA (p. 6), maxima",
+   "src": "ds",
+   "loc": "p. 7, section 8.6",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "computed: ICC recessive 3 mA + ISUP 1 mA (p. 6), typical",
+   "src": "ds",
+   "loc": "p. 7, section 8.6",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0715,
+   "cond": "computed: ICC dominant into 50 ohm 70 mA + ISUP 1.5 mA (p. 6), maxima",
+   "src": "ds",
+   "loc": "p. 7, section 8.6",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, the 5 V VCC and the battery pin VSUP. VCC: recessive 3 mA typ, dominant 60 mA max into 60 ohm, 70 mA max into 50 ohm, no typical value; VSUP 1 mA typ, 1.5 mA max in normal mode. With a shorted bus up to 120 mA. Standby 60 uA from VSUP.",
+   "used": "the dominant maximum into 60 ohm as nominal, into 50 ohm as the high end, recessive as the low end; both supplies added."
+  }
+ ]
+}

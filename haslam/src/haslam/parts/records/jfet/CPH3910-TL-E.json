@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CPH3910-TL-E",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "CPH3910-TL-E: low noise N-channel RF JFET, 25 V, 40 mS, SOT-23-3 (CPH3, onsemi CASE 318BA).",
+ "family": "onsemi CPH3910, low noise N-channel RF JFET",
+ "variants": [
+  {
+   "mpn": "CPH3910-TL-E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cph3910-d.pdf",
+   "revision": "February, 2022 − Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "84f7f2bb5dd547e46680261448b56eadf36b85369e76b8ef4ae4f6944bcd1ef1"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (CPH3, onsemi CASE 318BA)",
+  "body_mm": [
+   2.9,
+   1.6,
+   0.95
+  ],
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 4 package outline, body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 25.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.6,
+   "typ": 1.2,
+   "max": 1.8,
+   "cond": "VDS 5 V, ID 100 µA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 20.0,
+   "max": 40.0,
+   "cond": "VDS 5 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 10 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.03,
+   "typ": 0.04,
+   "cond": "VDS 5 V, VGS 0, 1 kHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 6.0,
+   "cond": "VDS 5 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 2.3,
+   "cond": "VDS 5 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.4,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "id_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vgs": {
+   "x": "vgs_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.02967,
+     28.45
+    ],
+    [
+     0.2003,
+     21.97
+    ],
+    [
+     0.3599,
+     16.42
+    ],
+    [
+     0.5395,
+     10.87
+    ],
+    [
+     0.6894,
+     6.912
+    ],
+    [
+     0.7896,
+     4.634
+    ],
+    [
+     0.8995,
+     2.609
+    ],
+    [
+     0.9706,
+     1.616
+    ],
+    [
+     1.09,
+     0.5052
+    ],
+    [
+     1.14,
+     0.2529
+    ],
+    [
+     1.25,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ]
+   ],
+   "cond": "VDS 5 V, a part with IDSS 30 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.05227,
+     1.855
+    ],
+    [
+     0.1185,
+     4.458
+    ],
+    [
+     0.1488,
+     5.268
+    ],
+    [
+     0.1711,
+     6.079
+    ],
+    [
+     0.2292,
+     7.606
+    ],
+    [
+     0.3202,
+     10.41
+    ],
+    [
+     0.3783,
+     11.67
+    ],
+    [
+     0.4695,
+     13.9
+    ],
+    [
+     0.5221,
+     14.91
+    ],
+    [
+     0.6714,
+     17.42
+    ],
+    [
+     0.7211,
+     18.11
+    ],
+    [
+     0.8483,
+     19.56
+    ],
+    [
+     0.9974,
+     20.93
+    ],
+    [
+     1.1,
+     21.65
+    ],
+    [
+     1.324,
+     22.92
+    ],
+    [
+     1.697,
+     24.41
+    ],
+    [
+     2.098,
+     25.53
+    ],
+    [
+     2.797,
+     26.95
+    ],
+    [
+     3.698,
+     28.27
+    ],
+    [
+     4.422,
+     29.11
+    ],
+    [
+     5.699,
+     30.28
+    ],
+    [
+     6.802,
+     31.08
+    ],
+    [
+     8.402,
+     32.01
+    ],
+    [
+     10.0,
+     32.74
+    ]
+   ],
+   "cond": "VGS 0, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives a noise figure in dB, no voltage density."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance to ambient."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws the case without a land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

@@ -47,7 +47,9 @@ cd ../.. && pytest haslam/tests/test_parts_library.py
 python3 tools/docs/subjects.py
 ```
 
-Commit generator entry, records and index together.
+`index` prints the index page and writes `haslam/src/haslam/parts/lookup.json`, the table through which a board record is found; a test fails while it is out of date.
+
+Commit generator entry, records, index and lookup table together.
 
 ## Generators
 
@@ -60,22 +62,67 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_murata_inductor.py` | Murata inductors from SimSurfing data, netlist and reference sheet. Curves keep their peak and stay within 2 % of every served point (`figcurves.within`); a resonance needs points below 90 % of it on both sides (`figcurves.first_peak`); an AC resistance far above the DC limit that hardly rises with frequency is a gap |
 | `partgen_coilcraft.py` | Coilcraft power inductors from the table, the vector L against current and frequency figures (`figpanels.py`) and the published SPICE table; axes and lands that are not text are declared in `partgen_coilcraft_series.py` |
 | `partgen_bourns.py`, `partgen_bourns_series.py`, `partgen_chilisin.py` | Bourns SRP, SRN and SRR and Chilisin MHCC/MHCI inductors from their tables, L and temperature rise against current from the sheets' panels (`bourns_figures.py`), SRR1260 core loss from its flux figure and K-factor |
+| `partgen_inductor_table.py` | inductors of many makers from declared data-sheet tables (`inductor_sheets.py`, one entry per series: columns, units, definitions, body and lands, sentences the sheet must contain); L and temperature rise against current from a panel per part (`sheetfigs.py`) or from one panel for a series (`seriesfig.py`); rows it does not take are printed |
 | `partgen_yuden.py` | Taiyo Yuden NR / NRS / NRH / NRV inductors from the catalogue table |
 | `partgen_regulator.py` | linear regulators from data-sheet tables, vector figures and the LDO models of TI |
-| `partgen_bjt.py` | bipolar transistors of onsemi, JSCJ and Diodes Incorporated from data-sheet tables, vector figures and the maker's models |
+| `partgen_bjt.py` | bipolar transistors of onsemi and JSCJ from data-sheet tables, vector figures and the maker's models |
+| `partgen_bjt_makers.py`, `bjt_sheets.py` | bipolar transistors of many makers, each sheet declared in a compact table notation checked against the page, with its vector figures; a value under another heading than its column's fails unless the declaration explains it |
+| `equalbjts.py` | marks the curves that several of those sheets draw alike (`same_as`), run after the generator |
 | `partgen_protection.py` | ESD and surge protectors of Vishay, ST, TI, onsemi, Nexperia and ProTek from data-sheet tables and vector figures |
 | `partgen_zener.py` | Zener diodes of onsemi and Diodes Incorporated from data-sheet tables and vector figures |
 | `partgen_charger.py` | linear lithium chargers from declared data-sheet rows, each number checked against its page |
 | `partgen_driver.py` | gate drivers from declared data-sheet rows |
+| `partgen_board.py`, `partgen_board_mcu.py` | board records (supply currents) of processors, modules and programmable logic from declared data-sheet rows, each number checked against its page; `--census` lists the corpus texts that each pattern matches |
+| `partgen_bridge.py` | bridge rectifiers of ten makers from declared data-sheet rows and vector figures |
+| `partgen_igbt.py` | IGBTs with their diode and half-bridge modules from declared data-sheet rows and vector figures |
+| `partgen_jfet.py` | junction FETs of both channel types from declared data-sheet rows and vector figures |
+| `partgen_sense.py` | current-sense resistors from declared data-sheet rows |
+| `partgen_fuse.py` | fuses and resettable fuses from declared data-sheet rows and vector figures |
+| `partgen_ntc.py` | NTC thermistors for sensing, with the resistance table of the sheet, and inrush current limiters from declared data-sheet rows |
+| `partgen_module.py` | board records of complete DC-DC and AC-DC modules (`module_sheets.py`, `module_sheets_more.py`, `module_sheets_named.py`: a template of the selection table's row, the numbers come from the page and their min, typ or max heading is checked there) and of programmable logic (`fpga_sheets.py`, `cpld_sheets.py`) |
+| `partgen_logic.py` | board records of logic chips, level translators, I2C expanders and switches, Darlington arrays: rows declared in `partgen_logic_series.py`, each looked up under the column headings of its page (`coltable.py`); `--propose` drafts the rows of a new sheet |
+| `partgen_driver_makers.py` | gate drivers of Microchip, ST, Fortior, EG Micro and other makers from declared data-sheet rows |
 | `partgen_loadswitch.py` | load switches, USB power switches, eFuses, ideal diodes and power multiplexers from declared data-sheet rows |
+| `partgen_battery.py` | battery protectors for one lithium cell from declared data-sheet rows |
+| `partgen_led.py` | light-emitting diodes from one line of declared facts per chip, and their forward and derating figures |
+| `partgen_crystal.py` | quartz crystals and ceramic resonators from declared data-sheet rows; the ESR of a part is that of its frequency band |
+| `partgen_photo.py` | photodiodes and phototransistors from declared data-sheet rows, their capacitance, dark current and spectral figures |
 | `partgen_switcher.py` | switching regulators of other makers than TI from declared data-sheet rows, each number checked against its page |
+| `partgen_switcher_more.py` | more of them, with the rating of the switch pin and the net of the exposed pad in the entry |
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 | `partgen_ti_switcher.py` | TI switching converters from declared data-sheet rows and readable PSpice models |
 | `partgen_nexfet.py` | TI NexFET MOSFETs from data-sheet tables, vector figures and models |
+| `partgen_optimos.py` | Infineon OptiMOS and CoolMOS MOSFETs from data-sheet tables, vector figures and the maker's PSpice libraries |
+| `partgen_onsemi.py` | onsemi and former Fairchild MOSFETs from data-sheet tables, vector figures and the maker's models |
+| `partgen_digital.py` | onsemi transistors with built-in bias resistors from data-sheet tables and vector figures |
+| `partgen_epc.py` | EPC GaN transistors from data-sheet tables and vector figures; every record states the low gate limit and the missing body diode |
+| `partgen_wbg.py` | silicon carbide MOSFETs and cascodes of ROHM, onsemi and Wolfspeed and GaN cascodes of Renesas, from data-sheet tables and vector figures |
+| `partgen_sic_diode.py` | silicon carbide Schottky diodes of ROHM, Wolfspeed and other makers; declares the sheets, `partgen_onsemi_diode.py` reads and writes them |
+| `ruled.py` | reads tables whose cells are separated by printed rules |
+| `figread.py`, `diode_order.py` | not generators: thinning of transistor curves within the reading accuracy of the figure, and which temperature a diode curve belongs to |
+| `curvecheck.py` | not a generator: digitized curves of diodes, Zener diodes and protection parts that step onto a neighbour, turn back or have exchanged ends; `partgen_diode_series.py` refuses a record with such a curve unless its entry says under `drawn` why the figure is like that; the generators write that reason into the note of the curve ("As drawn: ..."), and a find explained there is listed with `--all` only |
+| `equaldiodes.py` | run last for diodes and Zener diodes: marks curves and tables that several parts share (`same_as`, [equal curves](../data/parts-library.md#equal-curves)) |
+| `equalfigures.py` | run last for regulators, load switches and chargers: marks the curves that several records take from one figure or table (`same_as`) |
+| `onsemi_cases.py` | package bodies and land patterns of onsemi case outlines |
 | `modelcheck.py` | compares curves run from a maker's model with the table of the sheet, at the table's own conditions; writes the outcome into the curve (`table_check`), and a difference beyond 25 % into the ambiguities (`--write`); a curve that contradicts the table, or could not be compared, is not used |
 | `modelterms.py` | finds model files with a proprietary licence notice and lists their hashes; `--records` takes their values out |
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
+| `partgen_windings.py` | coupled inductors, transformers and common-mode chokes of several makers; what is read from each sheet is declared in `partgen_windings_sheets.py` |
 | `partgen_murata.py` | Murata ceramic capacitors from SimSurfing data |
+| `partgen_murata_bead.py` | Murata chip ferrite beads from SimSurfing data, netlist and reference sheet |
+| `partgen_tdk_bead.py` | TDK MPZ and MMZ chip beads from the type sheets, curves from their vector figures |
+| `partgen_taiyo_bead.py` | Taiyo Yuden FBMJ and FBMH power beads from the catalogue section, curves from its vector figures |
+| `partgen_sunlord_bead.py` | Sunlord UPZ power beads from the specification of the series, impedance and R from its figures |
+| `partgen_samsung.py` | Samsung CL ceramic capacitors from the chart data of the product pages |
+| `partgen_kemet.py`, `ksimplot.py`, `ksimind.py` | KEMET tantalum, polymer, electrolytic and ceramic capacitors and Yageo CC ceramics from the specification sheet of each part; `ksimplot.py` reads its curve pictures, `ksimind.py` the picture "Inductance" of tantalum parts, for the `esl_nH` that impedance and ESR do not determine |
+| `equalcurves.py` | run last for ceramic capacitors: marks curves that several parts share (`same_as`, [equal curves](../data/parts-library.md#equal-curves)) |
+| `equaltables.py` | run last for aluminium capacitors: marks ESR, impedance and ripple currents that repeat one figure of a ratings table (`same_as`, `shared_as`, [equal table values](../data/parts-library.md#equal-table-values)) |
+| `partgen_avx.py` | KYOCERA AVX ceramic capacitors from the product records and chart data of SpiCat |
+| `partgen_mlcc_catalogue.py` | TDK, Taiyo Yuden, Walsin and Fenghua ceramic capacitors from the tables of a catalogue; no curves |
+| `partgen_elcap.py` | Bulk capacitors from the ratings table of a series sheet: Panasonic FK, FT, FN, FR, ZA, ZC, ZK, ZS, SVPF, SVPK, GX, JX; Nichicon UCD, UUD, UWT, PCX, GYA; Rubycon ZLH; KYOCERA AVX TAJ |
+| `partgen_bulkcap.py`, `bulkcap_series.py` | Bulk capacitors of many makers from the ratings table of a series sheet (rows, or a matrix of voltage and capacitance or size); `bulkcap_series.py` holds one entry per series, `--rows` prints the table as read |
+| `partgen_tantalum.py` | Tantalum, polymer tantalum and niobium oxide chips from the ratings table of a series sheet: KYOCERA AVX TPS, TPM, TRJ, TAC, TPC, TLC, TLJ, THJ, TCJ, TCM, TCQ, NOJ, NOS, NOM, F38, F91, F92, F93, F95, F97, F98; Panasonic POSCAP TPE, TPF, TPB, TPC, TPS, TPSF, TQC, TQS, TQT, TCE, TCF, TDC; Vishay TR3, 293D, T58; `--spread N` picks N parts far apart in capacitance, voltage, case and ESR |
+| `partgen_film.py` | Film capacitors from the ratings table of a series sheet: KEMET C4AQ-M, C4AU, R76, R76H; Cornell Dubilier 940C, 942C, 943C, 944U, 945U, 947C, BLC, UNL; TDK B32774 to B32778, B32674 to B32678, B32671L, B32672L, B32620, B32621; Vishay MKP1848C; WIMA MKP 10, MKP 4, MKS 4, FKP 1, Snubber FKP, Snubber MKP, SMD-PET, SMD-PPS; Panasonic ECHU(X); `--spread N` as above |
 | `partgen_ihlp.py` | Vishay IHLP inductors |
 | `capesl.py`, `ratings.py` | not generators: `capesl.put` writes `esl_nH` of a capacitor from its curves, `ratings.define` the drop and rise criteria of an inductor's current ratings |
 
@@ -97,4 +144,10 @@ In `tools/parts`; each reads cached downloads only.
 | land pattern mirrored or written y up | pin numbers run counterclockwise in the top view (y down); where they do not, look at the top view of the pin-out and at the board layout and follow the drawing |
 | maximum stored as `typ`, or any value under the wrong limit | the simulation is pessimistic without saying so; `check_columns.py` finds most of them |
 | two parts of one family with different data (clock, pin order, package) sharing a record | one record per orderable part; `variants` only for codes with the same facts |
+| too few points kept on a steep curve | wrong between the points: a reader that is linear in the axis and one that is linear in the logarithm must both stay within the reading accuracy of the digitised curve (`figcurves.dense`, `figread.fewer`) |
+| labels of two diode curves swapped | at low current the forward voltage falls with temperature; `figread.misplaced` refuses the record |
+| micro or ohm sign lost from the text layer | impossible conditions (threshold at 250 A, "A/ s", a gate resistance in W); `library.check` refuses them |
+| a recovery charge that by the sheet's words includes the output charge (SiC, GaN) | counted twice in a loss sum; record `qrr_includes_qoss_ratio` (1), which `switches.recovery_charge` takes off |
+| a recovery charge printed at a second current slope or junction temperature | the first row stays `qrr_nC`; each further one gets its own key, `qrr_4000A_us_nC` or `qrr_175C_nC`, with slope and temperature in its condition, which `switches.recovery_charge` reads |
+| the battery or raw input of a driver with its own regulator under `supply_V` | that key feeds the output stage: the raw input is `regulator_input_V` |
 | dual parts: rating of the package taken for one transistor | say `per transistor` or `package` in `cond` |

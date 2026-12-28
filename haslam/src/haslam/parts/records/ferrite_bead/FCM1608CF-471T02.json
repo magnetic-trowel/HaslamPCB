@@ -1,0 +1,424 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FCM1608CF-471T02",
+ "manufacturer": "Tai-Tech",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Tai-Tech FCM multilayer chip ferrite bead, 470 ohm at 100 MHz, 0.2 A, 850 mohm maximum, 0603 (1608 metric)",
+ "family": "Tai-Tech FCM multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20171212/C141723_15130634481511177541.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "d0fe4e2a292cfc3411f5030c1579b73a89c64a6f4f95f48b2f54a9bb1e63c5e0",
+   "revision": "Tai-Tech \"Ferrite Chip Bead (Lead Free)\", FCM1608-Series, 4 pages, no revision printed (file of 2017-02)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 chapter 2 Dimensions; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 352.5,
+   "typ": 470.0,
+   "max": 587.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row FCM1608CF-471T02"
+  },
+  "dcr_mohm": {
+   "max": 850.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row FCM1608CF-471T02"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; \"based on temperature rise test\", the rise is not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row FCM1608CF-471T02"
+  },
+  "srf_MHz": {
+   "typ": 222.0,
+   "cond": "frequency of the largest |Z|, 957 ohm",
+   "src": "sheet",
+   "loc": "p. 4 figure FCM1608CF-471T02, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     19.58,
+     70.6
+    ],
+    [
+     31.57,
+     116.0
+    ],
+    [
+     39.44,
+     150.0
+    ],
+    [
+     48.0,
+     189.0
+    ],
+    [
+     61.89,
+     264.0
+    ],
+    [
+     78.03,
+     360.0
+    ],
+    [
+     91.85,
+     448.0
+    ],
+    [
+     106.4,
+     541.0
+    ],
+    [
+     114.8,
+     580.0
+    ],
+    [
+     125.8,
+     649.0
+    ],
+    [
+     150.8,
+     771.0
+    ],
+    [
+     185.1,
+     895.0
+    ],
+    [
+     207.5,
+     943.0
+    ],
+    [
+     222.3,
+     957.0
+    ],
+    [
+     262.2,
+     936.0
+    ],
+    [
+     299.5,
+     876.0
+    ],
+    [
+     319.6,
+     836.0
+    ],
+    [
+     368.9,
+     727.0
+    ],
+    [
+     383.0,
+     708.0
+    ],
+    [
+     440.6,
+     606.0
+    ],
+    [
+     452.8,
+     576.0
+    ],
+    [
+     488.1,
+     528.0
+    ],
+    [
+     506.8,
+     515.0
+    ],
+    [
+     537.1,
+     471.0
+    ],
+    [
+     595.1,
+     415.0
+    ],
+    [
+     641.5,
+     379.0
+    ],
+    [
+     790.1,
+     300.0
+    ],
+    [
+     875.1,
+     264.0
+    ],
+    [
+     1000.0,
+     231.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 64 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure FCM1608CF-471T02, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-16 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     78.03,
+     73.4
+    ],
+    [
+     94.39,
+     156.0
+    ],
+    [
+     114.8,
+     293.0
+    ],
+    [
+     129.8,
+     414.0
+    ],
+    [
+     142.3,
+     515.0
+    ],
+    [
+     156.6,
+     616.0
+    ],
+    [
+     160.9,
+     659.0
+    ],
+    [
+     171.7,
+     738.0
+    ],
+    [
+     185.1,
+     820.0
+    ],
+    [
+     205.3,
+     912.0
+    ],
+    [
+     217.9,
+     947.0
+    ],
+    [
+     226.7,
+     956.0
+    ],
+    [
+     252.5,
+     939.0
+    ],
+    [
+     262.2,
+     919.0
+    ],
+    [
+     270.4,
+     886.0
+    ],
+    [
+     291.5,
+     834.0
+    ],
+    [
+     307.8,
+     761.0
+    ],
+    [
+     319.6,
+     725.0
+    ],
+    [
+     331.9,
+     672.0
+    ],
+    [
+     363.3,
+     565.0
+    ],
+    [
+     383.0,
+     515.0
+    ],
+    [
+     420.0,
+     412.0
+    ],
+    [
+     470.1,
+     314.0
+    ],
+    [
+     520.9,
+     244.0
+    ],
+    [
+     617.9,
+     162.0
+    ],
+    [
+     691.2,
+     132.0
+    ],
+    [
+     908.6,
+     79.3
+    ],
+    [
+     1000.0,
+     73.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 64 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure FCM1608CF-471T02, curve R",
+   "method": "digitized",
+   "uncertainty": "+-16 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     18.2,
+     66.6
+    ],
+    [
+     31.57,
+     116.0
+    ],
+    [
+     48.05,
+     190.0
+    ],
+    [
+     68.25,
+     298.0
+    ],
+    [
+     95.4,
+     441.0
+    ],
+    [
+     110.5,
+     494.0
+    ],
+    [
+     125.8,
+     528.0
+    ],
+    [
+     150.8,
+     507.0
+    ],
+    [
+     167.6,
+     451.0
+    ],
+    [
+     178.6,
+     402.0
+    ],
+    [
+     189.2,
+     336.0
+    ],
+    [
+     199.6,
+     271.0
+    ],
+    [
+     213.6,
+     164.0
+    ],
+    [
+     219.6,
+     112.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 64 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure FCM1608CF-471T02, curve X",
+   "method": "digitized",
+   "uncertainty": "+-16 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "temperature_max_C",
+   "reason": "the sheet states no operating temperature"
+  },
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RFM98PW",
+ "manufacturer": "HopeRF",
+ "class": "module",
+ "status": "board record",
+ "match": "RFM98PW",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://robu.in/wp-content/uploads/2022/01/RFM95PW_RFM98PW-REV1.1.pdf",
+   "revision": "REV1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "1ddb812b103da81a7fba42cad54d8692aeef9832167edfa10b793c8a19da4e63"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "max": 0.015,
+   "cond": "RX working current: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristic"
+  },
+  "supply_max_A": {
+   "typ": 0.65,
+   "max": 0.7,
+   "cond": "TX working current, 433 MHz band, +30 dBm: max 700 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristic"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "LoRa module with a power amplifier: receiving 13 mA typ, 15 mA max; sending at 433 or 470 MHz and 30 dBm 650 mA typ, 700 mA max, at 169 MHz and 27 dBm 300 mA typ, 400 mA max; asleep 5 uA typ.",
+   "used": "receiving as nominal, sending at full power as the high end."
+  }
+ ]
+}

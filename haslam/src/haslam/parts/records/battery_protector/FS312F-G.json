@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FS312F-G",
+ "manufacturer": "Fortune Semiconductor",
+ "class": "battery_protector",
+ "status": "research record",
+ "summary": "FS312F-G: single-cell lithium battery protector for two external N-channel MOSFETs, overcharge 4.25 V, overdischarge 2.9 V, powers down after an overdischarge, SOT-23-6.",
+ "family": "Fortune FS312, protector of one lithium cell for external MOSFETs",
+ "variants": [
+  {
+   "mpn": "FS312F-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ic-fortune.com/upload/Download/FS312F-G-DS-12_EN.pdf",
+   "revision": "FS312F-G-DS-12_EN",
+   "retrieved": "2026-12-25",
+   "sha256": "081c1ab730381adc9b64520a8983879bcc32644b42627b55ea0feba9d7a1f68a"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "OD",
+   "2": "CS",
+   "3": "OC",
+   "4": "TD",
+   "5": "VCC",
+   "6": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 13 package outline, nominal length and width, largest height"
+ },
+ "params": {
+  "vbat_abs_max_V": {
+   "min": -0.3,
+   "max": 10.0,
+   "cond": "VCC to GND",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "overcharge_V": {
+   "min": 4.225,
+   "typ": 4.25,
+   "max": 4.275,
+   "cond": "cell voltage rising, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overcharge_release_V": {
+   "min": 4.095,
+   "typ": 4.145,
+   "max": 4.195,
+   "cond": "cell voltage falling, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overcharge_delay_ms": {
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overdischarge_V": {
+   "min": 2.82,
+   "typ": 2.9,
+   "max": 2.98,
+   "cond": "cell voltage falling, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overdischarge_release_V": {
+   "min": 2.92,
+   "typ": 3.0,
+   "max": 3.08,
+   "cond": "cell voltage rising, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overdischarge_delay_ms": {
+   "typ": 40.0,
+   "max": 100.0,
+   "cond": "VCC 3.6 V to 2.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "discharge_overcurrent_delay_ms": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "VCC 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "short_circuit_delay_us": {
+   "typ": 5.0,
+   "max": 50.0,
+   "cond": "VCC 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "VCC 3.9 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "powerdown_uA": {
+   "max": 0.1,
+   "cond": "VCC 2.0 V, power-down after an overdischarge",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_below_supply_max_V": {
+   "max": 24.0,
+   "cond": "VCC less CS; CS at most 0.3 V above VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "discharge_overcurrent_V": {
+   "min": 0.12,
+   "typ": 0.15,
+   "max": 0.18,
+   "cond": "CS to GND, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "short_circuit_V": {
+   "min": 1.0,
+   "typ": 1.35,
+   "max": 1.7,
+   "cond": "CS to GND, VCC 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "charger_detect_V": {
+   "min": -1.2,
+   "typ": -0.7,
+   "max": -0.2,
+   "cond": "CS to GND, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The sheet carries the watermark \"For Reference Only\"."
+ ],
+ "gaps": [
+  {
+   "key": "charge_overcurrent_V",
+   "reason": "The data sheet gives no protection against a charge overcurrent; charger_detect_V is the level at which it sees a charger after an overdischarge."
+  },
+  {
+   "key": "charge_overcurrent_delay_ms",
+   "reason": "The data sheet gives no protection against a charge overcurrent."
+  },
+  {
+   "key": "supply_V",
+   "reason": "The data sheet gives no operating range, only the absolute maximum vbat_abs_max_V and the thresholds."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

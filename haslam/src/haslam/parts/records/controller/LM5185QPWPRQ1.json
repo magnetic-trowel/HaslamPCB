@@ -1,0 +1,380 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5185QPWPRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5185QPWPRQ1: 4.5-100 V input primary-side regulated flyback controller for an external MOSFET, variable frequency 11 to 350 kHz with boundary conduction at heavy load, automotive, HTSSOP-14 with pad (PWP0014K).",
+ "family": "LM5185-Q1",
+ "variants": [
+  {
+   "mpn": "LM5185QPWPRQ1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5185-q1.pdf",
+   "revision": "SNVSBT4A - AUGUST 2023 - REVISED NOVEMBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "309c6693e8cdefdcb889ecd35f660f4c26a2bb2110c441c433fb2e7dc5bca50b"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014K)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "NC",
+   "3": "TC",
+   "4": "RSET",
+   "5": "AGND",
+   "6": "SS",
+   "7": "COMP",
+   "8": "PGND",
+   "9": "CS",
+   "10": "VCC",
+   "11": "GATE",
+   "12": "NC",
+   "13": "FB",
+   "14": "VIN",
+   "15": "AGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 34 PWP0014K land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "RSET pin, 10 kohm to ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 125.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 425.0,
+   "max": 575.0,
+   "cond": "active, EN/UVLO 2.5 V, RSET 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 52.8,
+   "cond": "PWP package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 105.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 49.3,
+   "cond": "PWP package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.2,
+   "cond": "PWP package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1.7,
+   "cond": "EN/UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_V": {
+   "typ": 7.0,
+   "cond": "VCC regulator",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_uvlo_V": {
+   "typ": 4.25,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_standby_V": {
+   "typ": 0.8,
+   "max": 1.1,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.45,
+   "typ": 1.5,
+   "max": 1.53,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hyst_uA": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "EN/UVLO 1.6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 600.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "typ": 11.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "typ": 350.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 30.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_current_uA": {
+   "typ": 5.0,
+   "cond": "into an external capacitor",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 6.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 95.0,
+   "typ": 100.0,
+   "max": 105.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_min_mV": {
+   "min": 18.0,
+   "typ": 20.0,
+   "max": 22.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 35.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "TJ 25 C, VIN 24 V, limits from -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: the frequency follows the load, boundary conduction at heavy load, discontinuous at the highest frequency, foldback at light load",
+   "src": "ds",
+   "loc": "p. 5 and p. 12",
+   "method": "text",
+   "check": "350 kHz: period 2.86 us",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.2 A"
+  },
+  "output_setting": {
+   "expr": "R_FB = (V_OUT + V_D)*N_PS*R_SET/1 V, R_SET 10 kohm (R_FB from SW to FB, N_PS turns ratio, V_D drop of the secondary diode)",
+   "src": "ds",
+   "loc": "p. 13 eq. 8",
+   "method": "text",
+   "check": "computed: 16.4 V, 0.2 V, N_PS 1: 166 kohm, the example of p. 19"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load between clock_min_kHz and clock_max_kHz."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

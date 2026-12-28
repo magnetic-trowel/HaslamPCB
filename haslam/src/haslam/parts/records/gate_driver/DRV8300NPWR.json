@@ -1,0 +1,458 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8300NPWR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "DRV8300NPWR: 750 mA source / 1.5 A sink three-phase half-bridge driver, 100 V, 4.6 V lockout, for external bootstrap diodes, fixed dead time, TSSOP-20 (PW0020A).",
+ "family": "Texas Instruments DRV8300, 100 V three-phase driver",
+ "variants": [
+  {
+   "mpn": "DRV8300DRGER",
+   "note": "own record"
+  },
+  {
+   "mpn": "DRV8300NRGER",
+   "note": "own record"
+  },
+  {
+   "mpn": "DRV8300DPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "DRV8300NPWR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8300.pdf",
+   "revision": "SLVSFG5D",
+   "retrieved": "2026-12-25",
+   "sha256": "bb467652a531335d23ea67644db1db26ce53f149e3f889f8158a1c3ddac3e4db"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-20 (PW0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "INHA",
+   "2": "INHB",
+   "3": "INHC",
+   "4": "INLA",
+   "5": "INLB",
+   "6": "INLC",
+   "7": "GVDD",
+   "8": "GND",
+   "9": "GLC",
+   "10": "GLB",
+   "11": "GLA",
+   "12": "SHC",
+   "13": "GHC",
+   "14": "BSTC",
+   "15": "SHB",
+   "16": "GHB",
+   "17": "BSTB",
+   "18": "SHA",
+   "19": "GHA",
+   "20": "BSTA"
+  },
+  "src": "ds",
+  "loc": "p. 28 outline, p. 29 PW0020A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 6,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 4 and 5 pin functions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 5.0,
+   "max": 20.0,
+   "cond": "GVDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.45,
+   "typ": 4.6,
+   "max": 4.7,
+   "cond": "GVDD",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.2,
+   "typ": 4.35,
+   "max": 4.4,
+   "cond": "GVDD",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.4,
+   "typ": 0.75,
+   "max": 1.2,
+   "cond": "peak, 12 V across the upper transistor",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.85,
+   "typ": 1.5,
+   "max": 2.1,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 3.0,
+   "typ": 6.0,
+   "max": 12.0,
+   "cond": "drop at 100 mA over the current, GVDD 12 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 0.0,
+   "typ": 1.5,
+   "max": 3.5,
+   "cond": "drop at 100 mA over the current, GVDD 12 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 70.0,
+   "typ": 125.0,
+   "max": 180.0,
+   "cond": "no load, supply above 8 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 70.0,
+   "typ": 125.0,
+   "max": 180.0,
+   "cond": "no load, supply above 8 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "min": 10.0,
+   "typ": 24.0,
+   "max": 50.0,
+   "cond": "1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "min": 5.0,
+   "typ": 12.0,
+   "max": 30.0,
+   "cond": "1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "min": 8.0,
+   "cond": "least supply of the switching times, greater 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 400.0,
+   "typ": 800.0,
+   "max": 1400.0,
+   "cond": "GVDD, all inputs at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 97.4,
+   "cond": "PW, JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 21.5,
+   "cond": "GVDD",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_supply_V": {
+   "min": 5.0,
+   "max": 20.0,
+   "cond": "BSTx to SHx, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 125.0,
+   "cond": "BSTx to ground; BSTx to SHx 21.5 V at most",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "hs_max_V": {
+   "min": -2.0,
+   "max": 85.0,
+   "cond": "SHx, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -22.0,
+   "max": 110.0,
+   "cond": "SHx",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 3.6,
+   "typ": 4.2,
+   "max": 4.8,
+   "cond": "BSTx to SHx",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 3.5,
+   "typ": 4.0,
+   "max": 4.5,
+   "cond": "BSTx to SHx",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "min": 30.0,
+   "typ": 85.0,
+   "max": 150.0,
+   "cond": "BSTx, high side on",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "min": 2.0,
+   "typ": 4.0,
+   "max": 7.0,
+   "cond": "BSTx and SHx at 85 V, GVDD at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "min": -30.0,
+   "typ": 4.0,
+   "max": 30.0,
+   "cond": "between the high and the low side of a phase; printed as +/-4 typ",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "min": 40.0,
+   "typ": 70.0,
+   "max": 150.0,
+   "cond": "shortest input pulse that changes the output",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on SHx, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The phase pins may swing down to -22 V for 2 us."
+ ],
+ "gaps": [
+  {
+   "key": "dead_time_ns",
+   "reason": "The table gives the dead time by the DT pin, which this package lacks; the first page says a fixed 200 ns."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

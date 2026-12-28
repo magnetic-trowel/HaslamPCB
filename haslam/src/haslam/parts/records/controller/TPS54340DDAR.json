@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54340DDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54340DDAR: 4.5-42 V input, 3.5 A step-down converter with an integrated 92 mohm high-side switch, external diode, 100 kHz to 2.5 MHz by a resistor, synchronizable, 0.8 V reference, peak current mode control, pulse skipping at light load, internal soft start, HSOIC-8 with pad (DDA0008B).",
+ "family": "TPS54340",
+ "variants": [
+  {
+   "mpn": "TPS54340DDAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54340.pdf",
+   "revision": "SLVSBK0D - OCTOBER 2012 - REVISED MARCH 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "dc42be92b4186d16fb1917143d8c7fe2de945a4551c1ea8d90d5e5142aaf16ff"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 41.1,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.0,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.8,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.4,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.9,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.4,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.6,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "typ": 4.3,
+   "max": 4.48,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.3,
+   "max": 3.5,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 146.0,
+   "max": 175.0,
+   "cond": "FB 0.9 V, 25 C, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 92.0,
+   "max": 190.0,
+   "cond": "VIN 12 V, BOOT-SW 6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 5.5,
+   "max": 6.8,
+   "cond": "all input voltages and temperatures, open loop",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "tsd_C": {
+   "typ": 176.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2500.0,
+   "cond": "by a resistor",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 2.1,
+   "cond": "500 kHz, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 135.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 7 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 101756/f_SW^1.008 kohm (f_SW in kHz) from RT/CLK to ground; f_SW = 92417/R_T^0.991",
+   "src": "ds",
+   "loc": "p. 15",
+   "set_by": "resistor",
+   "check": "600 kHz: 161 kohm (computed; the design example prints 161 kohm)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_HS/R_LS) (R_HS from V_OUT to FB, R_LS from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 3",
+   "check": "V_OUT 3.3 V with R_LS 10.2 kohm: R_HS = 31.87 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS (ms) = 1024/f_SW (kHz) from 10 to 90 %, by an internal counter; no setting pin",
+   "src": "ds",
+   "loc": "p. 15 eq. 6",
+   "check": "400 kHz: 2.56 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_UVLO1 = (V_START - V_STOP)/3.4 uA, R_UVLO2 = 1.2 V/((V_START - 1.2 V)/R_UVLO1 + 1.2 uA), R_UVLO1 from the input to EN, R_UVLO2 from EN to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 4 and 5, with the currents of p. 6",
+   "check": "on at 8 V, off at 7 V: 294.1 and 49.3 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "EN",
+   "4": "RT/CLK",
+   "5": "FB",
+   "6": "COMP",
+   "7": "GND",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 47 DDA0008B land pattern"
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25172DSGR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25172DSGR: 800 mA linear charger for one to six NiMH cells, 3-18 V input, 30 V input rating, timed charge with intermittent top-up, charge current, cell count and time by resistors, WSON-8 (DSG0008A).",
+ "family": "BQ25172",
+ "variants": [
+  {
+   "mpn": "BQ25172DSGR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25172.pdf",
+   "revision": "SLUSDY5 - JUNE 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "ea7d5588dad411ebc8cbc360f57884e348ab88811b0ceb7845002234d9af4d9b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "icharge_max_A": {
+   "max": 0.8,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "prog_gain_V": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "charge current times RISET, 10 to 800 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "rprog_kohm": {
+   "min": 0.375,
+   "max": 30.0,
+   "cond": "RISET",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.05,
+   "typ": 3.09,
+   "max": 3.15,
+   "cond": "VIN rising, start of charge; 2.95 typ falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "recharge_cell_V": {
+   "min": 1.305,
+   "typ": 1.33,
+   "max": 1.355,
+   "cond": "each cell, falling, two cells set",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vout_ovp_cell_V": {
+   "min": 1.65,
+   "typ": 1.7,
+   "max": 1.75,
+   "cond": "each cell, rising, normal temperature",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 450.0,
+   "max": 600.0,
+   "cond": "VIN 5 V, OUT 3.8 V, charge enabled, no charge current",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "standby_uA": {
+   "typ": 190.0,
+   "cond": "VIN 5 V, charge terminated",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.35,
+   "max": 0.8,
+   "cond": "OUT 4.2 V, no input, charge disabled, TJ below 105 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "rds_on_mohm": {
+   "typ": 845.0,
+   "max": 1450.0,
+   "cond": "400 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "output",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "output overcurrent"
+  },
+  "vin_ovp_V": {
+   "min": 18.1,
+   "typ": 18.4,
+   "max": 18.7,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 125.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "rising; 135 falling",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.2,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 93.4,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 41.8,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.8,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 41.7,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 17.0,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG = K_ISET/R_ISET, K_ISET = 300 A*ohm typ",
+   "src": "ds",
+   "loc": "p. 6 K_ISET",
+   "check": "R_ISET 375 ohm: 800 mA, as printed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vreg_V",
+   "reason": "NiMH charge: constant current for a set time, no regulated voltage; see vout_ovp_cell_V"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "no precharge phase in the sheet"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "no precharge phase in the sheet"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "the charge ends by the timer, not by a current"
+  },
+  {
+   "key": "recharge_drop_V",
+   "reason": "an absolute threshold for each cell, see recharge_cell_V"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (DSG0008A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "ISET",
+   "3": "TS",
+   "4": "GND",
+   "5": "STAT",
+   "6": "TMR",
+   "7": "VSET",
+   "8": "OUT",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0,
+    0,
+    0.9,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DSG0008A land pattern"
+ }
+}

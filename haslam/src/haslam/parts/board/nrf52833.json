@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF52833",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "NRF52833(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7ac3c4641fa9a399d31787de31db41f.pdf?productCode=C2895249",
+   "revision": "Product Brief Version 2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "2c12fafb49d17fced310d1dd8c15831d57534ea408fe30c96a6e961e314f56ba"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "receiving, 1 Mbps, DC/DC at 3 V: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 2, system current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "cond": "transmitting at 0 dBm, DC/DC at 3 V: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 2, radio current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.0155,
+   "cond": "transmitting at +8 dBm, DC/DC at 3 V: typ 15.50 mA",
+   "src": "ds",
+   "loc": "p. 2, radio current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "From the product brief, the full specification was not read: at 3 V with the DC/DC converter transmitting 6 mA at 0 dBm and 15.5 mA at +8 dBm, receiving 6 mA, sleeping 1.1 to 1.8 uA with the system on. The mean current of a Bluetooth device is far below, since the radio sleeps most of the time.",
+   "used": "receiving as nominal, transmission at +8 dBm as the high end."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM73",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM73C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm73.pdf",
+   "revision": "SNIS141F, October 2005, revised October 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "17403337eae090f5931b0552539874fee842749b09eed74eb120e440a4057e64"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00032,
+   "cond": "continuous conversion, SMBus inactive: typ 320 uA",
+   "src": "ds",
+   "loc": "p. 5, temperature-to-digital characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000495,
+   "cond": "continuous conversion, SMBus inactive: max 495 uA",
+   "src": "ds",
+   "loc": "p. 5, temperature-to-digital characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting continuously 320 uA typ, 495 uA max; shut down 1.9 uA (120 uA with the bus-idle timers on).",
+   "used": "converting."
+  }
+ ]
+}

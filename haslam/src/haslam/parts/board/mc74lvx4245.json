@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74LVX4245",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74LVX4245(?![0-9])",
+ "summary": "MC74LVX4245: 8-bit dual-supply level translator, 5 V to 3.3 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74lvx4245-d.pdf",
+   "revision": "November, 2026 - Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "50f1ae1d1690971f6c1d3e64b9b0ef539d79bee30cf7f633a98cea1e0279a4c3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICCA, static, VCCA = 5.5 V, VCCB = 3.6 V, 25 C; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 5.0,
+   "cond": "ICCB, static, VCCA = 5.5 V, VCCB = 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.5,
+   "cond": "CIN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 55.0,
+   "cond": "CPD, B to A, VCCA = 5.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "typ": 5.3,
+   "max": 9.0,
+   "cond": "tPLH, A to B, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ }
+}

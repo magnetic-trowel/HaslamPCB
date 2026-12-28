@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP4822",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "MCP48[012]2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7ef2db3932634fe2abf4fa4e46d01e88.pdf",
+   "revision": "DS22249A",
+   "retrieved": "2026-12-24",
+   "sha256": "ce7fdebc9a2fbe5dd49dfb502113c7f78de63babd5c2af8498be669106aed4dc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD input voltage",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000415,
+   "cond": "IDD input current, outputs unloaded, code 0x000: typ 415 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00075,
+   "cond": "IDD input current: max 750 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current of a load on the outputs is not included.",
+   "used": "as printed."
+  }
+ ]
+}

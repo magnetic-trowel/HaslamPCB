@@ -1,0 +1,441 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF3216A-161Y",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for data and power lines (SRF3216A), turns 1:1, 160 ohm at 100 MHz, 180/400 mohm each winding, 0.35 A, 250 V between windings.",
+ "family": "Bourns SRF3216A, wire-wound chip, ferrite, for data and power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRF3216A.pdf",
+   "revision": "REV. 06/24",
+   "retrieved": "2026-12-25",
+   "sha256": "e35b053e5bab7053d5433781d81f2b616fdc91f22cc99c8473ad687f6b348785"
+  }
+ ],
+ "package": {
+  "name": "1206 (3.2 x 1.6 mm, SRF3216A)",
+  "body_mm": [
+   3.2,
+   1.6,
+   2.2
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.4,
+    -0.5,
+    0.9,
+    0.6
+   ],
+   [
+    "3",
+    1.4,
+    -0.5,
+    0.9,
+    0.6
+   ],
+   [
+    "2",
+    1.4,
+    0.5,
+    0.9,
+    0.6
+   ],
+   [
+    "1",
+    -1.4,
+    0.5,
+    0.9,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.2 x 1.6 mm, height 2.0 +-0.2 mm (body_mm holds the maximum); land pattern with pin numbers: 3.7 mm over all, 1.9 mm between the columns, 1.6 mm over the rows, 0.4 mm between them"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "typ": 180.0,
+   "max": 400.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3216A-161Y"
+  },
+  "rated_current_A": {
+   "max": 0.35,
+   "cond": "20 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3216A-161Y"
+  },
+  "rated_V": {
+   "max": 100.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vdc, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 160.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3216A-161Y"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -25.0,
+   "max": 25.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF3216A-161Y"
+  },
+  "ambient_temperature_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     44.466,
+     67.75
+    ],
+    [
+     54.284,
+     84.51
+    ],
+    [
+     62.265,
+     98.37
+    ],
+    [
+     65.449,
+     104.0
+    ],
+    [
+     76.967,
+     124.4
+    ],
+    [
+     92.798,
+     153.0
+    ],
+    [
+     98.767,
+     164.0
+    ],
+    [
+     108.84,
+     176.5
+    ],
+    [
+     133.35,
+     205.3
+    ],
+    [
+     140.66,
+     213.5
+    ],
+    [
+     185.84,
+     260.8
+    ],
+    [
+     236.23,
+     307.5
+    ],
+    [
+     259.67,
+     327.4
+    ],
+    [
+     351.74,
+     396.8
+    ],
+    [
+     413.73,
+     457.6
+    ],
+    [
+     522.24,
+     522.8
+    ],
+    [
+     597.02,
+     541.5
+    ],
+    [
+     684.34,
+     538.6
+    ],
+    [
+     781.28,
+     507.3
+    ],
+    [
+     835.41,
+     473.6
+    ],
+    [
+     868.52,
+     452.8
+    ],
+    [
+     934.08,
+     408.1
+    ],
+    [
+     956.76,
+     387.1
+    ],
+    [
+     965.5,
+     368.6
+    ]
+   ],
+   "cond": "typical; the straight part below 100 MHz was not read",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF3216A-161Y",
+   "uncertainty": "read from the vector drawing to 0.8% of the frame height, 7.8% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     0.98932,
+     0.3719
+    ],
+    [
+     1.4046,
+     0.372
+    ],
+    [
+     1.8225,
+     0.3888
+    ],
+    [
+     2.5218,
+     0.4271
+    ],
+    [
+     3.7044,
+     0.5013
+    ],
+    [
+     4.6792,
+     0.5704
+    ],
+    [
+     5.7502,
+     0.6392
+    ],
+    [
+     7.5511,
+     0.7732
+    ],
+    [
+     8.0833,
+     0.8108
+    ],
+    [
+     9.7807,
+     0.9309
+    ],
+    [
+     12.331,
+     1.128
+    ],
+    [
+     14.333,
+     1.28
+    ],
+    [
+     16.66,
+     1.452
+    ],
+    [
+     17.846,
+     1.539
+    ],
+    [
+     21.952,
+     1.839
+    ],
+    [
+     23.198,
+     1.929
+    ],
+    [
+     28.535,
+     2.306
+    ],
+    [
+     32.31,
+     2.566
+    ],
+    [
+     36.559,
+     2.865
+    ],
+    [
+     45.539,
+     3.486
+    ],
+    [
+     46.806,
+     3.572
+    ],
+    [
+     56.724,
+     4.241
+    ],
+    [
+     59.109,
+     4.4
+    ],
+    [
+     70.661,
+     5.167
+    ],
+    [
+     74.658,
+     5.441
+    ],
+    [
+     99.66,
+     7.136
+    ],
+    [
+     102.44,
+     7.323
+    ],
+    [
+     133.03,
+     9.359
+    ],
+    [
+     152.65,
+     10.65
+    ],
+    [
+     182.24,
+     12.74
+    ],
+    [
+     223.58,
+     15.66
+    ],
+    [
+     232.91,
+     16.32
+    ],
+    [
+     285.74,
+     20.07
+    ],
+    [
+     289.66,
+     20.34
+    ],
+    [
+     360.64,
+     25.7
+    ],
+    [
+     383.06,
+     27.52
+    ],
+    [
+     464.62,
+     34.28
+    ],
+    [
+     628.15,
+     48.3
+    ],
+    [
+     754.29,
+     62.66
+    ],
+    [
+     768.96,
+     64.4
+    ],
+    [
+     997.32,
+     93.22
+    ]
+   ],
+   "cond": "typical; the straight part below 100 MHz was not read",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF3216A-161Y, normal mode",
+   "uncertainty": "read from the vector drawing to 0.8% of the frame height, 7.8% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption."
+ ],
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

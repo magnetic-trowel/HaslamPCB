@@ -1,0 +1,339 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5033MMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5033MMX/NOPB: 15-99 V input push-pull, half-bridge and full-bridge controller with two alternating 1.5 A gate drivers, voltage mode, 100 V start-up regulator, 2.5 V sink reference, clock by a resistor, hiccup, can run open loop as an intermediate bus converter, VSSOP-10 (DGS0010A).",
+ "family": "LM5033",
+ "variants": [
+  {
+   "mpn": "LM5033MMX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5033.pdf",
+   "revision": "SNVS181C - APRIL 2004 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0c354dacbb795badd14fc1a8ed48f99ab87f17cac4a59f1a9117dfd8e8e2f82a"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-10 (DGS0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "REF",
+   "3": "COMP",
+   "4": "VCC",
+   "5": "OUT1",
+   "6": "OUT2",
+   "7": "GND",
+   "8": "CS",
+   "9": "RT/SYNC",
+   "10": "SS"
+  },
+  "src": "ds",
+  "loc": "p. 23 DGS0010A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 15.0,
+   "max": 99.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "SS 0 V, into VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 158.0,
+   "cond": "DGS package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.2,
+   "cond": "DGS package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vcc_V": {
+   "min": 9.2,
+   "typ": 9.6,
+   "max": 10.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 150.0,
+   "max": 500.0,
+   "cond": "current of the start-up regulator, VIN 90 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 7.0,
+   "cond": "SS open, 1.8 nF at the outputs",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 2.3,
+   "typ": 2.8,
+   "max": 3.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.56,
+   "cond": "REF pin, sinking 5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 30.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "RT 26.7 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_8k2_kHz": {
+   "typ": 600.0,
+   "cond": "RT 8.2 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 85.0,
+   "typ": 135.0,
+   "max": 185.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 16.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 16.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 1.5,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 1.5,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 26.7 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1/f_OSC - 172e-9)/182e-12, from RT/SYNC to GND, OUT1 and OUT2 each switch at half of f_OSC",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "method": "text",
+   "check": "computed: 200 kHz: 26.5 kohm, the table has 26.7 kohm",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The table gives it relative to the VCC regulation voltage."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

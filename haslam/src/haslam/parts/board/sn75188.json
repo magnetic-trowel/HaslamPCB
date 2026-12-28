@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75188",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN75188(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75188.pdf",
+   "revision": "SLLS094C, September 1983, revised May 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "08299967cb4ce4076b8a6416973ab6baf94fa23d5c6d3a3beaec4fdd096fab1a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "ICC+, VCC+ = 9 V, all inputs at 1.9 V, no load: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "cond": "ICC+, VCC+ = 9 V, all inputs at 0.8 V, no load: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC+, VCC+ = 9 V, all inputs at 1.9 V, no load: max 20 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies; the values are those of the positive one, without load, at +-9 V: all outputs low 15 mA typ, 20 mA max, all high 4.5 mA. The negative supply takes 13 mA typ, 17 mA max at the same time; at +-12 V about a quarter more.",
+   "used": "the positive supply at 9 V, outputs low as nominal and maximum, outputs high as the low end."
+  }
+ ]
+}

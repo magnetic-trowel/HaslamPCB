@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO3082",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "(?i)ISO3082",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso3082.pdf",
+   "revision": "SLOS581J, May 2008, revised August 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "2ca3167f7160d4eda18e366f0bf05d4dbab761884609cb6407b8bef642ecf4a3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC2, bus side; VCC1 3.15 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "max": 0.025,
+   "cond": "computed: ICC1 10 mA (5 V) + ICC2 15 mA, no bus load, maximum",
+   "src": "ds",
+   "loc": "p. 10, 6.10 Supply Current",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0676,
+   "cond": "computed: ICC1 10 mA (5 V) + ICC2 15 mA, maxima, + driver current, VOD typ 2.3 V into 54 ohm = 42.6 mA",
+   "src": "ds",
+   "loc": "p. 10, 6.10 supply current; p. 8, differential output voltage",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "No typical value of the supply current. The current into a terminated bus comes on top.",
+   "used": "the maximum of both sides without a bus load, and as the high end the same with the driver current into a bus terminated at both ends (54 ohm)"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P82B715",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "P82B715(?![0-9])",
+ "summary": "P82B715: I2C bus extender.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/P82B715.pdf",
+   "revision": "Rev. 08 - 9 November 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "21db551e24a9493186fddf8eec04f73a725474f1d09ccff2af8ec0f128729ebe"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 12.0,
+   "cond": "VCC, operating",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "supply_A": {
+   "typ": 0.014,
+   "cond": "ICC supply current",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "supply_max_A": {
+   "typ": 0.022,
+   "cond": "ICC, both I2C inputs LOW, both buffered outputs sinking 30 mA",
+   "src": "ds",
+   "loc": "p. 13, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Texas Instruments also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  }
+ ]
+}

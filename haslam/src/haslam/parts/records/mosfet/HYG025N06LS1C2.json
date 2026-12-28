@@ -28,8 +28,8 @@
  "package": {
   "name": "PDFN8L (5x6) (HUAYI package code C2)",
   "body_mm": [
-   5.2,
    5.86,
+   5.2,
    1.1
   ],
   "pins": {
@@ -44,7 +44,7 @@
   },
   "src": "ds",
   "loc": "p.1 Pin Description (top view rows D D D D / S S S G with the Pin1 mark at the first S; bottom view mirrored); p.7 Package Information PDFN8L(5x6), drawing dimensions in mm: D1 5.2±0.2, E1 6.15±0.2, E2 5.86±0.2 (top view), A 1.1±0.1, C 0.254±0.1, L1 max 0.12; bottom view: H 0.5±0.1, b 0.4±0.1, E2 3.82±0.2 (pad), D2 4.25 +0.15/-0.30 (pad), K 1.26±0.15, L 0.58±0.1, e 1.27±0.1",
-  "note": "body_mm = D1 × E2(top view) × A nominal; E1 6.15 spans the terminal ends. The drawing uses the label E2 twice (5.86 body and 3.82 exposed pad). Pin numbers 1-8 are not printed; they follow from the Pin1 mark and the usual counter-clockwise order (S 1-3, G 4, D 5-8). The exposed pad D2 × E2 = 4.25 × 3.82 mm lies on the drain row side and is not labelled. No land pattern is given, so no lands_mm."
+  "note": "body_mm = E2(top view) × D1 × A nominal; E1 6.15 spans the terminal ends. The drawing uses the label E2 twice (5.86 body and 3.82 exposed pad). Pin numbers 1-8 are not printed; they follow from the Pin1 mark and the usual counter-clockwise order (S 1-3, G 4, D 5-8). The exposed pad D2 × E2 = 4.25 × 3.82 mm lies on the drain row side and is not labelled. No land pattern is given, so no lands_mm."
  },
  "params": {
   "vds_max_V": {
@@ -288,7 +288,7 @@
    "src": "ds",
    "loc": "p.2, EAS (printed 301.8 mJ)"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 175,
    "cond": "maximum junction temperature; TSTG -55 to 175 °C",
    "src": "ds",
@@ -1857,10 +1857,6 @@
      1.081
     ],
     [
-     5.0,
-     1.087
-    ],
-    [
      5.5,
      1.325
     ],
@@ -1895,10 +1891,6 @@
     [
      9.5,
      2.281
-    ],
-    [
-     10.0,
-     2.269
     ],
     [
      10.5,
@@ -1937,10 +1929,6 @@
      3.488
     ],
     [
-     15.0,
-     3.452
-    ],
-    [
      15.5,
      3.731
     ],
@@ -1975,10 +1963,6 @@
     [
      19.5,
      3.85
-    ],
-    [
-     20.0,
-     3.862
     ],
     [
      20.5,
@@ -2017,10 +2001,6 @@
      3.85
     ],
     [
-     25.0,
-     3.862
-    ],
-    [
      25.5,
      3.862
     ],
@@ -2055,10 +2035,6 @@
     [
      29.5,
      4.587
-    ],
-    [
-     30.0,
-     4.521
     ],
     [
      30.5,
@@ -2097,10 +2073,6 @@
      5.49
     ],
     [
-     35.0,
-     5.484
-    ],
-    [
      35.5,
      5.668
     ],
@@ -2135,10 +2107,6 @@
     [
      39.5,
      6.381
-    ],
-    [
-     40.0,
-     6.47
     ],
     [
      40.5,
@@ -2177,10 +2145,6 @@
      7.29
     ],
     [
-     45.0,
-     7.361
-    ],
-    [
      45.5,
      7.474
     ],
@@ -2215,10 +2179,6 @@
     [
      49.5,
      8.199
-    ],
-    [
-     50.0,
-     8.17
     ],
     [
      50.5,
@@ -2257,10 +2217,6 @@
      9.102
     ],
     [
-     55.0,
-     9.025
-    ],
-    [
      55.5,
      9.281
     ],
@@ -2297,7 +2253,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.5 Figure 10 Gate Charge Characteristics (0-60 nC, 0-10 V)",
-   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log)"
+   "uncertainty": "raster figure (embedded image) rendered at 400 dpi; axes fitted by least squares through the printed gridlines (residual ≤ 1.4 px); curve centre per column (runs shorter than 4 px, the dotted gridlines, ignored where noted); about ±1 % of full scale (linear) or ±2 % of value (log); the columns on the printed vertical grid lines (5, 10, 15 ... nC) are left out, the grid line pulls the reading down there"
   },
   "body_diode_vf_vs_if": {
    "x": "if_A",
@@ -2777,6 +2733,10 @@
   {
    "key": "qrr_vs_di_dt",
    "reason": "Qrr is given at 100 A/µs only."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": [

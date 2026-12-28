@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACPL-P314-500E",
+ "manufacturer": "Broadcom",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "ACPL-P314-500E: isolated single 0.6 A gate driver with a light-emitting diode as input, no lockout stated, 3.75 kV rms, SOIC-6W.",
+ "family": "Broadcom (Avago) ACPL-P314, ACPL-W314, optocoupled gate driver",
+ "variants": [
+  {
+   "mpn": "ACPL-P314-500E",
+   "note": "this record"
+  },
+  {
+   "mpn": "ACPL-W314-500E",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a81578788989543ca48e9d826dba39d4.pdf?productCode=C194137",
+   "revision": "AV02-0158EN",
+   "retrieved": "2026-12-25",
+   "sha256": "619bdcccc1e160d66817fda386dc2db4ff6467dd12d4ac86c9911e20d65eb4bd",
+   "note": "copy of the maker's sheet kept by LCSC under C194137"
+  }
+ ],
+ "package": {
+  "name": "SOIC-6W",
+  "body_mm": [
+   6.81,
+   4.58,
+   3.61
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.27,
+    -1.27,
+    2.16,
+    0.76
+   ],
+   [
+    "2",
+    -4.27,
+    0.0,
+    2.16,
+    0.76
+   ],
+   [
+    "3",
+    -4.27,
+    1.27,
+    2.16,
+    0.76
+   ],
+   [
+    "4",
+    4.27,
+    1.27,
+    2.16,
+    0.76
+   ],
+   [
+    "5",
+    4.27,
+    0.0,
+    2.16,
+    0.76
+   ],
+   [
+    "6",
+    4.27,
+    -1.27,
+    2.16,
+    0.76
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "NC",
+   "3": "CATHODE",
+   "4": "VEE",
+   "5": "VOUT",
+   "6": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 3 stretched SO-6, 7 mm clearance: land pattern overall 10.7 mm, pads 0.76 x 2.16 mm; height: body 3.307 mm and standoff 0.30 mm, both maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "pin configuration",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.4,
+   "typ": 0.5,
+   "cond": "peak, 10 V of drop, pulse 10 ms",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.4,
+   "typ": 0.5,
+   "cond": "peak, 10 V of drop, pulse 10 ms",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 18.0,
+   "max": 40.0,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 100.0,
+   "typ": 200.0,
+   "max": 700.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 100.0,
+   "typ": 300.0,
+   "max": 700.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 50.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 50.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 3.0,
+   "cond": "load of the switching times, behind 47 ohm",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 30.0,
+   "cond": "output supply of the switching times",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 3000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "limit of the thermal model for both chips; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 159.0,
+   "cond": "output IC to ambient, its own power alone, high-conductivity JEDEC board, 228 K/W on the low one; the diode adds 76 to 79 K/W",
+   "src": "ds",
+   "loc": "p. 16 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 35.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "input_current_mA": {
+   "min": 8.0,
+   "max": 12.0,
+   "cond": "forward current of the input for the on state",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "max": 7.0,
+   "cond": "forward current that turns the output on",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.2,
+   "typ": 1.5,
+   "max": 1.8,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 25.0,
+   "cond": "common-mode transient immunity, 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "clearance of the package, the lesser of clearance and creepage",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The gate resistor of the switching times is in series with the output, so the delays hold for the gate, not for the pin alone.",
+  "rout_high_ohm and rout_low_ohm are the output drop over the test current; the drop holds a threshold, so at other currents they do not scale."
+ ],
+ "gaps": [
+  {
+   "key": "input_supply_V",
+   "reason": "The input is a diode: it needs no supply."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

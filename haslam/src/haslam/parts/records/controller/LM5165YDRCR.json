@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5165YDRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5165YDRCR: 3-65 V input, 150 mA synchronous step-down converter with integrated 2 ohm and 1 ohm switches, 3.3 V fixed output, constant on-time with the frequency set by a resistor or pulse-frequency mode, 10 uA no-load current, current limit by a resistor, power good, VSON-10 (DRC0010J).",
+ "family": "LM5165",
+ "variants": [
+  {
+   "mpn": "LM5165DRCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5165XDRCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5165YDRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5165.pdf",
+   "revision": "SNVSA47D - FEBRUARY 2016 - REVISED DECEMBER 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "a1fbab544637390d749c0c5da7937b7ef7c2b0437a6b76f228731da5c3436f93"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 68.0,
+   "cond": "VIN, EN to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 59.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 22.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 10.5,
+   "max": 15.0,
+   "cond": "no load, FB at 1.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 4.6,
+   "max": 6.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 2000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.22,
+   "typ": 0.24,
+   "max": 0.264,
+   "cond": "ILIM at GND",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "uvlo_rising_V": {
+   "min": 2.6,
+   "typ": 2.75,
+   "max": 2.95,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.35,
+   "typ": 2.45,
+   "max": 2.6,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.163,
+   "typ": 1.212,
+   "max": 1.262,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 10.0,
+   "cond": "SS at 1 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 0.9,
+   "cond": "SS open",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_V": {
+   "min": 3.23,
+   "typ": 3.3,
+   "max": 3.37,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 10000*V_OUT/(1.75*R_RT) (kHz, V, kohm), R_RT from RT to GND, constant on-time in continuous conduction; RT at GND selects pulse-frequency mode",
+   "src": "ds",
+   "loc": "p. 15 eq. 2",
+   "set_by": "resistor",
+   "check": "5 V, 287 kohm: 100 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable part: V_OUT = 1.223 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB); X and Y parts are fixed at 5 V and 3.3 V",
+   "src": "ds",
+   "loc": "p. 16 eq. 5",
+   "check": "309 k and 100 k: 5.00 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "no range is printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "VIN",
+   "3": "ILIM",
+   "4": "SS",
+   "5": "RT",
+   "6": "PGOOD",
+   "7": "EN",
+   "8": "VOUT",
+   "9": "HYS",
+   "10": "GND",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 46 DRC0010J land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the soft-start time (p. 18 eq. 8); it is not stored in this record",
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 17, input UVLO); it is not stored in this record"
+ ]
+}

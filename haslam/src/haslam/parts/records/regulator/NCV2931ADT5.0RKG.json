@@ -1,0 +1,575 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV2931ADT5.0RKG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV2931ADT5.0RKG: 100 mA bipolar low-dropout regulator for vehicle supplies, 5 V fixed output, reverse polarity and overvoltage protection, TO-252 (DPAK, case 369C).",
+ "family": "LM2931",
+ "variants": [
+  {
+   "mpn": "LM2931Z-5.0RAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2931AZ-5.0RAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2931DT-5.0G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV2931ADT5.0RKG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCV2931AST-5T3G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/lm2931-d.pdf",
+   "revision": "January, 2024 - Rev. 30",
+   "retrieved": "2026-12-25",
+   "sha256": "842ea57f6ebf6a46b72026bc2e4fec8f0e0580a54d4d2379a8b33980f923aaa3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 26.0,
+   "cond": "range of the output voltage specification; the part shuts down between 26 and 40 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "continuous; 60 V for 100 ms and -50 V transient",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "range of the output voltage specification",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.2,
+   "max": 1.5,
+   "cond": "VIN 6 to 26 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /4.0/30 mV; times 1/20"
+  },
+  "load_regulation_mV_A": {
+   "typ": 147.4,
+   "max": 526.3,
+   "cond": "5 to 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /14/50 mV; times 1/.095"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ambient temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating die junction temperature, in the maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "Figure 23: smaller values are not recommended, 22 uF is the optimum",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 400.0,
+   "cond": "output capacitor impedance for stable operation",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "vout_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VIN 6 to 26 V, up to 100 mA, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 92.0,
+   "cond": "DPAK, vertical mounting",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 160.0,
+   "max": 600.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 90.0,
+   "cond": "VIN 14 V, 10 mA, 100 uF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     200.0
+    ],
+    [
+     0.1,
+     600.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LM2931AZ-5.0RAG"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     1000.0
+    ],
+    [
+     0.1,
+     30000.0
+    ]
+   ],
+   "cond": "0.01: VIN 6 to 26 V, TA -40 to 125 C; 0.1: VIN 14 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LM2931AZ-5.0RAG"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     15.0
+    ],
+    [
+     0.1,
+     160.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LM2931AZ-5.0RAG"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0002652,
+     14.26
+    ],
+    [
+     0.02007,
+     16.46
+    ],
+    [
+     0.03165,
+     18.29
+    ],
+    [
+     0.04128,
+     18.95
+    ],
+    [
+     0.04451,
+     19.33
+    ],
+    [
+     0.04769,
+     20.02
+    ],
+    [
+     0.05081,
+     21.14
+    ],
+    [
+     0.05383,
+     22.82
+    ],
+    [
+     0.05591,
+     24.89
+    ],
+    [
+     0.05781,
+     27.49
+    ],
+    [
+     0.05961,
+     30.71
+    ],
+    [
+     0.06138,
+     34.46
+    ],
+    [
+     0.06485,
+     43.09
+    ],
+    [
+     0.07138,
+     61.23
+    ],
+    [
+     0.07335,
+     67.2
+    ],
+    [
+     0.07951,
+     87.5
+    ],
+    [
+     0.09991,
+     158.6
+    ]
+   ],
+   "cond": "VIN 14 V, 25 C, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 6 Figure 1 dropout voltage versus output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range",
+   "same_as": "LM2931AZ-5.0RAG"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     400.0
+    ],
+    [
+     0.1,
+     5800.0
+    ]
+   ],
+   "cond": "0.01: VIN 6 to 26 V, TA -40 to 125 C; 0.1: VIN 14 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "LM2931AZ-5.0RAG"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0005276,
+     213.3
+    ],
+    [
+     0.001085,
+     223.7
+    ],
+    [
+     0.001448,
+     227.0
+    ],
+    [
+     0.001838,
+     233.9
+    ],
+    [
+     0.007721,
+     311.9
+    ],
+    [
+     0.009186,
+     336.7
+    ],
+    [
+     0.01064,
+     367.0
+    ],
+    [
+     0.01209,
+     404.5
+    ],
+    [
+     0.01458,
+     485.0
+    ],
+    [
+     0.02033,
+     681.9
+    ],
+    [
+     0.02294,
+     763.7
+    ],
+    [
+     0.02746,
+     894.1
+    ],
+    [
+     0.03006,
+     976.1
+    ],
+    [
+     0.032,
+     1049.0
+    ],
+    [
+     0.03583,
+     1222.0
+    ],
+    [
+     0.06218,
+     2548.0
+    ],
+    [
+     0.06767,
+     2898.0
+    ],
+    [
+     0.08296,
+     4030.0
+    ],
+    [
+     0.09164,
+     4816.0
+    ],
+    [
+     0.09955,
+     5718.0
+    ]
+   ],
+   "cond": "VIN 14 V, VOUT 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 8 bias current versus output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range",
+   "same_as": "LM2931AZ-5.0RAG"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     90.0
+    ],
+    [
+     3000.0,
+     90.0
+    ],
+    [
+     5785.0,
+     88.91
+    ],
+    [
+     10000.0,
+     88.0
+    ],
+    [
+     13590.0,
+     86.1
+    ],
+    [
+     17540.0,
+     84.51
+    ],
+    [
+     22650.0,
+     82.92
+    ],
+    [
+     28500.0,
+     81.49
+    ],
+    [
+     38730.0,
+     79.59
+    ],
+    [
+     50000.0,
+     78.0
+    ],
+    [
+     60010.0,
+     75.63
+    ],
+    [
+     72010.0,
+     73.26
+    ],
+    [
+     91840.0,
+     70.11
+    ],
+    [
+     116200.0,
+     67.1
+    ],
+    [
+     145600.0,
+     64.24
+    ],
+    [
+     180100.0,
+     61.54
+    ],
+    [
+     220000.0,
+     59.0
+    ],
+    [
+     301400.0,
+     62.16
+    ],
+    [
+     400000.0,
+     65.0
+    ],
+    [
+     647900.0,
+     66.58
+    ],
+    [
+     1000000.0,
+     68.0
+    ],
+    [
+     1421000.0,
+     66.72
+    ],
+    [
+     1933000.0,
+     65.6
+    ],
+    [
+     3000000.0,
+     64.0
+    ],
+    [
+     3910000.0,
+     62.24
+    ],
+    [
+     4974000.0,
+     60.64
+    ],
+    [
+     7138000.0,
+     58.24
+    ],
+    [
+     10000000.0,
+     56.0
+    ]
+   ],
+   "cond": "VIN 14 V, VOUT 5 V, 500 ohm load, 100 uF with 0.3 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 11 ripple rejection versus frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "LM2931AZ-5.0RAG"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.01: table 15, figure 15.34. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.01: table 400, figure 353.7. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, case 369C)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 22 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.39,
+    -2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "3",
+    -4.39,
+    2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "TAB",
+    2.79,
+    0,
+    6.2,
+    5.8
+   ]
+  ],
+  "body_mm": [
+   6.54,
+   6.1,
+   2.28
+  ]
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the table gives the bias current at 10 and 100 mA only; ground_current_vs_current starts at 0.5 mA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives no current limit"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PY32F002A",
+ "manufacturer": "Puya",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PY32F002A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/646f0fe3e3fe4f6c28abfb697254cfda.pdf",
+   "revision": "Rev 0.4, August 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "1f3ce2702f4f98d4095b5b4e5be58f73e07711d4fc2fa520ad3b3fd9d847e046"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.0009,
+   "cond": "Run mode from Flash, 24 MHz, peripheral clocks off: typ 0.9 mA",
+   "src": "ds",
+   "loc": "p. 27, Table 5-7"
+  },
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "Run mode from Flash, 24 MHz, peripheral clocks on: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 27, Table 5-7"
+  },
+  "supply_max_A": {
+   "typ": 0.0015,
+   "cond": "the typical value is that of the busiest state that the sheet prints: 24 MHz with all peripheral clocks on",
+   "src": "ds",
+   "loc": "p. 27, Table 5-7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "No maximum is printed. I/O pin load current and the analogue blocks are not included. A board that runs the core slower draws less; the clock is not known from the board text. Chinese-language sheet.",
+   "used": "peripheral clocks off as the low end, on as nominal, both at 24 MHz, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

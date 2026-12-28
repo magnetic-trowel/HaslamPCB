@@ -1,0 +1,400 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM810-LXN3/TR",
+ "manufacturer": "SG Micro",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "SGM810-LXN3/TR: Reset chip for one supply, 4.63 V, push-pull, active high, 240 ms, SOT-23-3.",
+ "family": "SGM803, SGM809, SGM810",
+ "variants": [
+  {
+   "mpn": "SGM809-LXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM809-MXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM809-JXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM809-TXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM809-SXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM809-RXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM809-ZXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM809-XXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-LXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-MXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-JXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-TXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-SXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-RXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-ZXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM803-XXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM810-SXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM810-TXN3/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM810-LXN3/TR",
+   "note": "this record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "high"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2c793109d7c84e63954b5eaed7fa406a.pdf?productCode=C99577",
+   "revision": "REV. E. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "5e64accde249a9f456e6625adb797f5516201d7c8e874bdcfed6cdcd1ca99bb8",
+   "note": "copy of the maker's sheet kept by LCSC under C99577"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.295,
+    -0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "2",
+    -1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    "3",
+    1.295,
+    0,
+    0.99,
+    0.69
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 10 recommended land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 4.4,
+   "max": 4.86,
+   "cond": "falling supply, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 4.97,
+   "cond": "the limits of the threshold from its typical 4.63 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 reset threshold",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 150.0,
+   "typ": 240.0,
+   "max": 560.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.8,
+   "cond": "0.15 mA; supply above this",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "3.2 mA, supply at the highest threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "-40 to 125 C ambient; from 1.0 V at 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "supply_A": {
+   "typ": 1.7e-05,
+   "max": 3e-05,
+   "cond": "supply below 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 5e-05,
+   "cond": "supply below 5.5 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 20.0,
+   "cond": "supply from the threshold to 100 mV below it",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "SOT-23-3",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "reset_timeout_hot_ms": {
+   "min": 100.0,
+   "max": 840.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 30.0,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "threshold_25C_V": {
+   "min": 4.537,
+   "typ": 4.63,
+   "max": 4.723,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reset_timeout_to_C": {
+   "max": 85,
+   "cond": "above it reset_timeout_hot_ms holds",
+   "src": "ds",
+   "loc": "p. 5 reset timeout period",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "glitch_vs_overdrive": {
+   "x": "overdrive_mV",
+   "y": "duration_us",
+   "points": [
+    [
+     1.001,
+     360.2
+    ],
+    [
+     1.16,
+     340.7
+    ],
+    [
+     1.403,
+     315.5
+    ],
+    [
+     1.592,
+     298.7
+    ],
+    [
+     1.812,
+     282.2
+    ],
+    [
+     2.218,
+     257.0
+    ],
+    [
+     2.652,
+     236.4
+    ],
+    [
+     2.899,
+     226.1
+    ],
+    [
+     3.463,
+     205.5
+    ],
+    [
+     3.781,
+     195.1
+    ],
+    [
+     5.618,
+     141.2
+    ],
+    [
+     6.73,
+     102.0
+    ],
+    [
+     7.175,
+     89.06
+    ],
+    [
+     7.721,
+     76.67
+    ],
+    [
+     8.424,
+     65.19
+    ],
+    [
+     9.358,
+     54.97
+    ],
+    [
+     10.01,
+     49.93
+    ],
+    [
+     10.82,
+     45.53
+    ],
+    [
+     12.65,
+     38.49
+    ],
+    [
+     15.03,
+     32.49
+    ],
+    [
+     18.05,
+     27.41
+    ],
+    [
+     26.51,
+     19.37
+    ],
+    [
+     50.04,
+     9.031
+    ],
+    [
+     61.16,
+     6.534
+    ],
+    [
+     94.07,
+     9.031
+    ],
+    [
+     500.4,
+     7.978
+    ]
+   ],
+   "cond": "typical, 25 C; longest dip that gives no reset",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 longest transient without a reset, line L/M/J",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "SGM803-JXN3/TR"
+  }
+ },
+ "gaps": [
+  {
+   "key": "hysteresis_mV",
+   "reason": "The sheet names no hysteresis."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

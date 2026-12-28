@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4067B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4067B?(?![0-9AU])",
+ "summary": "CD4067B: 16-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4067b.pdf",
+   "revision": "SCHS052D - JUNE 2003 - REVISED AUGUST 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "f4442d198734c9d85babebb69c6d3ed3c4ecfd329947305b7543a849e33ac17e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "max": 14.5,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN, control input",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 470.0,
+   "max": 1050.0,
+   "cond": "RON, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 101.8,
+   "max": 109.7,
+   "cond": "junction to ambient, by package: D 109.7, PW 101.8",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

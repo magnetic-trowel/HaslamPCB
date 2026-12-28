@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SARA-R410M",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "SARA-R410M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/c/e/e/b/d/SARA-R4_DataSheet_UBX-16024152.pdf",
+   "revision": "UBX-16024152 - R25",
+   "retrieved": "2026-12-25",
+   "sha256": "812a7470f3dfcfa2a46721f2f49e67aa09a416a28073646367a9d48c205784b7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.19,
+   "cond": "LTE Cat M1 connected mode, maximum power, average: typ 190 mA",
+   "src": "ds",
+   "loc": "p. 27, table 12, module VCC current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.0009,
+   "cond": "low power mode, eDRX cycle of 20.48 s, average: typ 0.9 mA",
+   "src": "ds",
+   "loc": "p. 27, table 12, module VCC current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.5,
+   "cond": "LTE Cat M1, maximum power, peak during transmission: 0.5 A",
+   "src": "ds",
+   "loc": "p. 27, table 12, module VCC current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Average currents at 3.8 V, typical: LTE Cat M1 data transfer 190 mA at maximum power, 100 mA at minimum, NB-IoT 140 mA, peaks of 0.5 A while it sends; registered 9 mA, with power saving on 0.6 to 0.9 mA, deep sleep 8 uA.",
+   "used": "data transfer at full power as nominal, registered in the network with power saving on as the low end, the transmit peak as the high end."
+  }
+ ]
+}

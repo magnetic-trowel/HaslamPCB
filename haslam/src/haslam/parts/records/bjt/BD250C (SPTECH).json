@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD250C (SPTECH)",
+ "manufacturer": "SPTECH",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "BD250C (SPTECH): 100 V 25 A PNP power transistor in TO-3PN; hFE 25 or more (IC 1.5 A), VCE(sat) 1.8 V max (IC 15 A, IB 1500 mA), no SPICE model.",
+ "family": "SPTECH BD250C (SPTECH)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6462ef0d13e88569569159be9bfd50f1.pdf?productCode=C480232",
+   "revision": "undated; copy of LCSC part page C480232",
+   "retrieved": "2026-12-25",
+   "sha256": "6368763020d6b10b6772224d255ec10778f4a2b53e41705682b73436be49221e"
+  }
+ ],
+ "package": {
+  "name": "TO-3P (SPTECH TO-3PN)",
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 pin list and front view, 1 to 3 from left to right; same page: outline, read from the picture (middles of B 15.50-15.70, A 19.60-20.30 and C 4.70-4.90); the height is the largest value of the outline",
+  "note": "Through-hole; pitch 5.45.",
+  "body_mm": [
+   19.95,
+   15.6,
+   4.9
+  ],
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 100.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 25.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 40.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 5.0,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcer_max_V": {
+   "max": 115.0,
+   "cond": "collector to emitter, 100 ohm base to emitter",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "pd_case_W": {
+   "max": 125.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "TA 25 C; the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 25.0,
+   "cond": "IC 1.5 A, VCE 4 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 1.5,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_15A_ratio": {
+   "min": 10.0,
+   "cond": "IC 15 A, VCE 4 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_25A_ratio": {
+   "min": 5.0,
+   "cond": "IC 25 A, VCE 4 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 1.8,
+   "cond": "IC 15 A, IB 1500 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 15.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_25A_V": {
+   "max": 4.0,
+   "cond": "IC 25 A, IB 5000 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "max": 2.0,
+   "cond": "IC 15 A, VCE 4 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 200.0,
+   "cond": "IC 5 A, IB1 = IB2 = 0.5 A, VBE(off) -5 V, RL 5 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 400.0,
+   "cond": "IC 5 A, IB1 = IB2 = 0.5 A, VBE(off) -5 V, RL 5 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ices_uA": {
+   "max": 700.0,
+   "cond": "VCE 115 V, base shorted, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "max": 1000.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives the total turn-on and turn-off times only (t_on_ns, t_off_ns)."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives the total turn-on and turn-off times only (t_on_ns, t_off_ns)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the case and power ratings only."
+  },
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

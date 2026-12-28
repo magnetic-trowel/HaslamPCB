@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1110",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS1110(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1110.pdf",
+   "revision": "SBAS276A, March 2003, revised November 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "1e15543d347dbf9e119a8dea59d5154ed0a76dcfefdac9032693808c05bce09d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD power-supply voltage",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.00024,
+   "cond": "supply current, active mode, VDD = 5 V: 240 uA typ",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.00035,
+   "cond": "supply current, active mode, VDD = 5 V: 350 uA max",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HUSB238",
+ "manufacturer": "Hynetek",
+ "class": "ic",
+ "status": "board record",
+ "match": "HUSB238(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/72674abb911931466c12eb9f8308fbe2.pdf?productCode=C7471904",
+   "revision": "Chinese edition, 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "7fbef8cb3b31e5372d69c5a0724644a1c322d0612140b39108cd3e8594854c65"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0031,
+   "cond": "ISC_OPR, VIN = 5 V, normal operation: typ 3.1 mA",
+   "src": "ds",
+   "loc": "p. 5, specifications, table 3"
+  },
+  "supply_max_A": {
+   "typ": 0.0031,
+   "cond": "ISC_OPR, VIN = 5 V, normal operation: typ 3.1 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 5, specifications, table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed: 3.1 mA typ in normal operation at 5 V; the sink current of the load does not pass through the chip supply.",
+   "used": "that value for nominal and maximum."
+  }
+ ]
+}

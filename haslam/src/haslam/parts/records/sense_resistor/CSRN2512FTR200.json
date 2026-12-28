@@ -1,0 +1,130 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSRN2512FTR200",
+ "manufacturer": "Stackpole",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "CSRN2512FTR200: current-sense resistor, thick film chip, 200 mohm, 2512.",
+ "family": "Stackpole CSR and CSRN, thick film sense resistors",
+ "variants": [
+  {
+   "mpn": "CSRN2512FTR200",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/de926b2cb3df2c9963f370fe733f388f.pdf?productCode=C2545952",
+   "revision": "03/23/2020",
+   "retrieved": "2026-12-25",
+   "sha256": "70723ec9a1bae8c5181acffd2a6e6e5e62b13754ca2d1e32f6cccbf2f2ba4e36",
+   "note": "copy of the maker's sheet kept by LCSC under C2545952"
+  }
+ ],
+ "package": {
+  "name": "2512",
+  "body_mm": [
+   6.35,
+   3.15,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -3.25,
+    0,
+    1.6,
+    3.2
+   ],
+   [
+    2,
+    3.25,
+    0,
+    1.6,
+    3.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 5 recommended solder pads, length, width and gap 1.60 3.20 4.90 mm. Body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 200,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 9 how to order",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 200.0,
+   "min": -200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esl_nH": {
+   "max": 0.2,
+   "cond": "the sheet says typical, below this",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 155.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 155.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

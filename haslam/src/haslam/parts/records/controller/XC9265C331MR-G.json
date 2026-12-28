@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9265C331MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XC9265C331MR-G: 2 to 6 V input, 3.3 V 0.2 A synchronous buck, 400/400 mohm switches, pulse-frequency control without a clock, 0.8 uA quiescent current, output discharge, SOT-25.",
+ "family": "XC9265",
+ "variants": [
+  {
+   "mpn": "XC9265C331MR-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c15bfde9f25f2d914bea2cc5fa5565f.pdf?productCode=C2469781",
+   "revision": "ETR05053-006",
+   "retrieved": "2026-12-25",
+   "sha256": "448a0f3441626133f0cbe2ae30b9101ac32be65067a68ffdc034e3d3a83b3fe5",
+   "note": "copy of the maker's sheet kept by LCSC under C2469781"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT-25)",
+  "loc": "pins from p. 4; the package drawing is on the web site of the maker",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "CE",
+   "4": "VOUT",
+   "5": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "max": 3.366,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "uvlo_rising_V": {
+   "min": 1.65,
+   "typ": 1.8,
+   "max": 1.95,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.11,
+   "typ": 0.15,
+   "max": 0.24,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 0.8,
+   "max": 2.1,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VCE 0",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "pfm_current_A": {
+   "min": 0.26,
+   "typ": 0.33,
+   "max": 0.4,
+   "cond": "peak inductor current of a pulse",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "duty_max_pct": {
+   "min": 100.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 400.0,
+   "max": 650.0,
+   "cond": "0.1 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "cond": "design value, printed in ohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "output_discharge_ohm": {
+   "min": 55.0,
+   "typ": 80.0,
+   "max": 105.0,
+   "cond": "VOUT to GND",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "inductor_uH": {
+   "typ": 10.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "pulse-frequency control: a pulse ends at the peak current of 330 mA; the frequency follows the load",
+   "src": "ds",
+   "loc": "p. 7, p. 1",
+   "check": "No clock.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V, fixed; other codes: 1.0 to 4.0 V in steps of 0.05 V",
+   "src": "ds",
+   "loc": "p. 3, p. 10",
+   "check": "The characters after XC9265C name the output voltage."
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 3).",
+  "The switch pin is also limited to 7.0 V."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and no junction limit."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Pulse-frequency control without a clock."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "No limit is printed besides the peak current of a pulse (pfm_current_A)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

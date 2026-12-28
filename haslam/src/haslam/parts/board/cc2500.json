@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2500",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2500(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2500.pdf",
+   "revision": "SWRS040C",
+   "retrieved": "2026-12-25",
+   "sha256": "27364e9593879ec0c098944c46b90e7243a44e5b34e77b6d9ec3a3610ea25ae4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0188,
+   "cond": "receive mode, 250 kBaud, input at sensitivity limit: typ 18.8 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 4"
+  },
+  "supply_min_A": {
+   "typ": 0.0015,
+   "cond": "idle state, voltage regulator and crystal oscillator running: typ 1.5 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 4"
+  },
+  "supply_max_A": {
+   "typ": 0.0215,
+   "cond": "transmit mode, +1 dBm output power: typ 21.5 mA",
+   "src": "ds",
+   "loc": "p. 8, Table 4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Values at 3.0 V by state: idle 1.5 mA, synthesizer 7.4 mA, receiving 13.3 to 19.6 mA by rate and settings, sending 15.0 mA at -6 dBm and 21.5 mA at +1 dBm.",
+   "used": "receiving at 250 kBaud as nominal, idle as the low end, sending at +1 dBm as the high end."
+  }
+ ]
+}

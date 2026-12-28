@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EFM8UB1",
+ "manufacturer": "Silicon Labs",
+ "class": "mcu",
+ "status": "board record",
+ "match": "EFM8UB1(?!-)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/98d934dcee8543a4977bb14952d2db9c.pdf",
+   "revision": "Rev. 1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "3e758157389e785159b139c25c8e774337c20105aba31b829d87cab0e7b3272a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0094,
+   "cond": "full speed from Flash, 48 MHz: typ 9.4 mA",
+   "src": "ds",
+   "loc": "p. 17, power consumption table, normal mode"
+  },
+  "supply_min_A": {
+   "typ": 0.0063,
+   "cond": "core halted, peripherals running, 48 MHz: typ 6.3 mA",
+   "src": "ds",
+   "loc": "p. 17, power consumption table, idle mode"
+  },
+  "supply_max_A": {
+   "max": 0.0101,
+   "cond": "full speed from Flash, 48 MHz: max 10.1 mA",
+   "src": "ds",
+   "loc": "p. 17, power consumption table, normal mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The USB transceiver, the converter and the comparators add their own currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode typical as the low end, normal mode typical as the nominal value, its maximum as the high end, all at 48 MHz."
+  }
+ ]
+}

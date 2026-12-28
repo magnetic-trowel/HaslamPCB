@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP3002",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "MCP3002(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d29b79a0fc0ebbcf1b2c6f74477ff6fc.pdf",
+   "revision": "DS21294E",
+   "retrieved": "2026-12-24",
+   "sha256": "f56619dae10231a038d3c8021fdbca7bf082240da940f47077ca794a049e6286"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD operating voltage",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000525,
+   "cond": "IDD operating current, VDD = 5.0 V, DOUT unloaded: typ 525 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "IDD operating current, VDD = 2.7 V: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00065,
+   "cond": "IDD operating current, VDD = 5.0 V: max 650 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Between conversions the converter draws 5 nA.",
+   "used": "converting at 2.7 V and 5 V."
+  }
+ ]
+}

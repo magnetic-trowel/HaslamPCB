@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT24C64A",
+ "manufacturer": "Fremont Micro Devices",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "FT24C64A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1ec716fdf991f9d2051524e3037fe683.pdf?productCode=C5263778",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "33ca3f890ea0488c13a4d8dbecc105c91d2dfdcf84ad7475f66580c917ca24af"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "max": 0.001,
+   "cond": "ICC1, read, 400 kHz, 5 V: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC2, write, 400 kHz, 5 V: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 0.4 mA typ, 1 mA max, writing 2 mA typ, 3 mA max, at 5 V; standby below 1 uA.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

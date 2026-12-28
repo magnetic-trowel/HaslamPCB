@@ -1,0 +1,345 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28C57HDR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28C57HDR: current-mode PWM controller for one external MOSFET, starts at 18.8 V, stops at 15.5 V, duty cycle to 50 %, thresholds for SiC MOSFETs, 30 V supply rating, 1 A gate driver, clock by a resistor and a capacitor to 1 MHz, pin compatible with the UC3842 type, SOIC-8 (D0008A).",
+ "family": "UCC28C5x",
+ "variants": [
+  {
+   "mpn": "UCC28C50DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C51DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C52DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C53DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C54DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C55DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C56HDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C56LDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C57HDR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28C57LDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C58DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28C59DR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28c56h.pdf",
+   "revision": "SLUSER8C - JUNE 2022 - REVISED MARCH 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "d9b2cab289f0aa82dbfb9e1a4e74d8ad4d3d5d9e5bcae4dc8b725a857fc37ae4"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "CS",
+   "4": "RT/CT",
+   "5": "GND",
+   "6": "OUT",
+   "7": "VDD",
+   "8": "VREF"
+  },
+  "src": "ds",
+  "loc": "p. 56 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 2000.0,
+   "cond": "FB 0 V, CS 0 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 128.9,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 71.7,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.95,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "VREF pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 2.85,
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 17.6,
+   "typ": 18.8,
+   "max": 20.0,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 15.0,
+   "typ": 15.5,
+   "max": 16.0,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 2.6,
+   "typ": 3.3,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 47.0,
+   "typ": 48.0,
+   "cond": "VDD 15 V (20 V for the UCC28C56 to UCC28C59), 10 kohm and 3.3 nF at RT/CT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 50.5,
+   "typ": 53.0,
+   "max": 55.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 7 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 38 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "equations.clock_setting",
+   "reason": "The sheet has no formula: figure 7-1 gives the clock over R_RT and C_CT (15.4 kohm and 1 nF: 110 kHz, p. 16)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names 1 MHz as the highest clock and no lower end."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

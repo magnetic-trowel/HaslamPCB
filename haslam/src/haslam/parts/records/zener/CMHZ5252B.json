@@ -1,0 +1,175 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CMHZ5252B",
+ "manufacturer": "Central Semiconductor",
+ "class": "zener",
+ "status": "research record",
+ "summary": "CMHZ5252B: 24 V, 22.8 to 25.2 V, 500 mW Zener diode, SOD-123, at most 33 ohm at 5.2 mA.",
+ "family": "Central Semiconductor CMHZ52xxB series, silicon Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "CMHZ5252B",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://central.aeminc.com/datasheets/CMHZ5225B-5267B.PDF",
+   "revision": "R10, 18-January 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "89070343a614beaa17fafadfb7020d90099a1f389570ec288f8d172327344da9",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 22.8,
+   "typ": 24.0,
+   "max": 25.2,
+   "cond": "5.2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "same_as": "1N5252B"
+  },
+  "vz_at_mA": {
+   "typ": 5.2,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "same_as": "1N5252B"
+  },
+  "zz_ohm": {
+   "max": 33.0,
+   "cond": "5.2 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "same_as": "1N5252B"
+  },
+  "zzk_ohm": {
+   "max": 600.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "same_as": "1N5252B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "same_as": "1N5252B"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 18 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "same_as": "1N5252B"
+  },
+  "ir_at_V": {
+   "typ": 18.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics",
+   "same_as": "1N5252B"
+  },
+  "tempco_mV_K": {
+   "max": 20.88,
+   "cond": "at 5.2 mA; the maximum of the table, +0.087 %/C, times the nominal voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, all types",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "lead at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "maximum operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jl_K_W": {
+   "max": 150.0,
+   "cond": "junction to lead",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (Central Semiconductor)",
+  "body_mm": [
+   2.8,
+   1.8,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.7,
+    0,
+    0.9,
+    1.2
+   ],
+   [
+    2,
+    1.7,
+    0,
+    0.9,
+    1.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 2 mechanical outline SOD-123, maxima, lead 1 cathode; p. 3 mounting pad geometry: pads 0.9 x 1.2 mm, gap 2.5, 4.3 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives the resistance from junction to lead only (theta_jl_K_W)"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet has tables only, no figures, and no typical impedance or capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the sheet names no SPICE model; the maker's model page was not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

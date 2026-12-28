@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CR105NP-1R8MC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1.8 µH ±20 % magnetically unshielded ferrite drum core power inductor (Sumida CR105), 10 × 9 × 5.8 mm (height max), DCR 13 mΩ max, rated 6 A (the lower of 10 % inductance drop and 40 °C rise); saturation and heating curves from the sheet.",
+ "family": "Sumida CR105, magnetically unshielded ferrite drum core power inductor (CR105 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CR105.pdf",
+   "revision": "Sumida CR105 type data sheet, revision date 7-Jan-14",
+   "retrieved": "2026-12-25",
+   "sha256": "7e6a4b4727200bc6ae58dea9d77a19db0fc7557c0f6b064c385d3e135eedfbf1"
+  }
+ ],
+ "package": {
+  "name": "105 (10 x 9 mm, CR105)",
+  "body_mm": [
+   10.0,
+   9.0,
+   5.8
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -3.125,
+    0,
+    3.75,
+    9.5
+   ],
+   [
+    2,
+    3.125,
+    0,
+    3.75,
+    9.5
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 10 × 9 mm nominal, height 5.8 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 3.75 × 9.5 mm pads, 10 mm overall, 2.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.8,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CR105NP-1R8MC, Inductance",
+   "cond": "7960 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CR105NP-1R8MC, Inductance, tolerance",
+   "cond": "7960 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 7960,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CR105NP-1R8MC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 13.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CR105NP-1R8MC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 6.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CR105NP-1R8MC, Rated current (note 2)",
+   "cond": "DC current at which the inductance falls to 90 % of its initial value or the temperature rise is 40 °C, whichever is lower; Ta = 20 °C (note 2)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 1.3,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  },
+  "isat_10pct_figure_A": {
+   "typ": 12.5,
+   "src": "ds",
+   "loc": "p. 3, panel CR105NP-1R8MC, red curve, left axis",
+   "method": "digitized",
+   "cond": "where the plotted curve is 10 % below its own 0 A value, 20 °C; the drop of the sheet's current rating, which gives no saturation current of its own",
+   "note": "±0.12 A reading accuracy"
+  },
+  "irms_40K_figure_A": {
+   "typ": 7.97,
+   "src": "ds",
+   "loc": "p. 3, panel CR105NP-1R8MC, blue curve, right axis",
+   "method": "digitized",
+   "cond": "where the plotted temperature rise is 40 °C; the rise of the sheet's current rating, which gives no heating current of its own",
+   "note": "±0.12 A reading accuracy"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.776
+    ],
+    [
+     5.981,
+     1.776
+    ],
+    [
+     7.986,
+     1.764
+    ],
+    [
+     9.99,
+     1.733
+    ],
+    [
+     11.52,
+     1.675
+    ],
+    [
+     12.5,
+     1.596
+    ],
+    [
+     13.04,
+     1.538
+    ],
+    [
+     13.54,
+     1.46
+    ],
+    [
+     14.01,
+     1.358
+    ],
+    [
+     14.29,
+     1.291
+    ],
+    [
+     15.1,
+     1.028
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CR105NP-1R8MC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.019 µH and ±0.12 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 15.1 A, 1.028 µH (42.1% below its own 0 A value of 1.776 µH, which is -1.3% from nominal). 10 % below at 12.5 A. 20 % below at 13.7 A. 30 % below at 14.4 A."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1.834
+    ],
+    [
+     4.995,
+     1.834
+    ],
+    [
+     5.981,
+     1.823
+    ],
+    [
+     7.492,
+     1.799
+    ],
+    [
+     7.986,
+     1.776
+    ],
+    [
+     9.234,
+     1.744
+    ],
+    [
+     9.512,
+     1.721
+    ],
+    [
+     9.728,
+     1.675
+    ],
+    [
+     9.99,
+     1.631
+    ],
+    [
+     10.27,
+     1.561
+    ],
+    [
+     10.48,
+     1.471
+    ],
+    [
+     10.76,
+     1.381
+    ],
+    [
+     10.98,
+     1.268
+    ],
+    [
+     11.52,
+     1.042
+    ],
+    [
+     11.73,
+     0.9287
+    ],
+    [
+     12.01,
+     0.8271
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CR105NP-1R8MC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.019 µH and ±0.12 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 12.01 A, 0.8271 µH (54.9% below its own 0 A value of 1.834 µH). 10 % below at 9.87 A. 20 % below at 10.5 A. 30 % below at 10.9 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9711,
+     0.293
+    ],
+    [
+     2.004,
+     1.45
+    ],
+    [
+     2.99,
+     4.28
+    ],
+    [
+     4.023,
+     8.49
+    ],
+    [
+     4.995,
+     14.1
+    ],
+    [
+     5.981,
+     21.3
+    ],
+    [
+     7.014,
+     29.7
+    ],
+    [
+     7.986,
+     40.2
+    ],
+    [
+     9.019,
+     51.8
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel CR105NP-1R8MC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.12 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 9.019 A, 51.8 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 10 % drop at isat_10pct_figure_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 40 °C rise at irms_40K_figure_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

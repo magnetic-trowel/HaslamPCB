@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W65C02S",
+ "manufacturer": "Western Design Center",
+ "class": "mcu",
+ "status": "board record",
+ "match": "W?65C02",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://westerndesigncenter.com/wdc/documentation/w65c02s.pdf",
+   "revision": "April 8, 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "a6af3ca9da45c8a03504c94c7399cb6b08f15ce14185dd3e1e880433cdaa8cf5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.021,
+   "cond": "running at 14 MHz, VDD = 5 V; 1.5 mA/MHz x 14 MHz: max 1.5 mA/MHz",
+   "src": "ds",
+   "loc": "p. 24, DC characteristics, Idd"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The sheet prints maxima only, per MHz of the PHI2 clock, with the bus loaded by the tester. The current is proportional to the clock: a board that runs the processor at 1 MHz draws a fourteenth.",
+   "used": "The printed maximum per MHz at the highest clock, 14 MHz, as the high end."
+  }
+ ],
+ "notes": [
+  "A text without the W (65C02) is taken as this part, the one of the name still made; those of other makers have their own sheets."
+ ]
+}

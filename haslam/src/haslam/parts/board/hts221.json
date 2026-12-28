@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HTS221",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HTS221(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b798bba4c8a126c019d9e44bdb85f9de.pdf?productCode=C91142",
+   "revision": "DocID026333 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "38b25ddd5584d6a50e6449bb26635bd83426ef16ee9b2f79971c8eb598463968"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2e-06,
+   "cond": "IDD, 1 Hz, 2.5 V: typ 2 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.033,
+   "cond": "heater on, VDD = 3.3 V: typ 33 mA",
+   "src": "ds",
+   "loc": "p. 23, table 18"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "2 uA at one measurement per second, typical; with the most averaging 22.5 uA; power-down 0.5 uA. The heater takes 33 mA at 3.3 V.",
+   "used": "one measurement per second as nominal, the heater as the high end."
+  }
+ ]
+}

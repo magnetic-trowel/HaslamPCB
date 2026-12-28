@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LCX16245",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC)?74LCX16245(?![0-9])",
+ "summary": "74LCX16245: 16-bit bus transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/74lcx16245-d.pdf",
+   "revision": "August, 2026 - Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "b12bc503426e1465a8360eef18a6f1ea0886bfa621041ef674b8d9b4a14edd58"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VCC = 2.3 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "CIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "CPD, VCC = 3.3 V, 10 MHz",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "propagation_delay_ns": {
+   "max": 4.5,
+   "cond": "D to O, VCC = 3.0 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 2.2,
+   "cond": "VOH at VCC = 3.0 V, IOH = -24 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3.0 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ }
+}

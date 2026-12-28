@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP300",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP300(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp300.pdf",
+   "revision": "SBOS335F, June 2005, revised January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "aa6ed59febce4ff98a4df3cac8fff70042dc6f928d83e2fc7ecef6fd9f45633c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.00011,
+   "cond": "quiescent current, 1.8 to 18 V: max 110 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, 110 uA over the voltage and temperature range.",
+   "used": "the printed maximum."
+  }
+ ]
+}

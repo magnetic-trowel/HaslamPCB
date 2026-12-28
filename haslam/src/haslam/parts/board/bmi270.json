@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI270",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI270(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3a58504f6333c054470bbde99576876b.pdf",
+   "revision": "BMI270 Data sheet BST-BMI270-DS000-05, revision 1.3, November 2020 (LCSC-hosted copy of the Bosch Sensortec document)",
+   "retrieved": "2026-12-24",
+   "sha256": "3ab915ed1d81d0eaa5ff1d1aed62b2b491260c9d59afbf79bb23fb477e015612"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VDD core domain 1.71 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 12, Table 1 Basic electrical parameter specifications"
+  },
+  "supply_A": {
+   "typ": 0.000685,
+   "cond": "IDD current consumption, A+G normal mode, VDD = 1.8 V, 25 C, ODR max: typ 685 uA",
+   "src": "ds",
+   "loc": "p. 12, Table 1 Basic electrical parameter specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.00021,
+   "cond": "IDD current consumption, accelerometer only, normal mode, VDD = 1.8 V, 25 C: typ 210 uA",
+   "src": "ds",
+   "loc": "p. 12, Table 1 Basic electrical parameter specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.00097,
+   "cond": "IDD current consumption, A+G performance mode, VDD = 1.8 V, 25 C, ODR max: typ 970 uA; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 12, Table 1 Basic electrical parameter specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Table 1 gives typical currents only: accelerometer + gyroscope 970 uA (performance mode), 685 uA (normal mode), 420 uA (low power mode); accelerometer only 210 uA (normal mode).",
+   "used": "accelerometer only as the low end, accelerometer + gyroscope normal mode as the nominal value and performance mode as the high end."
+  }
+ ]
+}

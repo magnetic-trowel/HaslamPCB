@@ -1,0 +1,541 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24616RGER",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24616RGER: 5-28 V input step-down battery charge controller with power path selection and input current limit, 1 to 6 lithium cells, 600 kHz, reduced current and voltage when hot or cold, external N-channel transistors, charge current by a sense resistor and a control voltage, VQFN-24 (RGE0024B).",
+ "family": "BQ24616",
+ "variants": [
+  {
+   "mpn": "BQ24616RGER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24616.pdf",
+   "revision": "SLUSA49C - APRIL 2010 - REVISED JUNE 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "481c7492f39e16221f706de138b891718b3b0ddf764ce3ecc90f60e90d1cdcd8"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 5.0,
+   "max": 28.0,
+   "cond": "VCC operating range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 33.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 36.0,
+   "cond": "PH",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vin_ovp_V": {
+   "min": 31.04,
+   "typ": 32.0,
+   "max": 32.96,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vreg_V": {
+   "min": 2.1,
+   "max": 26.0,
+   "cond": "battery voltage, by the divider at VFB",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "typ": 2.1,
+   "cond": "VFB regulation, normal temperature; 2.05 and 2.025 in the two warm ranges at TS; accuracy 0.5 % at TJ 0 to 85 C, 0.7 % at -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "charge_sense_mV": {
+   "max": 100.0,
+   "cond": "SRP to SRN, fast charge; accuracy 3 % at 40 mV",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "icharge_max_A": {
+   "max": 10.0,
+   "cond": "maximum battery charging current, device comparison table",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "kiset_A_V": {
+   "typ": 5.0,
+   "cond": "charge current per volt at ISET1, sense resistor 10 mohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "kiset_pre_A_V": {
+   "typ": 1.0,
+   "cond": "precharge and termination current per volt at ISET2, sense resistor 10 mohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iset_max_V": {
+   "max": 2.0,
+   "cond": "ISET1, ISET2 and ACSET range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vprecharge_fb_V": {
+   "min": 1.534,
+   "typ": 1.55,
+   "max": 1.566,
+   "cond": "VFB pin, rising, precharge to fast charge",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "recharge_drop_fb_V": {
+   "min": 0.035,
+   "typ": 0.05,
+   "max": 0.065,
+   "cond": "VFB pin, below the regulated 2.1 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.65,
+   "typ": 3.85,
+   "max": 4.0,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "charge_enable_vcc_V": {
+   "typ": 4.35,
+   "max": 4.5,
+   "cond": "VCC rising, resume charge",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 5000.0,
+   "cond": "into VCC, ACP and ACN, charge done",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "battery_leakage_uA": {
+   "max": 15.0,
+   "cond": "out of the battery, VCC below it",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 510.0,
+   "typ": 600.0,
+   "max": 690.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "ramp_vin_ratio": {
+   "typ": 0.07,
+   "cond": "PWM ramp height over VCC, printed as 7 %",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 3.3,
+   "max": 6.0,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "HIDRV",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 4.1,
+   "max": 7.0,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 1.4,
+   "cond": "LODRV",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "dead_time_ns": {
+   "typ": 30.0,
+   "cond": "no load at the drivers",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "regn_V": {
+   "min": 5.7,
+   "typ": 6.0,
+   "max": 6.3,
+   "cond": "VCC above 10 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 54.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 600 kHz typ (510 to 690 kHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 10 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHARGE = V_ISET1/(20*R_SR), V_ISET1 0 to 2 V",
+   "src": "ds",
+   "loc": "p. 16 eq. 2",
+   "check": "V_ISET1 2 V, R_SR 10 mohm: 10 A, as printed"
+  },
+  "precharge_current": {
+   "expr": "I_PRECHARGE = V_ISET2/(100*R_SR); the termination current follows the same pin",
+   "src": "ds",
+   "loc": "p. 16 eq. 4, K_TERM in the table",
+   "check": "V_ISET2 1 V, R_SR 10 mohm: 1 A, as K_ISET2"
+  },
+  "input_current": {
+   "expr": "I_DPM = V_ACSET/(20*R_AC)",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "check": "V_ACSET 2 V, R_AC 10 mohm: 10 A, as K_ACSET"
+  },
+  "output_setting": {
+   "expr": "V_BAT = 2.1 V*(1 + R2/R1), R2 from VFB to the battery, R1 from VFB to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 1",
+   "check": "R1 100 kohm, R2 500 kohm: 12.6 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the current follows a control voltage and the sense resistor, see kiset_A_V and the equation"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set apart from the fast charge current at ISET2, see kiset_pre_A_V"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set apart from the fast charge current at ISET2, see kiset_pre_A_V"
+  },
+  {
+   "key": "recharge_drop_V",
+   "reason": "printed at the feedback pin, see recharge_drop_fb_V; the battery side follows the divider"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "printed at the feedback pin, see vprecharge_fb_V; the battery side follows the divider"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger with external transistors"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "ACN",
+   "2": "ACP",
+   "3": "ACDRV",
+   "4": "CE",
+   "5": "STAT1",
+   "6": "TS",
+   "7": "TTC",
+   "8": "PG",
+   "9": "STAT2",
+   "10": "VREF",
+   "11": "ISET1",
+   "12": "VFB",
+   "13": "SRN",
+   "14": "SRP",
+   "15": "ISET2",
+   "16": "ACSET",
+   "17": "GND",
+   "18": "REGN",
+   "19": "LODRV",
+   "20": "PH",
+   "21": "HIDRV",
+   "22": "BTST",
+   "23": "BATDRV",
+   "24": "VCC",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.45,
+    2.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 RGE0024B land pattern"
+ }
+}

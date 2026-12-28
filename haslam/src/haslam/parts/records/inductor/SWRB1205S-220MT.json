@@ -79,13 +79,15 @@
    "max": 36.0,
    "src": "ds",
    "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-220MT, Max. DC Resistance",
-   "cond": "maximum; the sheet prints no typical value; temperature not stated"
+   "cond": "maximum; the sheet prints no typical value; temperature not stated",
+   "shared_as": "SLH1205S220MTT"
   },
   "rated_current_A": {
    "max": 2.8,
    "src": "ds",
    "loc": "p. 2 SWRB1205S TYPE specification table, row SWRB1205S-220MT, Max. Rated Current Ir",
-   "cond": "maximum rated current; the sheet does not define it (no inductance drop, no temperature rise stated)"
+   "cond": "maximum rated current; the sheet does not define it (no inductance drop, no temperature rise stated)",
+   "shared_as": "SLH1205S220MTT"
   },
   "temperature_max_C": {
    "min": -40,
@@ -121,6 +123,7 @@
  ],
  "notes": [
   "Isat and Irms are not published: the single \"Max. Rated Current\" is stored as rated_current_A and must not be read as a saturation or a heating current.",
+  "Equal to the table of another maker: dcr_mohm, rated_current_A as SLH1205S220MTT (Sunltech). One of them took it over, or both sell one chip: it is one piece of evidence (shared_as, same_as).",
   "Pin numbers are this record's convention; the sheet's drawing shows no start-of-winding mark."
  ]
 }

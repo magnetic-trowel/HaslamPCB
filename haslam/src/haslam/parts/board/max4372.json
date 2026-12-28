@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX4372",
+ "manufacturer": "Maxim (Analog Devices)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MAX4372",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6c8eff59a60799f66eb55c17c2087966.pdf",
+   "revision": "19-1548; Rev 5; 5/11",
+   "retrieved": "2026-12-25",
+   "sha256": "16363f5a3688a247b2860841bd43d32a2daf774120e01cc29b798193efb5f161"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 28,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 3e-05,
+   "cond": "VRS+ > 2 V, sense voltage 5 mV",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_max_A": {
+   "max": 6e-05,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 2, "
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPS25HB",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LPS25HB",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b576f690817a4b33c31ecedd2a1b8bc2.pdf?productCode=C87898",
+   "revision": "DocID027112 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "981945da9df55ec8d782dadbead5cdd56695be7a8081fa0b601e8d938fcd4a38"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2.5e-05,
+   "cond": "Idd, high-resolution mode, 1 Hz: typ 25 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4.5e-06,
+   "cond": "Idd, low current and noise mode with FIFO, 1 Hz: typ 4.5 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "At one measurement per second: high resolution 25 uA, low-current mode with FIFO 4.5 uA; power-down 0.5 uA; all typical. The current grows with the output data rate.",
+   "used": "high resolution at 1 Hz as nominal, the low-current mode as the low end; no busier rate is printed."
+  }
+ ]
+}

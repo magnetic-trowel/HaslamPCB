@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega8 (not the A and L types)",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATmega8([^0-9A-Z]|$)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/s2012/xg46_jy363/xg46_jy363/DataSheet/Atmega8.pdf",
+   "revision": "2486Z–AVR–02/11",
+   "retrieved": "2026-12-25",
+   "sha256": "45f5fc1f6b49efb5fae3a6d2b2287a6a3217b8cc61a3b768496a7aae9a80fcfd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "active, 8 MHz, VCC = 5 V: typ 11 mA",
+   "src": "ds",
+   "loc": "p. 236, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 236, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "active, 8 MHz, VCC = 5 V, -40 to 85 C: max 15 mA",
+   "src": "ds",
+   "loc": "p. 236, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The part runs up to 16 MHz, where it draws more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ]
+}

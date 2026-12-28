@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATECC608A",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATECC608[AB]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b1cc3ea0f91aa4341c950e33791bdef3.pdf",
+   "revision": "DS40001977B",
+   "retrieved": "2026-12-24",
+   "sha256": "5b9164c658d321e389aa7e4cecf1cf44229dd19965db332b2f6b36d8f9a254c4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 10, Table 2-5"
+  },
+  "supply_A": {
+   "typ": 0.002,
+   "cond": "ICC active, waiting for I/O or non-ECC commands: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 2-5"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "ICC during ECC command execution, clock divider 0: max 14 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 2-5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Asleep the chip draws 30 nA.",
+   "used": "active as nominal, the ECC maximum as the high end."
+  }
+ ]
+}

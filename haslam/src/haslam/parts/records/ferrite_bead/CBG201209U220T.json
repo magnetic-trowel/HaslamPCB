@@ -1,0 +1,353 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBG201209U220T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBG multilayer chip ferrite bead, 22 ohm at 100 MHz, 1.5 A, 50 mohm maximum, 0805 (2012 metric)",
+ "family": "Fenghua CBG multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4aa01f96a358be5dacb22bd45ce350c.pdf?productCode=C92619",
+   "retrieved": "2026-12-25",
+   "sha256": "50f94ce3df76024c1898669aff248d4b80d6b3d42c81bd11431d6f9af378b4c7",
+   "revision": "Fenghua \"Multilayer Chip Ferrite Beads\", CBG series, version A3 (2025-12-01), 26 pages (file of 2025-12)"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.2,
+   1.1
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 201209; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 16.5,
+   "typ": 22.0,
+   "max": 27.5,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 5 Electrical Characteristics, row CBG201209U220T"
+  },
+  "dcr_mohm": {
+   "max": 50.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 5 Electrical Characteristics, row CBG201209U220T"
+  },
+  "rated_current_A": {
+   "max": 1.5,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated; up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 5 Electrical Characteristics, row CBG201209U220T; meaning: p. 2 Rated current"
+  },
+  "rated_current_125C_A": {
+   "max": 0.8,
+   "cond": "DC, operating temperature 125 °C; straight line from 1.5 A at 85 °C",
+   "src": "sheet",
+   "loc": "p. 13 derating chart, line 1.5 A",
+   "method": "digitized",
+   "uncertainty": "+-0.05 A"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "body_length_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 201209"
+  },
+  "body_width_mm": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 201209"
+  },
+  "body_thickness_mm": {
+   "min": 0.7,
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 201209"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     6.759,
+     2.06
+    ],
+    [
+     12.25,
+     3.81
+    ],
+    [
+     18.24,
+     6.04
+    ],
+    [
+     29.71,
+     10.5
+    ],
+    [
+     42.94,
+     14.0
+    ],
+    [
+     66.59,
+     18.5
+    ],
+    [
+     92.18,
+     22.2
+    ],
+    [
+     121.0,
+     25.4
+    ],
+    [
+     157.2,
+     28.3
+    ],
+    [
+     202.0,
+     30.9
+    ],
+    [
+     251.9,
+     33.1
+    ],
+    [
+     321.8,
+     35.5
+    ],
+    [
+     386.5,
+     37.2
+    ],
+    [
+     461.3,
+     38.7
+    ],
+    [
+     535.8,
+     39.7
+    ],
+    [
+     723.0,
+     41.2
+    ],
+    [
+     997.3,
+     41.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 22 figure CBG201209U220T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.5 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     27.97,
+     2.0
+    ],
+    [
+     34.22,
+     3.73
+    ],
+    [
+     39.7,
+     5.11
+    ],
+    [
+     51.33,
+     7.61
+    ],
+    [
+     78.58,
+     12.5
+    ],
+    [
+     109.0,
+     17.1
+    ],
+    [
+     142.3,
+     21.0
+    ],
+    [
+     179.6,
+     24.3
+    ],
+    [
+     217.0,
+     26.8
+    ],
+    [
+     264.5,
+     29.5
+    ],
+    [
+     319.3,
+     32.0
+    ],
+    [
+     386.5,
+     34.5
+    ],
+    [
+     453.9,
+     36.4
+    ],
+    [
+     598.6,
+     39.1
+    ],
+    [
+     772.7,
+     40.7
+    ],
+    [
+     997.3,
+     41.5
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 22 figure CBG201209U220T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-0.5 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     6.759,
+     2.06
+    ],
+    [
+     10.5,
+     3.23
+    ],
+    [
+     14.99,
+     4.76
+    ],
+    [
+     18.49,
+     6.14
+    ],
+    [
+     24.54,
+     8.6
+    ],
+    [
+     29.71,
+     10.2
+    ],
+    [
+     36.95,
+     11.8
+    ],
+    [
+     47.95,
+     13.3
+    ],
+    [
+     64.89,
+     15.1
+    ],
+    [
+     83.64,
+     16.3
+    ],
+    [
+     104.0,
+     17.0
+    ],
+    [
+     129.8,
+     17.3
+    ],
+    [
+     212.1,
+     16.7
+    ],
+    [
+     349.2,
+     14.7
+    ],
+    [
+     441.5,
+     13.0
+    ],
+    [
+     549.6,
+     10.9
+    ],
+    [
+     710.6,
+     8.2
+    ],
+    [
+     997.3,
+     4.56
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 22 figure CBG201209U220T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-0.5 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The sheet prints the same curves for CBG201209U260T.",
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9F800MUX-ZE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9F800MUX-ZE2: 4.5 to 28 V input, 8 A synchronous buck, 23/11 mohm switches, 300 or 600 kHz by a pin, constant on-time control with internal compensation, power good, VQFN11X3535A.",
+ "family": "BD9F800MUX-Z",
+ "variants": [
+  {
+   "mpn": "BD9F800MUX-ZE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9f800mux-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "d62ab7e4bfb456ffb7c1cdf77c12a4ae0bda6788db9c73464cfef7699efa5722",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN11X3535A",
+  "body_mm": [
+   3.5,
+   3.5,
+   0.6
+  ],
+  "loc": "p. 46: nominal body, greatest height; pins from p. 2, pins 8, 9 and 10 are bars across the body",
+  "pins": {
+   "1": "BOOT",
+   "2": "PGD",
+   "3": "VOUT",
+   "4": "FREQ",
+   "5": "FB",
+   "6": "VREG",
+   "7": "GND",
+   "8": "VIN",
+   "9": "SW",
+   "10": "PGND",
+   "11": "EN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "4-layer board (2s2p)",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "psi_jt_K_W": {
+   "typ": 8.2,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 8.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.765,
+   "max": 13.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 15.0,
+   "cond": "VEN at GND",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 850.0,
+   "max": 1600.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.3,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_V": {
+   "min": 5.0,
+   "typ": 5.25,
+   "max": 5.5,
+   "cond": "VREG output",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.2,
+   "max": 4.5,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.2,
+   "typ": 0.4,
+   "max": 0.6,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.757,
+   "typ": 0.765,
+   "max": 0.773,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_ns": {
+   "typ": 277.0,
+   "cond": "FREQ low, VIN 12 V, VOUT 1 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "off_time_min_ns": {
+   "typ": 250.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 23.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 11.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_valley_A": {
+   "typ": 11.5,
+   "cond": "lower switch, not tested at outgoing inspection",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "typ": 300.0,
+   "cond": "FREQ low, 600 kHz with FREQ high",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 600.0,
+   "cond": "typical, FREQ low and high",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 300 kHz with FREQ low (at most 0.8 V), 600 kHz with FREQ high (2.2 V or more)",
+   "src": "ds",
+   "loc": "p. 1, p. 2, p. 6",
+   "check": "On time at 12 V input, 1 V output: 277 or 150 ns.",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 39",
+   "check": "computed: R1 20 kohm, R2 10 kohm: 2.295 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the on time at one point (on_time_ns) and no least one."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Only the limit in the lower switch is printed (current_limit_valley_A)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

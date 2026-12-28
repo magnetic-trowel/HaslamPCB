@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS543620RPYR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS543620RPYR: 4-18 V input, 6 A synchronous step-down converter with integrated 25/6.5 mohm switches, fixed-frequency internally compensated current mode, 500, 750, 1000, 1500 or 2200 kHz by a resistor or synchronised, 0.5 V reference, output to 7 V, soft start, ramp and current limit by a resistor, power good, VQFN-HR-14 (RPY0014A).",
+ "family": "TPS543620",
+ "variants": [
+  {
+   "mpn": "TPS543620RPYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps543620.pdf",
+   "revision": "SLUSDR5C - MAY 2020 - REVISED JUNE 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "3feba77d95e23794baf984ffbf8fcb2c9e4048361e8e95edfccf84f933bb4a1b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.5,
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 58.9,
+   "cond": "JEDEC board, by the heading of the table; 29.1 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 37.8,
+   "cond": "JEDEC board, by the heading of the table; 29.1 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.3,
+   "cond": "JEDEC board, by the heading of the table; 29.1 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "JEDEC board, by the heading of the table; 29.1 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.2,
+   "cond": "JEDEC board, by the heading of the table; 29.1 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 1600.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "EN at 0 V, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.0,
+   "max": 4.1,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.4975,
+   "typ": 0.5,
+   "max": 0.5025,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "24.3 kohm; 675 to 825 with 17.4 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 25.0,
+   "cond": "25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 6.5,
+   "cond": "25 C, high current limit setting",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 30.0,
+   "max": 37.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 115.0,
+   "max": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 8.6,
+   "typ": 9.0,
+   "max": 9.6,
+   "cond": "high side, MODE 1.78 kohm; 4.2 to 4.8 with 22.1 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "max": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 500,
+   "max": 2200,
+   "cond": "the lowest and the highest of the five settings, nominal",
+   "src": "ds",
+   "loc": "p. 5 switching frequency, p. 12 table 7-1",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Resistor from SYNC/FSEL to AGND, five settings: 24.3 kohm 500 kHz, 17.4 kohm 750, 11.8 kohm 1000, 8.06 kohm 1500, 4.99 kohm 2200 kHz; or a clock at the pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency, p. 12 table 7-1",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "11.8 kohm: 1000 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 3",
+   "check": "V_OUT 1 V with R2 10 kohm: R1 = 10 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the lands of this package are long bars of several sizes; they were not transcribed, see the drawing in the sheet, p. 47"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-14 (RPY0014A)",
+  "body_mm": [
+   3,
+   2.5,
+   1
+  ],
+  "pins": {
+   "1": "SYNC/FSEL",
+   "2": "MODE",
+   "3": "PGOOD",
+   "4": "FB",
+   "5": "AGND",
+   "6": "BP5",
+   "7": "EN",
+   "8": "VIN",
+   "9": "PGND",
+   "10": "SW",
+   "11": "PGND",
+   "12": "VIN",
+   "13": "SW",
+   "14": "BOOT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 11 eq. 1 and 2); it is not stored in this record"
+ ]
+}

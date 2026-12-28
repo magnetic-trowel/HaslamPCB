@@ -1,0 +1,561 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF2012A-161YA",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for USB 2.0 and display lines (SRF2012AA), turns 1:1, 160 ohm at 100 MHz, 250/350 mohm each winding, 0.35 A, 250 V between windings.",
+ "family": "Bourns SRF2012AA, wire-wound chip, ferrite, for USB 2.0 and display lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRF2012AA.pdf",
+   "revision": "REV. 11/26",
+   "retrieved": "2026-12-25",
+   "sha256": "ec42afbdc32201da06681c2555674519935b67a0b2186b76d3df1e9e5cbc6bc5"
+  }
+ ],
+ "package": {
+  "name": "0805 (2 x 1.2 mm, SRF2012AA)",
+  "body_mm": [
+   2.0,
+   1.2,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -0.925,
+    -0.425,
+    0.75,
+    0.4
+   ],
+   [
+    "3",
+    0.925,
+    -0.425,
+    0.75,
+    0.4
+   ],
+   [
+    "2",
+    0.925,
+    0.425,
+    0.75,
+    0.4
+   ],
+   [
+    "1",
+    -0.925,
+    0.425,
+    0.75,
+    0.4
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 2.0 +-0.2 x 1.2 +-0.2 mm, height 1.2 +-0.2 mm (body_mm holds the maximum); land pattern with pin numbers: 2.6 mm over all, 1.1 mm between the columns, 1.25 mm over the rows, 0.45 mm between them"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "typ": 250.0,
+   "max": 350.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012A-161YA"
+  },
+  "rated_current_A": {
+   "max": 0.35,
+   "cond": "20 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012A-161YA"
+  },
+  "rated_V": {
+   "max": 100.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vdc, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 160.0,
+   "cond": "100 MHz, 1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012A-161YA"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -25.0,
+   "max": 25.0,
+   "cond": "100 MHz, 1 V",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF2012A-161YA"
+  },
+  "ambient_temperature_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.98325,
+     1.804
+    ],
+    [
+     1.1929,
+     2.18
+    ],
+    [
+     1.2434,
+     2.27
+    ],
+    [
+     1.4474,
+     2.634
+    ],
+    [
+     1.6617,
+     3.016
+    ],
+    [
+     2.0441,
+     3.694
+    ],
+    [
+     2.3468,
+     4.229
+    ],
+    [
+     2.7697,
+     4.974
+    ],
+    [
+     2.8868,
+     5.18
+    ],
+    [
+     3.6506,
+     6.519
+    ],
+    [
+     4.3685,
+     7.772
+    ],
+    [
+     4.6807,
+     8.316
+    ],
+    [
+     5.3738,
+     9.52
+    ],
+    [
+     5.9192,
+     10.47
+    ],
+    [
+     6.7956,
+     11.98
+    ],
+    [
+     7.3827,
+     12.99
+    ],
+    [
+     9.0817,
+     15.92
+    ],
+    [
+     12.826,
+     22.32
+    ],
+    [
+     13.185,
+     22.93
+    ],
+    [
+     15.778,
+     27.34
+    ],
+    [
+     18.366,
+     31.72
+    ],
+    [
+     19.952,
+     34.4
+    ],
+    [
+     24.862,
+     42.8
+    ],
+    [
+     26.632,
+     45.83
+    ],
+    [
+     32.732,
+     56.25
+    ],
+    [
+     38.078,
+     65.36
+    ],
+    [
+     42.505,
+     72.9
+    ],
+    [
+     47.448,
+     81.32
+    ],
+    [
+     54.442,
+     93.22
+    ],
+    [
+     60.773,
+     104.0
+    ],
+    [
+     67.84,
+     116.0
+    ],
+    [
+     82.242,
+     140.4
+    ],
+    [
+     83.381,
+     142.3
+    ],
+    [
+     119.22,
+     203.0
+    ],
+    [
+     165.46,
+     272.2
+    ],
+    [
+     167.64,
+     275.4
+    ],
+    [
+     227.17,
+     358.7
+    ],
+    [
+     256.55,
+     398.3
+    ],
+    [
+     302.5,
+     457.0
+    ],
+    [
+     361.63,
+     528.3
+    ],
+    [
+     398.12,
+     570.4
+    ],
+    [
+     487.5,
+     662.7
+    ],
+    [
+     516.7,
+     644.5
+    ],
+    [
+     589.29,
+     692.3
+    ],
+    [
+     665.66,
+     620.5
+    ],
+    [
+     674.74,
+     615.3
+    ],
+    [
+     884.68,
+     520.8
+    ],
+    [
+     921.22,
+     437.0
+    ],
+    [
+     1012.8,
+     409.3
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF2012A-161YA",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 6.9% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0004,
+     0.4593
+    ],
+    [
+     1.2938,
+     0.43
+    ],
+    [
+     1.6289,
+     0.4798
+    ],
+    [
+     1.9197,
+     0.4618
+    ],
+    [
+     2.0985,
+     0.4597
+    ],
+    [
+     2.3348,
+     0.4624
+    ],
+    [
+     2.6417,
+     0.4719
+    ],
+    [
+     4.3335,
+     0.5354
+    ],
+    [
+     4.3896,
+     0.5378
+    ],
+    [
+     6.2087,
+     0.6163
+    ],
+    [
+     7.2063,
+     0.6632
+    ],
+    [
+     8.0275,
+     0.7004
+    ],
+    [
+     10.274,
+     0.8117
+    ],
+    [
+     12.875,
+     0.9816
+    ],
+    [
+     14.734,
+     1.1
+    ],
+    [
+     16.632,
+     1.219
+    ],
+    [
+     18.524,
+     1.336
+    ],
+    [
+     22.67,
+     1.587
+    ],
+    [
+     28.611,
+     1.938
+    ],
+    [
+     32.814,
+     2.18
+    ],
+    [
+     35.626,
+     2.34
+    ],
+    [
+     44.409,
+     2.833
+    ],
+    [
+     46.931,
+     2.972
+    ],
+    [
+     53.877,
+     3.352
+    ],
+    [
+     57.727,
+     3.56
+    ],
+    [
+     72.83,
+     4.365
+    ],
+    [
+     78.964,
+     4.69
+    ],
+    [
+     97.97,
+     5.68
+    ],
+    [
+     109.13,
+     6.251
+    ],
+    [
+     137.7,
+     7.721
+    ],
+    [
+     149.54,
+     8.326
+    ],
+    [
+     169.23,
+     9.323
+    ],
+    [
+     196.77,
+     10.72
+    ],
+    [
+     207.72,
+     11.29
+    ],
+    [
+     251.08,
+     13.55
+    ],
+    [
+     272.33,
+     14.65
+    ],
+    [
+     309.72,
+     16.55
+    ],
+    [
+     381.45,
+     20.25
+    ],
+    [
+     397.25,
+     21.11
+    ],
+    [
+     489.92,
+     26.24
+    ],
+    [
+     496.03,
+     26.59
+    ],
+    [
+     567.48,
+     30.76
+    ],
+    [
+     682.63,
+     37.97
+    ],
+    [
+     728.28,
+     41.14
+    ],
+    [
+     837.93,
+     48.92
+    ],
+    [
+     1012.8,
+     63.55
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF2012A-161YA, normal mode",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 6.9% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption."
+ ],
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

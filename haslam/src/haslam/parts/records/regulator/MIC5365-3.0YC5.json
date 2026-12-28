@@ -1,0 +1,277 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC5365-3.0YC5",
+ "manufacturer": "Microchip Technology (Micrel)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MIC5365-3.0YC5: 150 mA CMOS low-dropout regulator with enable, 3 V fixed output, 2.5-5.5 V input, 29 uA ground current, SC-70-5 (C5).",
+ "family": "MIC5365",
+ "variants": [
+  {
+   "mpn": "MIC5365-1.2YC5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5365-1.8YC5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5365-2.5YC5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5365-2.8YC5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5365-3.0YC5",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC5365-3.3YC5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5365-1.8YD5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5365-3.3YD5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5366-3.3YC5",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f95ec10ada4fcb4cb626e765d5549eb9.pdf?productCode=C73103",
+   "revision": "Revision 3.1",
+   "retrieved": "2026-12-25",
+   "sha256": "8592953115b2f07e5cb4353768b2dccec6ce0b4b8b6c748ec1355f27f1b6fed6",
+   "note": "copy of the maker's sheet kept by LCSC under C73103"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.91,
+   "typ": 3.0,
+   "max": 3.09,
+   "cond": "TJ -40 to 125 C; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "guaranteed output current of the title page",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.4,
+   "max": 6.0,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 0.1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.3 %; times 10*V/(4.5-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 60.04,
+   "max": 200.1,
+   "cond": "0.1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.3/1 %; times 10*V/.1499"
+  },
+  "current_short_A": {
+   "min": 0.2,
+   "typ": 0.325,
+   "max": 0.55,
+   "cond": "printed as current limit, output at 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "needed for stability",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 256.5,
+   "cond": "SC-70-5",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "quiescent_uA": {
+   "typ": 29.0,
+   "max": 39.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 80.0,
+   "cond": "up to 1 kHz, 1 uF, 0.1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 155.0,
+   "max": 310.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     80.0
+    ],
+    [
+     10000.0,
+     65.0
+    ]
+   ],
+   "cond": "1000: up to 1 kHz, 1 uF, 0.1 mA; 10000: 1 to 10 kHz, 1 uF, 0.1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5365-1.2YC5"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     55.0
+    ],
+    [
+     0.15,
+     155.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5365-2.8YC5"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     110.0
+    ],
+    [
+     0.15,
+     310.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5365-2.8YC5"
+  }
+ },
+ "package": {
+  "name": "SC-70-5 (C5)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 18",
+  "body_mm": [
+   2.025,
+   1.25,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet advises against high-ESR capacitors and gives no limit (p. 10)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the figure is of the 3.3 V part (p. 7)"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

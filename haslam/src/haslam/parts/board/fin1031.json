@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1031",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1031(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1031-d.pdf",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "12fad1aee0b213aa7ad483e44a73abaf7f5bb4f78a1809937b7eb98fc280a79e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0179,
+   "cond": "ICC, RL = 100 ohm, drivers enabled: typ 17.9 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0032,
+   "cond": "ICC, no load, drivers enabled: typ 3.2 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC, RL = 100 ohm, drivers enabled: max 25 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Four drivers into 100 ohm each 17.9 mA typ, 25 mA max; without load or disabled 3.2 mA typ.",
+   "used": "all drivers loaded as nominal and maximum, no load as the low end."
+  }
+ ]
+}

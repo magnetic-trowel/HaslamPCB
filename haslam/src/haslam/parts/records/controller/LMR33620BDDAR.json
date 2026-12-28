@@ -81,7 +81,7 @@
   "tj_max_C": {
    "min": -40.0,
    "max": 125.0,
-   "cond": "range over which the limits hold",
+   "cond": "operating junction temperature; range over which the limits hold",
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
@@ -173,6 +173,13 @@
    "src": "ds",
    "loc": "p. 8 Specifications"
   },
+  "sw_abs_max_V": {
+   "min": -3.5,
+   "max": 38.0,
+   "cond": "SW to PGND, less than 100 ns; DC -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
   "clock_kHz": {
    "min": 1200.0,
    "typ": 1400.0,
@@ -199,9 +206,9 @@
    "src": "ds",
    "loc": "p. 6 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 4.3,
-   "cond": "DDA, JEDEC board",
+   "cond": "DDA, JEDEC board, case bottom",
    "src": "ds",
    "loc": "p. 6 Thermal Information"
   },
@@ -232,6 +239,12 @@
    "cond": "DDA",
    "src": "ds",
    "loc": "p. 7 Specifications"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
   },
   "model_reference_V": {
    "typ": 1.0,
@@ -295,8 +308,8 @@
    "expr": "Fixed by the version letter: A 400 kHz, B 1.4 MHz, C 2.1 MHz. The clock slows down when the on or off time would go below its minimum",
    "src": "ds",
    "loc": "p. 7 oscillator",
-   "check": "1400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 196 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "1400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 196 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = V_REF*(1 + RFBT/RFBB) (RFBT from the output to FB, RFBB from FB to ground)",
@@ -338,7 +351,7 @@
    "6": "VCC",
    "7": "BOOT",
    "8": "SW",
-   "9": "EP"
+   "9": "AGND (exposed pad)"
   },
   "lands_mm": [
    [

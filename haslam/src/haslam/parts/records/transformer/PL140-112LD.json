@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PL140-112LD",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Planar transformer, 140 W, 200 to 500 kHz, for 48 V in (PL140), turns 10:2:1, 188 µH, 1500 V between windings.",
+ "family": "Coilcraft PL140, planar, ferrite core, forward and bridge transformer, 140 W",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/115c880b-31d8-448d-a547-dd135327a4dc/pl140.pdf",
+   "revision": "Document 417-1 Revised 05/02/22",
+   "retrieved": "2026-12-25",
+   "sha256": "8dec62152895c59f44741ca884d97aea03ab01bc8c243f7c5edbba524100146d"
+  }
+ ],
+ "package": {
+  "name": "planar SMT (20.57 x 23.37 mm with the leads, PL140)",
+  "lands_mm": [
+   [
+    "2",
+    -10.16,
+    -2.41,
+    2.03,
+    2.03
+   ],
+   [
+    "3",
+    -10.16,
+    0.0,
+    2.03,
+    2.03
+   ],
+   [
+    "4",
+    -10.16,
+    2.41,
+    2.03,
+    2.03
+   ],
+   [
+    "10",
+    10.16,
+    -6.36,
+    2.79,
+    2.79
+   ],
+   [
+    "9",
+    10.16,
+    -3.18,
+    2.79,
+    2.79
+   ],
+   [
+    "8",
+    10.16,
+    0.0,
+    2.79,
+    2.79
+   ],
+   [
+    "7",
+    10.16,
+    3.18,
+    2.79,
+    2.79
+   ],
+   [
+    "6",
+    10.16,
+    6.36,
+    2.79,
+    2.79
+   ]
+  ],
+  "pins": {
+   "2": "primary a start (dot)",
+   "3": "primary tap",
+   "4": "primary b end",
+   "6": "secondary1 a start (dot)",
+   "7": "secondary1 tap",
+   "8": "secondary1 b end",
+   "9": "secondary2 start (dot)",
+   "10": "secondary2 end"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 23.37 mm max over the terminals x 20.57 mm max, height 9.14 mm max; land pattern: round pads 2.03 mm (primary, pitch 2.41 mm) and 2.79 mm (secondary, pitch 3.18 mm), columns 20.32 mm apart"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary_a",
+    "2",
+    "3",
+    5.0
+   ],
+   [
+    "primary_b",
+    "3",
+    "4",
+    5.0
+   ],
+   [
+    "secondary1_a",
+    "6",
+    "7",
+    1.0
+   ],
+   [
+    "secondary1_b",
+    "7",
+    "8",
+    1.0
+   ],
+   [
+    "secondary2",
+    "9",
+    "10",
+    1.0
+   ]
+  ],
+  "measured": [
+   "primary_a",
+   "primary_b"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic E: dots at the upper end of every winding (2, 3, 6 and on). Pins 1 and 5 belong to an auxiliary winding that these parts do not have",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "min": 188.0,
+   "cond": "pins 2 to 4, 200 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.35,
+   "cond": "pins 2 to 4, 100 kHz, 0.1 Vrms, 0 Adc, all secondary pins shorted",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vdc, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "maximum part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dcr_primary_a_mohm": {
+   "max": 20.8,
+   "cond": "pins 2 to 3, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "dcr_primary_b_mohm": {
+   "max": 20.8,
+   "cond": "pins 3 to 4, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "dcr_secondary1_mohm": {
+   "max": 1.0,
+   "cond": "pins 6 to 8, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  },
+  "dcr_secondary2_mohm": {
+   "max": 1.0,
+   "cond": "pins 9 to 10, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "volt_time_V_us",
+   "reason": "The data sheet gives neither a volt-time product nor a saturation current."
+  },
+  {
+   "key": "package.body_mm",
+   "reason": "The sheet gives 23.37 mm max over the terminals x 20.57 mm max and a height of 9.14 mm max, no length of the body without the terminals."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

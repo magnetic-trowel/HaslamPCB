@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BUF634A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)BUF634A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/buf634a.pdf",
+   "revision": "SBOS948F, February 2019, revised May 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "556148100a323c7ca6973d934b7acbb6d25b324adc7bf03185e5dfb24aac0fad"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.25,
+   "typ": 15,
+   "max": 18,
+   "cond": "each side of a split supply",
+   "src": "ds",
+   "loc": "p. 4, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0085,
+   "cond": "BW pin at V-, VS = +-15 V, no load",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics: Wide-Bandwidth Mode"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Electrical Characteristics: Wide-Bandwidth Mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With the BW pin open the quiescent current is far lower (p. 6). The load current comes on top.",
+   "used": "the wide-bandwidth mode"
+  }
+ ]
+}

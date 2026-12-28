@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT24C16C",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT24C16C(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/753bb81f1f2e49f8bffec08ee74ae597.pdf?productCode=C116708",
+   "revision": "Atmel-8719B, 04/2013",
+   "retrieved": "2026-12-25",
+   "sha256": "72c6f7b17a74244469d23767fec6dd72161bca4fc35bb9b01aab8cf99cbbfec2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "max": 0.001,
+   "cond": "ICC, VCC = 5.0 V, read at 100 kHz: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 4, table 5-2"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC, VCC = 5.0 V, write at 100 kHz: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 4, table 5-2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the bus activity; idle it is 6 uA at most.",
+   "used": "reading as nominal, the maximum while writing as the high end."
+  }
+ ]
+}

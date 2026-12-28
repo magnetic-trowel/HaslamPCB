@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LV165A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LV165A(?![0-9])",
+ "summary": "SN74LV165A: 8-bit parallel-in serial-out shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lv165a.pdf",
+   "revision": "SCLS402R - APRIL 1998 - REVISED MARCH 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "684950d082f3ff3cd7a95baabcd1e512d94aa15fe4a114afd50a8de94652e047"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.7,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 3.8,
+   "cond": "VOH at VCC = 4.5 V, IOH = -12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 4.5 V, IOL = 12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 7.7,
+   "max": 11.9,
+   "cond": "tpd, CLK to QH, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 48.8,
+   "max": 125.9,
+   "cond": "junction to ambient, by package: D 86.2, DB 102.8, NS 89.4, PW 113.3, DGV 125.9, RGY 48.8, BQB 85.9",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

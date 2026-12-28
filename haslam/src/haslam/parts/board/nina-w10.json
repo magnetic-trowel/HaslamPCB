@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NINA-W102",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "NINA-W10[1-6]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.u-blox.com/sites/default/files/NINA-W10_DataSheet_UBX-17065507.pdf",
+   "revision": "UBX-17065507 R17",
+   "retrieved": "2026-12-25",
+   "sha256": "813c79aeee1864c11634bdc763e32349ef1ba2a7769035cbfc3badfe7460accb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.095,
+   "cond": "Wi-Fi receiving: typ 95 mA",
+   "src": "ds",
+   "loc": "p. 22, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.02,
+   "cond": "radio off, processor at 80 MHz: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 22, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.19,
+   "cond": "Wi-Fi sending at 16 dBm, 50 % duty cycle, average: typ 190 mA",
+   "src": "ds",
+   "loc": "p. 22, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Wi-Fi and Bluetooth module; receiving 95 mA, sending by Wi-Fi 190 mA as an average at 50 % duty cycle; the peak is not printed and is higher, processor alone at 80 MHz 20 mA. Typical values at 3.3 V.",
+   "used": "receiving as nominal, processor alone as the low end, sending as the high end."
+  }
+ ]
+}

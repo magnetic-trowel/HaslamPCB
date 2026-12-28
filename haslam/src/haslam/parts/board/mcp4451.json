@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP4451",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)MCP44[35][12]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/db849d610d714455bbfc81058c4fb819.pdf",
+   "revision": "DS22267A",
+   "retrieved": "2026-12-25",
+   "sha256": "3e69021e45ebc441b27d9c34a89cb9d6e8c7e9106f38d1fb1dc0bcbece6db296"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD; 1.8 V min for the serial interface alone",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "max": 0.0006,
+   "cond": "serial interface active, maximum only",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The current through the resistor elements is not in this number.",
+   "used": "the logic, bus active"
+  }
+ ]
+}

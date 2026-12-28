@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2737MTCX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2737MTCX: 2.2-16 V power input, 5 V supply, synchronous step-down controller for external N-channel transistors, 50 kHz to 2 MHz by a resistor, voltage mode with external compensation, 0.6 V reference, current limit by the low-side transistor, power good, does not latch off after an overvoltage or undervoltage, TSSOP-14 (PW0014A).",
+ "family": "LM2727 and LM2737",
+ "variants": [
+  {
+   "mpn": "LM2727MTCX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2737MTCX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2727.pdf",
+   "revision": "SNVS205D - AUGUST 2002 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "c4b9453d96c7e7dae987a6d9bd12b2fdaf3ad4e28fb7e457e61d377e877367f0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC, the control supply; the power input is separate",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_power_V": {
+   "min": 2.2,
+   "max": 16.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 155.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.589,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "VCC 4.5 to 5.5 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.2,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 1000.0,
+   "typ": 1500.0,
+   "max": 2000.0,
+   "cond": "SD 5 V, FB 0.55 V, 600 kHz",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "min": 150.0,
+   "typ": 400.0,
+   "max": 700.0,
+   "cond": "SD at 0 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 28.0,
+   "typ": 50.0,
+   "max": 65.0,
+   "cond": "ISEN, trip point, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 5.0,
+   "typ": 11.0,
+   "max": 15.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 490.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "RFADJ 42.2 kohm, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 3.0,
+   "cond": "HG, 350 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 2.0,
+   "cond": "HG, 350 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "300 kHz; 88 at 600 kHz",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 2000,
+   "cond": "by the resistor at FREQ, 590 to 11.3 kohm",
+   "src": "ds",
+   "loc": "p. 4 oscillator",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RFADJ = (20500/f)^1.0526 (kohm, kHz), from FREQ to ground",
+   "src": "ds",
+   "loc": "p. 10 eq. 3",
+   "set_by": "resistor",
+   "check": "300 kHz: 85.3 kohm (computed); the table prints 300 kHz at 88.7 kohm"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "check": "V_OUT 1.2 V with R_FB1 10 kohm: R_FB2 = 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "A resistor from ISEN to the switch node; 50 uA through it equals the drop of the low-side transistor at the limit: R_CS = R_DS(on)*I_LIM/50 uA",
+   "src": "ds",
+   "loc": "p. 11 current limit, p. 3 ISEN",
+   "check": "10 mohm, 15 A: 3 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "C_SS = t_SS/2.5e5 (F, s), from SS to ground",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "check": "3 ms: 12 nF, as printed",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "0.6 V and up; no upper figure in the tables"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-14 (PW0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "LG",
+   "3": "PGND",
+   "4": "SGND",
+   "5": "VCC",
+   "6": "PWGD",
+   "7": "ISEN",
+   "8": "EAO",
+   "9": "SS",
+   "10": "FB",
+   "11": "FREQ",
+   "12": "SD",
+   "13": "PGND",
+   "14": "HG"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 PW0014A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: the table has 300 kHz at 88.7 kohm, equation 3 gives 85.3 kohm for it (p. 10); they disagree by 4 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

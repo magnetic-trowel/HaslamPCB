@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP9700",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MCP970[01]A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/224dc170b980c0f1dc201e1f0bf006d6.pdf",
+   "revision": "DS20001942G",
+   "retrieved": "2026-12-24",
+   "sha256": "8fa5dbaa5899ea84c1ea0ddd5825fa5e55cd1391b8cad22093b533ebb2f1fe09"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD operating voltage range, MCP9700/9700A",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 6e-06,
+   "cond": "IDD operating current: typ 6 uA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.2e-05,
+   "cond": "IDD operating current: max 12 uA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ }
+}

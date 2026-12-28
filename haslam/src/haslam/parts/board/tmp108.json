@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP108",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP108(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp108.pdf",
+   "revision": "SBOS663A, April 2013, revised September 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "4c86932115d95810afee1f9a7e88d7f469d4b780606a13066e3d7d6abc4facf0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2e-06,
+   "cond": "IQ, serial bus inactive, 1 conversion per second (default): typ 2 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 4e-05,
+   "cond": "active quiescent current during a conversion, 25 degC: typ 40 uA",
+   "src": "ds",
+   "loc": "p. 15, conversion rate"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "On average 2 uA typ at one conversion per second, 18 uA typ at 16 per second; 40 uA typ during a conversion; bus traffic at 400 kHz adds 10 uA.",
+   "used": "the average at the default rate as nominal, a conversion as the high end."
+  }
+ ]
+}

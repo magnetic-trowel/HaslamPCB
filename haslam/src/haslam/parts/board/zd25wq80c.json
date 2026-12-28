@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ZD25WQ80C",
+ "manufacturer": "Zetta",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "ZD25WQ80C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5cd6e31d6002324007f2ac6a24bc337c.pdf?productCode=C7525143",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "1fe1d5d4bda69b48d372aa076da68119b155c6294558b9fe4fb3523d5eaec73f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "ICC2, read, 85 MHz: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 54, DC parameters, table 20"
+  },
+  "supply_max_A": {
+   "max": 0.007,
+   "cond": "ICC3, program: max 7.0 mA",
+   "src": "ds",
+   "loc": "p. 54, DC parameters, table 20"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 2.3 to 3.6 V: reading at 85 MHz 4.5 mA typ, 6 mA max, at 33 MHz 3 mA; program and erase 4.5 mA typ, 7 mA max.",
+   "used": "reading at 85 MHz as nominal, program as the high end."
+  }
+ ]
+}

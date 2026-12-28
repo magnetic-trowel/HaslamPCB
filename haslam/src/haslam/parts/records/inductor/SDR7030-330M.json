@@ -1,0 +1,190 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SDR7030-330M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "33 µH ±20 % unshielded ferrite drum power inductor (Bourns SDR7030), 7 × 7 × 3.3 mm (height max), DCR 230 mΩ max, Isat at 10 % drop 0.9 A, Irms at 30 °C rise 0.85 A; table values only.",
+ "family": "Bourns SDR7030, unshielded ferrite drum power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/sdr7030.pdf",
+   "revision": "Bourns SDR7030 series data sheet, REV. 03/18",
+   "retrieved": "2026-12-25",
+   "sha256": "703560a2d67d6030be23f97609ebb094260d1a7882d42d1b1fe5611bbb36f5a9"
+  }
+ ],
+ "package": {
+  "name": "7030 (7 x 7 mm, SDR7030)",
+  "body_mm": [
+   7.0,
+   7.0,
+   3.3
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -3.0,
+    0,
+    1.8,
+    2.4
+   ],
+   [
+    2,
+    3.0,
+    0,
+    1.8,
+    2.4
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 7.0 ±0.3 × 7.0 ±0.3 mm, height 3.0 ±0.3 mm (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 1.8 × 2.4 mm pads, 7.8 mm overall, 4.2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 33.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, Inductance",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, table header and General Specifications",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, table header and General Specifications",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 230.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.9,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "max": 0.85,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, I rms",
+   "cond": "DC current for a temperature rise of 30 °C, at 25 °C; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 13.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, Q",
+   "cond": "at 2520 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 2520.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, Test Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 24.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, SRF",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_10pct_A": {
+   "typ": 0.9,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_30K_rise_A": {
+   "max": 0.85,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, I rms",
+   "cond": "DC current for a temperature rise of 30 °C, at 25 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 30,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, I rms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.9,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SDR7030-330M, I sat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

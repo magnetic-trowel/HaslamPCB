@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT232H",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT232H[LQP]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/399319f3264f4fe2b32da5617add55e3.pdf",
+   "revision": "Version 1.81",
+   "retrieved": "2026-12-24",
+   "sha256": "7976683a05f0018128affe227f0b722c77643139847f2de2368d6a82f96d08a7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.054,
+   "cond": "computed: core Icc1 typ 24 mA, normal operation, + PHY Iccphy typ 30 mA at 480 MHz (p. 50)",
+   "src": "ds",
+   "loc": "p. 48, Tables 5.2 and 5.4",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.084,
+   "cond": "computed: core Icc1 typ 24 mA (p. 48, no maximum printed) + PHY Iccphy max 60 mA",
+   "src": "ds",
+   "loc": "p. 50, Table 5.4",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core and PHY are given apart; p. 48 also prints 52 to 54 mA into the regulator pin. The port pins' load current is not included.",
+   "used": "the sum of both."
+  }
+ ]
+}

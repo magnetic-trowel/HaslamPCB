@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN334",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN33[0247]G?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan334.pdf",
+   "revision": "SLLSEQ7F, 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "cfa3317f153e7acec66e34a08c39fdbb0818299d9df8bd567a39b530f3cb38f1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_min_A": {
+   "max": 0.0035,
+   "cond": "ICC normal mode, recessive: max 3.5 mA",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "max": 0.055,
+   "cond": "ICC normal mode, dominant, TXD = 0 V, RL = 60 ohm (typical bus load): max 55 mA",
+   "src": "ds",
+   "loc": "p. 6, 5.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Only maxima are printed: dominant 55 mA into 60 ohm, 60 mA into 50 ohm; recessive 3.5 mA; silent 2.5 mA. The same table covers TCAN330, 332, 334 and 337.",
+   "used": "the dominant maximum into 60 ohm, and the recessive maximum for the low end."
+  }
+ ]
+}

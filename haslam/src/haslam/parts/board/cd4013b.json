@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4013B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4013B?(?![0-9AU])",
+ "summary": "CD4013B: dual D flip-flop with set and reset.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4013b.pdf",
+   "revision": "SCHS023E - NOVEMBER 1998 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "426ea8a5c9f8f4d01e34d55d389a8b9d4c6d35ff0bb6f663f3c01b3e009d44ff"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 0.02,
+   "max": 4.0,
+   "cond": "IDDmax, VIN = 0 or 15 V, VDD = 15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "tPHL, tPLH, clock to Q, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 47.1,
+   "max": 121.0,
+   "cond": "junction to ambient, by package: N 47.1, D 92.5, NS 89.3, PW 121",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

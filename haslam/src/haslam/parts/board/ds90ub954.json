@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB954-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB954",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub954-q1.pdf",
+   "revision": "SNLS570C, August 2017, revised January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "8de3c5048f9755a77e00a745b8de96109cd2b3870d4372c97ebd17516d066350"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.245,
+   "cond": "computed: 240 mA + 5 mA, VDD18 and VDDIO, two inputs, four lanes",
+   "src": "ds",
+   "loc": "p. 11, section 6.5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.289,
+   "cond": "computed: 279 mA + 10 mA, VDD18 and VDDIO, two inputs, four lanes, maxima",
+   "src": "ds",
+   "loc": "p. 11, section 6.5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One 1.8 V supply and the I/O supply; the values are their sum. Two inputs at 4 Gbps, four CSI-2 lanes at 1.6 Gbps 240 + 5 mA typ, 279 + 10 mA max; one input at 1.867 Gbps (p. 12) 150 + 5 mA typ, 205 + 10 mA max. With an external 1.1 V supply 110 mA from 1.8 V and 100 mA from 1.1 V, typical.",
+   "used": "two inputs at 4 Gbps, internal 1.1 V regulator, as nominal and maximum."
+  }
+ ]
+}

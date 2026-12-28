@@ -1,0 +1,356 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ABS10",
+ "manufacturer": "MDD (Microdiode)",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "ABS10: bridge rectifier, 1 A, 1000 V, ABS.",
+ "family": "MDD ABS2 to ABS10, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "ABS2",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABS6",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABS10",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b613c3587cc45abe0760b7c155d1bb59.pdf?productCode=C65028",
+   "revision": "Rev:2025A3",
+   "retrieved": "2026-12-25",
+   "sha256": "2d808f0163fcaf70def60280406892cf1fd170fe2c2101a560a6425da77ce8be",
+   "note": "copy of the maker's sheet kept by LCSC under C65028"
+  }
+ ],
+ "package": {
+  "name": "ABS",
+  "body_mm": [
+   5.1,
+   4.7,
+   1.42
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.86,
+    -2.0,
+    1,
+    0.9
+   ],
+   [
+    "2",
+    -2.86,
+    2.0,
+    1,
+    0.9
+   ],
+   [
+    "3",
+    2.86,
+    2.0,
+    1,
+    0.9
+   ],
+   [
+    "4",
+    2.86,
+    -2.0,
+    1,
+    0.9
+   ]
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "MINUS",
+   "3": "AC1",
+   "4": "AC2"
+  },
+  "src": "ds",
+  "loc": "p. 3 mounting pad layout"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1000.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 1.0,
+   "cond": "output of the bridge, case at 125 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 35.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.1,
+   "cond": "1 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 13.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 72.0,
+   "cond": "junction to ambient, 38 x 38 mm copper pad",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 100.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 20.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0104,
+     0.5798
+    ],
+    [
+     0.04503,
+     0.687
+    ],
+    [
+     0.1577,
+     0.7909
+    ],
+    [
+     0.4555,
+     0.8947
+    ],
+    [
+     1.106,
+     1.002
+    ],
+    [
+     2.299,
+     1.115
+    ],
+    [
+     4.176,
+     1.237
+    ],
+    [
+     6.751,
+     1.373
+    ],
+    [
+     9.902,
+     1.524
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     35.38,
+     0.429
+    ],
+    [
+     69.68,
+     0.4786
+    ],
+    [
+     111.3,
+     0.5226
+    ],
+    [
+     199.5,
+     0.6024
+    ],
+    [
+     268.4,
+     0.6417
+    ],
+    [
+     372.3,
+     0.6692
+    ],
+    [
+     880.8,
+     0.7372
+    ],
+    [
+     966.5,
+     0.7688
+    ],
+    [
+     1010.0,
+     0.819
+    ],
+    [
+     1029.0,
+     0.8922
+    ],
+    [
+     1044.0,
+     0.9993
+    ],
+    [
+     1057.0,
+     1.221
+    ],
+    [
+     1068.0,
+     1.727
+    ],
+    [
+     1078.0,
+     3.001
+    ],
+    [
+     1087.0,
+     6.798
+    ],
+    [
+     1096.0,
+     21.29
+    ],
+    [
+     1105.0,
+     97.91
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1031,
+     31.03
+    ],
+    [
+     0.2315,
+     25.11
+    ],
+    [
+     0.5425,
+     20.02
+    ],
+    [
+     1.28,
+     15.88
+    ],
+    [
+     2.931,
+     12.67
+    ],
+    [
+     6.288,
+     10.26
+    ],
+    [
+     12.19,
+     8.519
+    ],
+    [
+     20.58,
+     7.327
+    ],
+    [
+     29.21,
+     6.593
+    ],
+    [
+     44.36,
+     5.754
+    ],
+    [
+     58.51,
+     5.207
+    ],
+    [
+     73.53,
+     4.73
+    ],
+    [
+     96.54,
+     4.178
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here anticlockwise from plus, seen from above."
+ ],
+ "gaps": [
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32H723xE/xG",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32H723",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2745b8cc1d9d9b0de7348c600b344a0b.pdf",
+   "revision": "DS13313 Rev 1, July 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "c3741ebfd15024ac611af90be49f25344804b1321ef810975e1322c9a5e840c1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.22,
+   "cond": "Run mode from Flash, 550 MHz, all peripherals enabled: typ 220 mA",
+   "src": "ds",
+   "loc": "p. 99, Table 21, cache on"
+  },
+  "supply_min_A": {
+   "typ": 0.145,
+   "cond": "Run mode from Flash, 550 MHz, all peripherals disabled: typ 145 mA",
+   "src": "ds",
+   "loc": "p. 99, Table 21, cache on"
+  },
+  "supply_max_A": {
+   "max": 0.36,
+   "cond": "Run mode from Flash, 550 MHz, all peripherals enabled, 85 C: max 360 mA",
+   "src": "ds",
+   "loc": "p. 99, Table 21, cache on"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. I/O pin load current and the analogue blocks are not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Low end, nominal and maximum as named in the conditions, all at the highest clock."
+  }
+ ]
+}

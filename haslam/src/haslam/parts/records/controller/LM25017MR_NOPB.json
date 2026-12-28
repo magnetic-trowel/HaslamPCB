@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25017MR/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25017MR: 7.5-48 V input, 650 mA synchronous step-down converter with integrated 0.8 ohm and 0.45 ohm switches, constant on-time without loop compensation, up to 1 MHz by a resistor, input undervoltage lockout pin, 1.225 V reference, HSOIC-8 with pad (DDA0008B).",
+ "family": "LM25017",
+ "variants": [
+  {
+   "mpn": "LM25017MR/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM25017SD/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25017.pdf",
+   "revision": "SNVS951F - DECEMBER 2012 - REVISED MAY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "3ba6320d31a84d241edb0de9a007301bda29f03ab18c56419f46ebbce037367e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 7.5,
+   "max": 48.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 53.0,
+   "cond": "VIN, UVLO to RTN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.65,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1750.0,
+   "cond": "not switching, FB at 3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 225.0,
+   "cond": "UVLO at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_uvlo_rising_V": {
+   "min": 4.15,
+   "typ": 4.5,
+   "max": 4.9,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 800.0,
+   "max": 1800.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "max": 1000.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 1.02,
+   "max": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.225,
+   "max": 1.25,
+   "cond": "trip point for switch on",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_threshold_V": {
+   "min": 1.19,
+   "typ": 1.225,
+   "max": 1.26,
+   "cond": "UVLO rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_ns": {
+   "min": 188.0,
+   "typ": 250.0,
+   "max": 336.0,
+   "cond": "VIN 48 V, 100 kohm at RON",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "lowest on-time the sheet recommends, for proper current limit",
+   "src": "ds",
+   "loc": "p. 11 text",
+   "method": "text"
+  },
+  "off_time_min_ns": {
+   "typ": 144.0,
+   "cond": "FB at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 37.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 30.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 6.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 24.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(9e-11*R_ON) (Hz, V, ohm), R_ON from VIN to RON, in continuous conduction",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "set_by": "resistor",
+   "check": "V_OUT 10 V, 237 kohm: 469 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.225 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "check": "V_OUT 10 V with R_FB1 1 kohm: R_FB2 = 7.163 kohm (computed)"
+  },
+  "uvlo_divider": {
+   "expr": "R_UV2 = V_HYS/20 uA from the input to UVLO, V_IN(rising) = 1.225 V*(1 + R_UV2/R_UV1), R_UV1 from UVLO to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 18 and 19",
+   "check": "12 V with 2.5 V of hysteresis: 125 and 14.2 kohm (computed; the sheet has 14.53 kohm)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 1 MHz"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "RTN",
+   "2": "VIN",
+   "3": "UVLO",
+   "4": "RON",
+   "5": "FB",
+   "6": "VCC",
+   "7": "BST",
+   "8": "SW",
+   "9": "RTN (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 DDA0008B land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "on_time_min_ns"
+   ],
+   "says": "on_time_min_ns: equation 1 gives the frequency with K = 9e-11 (p. 10), equation 3 the on-time with 1e-10 (p. 11); they disagree by 11 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

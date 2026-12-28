@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5021MMX-2/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5021MMX-2/NOPB: 8-30 V supply offline flyback and forward controller for an external MOSFET, 25 uA start-up current, peak current mode, clock by a resistor, skip mode and hiccup, 50 % duty, VSSOP-8 (DGK0008A).",
+ "family": "LM5021",
+ "variants": [
+  {
+   "mpn": "LM5021MMX-1/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5021MMX-2/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5021.pdf",
+   "revision": "SNVS359E - MAY 2005 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "cb10e409682540827402da2196fce1a1505260843838fc405a7a7ef81b14d075"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "VIN",
+   "3": "VCC",
+   "4": "OUT",
+   "5": "GND",
+   "6": "CS",
+   "7": "RT/SYNC",
+   "8": "SS"
+  },
+  "src": "ds",
+  "loc": "p. 36 DGK0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 30.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3750.0,
+   "cond": "COMP 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 163.3,
+   "cond": "DGK package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 56.7,
+   "cond": "DGK package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "startup_uA": {
+   "typ": 18.0,
+   "max": 25.0,
+   "cond": "VIN 15 V, RT 44.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_start_V": {
+   "min": 17.0,
+   "typ": 20.0,
+   "max": 23.0,
+   "cond": "VIN, VCC regulator starts",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_stop_V": {
+   "typ": 7.25,
+   "cond": "VIN, VCC regulator stops",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 6.5,
+   "typ": 7.0,
+   "max": 7.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.3,
+   "typ": 5.8,
+   "max": 6.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 8.0,
+   "typ": 8.5,
+   "max": 9.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 35.0,
+   "cond": "VIN 15 V, RT 44.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "VIN 15 V, RT 44.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 90.0,
+   "cond": "VIN 15 V, RT 44.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 15.0,
+   "typ": 22.0,
+   "max": 30.0,
+   "cond": "VIN 15 V, RT 44.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.3,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.7,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 10.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 50.0,
+   "cond": "VIN 15 V, RT 44.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 135.0,
+   "typ": 150.0,
+   "max": 165.0,
+   "cond": "RT 44.2 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_13k3_kHz": {
+   "min": 440.0,
+   "typ": 500.0,
+   "max": 560.0,
+   "cond": "RT 13.3 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 6.63e9/(2*f_SW), from RT to GND, the oscillator runs at twice the output frequency",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "method": "text",
+   "check": "computed: 22.1 kohm: 150 kHz at the output",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "Table points only, no range."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

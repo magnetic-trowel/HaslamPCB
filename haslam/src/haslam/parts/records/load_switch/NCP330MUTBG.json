@@ -1,0 +1,288 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP330MUTBG",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP330MUTBG: 1.8 to 5.5 V, 3 A, 26 mOhm N-channel load switch with 2 ms soft start and reverse blocking, on by itself when the input is powered, UDFN-4 (1.2 x 1.6 mm, case 517CE).",
+ "family": "onsemi NCP330, load switch",
+ "variants": [
+  {
+   "mpn": "NCP330MUTBG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp330-d.pdf",
+   "revision": "September, 2026 - Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "da30ba959f67e4f022dfca63716952908227201dcc5f122b8952345f30c99acd"
+  }
+ ],
+ "package": {
+  "name": "UDFN-4 (1.2 x 1.6 mm, case 517CE)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.725,
+    -0.25,
+    0.45,
+    0.25
+   ],
+   [
+    "2",
+    -0.725,
+    0.25,
+    0.45,
+    0.25
+   ],
+   [
+    "3",
+    0.725,
+    0.25,
+    0.45,
+    0.25
+   ],
+   [
+    "4",
+    0.725,
+    -0.25,
+    0.45,
+    0.25
+   ],
+   [
+    "5",
+    0,
+    0,
+    0.5,
+    0.86
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "OUT",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 10 mounting footprint: 1.90 over the rows, lands 0.45 x 0.25, pitch 0.50, pad 0.50 x 0.86 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, OUT, EN; -7 to 7 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "maximum DC current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 26.0,
+   "cond": "VIN 3 V and 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 500.0,
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "VIN 5 V, 1 uF, 125 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.15,
+   "max": 1.0,
+   "cond": "VOUT 4.2 V, VIN 0 V, disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "typ": 25.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.0,
+   "cond": "UDFN-4; depends on the board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 5.0,
+   "cond": "1 ms at 217 Hz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 50.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.15,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.85,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 500.0,
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "VIN 5 V, input applied to 10 % of the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.8,
+     33.9
+    ],
+    [
+     2.4,
+     31.6
+    ],
+    [
+     3.0,
+     30.7
+    ],
+    [
+     3.7,
+     30.5
+    ],
+    [
+     5.5,
+     30.5
+    ]
+   ],
+   "cond": "typical, 1 A, 25 C",
+   "method": "digitized",
+   "loc": "p. 5 Figure 5, 1 A",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  },
+  "rds_on_vs_vin_85C": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.8,
+     42.3
+    ],
+    [
+     2.4,
+     39.3
+    ],
+    [
+     3.0,
+     38.3
+    ],
+    [
+     3.2,
+     38.2
+    ],
+    [
+     5.5,
+     38.1
+    ]
+   ],
+   "cond": "typical, 1 A, 85 C",
+   "method": "digitized",
+   "loc": "p. 5 Figure 6, 1 A",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "shutdown_uA",
+   "reason": "The table has the current with no load only."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures are against the input voltage at -40, 25 and 85 C: rds_on_vs_vin and rds_on_vs_vin_85C are two of them."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_vs_vin"
+   ],
+   "says": "The table gives 26 mOhm typ at 3 and 5 V, TJ 25 C; Figure 5 draws 30.5 mOhm at 1 A and 25 C.",
+   "used": "the table in rds_on_mohm, the figure in the curves"
+  }
+ ]
+}

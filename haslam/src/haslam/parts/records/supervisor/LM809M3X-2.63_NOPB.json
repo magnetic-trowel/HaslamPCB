@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM809M3X-2.63/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "LM809M3X-2.63/NOPB: Reset chip for one supply, 2.63 V, push-pull, active low, 240 ms, SOT-23-3 (DBZ0003A).",
+ "family": "LM809, LM810",
+ "variants": [
+  {
+   "mpn": "LM809M3X-4.63/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM809M3X-4.38/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM809M3X-3.08/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM809M3X-2.93/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM809M3X-2.63/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM810M3X-4.63/NOPB",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm809.pdf",
+   "revision": "SNVS052E - SEPTEMBER 1999 - REVISED APRIL 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "e95efdb789aa7ac6ec11e1e1dc82947dd880797f16d4a519639cca3b6e1b101d"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 18 DBZ0003A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.55,
+   "max": 2.7,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 3.04,
+   "cond": "the limits of the threshold from its typical 2.63 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 reset threshold",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "typ": 240.0,
+   "max": 560.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "50 uA; supply above 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "1.2 mA, supply at the lowest threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "-40 to 105 C ambient; from 1.0 V at 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "supply_A": {
+   "typ": 1.5e-05,
+   "max": 5e-05,
+   "cond": "supply below 3.6 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "85 to 105 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 20.0,
+   "cond": "supply from the threshold to 100 mV below it",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "absolute maximum; the characteristics reach as far",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 252.0,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "reset_timeout_hot_ms": {
+   "min": 100.0,
+   "max": 840.0,
+   "cond": "85 to 105 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 30.0,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 113.3,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "threshold_25C_V": {
+   "min": 2.59,
+   "typ": 2.63,
+   "max": 2.66,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_hot_V": {
+   "min": 2.5,
+   "max": 2.76,
+   "cond": "falling supply, 85 to 105 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reset_timeout_to_C": {
+   "max": 85,
+   "cond": "above it reset_timeout_hot_ms holds",
+   "src": "ds",
+   "loc": "p. 5 reset timeout period",
+   "method": "computed"
+  },
+  "threshold_to_C": {
+   "max": 85,
+   "cond": "above it threshold_hot_V holds",
+   "src": "ds",
+   "loc": "p. 5 reset threshold",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "hysteresis_mV",
+   "reason": "The sheet names no hysteresis."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 8 (p. 8) is a picture without readable lines."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

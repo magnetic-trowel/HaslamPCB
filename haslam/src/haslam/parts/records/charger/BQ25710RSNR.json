@@ -1,0 +1,565 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25710RSNR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25710RSNR: 3.5-26 V input buck-boost battery charge controller for one to four lithium cells, set over SMBus, narrow voltage DC power path, four external N-channel transistors, 800 kHz or 1.2 MHz, output of 3 to 20.8 V back to the input, WQFN-32 (RSN0032B).",
+ "family": "BQ25710",
+ "variants": [
+  {
+   "mpn": "BQ25710RSNR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25710.pdf",
+   "revision": "SLUSD20B - JULY 2018 - REVISED APRIL 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "b98ebf3d705762351cb3b5490bdb18310f453c8ba43104d3a037a235f25f1ea3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 26.0,
+   "cond": "input operating range, table; recommended up to 24 V",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VBUS",
+   "src": "ds",
+   "loc": "p. 9 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 30.0,
+   "cond": "SW1, SW2; -4 V for 25 ns",
+   "src": "ds",
+   "loc": "p. 9 Absolute Maximum Ratings"
+  },
+  "vreg_V": {
+   "min": 1.024,
+   "max": 19.2,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "vsys_min_V": {
+   "min": 1.024,
+   "max": 19.2,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "charge_sense_mV": {
+   "min": 0.0,
+   "max": 81.28,
+   "cond": "SRP to SRN",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "input_sense_mV": {
+   "min": 0.5,
+   "max": 64.0,
+   "cond": "ACP to ACN",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "iprecharge_A": {
+   "typ": 0.384,
+   "cond": "clamp of the precharge current, two or more cells",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "sense_gain_input_V_V": {
+   "typ": 20.0,
+   "cond": "IADPT pin, one of two settings",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "regn_V": {
+   "min": 5.7,
+   "typ": 6.0,
+   "max": 6.3,
+   "cond": "VBUS 10 V",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.3,
+   "typ": 2.55,
+   "max": 2.8,
+   "cond": "VBUS rising",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "start_vbus_V": {
+   "min": 3.2,
+   "typ": 3.5,
+   "max": 3.9,
+   "cond": "VBUS rising, converter enable",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "vin_ovp_V": {
+   "min": 25.0,
+   "typ": 26.0,
+   "max": 27.0,
+   "cond": "VBUS rising",
+   "src": "ds",
+   "loc": "p. 15 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 22.0,
+   "max": 45.0,
+   "cond": "VBAT 18 V, low power mode",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "temperature increasing",
+   "src": "ds",
+   "loc": "p. 16 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1020.0,
+   "typ": 1200.0,
+   "max": 1380.0,
+   "cond": "REG0x12[9] = 0; 800 typ with it at 1",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 6.0,
+   "cond": "HIDRV1 and HIDRV2",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.3,
+   "max": 2.2,
+   "cond": "HIDRV1; HIDRV2 1.5 typ, 2.4 max",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 6.0,
+   "cond": "LODRV1; LODRV2 7.6 typ",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.7,
+   "max": 2.6,
+   "cond": "LODRV1; LODRV2 2.9 typ, 4.6 max",
+   "src": "ds",
+   "loc": "p. 17 Specifications"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 10 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 10 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 10 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 10 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 10 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 10 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 680,
+   "max": 1380,
+   "cond": "800 typ and 1200 typ, the two register settings, with tolerance",
+   "src": "ds",
+   "loc": "p. 17 PWM switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Register: 1.2 MHz with REG0x12[9] = 0, 800 kHz with 1",
+   "set_by": "register",
+   "src": "ds",
+   "loc": "p. 17 PWM switching frequency",
+   "check": "two settings: 680 to 920 and 1020 to 1380 kHz"
+  },
+  "charge_current": {
+   "expr": "ChargeCurrent() register in 64 mA steps, 64 mA to 8.128 A, with a 10 mohm sense resistor; other resistors scale it by 10 mohm/R_SR",
+   "src": "ds",
+   "loc": "p. 55 charge current register",
+   "check": "register 1000h, 64 steps: 4096 mA at 10 mohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "no ratio: a clamp, see iprecharge_A"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "no termination in the chip: the host stops the charge"
+  },
+  {
+   "key": "recharge_drop_V",
+   "reason": "the host restarts the charge"
+  },
+  {
+   "key": "icharge_max_A",
+   "reason": "follows the transistors and the sense resistor: 81.28 mV over R_SR at most"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives input currents only while switching, for a given gate charge"
+  },
+  {
+   "key": "battery_leakage_uA",
+   "reason": "see battery_standby_uA"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger with external transistors"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "the threshold between precharge and fast charge follows the minimum system voltage; the sheet prints only the falling threshold for one cell, 2.8 V typ"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-32 (RSN0032B)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "VBUS",
+   "2": "ACN",
+   "3": "ACP",
+   "4": "CHRG_OK",
+   "5": "OTG/VAP",
+   "6": "ILIM_HIZ",
+   "7": "VDDA",
+   "8": "IADPT",
+   "9": "IBAT",
+   "10": "PSYS",
+   "11": "PROCHOT",
+   "12": "SDA",
+   "13": "SCL",
+   "14": "CMPIN",
+   "15": "CMPOUT",
+   "16": "COMP1",
+   "17": "COMP2",
+   "18": "CELL_BATPRESZ",
+   "19": "SRN",
+   "20": "SRP",
+   "21": "BATDRV",
+   "22": "VSYS",
+   "23": "SW2",
+   "24": "HIDRV2",
+   "25": "BTST2",
+   "26": "LODRV2",
+   "27": "PGND",
+   "28": "REGN",
+   "29": "LODRV1",
+   "30": "BTST1",
+   "31": "HIDRV1",
+   "32": "SW1",
+   "33": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.925,
+    -1.4,
+    0.55,
+    0.2
+   ],
+   [
+    "2",
+    -1.925,
+    -1.0,
+    0.55,
+    0.2
+   ],
+   [
+    "3",
+    -1.925,
+    -0.6,
+    0.55,
+    0.2
+   ],
+   [
+    "4",
+    -1.925,
+    -0.2,
+    0.55,
+    0.2
+   ],
+   [
+    "5",
+    -1.925,
+    0.2,
+    0.55,
+    0.2
+   ],
+   [
+    "6",
+    -1.925,
+    0.6,
+    0.55,
+    0.2
+   ],
+   [
+    "7",
+    -1.925,
+    1.0,
+    0.55,
+    0.2
+   ],
+   [
+    "8",
+    -1.925,
+    1.4,
+    0.55,
+    0.2
+   ],
+   [
+    "9",
+    -1.4,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "10",
+    -1.0,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "11",
+    -0.6,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "12",
+    -0.2,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "13",
+    0.2,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "14",
+    0.6,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "15",
+    1.0,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "16",
+    1.4,
+    1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "17",
+    1.925,
+    1.4,
+    0.55,
+    0.2
+   ],
+   [
+    "18",
+    1.925,
+    1.0,
+    0.55,
+    0.2
+   ],
+   [
+    "19",
+    1.925,
+    0.6,
+    0.55,
+    0.2
+   ],
+   [
+    "20",
+    1.925,
+    0.2,
+    0.55,
+    0.2
+   ],
+   [
+    "21",
+    1.925,
+    -0.2,
+    0.55,
+    0.2
+   ],
+   [
+    "22",
+    1.925,
+    -0.6,
+    0.55,
+    0.2
+   ],
+   [
+    "23",
+    1.925,
+    -1.0,
+    0.55,
+    0.2
+   ],
+   [
+    "24",
+    1.925,
+    -1.4,
+    0.55,
+    0.2
+   ],
+   [
+    "25",
+    1.4,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "26",
+    1.0,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "27",
+    0.6,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "28",
+    0.2,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "29",
+    -0.2,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "30",
+    -0.6,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "31",
+    -1.0,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "32",
+    -1.4,
+    -1.925,
+    0.2,
+    0.55
+   ],
+   [
+    "33",
+    0,
+    0,
+    2.8,
+    2.8
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 91 RSN0032B land pattern"
+ }
+}

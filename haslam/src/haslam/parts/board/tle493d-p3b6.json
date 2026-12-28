@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE493D-P3B6",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TLE493D-?P3(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c964f3c156e5badc9ee634843991b18b.pdf?productCode=C43133550",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "e438e69e8ea79e122125efe81ad6ca218fcbe53c0b8ff596f431a53eccb56b7b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0042,
+   "max": 0.006,
+   "cond": "IDD_active, ADC active: typ 4.2 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0085,
+   "cond": "IDD_pu, supply current at power up: max 8.5 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "While converting 4.2 mA typ, 6 mA max, at power-up 8.5 mA max; power-down 500 nA; the average of the low-power modes is far less by their update rate.",
+   "used": "converting as nominal, the power-up as the high end."
+  }
+ ]
+}

@@ -175,6 +175,13 @@
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
   "clock_kHz": {
    "min": 595.0,
    "typ": 700.0,
@@ -273,8 +280,8 @@
    "src": "ds",
    "loc": "p. 5 fSW",
    "method": "table",
-   "check": "700 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 393 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "700 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 393 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",

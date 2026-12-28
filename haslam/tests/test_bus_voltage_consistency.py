@@ -107,9 +107,9 @@ def test_external_switch_does_not_hide_its_controllers_supply_response():
     assert E.own_input_pin(observer, cell, parts)
 
 
-def _controller(bus, vin, link="0R", value="LM25145RGYR", vcc="VCC", names=("VIN", "VCC"), more=(), extra=()):
+def _controller(bus, vin, link="0R", value="LM25143RHAR", vcc="VCC", names=("VIN", "VCC"), more=(), extra=()):
     """A buck controller with its two transistors outside; its VIN pin on net `vin`, behind resistor `link` from the bus.
-    names: its input and regulator pins' names; more: further pins (name, net); extra: further parts."""
+    value: a part the library has no record of; names: its input and regulator pins' names; more: further pins (name, net); extra: further parts."""
     parts = [
         fp("J1", "Conn_01x02", "Connector_Generic:Conn_01x02", [("1", bus, "", "passive"), ("2", "GND", "", "passive")]),
         IC("U2", value, "Package_DFN_QFN:VQFN-20", [

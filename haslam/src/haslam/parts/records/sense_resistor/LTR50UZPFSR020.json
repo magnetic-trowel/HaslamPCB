@@ -1,0 +1,111 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTR50UZPFSR020",
+ "manufacturer": "ROHM",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "LTR50UZPFSR020: current-sense resistor, thick film chip with long side terminals, 20 mohm, 1020.",
+ "family": "ROHM LTR, thick film shunt resistors with long side terminals",
+ "variants": [
+  {
+   "mpn": "LTR18EZPFSR047",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTR50UZPFSR020",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/passive/resistor/chip_resistor/ltr-low-e.pdf",
+   "revision": "2026.10 Rev.003",
+   "retrieved": "2026-12-25",
+   "sha256": "bf916947f351637f10c3e371bc10dbaaa4de78aa1166c16b9245f557be7e62ce"
+  }
+ ],
+ "package": {
+  "name": "1020",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 size column"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 20,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 composition of part number",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "min": 0.0,
+   "max": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 155.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives no inductance."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "power_zero_C",
+   "reason": "The sheet is a series overview without a derating curve."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

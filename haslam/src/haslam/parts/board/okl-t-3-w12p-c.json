@@ -1,0 +1,123 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OKL-T/3-W12P-C",
+ "manufacturer": "Murata",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)OKL2?-T.?3-W12(?!\\d)",
+ "summary": "non-isolated step-down module, 3 A, adjustable output, surface mount",
+ "family": "Murata OKL-T/3-W12",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/6947/A700000014960229.pdf",
+   "revision": "C05 (OCT-2025)",
+   "retrieved": "2026-12-25",
+   "sha256": "d8ccac2bdbbc7bcb4bc17a0c3b33a4f19dff6dfff7199eafc5cbbcdf374c80a8"
+  }
+ ],
+ "params": {
+  "vin_min_V": {
+   "min": 4.5,
+   "cond": "input voltage range; the output has to stay below the input",
+   "src": "ds",
+   "loc": "p. 3, Functional Specifications"
+  },
+  "vin_max_V": {
+   "max": 14.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 3, Functional Specifications"
+  },
+  "vout_V": {
+   "min": 0.591,
+   "max": 5.5,
+   "cond": "set by a resistor on the trim pin",
+   "src": "ds",
+   "loc": "p. 2, Ordering Guide"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 2, Ordering Guide"
+  },
+  "efficiency_full_load_pct": {
+   "min": 91.0,
+   "typ": 93.0,
+   "cond": "full load, 12 V input, 5 V output",
+   "src": "ds",
+   "loc": "p. 3, Functional Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 20000.0,
+   "cond": "no load, 12 V input, 1 V output: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 3, Functional Specifications"
+  },
+  "input_full_load_A": {
+   "typ": 1.34,
+   "cond": "full load, 12 V input, 5 V output",
+   "src": "ds",
+   "loc": "p. 3, Functional Specifications"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "fixed switching frequency",
+   "src": "ds",
+   "loc": "p. 3, Functional Specifications"
+  },
+  "ripple_mV": {
+   "typ": 60.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 12 V input, 5 V output, 10 uF ceramic capacitor",
+   "src": "ds",
+   "loc": "p. 4, Functional Specifications"
+  },
+  "cout_max_uF": {
+   "max": 200.0,
+   "cond": "largest capacitive load of low resistance (1 to 10 mOhm)",
+   "src": "ds",
+   "loc": "p. 4, Functional Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 4, Functional Specifications"
+  }
+ },
+ "package": {
+  "name": "LGA12 12.2x12.2x6.2mm",
+  "body_mm": [
+   12.2,
+   12.2,
+   6.2
+  ],
+  "pins": {
+   "1": "CTRL",
+   "2": "VIN",
+   "3": "GND",
+   "4": "VOUT",
+   "5": "SENSE",
+   "6": "TRIM",
+   "7": "GND",
+   "8": "NC",
+   "9": "SEQ",
+   "10": "PG",
+   "11": "NC",
+   "12": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 2, Ordering Guide (pins: p. 12)"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ],
+ "notes": [
+  "P and N in the name are the logic of the on/off pin; OKL2 adds the tracking input on pin 9, which is not connected in OKL."
+ ]
+}

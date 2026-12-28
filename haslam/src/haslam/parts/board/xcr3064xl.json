@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XCR3064XL",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "XCR3064(?!\\d)",
+ "summary": "CPLD, 64 macrocells, 3.3 V",
+ "family": "AMD CoolRunner XPLA3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.components.ru/media/PDF/780189.pdf",
+   "revision": "DS017 (v2.4) September 15, 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "ccc1235599063488a60fbc22bcba37d5958a5978306cfc57c5f641802bf07303"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0085,
+   "cond": "running at 40 MHz, 3.3 V, typical, 16-bit counter in every function block, 25 C, no output load: typ 8.50 mA",
+   "src": "ds",
+   "loc": "p. 1, Table 1"
+  },
+  "supply_min_A": {
+   "typ": 0.00024,
+   "cond": "running at 1 MHz, 3.3 V, typical, 16-bit counter in every function block, 25 C, no output load: typ 0.24 mA",
+   "src": "ds",
+   "loc": "p. 1, Table 1"
+  },
+  "supply_max_A": {
+   "typ": 0.03627,
+   "cond": "running at 180 MHz, the fastest clock of the table, 3.3 V, typical, 16-bit counter in every function block, 25 C, no output load: typ 36.27 mA",
+   "src": "ds",
+   "loc": "p. 1, Table 1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current is proportional to the clock (36.27 mA at 180 MHz) and near zero without one; the clock is not known from the board text.",
+   "used": "40 MHz as the nominal value, near the 50 MHz for which the sheet prints a maximum of 15 mA; the slowest and the fastest printed clock as the two ends."
+  }
+ ]
+}

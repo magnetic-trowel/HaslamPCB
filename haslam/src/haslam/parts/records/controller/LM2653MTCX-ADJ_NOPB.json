@@ -1,0 +1,344 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2653MTCX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2653MTCX-ADJ: 4-14 V input, 1.5 A synchronous step-down converter with integrated 75 mohm switches, 300 kHz fixed frequency, current mode with a sleep mode at light load, external compensation, 1.238 V reference, power good, soft start and shutdown pin, TSSOP-16 (PW0016A).",
+ "family": "LM2653",
+ "variants": [
+  {
+   "mpn": "LM2653MTCX-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2653.pdf",
+   "revision": "SNVS050E - NOVEMBER 1999 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "050b2dbbc52c0b78a50cf38444f570e3a44680fbde2480023b682e67da8383ea"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 14.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "load range of the regulation figures; title of the sheet",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 140.0,
+   "cond": "no heat sinking, worst case",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.238,
+   "max": 1.263,
+   "cond": "0.9 A; limits over temperature",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.8,
+   "max": 3.95,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.55,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "VIN 5 V, output 2.5 V; limits over temperature",
+   "src": "ds",
+   "loc": "p. 2 Specifications",
+   "type": "peak (high side)"
+  },
+  "quiescent_uA": {
+   "typ": 1700.0,
+   "max": 2000.0,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 7.0,
+   "max": 12.0,
+   "cond": "25 C; 20 max over temperature",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 75.0,
+   "max": 130.0,
+   "cond": "either switch; 110 typ with the bond wires",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 75.0,
+   "max": 130.0,
+   "cond": "either switch; 110 typ with the bond wires",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 1250.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 255.0,
+   "typ": 300.0,
+   "max": 345.0,
+   "cond": "VIN 4 V; limits over temperature",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 92.0,
+   "typ": 95.0,
+   "cond": "VIN 4 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 11.0,
+   "max": 14.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 300 kHz typ (255 to 345 kHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 3 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "300 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 917 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.238 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "V_OUT 2.5 V with R2 10 kohm: R1 = 10.19 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/2 uA + C_SS*(2 V - 0.6 V)/10 uA, C_SS from SD(SS) to ground",
+   "src": "ds",
+   "loc": "p. 10 eq. 5",
+   "check": "10 nF: 4.4 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "1.238 V and up; no upper figure in the tables"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "VIN",
+   "4": "VIN",
+   "5": "VIN",
+   "6": "VCB",
+   "7": "AVIN",
+   "8": "SD(SS)",
+   "9": "FB",
+   "10": "COMP",
+   "11": "PGOOD",
+   "12": "LDELAY",
+   "13": "AGND",
+   "14": "PGND",
+   "15": "PGND",
+   "16": "PGND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 PW0016A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "tj_abs_max_C"
+   ],
+   "says": "tj_abs_max_C: the absolute maximum ratings print a junction range of -40 to 125 C and, below, a maximum junction temperature of 150 C (p. 2); they contradict each other",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

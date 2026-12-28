@@ -1,0 +1,246 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSAL6200",
+ "manufacturer": "Vishay",
+ "class": "led",
+ "chips": {
+  "infrared": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "TSAL6200: LED, infrared emitter, 940 nm, GaAlAs, Radial, 5 mm round, 2.54 mm pitch.",
+ "family": "Vishay TSAL6200, 5 mm infrared emitter",
+ "variants": [
+  {
+   "mpn": "TSAL6200",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bbcabc23f98447aab62bd9de828541ec.pdf?productCode=C55528",
+   "revision": "Rev. 2.4, 13-Mar-14",
+   "retrieved": "2026-12-25",
+   "sha256": "6fefc8b0b20d3541835246a53f81939a8fe009b209fb64bc81e021e8fa866934",
+   "note": "copy of the maker's sheet kept by LCSC under C55528"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5 mm round, 2.54 mm pitch",
+  "body_mm": [
+   5.95,
+   5.95,
+   9.0
+  ],
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 4 dimensions, width over the rim and height without leads, maximum"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.35,
+   "max": 1.6,
+   "cond": "100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 100.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 100.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 200.0,
+   "cond": "half duty, 100 us pulses",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 40.0,
+   "cond": "VR = 0 V, 1 MHz, dark",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -1.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.16,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 230.0,
+   "cond": "leads of 7 mm soldered on a board",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 34.0,
+   "cond": "full angle, twice the printed +-17 degrees",
+   "src": "ds",
+   "loc": "p. 2 angle of half intensity",
+   "method": "computed"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "radiant_intensity_mW_sr": {
+   "min": 40.0,
+   "typ": 72.0,
+   "max": 200.0,
+   "cond": "100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.005105,
+     1.15
+    ],
+    [
+     0.03969,
+     1.252
+    ],
+    [
+     0.07932,
+     1.318
+    ],
+    [
+     0.1006,
+     1.337
+    ],
+    [
+     0.2011,
+     1.458
+    ],
+    [
+     0.2607,
+     1.526
+    ],
+    [
+     0.402,
+     1.664
+    ],
+    [
+     0.5934,
+     1.841
+    ],
+    [
+     0.8036,
+     2.0
+    ],
+    [
+     0.9978,
+     2.159
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.5% of the frame width; reading error about 0.5 % of full scale"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     -0.02132,
+     99.99
+    ],
+    [
+     63.13,
+     99.99
+    ],
+    [
+     85.2,
+     40.32
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature, junction to ambient 230 K/W",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The leads carry no numbers in the sheet: 1 is the cathode.",
+  "A pulse of 100 us at 1 A drops 2.2 V typically, 3 V at most; the surge rating is 1.5 A for 100 us."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet draws leads at 2.54 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

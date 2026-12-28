@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD25LT256E",
+ "manufacturer": "GigaDevice",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "GD25LT256E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b447984dfd59f846c314b2d9cc91200e.pdf?productCode=C472089",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "897aa6d78d03e083fa740fbddd2a7b6a8bad518949c302be72bacd654a2b2ccc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "max": 0.05,
+   "cond": "ICC3, quad read at 166 MHz: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 74, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC3, quad read at 200 MHz, double rate: max 70 mA",
+   "src": "ds",
+   "loc": "p. 74, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 30 mA typ, 50 mA max at 166 MHz, 50 mA typ, 70 mA max at 200 MHz double rate; program and erase 20 mA typ, 40 mA max; standby 25 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

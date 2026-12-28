@@ -1,0 +1,74 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9654E",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCA9654EA?(?![0-9])",
+ "summary": "PCA9654E: 8-bit I2C port expander with pull-ups.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/pca9654e-d.pdf",
+   "revision": "June, 2024 - Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "a9cf1487c0dd829fbb5f1498efd05557f11d1c86765b40ce7904283c07d63501"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "supply_A": {
+   "typ": 0.000104,
+   "cond": "IDD, operating mode, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0007,
+   "cond": "ISTB, standby, no load, all inputs at 0 V: the pull-ups conduct",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 2.5e-07,
+   "max": 1e-06,
+   "cond": "ISTB, standby, no load, inputs at VDD",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "max": 6.0,
+   "cond": "CI of SCL",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 3.7,
+   "max": 5.0,
+   "cond": "CI/O of the ports",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 79.0,
+   "max": 124.0,
+   "cond": "junction to ambient, by package: SOIC-16 82, TSSOP-16 124, WQFN16 79, QFN16 80",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny202/204/402/404/406",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny(20|40)[246]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2dd4cb8bfe7bead1c1c1653e03a5d62b.pdf",
+   "revision": "DS40002159A",
+   "retrieved": "2026-12-25",
+   "sha256": "de549517d587eb2e4745a1f172550032bde6de5a565979dcd06664f0656cb3fb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0079,
+   "cond": "active, 16 MHz, VDD = 5 V, peripherals disabled: typ 7.9 mA",
+   "src": "ds",
+   "loc": "p. 448, Table 32-4"
+  },
+  "supply_min_A": {
+   "typ": 0.0034,
+   "cond": "idle, 16 MHz, VDD = 5 V, peripherals disabled: typ 3.4 mA",
+   "src": "ds",
+   "loc": "p. 448, Table 32-4"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "active, 16 MHz, VDD = 5 V, peripherals disabled, maximum: max 10 mA",
+   "src": "ds",
+   "loc": "p. 448, Table 32-4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet is of the automotive versions, which run up to 16 MHz; the others run up to 20 MHz and then draw more. At 8 MHz: 4.0 mA at 5 V, 2.2 mA at 3 V. Enabled peripherals add their own currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode as the low end, active mode at 16 MHz and 5 V as the nominal value, its maximum as the high end."
+  }
+ ]
+}

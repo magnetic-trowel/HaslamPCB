@@ -1,0 +1,418 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS259630DDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS259630DDAR: 2.7 to 19 V, 2 A, 89 mOhm eFuse with adjustable current limit, slew rate and undervoltage lockout, adjustable overvoltage lockout, stays off after overheating, HSOIC-8 with pad (DDA, R-PDSO-G8).",
+ "family": "Texas Instruments TPS2596, eFuse",
+ "variants": [
+  {
+   "mpn": "TPS259620DDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259621DDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259630DDAR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS259631DDAR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2596.pdf",
+   "revision": "SLVSET8A - MAY 2019 - REVISED AUGUST 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "66f6bae4494f7bfe7dfdc314e508f0291d9ca1e87265cca9b6fdfeaa5cb19fe9"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA, R-PDSO-G8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.875,
+    -1.905,
+    2.2,
+    0.5
+   ],
+   [
+    "2",
+    -2.875,
+    -0.635,
+    2.2,
+    0.5
+   ],
+   [
+    "3",
+    -2.875,
+    0.635,
+    2.2,
+    0.5
+   ],
+   [
+    "4",
+    -2.875,
+    1.905,
+    2.2,
+    0.5
+   ],
+   [
+    "5",
+    2.875,
+    1.905,
+    2.2,
+    0.5
+   ],
+   [
+    "6",
+    2.875,
+    0.635,
+    2.2,
+    0.5
+   ],
+   [
+    "7",
+    2.875,
+    -0.635,
+    2.2,
+    0.5
+   ],
+   [
+    "8",
+    2.875,
+    -1.905,
+    2.2,
+    0.5
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "dVdt",
+   "3": "EN/UVLO",
+   "4": "IN",
+   "5": "OUT",
+   "6": "FLT",
+   "7": "ILM",
+   "8": "OVLO",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 46 land pattern data of DDA (R-PDSO-G8), a drawing without text: rows 5.75 apart, lands 2.2 x 0.5, pad copper 4.90 x 2.95 of which 3.10 x 2.40 is open"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 19.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 21.0,
+   "cond": "IN; 22 V at 25 C",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "recommended continuous switch current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 89.0,
+   "max": 92.6,
+   "cond": "VIN above 4 V, 0.2 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 193.0,
+   "max": 259.0,
+   "cond": "enabled, 12 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.4,
+   "max": 1.132,
+   "cond": "VIN 4 V or more",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.83,
+   "typ": 2.004,
+   "max": 2.147,
+   "cond": "RILM 453 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 128.4,
+   "cond": "VIN 12 V, dVdt open, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 52.7,
+   "cond": "DDA, pad soldered; 119.8 without",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 12.0,
+   "cond": "the table is for VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 131.0,
+   "cond": "VIN above 4 V, 0.2 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_low_vin_mohm": {
+   "typ": 97.0,
+   "max": 99.8,
+   "cond": "VIN below 4 V, 0.2 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.125,
+   "max": 2.004,
+   "cond": "typical limits of the table, RILM 7.87 kohm to 453 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 87.0,
+   "cond": "from 20 % above the limit; 5 us into a short",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "monitor_gain_uA_A": {
+   "min": 635.77,
+   "typ": 657.15,
+   "max": 684.05,
+   "cond": "ILM, 2 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.18,
+   "typ": 1.2,
+   "max": 1.22,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.08,
+   "typ": 1.1,
+   "max": 1.13,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.46,
+   "typ": 2.53,
+   "max": 2.58,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.36,
+   "typ": 2.42,
+   "max": 2.46,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 211.3,
+   "cond": "VIN 12 V, dVdt open, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 10.3,
+   "cond": "VIN 12 V, dVdt open, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0751,
+   "cond": "VIN 12 V, dVdt open",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 157.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 11.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ovlo_rising_V": {
+   "min": 1.17,
+   "typ": 1.2,
+   "max": 1.22,
+   "cond": "OVLO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ovlo_falling_V": {
+   "min": 1.08,
+   "typ": 1.1,
+   "max": 1.13,
+   "cond": "OVLO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overvoltage_response_us": {
+   "typ": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     67.0
+    ],
+    [
+     25.0,
+     88.0
+    ],
+    [
+     85.0,
+     108.0
+    ],
+    [
+     125.0,
+     123.5
+    ]
+   ],
+   "cond": "typical, 200 mA; x = junction temperature",
+   "method": "digitized",
+   "loc": "p. 10 Figure 7, 12 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "TPS259620DDAR"
+  },
+  "current_limit_vs_resistor": {
+   "x": "rilm_ohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     453.0,
+     2.004
+    ],
+    [
+     909.0,
+     1.005
+    ]
+   ],
+   "cond": "typical; 0.247 A at 3.83 kohm, 0.125 A at 7.87 kohm",
+   "method": "table",
+   "loc": "p. 6 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS259620DDAR"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "RILM = 903/(ILIM - 0.0112), ohm with ILIM in A",
+   "src": "ds",
+   "loc": "p. 22 equation 5",
+   "method": "text",
+   "check": "453 ohm gives 2.005 A; the table has 2.004"
+  },
+  "rise_time_setting": {
+   "expr": "CdVdt = 42000/SR, pF with SR in mV/us",
+   "src": "ds",
+   "loc": "p. 22 equation 4",
+   "method": "text",
+   "check": "3300 pF gives 12.7 mV/us; the table has 13.6 at 12 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "en_high_V",
+   "reason": "EN/UVLO is a comparator input: en_rising_V and en_falling_V."
+  },
+  {
+   "key": "en_low_V",
+   "reason": "EN/UVLO is a comparator input: en_rising_V and en_falling_V."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table has two rows, below and above 4 V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CP2102N",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CP2102N",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/11ab89ca3026e9cb7cc85ffe9557abff.pdf",
+   "revision": "CP2102N data sheet Rev. 1.5 (LCSC-hosted copy of the Silicon Labs document)",
+   "retrieved": "2026-12-24",
+   "sha256": "70ea7a01045ccfb0c69f35f37bd65160a1080b54169cac1806416e482c796b53"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 5.25,
+   "cond": "VREGIN 3.0 to 5.25 V (VDD 3.0 to 3.6 V when the internal regulator is not used)",
+   "src": "ds",
+   "loc": "p. 10, Table 3.1 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0095,
+   "cond": "Normal operation IDD, 115200 baud transmitting continuous bidirectional data, current into VREGIN/VDD including the internal regulator (USB pull-up current additional)",
+   "src": "ds",
+   "loc": "p. 10, Table 3.2 Power Consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.0137,
+   "cond": "Normal operation IDD, 3 Mbaud transmitting continuous bidirectional data: typ 13.7 mA (no maximum is printed)",
+   "src": "ds",
+   "loc": "p. 10, Table 3.2 Power Consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the baud rate: 9.5 mA typ at 115200 baud, 13.7 mA typ at 3 Mbaud, both transmitting continuously. Other states: USB suspend 195 uA typ, held in reset 1.3 mA typ. No maximum is printed. The USB pull-up current (about 0.2 mA while connected) is added to these.",
+   "used": "normal operation at 115200 baud as the typical value and at 3 Mbaud as the upper end."
+  }
+ ]
+}

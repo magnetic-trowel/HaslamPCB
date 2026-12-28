@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT41K512M16VRP",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT41K512M16VRP",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1a552aaada9c9cb5685b5fb937531c2e.pdf?productCode=C907718",
+   "revision": "Rev. D 01/20",
+   "retrieved": "2026-12-25",
+   "sha256": "254222a6bb678d082aaa57d7802278e721260f4cab526091ced4a541595288a9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.18,
+   "cond": "ICDD4W, write burst, -107: max 180 mA",
+   "src": "ds",
+   "loc": "p. 15, table 8"
+  },
+  "supply_max_A": {
+   "max": 0.292,
+   "cond": "ICDD7, all banks interleaved, -107: max 292 mA",
+   "src": "ds",
+   "loc": "p. 15, table 8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed, DDR3L-1866 (-107), two dies in one package: read or write burst 180 mA, all banks interleaved 292 mA, refresh burst 304 mA, idle 34 mA. Other packages of this density have sheets of their own.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

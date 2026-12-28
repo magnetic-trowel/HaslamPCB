@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS25LP128",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS25LP(128|064|032)(?![A-Z0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a36526e4a2368dd6d31fa3b6a91cae32.pdf?productCode=C521290",
+   "revision": "Rev. D",
+   "retrieved": "2026-12-25",
+   "sha256": "418e0dbe1d84db9611b55d22fcf1306d6c6e0277786f541a656aa5b98808952e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "max": 0.015,
+   "cond": "ICC1, read at 50 MHz: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 74, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "ICC2, program and erase: max 40 mA",
+   "src": "ds",
+   "loc": "p. 74, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read 10 mA typ, 15 mA max at 50 MHz; program and erase 25 mA typ, 40 mA max; standby 10 uA. The later dies with a letter after the density have sheets of their own.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

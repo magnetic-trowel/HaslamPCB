@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "YA9171-CED",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer for controllers without optocoupler, 24 W, ferrite (YA917x), turns 1:1:1:1, 1.5 µH, 1500 V between windings.",
+ "family": "Coilcraft YA917x, ferrite core, flyback transformer for controllers without optocoupler, 24 W",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/33bb335a-3f19-4a2c-9cd2-ba81d96fdcd5/ya917x.pdf",
+   "revision": "Document 1532 Revised 06/14/22",
+   "retrieved": "2026-12-25",
+   "sha256": "df51f4b7e006a8411123ba5224db00c46ce106a0e920bd9140c85cfda112a466"
+  }
+ ],
+ "package": {
+  "name": "SMT-10 (17.7 x 13.7 mm with the leads, YA917x)",
+  "lands_mm": [
+   [
+    "1",
+    -8.27,
+    -5.0,
+    1.55,
+    1.27
+   ],
+   [
+    "2",
+    -8.27,
+    -2.5,
+    1.55,
+    1.27
+   ],
+   [
+    "3",
+    -8.27,
+    0.0,
+    1.55,
+    1.27
+   ],
+   [
+    "4",
+    -8.27,
+    2.5,
+    1.55,
+    1.27
+   ],
+   [
+    "5",
+    -8.27,
+    5.0,
+    1.55,
+    1.27
+   ],
+   [
+    "10",
+    8.27,
+    -5.0,
+    1.55,
+    1.27
+   ],
+   [
+    "9",
+    8.27,
+    -2.5,
+    1.55,
+    1.27
+   ],
+   [
+    "8",
+    8.27,
+    0.0,
+    1.55,
+    1.27
+   ],
+   [
+    "7",
+    8.27,
+    2.5,
+    1.55,
+    1.27
+   ],
+   [
+    "6",
+    8.27,
+    5.0,
+    1.55,
+    1.27
+   ]
+  ],
+  "pins": {
+   "1": "primary1 start (dot)",
+   "2": "primary2 start (dot)",
+   "3": "not connected in the schematic",
+   "4": "primary1 end",
+   "5": "primary2 end",
+   "6": "secondary2 end",
+   "7": "secondary1 end",
+   "8": "not connected in the schematic",
+   "9": "secondary2 start (dot)",
+   "10": "secondary1 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 17.7 mm max over the leads x 13.7 mm max, height 12.7 mm max; land pattern: pads 1.55 x 1.27 mm, 14.99 mm between the columns, pitch 2.50 mm; pins as in the view from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary1",
+    "1",
+    "4",
+    1.0
+   ],
+   [
+    "primary2",
+    "2",
+    "5",
+    1.0
+   ],
+   [
+    "secondary1",
+    "10",
+    "7",
+    1.0
+   ],
+   [
+    "secondary2",
+    "9",
+    "6",
+    1.0
+   ]
+  ],
+  "measured": [
+   "primary1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primaries 1 to 4 and 2 to 5, 10 to 7 and 9 to 6 for the secondary, dots at the first pin of each",
+  "parallel": [
+   [
+    "primary1",
+    "primary2"
+   ],
+   [
+    "secondary1",
+    "secondary2"
+   ]
+  ],
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 1.5,
+   "cond": "primary, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.082,
+   "cond": "primary, all secondaries shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vrms, one minute, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "primary_current_A": {
+   "max": 24.0,
+   "cond": "called Isat by the sheet, which names no inductance drop; see the figure of inductance over current on p. 2",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED"
+  },
+  "dcr_primary1_mohm": {
+   "max": 18.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED",
+   "method": "computed",
+   "note": "2 times the 9 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_primary2_mohm": {
+   "max": 18.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED",
+   "method": "computed",
+   "note": "2 times the 9 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_secondary1_mohm": {
+   "max": 28.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED",
+   "method": "computed",
+   "note": "2 times the 14 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_secondary2_mohm": {
+   "max": 28.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED",
+   "method": "computed",
+   "note": "2 times the 14 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "primary, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row YA9171-CED"
+  }
+ },
+ "notes": [
+  "The two primary windings go in parallel on the board; the sheet does not say so of the resistance, which is read as that of the pair.",
+  "The sheet draws the inductance over the primary current on p. 2; it was not digitized."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "volt_time_V_us",
+   "reason": "The sheet gives no volt-time product, and names no inductance drop for its saturation current: primary_current_A. The drop can be read from the figure of inductance over current on p. 2, which was not digitized."
+  },
+  {
+   "key": "package.body_mm",
+   "reason": "The sheet gives 17.7 mm max over the leads x 13.7 mm max and a height of 12.7 mm max, no length of the body without the leads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

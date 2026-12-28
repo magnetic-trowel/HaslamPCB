@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD5754",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD5754(?!R)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c87dfb289c189699fb7a0d822b5200fd.pdf",
+   "revision": "Rev. F",
+   "retrieved": "2026-12-25",
+   "sha256": "3e28497ad326ca71f48252b4a6f6738451b031d70b8c7168799a4154f538748b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 16.5,
+   "cond": "AVDD, positive analog supply",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "max": 0.01,
+   "cond": "AVDD, computed: 2.5 mA max per channel x 4, dual supply, outputs unloaded, maximum only",
+   "src": "ds",
+   "loc": "p. 4, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "AVSS carries 2.2 mA max per channel back; with AVSS at 0 V AVDD takes 1.75 mA max per channel. The load is not in these numbers.",
+   "used": "AVDD in dual supply operation"
+  }
+ ]
+}

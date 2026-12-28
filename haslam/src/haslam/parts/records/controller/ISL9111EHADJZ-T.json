@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL9111EHADJZ-T",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL9111EHADJZ-T: 0.8 V to start, synchronous boost for one to three battery cells, 2.5 to 5.25 V output, 200/350 mohm switches, 1 A switch current limit, 1.2 MHz, internal compensation, skip mode with 20 uA quiescent current, load disconnect, SOT-23-6.",
+ "family": "ISL9111, ISL9111A (adjustable, 3.0, 3.3, 5.0 V)",
+ "variants": [
+  {
+   "mpn": "ISL9111EHADJZ-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl9111-isl9111a-datasheet",
+   "revision": "Rev.4.00",
+   "retrieved": "2026-12-25",
+   "sha256": "a801c8a6c629ba2b355b34c48e147d02fd976eadeb5d013591e8a0b12b5909d2",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    5,
+    1.2,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "loc": "p. 15: nominal body, greatest height; \"Typical Recommended Land Pattern\": pads 1.20 x 0.60, rows 2.40 apart, 0.95 pitch. Pins from p. 4",
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "EN",
+   "4": "FB",
+   "5": "VOUT",
+   "6": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 146.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "junction temperature range, thermal information; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "startup_vin_V": {
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "50 ohm load",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "hold_vin_V": {
+   "min": 0.68,
+   "typ": 0.7,
+   "max": 0.76,
+   "cond": "50 ohm load",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 5.25,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "from VOUT, no load",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VIN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "boost switch, VOUT 5 V, printed in ohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "cond": "rectifier, VOUT 5 V, printed in ohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "boost switch, peak",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "min": 84.0,
+   "typ": 87.5,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, TA 25 C; limits over -20 to 85 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1200.0,
+   "max": 1400.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, TA 25 C; limits over -20 to 85 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, TA 25 C; limits over -20 to 85 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "output_ovp_V": {
+   "typ": 5.9,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, TA 25 C; limits over -20 to 85 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, TA 25 C; limits over -20 to 85 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -0.5,
+   "max": 8.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "1.0 to 1.4 MHz; lower in skip mode.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), the values of figure 3A: 2.5 V",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 357 kohm, R2 166 kohm: 2.52 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "vin_V",
+   "reason": "0.8 V up to 0.2 V below the output (p. 6): the upper end depends on the output."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

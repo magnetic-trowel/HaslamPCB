@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Z84C0008",
+ "manufacturer": "Zilog",
+ "class": "ic",
+ "status": "board record",
+ "match": "Z84C0008",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/zilog/z80/1989_Zilog_Z80_Family_Data_Book.pdf",
+   "revision": "Z80 CPU",
+   "retrieved": "2026-12-25",
+   "sha256": "844681b63ffc45bdad283067cacd6e8be0a40d8ed75580e56d8115ffe021de28"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.04,
+   "cond": "power supply current at 8 MHz, VCC = 5 V, outputs floating: max 40 mA",
+   "src": "ds",
+   "loc": "p. 24, DC characteristics (Z84C00/CMOS Z80 CPU), ICC1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The sheet prints a maximum only, for each speed grade at its own clock: 20 mA at 4 MHz, 30 mA at 6 MHz, 50 mA at 10 MHz. A board that clocks the part slower draws less. The older NMOS Z80 takes up to 200 mA.",
+   "used": "The maximum at the rated clock as the high end."
+  }
+ ]
+}

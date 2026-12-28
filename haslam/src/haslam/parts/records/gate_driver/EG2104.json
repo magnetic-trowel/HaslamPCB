@@ -1,0 +1,231 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EG2104",
+ "manufacturer": "EG Micro",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "EG2104: 2 A source / 2.5 A sink half-bridge driver, one input, shutdown and a fixed dead time, 600 V, for an external bootstrap diode, no undervoltage lockout stated, SOIC-8 (SOP8).",
+ "family": "EG Micro EG2104, 600 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "EG2104",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dda3c5ea94dd12d75d1779d9e6e99233.pdf?productCode=C186697",
+   "revision": "EG2104 芯片数据手册 V1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "1b4af9deaf026026a4c4b0e4b54b7e35d2226a051b9b501569fb8b6c6e88d920",
+   "note": "copy of the maker's sheet kept by LCSC under C186697"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (SOP8)",
+  "body_mm": [
+   5.0,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "IN",
+   "3": "SD*",
+   "4": "GND",
+   "5": "LO",
+   "6": "VS",
+   "7": "HO",
+   "8": "VB"
+  },
+  "src": "ds",
+  "loc": "p. 12 SOP8 outline, nominal length and width, height 1.55 plus 0.20 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 5 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 2.8,
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 1.8,
+   "typ": 2.0,
+   "cond": "output at 0 V, pulse up to 10 us",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 2.0,
+   "typ": 2.5,
+   "cond": "output at 12 V, pulse up to 10 us",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 280.0,
+   "max": 400.0,
+   "cond": "low side, to the output rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 125.0,
+   "max": 300.0,
+   "cond": "low side, to the output falling",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 120.0,
+   "max": 200.0,
+   "cond": "10 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "10 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the switching times (CL=10nF)",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC of the switching times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "VCC 12 V, inputs open",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "hs_max_V": {
+   "max": 600.0,
+   "cond": "the ratings limit the boot pin to this value and the bridge pin to the boot pin; no operating range is printed",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_high_on_ns": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "typ": 180.0,
+   "max": 400.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 300.0,
+   "cond": "internal, fixed, no load",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Page 10 repeats the rise and fall times as 110 and 50 ns; the table is recorded."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "dvdt_immunity_V_ns",
+   "reason": "The sheet gives no slew rate of the bridge pin."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "boot_quiescent_uA",
+   "reason": "The sheet gives no quiescent current of the boot supply."
+  },
+  {
+   "key": "boot_leakage_uA",
+   "reason": "The sheet gives no leakage of the boot pin."
+  },
+  {
+   "key": "boot_supply_V",
+   "reason": "The sheet prints the absolute limit of 20 V between the boot and bridge pins only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

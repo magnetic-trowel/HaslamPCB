@@ -1,0 +1,322 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7B8125QDGNRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7B8125QDGNRQ1: 150 mA automotive low-dropout regulator with enable, 2.5 V fixed output, 3-40 V input, 2.7 uA quiescent current at light load, HVSSOP-8 with pad (DGN0008G).",
+ "family": "TPS7B81-Q1",
+ "variants": [
+  {
+   "mpn": "TPS7B8125QDGNRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7B8133QDGNRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8150QDGNRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8133QDRVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8150QDRVRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7b81-q1.pdf",
+   "revision": "SBVS370F - MAY 2019 - REVISED SEPTEMBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "980b5c46e32187e34af207a2f1e97fc5907eb3d73f1c03964a43ef80302d7266"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "IN, for 200 ms",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.4625,
+   "typ": 2.5,
+   "max": 2.5375,
+   "cond": "1 to 150 mA, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "output in regulation",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.2941,
+   "cond": "10 mA, VIN 6 to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //10 mV; times 1/34"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 1.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.18,
+   "typ": 0.51,
+   "max": 0.69,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 200.0,
+   "cond": "effective value, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 5000.0,
+   "cond": "at 10 kHz, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "logic high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "logic low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 63.9,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 12.1,
+   "cond": "DGN, exposed pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 50.2,
+   "cond": "DGN, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "load_regulation_mV_A": {
+   "max": 134.2,
+   "cond": "1 to 150 mA, DGN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //20 mV; times 1/.149"
+  },
+  "quiescent_uA": {
+   "typ": 1.9,
+   "max": 3.5,
+   "cond": "VIN 6 to 40 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "10 mA, 2.2 uF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.9
+    ],
+    [
+     0.0002,
+     2.7
+    ]
+   ],
+   "cond": "0: VIN 6 to 40 V, TJ -40 to 150 C; 0.0002: DGN, VIN 6 to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     3.5
+    ],
+    [
+     0.0002,
+     6.5
+    ]
+   ],
+   "cond": "0: VIN 6 to 40 V, TJ -40 to 150 C; 0.0002: DGN, VIN 6 to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008G)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "EN",
+   "3": "NC",
+   "4": "GND",
+   "5": "GND",
+   "6": "GND",
+   "7": "NC",
+   "8": "OUT",
+   "9": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DGN0008G land pattern"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "not valid for the 2.5 V output (footnote 1): the minimum input of 3 V limits it"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -38,8 +38,8 @@
  "package": {
   "name": "SOP-4 (2.54 mm pitch)",
   "body_mm": [
-   3.85,
    4.4,
+   3.85,
    2.1
   ],
   "lands_mm": [
@@ -102,7 +102,7 @@
    "loc": "p. 5 ratings"
   },
   "isolation_kV": {
-   "typ": 3.75,
+   "min": 3.75,
    "cond": "rms, one minute",
    "src": "ds",
    "loc": "p. 5 electrical characteristics"
@@ -166,7 +166,7 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 125.0,
    "cond": "both chips, absolute maximum",
    "src": "ds",
@@ -222,6 +222,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SD1691 (UTC)",
+ "manufacturer": "Unisonic Technologies",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SD1691 (UTC): 60 V 5 A NPN power transistor in TO-126; hFE 160-400 (IC 2 A), VCE(sat) 0.3 V max (IC 2 A, IB 200 mA), no SPICE model.",
+ "family": "Unisonic Technologies 2SD1691 (UTC)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d54e682681b54b94a9df3fcdbe7729a8.pdf?productCode=C99957",
+   "revision": "QW-R204-015.E, 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "6a689316b9c08d49eeddfdaae2c62b120ba7a587b871b3dce7341e1fb39ea0a0"
+  }
+ ],
+ "package": {
+  "name": "TO-126 (UTC)",
+  "pins": {
+   "1": "E",
+   "2": "C",
+   "3": "B"
+  },
+  "loc": "p. 1 pin assignment",
+  "note": "The sheet has no dimensioned outline.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 60.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 60.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 7.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 5.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 8.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 1.0,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 20.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_100mA_ratio": {
+   "min": 60.0,
+   "cond": "IC 100 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 160.0,
+   "max": 400.0,
+   "cond": "IC 2 A, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 2.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_5A_ratio": {
+   "min": 50.0,
+   "cond": "IC 5 A, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.3,
+   "cond": "IC 2 A, IB 200 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 2.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "typ": 0.9,
+   "max": 1.2,
+   "cond": "IC 2 A, IB 200 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "on_time_ns": {
+   "typ": 200.0,
+   "max": 1000.0,
+   "cond": "VCC 10 V, IB1 = -IB2 = 0.2 A, RL 5 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "typ": 1100.0,
+   "max": 2500.0,
+   "cond": "VCC 10 V, IB1 = -IB2 = 0.2 A, RL 5 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 200.0,
+   "max": 1000.0,
+   "cond": "VCC 10 V, IB1 = -IB2 = 0.2 A, RL 5 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_uA": {
+   "max": 10.0,
+   "cond": "VCB 50 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "max": 10.0,
+   "cond": "VEB 7 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "vbe_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.01018,
+     0.6231
+    ],
+    [
+     0.09796,
+     0.7025
+    ],
+    [
+     0.1148,
+     0.7117
+    ],
+    [
+     0.2805,
+     0.7747
+    ],
+    [
+     1.114,
+     0.8912
+    ],
+    [
+     8.159,
+     1.112
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Saturation Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.1774,
+     0.01018
+    ],
+    [
+     0.511,
+     0.02743
+    ],
+    [
+     2.27,
+     0.109
+    ],
+    [
+     2.423,
+     0.1161
+    ],
+    [
+     5.805,
+     0.3014
+    ],
+    [
+     8.034,
+     0.4065
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Saturation Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power rating only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws the base voltage in saturation only."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn (p. 3) for 1 V and 2 V as one line that divides; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "Sold in the gain groups O (160 to 320) and Y (200 to 400) at 2 A.",
+  "The same sheet covers TO-220F1 (23 W), TO-220 (54 W), TO-251 and TO-252 (36 W) and TO-126C (20 W)."
+ ]
+}

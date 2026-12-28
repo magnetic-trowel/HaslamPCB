@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2585T-12/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2585T-12: 4-40 V input, non-synchronous step-up (boost), flyback and forward converter with an integrated 3 A, 65 V NPN switch, 100 kHz fixed-frequency current mode, external compensation, soft start, 12 V fixed output, TO-220-5 (NDH0005D).",
+ "family": "LM2585 (fixed 3.3, 5, 12 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM2585S-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2585T-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2585S-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2585T-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2585S-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2585T-12/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2585S-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2585T-ADJ/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2585.pdf",
+   "revision": "SNVS120G - APRIL 2000 - REVISED MAY 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "30214946c525177a5860789970cdbf876c01c4238c415806a364e758a1e4ce41"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 40.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 45.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.4,
+   "max": 65.0,
+   "cond": "switch",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "switch_rating_V": {
+   "min": 0.0,
+   "max": 60.0,
+   "cond": "operating output switch voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 11000.0,
+   "max": 15500.0,
+   "cond": "switch off, 25 C; 16.5 mA max over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.05,
+   "typ": 3.3,
+   "max": 3.75,
+   "cond": "undervoltage lockout, over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "note": "one threshold is given, without a hysteresis"
+  },
+  "clock_kHz": {
+   "min": 85.0,
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "25 C; 75 to 125 kHz over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "fault_clock_kHz": {
+   "typ": 25.0,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "ss_current_uA": {
+   "min": 8.0,
+   "typ": 11.0,
+   "max": 17.0,
+   "cond": "25 C; 7 to 19 uA over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 93.0,
+   "typ": 98.0,
+   "cond": "25 C; 90 % min over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_vce_sat_V": {
+   "typ": 0.45,
+   "max": 0.65,
+   "cond": "3 A, 25 C; 0.9 V max over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "note": "NPN switch: a voltage drop, not a resistance"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "typ": 4.0,
+   "max": 7.0,
+   "cond": "over temperature",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak (switch)"
+  },
+  "output_V": {
+   "min": 11.52,
+   "typ": 12.0,
+   "max": 12.48,
+   "cond": "VIN 4 to 10 V, load 0.2 to 0.8 A, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 328.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gain_V_V": {
+   "typ": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.0,
+   "cond": "TO-220 upright, minimum copper; 45 with about 4 in2 of 1 oz copper around the leads",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 100 kHz typ (85 to 115 kHz at 25 C); no setting pin",
+   "src": "ds",
+   "loc": "p. 8 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "100 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 5833 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable version: V_OUT = 1.23 V*(1 + R1/R2) (R1 from V_OUT to FEEDBACK, R2 from FEEDBACK to ground, 1 to 5 kohm). Fixed versions: FEEDBACK goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 24 eq. 1",
+   "check": "V_OUT 12 V with R2 2 kohm: R1 = 17.51 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.23 V"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no output range in the sheet: the 60 V switch and the transformer set it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no PSpice model"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  }
+ ],
+ "package": {
+  "name": "TO-220-5 (NDH0005D)",
+  "body_mm": [
+   14.99,
+   10.16,
+   4.57
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FEEDBACK",
+   "3": "GROUND",
+   "4": "SWITCH",
+   "5": "VIN"
+  },
+  "src": "ds",
+  "loc": "pin configuration drawing"
+ }
+}

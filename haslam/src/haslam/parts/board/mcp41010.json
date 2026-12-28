@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP41010",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)MCP41(01|05|10)0",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fefd56092e2b5c07fcaac3dc9cc0315d.pdf",
+   "revision": "DS11195C",
+   "retrieved": "2026-12-25",
+   "sha256": "6bee8156c8b9f1f67ea9ff39417b876654c7715098cb4d7764a22d92a2b0f55e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 0.00034,
+   "cond": "active, VDD = 5.5 V, clock 10 MHz",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_min_A": {
+   "typ": 1e-08,
+   "cond": "static, VDD = 5.5 V",
+   "src": "ds",
+   "loc": "p. 2, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The current through the resistor element (10, 50 or 100 kohm) is not in these numbers.",
+   "used": "the logic alone, with the serial clock running"
+  }
+ ]
+}

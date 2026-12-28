@@ -1,0 +1,38 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ76920, BQ76930, BQ76940",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ769[234]0",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq76920.pdf",
+   "revision": "SLUSBK2I, October 2013, revised March 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "0bcf18b1f0baa6fd22e200365795006a28a656c29d37ca054cd8ef2f4586a12b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00013,
+   "cond": "IDD, NORMAL mode, ADC on, CC on, sum of the currents into BAT and REGSRC: typ 130 uA",
+   "src": "ds",
+   "loc": "p. 10, 7.5 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4e-05,
+   "cond": "IDD, NORMAL mode, ADC off, CC off, sum of both: typ 40 uA",
+   "src": "ds",
+   "loc": "p. 10, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000195,
+   "cond": "IDD, NORMAL mode, ADC on, CC on, sum of both: max 195 uA",
+   "src": "ds",
+   "loc": "p. 10, 7.5 Electrical Characteristics"
+  }
+ }
+}

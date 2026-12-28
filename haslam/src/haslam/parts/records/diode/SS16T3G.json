@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "diode",
  "status": "research record",
- "summary": "SS16T3G: 60 V 1 A Schottky rectifier in SMA; VF 0.72 V max (IF 1.0 A), IR 200 uA max at 25 C, CJ 80.9 pF.",
+ "summary": "SS16T3G: 60 V 1 A Schottky rectifier in SMA; VF 0.72 V max (IF 1.0 A), IR 200 uA max at 25 C, CJ 81.3 pF.",
  "family": "onsemi SS16T3G",
  "variants": [],
  "sources": [
@@ -116,7 +116,7 @@
    "loc": "p. 2 Electrical characteristics"
   },
   "cj_pF": {
-   "typ": 80.9,
+   "typ": 81.3,
    "cond": "VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value",
    "src": "ds",
    "loc": "p. 3 Figure 4",
@@ -124,36 +124,36 @@
    "uncertainty": "+/- 3 %"
   },
   "qc_nC": {
-   "typ": 1.94,
-   "cond": "junction charge, integral of the typical capacitance curve from 0 to 53.3 V, held constant below 0.4699 V",
+   "typ": 2.07,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 60 V, held constant below 0.4699 V",
    "src": "ds",
    "loc": "p. 3 Figure 4",
    "method": "computed"
   },
   "vf_knee_fit_V": {
-   "typ": 0.3855,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 26.9 mV",
+   "typ": 0.3839,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 28.8 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.1-1 A",
    "method": "fit"
   },
   "rd_fit_ohm": {
-   "typ": 0.2776,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 26.9 mV",
+   "typ": 0.2749,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 28.8 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.1-1 A",
    "method": "fit"
   },
   "vf_knee_fit_100C_V": {
-   "typ": 0.302,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 23.9 mV",
+   "typ": 0.2988,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 25.9 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
    "method": "fit"
   },
   "rd_fit_100C_ohm": {
-   "typ": 0.2406,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 23.9 mV",
+   "typ": 0.2428,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 100 C typical, max residual 25.9 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
    "method": "fit"
@@ -169,92 +169,40 @@
      0.2031
     ],
     [
-     0.02475,
-     0.207
-    ],
-    [
-     0.02997,
-     0.2096
-    ],
-    [
-     0.03299,
-     0.2116
-    ],
-    [
-     0.03567,
-     0.2128
-    ],
-    [
-     0.0497,
-     0.2213
-    ],
-    [
-     0.07292,
-     0.2321
-    ],
-    [
      0.09103,
      0.2387
-    ],
-    [
-     0.125,
-     0.2495
-    ],
-    [
-     0.2393,
-     0.2804
     ],
     [
      0.2937,
      0.2936
     ],
     [
-     0.4131,
-     0.3191
+     0.5067,
+     0.3371
     ],
     [
-     0.5206,
-     0.3396
+     0.7599,
+     0.3767
     ],
     [
-     0.6637,
-     0.3624
+     1.327,
+     0.4409
     ],
     [
-     0.8969,
-     0.3952
-    ],
-    [
-     1.203,
-     0.4293
-    ],
-    [
-     1.483,
-     0.4544
-    ],
-    [
-     1.774,
-     0.4768
-    ],
-    [
-     2.236,
-     0.5066
+     2.047,
+     0.495
     ],
     [
      3.299,
      0.5673
     ],
     [
-     4.341,
-     0.6172
+     5.092,
+     0.6485
     ],
     [
-     5.512,
-     0.6655
-    ],
-    [
-     6.953,
-     0.7196
+     7.4,
+     0.7351
     ],
     [
      9.822,
@@ -265,7 +213,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 1",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBR160G"
   },
   "vf_vs_if_100C": {
    "x": "if_A",
@@ -276,88 +225,40 @@
      0.2062
     ],
     [
-     0.01092,
-     0.2089
-    ],
-    [
-     0.01411,
-     0.2166
-    ],
-    [
-     0.02155,
-     0.2309
-    ],
-    [
      0.03103,
      0.246
     ],
     [
-     0.04023,
-     0.2572
+     0.06256,
+     0.2773
     ],
     [
-     0.05124,
-     0.268
+     0.1759,
+     0.3373
     ],
     [
-     0.06823,
-     0.2816
-    ],
-    [
-     0.0881,
-     0.2947
-    ],
-    [
-     0.1492,
-     0.3257
-    ],
-    [
-     0.2002,
-     0.3469
-    ],
-    [
-     0.2885,
-     0.3763
-    ],
-    [
-     0.3693,
-     0.3991
-    ],
-    [
-     0.5635,
-     0.4474
+     0.3358,
+     0.3902
     ],
     [
      0.6666,
      0.4703
     ],
     [
-     0.833,
-     0.5008
+     0.9356,
+     0.517
     ],
     [
-     1.117,
-     0.5429
+     1.256,
+     0.56
     ],
     [
-     1.395,
-     0.5758
+     2.13,
+     0.6415
     ],
     [
-     1.861,
-     0.6203
-    ],
-    [
-     2.47,
-     0.6655
-    ],
-    [
-     3.409,
-     0.7185
-    ],
-    [
-     4.04,
-     0.7486
+     3.323,
+     0.7142
     ],
     [
      5.162,
@@ -376,7 +277,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 1",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBR160G"
   },
   "vf_vs_if": {
    "x": "if_A",
@@ -387,80 +289,44 @@
      0.2982
     ],
     [
-     0.01242,
-     0.3048
-    ],
-    [
-     0.01516,
-     0.3106
-    ],
-    [
-     0.02016,
-     0.3191
-    ],
-    [
      0.02552,
      0.3257
     ],
     [
-     0.03474,
-     0.3342
+     0.07269,
+     0.3682
     ],
     [
-     0.05017,
-     0.35
+     0.2051,
+     0.4384
     ],
     [
-     0.0629,
-     0.3609
+     0.3541,
+     0.4942
     ],
     [
-     0.08286,
-     0.3751
+     0.6158,
+     0.5665
     ],
     [
-     0.09287,
-     0.3813
-    ],
-    [
-     0.1775,
-     0.4254
-    ],
-    [
-     0.2768,
-     0.4679
-    ],
-    [
-     0.3808,
-     0.5023
-    ],
-    [
-     0.5594,
-     0.5518
-    ],
-    [
-     0.7027,
-     0.587
-    ],
-    [
-     0.9535,
-     0.6373
-    ],
-    [
-     1.322,
-     0.696
+     1.12,
+     0.6659
     ],
     [
      1.991,
      0.7881
     ],
     [
-     2.848,
-     0.8975
+     2.924,
+     0.9064
     ],
     [
      4.62,
      1.092
+    ],
+    [
+     6.932,
+     1.321
     ],
     [
      9.822,
@@ -471,7 +337,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 1",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBR160G"
   },
   "ir_vs_vr": {
    "x": "vr_V",
@@ -482,28 +349,12 @@
      1.327
     ],
     [
-     14.44,
-     1.49
-    ],
-    [
-     22.17,
-     1.825
-    ],
-    [
      32.41,
      2.36
     ],
     [
-     39.04,
-     2.748
-    ],
-    [
      45.98,
      3.223
-    ],
-    [
-     49.94,
-     3.554
     ],
     [
      60.0,
@@ -514,7 +365,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBR160G"
   },
   "ir_vs_vr_75C": {
    "x": "vr_V",
@@ -525,48 +377,20 @@
      28.34
     ],
     [
-     14.34,
-     32.64
-    ],
-    [
      20.52,
      39.84
-    ],
-    [
-     27.13,
-     48.97
     ],
     [
      31.83,
      56.82
     ],
     [
-     38.19,
-     69.1
-    ],
-    [
-     40.78,
-     74.83
-    ],
-    [
      44.91,
      85.56
     ],
     [
-     47.52,
-     94.36
-    ],
-    [
      51.27,
      110.7
-    ],
-    [
-     55.16,
-     131.2
-    ],
-    [
-     57.19,
-     143.6
     ],
     [
      60.06,
@@ -577,7 +401,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBR160G"
   },
   "ir_vs_vr_100C": {
    "x": "vr_V",
@@ -588,40 +413,16 @@
      131.2
     ],
     [
-     21.39,
-     192.0
-    ],
-    [
-     26.38,
-     222.7
-    ],
-    [
      31.17,
      257.4
-    ],
-    [
-     37.32,
-     309.7
-    ],
-    [
-     42.36,
-     360.6
     ],
     [
      46.48,
      407.8
     ],
     [
-     51.43,
-     474.9
-    ],
-    [
      53.57,
      508.8
-    ],
-    [
-     55.85,
-     551.0
     ],
     [
      60.0,
@@ -632,7 +433,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBR160G"
   },
   "ir_vs_vr_125C": {
    "x": "vr_V",
@@ -643,44 +445,16 @@
      539.1
     ],
     [
-     11.5,
-     563.1
-    ],
-    [
-     21.39,
-     786.0
-    ],
-    [
-     25.59,
-     892.0
-    ],
-    [
      31.17,
      1054.0
-    ],
-    [
-     38.29,
-     1305.0
-    ],
-    [
-     41.71,
-     1445.0
     ],
     [
      45.94,
      1646.0
     ],
     [
-     49.09,
-     1821.0
-    ],
-    [
      52.12,
      2023.0
-    ],
-    [
-     54.92,
-     2247.0
     ],
     [
      60.06,
@@ -691,7 +465,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBR160G"
   },
   "ir_vs_vr_150C": {
    "x": "vr_V",
@@ -702,56 +477,16 @@
      1525.0
     ],
     [
-     11.71,
-     1646.0
-    ],
-    [
-     14.24,
-     1889.0
-    ],
-    [
-     15.33,
-     1973.0
-    ],
-    [
-     17.66,
-     2129.0
-    ],
-    [
-     26.92,
-     2684.0
-    ],
-    [
-     30.96,
-     2981.0
-    ],
-    [
      35.5,
      3360.0
-    ],
-    [
-     40.02,
-     3787.0
-    ],
-    [
-     43.87,
-     4206.0
     ],
     [
      46.52,
      4539.0
     ],
     [
-     48.22,
-     4792.0
-    ],
-    [
      52.99,
      5682.0
-    ],
-    [
-     56.18,
-     6427.0
     ],
     [
      60.06,
@@ -762,7 +497,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBR160G"
   },
   "cj_vs_vr": {
    "x": "vr_V",
@@ -771,10 +507,6 @@
     [
      0.4699,
      150.3
-    ],
-    [
-     0.8275,
-     139.2
     ],
     [
      1.324,
@@ -789,24 +521,20 @@
      103.2
     ],
     [
-     3.451,
-     87.21
+     3.091,
+     91.99
     ],
     [
-     4.141,
-     79.22
+     4.362,
+     77.03
     ],
     [
-     4.693,
-     73.88
+     5.549,
+     66.99
     ],
     [
-     6.019,
-     63.56
-    ],
-    [
-     7.151,
-     56.45
+     6.765,
+     58.74
     ],
     [
      7.868,
@@ -817,24 +545,16 @@
      47.01
     ],
     [
-     10.27,
-     43.56
-    ],
-    [
-     10.8,
-     42.12
+     10.49,
+     42.93
     ],
     [
      12.56,
      38.16
     ],
     [
-     14.72,
-     34.39
-    ],
-    [
-     15.68,
-     33.13
+     14.94,
+     34.08
     ],
     [
      18.41,
@@ -845,31 +565,28 @@
      28.19
     ],
     [
-     26.78,
-     25.5
+     30.23,
+     24.21
     ],
     [
-     31.11,
-     23.95
+     39.67,
+     22.0
     ],
     [
-     35.84,
-     22.79
+     50.83,
+     20.57
     ],
     [
-     41.11,
-     21.74
-    ],
-    [
-     53.34,
-     20.37
+     60.0,
+     20.15
     ]
    ],
    "cond": "TJ 25 C, typical, 1 MHz",
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 4",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "MBR160G"
   }
  },
  "models": [

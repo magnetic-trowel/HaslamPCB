@@ -1,0 +1,111 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MF0908002M4BP0CST0",
+ "manufacturer": "STE",
+ "class": "inrush_limiter",
+ "status": "research record",
+ "summary": "MF0908002M4BP0CST0: NTC thermistor for inrush current, leaded disc, 8 ohm, 2 A, Radial, 5.0 mm pitch.",
+ "family": "STE MF, inrush current limiter, silicone coated",
+ "variants": [
+  {
+   "mpn": "MF0908002M4BP0CST0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a2aabf7d92a2780ebddcf2459fb76b03.pdf?productCode=C261461",
+   "revision": "2018-04-29",
+   "retrieved": "2026-12-25",
+   "sha256": "00926ed9cd563fcbf9e7b2c1677089dc9f00510413369185c867a05b8d2c75f5",
+   "note": "copy of the maker's sheet kept by LCSC under C261461"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5.0 mm pitch",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 8 dimensions, disc of 11.0 mm and thickness 6.0 mm at most"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 8.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "25 C, code M",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "imax_A": {
+   "max": 2.0,
+   "cond": "continuous, r.m.s., 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "r_hot_ohm": {
+   "typ": 0.4,
+   "cond": "at imax_A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "min": 11.0,
+   "cond": "in air",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "time_constant_s": {
+   "max": 32.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 175.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The part number is formed by the code on p. 2: 9 mm disc, 8 ohm, 2 A. The table names it 8D-9."
+ ],
+ "gaps": [
+  {
+   "key": "cload_max_uF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cload_at_V",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives pitch and diameter of the leads, no holes."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

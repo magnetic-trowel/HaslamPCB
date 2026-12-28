@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM9DS0",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM9DS0(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/LSM9DS0.pdf",
+   "revision": "DocID024763 Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "caf1a6fec65a2edb6dd70ea5e7fa9081a9bb1590d5859b28b790e95838ca0431"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 3.6,
+   "cond": "Vdd",
+   "src": "ds",
+   "loc": "p. 16, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00645,
+   "cond": "computed: Idd_G 6.1 mA + Idd_XM 350 uA, normal mode, typical",
+   "src": "ds",
+   "loc": "p. 16, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00035,
+   "cond": "Idd_XM, accelerometer and magnetometer in normal mode: typ 350 uA",
+   "src": "ds",
+   "loc": "p. 16, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00645,
+   "cond": "computed: all sensors in normal mode, the busiest state, typical",
+   "src": "ds",
+   "loc": "p. 16, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Gyroscope 6.1 mA, accelerometer and magnetometer 350 uA, both typ in normal mode; the gyroscope asleep 2 mA. No maxima are printed.",
+   "used": "all sensors in normal mode as nominal and high end, the gyroscope off as the low end."
+  }
+ ]
+}

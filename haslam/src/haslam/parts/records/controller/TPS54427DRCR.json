@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54427DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54427DRCR: 4.5-18 V input, 4 A synchronous step-down converter with integrated 70 or 74/53 mohm switches, D-CAP2 adaptive on-time at 650 kHz, forced continuous conduction, 0.765 V reference, adjustable soft start, VSON-10 (DRC0010J).",
+ "family": "TPS54427",
+ "variants": [
+  {
+   "mpn": "TPS54427DDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS54427DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54427.pdf",
+   "revision": "SLVSB43C - NOVEMBER 2011 - REVISED FEBRUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "d497794b0bd881c83b7d6909927873799b469fd1b95a1f40f8ce4bb87ecdaf8c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 4.0,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 950.0,
+   "max": 1400.0,
+   "cond": "not switching, VFB at 0.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.757,
+   "typ": 0.765,
+   "max": 0.773,
+   "cond": "output 1.05 V, continuous mode, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 53.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.6,
+   "typ": 5.3,
+   "max": 6.8,
+   "cond": "inductor 1.5 uH",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)",
+   "note": "the comparator limits the valley of the inductor current; the table does not say which current it states"
+  },
+  "soft_start_uA": {
+   "min": 4.2,
+   "typ": 6.0,
+   "max": 7.8,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "not tested",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 650.0,
+   "cond": "pseudo-constant",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 18.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "switch_high_side_mohm": {
+   "typ": 74.0,
+   "cond": "25 C, VBST-SW 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the adaptive on-time, 650 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 9 PWM frequency and adaptive on-time control",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "650 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 423 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "V_OUT 3.3 V with R2 22.1 kohm: R1 = 73.23 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.765 V*1.1/6 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 9 eq. 1",
+   "check": "10 nF: 1.4 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VFB",
+   "3": "VREG5",
+   "4": "SS",
+   "5": "GND",
+   "6": "SW",
+   "7": "SW",
+   "8": "VBST",
+   "9": "VIN",
+   "10": "VIN",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DRC0010J land pattern"
+ }
+}

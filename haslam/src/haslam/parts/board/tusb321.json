@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB321",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB321(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb321.pdf",
+   "revision": "SLLSEO6C, June 2015, revised August 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "ef1cea96d1e85a985410e1316a6b52381cf50a482681dbb91da9a9920025305e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "IACTIVE_UFP, VDD = 5 V, sink: 100 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0001,
+   "cond": "IACTIVE_UFP, VDD = 5 V, sink: 100 uA, the only state printed",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One value is printed, the same waiting and attached as a sink. As a source the chip adds the pull-up current on CC, 80 to 330 uA, and passes the VCONN current.",
+   "used": "the sink state."
+  }
+ ]
+}

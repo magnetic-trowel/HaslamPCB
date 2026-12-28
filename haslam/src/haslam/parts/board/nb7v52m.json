@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NB7V52M",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "NB7V52M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nb7v52m-d.pdf",
+   "revision": "Rev. 5, October 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "e1e41544221ec34e37758849ec0f229f1e5874d086f977c0a289740bd9bc542b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.09,
+   "cond": "ICC, inputs and outputs open, VCC = 2.5 V: typ 90 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.11,
+   "cond": "ICC, inputs and outputs open, VCC = 2.5 V: max 110 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "2.5 V 90 mA typ, 110 mA max; 1.8 V 70 and 90 mA.",
+   "used": "2.5 V."
+  }
+ ]
+}

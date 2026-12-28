@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "88E1512",
+ "manufacturer": "Marvell",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "88E1512(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5224b49a18a5295b349869aabc9abc31.pdf?productCode=C713256",
+   "revision": "MV-S107146-U0 Rev. G, January 9, 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "d4adfe8cf5259efd1a4e39075f7c094170ac6d0c9bd47e8edcb0888f3ddb9e2a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.175,
+   "cond": "computed: 80 mA + 50 mA + 45 mA, REG_IN + AVDD33 + VDDO at 3.3 V, RGMII to 1000BASE-T with traffic, typical",
+   "src": "ds",
+   "loc": "p. 127, tables 141 to 143",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.058,
+   "cond": "computed: 32 mA + 12 mA + 14 mA, REG_IN + AVDD33 + VDDO at 3.3 V, RGMII to 100BASE-TX with traffic, typical",
+   "src": "ds",
+   "loc": "p. 127, tables 141 to 143",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.175,
+   "cond": "computed: 80 mA + 50 mA + 45 mA, REG_IN + AVDD33 + VDDO at 3.3 V, RGMII to 1000BASE-T with traffic, typical, the busiest state",
+   "src": "ds",
+   "loc": "p. 127, tables 141 to 143",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Everything from 3.3 V through the internal regulators, RGMII side; the values are the sum of regulator input, analog and I/O supply: 1000BASE-T with traffic 175 mA, 100BASE-TX 58 mA, 10BASE-T 61 mA, energy detect 36 mA; all typical.",
+   "used": "1000BASE-T with traffic as nominal and maximum, 100BASE-TX as the low end."
+  }
+ ]
+}

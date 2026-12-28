@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SC16IS752",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "SC16IS7[56]2(?![0-9])",
+ "summary": "SC16IS752: dual UART with I2C or SPI bus interface.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/SC16IS752_SC16IS762.pdf",
+   "revision": "Rev. 9.1 - 5 February 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "b5882823f976a651dd70d132abd1c575abce264740b8143695698d37c2d5e135"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "VDD, columns for 2.5 V (2.3 to 2.7 V) and 3.3 V (3.0 to 3.6 V)",
+   "src": "ds",
+   "loc": "p. 39, static characteristics"
+  },
+  "supply_A": {
+   "max": 0.002,
+   "cond": "IDD, operating, no load, X1 = 4 MHz",
+   "src": "ds",
+   "loc": "p. 39, static characteristics"
+  }
+ }
+}

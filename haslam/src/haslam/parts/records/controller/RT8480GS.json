@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT8480GS",
+ "manufacturer": "Richtek Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT8480GS: boost and SEPIC LED controller with an external MOSFET, peak current mode, frequency by a resistor up to 800 kHz, 190 mV low-side LED current sense, analog and PWM dimming with a driver for a dimming MOSFET, SOP-16.",
+ "family": "RT8480",
+ "variants": [
+  {
+   "mpn": "RT8480GS",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8bf4af161c78941d919bbf6ec29c0607.pdf?productCode=C425780",
+   "revision": "DS8480-03",
+   "retrieved": "2026-12-25",
+   "sha256": "c08345e8296916695cd79f4a0b5c826d75ea3e038ab0efa13decd65c5f189325",
+   "note": "copy of the maker's sheet kept by LCSC under C425780"
+  }
+ ],
+ "package": {
+  "name": "SOP-16",
+  "body_mm": [
+   9.91,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "GBIAS",
+   "2": "GATE",
+   "3": "PWMOUT",
+   "4": "ISW",
+   "5": "PWMDIM",
+   "6": "ISP",
+   "7": "ISN",
+   "8": "VC",
+   "9": "ACTL",
+   "10": "DCTL",
+   "11": "SS",
+   "12": "EN",
+   "13": "OVP",
+   "14": "RSET",
+   "15": "VCC",
+   "16": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 1, body p. 17"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "typ": 380.0,
+   "max": 460.0,
+   "cond": "30 kohm at RSET",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.17,
+   "typ": 0.19,
+   "max": 0.21,
+   "cond": "ISP to ISN, the LED current sense voltage",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 6000.0,
+   "max": 7200.0,
+   "cond": "VC 0.4 V, not switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 85.0,
+   "cond": "JEDEC 51-7 single-layer board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 12.0,
+   "cond": "EN 0.7 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "VCC 24 V, no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "VCC 24 V, no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 280.0,
+   "cond": "VCC 24 V, no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_supply_V": {
+   "typ": 8.2,
+   "cond": "GBIAS, 20 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 15.0,
+   "cond": "1 nF, rise and fall",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "typ": 90.0,
+   "cond": "ISW, peak limit",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 1.12,
+   "typ": 1.18,
+   "max": 1.24,
+   "cond": "OVP pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "typ": 6.0,
+   "cond": "VCC 24 V, no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "VCC 24 V, no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "VCC 24 V, no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By the resistor from RSET to GND: 30 kohm gives 380 kHz",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "text",
+   "check": "One point of the table; the sheet prints a curve and no formula.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.19 V/R_SENSE, R_SENSE from ISP to ISN in the LED string, with ACTL above 1.25 V",
+   "src": "ds",
+   "loc": "p. 13",
+   "method": "text",
+   "check": "computed: 0.54 ohm: 0.352 A"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.09 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.18 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names 800 kHz as the highest frequency and no lowest."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.09 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

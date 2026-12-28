@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LAN9500A",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "LAN9500A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/410e621cf89a7ce3645100342172eb89.pdf?productCode=C2651877",
+   "revision": "DS00001875D",
+   "retrieved": "2026-12-25",
+   "sha256": "9daaaa5976e220648e1aaf8f7cdb5d388a775cadf3677c72a10a312aa3aba17c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.069,
+   "cond": "supply current, device only, 100BASE-TX full duplex, USB High-Speed: typ 69 mA",
+   "src": "ds",
+   "loc": "p. 192, Table 8-9"
+  },
+  "supply_min_A": {
+   "typ": 0.043,
+   "cond": "supply current, device only, 10BASE-T full duplex, USB Full-Speed: typ 43 mA",
+   "src": "ds",
+   "loc": "p. 192, Table 8-9"
+  },
+  "supply_max_A": {
+   "typ": 0.069,
+   "cond": "supply current, device only, 100BASE-TX full duplex, the busiest state: typ 69 mA",
+   "src": "ds",
+   "loc": "p. 192, Table 8-9"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Chip alone, both 3.3 V supplies: 69 mA at 100BASE-TX full duplex on High-Speed USB, 45 mA at 10BASE-T; asleep with the link kept 24.5 mA. The transformer takes more current from the 3.3 V rail; the sheet gives no number for it. The LAN9500 without A takes twice as much (143 mA). Typical values only.",
+   "used": "100BASE-TX, the busiest state, as nominal and high end, 10BASE-T on Full-Speed USB as the low end."
+  }
+ ]
+}

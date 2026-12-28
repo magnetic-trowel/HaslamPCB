@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD256",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN65HVD25[567](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd256.pdf",
+   "revision": "SLLSEA2D, December 2011, revised May 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8138b077e31696a2285e1200c5196b611d3b9f6d067b9d4d0aef2cc50a78fed6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.06,
+   "cond": "ICC, normal mode, dominant, RL = 50 ohm: typ 60 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "cond": "ICC, normal mode, recessive: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.085,
+   "cond": "ICC, normal mode, dominant, RL = 50 ohm: max 85 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 50 ohm 60 mA typ, 85 mA max, recessive 10 mA typ, silent mode 2.5 mA typ.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

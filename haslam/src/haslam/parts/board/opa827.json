@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA827",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA827(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa827.pdf",
+   "revision": "SBOS376I, November 2006, revised July 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "7f1acf1d67347c4965ab10f333cf2a3fbc8a94022e2733ebb07c11a3cad20f3e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0048,
+   "cond": "quiescent current 4.8 mA typ, IOUT = 0 A, VS = +-4 to +-18 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0052,
+   "cond": "quiescent current 5.2 mA max, IOUT = 0 A, VS = +-4 to +-18 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  }
+ }
+}

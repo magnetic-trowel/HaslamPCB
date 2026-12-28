@@ -1,0 +1,372 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCB1608KF-151T20",
+ "manufacturer": "Tai-Tech",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Tai-Tech HCB high-current multilayer chip ferrite bead, 150 ohm at 100 MHz, 2 A, 100 mohm maximum, 0603 (1608 metric)",
+ "family": "Tai-Tech HCB high-current multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20250630/9357C7D7366542D314202A1305132D01.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "d329b8c82b24077f8a29c18b94aff639aa343c5c4ebba79a963d006d53fdfa0d",
+   "revision": "Tai-Tech \"High Current Ferrite Chip Bead (Lead Free)\", HCB1608-Series, 2 pages, no revision printed (file of 2019-06)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 chapter 2 Dimensions; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 112.5,
+   "typ": 150.0,
+   "max": 187.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row HCB1608KF-151T20"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row HCB1608KF-151T20"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "cond": "DC; \"based on temperature rise test\", the rise is not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row HCB1608KF-151T20"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 1 chapter 1"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 1 chapter 1"
+  },
+  "srf_MHz": {
+   "typ": 474.0,
+   "cond": "frequency of the largest |Z|, 234 ohm",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-151T20, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 chapter 2 Dimensions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     5.982,
+     12.2
+    ],
+    [
+     9.543,
+     19.4
+    ],
+    [
+     16.05,
+     35.2
+    ],
+    [
+     21.88,
+     49.5
+    ],
+    [
+     29.83,
+     68.1
+    ],
+    [
+     46.5,
+     95.4
+    ],
+    [
+     69.59,
+     121.0
+    ],
+    [
+     98.86,
+     144.0
+    ],
+    [
+     143.1,
+     168.0
+    ],
+    [
+     195.2,
+     189.0
+    ],
+    [
+     280.3,
+     213.0
+    ],
+    [
+     319.0,
+     220.0
+    ],
+    [
+     407.3,
+     230.0
+    ],
+    [
+     473.7,
+     234.0
+    ],
+    [
+     541.4,
+     232.0
+    ],
+    [
+     618.9,
+     227.0
+    ],
+    [
+     739.3,
+     215.0
+    ],
+    [
+     1000.0,
+     185.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-151T20, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-3 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     26.12,
+     14.6
+    ],
+    [
+     32.92,
+     26.4
+    ],
+    [
+     39.79,
+     38.1
+    ],
+    [
+     50.6,
+     55.1
+    ],
+    [
+     78.13,
+     89.9
+    ],
+    [
+     109.9,
+     120.0
+    ],
+    [
+     145.1,
+     146.0
+    ],
+    [
+     191.6,
+     172.0
+    ],
+    [
+     264.8,
+     202.0
+    ],
+    [
+     308.2,
+     215.0
+    ],
+    [
+     367.8,
+     226.0
+    ],
+    [
+     407.3,
+     230.0
+    ],
+    [
+     473.7,
+     232.0
+    ],
+    [
+     575.5,
+     220.0
+    ],
+    [
+     649.3,
+     207.0
+    ],
+    [
+     737.0,
+     190.0
+    ],
+    [
+     786.7,
+     179.0
+    ],
+    [
+     883.9,
+     162.0
+    ],
+    [
+     908.5,
+     155.0
+    ],
+    [
+     1000.0,
+     141.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-151T20, curve R",
+   "method": "digitized",
+   "uncertainty": "+-3 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     5.967,
+     12.2
+    ],
+    [
+     9.543,
+     19.4
+    ],
+    [
+     12.47,
+     26.3
+    ],
+    [
+     19.74,
+     43.9
+    ],
+    [
+     27.81,
+     61.5
+    ],
+    [
+     34.69,
+     71.3
+    ],
+    [
+     41.84,
+     78.4
+    ],
+    [
+     51.22,
+     84.8
+    ],
+    [
+     64.16,
+     89.7
+    ],
+    [
+     98.73,
+     93.0
+    ],
+    [
+     122.3,
+     91.0
+    ],
+    [
+     156.5,
+     85.4
+    ],
+    [
+     185.8,
+     78.5
+    ],
+    [
+     221.3,
+     68.4
+    ],
+    [
+     258.0,
+     55.5
+    ],
+    [
+     302.9,
+     39.7
+    ],
+    [
+     346.7,
+     23.2
+    ],
+    [
+     370.1,
+     12.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 12 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure HCB1608KF-151T20, curve X",
+   "method": "digitized",
+   "uncertainty": "+-3 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

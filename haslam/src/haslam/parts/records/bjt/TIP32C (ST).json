@@ -1,0 +1,1035 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TIP32C (ST)",
+ "manufacturer": "STMicroelectronics",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "TIP32C (ST): 100 V 3 A PNP power transistor in TO-220; hFE 10-50 (IC 3 A), VCE(sat) 1.2 V max (IC 3 A, IB 375 mA), no SPICE model.",
+ "family": "STMicroelectronics TIP32C (ST)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9ab4c86f4efa471badf8f60aea018aba.pdf?productCode=C75057",
+   "revision": "Rev 2, November 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "8764ac1237a566dc9af66a9c83e1803fdd4092313619a87c05921061e1a12981"
+  }
+ ],
+ "package": {
+  "name": "TO-220 (ST)",
+  "body_mm": [
+   10.2,
+   9.1,
+   4.6
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E",
+   "tab": "C"
+  },
+  "loc": "p. 1 internal schematic with pin numbers; p. 6 outline: middles of E (10-10.40) and A (4.40-4.60), body height D 15.25-15.75 less H1 6.20-6.60; the height is the largest value of the outline",
+  "note": "Through-hole; front view, leads down, 1 to 3 from left to right.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 100.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 100.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 3.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 5.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 1.0,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 40.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_1A_ratio": {
+   "min": 25.0,
+   "cond": "IC 1 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 10.0,
+   "max": 50.0,
+   "cond": "IC 3 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 3.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 1.2,
+   "cond": "IC 3 A, IB 375 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 3.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 8.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "max": 1.8,
+   "cond": "IC 3 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ices_mA": {
+   "max": 0.2,
+   "cond": "VCE 100 V, base shorted, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iceo_mA": {
+   "max": 0.3,
+   "cond": "VCE 60 V, base open, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iebo_mA": {
+   "max": 1.0,
+   "cond": "VEB 5 V, Tcase 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.01001,
+     105.7
+    ],
+    [
+     0.01441,
+     110.8
+    ],
+    [
+     0.02064,
+     115.9
+    ],
+    [
+     0.02322,
+     117.6
+    ],
+    [
+     0.02794,
+     120.2
+    ],
+    [
+     0.03692,
+     123.9
+    ],
+    [
+     0.04497,
+     126.3
+    ],
+    [
+     0.04671,
+     126.7
+    ],
+    [
+     0.05563,
+     128.3
+    ],
+    [
+     0.057,
+     128.4
+    ],
+    [
+     0.06725,
+     129.2
+    ],
+    [
+     0.0775,
+     129.1
+    ],
+    [
+     0.08141,
+     128.9
+    ],
+    [
+     0.0951,
+     127.8
+    ],
+    [
+     0.1129,
+     125.7
+    ],
+    [
+     0.1201,
+     124.7
+    ],
+    [
+     0.1572,
+     119.7
+    ],
+    [
+     0.2128,
+     112.7
+    ],
+    [
+     0.2186,
+     112.0
+    ],
+    [
+     0.2714,
+     106.3
+    ],
+    [
+     0.3028,
+     103.1
+    ],
+    [
+     0.3471,
+     99.05
+    ],
+    [
+     0.3968,
+     94.78
+    ],
+    [
+     0.4405,
+     91.3
+    ],
+    [
+     0.4999,
+     86.87
+    ],
+    [
+     0.5125,
+     85.99
+    ],
+    [
+     0.605,
+     79.74
+    ],
+    [
+     0.6332,
+     77.98
+    ],
+    [
+     0.7056,
+     73.57
+    ],
+    [
+     0.7207,
+     72.71
+    ],
+    [
+     0.8135,
+     67.53
+    ],
+    [
+     0.8296,
+     66.64
+    ],
+    [
+     0.9143,
+     62.31
+    ],
+    [
+     0.932,
+     61.42
+    ],
+    [
+     1.089,
+     54.38
+    ],
+    [
+     1.111,
+     53.47
+    ],
+    [
+     1.231,
+     49.01
+    ],
+    [
+     1.257,
+     48.1
+    ],
+    [
+     1.367,
+     44.55
+    ],
+    [
+     1.491,
+     41.07
+    ],
+    [
+     1.524,
+     40.19
+    ],
+    [
+     1.742,
+     35.12
+    ],
+    [
+     1.822,
+     33.49
+    ],
+    [
+     1.953,
+     31.1
+    ],
+    [
+     2.095,
+     28.76
+    ],
+    [
+     2.134,
+     28.16
+    ],
+    [
+     2.341,
+     25.29
+    ],
+    [
+     2.431,
+     24.18
+    ],
+    [
+     2.53,
+     23.04
+    ],
+    [
+     2.746,
+     20.82
+    ],
+    [
+     2.864,
+     19.75
+    ],
+    [
+     2.916,
+     19.3
+    ],
+    [
+     3.076,
+     18.02
+    ],
+    [
+     3.38,
+     15.94
+    ],
+    [
+     3.588,
+     14.72
+    ],
+    [
+     3.738,
+     13.94
+    ],
+    [
+     3.815,
+     13.57
+    ],
+    [
+     4.03,
+     12.6
+    ],
+    [
+     4.341,
+     11.38
+    ],
+    [
+     4.605,
+     10.49
+    ],
+    [
+     4.789,
+     9.941
+    ],
+    [
+     4.966,
+     9.452
+    ],
+    [
+     5.243,
+     8.762
+    ],
+    [
+     5.544,
+     8.105
+    ],
+    [
+     5.878,
+     7.462
+    ],
+    [
+     6.112,
+     7.063
+    ],
+    [
+     6.233,
+     6.871
+    ],
+    [
+     6.586,
+     6.352
+    ],
+    [
+     7.089,
+     5.72
+    ],
+    [
+     7.612,
+     5.166
+    ],
+    [
+     8.167,
+     4.669
+    ],
+    [
+     8.622,
+     4.32
+    ],
+    [
+     9.126,
+     3.979
+    ],
+    [
+     9.659,
+     3.665
+    ],
+    [
+     10.03,
+     3.47
+    ]
+   ],
+   "cond": "VCE 2 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.1% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.01003,
+     0.05802
+    ],
+    [
+     0.01851,
+     0.05665
+    ],
+    [
+     0.02073,
+     0.05652
+    ],
+    [
+     0.02437,
+     0.05641
+    ],
+    [
+     0.02558,
+     0.05641
+    ],
+    [
+     0.03085,
+     0.05662
+    ],
+    [
+     0.03242,
+     0.05673
+    ],
+    [
+     0.04032,
+     0.05749
+    ],
+    [
+     0.04771,
+     0.05838
+    ],
+    [
+     0.05035,
+     0.05875
+    ],
+    [
+     0.06117,
+     0.06058
+    ],
+    [
+     0.06394,
+     0.06112
+    ],
+    [
+     0.07238,
+     0.063
+    ],
+    [
+     0.08126,
+     0.06528
+    ],
+    [
+     0.08452,
+     0.06621
+    ],
+    [
+     0.09626,
+     0.06981
+    ],
+    [
+     0.1201,
+     0.07739
+    ],
+    [
+     0.1529,
+     0.08741
+    ],
+    [
+     0.1565,
+     0.08844
+    ],
+    [
+     0.2069,
+     0.1027
+    ],
+    [
+     0.2328,
+     0.1097
+    ],
+    [
+     0.275,
+     0.1206
+    ],
+    [
+     0.3503,
+     0.1389
+    ],
+    [
+     0.3678,
+     0.143
+    ],
+    [
+     0.4569,
+     0.1636
+    ],
+    [
+     0.5639,
+     0.1879
+    ],
+    [
+     0.6878,
+     0.2163
+    ],
+    [
+     0.778,
+     0.2374
+    ],
+    [
+     0.8245,
+     0.2486
+    ],
+    [
+     0.9192,
+     0.272
+    ],
+    [
+     0.967,
+     0.2842
+    ],
+    [
+     1.015,
+     0.297
+    ],
+    [
+     1.112,
+     0.3243
+    ],
+    [
+     1.16,
+     0.3391
+    ],
+    [
+     1.21,
+     0.3547
+    ],
+    [
+     1.26,
+     0.3715
+    ],
+    [
+     1.312,
+     0.3895
+    ],
+    [
+     1.338,
+     0.3992
+    ],
+    [
+     1.418,
+     0.4304
+    ],
+    [
+     1.474,
+     0.4537
+    ],
+    [
+     1.531,
+     0.4794
+    ],
+    [
+     1.591,
+     0.5079
+    ],
+    [
+     1.718,
+     0.5753
+    ],
+    [
+     1.838,
+     0.6503
+    ],
+    [
+     1.864,
+     0.668
+    ],
+    [
+     1.933,
+     0.7206
+    ],
+    [
+     1.957,
+     0.7391
+    ],
+    [
+     2.072,
+     0.8412
+    ],
+    [
+     2.155,
+     0.9252
+    ],
+    [
+     2.219,
+     0.9936
+    ],
+    [
+     2.313,
+     1.105
+    ],
+    [
+     2.412,
+     1.228
+    ],
+    [
+     2.485,
+     1.33
+    ],
+    [
+     2.587,
+     1.479
+    ],
+    [
+     2.665,
+     1.602
+    ],
+    [
+     2.692,
+     1.646
+    ],
+    [
+     2.83,
+     1.887
+    ],
+    [
+     3.006,
+     2.223
+    ]
+   ],
+   "cond": "IC/IB 20, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.1% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.01003,
+     0.6031
+    ],
+    [
+     0.01206,
+     0.613
+    ],
+    [
+     0.01411,
+     0.6215
+    ],
+    [
+     0.01655,
+     0.63
+    ],
+    [
+     0.01894,
+     0.6373
+    ],
+    [
+     0.02168,
+     0.6445
+    ],
+    [
+     0.02479,
+     0.6517
+    ],
+    [
+     0.03149,
+     0.6644
+    ],
+    [
+     0.04007,
+     0.6772
+    ],
+    [
+     0.04902,
+     0.6879
+    ],
+    [
+     0.05901,
+     0.6976
+    ],
+    [
+     0.07134,
+     0.7076
+    ],
+    [
+     0.08464,
+     0.7166
+    ],
+    [
+     0.0967,
+     0.7237
+    ],
+    [
+     0.1019,
+     0.7265
+    ],
+    [
+     0.1195,
+     0.7353
+    ],
+    [
+     0.1417,
+     0.7448
+    ],
+    [
+     0.145,
+     0.7462
+    ],
+    [
+     0.1632,
+     0.753
+    ],
+    [
+     0.1884,
+     0.7614
+    ],
+    [
+     0.1929,
+     0.7629
+    ],
+    [
+     0.2122,
+     0.7686
+    ],
+    [
+     0.2445,
+     0.7772
+    ],
+    [
+     0.2942,
+     0.7888
+    ],
+    [
+     0.3022,
+     0.7905
+    ],
+    [
+     0.3628,
+     0.8025
+    ],
+    [
+     0.4102,
+     0.8109
+    ],
+    [
+     0.4303,
+     0.8142
+    ],
+    [
+     0.5058,
+     0.8262
+    ],
+    [
+     0.5325,
+     0.8302
+    ],
+    [
+     0.5865,
+     0.8382
+    ],
+    [
+     0.7013,
+     0.855
+    ],
+    [
+     0.7632,
+     0.8643
+    ],
+    [
+     0.8297,
+     0.8743
+    ],
+    [
+     0.9022,
+     0.8853
+    ],
+    [
+     0.9824,
+     0.8975
+    ],
+    [
+     1.072,
+     0.9109
+    ],
+    [
+     1.132,
+     0.9198
+    ],
+    [
+     1.175,
+     0.9257
+    ],
+    [
+     1.291,
+     0.9418
+    ],
+    [
+     1.312,
+     0.9447
+    ],
+    [
+     1.421,
+     0.9589
+    ],
+    [
+     1.468,
+     0.9649
+    ],
+    [
+     1.644,
+     0.986
+    ],
+    [
+     1.725,
+     0.9952
+    ],
+    [
+     1.81,
+     1.004
+    ],
+    [
+     1.99,
+     1.023
+    ],
+    [
+     2.084,
+     1.033
+    ],
+    [
+     2.213,
+     1.045
+    ],
+    [
+     2.28,
+     1.051
+    ],
+    [
+     2.413,
+     1.063
+    ],
+    [
+     2.618,
+     1.081
+    ],
+    [
+     2.689,
+     1.087
+    ],
+    [
+     2.933,
+     1.106
+    ],
+    [
+     3.097,
+     1.119
+    ],
+    [
+     3.176,
+     1.125
+    ],
+    [
+     3.42,
+     1.142
+    ],
+    [
+     3.671,
+     1.159
+    ],
+    [
+     3.932,
+     1.176
+    ],
+    [
+     4.116,
+     1.187
+    ],
+    [
+     4.164,
+     1.189
+    ],
+    [
+     4.363,
+     1.2
+    ],
+    [
+     4.58,
+     1.211
+    ],
+    [
+     4.694,
+     1.216
+    ],
+    [
+     5.007,
+     1.23
+    ]
+   ],
+   "cond": "IC/IB 20, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 5",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.1% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives neither capacitances nor a transition frequency."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives neither capacitances nor a transition frequency."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives neither capacitances nor a transition frequency."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance curve."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws the base voltage in saturation only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The curves state no temperature; the characteristics of the sheet hold at a case of 25 C."
+ ]
+}

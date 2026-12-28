@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1042",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TJA1042(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1042.pdf",
+   "revision": "Rev. 12",
+   "retrieved": "2026-12-24",
+   "sha256": "098092f92bcda321a1dd69843042b3af2a97cfa8862d8df05cfbed67debc75f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "ICC normal mode, recessive: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state. ",
+   "used": "recessive as the low end, dominant into 60 ohm as nominal and maximum."
+  }
+ ]
+}

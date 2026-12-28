@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC1G126",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74LVC1G126[DY]\\w\\w))74LVC1G126(?!\\d)",
+ "summary": "SN74LVC1G126: single buffer, 3-state, enable high.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf",
+   "revision": "SCES224S - APRIL 1999 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "c73611ec7322b956154ca042b1b96c362d2c3a9e79aeae1e545467071289cadf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = 5.5 V or GND, IO = 0, VCC = 1.65 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 19.0,
+   "cond": "Cpd, outputs enabled, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "max": 4.5,
+   "cond": "tpd, A to Y, VCC = 3.3 V, CL = 30 or 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 132.0,
+   "max": 371.0,
+   "cond": "junction to ambient, by package: DBV 357.1, DCK 371, DRL 364.1, DRY 234, YZP 132",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

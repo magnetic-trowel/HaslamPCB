@@ -1,0 +1,638 @@
+# defaults
+trim: yes
+maker: Hottech
+
+# 2N7002DW(Hottech)
+file: lcsc/C5190214
+polarity: N
+package: HT_SOT363_DUAL
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech 2N7002DW(Hottech) series MOSFET; the sheet names no cell technology
+note: The sheet prints the name 2N7002DW alone; the bracket keeps this part apart from those of other makers under the same name.
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+ambiguity: document|rds_on_mohm|p. 1 prints "RDS(ON) <= 1.9 ohm at VGS 10 V"; the table on p. 2 has 1.9 as typical and 3 as maximum|the table
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+vds_max_V|1|//60|1|TA 25 C
+theta_ja_K_W|1|//400|1|junction to ambient
+vgs_max_V|1|//±12|1|TA 25 C
+tj_max_C|1|-50//150|1|operating junction and storage temperature
+idm_A|1|//0.8|1|pulsed
+id_A|1|//0.3|1|continuous, TA 25 C
+id_70C_A|1|//0.24|1|continuous, TA 70 C
+pd_W|1|//0.3|1|TA 25 C
+pd_70C_W|1|//0.2|1|TA 70 C
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/1.9/3|1000|VGS 10 V, ID 0.3 A, TJ 25 C
+rds_on_4V5_mohm|2|/2.5/4|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.2 A, TJ 25 C
+ciss_pF|2|/12/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/3.2/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/0.8/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.65/|1|VDS 30 V, ID 0.3 A, VGS 10 V
+qgs_nC|2|/0.12/|1|VDS 30 V, ID 0.3 A, VGS 10 V
+qgd_nC|2|/0.21/|1|VDS 30 V, ID 0.3 A, VGS 10 V
+td_on_ns|2|/4.5/|1|VDS 30 V, VGS 10 V, ID 0.3 A, RG 3.3 ohm
+tr_ns|2|/3.1/|1|VDS 30 V, VGS 10 V, ID 0.3 A, RG 3.3 ohm
+td_off_ns|2|/15/|1|VDS 30 V, VGS 10 V, ID 0.3 A, RG 3.3 ohm
+tf_ns|2|/3.3/|1|VDS 30 V, VGS 10 V, ID 0.3 A, RG 3.3 ohm
+is_A|2|//0.2|1|continuous body diode current
+
+# 2N7002K(Hottech)
+file: lcsc/C181083
+polarity: N
+package: HT_SOT23
+pkg_page: 3
+revision: undated (the sheet prints no revision)
+family: Hottech 2N7002K(Hottech) series MOSFET; the sheet names no cell technology
+note: The sheet prints the name 2N7002K alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'diode_t': (100, 25), 'figures': {'output': (2, 0, 'Output Characteristics'), 'transfer': (2, 1, 'Transfer Characteristics'), 'diode': (2, 4, 'SOURCE CURRENT I S (A) 1E-3 0.01 0.1 1 2 against SOURCE TO DRAIN VOLTAGE VSD (V)')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (2, 1, 'Transfer Characteristics', 'VDS 3 V', (25, 100)), 'output': (2, 0, 'Output Characteristics', (10.0, 7.0, 6.0, 5.0, 4.0, 3.0))}
+vgs_max_V|1|//±20|1|TA 25 C
+vgs_th_V|1|1/1.3/2.5|1|VDS = VGS, ID 1 mA
+vds_max_V|1|//60|1|TA 25 C
+id_A|1|//340|0.001|continuous, TA 25 C
+idm_A|1|//800|0.001|pulsed
+pd_W|1|//0.35|1|TA 25 C
+theta_ja_K_W|1|//357|1|junction to ambient
+tj_max_C|1|-65//150|1|operating junction and storage temperature
+bvdss_V|1|60//|1|VGS 0 V, ID 250 uA
+igss_nA|1|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|1|//1|1|VDS 48 V, VGS 0 V
+rds_on_4V5_mohm|1|/1.1/5.3|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+rds_on_mohm|1|/0.9/5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+body_diode_vf_V|1|//1.5|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|1|//40|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|1|//30|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|1|//10|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|1|/3/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 50 ohm
+td_off_ns|1|/15/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 50 ohm
+qrr_nC|1|/30/|1|IF 0.3 A, di/dt 100 A/us, VR 25 V
+trr_ns|1|/26/|1|IF 0.3 A, di/dt 100 A/us, VR 25 V
+
+# 4953(Hottech)
+file: lcsc/C717603
+polarity: P
+package: HT_SO8_4953
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech 4953(Hottech) series MOSFET; the sheet names no cell technology
+note: The sheet prints the name 4953 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 2 is a picture, not a drawing; not read.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//5.1|1|continuous, TA 25 C
+idm_A|1|//20|1|pulsed
+pd_W|1|//2.5|1|TA 25 C
+theta_ja_K_W|1|//50|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|30/33/|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|1|/43/55|1|VGS 10 V, ID 5.1 A, TJ 25 C
+rds_on_4V5_mohm|1|/62/90|1|VGS 4.5 V, ID 4.2 A, TJ 25 C
+gfs_S|1|4/7/|1|VDS 15 V, ID 4.5 A
+body_diode_vf_V|1|//1.2|1|IS 5.1 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/520/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|1|/130/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|1|/70/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|1|/11/|1|VDS 15 V, ID 5.1 A, VGS 10 V
+qgs_nC|1|/2.2/|1|VDS 15 V, ID 5.1 A, VGS 10 V
+qgd_nC|1|/3/|1|VDS 15 V, ID 5.1 A, VGS 10 V
+td_on_ns|1|/7/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|1|/13/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|1|/14/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|1|/9/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+
+# AO3400(Hottech)
+file: lcsc/C181090
+polarity: N
+package: HT_SOT23
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech AO series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+note: The sheet prints the name AO3400 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'figures': {'gate': (3, 0, 'Figure 7: Gate-Charge Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'gate_at': 'VDS 15 V, ID 5.8 A', 'skip': {'rds_t': 'The curves of p. 2 were not found among the lines of the drawing; not read.', 'rds_v': 'The curves of p. 2 were not found among the lines of the drawing; not read.', 'diode': 'The curves of p. 2 were not found among the lines of the drawing; not read.', 'cap': 'The curves of Figure 8 were not found among the lines of the drawing; not read.'}}
+ambiguity: document|trr_ns qrr_nC|the current slope is printed as 100 A/ms, a thousand times slower than the 100 A/us of other sheets|the printed values and condition
+gap_transfer: The curves of the transfer figure on p. 2 were not found among the lines of the drawing; not read.
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//5.8|1|continuous, TA 25 C
+id_70C_A|1|//4.9|1|continuous, TA 70 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.40|1|TA 25 C
+pd_70C_W|1|//0.9|1|TA 70 C
+theta_ja_K_W|1|//125|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|0.65/1.05/1.45|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 12 V, VDS 0 V
+idss_uA|1|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|1|/18/28|1|VGS 10 V, ID 5.8 A, TJ 25 C
+rds_on_mohm|1|/19/33|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|1|/24/52|1|VGS 2.5 V, ID 4 A, TJ 25 C
+gfs_S|1|/33/|1|VDS 5 V, ID 5.8 A
+body_diode_vf_V|1|/0.7/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/630/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|1|/75/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|1|/50/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|1|/6/7|1|VDS 15 V, ID 5.8 A, VGS 4.5 V
+qgs_nC|1|/1.3/|1|VDS 15 V, ID 5.8 A, VGS 4.5 V
+qgd_nC|1|/1.8/|1|VDS 15 V, ID 5.8 A, VGS 4.5 V
+td_on_ns|1|/3/|1|VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm
+tr_ns|1|/2.5/|1|VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm
+td_off_ns|1|/25/|1|VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm
+tf_ns|1|/4/|1|VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm
+trr_ns|1|/8.5/|1|IF 5.8 A, di/dt 100 A/ms as printed
+qrr_nC|1|/2.6/|1|IF 5.8 A, di/dt 100 A/ms as printed
+rg_ohm|1|1.5/3/4.5|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|1|//2|1|continuous body diode current
+
+# HKTD120N04
+file: lcsc/C5364295
+polarity: N
+package: HT_DPAK
+pkg_page: 4
+revision: undated (the sheet prints no revision)
+family: Hottech HKTD series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|110 W and 20 K/W together mean a rise of 2200 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+td_on_ns|2|/15/|1|VDD 20 V, ID 20 A, RG 3 ohm, VGS 10 V
+tr_ns|2|/55/|1|VDD 20 V, ID 20 A, RG 3 ohm, VGS 10 V
+td_off_ns|2|/120/|1|VDD 20 V, ID 20 A, RG 3 ohm, VGS 10 V
+tf_ns|2|/80/|1|VDD 20 V, ID 20 A, RG 3 ohm, VGS 10 V
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//120|1|continuous, TA 25 C
+idm_A|1|//360|1|pulsed
+pd_W|1|//110|1|TA 25 C
+theta_ja_K_W|1|//20|1|junction to ambient
+eas_J|1|//70|0.001|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+vgs_th_V|2|1.1/1.5/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|/1.7/2.6|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_4V5_mohm|2|/2.5/3.5|1|VGS 4.5 V, ID 50 A, TJ 25 C
+gfs_S|2|/10/|1|VDS 5 V, ID 50 A
+body_diode_vf_V|2|//1.2|1|IS 15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4620/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/430/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/360/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/100/|1|VDS 10 V, ID 20 A, VGS 10 V
+qgs_nC|2|/16/|1|VDS 10 V, ID 20 A, VGS 10 V
+qgd_nC|2|/22/|1|VDS 10 V, ID 20 A, VGS 10 V
+is_A|2|//20|1|continuous body diode current
+
+# HKTG150N03
+file: lcsc/C5364298
+polarity: N
+package: HT_PDFN56
+pkg_page: 3
+revision: undated (the sheet prints no revision)
+family: Hottech HKTG series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|75 W and 20 K/W together mean a rise of 1500 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'raster': 'The sheet draws output, transfer, on-resistance against current and gate voltage, body diode and threshold on p. 2; the curves for 15 A and 30 A are not told apart there, and the logarithmic diode figure could not be fitted to its labels; not read.'}
+channel: {'transfer': (2, 1, 'Transfer Characteristics', 'VDS 5 V', (25,)), 'way': {'tol': 0.006, 'crossing': 'vertices'}}
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+vgs_max_V|1|//±20|1|TA 25 C
+vds_max_V|1|//30|1|TA 25 C
+id_A|1|//150|1|continuous, TA 25 C
+pd_W|1|//75|1|TA 25 C
+theta_ja_K_W|1|//20|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|1.1/1.6/2.4|1|VDS 20 V, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|1|/2/3|1|VGS 10 V, ID 30 A, TJ 25 C
+rds_on_4V5_mohm|1|/4/6|1|VGS 4.5 V, ID 20 A, TJ 25 C
+ciss_pF|1|/4500/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|1|/800/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|1|/640/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|1|/11/|1|VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm
+tr_ns|1|/80/|1|VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm
+td_off_ns|1|/39/|1|VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm
+tf_ns|1|/92/|1|VDS 20 V, VGS 10 V, ID 4 A, RL 0.75 ohm, RG 3 ohm
+
+# HKTG48N10
+file: lcsc/C5364296
+polarity: N
+package: HT_PDFN56
+pkg_page: 4
+revision: undated (the sheet prints no revision)
+family: Hottech HKTG series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|100 W and 45 K/W together mean a rise of 4500 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 2 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 2 is a picture, not a drawing; not read.
+vgs_max_V|1|//±20|1|TA 25 C
+vds_max_V|1|//100|1|TA 25 C
+id_A|1|//79|1|continuous, TA 25 C
+pd_W|1|//100|1|TA 25 C
+theta_ja_K_W|1|//45|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|1.2/1.8/2.5|1|VDS 20 V, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|1|/6.8/8|1|VGS 10 V, ID 30 A, TJ 25 C
+rds_on_4V5_mohm|1|/10.5/12.5|1|VGS 4.5 V, ID 15 A, TJ 25 C
+ciss_pF|1|/3650/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|1|/320/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|1|/22/|1|VDS 50 V, VGS 0 V, f 1 MHz
+td_on_ns|1|/16/|1|VDS 50 V, ID 40 A, RG 2 ohm
+tr_ns|1|/11/|1|VDS 50 V, ID 40 A, RG 2 ohm
+td_off_ns|1|/35/|1|VDS 50 V, ID 40 A, RG 2 ohm
+tf_ns|1|/9/|1|VDS 50 V, ID 40 A, RG 2 ohm
+
+# HKTG90N03
+file: lcsc/C5190212
+polarity: N
+package: HT_PDFN56
+pkg_page: 4
+revision: undated (the sheet prints no revision)
+family: Hottech HKTG series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|90 W and 18 K/W together mean a rise of 1620 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The axes of the transfer figure on p. 2 could not be fitted to their labels; not read.
+gap_output: The output figure on p. 2 is not read: its frame or curves were not found among the lines of the drawing.
+vgs_max_V|1|//±20|1|TA 25 C
+vds_max_V|1|//30|1|TA 25 C
+id_A|1|//90|1|continuous, TA 25 C
+pd_W|1|//90|1|TA 25 C
+theta_ja_K_W|1|//18|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|1/1.6/2.5|1|VDS 20 V, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|1|/3.8/5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|1|/5.5/7|1|VGS 4.5 V, ID 10 A, TJ 25 C
+ciss_pF|1|/2000/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|1|/320/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|1|/240/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|1|/13/|1|VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm
+tr_ns|1|/36/|1|VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm
+td_off_ns|1|/42/|1|VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm
+tf_ns|1|/16/|1|VDS 15 V, VGS 10 V, ID 30 A, RG 3 ohm
+
+# IRLML0040(Hottech)
+file: lcsc/C5364305
+polarity: N
+package: HT_SOT23
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech IRLML series MOSFET; the sheet names no cell technology
+note: The sheet prints the name IRLML0040 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'rules': True, 'temp': '10/3.6', 'gate_at': 'VDS 20 V, ID 3.6 A (the middle one of three curves)', 'diode_t': (150, 25), 'vgs_current': 'ID 3.6 A', 'vgs_t': (25, 125), 'figures': {'output': (2, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (2, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (2, 3, 'Fig 4. Normalized On-Resistance'), 'cap': (2, 4, 'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'), 'gate': (2, 5, 'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'), 'diode': (3, 0, 'Fig 7. Typical Source-Drain Diode'), 'rds_v': (4, 0, 'Fig 12. Typical On-Resistance Vs. Gate Voltage')}}
+channel: {'transfer': (2, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 25 V', (25, 150))}
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+rg_ohm|1|/1.1/|1|internal gate resistance
+vds_max_V|1|//40|1|TA 25 C
+id_A|1|//3.6|1|continuous, TA 25 C
+id_70C_A|1|//2.9|1|continuous, TA 70 C
+idm_A|1|//15|1|pulsed
+pd_W|1|//1.3|1|TA 25 C
+pd_70C_W|1|//0.8|1|TA 70 C
+vgs_max_V|1|//±16|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//100|1|junction to ambient
+bvdss_V|1|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|1.0/1.8/2.5|1|VDS = VGS, ID 25 uA
+igss_nA|1|//100|1|VGS 16 V
+idss_uA|1|//20|1|VDS 40 V, VGS 0 V
+idss_125C_uA|1|//250|1|VDS 40 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|1|/44/56|1|VGS 10 V, ID 3.6 A, TJ 25 C
+rds_on_mohm|1|/62/78|1|VGS 4.5 V, ID 2.9 A, TJ 25 C
+gfs_S|1|6.2//|1|VDS 10 V, ID 3.6 A
+body_diode_vf_V|1|//1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/266/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|1|/49/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|1|/29/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|1|/2.6/3.9|1|VDS 20 V, ID 3.6 A, VGS 4.5 V
+qgs_nC|1|/0.7/|1|VDS 20 V, ID 3.6 A, VGS 4.5 V
+qgd_nC|1|/1.4/|1|VDS 20 V, ID 3.6 A, VGS 4.5 V
+td_on_ns|1|/5.1/|1|VDS 20 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tr_ns|1|/5.4/|1|VDS 20 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+td_off_ns|1|/6.4/|1|VDS 20 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tf_ns|1|/4.3/|1|VDS 20 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+trr_ns|1|/10/|1|IF 1.3 A, di/dt 100 A/us, VR 32 V
+qrr_nC|1|/9.3/|1|IF 1.3 A, di/dt 100 A/us, VR 32 V
+is_A|1|//1.3|1|continuous body diode current
+
+# IRLML2502(Hottech)
+file: lcsc/C5364308
+polarity: N
+package: HT_SOT23
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech IRLML series MOSFET; the sheet names no cell technology
+note: The sheet prints the name IRLML2502 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'ribbons': True, 'gate_at': 'VDS 10 V, ID 4 A', 'figures': {'gate': (3, 0, 'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+gap_transfer: The axes of the transfer figure on p. 2 could not be fitted to their labels; not read.
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//4.2|1|continuous, TA 25 C
+idm_A|1|//33|1|pulsed
+pd_W|1|//1.25|1|TA 25 C
+theta_ja_K_W|1|//100|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|0.6//1.2|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 12 V, VDS 0 V
+idss_uA|1|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|1|/35/45|1|VGS 4.5 V, ID 4.2 A, TJ 25 C
+rds_on_2V5_mohm|1|/50/80|1|VGS 2.5 V, ID 3.6 A, TJ 25 C
+gfs_S|1|/2.8/|1|VDS 10 V, ID 4 A
+body_diode_vf_V|1|//1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/740/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|1|/90/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|1|/66/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|1|/8/12|1|VDS 10 V, ID 4 A, VGS 5 V
+qgs_nC|1|/1.8/2.7|1|VDS 10 V, ID 4 A, VGS 5 V
+qgd_nC|1|/1.7/2.6|1|VDS 10 V, ID 4 A, VGS 5 V
+td_on_ns|1|/7.5/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+tr_ns|1|/10/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+td_off_ns|1|/54/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+tf_ns|1|/26/|1|VDS 10 V, ID 1 A, RL 10 ohm, RG 6 ohm
+is_A|1|//1.3|1|continuous body diode current
+
+# IRLML6244(Hottech)
+file: lcsc/C5364311
+polarity: N
+package: HT_SOT23
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech IRLML series MOSFET; the sheet names no cell technology
+note: The sheet prints the name IRLML6244 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'rules': True, 'temp': '4.5/6.3', 'gate_at': 'VDS 10 V, ID 6.3 A (the middle one of three curves)', 'diode_t': (150, 25), 'vgs_current': 'ID 6.3 A', 'vgs_t': (25, 125), 'figures': {'output': (2, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (2, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (2, 3, 'Fig 4. Normalized On-Resistance vs. Temperature'), 'cap': (2, 4, 'Fig 5. Typical Capacitance vs. Drain-to-Source Voltage'), 'gate': (2, 5, 'Fig 6. Typical Gate Charge vs. Gate-to-Source Voltage'), 'diode': (3, 0, 'Fig 7. Typical Source-Drain Diode'), 'rds_v': (4, 0, 'Fig 12. Typical On-Resistance vs. Gate Voltage')}}
+channel: {'transfer': (2, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 15 V', (25, 150))}
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+idss_uA|1|//1|1|VDS 16 V, VGS 0 V
+idss_125C_uA|1|//150|1|VDS 16 V, VGS 0 V, TJ 125 C
+rg_ohm|1|/1.7/|1|internal gate resistance
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//6.3|1|continuous, TA 25 C
+id_70C_A|1|//5.1|1|continuous, TA 70 C
+idm_A|1|//32|1|pulsed
+pd_W|1|//1.3|1|TA 25 C
+pd_70C_W|1|//0.8|1|TA 70 C
+theta_ja_K_W|1|//100|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|0.5/0.9/1.1|1|VDS = VGS, ID 10 uA
+igss_nA|1|//100|1|VGS 12 V, VDS 0 V
+rds_on_mohm|1|/16/21|1|VGS 4.5 V, ID 6.3 A, TJ 25 C
+rds_on_2V5_mohm|1|/22/27|1|VGS 2.5 V, ID 5.1 A, TJ 25 C
+gfs_S|1|17//|1|VDS 10 V, ID 6.3 A
+body_diode_vf_V|1|//1.2|1|IS 6.3 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/700/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|1|/140/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|1|/98/|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|1|/8.9/|1|VDS 10 V, ID 6.3 A, VGS 4.5 V
+qgs_nC|1|/0.68/|1|VDS 10 V, ID 6.3 A, VGS 4.5 V
+qgd_nC|1|/4.4/|1|VDS 10 V, ID 6.3 A, VGS 4.5 V
+td_on_ns|1|/4.9/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tr_ns|1|/7.5/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+td_off_ns|1|/19/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tf_ns|1|/12/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+trr_ns|1|/12/18|1|IF 1.3 A, di/dt 100 A/us, VR 15 V
+qrr_nC|1|/5.1/7.7|1|IF 1.3 A, di/dt 100 A/us, VR 15 V
+is_A|1|//1.3|1|continuous body diode current
+
+# IRLML6344(Hottech)
+file: lcsc/C5364313
+polarity: N
+package: HT_SOT23
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech IRLML series MOSFET; the sheet names no cell technology
+note: The sheet prints the name IRLML6344 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'temp': '4.5/5', 'gate_at': 'VDS 15 V, ID 5 A (the middle one of three curves)', 'diode_t': (150, 25), 'figures': {'output': (3, 0, 'Fig 1. Typical Output Characteristics'), 'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics'), 'rds_t': (3, 3, 'Fig 4. Normalized On-Resistance'), 'cap': (3, 4, 'Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage'), 'gate': (3, 5, 'Fig 6. Typical Gate Charge Vs. Gate-to-Source Voltage'), 'diode': (4, 0, 'Fig 7. Typical Source-Drain Diode')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 2, 'Fig 3. Typical Transfer Characteristics', 'VDS 15 V', (25, 150)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+theta_ja_K_W|1|//100|1|junction to ambient
+id_70C_A|1|//4.0|1|continuous, TA 70 C
+pd_70C_W|1|//0.8|1|TA 70 C
+vds_max_V|1|//30|1|TA 25 C
+id_A|1|//5.0|1|continuous, TA 25 C
+idm_A|1|//25|1|pulsed
+pd_W|1|//1.3|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|//99|1|junction to ambient, t < 10 s
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5/0.8/1.1|1|VDS = VGS, ID 10 uA
+igss_nA|2|//100|1|VGS 12 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//150|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/22/29|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/27/37|1|VGS 2.5 V, ID 4 A, TJ 25 C
+gfs_S|2|19//|1|VDS 10 V, ID 5 A
+body_diode_vf_V|2|//1.2|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/650/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/65/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/46/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6.8/|1|VDS 15 V, ID 5 A, VGS 4.5 V
+qgs_nC|2|/0.3/|1|VDS 15 V, ID 5 A, VGS 4.5 V
+qgd_nC|2|/2.4/|1|VDS 15 V, ID 5 A, VGS 4.5 V
+td_on_ns|2|/4.2/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tr_ns|2|/5.6/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+td_off_ns|2|/22/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+tf_ns|2|/9.1/|1|VDS 15 V, VGS 4.5 V, ID 1 A, RG 6.8 ohm
+trr_ns|2|/10/15|1|IF 1.3 A, di/dt 100 A/us, VR 15 V
+qrr_nC|2|/3.8/5.7|1|IF 1.3 A, di/dt 100 A/us, VR 15 V
+rg_ohm|2|/1.7/|1|internal gate resistance
+is_A|2|//1.3|1|continuous body diode current
+
+# IRLML6401(Hottech)
+file: lcsc/C5190144
+polarity: P
+package: HT_SOT23
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech IRLML series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+note: The sheet prints the name IRLML6401 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'figures': {'gate': (3, 0, 'Figure 7: Gate-Charge Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'gate_at': 'VDS 15 V, ID 4 A', 'skip': {'rds_t': 'The curves of p. 2 were not found among the lines of the drawing; not read.', 'rds_v': 'The curves of p. 2 were not found among the lines of the drawing; not read.', 'diode': 'The curves of p. 2 were not found among the lines of the drawing; not read.', 'cap': 'The curves of Figure 8 were not found among the lines of the drawing; not read.'}}
+gap_transfer: The curves of the transfer figure on p. 2 were not found among the lines of the drawing; not read.
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±16|1|TA 25 C
+id_A|1|//4|1|continuous, TA 25 C
+id_70C_A|1|//3.2|1|continuous, TA 70 C
+idm_A|1|//27|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_70C_W|1|//0.9|1|TA 70 C
+theta_ja_K_W|1|//125|1|junction to ambient
+tj_max_C|1|//150|1|junction temperature
+bvdss_V|1|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|0.6/0.9/1.2|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 16 V, VDS 0 V
+idss_uA|1|//1|1|VDS 24 V, VGS 0 V
+rds_on_10V_mohm|1|/44/52|1|VGS 10 V, ID 4 A, TJ 25 C
+rds_on_mohm|1|/53/75|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|1|/10/|1|VDS 5 V, ID 4 A
+body_diode_vf_V|1|/0.82/1.4|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/645/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|1|/80/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|1|/55/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|1|/7/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qg_10V_nC|1|/14/|1|VDS 15 V, ID 4 A, VGS 10 V
+qgs_nC|1|/1.5/|1|VDS 15 V, ID 4 A, VGS 10 V
+qgd_nC|1|/2.5/|1|VDS 15 V, ID 4 A, VGS 10 V
+td_on_ns|1|/6.5/|1|VDS 15 V, VGS 10 V, RL 3.75 ohm, RG 3 ohm
+tr_ns|1|/3.5/|1|VDS 15 V, VGS 10 V, RL 3.75 ohm, RG 3 ohm
+td_off_ns|1|/41/|1|VDS 15 V, VGS 10 V, RL 3.75 ohm, RG 3 ohm
+tf_ns|1|/9/|1|VDS 15 V, VGS 10 V, RL 3.75 ohm, RG 3 ohm
+trr_ns|1|/11/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|1|/3.5/|1|IF 4 A, di/dt 100 A/us
+rg_ohm|1|4/7.8/12|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|1|//2|1|continuous body diode current
+
+# S8205A(Hottech)
+file: lcsc/C181097
+polarity: N
+package: HT_SOT23_6_8205
+pkg_page: 4
+revision: undated (the sheet prints no revision)
+family: Hottech S series MOSFET; the sheet names no cell technology
+note: The sheet prints the name S8205A alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'strokes': 0.9, 'gate_at': 'VDS 10 V, ID 4 A', 'figures': {'output': (2, 2, 'F igure 1. Output C haracteris tics'), 'gate': (3, 0, 'V G S , G ate to S ource V oltage (V ) 0 against Qg, T otal G ate C harge (nC )')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+ambiguity: document|rds_on_mohm|p. 1 prints RDS(ON) <= 25 mohm at VGS 4.5 V; the table gives 25 mohm maximum at VGS 4 V|the table
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+channel: {'transfer': (2, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed.
+cut: {'transfer_m55C': (1.1, 'the points below 0.5 A are left out: the zero of the current axis lies 0.13 A off the drawn line'), 'transfer_25C': (0.9, 'the points below 0.5 A are left out: the zero of the current axis lies 0.13 A off the drawn line'), 'transfer_125C': (0.8, 'the points below 0.5 A are left out: the zero of the current axis lies 0.13 A off the drawn line')}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//5|1|continuous, TA 25 C
+idm_A|1|//25|1|pulsed
+pd_W|1|//1.25|1|TA 25 C
+theta_ja_K_W|1|//100|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|0.5/0.8/1.0|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 12 V, VDS 0 V
+idss_uA|1|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|1|/22/25|1|VGS 4 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|1|/38/40|1|VGS 2.5 V, ID 4 A, TJ 25 C
+gfs_S|1|/13/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|1|0.42//1.28|1|IS 1.7 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/800/|1|VDS 8 V, VGS 0 V, f 1 MHz
+coss_pF|1|/155/|1|VDS 8 V, VGS 0 V, f 1 MHz
+crss_pF|1|/125/|1|VDS 8 V, VGS 0 V, f 1 MHz
+qg_nC|1|/11/|1|VDS 10 V, ID 4 A, VGS 4 V
+qgs_nC|1|/2.2/|1|VDS 10 V, ID 4 A, VGS 4 V
+qgd_nC|1|/2.5/|1|VDS 10 V, ID 4 A, VGS 4 V
+td_on_ns|1|/18.3/|1|VDS 10 V, VGS 4 V, ID 1 A, RL 10 ohm, RG 10 ohm
+tr_ns|1|/4.8/|1|VDS 10 V, VGS 4 V, ID 1 A, RL 10 ohm, RG 10 ohm
+td_off_ns|1|/43.5/|1|VDS 10 V, VGS 4 V, ID 1 A, RL 10 ohm, RG 10 ohm
+tf_ns|1|/20/|1|VDS 10 V, VGS 4 V, ID 1 A, RL 10 ohm, RG 10 ohm
+
+# SI2301(Hottech)
+file: lcsc/C181086
+polarity: P
+package: HT_SOT23
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Hottech SI series MOSFET; the sheet names no cell technology
+note: The sheet prints the name SI2301 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'figures': {'transfer': (3, 1, 'Transfer Characteristics'), 'rds_v': (3, 7, 'On-Resistance vs. Gate-to-Source Voltage'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'gate': (3, 4, 'Gate Charge'), 'diode': (3, 6, 'Source-Drain Diode Forward Voltage'), 'cap': (3, 3, 'Capacitance')}, 'skip': {}, 'temp': '1.8/3 4.5/3', 'vgs_current': 'ID 3 A', 'gate_at': 'VDS 10 V, ID 3 A (the middle of 3 printed drain voltages)', 'diode_t': (150, 25, -50), 'vgs_t': (25, 125)}
+channel: {'transfer': (3, 1, 'Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vgs_th_V|2|0.4//1|1|VDS = VGS, ID 250 uA
+id_A|1|//2.3|1|continuous, TA 25 C, 1 x 1 in FR4 board, t 5 s
+id_70C_A|1|//1.8|1|continuous, TA 70 C, 1 x 1 in FR4 board, t 5 s
+id_tc25_A|1|//3.0|1|continuous, TC 25 C
+id_tc70_A|1|//2.5|1|continuous, TC 70 C
+pd_W|1|//0.86|1|TA 25 C, 1 x 1 in FR4 board, t 5 s
+pd_70C_W|1|//0.55|1|TA 70 C, 1 x 1 in FR4 board, t 5 s
+is_A|1|//1.3|1|continuous body diode current, TC 25 C
+theta_ja_K_W|1|//175|1|junction to ambient, steady state
+theta_ja_5s_K_W|1|/120/145|1|junction to ambient, t at most 5 s
+qg_nC|2|/5.5/10|1|VDS 10 V, ID 3 A, VGS 4.5 V
+qg_2V5_nC|2|/3.3/6|1|VDS 10 V, ID 3 A, VGS 2.5 V
+theta_jl_K_W|1|//78|1|junction to foot
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+idm_A|1|//10|1|pulsed
+pd_tc25_W|1|//1.6|1|TC 25 C
+pd_tc70_W|1|//1.0|1|TC 70 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_85C_uA|2|//30|1|VDS 20 V, VGS 0 V, TJ 85 C
+rds_on_mohm|2|/66/85|1|VGS 4.5 V, ID 3 A, TJ 25 C
+rds_on_2V5_mohm|2|/88/115|1|VGS 2.5 V, ID 1 A, TJ 25 C
+gfs_S|2|/2.0/|1|VDS 5 V, ID 3 A
+body_diode_vf_V|2|/0.7/1.3|1|IS 0.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/405/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/75/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/55/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qgs_nC|2|/0.7/|1|ID 3 A
+qgd_nC|2|/1.3/|1|ID 3 A
+td_on_ns|2|/11/20|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+tr_ns|2|/35/60|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+td_off_ns|2|/30/50|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+tf_ns|2|/10/20|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+trr_ns|2|/30/50|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/25/50|1|IF 3 A, di/dt 100 A/us
+rg_ohm|2|/6.0/|1|f 1 MHz
+
+# SI2302(Hottech)
+file: lcsc/C181087
+polarity: N
+package: HT_SOT23
+pkg_page: 4
+revision: undated (the sheet prints no revision)
+family: Hottech SI series MOSFET; the sheet names no cell technology
+note: The sheet prints the name SI2302 alone; the bracket keeps this part apart from those of other makers under the same name.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 2 is a picture, not a drawing; not read.
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±10|1|TA 25 C
+id_A|1|//3|1|continuous, TA 25 C
+idm_A|1|//12|1|pulsed
+pd_W|1|//1.0|1|TA 25 C
+theta_ja_K_W|1|//125|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|20//|1|VGS 0 V, ID 10 uA
+vgs_th_V|1|0.4//1.2|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 10 V, VDS 0 V
+idss_uA|1|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|1|/40/55|1|VGS 4.5 V, ID 3 A, TJ 25 C
+rds_on_2V5_mohm|1|/55/80|1|VGS 2.5 V, ID 2 A, TJ 25 C
+gfs_S|1|/8.5/|1|VDS 5 V, ID 3 A
+body_diode_vf_V|1|//1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|1|/237/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|1|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|1|/35/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|1|/2.7/|1|VDS 10 V, ID 3 A, VGS 4.5 V
+qgs_nC|1|/0.4/|1|VDS 10 V, ID 3 A, VGS 4.5 V
+qgd_nC|1|/0.8/|1|VDS 10 V, ID 3 A, VGS 4.5 V
+td_on_ns|1|/23/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+tr_ns|1|/11/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+td_off_ns|1|/34/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+tf_ns|1|/36/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+is_A|1|//3.0|1|continuous body diode current

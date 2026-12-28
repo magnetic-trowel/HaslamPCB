@@ -1,0 +1,285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM1085ISX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM1085ISX-ADJ: 3 A bipolar low-dropout regulator, 1.3 V dropout, adjustable output, TO-263-3 (KTT).",
+ "family": "LM1085",
+ "variants": [
+  {
+   "mpn": "LM1085ISX-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1085ISX-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1085ISX-ADJ/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM1085IT-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1085IT-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1085IT-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM1085IT-ADJ/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm1085.pdf",
+   "revision": "SNVS038H - JULY 1999 - REVISED JANUARY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "a5dfff6585a11b3c6d36a4ff28ae008b738c5522009124000022853d06bac6f5"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "current of the dropout test",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "tantalum; 50 uF aluminium",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.6,
+   "cond": "KTT",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.7,
+   "cond": "KTT, tab",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 43.0,
+   "cond": "KTT, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "current_limit_A": {
+   "min": 3.2,
+   "typ": 5.5,
+   "cond": "VIN - VOUT 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_minus_vout_V": {
+   "max": 29.0,
+   "cond": "absolute maximum input-to-output differential",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "cond": "the reference; the upper end is the input less the dropout",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.27,
+   "cond": "between OUT and ADJ, 10 mA to full load, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "VIN - VOUT 25 V, minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 55.0,
+   "max": 120.0,
+   "cond": "max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1300.0,
+   "max": 1500.0,
+   "cond": "output 1 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 3.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 75.0,
+   "cond": "full load, 25 uF, 25 uF at ADJ, VIN - VOUT 3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     920.0
+    ],
+    [
+     1.0,
+     1000.0
+    ],
+    [
+     2.0,
+     1110.0
+    ],
+    [
+     2.5,
+     1175.0
+    ],
+    [
+     3.0,
+     1250.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 1 dropout voltage vs output current, middle curve",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 20 mV",
+   "same_as": "LM1085ISX-3.3/NOPB"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 55 uA typ",
+   "loc": "p. 11 output voltage",
+   "check": "R1 121 ohm, R2 200 ohm: 1.25*(1 + 1.653) + 0.011 = 3.33 V (computed)"
+  }
+ },
+ "package": {
+  "name": "TO-263-3 (KTT)",
+  "pins": {
+   "1": "ADJ",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 31 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -7.085,
+    -2.54,
+    2.16,
+    1.07
+   ],
+   [
+    "2",
+    -7.085,
+    0.0,
+    2.16,
+    1.07
+   ],
+   [
+    "3",
+    -7.085,
+    2.54,
+    2.16,
+    1.07
+   ],
+   [
+    "TAB",
+    2.635,
+    0,
+    5.08,
+    8.33
+   ],
+   [
+    "TAB",
+    6.13,
+    0,
+    1.91,
+    10.8
+   ]
+  ],
+  "body_mm": [
+   10.41,
+   8.64,
+   4.64
+  ]
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the limit is on the input-to-output difference, vin_minus_vout_V; the part has no ground pin"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.2 % max over VIN - VOUT 1.5 to 15 V (p. 5): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.4 % max from 10 mA to full load (p. 5): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet asks for the resistance of a tantalum or aluminium capacitor and states no limits"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UPZ2012U600-4R0TF",
+ "manufacturer": "Sunlord",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Sunlord UPZ chip ferrite bead for large currents, 60 ohm at 100 MHz, 4 A, 20 mohm maximum, 0805 (2012 metric)",
+ "family": "Sunlord UPZ multilayer chip ferrite bead, material U",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160702/1467448300194.pdf",
+   "retrieved": "2026-12-24",
+   "sha256": "33ea2c7c32371367b1d2330fe602df5cb9808fe18f8a087101f0a6a034cae1bc",
+   "revision": "Sunlord specification of the UPZ series, SPEC No. UPZ09150000, revision 01, 12 pages"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.0,
+    1.25
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.0,
+    1.25
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 Fig. 4-2 and Table 4-1, middle of the ranges: gap A 0.8 to 1.2, pad length B 0.8 to 1.2, pad width C 0.9 to 1.6 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 45.0,
+   "typ": 60.0,
+   "max": 75.0,
+   "cond": "100 MHz, ambient 20±15 °C (p. 4 section 5.1)",
+   "src": "sheet",
+   "loc": "p. 9 Appendix A, row UPZ2012U600-4R0TF"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "DC, ambient 20±15 °C (p. 4 section 5.1)",
+   "src": "sheet",
+   "loc": "p. 9 Appendix A, row UPZ2012U600-4R0TF"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "cond": "DC, current that heats the chip surface by 20 °C; up to 85 °C, derated above (rated_current_125C_A)",
+   "src": "sheet",
+   "loc": "p. 9 Appendix A, row UPZ2012U600-4R0TF; definition p. 4 section 5.3.3"
+  },
+  "rated_current_125C_A": {
+   "max": 1.0,
+   "cond": "DC, operating temperature 125 °C; straight line from the rated current at 85 °C",
+   "src": "sheet",
+   "loc": "p. 4 section 5.3.3 e, derating chart, right end of the lines",
+   "method": "digitized",
+   "uncertainty": "+-0.05 A"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 section 3"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 section 3"
+  },
+  "srf_MHz": {
+   "typ": 481.0,
+   "cond": "frequency of the largest |Z|, 74.1 ohm",
+   "src": "sheet",
+   "loc": "p. 12 \"Impedance frequency characteristics\", figure UPZ2012U600-4R0TF, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 70.3,
+   "cond": "1 GHz, ambient 20±15 °C (p. 4 section 5.1)",
+   "src": "sheet",
+   "loc": "p. 12 \"Impedance frequency characteristics\", figure UPZ2012U600-4R0TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1 ohm (1% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 1.9,
+   "typ": 2.0,
+   "max": 2.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Table 4-1, type 2012"
+  },
+  "body_width_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Table 4-1, type 2012"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.85,
+   "max": 1.05,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Table 4-1, type 2012"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.519,
+     4.05
+    ],
+    [
+     3.53,
+     8.77
+    ],
+    [
+     7.435,
+     14.5
+    ],
+    [
+     14.68,
+     25.1
+    ],
+    [
+     28.34,
+     36.6
+    ],
+    [
+     51.92,
+     48.5
+    ],
+    [
+     78.07,
+     55.6
+    ],
+    [
+     116.9,
+     61.8
+    ],
+    [
+     162.7,
+     66.3
+    ],
+    [
+     249.4,
+     71.0
+    ],
+    [
+     346.7,
+     73.3
+    ],
+    [
+     545.7,
+     74.0
+    ],
+    [
+     950.7,
+     70.9
+    ],
+    [
+     2078.0,
+     61.3
+    ],
+    [
+     3083.0,
+     54.1
+    ]
+   ],
+   "cond": "ambient 20±15 °C (p. 4 section 5.1), DC bias not stated; parts of the curve below 4 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 12 \"Impedance frequency characteristics\", figure UPZ2012U600-4R0TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1 ohm (1% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     8.489,
+     4.8
+    ],
+    [
+     11.16,
+     8.97
+    ],
+    [
+     15.11,
+     13.8
+    ],
+    [
+     17.58,
+     14.8
+    ],
+    [
+     18.61,
+     17.2
+    ],
+    [
+     24.45,
+     22.1
+    ],
+    [
+     33.02,
+     27.5
+    ],
+    [
+     34.86,
+     30.0
+    ],
+    [
+     39.49,
+     31.5
+    ],
+    [
+     40.55,
+     33.3
+    ],
+    [
+     46.2,
+     36.3
+    ],
+    [
+     74.11,
+     47.1
+    ],
+    [
+     114.3,
+     56.3
+    ],
+    [
+     179.6,
+     64.5
+    ],
+    [
+     243.6,
+     68.9
+    ],
+    [
+     393.0,
+     73.3
+    ],
+    [
+     604.6,
+     73.7
+    ],
+    [
+     973.5,
+     70.2
+    ],
+    [
+     1651.0,
+     63.3
+    ],
+    [
+     3104.0,
+     51.5
+    ]
+   ],
+   "cond": "ambient 20±15 °C (p. 4 section 5.1), DC bias not stated; parts of the curve below 4 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 12 \"Impedance frequency characteristics\", figure UPZ2012U600-4R0TF, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1 ohm (1% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the specification has no curve or value under DC current"
+  },
+  {
+   "key": "reactance_vs_frequency",
+   "reason": "the figure draws X in black over the black grid; not read. Its size follows from |Z| and R"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_sunlord_bead.py."
+ ]
+}

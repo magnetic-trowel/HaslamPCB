@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STG3856",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)STG3856",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/571fbdf27c24906f381043d567a2e63f.pdf",
+   "revision": "Doc ID 11932 Rev 3, March 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "a77bc4702ba9024ec668ca1d99b0ad43fe7c8b42819f807296f4439d63f538f6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.4,
+   "max": 4.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "max": 1e-06,
+   "cond": "static, inputs at VCC or GND, 1.65 to 4.3 V, -55 to 125 C, maximum only (0.2 uA from -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 6, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "With both control inputs at 1.8 V on a 4.3 V supply the current is 33 uA typ, 40 max at 25 C; at 1.65 V it is 37 typ, 50 max.",
+   "used": "control inputs at the rails"
+  }
+ ]
+}

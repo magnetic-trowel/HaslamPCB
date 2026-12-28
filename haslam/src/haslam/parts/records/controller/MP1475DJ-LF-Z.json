@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP1475DJ-LF-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP1475DJ-LF-Z: 4.5 to 16 V input, 3 A synchronous buck, 80/30 mohm switches, 500 kHz, synchronizable, current-mode control with internal compensation, power good, TSOT-23-8.",
+ "family": "MP1475",
+ "variants": [
+  {
+   "mpn": "MP1475DJ-LF-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/04c0/0900766b814b81f5.pdf",
+   "revision": "Rev. 1.01",
+   "retrieved": "2026-12-25",
+   "sha256": "671d41aa78489f3133a6bddd7881468cee8a930ea51ef11d66c01afa5174e817",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-8",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.975,
+    1.2,
+    0.3
+   ],
+   [
+    2,
+    -1.3,
+    -0.325,
+    1.2,
+    0.3
+   ],
+   [
+    3,
+    -1.3,
+    0.325,
+    1.2,
+    0.3
+   ],
+   [
+    4,
+    -1.3,
+    0.975,
+    1.2,
+    0.3
+   ],
+   [
+    5,
+    1.3,
+    0.975,
+    1.2,
+    0.3
+   ],
+   [
+    6,
+    1.3,
+    0.325,
+    1.2,
+    0.3
+   ],
+   [
+    7,
+    1.3,
+    -0.325,
+    1.2,
+    0.3
+   ],
+   [
+    8,
+    1.3,
+    -0.975,
+    1.2,
+    0.3
+   ]
+  ],
+  "loc": "p. 16: nominal body, greatest height; \"Recommended Land Pattern\": pads 1.20 x 0.30, rows 2.60 apart, 0.65 pitch. Pins from p. 2",
+  "pins": {
+   "1": "PG",
+   "2": "IN",
+   "3": "SW",
+   "4": "GND",
+   "5": "BST",
+   "6": "EN/SYNC",
+   "7": "VCC",
+   "8": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 17.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 17.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 55.0,
+   "cond": "4-layer board (JESD51-7); face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 16.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VIN times the largest duty cycle",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 7.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 1000.0,
+   "cond": "VEN 2 V, VFB 1 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 80.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 30.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 4.2,
+   "typ": 5.0,
+   "cond": "below 40 % duty",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 430.0,
+   "typ": 500.0,
+   "max": 570.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 95.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "sync_range_kHz": {
+   "min": 200.0,
+   "max": 2000.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.791,
+   "typ": 0.807,
+   "max": 0.823,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.4,
+   "max": 1.6,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_falling_V": {
+   "min": 1.1,
+   "typ": 1.25,
+   "max": 1.4,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.65,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vcc_V": {
+   "typ": 5.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 1.2,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 19.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "430 to 570 kHz; an external clock at EN/SYNC replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.807 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 40.2 kohm, R2 13 kohm: 3.302 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

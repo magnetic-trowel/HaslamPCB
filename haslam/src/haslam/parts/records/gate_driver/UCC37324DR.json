@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC37324DR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC37324DR: 4 A dual low-side driver, non-inverting, without a lockout, 0 to 70 C, SOIC-8 (D0008A).",
+ "family": "Texas Instruments UCC27324, UCC37324, dual low-side driver",
+ "variants": [
+  {
+   "mpn": "UCC27324DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC37324DR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc37324.pdf",
+   "revision": "SLUS492K",
+   "retrieved": "2026-12-25",
+   "sha256": "f6fb1e4eece9f128ff68e37c4bce02eead1b08891899d24ddbbe251cd520e05d"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "INA",
+   "3": "GND",
+   "4": "INB",
+   "5": "OUTB",
+   "6": "VDD",
+   "7": "OUTA",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 37 D0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 4 pin functions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "peak, VDD 14 V, not tested",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, VDD 14 V, not tested",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 0.6,
+   "max": 1.5,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.4,
+   "max": 1.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "1.8 nF, to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 35.0,
+   "max": 35.0,
+   "cond": "1.8 nF; the sheet prints 35 ns both as typical and as maximum, to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "1.8 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "max": 40.0,
+   "cond": "1.8 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "one input high; 2 typ and 50 max with both low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 70.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 107.3,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "input_high_V": {
+   "min": 1.6,
+   "typ": 2.2,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.2,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 47.3,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "notes": [
+  "The output resistance at high is that of the P-channel transistor alone, measured at DC; an N-channel transistor helps during the edge.",
+  "The inputs must not be left open."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet gives no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet gives no undervoltage lockout."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "Not in the tables."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "The switching times are given for the whole range of the supply."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

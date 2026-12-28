@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO7721",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ISO7721",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso7721.pdf",
+   "revision": "SLLSEP3G, November 2016, revised May 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "fb039c00ceb601b93618004839b2108d3358777a019f2526bca427b7f6c0649c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.25,
+   "max": 5.5,
+   "cond": "VCC1, VCC2",
+   "src": "ds",
+   "loc": "p. 8, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0032,
+   "cond": "all channels at 1 Mbps, 15 pF, 3.3 V: side 1 1.6 mA + side 2 1.6 mA",
+   "src": "ds",
+   "loc": "p. 15, 6.12 Supply Current Characteristics—3.3-V Supply",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.007,
+   "cond": "10 Mbps on all channels, 5 V: ICC1 3.5 mA + ICC2 3.5 mA, maxima (DC 6.8 mA)",
+   "src": "ds",
+   "loc": "p. 14, 6.10 supply current characteristics, 5 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Each side has its own rail; the number is the sum of both. The current rises with the data rate: 4 mA at 10 Mbps. Faster signals take more: at most 19.8 mA at 100 Mbps and 5 V.",
+   "used": "both sides together: at 1 Mbps and 3.3 V as nominal; as the high end the maximum at 5 V, the larger of 10 Mbps on all channels and DC with the inputs at the level opposite to the default"
+  }
+ ]
+}

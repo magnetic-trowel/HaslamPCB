@@ -1,0 +1,289 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6744AABZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6744AABZ: double-ended open-loop controller of unregulated half-bridge and full-bridge bus converters, two 1 A gate drivers, adjustable dead time, oscillator to 2 MHz, SOIC-8 (M8.15).",
+ "family": "ISL6744A",
+ "variants": [
+  {
+   "mpn": "ISL6744AABZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6744AAUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL6744AABZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6744a-datasheet",
+   "revision": "FN6554 Rev.1.00",
+   "retrieved": "2026-12-25",
+   "sha256": "52dc7e90920241cb4c60fe4fb02b4f46224d4024a5cec1eae4accf9c1e6f7fcd"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (M8.15)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "7",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "SS",
+   "2": "RTD",
+   "3": "CS",
+   "4": "CT",
+   "5": "GND",
+   "6": "OUTA",
+   "7": "OUTB",
+   "8": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 26 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 16.0,
+   "cond": "supply voltage range, typical",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2890.0,
+   "cond": "outputs open",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 98.0,
+   "cond": "SOIC package",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "startup_uA": {
+   "max": 175.0,
+   "cond": "VDD below the start threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 5.9,
+   "typ": 6.3,
+   "max": 6.6,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.3,
+   "typ": 5.7,
+   "max": 6.3,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.6,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 550.0,
+   "typ": 600.0,
+   "max": 650.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 35.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 94.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "timing_current_uA": {
+   "min": 143.0,
+   "typ": 156.0,
+   "max": 170.0,
+   "cond": "CT pin, charging",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 17.0,
+   "max": 60.0,
+   "cond": "1 nF, VDD 12 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 60.0,
+   "cond": "1 nF, VDD 12 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1/(t_C + t_D), t_C = 1.25e4*C_T, t_D = R_TD*C_T/55, C_T from CT to GND, R_TD from RTD to GND; each output switches at half of it",
+   "src": "ds",
+   "loc": "p. 10 eq. 2 to 4, gain of 55 p. 6",
+   "method": "text",
+   "check": "computed: 470 pF, 51.1 kohm: 158 kHz of the oscillator",
+   "set_by": "capacitor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.6 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a capacitor and a resistor; the tables give no test point."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names 2 MHz as the highest clock of the oscillator and no lower end."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Open loop: the part has no feedback."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Open loop: the turns ratio of the transformer sets the output."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.6 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

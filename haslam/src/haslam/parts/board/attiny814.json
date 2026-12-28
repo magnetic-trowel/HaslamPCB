@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny814",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny814(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3698e949ee5f55947675d1d74bb71e28.pdf",
+   "revision": "DS40001912A",
+   "retrieved": "2026-12-25",
+   "sha256": "0aeff7148ba824033368a0847c62c6711de1fb55bb3e324a0040085d355ac6f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0096,
+   "cond": "active, 20 MHz, VDD = 5 V, peripherals disabled: typ 9.6 mA",
+   "src": "ds",
+   "loc": "p. 419, power consumption for ATtiny814"
+  },
+  "supply_min_A": {
+   "typ": 0.0042,
+   "cond": "idle, 20 MHz, VDD = 5 V, peripherals disabled: typ 4.2 mA",
+   "src": "ds",
+   "loc": "p. 420, power consumption for ATtiny814"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet is a preliminary edition and prints typical values only. Enabled peripherals add their own currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode as the low end, active mode as the nominal value, both at 20 MHz and 5 V; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

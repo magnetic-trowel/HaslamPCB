@@ -1,0 +1,439 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP176AMX330TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP176AMX330TCG: 500 mA low-dropout regulator with enable, output discharge and output sense, 3.3 V fixed output, 1.4-5.5 V input, 60 uA quiescent current, DFN-6 (XDFN6 1.2 x 1.2 mm, case 711AT).",
+ "family": "NCP176",
+ "variants": [
+  {
+   "mpn": "NCP176AMX330TCG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp176-d.pdf",
+   "revision": "September, 2022 - Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "4312a97ce3e049b41b3a34b56747a9382fd6aaa316bc38a78b829a8121481ed1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.4,
+   "max": 5.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "max": 3.3,
+   "cond": "VIN from VOUT + 0.5 V to 5.25 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 2.004,
+   "max": 10.02,
+   "cond": "1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/5.0 mV; times 1000/499"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.55,
+   "typ": 0.75,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 1.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 66.0,
+   "cond": "rms, 10 Hz to 100 kHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/ uV per volt of output; times 3.3"
+  },
+  "theta_ja_K_W": {
+   "typ": 123.0,
+   "cond": "1.2 x 1.2 mm package",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "range of the electrical characteristics",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 500.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.2505,
+   "typ": 3.3,
+   "max": 3.3495,
+   "cond": "1 mA, TJ -40 to 85 C; 0.8 % at 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "30 mA, VIN = VOUT + 1 V, 3 V up to a 2 V output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 110.0,
+   "max": 165.0,
+   "cond": "output 3 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.009986,
+     22.53
+    ],
+    [
+     0.03929,
+     21.9
+    ],
+    [
+     0.06803,
+     22.04
+    ],
+    [
+     0.08725,
+     22.56
+    ],
+    [
+     0.09366,
+     22.91
+    ],
+    [
+     0.1063,
+     23.97
+    ],
+    [
+     0.125,
+     26.35
+    ],
+    [
+     0.1562,
+     31.51
+    ],
+    [
+     0.5001,
+     102.3
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Figure 10 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     74.0
+    ],
+    [
+     153.6,
+     74.63
+    ],
+    [
+     500.0,
+     75.0
+    ],
+    [
+     1000.0,
+     74.5
+    ],
+    [
+     3000.0,
+     72.5
+    ],
+    [
+     4357.0,
+     70.62
+    ],
+    [
+     6000.0,
+     69.0
+    ],
+    [
+     8801.0,
+     66.0
+    ],
+    [
+     14140.0,
+     62.5
+    ],
+    [
+     22080.0,
+     59.29
+    ],
+    [
+     32810.0,
+     56.43
+    ],
+    [
+     40000.0,
+     55.0
+    ],
+    [
+     53030.0,
+     52.23
+    ],
+    [
+     70300.0,
+     49.46
+    ],
+    [
+     86850.0,
+     47.38
+    ],
+    [
+     116300.0,
+     44.26
+    ],
+    [
+     157200.0,
+     40.78
+    ],
+    [
+     200000.0,
+     38.0
+    ],
+    [
+     244900.0,
+     36.25
+    ],
+    [
+     300000.0,
+     34.5
+    ],
+    [
+     578500.0,
+     33.41
+    ],
+    [
+     1000000.0,
+     32.5
+    ],
+    [
+     1500000.0,
+     33.5
+    ],
+    [
+     1913000.0,
+     37.07
+    ],
+    [
+     2500000.0,
+     41.0
+    ],
+    [
+     2929000.0,
+     46.65
+    ],
+    [
+     3500000.0,
+     53.0
+    ],
+    [
+     4259000.0,
+     49.15
+    ],
+    [
+     5000000.0,
+     46.0
+    ],
+    [
+     7000000.0,
+     44.0
+    ],
+    [
+     8367000.0,
+     42.0
+    ],
+    [
+     10000000.0,
+     40.0
+    ]
+   ],
+   "cond": "VIN 4.3 V, VOUT 3.3 V, 30 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 8 Figure 21 power supply rejection ratio",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "DFN-6 (XDFN6 1.2 x 1.2 mm, case 711AT)",
+  "pins": {
+   "1": "OUT",
+   "2": "FB",
+   "3": "GND",
+   "4": "EN",
+   "5": "NC",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.515,
+    -0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "2",
+    -0.515,
+    0.0,
+    0.37,
+    0.24
+   ],
+   [
+    "3",
+    -0.515,
+    0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "4",
+    0.515,
+    0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "5",
+    0.515,
+    0.0,
+    0.37,
+    0.24
+   ],
+   [
+    "6",
+    0.515,
+    -0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "7",
+    0,
+    0,
+    0.4,
+    1.08
+   ]
+  ],
+  "body_mm": [
+   1.2,
+   1.2,
+   0.45
+  ],
+  "note": "the sheet recommends the exposed pad to GND and accepts it open (p. 2)"
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "no minimum is stated; the table holds for 1 uF"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

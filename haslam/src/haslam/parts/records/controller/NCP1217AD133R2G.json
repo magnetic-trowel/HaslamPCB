@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1217AD133R2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1217AD133R2G: fixed-frequency current-mode controller for a flyback or forward converter with an external MOSFET, start-up current from the line pin (500 V), skip cycle at light load with adjustable level, slope compensation, latch input, 133 kHz, largest duty cycle 46.5 %, 1 ms soft start, SOIC-8 (case 751).",
+ "family": "NCP1217, NCP1217A",
+ "variants": [
+  {
+   "mpn": "NCP1217D65R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1217D100R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1217D133R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1217AD65R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1217AD100R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1217AD133R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1217-d.pdf",
+   "revision": "Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "bf2b6c2089401861aadd0db3de8ee8b4db91f6d785ab907789a70772612f503b"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (case 751)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "Adj",
+   "2": "FB",
+   "3": "CS",
+   "4": "GND",
+   "5": "Drv",
+   "6": "VCC",
+   "7": "NC",
+   "8": "HV"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, p. 19 soldering footprint"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 120.0,
+   "typ": 133.0,
+   "max": 146.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1060.0,
+   "max": 1200.0,
+   "cond": "no load at the driver",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "hv_abs_max_V": {
+   "max": 500.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 57.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.8,
+   "typ": 12.8,
+   "max": 13.8,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.9,
+   "typ": 7.6,
+   "max": 8.3,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 3.5,
+   "typ": 6.0,
+   "max": 7.8,
+   "cond": "current source at HV, VCC 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 60.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "min": 15.0,
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 18.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 90.0,
+   "max": 150.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 250.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "skip_threshold_V": {
+   "min": 0.93,
+   "typ": 1.1,
+   "max": 1.26,
+   "cond": "pin Adj open",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 42.0,
+   "typ": 46.5,
+   "max": 50.0,
+   "cond": "VCC 11 V, typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.4,
+   "max": 2.9,
+   "cond": "1 nF at the driver",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_ref*(1 + R1/R2) at a shunt regulator on the secondary side, whose optocoupler pulls the FB pin",
+   "src": "ds",
+   "loc": "p. 2 pin function description, figure 1",
+   "method": "text",
+   "check": "The part has no output divider of its own."
+  },
+  "clock_setting": {
+   "expr": "f_SW = 133 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the turn-on and lowest operating voltages, the rating is 16 V."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The table holds from 0 to 125 C; only the rating of 150 C is named. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

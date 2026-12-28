@@ -1,0 +1,244 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1580DR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1580DR2G: synchronous buck controller for 4.5 to 13.2 V supply, external N-MOSFETs, 350 kHz, voltage mode, SOIC-8.",
+ "family": "NCP1580",
+ "variants": [
+  {
+   "mpn": "NCP1580DR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1580-d.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-24",
+   "sha256": "0edbe0470f378f0ed62d815943e2471a09cd956d803875f63fe497a3545c110d",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 12",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "TG",
+   "3": "GND",
+   "4": "BG",
+   "5": "VCC",
+   "6": "FB",
+   "7": "COMP",
+   "8": "PHASE"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 13.2,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 45.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1750.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.85,
+   "typ": 4.2,
+   "cond": "Ta -40 to 85 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "Ta -40 to 85 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 288.0,
+   "typ": 350.0,
+   "max": 412.0,
+   "cond": "Ta -40 to 85 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "max": 95.0,
+   "cond": "Ta -40 to 85 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "Ta -40 to 85 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 1.0,
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "Ta -40 to 85 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sw_abs_max_V": {
+   "min": -0.7,
+   "max": 30.0,
+   "cond": "PHASE, supply return of the upper driver",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.0,
+   "cond": "PHASE, below 50 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 350 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R2 = R1*V_REF/(V_OUT - V_REF), V_REF 0.8 V, R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 3.3 V, R1 30 kohm: 9.6 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet names no over-current circuit."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The table gives only the resistance to the case; Figure 16 (p. 10) shows the one to the air against the copper area."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

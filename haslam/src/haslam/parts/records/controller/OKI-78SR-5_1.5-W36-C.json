@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OKI-78SR-5/1.5-W36-C",
+ "manufacturer": "Murata Power Solutions",
+ "class": "controller",
+ "status": "research record",
+ "summary": "OKI-78SR-5/1.5-W36-C: 7 to 36 V input, fixed 5 V output, 1.5 A buck module with everything inside, 500 kHz, pin-compatible with a 7805 regulator, SIP-3 open board.",
+ "family": "OKI-78SR: 3.3, 5 V",
+ "variants": [
+  {
+   "mpn": "OKI-78SR-5/1.5-W36-C",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/4d2c/0900766b812b22d9.pdf",
+   "revision": "MDC_OKI-78SR-W36.C03",
+   "retrieved": "2026-12-25",
+   "sha256": "5bdeaf5d00f46661d1470bbf083ce795666ae6f3ccde51d0b0505574d708854f",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SIP-3 module, 2.54 mm pitch",
+  "body_mm": [
+   10.4,
+   7.6,
+   16.5
+  ],
+  "loc": "p. 8: nominal, 0.5 mm of tolerance; pins on p. 8; suffix H for lying mount",
+  "pins": {
+   "1": "+VIN",
+   "2": "GND",
+   "3": "+VOUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "cond": "no load, TA 25 C, 24 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "TA 25 C, 24 V, full load",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "efficiency_pct": {
+   "min": 89.0,
+   "typ": 90.5,
+   "cond": "24 V in",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "ripple_mV": {
+   "max": 75.0,
+   "cond": "20 MHz",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "current_limit_A": {
+   "typ": 3.5,
+   "cond": "output down by 2 %, then hiccup",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "load_step_mV": {
+   "typ": 100.0,
+   "cond": "50 to 100 %, 1 A/us, no outside capacitor",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "cout_uF": {
+   "max": 300.0,
+   "cond": "with an ESR of 1 to 10 milliohm, 3300 uF above that",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "internal; no tolerance is given.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5 V fixed inside",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "4 % accuracy at half load (p. 3)."
+  }
+ },
+ "notes": [
+  "The maker advises a 2 A fast fuse at the input (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed inside and the sheet gives no reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet limits the ambient, 85 C with derating, not the junction."
+  },
+  {
+   "key": "tj_abs_max_C",
+   "reason": "The sheet limits the ambient, not the junction."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives derating curves and no resistance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

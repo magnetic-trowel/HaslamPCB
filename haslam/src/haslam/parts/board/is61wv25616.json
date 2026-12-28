@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS61WV25616BLL",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS6[14]WV25616[AB]L",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b324bbebb0514ac8aa9da3c623afbfb3.pdf?productCode=C53825",
+   "revision": "Rev. H",
+   "retrieved": "2026-12-25",
+   "sha256": "d910f92253489c40fa710f733ecf989d469776bbb768f2a37890c9a17252a14a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "Icc, dynamic operating current, f = fmax: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 7, power supply characteristics, high speed"
+  },
+  "supply_max_A": {
+   "max": 0.045,
+   "cond": "Icc, dynamic operating current, f = fmax, 10 ns, industrial: max 45 mA",
+   "src": "ds",
+   "loc": "p. 7, power supply characteristics, high speed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the highest rate 25 mA typ, 45 mA max (10 ns, industrial, high-speed part); selected without cycling 40 mA max. The low-power BLS part takes 11 mA typ, 25 mA max.",
+   "used": "the high-speed ALL and BLL parts cycling at the highest rate."
+  }
+ ]
+}

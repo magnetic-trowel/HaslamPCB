@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RP2354A/RP2354B",
+ "manufacturer": "Raspberry Pi",
+ "class": "mcu",
+ "status": "board record",
+ "match": "RP2354",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/792dacddbafc0211e5324099936ed8d3.pdf",
+   "revision": "build-date: 2025-02-20",
+   "retrieved": "2026-12-24",
+   "sha256": "680a31b3b2d82d1acf5cd6d61490fca27af230df35df4987233210e1f2bfc5fb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01469,
+   "cond": "input of the core regulator, hello_serial example: typ 14690 uA",
+   "src": "ds",
+   "loc": "p. 1344, typical power use cases, VREG_VIN"
+  },
+  "supply_min_A": {
+   "typ": 0.011,
+   "cond": "input of the core regulator, CoreMark on a single core: typ 11000 uA",
+   "src": "ds",
+   "loc": "p. 1344, typical power use cases, VREG_VIN"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The values are the input of the core regulator alone; VREG_AVDD takes 0.2 mA and IOVDD 0.5 mA more in the same table. The sheet prints typical values only, taken with one core busy.",
+   "used": "The CoreMark case as the low end, the serial example as the nominal value, as for the RP2350; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The RP2354 is an RP2350 with 2 MB of Flash in the package.",
+  "The core supply DVDD (1.1 V) comes from an on-chip switching regulator with an external inductor on VREG_LX."
+ ]
+}

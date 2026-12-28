@@ -1,0 +1,129 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THM 10-1211",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)THM.?10.?1211(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 10 W, reinforced insulation, DIP24",
+ "family": "Traco THM 10",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/thm10-datasheet",
+   "revision": "October 28, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "df3e3f85bed32937ad026121d74ac3773d7d59c3647d3fa295bc379848f591a4"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current: max 2000 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 86.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "clock_kHz": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "pulse width modulation",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "AC, input to output, tested 60 s: min 5000 V",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 12.0,
+   "max": 17.0,
+   "cond": "input to output, 100 kHz",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 90.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 4, General Specifications"
+  },
+  "theta_ca_K_W": {
+   "typ": 18.0,
+   "cond": "case to ambient",
+   "src": "ds",
+   "loc": "p. 5, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 9.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 18.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "quiescent_uA": {
+   "typ": 10000.0,
+   "cond": "no load, nominal input: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "cout_max_uF": {
+   "max": 2500.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 3, Output Specifications"
+  },
+  "ripple_mV": {
+   "typ": 30.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 10 uF X7R at the output",
+   "src": "ds",
+   "loc": "p. 3, Output Specifications"
+  }
+ },
+ "package": {
+  "name": "DIP24 31.8x20.3x10.5mm",
+  "body_mm": [
+   31.8,
+   20.3,
+   10.5
+  ],
+  "pins": {
+   "1": "VIN+",
+   "23": "VIN-",
+   "24": "VIN-",
+   "12": "VOUT-",
+   "13": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 6, Outline Dimensions"
+ },
+ "notes": [
+  "Pins of the standard version. The optional versions with remote control or an adjustable output have other pins."
+ ]
+}

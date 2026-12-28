@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSD1306",
+ "manufacturer": "Solomon Systech",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)SSD1306(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
+   "revision": "Rev 1.1, Apr 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "d55f875357de96d8c0e92153a389acc57e8bab4db7a0687f2e0bd3362f0036f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00048,
+   "cond": "ICC 430 uA (VCC = 12 V) + IDD 50 uA (VDD = 2.8 V), display on, all pixels on, no panel attached",
+   "src": "ds",
+   "loc": "p. 48, 12 DC CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.01328,
+   "cond": "128 segments x 100 uA of segment current at contrast FFh + ICC 430 uA + IDD 50 uA: all pixels lit",
+   "src": "ds",
+   "loc": "p. 48, 12 DC CHARACTERISTICS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The two supplies are counted together. Nearly all of the peak flows from VCC (7 to 15 V); a module whose charge pump makes VCC from 3.3 V draws a multiple of it there, which this sheet does not give.",
+   "used": "the sum of the currents of both supply pins, without panel as nominal and with all segments driven as the high end"
+  }
+ ]
+}

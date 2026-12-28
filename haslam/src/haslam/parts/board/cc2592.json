@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2592",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2592",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2592.pdf",
+   "revision": "SWRS159, February 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "67b84c0ae9c39a10555a36c5178fad508fc176a595c3d290dfdf22cf0d24080d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "receive current, high-gain mode: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0019,
+   "cond": "receive current, low-gain mode: typ 1.9 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.155,
+   "cond": "transmit current, 22 dBm: typ 155 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V: receiving in high-gain mode 4 mA typ, in low-gain mode 1.9 mA, sending 123 mA at 20 dBm, 155 mA at 22 dBm, 50 mA without signal; powered down 0.1 uA. No maximum is printed.",
+   "used": "receiving in high-gain mode as nominal, low-gain mode as the low end, sending at 22 dBm as the high end."
+  }
+ ]
+}

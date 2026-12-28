@@ -1,0 +1,172 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TVSA04V05C006",
+ "manufacturer": "Eaton",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TVSA04V05C006: one-line 5 V, 6 pF bidirectional ESD protection diode in 0402; stand-off 5 V, clamps at 17 V max at 1 A (8/20 us pulse), 6 pF.",
+ "family": "Eaton TVSA",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/402becbcc019e0b5e8e350d5535adc47.pdf?productCode=C2441614",
+   "revision": "TVSA, Technical Data DS4072, Effective June 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "13df3658e492835746e1d60c6de2ef8521c7b593de6b036d46e54987c79bf7ce"
+  }
+ ],
+ "package": {
+  "name": "0402 (Eaton TVSA)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.56,
+    0,
+    0.61,
+    0.51
+   ],
+   [
+    2,
+    0.56,
+    0,
+    0.61,
+    0.51
+   ]
+  ],
+  "loc": "p. 2 \"Recommended Pad Layout\": pads 0.61 x 0.51 mm, gap 0.51 mm, 1.70 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "typ": 10.0,
+   "cond": "1 mA; the sheet does not say whether typical or limit",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "the leakage that defines the stand-off voltage; the table has typically below 10 nA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 6.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 17.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     10.0
+    ],
+    [
+     1.0,
+     17.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The sheet gives a clamping voltage at 1 A and no rated pulse current."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "The sheet gives no pulse power."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives no junction temperature."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

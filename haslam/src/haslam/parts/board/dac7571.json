@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC7571",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC7571",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac7571.pdf",
+   "revision": "SLAS374D, February 2003, revised January 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "daa60c532de7c4f81e5957107666144ada4bc681787b8a5e6e2e5c29d5a98ce5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, POWER REQUIREMENTS"
+  },
+  "supply_A": {
+   "typ": 0.000135,
+   "cond": "normal operation without load current, VDD = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3, POWER REQUIREMENTS"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 3, POWER REQUIREMENTS"
+  }
+ }
+}

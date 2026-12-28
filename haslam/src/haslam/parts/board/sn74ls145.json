@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS145",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS145(?![0-9])",
+ "summary": "SN74LS145: BCD-to-decimal decoder and driver, open collector.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls145.pdf",
+   "revision": "SDLS051, MARCH 1974 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "1b97bc14c288e9c1c3bd92ddf7e6c834174edf70c4e2cd4998132fec9555cff0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "max": 0.013,
+   "cond": "ICC, VCC = MAX, all inputs grounded, outputs open",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.013,
+   "cond": "ICC, VCC = MAX, all inputs grounded, outputs open",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "max": 50.0,
+   "cond": "tPLH, tPHL, input to output, VCC = 5 V, CL = 45 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

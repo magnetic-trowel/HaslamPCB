@@ -1,0 +1,393 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS25820DSSR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS25820DSSR: 4.5 to 5.5 V, 1.5 A, 64 mOhm USB Type-C source controller and power switch with fixed current limit and output discharge; with a VCONN switch to the CC pins, WSON-12 (DSS0012B).",
+ "family": "Texas Instruments TPS2582x, USB Type-C source switch",
+ "variants": [
+  {
+   "mpn": "TPS25820DSSR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS25821DSSR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps25820.pdf",
+   "revision": "SLVSE24C - NOVEMBER 2017 - REVISED AUGUST 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "76b5dd11522e9c6dd49b416f9ae28006a545eda2149f1d7cfb3ea1c52c345ae9"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DSS0012B)",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    -0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "10",
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "11",
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "12",
+    0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    1,
+    2.65
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "IN",
+   "3": "CHG",
+   "4": "EN",
+   "5": "FAULT",
+   "6": "SINK",
+   "7": "POL",
+   "8": "REF",
+   "9": "CC1",
+   "10": "GND",
+   "11": "CC2",
+   "12": "OUT",
+   "13": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 33 DSS0012B land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "the switch from IN to OUT",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "all pins",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "recommended, OUT",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 64.0,
+   "max": 70.0,
+   "cond": "1.5 A, 25 C; the table holds from 4.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 310.0,
+   "max": 355.0,
+   "cond": "enabled with a sink attached, 1.5 A advertised; 210 typ at the default current",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "EN low, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 1.72,
+   "max": 1.84,
+   "cond": "REF at 100 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 500.0,
+   "typ": 800.0,
+   "max": 1200.0,
+   "cond": "5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "VOUT 4 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.0,
+   "max": 3.0,
+   "cond": "VOUT 5.5 V, EN low, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 57.7,
+   "cond": "DSS, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "EN, CHG",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "EN, CHG",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "typ": 64.0,
+   "max": 98.0,
+   "cond": "1.5 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 1.0,
+   "max": 4.0,
+   "cond": "enabled, CC lines open, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 1.5,
+   "max": 4.0,
+   "cond": "short circuit",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 2100.0,
+   "typ": 3200.0,
+   "max": 4500.0,
+   "cond": "5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_us": {
+   "min": 800.0,
+   "typ": 1300.0,
+   "max": 1900.0,
+   "cond": "5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 5.6,
+   "typ": 8.2,
+   "max": 10.6,
+   "cond": "overcurrent",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "cond": "whole device",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_limit_C": {
+   "min": 135.0,
+   "cond": "while limiting the current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.7,
+   "cond": "DSS",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 24.1,
+   "cond": "DSS",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.4,
+   "cond": "DSS, case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     50.0
+    ],
+    [
+     25.0,
+     63.5
+    ],
+    [
+     85.0,
+     78.0
+    ],
+    [
+     125.0,
+     88.0
+    ]
+   ],
+   "cond": "typical; x = junction temperature",
+   "method": "digitized",
+   "loc": "p. 9 Figure 6",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_at_V",
+   "reason": "The table names no input voltage: rds_on_mohm holds over the recommended 4.5 to 5.5 V."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table and the figures give no resistance against the input voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

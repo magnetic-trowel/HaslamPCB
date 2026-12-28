@@ -1,0 +1,290 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BM61S41RFV-CE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "BM61S41RFV-CE2: isolated single 4 A gate driver with Miller clamp, for silicon carbide MOSFETs, 15.0 V lockout, 3.75 kV rms, SSOP-10W.",
+ "family": "ROHM BM61S41RFV-C, isolated single gate driver",
+ "variants": [
+  {
+   "mpn": "BM61S41RFV-CE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/gate_driver/bm61s41rfv-c-e.pdf",
+   "revision": "30.Mar.2020 Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "4600534c8dd16a0025cc5f66c38c6aa05f29ca2dc6bad9a25aebcacea0313ede"
+  }
+ ],
+ "package": {
+  "name": "SSOP-10W",
+  "body_mm": [
+   8.0,
+   3.5,
+   1.9
+  ],
+  "pins": {
+   "1": "GND2",
+   "2": "MC",
+   "3": "OUT",
+   "4": "VCC2",
+   "5": "GND2",
+   "6": "GND1",
+   "7": "VCC1",
+   "8": "INA",
+   "9": "INB",
+   "10": "GND1"
+  },
+  "src": "ds",
+  "loc": "p. 23 outline of SSOP-B10W (EX078-5002), pitch 0.65 mm, rows 10.2 mm over the leads; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 3 pin descriptions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 16.0,
+   "max": 24.0,
+   "cond": "VCC2, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.6,
+   "typ": 15.0,
+   "max": 15.4,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 14.1,
+   "typ": 14.5,
+   "max": 14.9,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 4.0,
+   "cond": "VCC2 18 V, guaranteed by design",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 4.0,
+   "cond": "VCC2 18 V, guaranteed by design",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 0.3,
+   "typ": 0.67,
+   "max": 1.5,
+   "cond": "40 mA",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 0.15,
+   "typ": 0.45,
+   "max": 0.98,
+   "cond": "40 mA",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 45.0,
+   "typ": 55.0,
+   "max": 65.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 45.0,
+   "typ": 55.0,
+   "max": 65.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 15.0,
+   "cond": "2 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "cond": "2 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 2.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 300.0,
+   "typ": 700.0,
+   "max": 1200.0,
+   "cond": "VCC2, output low",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 108.9,
+   "cond": "output side, four-layer board of JESD 51; input side 101.8 K/W",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCC2 to GND2",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "input_supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC1, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VCC1 to GND1",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "input_quiescent_uA": {
+   "min": 200.0,
+   "typ": 400.0,
+   "max": 1000.0,
+   "cond": "VCC1, output low",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "quiescent_on_uA": {
+   "min": 220.0,
+   "typ": 520.0,
+   "max": 900.0,
+   "cond": "VCC2, output high",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "min": 60.0,
+   "cond": "shortest input pulse that passes",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "clamp_threshold_V": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "Miller clamp pin to GND2; the clamp has the resistance of the sink transistor",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 100.0,
+   "cond": "common-mode transient immunity, guaranteed by design",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "min": 3.95,
+   "typ": 4.2,
+   "max": 4.45,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 3.75,
+   "typ": 4.0,
+   "max": 4.25,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "isolation_surge_kV": {
+   "typ": 6.0,
+   "cond": "peak, surge isolation voltage",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.1,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  }
+ },
+ "notes": [
+  "INA is the non-inverting and INB the inverting input: the output is high with INA high and INB low.",
+  "The table counts the lockout from the side of the lockout: its OFF voltage is the rising threshold of the supply, its ON voltage the falling one."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a greatest junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "The switching times are given for the whole range of the output supply."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

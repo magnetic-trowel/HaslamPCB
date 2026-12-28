@@ -30,43 +30,50 @@
    "max": 40.95,
    "cond": "3.2 mA, junction in thermal equilibrium",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "MMSZ5259B-7-F"
   },
   "vz_at_mA": {
    "typ": 3.2,
    "cond": "test current of vz_V and zz_ohm",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "MMSZ5259B-7-F"
   },
   "zz_ohm": {
    "max": 80.0,
    "cond": "3.2 mA, 1 kHz",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "MMSZ5259B-7-F"
   },
   "zzk_ohm": {
    "max": 800.0,
    "cond": "0.25 mA, 1 kHz",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "MMSZ5259B-7-F"
   },
   "zzk_at_mA": {
    "typ": 0.25,
    "cond": "test current of zzk_ohm",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "MMSZ5259B-7-F"
   },
   "ir_uA": {
    "max": 0.1,
    "cond": "VR 30 V, 25 C",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "MMSZ5259B-7-F"
   },
   "ir_at_V": {
    "typ": 30.0,
    "cond": "test voltage of ir_uA",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "MMSZ5259B-7-F"
   },
   "tempco_mV_K": {
    "typ": 28.1,
@@ -108,10 +115,10 @@
    "src": "ds",
    "loc": "p. 1 thermal characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55.0,
    "max": 150.0,
-   "cond": "junction and storage",
+   "cond": "junction and storage temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 1 ratings"
   },
@@ -122,7 +129,7 @@
    "loc": "p. 1 thermal characteristics"
   },
   "ppk_W": {
-   "typ": 29.7,
+   "max": 29.7,
    "cond": "rectangular pulse of 1 ms, 25 C, not repetitive: the maximum of the figure",
    "loc": "p. 5 figure 4 of the page",
    "src": "ds",
@@ -152,7 +159,8 @@
    "loc": "p. 5 figure 5 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "BZX84C39LT1G"
   },
   "vz_vs_iz": {
    "x": "iz_mA",
@@ -202,7 +210,8 @@
    "src": "ds",
    "method": "computed",
    "loc": "p. 5 figure 5 of the page and p. 3 electrical characteristics",
-   "cond": "25 C at the junction, typical: nominal voltage at 3.2 mA plus the integral of zz_vs_iz"
+   "cond": "25 C at the junction, typical: nominal voltage at 3.2 mA plus the integral of zz_vs_iz",
+   "same_as": "BZX84C39LT1G"
   },
   "cj_vs_vr": {
    "x": "vr_V",
@@ -225,7 +234,8 @@
    "loc": "p. 6 figure 1 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "BZX84C39LT1G"
   },
   "vf_vs_if": {
    "x": "if_mA",
@@ -288,7 +298,8 @@
    "loc": "p. 5 figure 6 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "BZX84B10LT1G"
   }
  },
  "package": {
@@ -329,6 +340,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

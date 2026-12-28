@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3480IM3X-5.0/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM3480IM3X-5.0: 100 mA bipolar regulator in SOT-23, 5 V fixed output, 30 V input, SOT-23-3 (DBZ0003A).",
+ "family": "LM3480",
+ "variants": [
+  {
+   "mpn": "LM3480IM3X-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3480IM3X-5.0/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3480IM3X-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3480IM3X-15/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3480.pdf",
+   "revision": "SNVS011H - JUNE 1999 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "743981b22a6829bcc02e0c9df4b036a6e4c2790aed0f0e91e51b197948b768af"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.0,
+   "max": 30.0,
+   "cond": "recommended operating conditions; VOUT + 1.5 V for regulation",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "IN to GND",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "test range of the output voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 269.6,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 141.1,
+   "cond": "DBZ, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "input and output, for stability",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "vout_V": {
+   "min": 4.8,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "1 to 100 mA, VIN 1.5 V above the output, 25 C; 4.75 to 5.25 over TJ",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "no load, max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.5106,
+   "cond": "VIN from VOUT + 1.5 V to 30 V, 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //12 mV; times 1/(28.5-V)"
+  },
+  "load_regulation_mV_A": {
+   "max": 222.2,
+   "cond": "10 to 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //20 mV; times 1/.09"
+  },
+  "noise_uV": {
+   "typ": 150.0,
+   "cond": "rms, 10 Hz to 100 kHz, VIN 10 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 900.0,
+   "max": 1100.0,
+   "cond": "25 C; 1.2 V max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     700.0
+    ],
+    [
+     0.1,
+     900.0
+    ]
+   ],
+   "cond": "0.01: 25 C; 1 V max to 125 C; 0.1: 25 C; 1.2 V max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LM3480IM3X-12/NOPB"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     900.0
+    ],
+    [
+     0.1,
+     1100.0
+    ]
+   ],
+   "cond": "0.01: 25 C; 1 V max to 125 C; 0.1: 25 C; 1.2 V max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LM3480IM3X-12/NOPB"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1735.0
+    ],
+    [
+     0.02,
+     1630.0
+    ],
+    [
+     0.04,
+     1590.0
+    ],
+    [
+     0.06,
+     1500.0
+    ],
+    [
+     0.1,
+     1290.0
+    ]
+   ],
+   "cond": "the output voltage is not named",
+   "src": "ds",
+   "loc": "p. 7 Figure 5 ground pin current vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 10 uA",
+   "same_as": "LM3480IM3X-12/NOPB"
+  }
+ },
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.12
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "IN",
+   "3": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 20 DBZ0003A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the tables give none"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; a very high resistance worsens the transient response (p. 11)"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

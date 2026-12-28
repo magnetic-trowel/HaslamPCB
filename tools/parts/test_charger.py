@@ -8,7 +8,8 @@ import _haslam  # noqa: F401
 from haslam.parts import charger
 from haslam.parts import library as partlib
 
-RECORDS = [partlib.load(p) for p in sorted((partlib.ROOT/'charger').glob('*.json'))]
+EVERY = [partlib.load(p) for p in sorted((partlib.ROOT/'charger').glob('*.json'))]
+RECORDS = [r for r in EVERY if 'clock_kHz' not in r['params']]      # the linear ones; the others hold a switching converter
 get = lambda mpn:next(r for r in RECORDS if r['mpn']==mpn)
 
 
@@ -22,16 +23,20 @@ class Records(unittest.TestCase):
                 if m:
                     kohm = float(f'{m[1]}.{m[3] or 0}')*(1 if m[2]=='k' else 1e-3)
                     i = charger.programmed_A(r,kohm)
-                    self.assertTrue(p['min']*.999<=i<=p['max']*1.001,f"{r['mpn']} {k}: {i:.3f} A")
+                    self.assertTrue(p.get('min',p['typ'])*.999<=i<=p.get('max',p['typ'])*1.001,f"{r['mpn']} {k}: {i:.3f} A")
                     n += 1
         self.assertGreater(n,40)
 
     def test_order_of_thresholds(self):
         for r in RECORDS:
-            t = lambda k:charger.typ(r,k)
-            self.assertLess(t('vprecharge_V') or 0,t('vreg_V')-t('recharge_drop_V'),r['mpn'])
-            self.assertLess(t('uvlo_rising_V'),r['params']['vin_V']['max'],r['mpn'])
-            self.assertLess(t('iterm_ratio'),.3,r['mpn'])
+            t = lambda k:charger.typ(r,k) or max([v for x,v in r['params'].get(k,{}).items() if x in ('min','typ','max')],default=0)       # some print only limits
+            gaps = {g['key'] for g in r['gaps']}                               # a part that does not end the charge itself has no such threshold
+            for k in ('recharge_drop_V','uvlo_rising_V','iterm_ratio'):
+                self.assertTrue(k in r['params'] or k in gaps,r['mpn'])
+            if t('vreg_V'):                                  # a divider sets it in the others
+                self.assertLess(t('vprecharge_V') or 0,t('vreg_V')-(t('recharge_drop_V') or 0),r['mpn'])
+            self.assertLess(t('uvlo_rising_V') or 0,r['params']['vin_V']['max'],r['mpn'])
+            self.assertLess(t('iterm_ratio') or 0,.3,r['mpn'])
 
 
 class Use(unittest.TestCase):
@@ -45,6 +50,11 @@ class Use(unittest.TestCase):
         self.assertAlmostEqual(o(4.19,esr=.1)['current_A'],.1,3)
         self.assertEqual(o(4.199,esr=.1)['phase'],'terminated')
         self.assertEqual(o(4.2)['current_A'],0)
+
+    def test_a_part_without_termination_keeps_charging(self):
+        o = charger.operate(get('MCP73812T-420I/OT'),4.199,2.,theta=60,esr=.1)
+        self.assertEqual(o['phase'],'constant voltage')
+        self.assertGreater(o['current_A'],0)
 
     def test_no_precharge_option_starts_fast(self):
         r = get('MCP73831T-2DCI/OT')
@@ -81,6 +91,10 @@ class Use(unittest.TestCase):
         for call in (lambda:charger.programmed_A(get('TP4057-42-SOT26-R'),1.),lambda:charger.programmed_A(get('BQ21040DBVR'),.3),
                      lambda:charger.operate(get('TP4056'),3.7,2.4),lambda:charger.operate(get('MCP73831T-2ACI/OT'),3.7,5.,vin=9.)):
             self.assertRaises(ValueError,call)
+        for r in EVERY:
+            if 'clock_kHz' in r['params']:
+                with self.assertRaisesRegex(ValueError,'switching charger'):
+                    charger.operate(r,3.7,1.)
 
 
 if __name__=='__main__':

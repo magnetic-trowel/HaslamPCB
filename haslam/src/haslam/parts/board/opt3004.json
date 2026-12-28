@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPT3004",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "OPT3004(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opt3004.pdf",
+   "revision": "SBOS929A, December 2018, revised December 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "7b26d6f9f8572e4896de0abed62a943ba4c072c074c0404e8754dce7d83d6a60"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3.7e-06,
+   "cond": "active, full-scale light, VDD = 3.6 V: typ 3.7 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.8e-06,
+   "cond": "active, dark, VDD = 3.6 V: typ 1.8 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 3.7e-06,
+   "cond": "active, full-scale light: typ 3.7 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Active in the dark 1.8 uA typ, 2.5 uA max; active at full-scale light 3.7 uA typ.",
+   "used": "full-scale light as nominal and maximum (the busiest state), dark as the low end."
+  }
+ ]
+}

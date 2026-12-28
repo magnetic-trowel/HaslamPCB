@@ -1,0 +1,379 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ILHB0603ER600V",
+ "manufacturer": "Vishay",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Vishay ILHB high-current multilayer ferrite bead, 60 ohm at 100 MHz, 2 A, 100 mohm maximum, 0603 (1608 metric)",
+ "family": "Vishay ILHB high-current multilayer ferrite bead",
+ "variants": [
+  "ILHB0603ER600V: ER is the package code (p. 1), V stands for ±25 %"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a64d032264cb01d0a8b6ddd9cb210e8d.pdf?productCode=C845118",
+   "retrieved": "2026-12-25",
+   "sha256": "69f07e64782c4d6a09ac14c168a835b432febba5d30ddb5c9fee92417837ba2a",
+   "revision": "Vishay Dale ILHB data sheet, document 34102, revision 06-Dec-16 (5 pages)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 Dimensions, size 0603; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 45.0,
+   "typ": 60.0,
+   "max": 75.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-0603, 60 ohm"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-0603, 60 ohm"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "cond": "DC; the sheet does not say what the rating is based on",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-0603, 60 ohm"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 Environmental Specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 Environmental Specifications"
+  },
+  "srf_MHz": {
+   "typ": 512.0,
+   "cond": "frequency of the largest |Z|, 76.6 ohm",
+   "src": "sheet",
+   "loc": "p. 2 figure ILHB-0603 60 ohm, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 0603"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 0603"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 0603"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     2.032,
+     4.08
+    ],
+    [
+     4.305,
+     7.21
+    ],
+    [
+     7.852,
+     12.4
+    ],
+    [
+     11.28,
+     17.0
+    ],
+    [
+     17.5,
+     23.4
+    ],
+    [
+     24.66,
+     28.8
+    ],
+    [
+     32.2,
+     33.3
+    ],
+    [
+     44.95,
+     39.2
+    ],
+    [
+     60.43,
+     44.6
+    ],
+    [
+     78.05,
+     49.3
+    ],
+    [
+     98.76,
+     53.8
+    ],
+    [
+     145.8,
+     61.3
+    ],
+    [
+     202.6,
+     67.2
+    ],
+    [
+     280.0,
+     71.8
+    ],
+    [
+     363.4,
+     74.6
+    ],
+    [
+     511.7,
+     76.6
+    ],
+    [
+     865.3,
+     73.9
+    ],
+    [
+     1097.0,
+     71.6
+    ],
+    [
+     1310.0,
+     69.1
+    ],
+    [
+     2168.0,
+     60.3
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 3.6 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure ILHB-0603 60 ohm, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.9 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     10.7,
+     4.65
+    ],
+    [
+     14.26,
+     7.96
+    ],
+    [
+     17.95,
+     10.6
+    ],
+    [
+     22.66,
+     14.5
+    ],
+    [
+     34.05,
+     21.4
+    ],
+    [
+     45.56,
+     27.1
+    ],
+    [
+     60.89,
+     32.9
+    ],
+    [
+     78.14,
+     38.2
+    ],
+    [
+     96.5,
+     42.6
+    ],
+    [
+     119.4,
+     47.3
+    ],
+    [
+     145.0,
+     51.5
+    ],
+    [
+     201.7,
+     58.6
+    ],
+    [
+     280.7,
+     65.6
+    ],
+    [
+     404.1,
+     72.3
+    ],
+    [
+     472.1,
+     74.4
+    ],
+    [
+     563.0,
+     76.5
+    ],
+    [
+     872.5,
+     72.8
+    ],
+    [
+     1472.0,
+     64.8
+    ],
+    [
+     2168.0,
+     58.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 3.6 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure ILHB-0603 60 ohm, curve R",
+   "method": "digitized",
+   "uncertainty": "+-0.9 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     1.722,
+     3.67
+    ],
+    [
+     3.785,
+     6.26
+    ],
+    [
+     7.001,
+     10.3
+    ],
+    [
+     9.572,
+     13.9
+    ],
+    [
+     15.6,
+     21.2
+    ],
+    [
+     20.82,
+     26.0
+    ],
+    [
+     23.44,
+     27.6
+    ],
+    [
+     27.05,
+     29.0
+    ],
+    [
+     34.94,
+     30.5
+    ],
+    [
+     53.18,
+     31.2
+    ],
+    [
+     71.55,
+     30.2
+    ],
+    [
+     95.69,
+     26.7
+    ],
+    [
+     127.7,
+     23.1
+    ],
+    [
+     168.4,
+     19.6
+    ],
+    [
+     229.5,
+     15.5
+    ],
+    [
+     325.1,
+     10.6
+    ],
+    [
+     380.5,
+     8.17
+    ],
+    [
+     472.2,
+     4.66
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 3.6 ohm not read",
+   "src": "sheet",
+   "loc": "p. 2 figure ILHB-0603 60 ohm, curve X",
+   "method": "digitized",
+   "uncertainty": "+-0.9 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_vishay_bead.py."
+ ]
+}

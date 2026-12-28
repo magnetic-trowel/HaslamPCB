@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS688",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS688(?![0-9])",
+ "summary": "SN74LS688: 8-bit identity comparator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls688.pdf",
+   "revision": "SDLS008, JANUARY 1981 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "9adf5475fffebe2a7123d9e59ca090f76177f71e5b9630229ff273b06f6e39bd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.04,
+   "max": 0.065,
+   "cond": "ICC, VCC = MAX, any enable grounded, all other inputs at 4.5 V, outputs open",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.065,
+   "cond": "ICC, VCC = MAX, any enable grounded, all other inputs at 4.5 V, outputs open",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 17.0,
+   "max": 23.0,
+   "cond": "tPHL, P or Q to output, VCC = 5 V, CL = 45 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "The sheet prints a lowest supply of 4.85 V for the SN74LS types; the other LS sheets print 4.75 V.",
+   "used": "as printed"
+  }
+ ],
+ "notes": [
+  "supply_V: the sheet prints 4.85 V as the minimum; the LS family has 4.75 V."
+ ]
+}

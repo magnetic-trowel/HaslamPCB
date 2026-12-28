@@ -1,0 +1,148 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ABS06-32.768KHZ-T",
+ "manufacturer": "Abracon",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ABS06-32.768KHZ-T: quartz crystal, 32.768 kHz tuning fork, 12.5 pF, 2012 ceramic, 2 pads.",
+ "family": "Abracon ABS06",
+ "variants": [
+  {
+   "mpn": "ABS06-32.768KHZ-T",
+   "note": "this record"
+  },
+  {
+   "mpn": "ABS06-32.768KHZ-9-T",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABS06-32.768KHZ-7-T",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABS06-32.768KHZ-6-T",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://abracon.com/Resonators/ABS06.pdf",
+   "revision": "11-23-20",
+   "retrieved": "2026-12-25",
+   "sha256": "48479f890f8ab99ef5d8cfd259f9bb7c47625db6f6f34f8dd525d44a43dc31e4"
+  }
+ ],
+ "package": {
+  "name": "2012 ceramic, 2 pads",
+  "body_mm": [
+   2.0,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.725,
+    0,
+    0.75,
+    1.4
+   ],
+   [
+    2,
+    0.725,
+    0,
+    0.75,
+    1.4
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawings, land pattern pads 0.75 x 1.4, gap 0.7 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 32768.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "load_capacitance_pF": {
+   "typ": 12.5,
+   "cond": "chosen by the part number",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 90000.0,
+   "cond": "-40 to 85 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "typ": 0.1,
+   "max": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "25 C, at 0.5 uW",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C2": {
+   "min": -0.04,
+   "typ": -0.03,
+   "max": -0.02,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "turnover_C": {
+   "min": 20.0,
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "shunt_capacitance_pF",
+   "reason": "The sheet prints no shunt capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

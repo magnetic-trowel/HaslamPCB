@@ -1,0 +1,515 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV76133KVUR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV76133KVUR: 1 A linear regulator in the 1117 pinout, 3.3 V fixed output, 2.5-18 V input, 65 uA quiescent current, TO-252-3 (KVU0003A).",
+ "family": "TLV761",
+ "variants": [
+  {
+   "mpn": "TLV76112DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76118DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76125DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76133DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76133KVUR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV76150DCYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV76150KVUR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV761C0DCYR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv761.pdf",
+   "revision": "SBVS349D - FEBRUARY 2020 - REVISED MAY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "fb909a9169d6d47910d08fd616819596930f15782d7f21eee9d6954065f960da"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "VIN at least 3 V; 0.8 A below that",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "max": 1.6,
+   "cond": "output at 90 %, VIN at least 3.0 V; folds back as the output falls",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.15,
+   "typ": 0.25,
+   "max": 0.35,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "typ": 2.2,
+   "max": 220.0,
+   "cond": "recommended operating conditions; 0.47 uF effective is needed",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 2.0,
+   "max": 500.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.2422,
+   "typ": 3.3,
+   "max": 3.3577,
+   "cond": "1 mA to 1 A, VIN at least 3.0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.75% of the nominal voltage"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.3,
+   "max": 24.75,
+   "cond": "1 mA to 1 A, VIN at least 3.0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.75 %/A; times 10*V"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "cond": "VIN from VOUT + 1.5 V to 18 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "theta_ja_K_W": {
+   "typ": 67.2,
+   "cond": "KVU",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 40.5,
+   "cond": "KVU, tab",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 71.8,
+   "cond": "KVU, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "quiescent_uA": {
+   "typ": 65.0,
+   "max": 100.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN 3.3 V, VOUT 1.8 V, 300 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 900.0,
+   "max": 1600.0,
+   "cond": "input at 95 % of the output, VIN at least 3.0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     65.0
+    ],
+    [
+     0.05,
+     570.0
+    ],
+    [
+     0.1,
+     840.0
+    ],
+    [
+     0.2,
+     1000.0
+    ],
+    [
+     0.3,
+     1110.0
+    ],
+    [
+     0.5,
+     1260.0
+    ],
+    [
+     1.0,
+     1610.0
+    ]
+   ],
+   "cond": "VIN at least 3.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Figure 5-5 ground current vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 40 uA",
+   "same_as": "TLV76112DCYR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     30.0,
+     81.0
+    ],
+    [
+     51.86,
+     78.73
+    ],
+    [
+     84.86,
+     76.68
+    ],
+    [
+     131.6,
+     74.75
+    ],
+    [
+     193.3,
+     73.0
+    ],
+    [
+     300.0,
+     71.0
+    ],
+    [
+     490.9,
+     69.36
+    ],
+    [
+     760.6,
+     67.91
+    ],
+    [
+     1113.0,
+     66.67
+    ],
+    [
+     2236.0,
+     64.5
+    ],
+    [
+     3624.0,
+     63.0
+    ],
+    [
+     5563.0,
+     61.69
+    ],
+    [
+     10000.0,
+     60.0
+    ],
+    [
+     13900.0,
+     58.2
+    ],
+    [
+     22800.0,
+     55.5
+    ],
+    [
+     33470.0,
+     53.36
+    ],
+    [
+     46480.0,
+     51.45
+    ],
+    [
+     61110.0,
+     49.86
+    ],
+    [
+     84860.0,
+     47.95
+    ],
+    [
+     111600.0,
+     46.3
+    ],
+    [
+     163900.0,
+     43.85
+    ],
+    [
+     228000.0,
+     41.75
+    ],
+    [
+     300000.0,
+     40.0
+    ],
+    [
+     578500.0,
+     38.91
+    ],
+    [
+     1000000.0,
+     38.0
+    ],
+    [
+     1500000.0,
+     40.0
+    ],
+    [
+     2000000.0,
+     44.0
+    ],
+    [
+     2391000.0,
+     39.6
+    ],
+    [
+     2766000.0,
+     36.0
+    ],
+    [
+     3000000.0,
+     34.0
+    ],
+    [
+     3347000.0,
+     31.64
+    ],
+    [
+     3734000.0,
+     29.29
+    ],
+    [
+     4166000.0,
+     26.93
+    ],
+    [
+     5000000.0,
+     23.0
+    ],
+    [
+     6062000.0,
+     21.06
+    ],
+    [
+     7349000.0,
+     19.11
+    ],
+    [
+     8572000.0,
+     17.56
+    ],
+    [
+     10000000.0,
+     16.0
+    ]
+   ],
+   "cond": "VOUT 1.8 V, VIN 3.3 V, 300 mA",
+   "src": "ds",
+   "loc": "p. 8 Figure 5-17 ripple rejection vs load",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "TLV76112DCYR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0008696,
+     5.435
+    ],
+    [
+     0.02,
+     125.0
+    ],
+    [
+     0.1,
+     160.0
+    ],
+    [
+     0.3,
+     270.0
+    ],
+    [
+     0.4,
+     335.0
+    ],
+    [
+     0.5,
+     405.0
+    ],
+    [
+     0.6,
+     500.0
+    ],
+    [
+     0.7,
+     590.0
+    ],
+    [
+     0.8,
+     690.0
+    ],
+    [
+     1.0,
+     905.0
+    ]
+   ],
+   "cond": "VIN at least 3.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 5-14 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 15 mV",
+   "same_as": "TLV76125DCYR"
+  }
+ },
+ "package": {
+  "name": "TO-252-3 (KVU0003A)",
+  "pins": {
+   "1": "GND",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 30 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.2,
+    -2.29,
+    2.75,
+    1
+   ],
+   [
+    "3",
+    -4.2,
+    2.29,
+    2.75,
+    1
+   ],
+   [
+    "TAB",
+    2.5,
+    0,
+    6.15,
+    5.55
+   ]
+  ],
+  "body_mm": [
+   6.525,
+   6.095,
+   2.52
+  ]
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_vs_frequency",
+    "psrr_dB"
+   ],
+   "says": "The table on p. 5 gives 70 dB typical at 120 Hz and 300 mA, Figure 5-17 on p. 8 about 75 dB.",
+   "used": "psrr_dB holds the table; the curve holds the figure"
+  }
+ ]
+}

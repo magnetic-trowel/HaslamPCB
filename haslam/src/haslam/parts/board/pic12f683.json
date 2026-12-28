@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC12F683",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC12F683",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c84b5bbf44d24fbea750c1a4c3669ec3.pdf",
+   "revision": "DS41211B",
+   "retrieved": "2026-12-25",
+   "sha256": "7aa8899c5e865dccdf7fe13596d34af9d69d7e3da70defcf796b36ff4ed5bddf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0037,
+   "cond": "20 MHz, HS oscillator, VDD = 5.0 V, industrial: typ 3.7 mA",
+   "src": "ds",
+   "loc": "p. 114, supply current table, D018"
+  },
+  "supply_min_A": {
+   "typ": 0.00034,
+   "cond": "4 MHz, internal oscillator, VDD = 2.0 V: typ 340 uA",
+   "src": "ds",
+   "loc": "p. 114, supply current table, D016"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet is a preliminary edition: its maxima are still to be determined. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "20 MHz at 5 V as the nominal value, 4 MHz at 2 V as the low end; no maximum is printed."
+  }
+ ]
+}

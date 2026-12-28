@@ -1,0 +1,338 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LDK130M25R",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LDK130M25R: 300 mA low-dropout regulator with enable and noise bypass pin, 2.5 V fixed output, 1.9-5.5 V input, 30 uA quiescent current, SOT23-5L.",
+ "family": "LDK130",
+ "variants": [
+  {
+   "mpn": "LDK130M08R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDK130M10R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDK130M12R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDK130M15R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDK130M18R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDK130M25R",
+   "note": "this record"
+  },
+  {
+   "mpn": "LDK130M33R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDK130M28RY",
+   "note": "own record"
+  },
+  {
+   "mpn": "LDK130M33RY",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cfc506fa11fce335fa5f59d7af91862c.pdf?productCode=C2969807",
+   "revision": "DocID024210 Rev 8",
+   "retrieved": "2026-12-25",
+   "sha256": "8c05ff9f4c61dc1682e1e3b99f9af19596908190e24b9753941e504ccc2f681e",
+   "note": "copy of the maker's sheet kept by LCSC under C2969807"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.9,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "1 mA, TJ 25 C; 3 % over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.0% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "guaranteed output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.25,
+   "cond": "1 mA, VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 150.0,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.006/ %/mA; times 10000*V"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.45,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "SOT23-5L",
+   "src": "ds",
+   "loc": "p. 8 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 68.0,
+   "cond": "SOT23-5L; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 8 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "cout_max_uF": {
+   "max": 22.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 10000.0,
+   "cond": "Figure 24 stability region of the fixed parts, 1 to 22 uF",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "VOUT 2.5 V, output 100 mV low, limit over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 55.0,
+   "cond": "10 mA, 120 Hz to 10 kHz, VIN = VOUT + 0.5 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     100.0
+    ],
+    [
+     0.3,
+     200.0
+    ]
+   ],
+   "cond": "0.1: VOUT 2.5 V, output 100 mV low; 0.3: VOUT 2.5 V, output 100 mV low, limit over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "table",
+   "same_as": "LDK130M08R"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     59.0
+    ],
+    [
+     2913.0,
+     58.04
+    ],
+    [
+     10000.0,
+     57.5
+    ],
+    [
+     20000.0,
+     55.0
+    ],
+    [
+     30000.0,
+     52.5
+    ],
+    [
+     57850.0,
+     51.68
+    ],
+    [
+     100000.0,
+     51.0
+    ]
+   ],
+   "cond": "VOUT 2.5 V, VIN 3 V, 10 mA, 10 nF at BYP",
+   "src": "ds",
+   "loc": "p. 13 Figure 20 SVR vs. frequency (VO = 2.5 V)",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "LDK130M08R"
+  }
+ },
+ "notes": [
+  "Without a capacitor at BYP Figure 20 shows less rejection: about 57 dB at 100 Hz, 49 dB at 1 kHz, 34 dB at 10 kHz and 31 dB at 100 kHz.",
+  "The stability region of Figure 24 reaches from 0 to 10 ohm of output capacitor ESR over 1 to 22 uF.",
+  "The noise is given per volt of output: 51 uVrms/V, 10 Hz to 100 kHz, 10 mA, VOUT 2.5 V, 10 nF at BYP (p. 9)."
+ ],
+ "package": {
+  "name": "SOT23-5L",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BYP",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 18 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "2",
+    -1.15,
+    0.0,
+    1.2,
+    0.6
+   ],
+   [
+    "3",
+    -1.15,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "4",
+    1.15,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "5",
+    1.15,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "body_mm": [
+   2.95,
+   1.6,
+   1.45
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GZ1005U121TF",
+ "manufacturer": "Sunlord",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Sunlord GZ chip ferrite bead for general use, material U, 120 ohm at 100 MHz, 0.2 A, 400 mohm maximum, 0402 (1005 metric)",
+ "family": "Sunlord GZ multilayer chip ferrite bead, material U",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ee1ae86058050beca731857aa44a9ba.pdf?productCode=C2992327",
+   "retrieved": "2026-12-25",
+   "sha256": "2b129da517b7d40414bc7049720b27b7297d95168325b5a0c1a9a7f5ee10588b",
+   "revision": "Sunlord catalogue \"Multilayer Chip Ferrite Bead - GZ Series\", 12 pages, revised 2024/6/19"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.65
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, GZ1005; body height: the maximum. The catalogue pages have no land pattern"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 90.0,
+   "typ": 120.0,
+   "max": 150.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 Specifications, row GZ1005U121TF"
+  },
+  "dcr_mohm": {
+   "max": 400.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 2 Specifications, row GZ1005U121TF",
+   "same_as": "GZ1005D121TF"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; the sheet does not say which temperature rise it stands for; the sheet derates only beads of 1 A and more (p. 5)",
+   "src": "sheet",
+   "loc": "p. 2 Specifications, row GZ1005U121TF",
+   "same_as": "GZ1005D121TF"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, end of the lines of the derating chart; the catalogue pages state no operating range",
+   "src": "sheet",
+   "loc": "p. 5 Rated Current, chart"
+  },
+  "srf_MHz": {
+   "typ": 450.0,
+   "cond": "frequency of the largest |Z|, 154 ohm",
+   "src": "sheet",
+   "loc": "p. 7 figure GZ1005U121TF, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 141.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 7 figure GZ1005U121TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-3.2 ohm (1.6% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 0.85,
+   "typ": 1.0,
+   "max": 1.15,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ1005"
+  },
+  "body_width_mm": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ1005"
+  },
+  "body_thickness_mm": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Specifications, thickness T"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.5,
+     8.11
+    ],
+    [
+     3.557,
+     17.3
+    ],
+    [
+     7.401,
+     28.0
+    ],
+    [
+     10.67,
+     39.1
+    ],
+    [
+     16.01,
+     52.2
+    ],
+    [
+     29.62,
+     74.9
+    ],
+    [
+     49.98,
+     96.6
+    ],
+    [
+     81.1,
+     115.0
+    ],
+    [
+     121.7,
+     128.0
+    ],
+    [
+     184.9,
+     140.0
+    ],
+    [
+     249.8,
+     147.0
+    ],
+    [
+     328.8,
+     152.0
+    ],
+    [
+     513.0,
+     154.0
+    ],
+    [
+     779.7,
+     147.0
+    ],
+    [
+     1622.0,
+     126.0
+    ],
+    [
+     2737.0,
+     103.0
+    ],
+    [
+     2810.0,
+     103.0
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 8 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 7 figure GZ1005U121TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-3.2 ohm (1.6% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     8.005,
+     8.16
+    ],
+    [
+     11.25,
+     16.7
+    ],
+    [
+     15.6,
+     26.2
+    ],
+    [
+     25.98,
+     44.9
+    ],
+    [
+     36.51,
+     61.0
+    ],
+    [
+     49.33,
+     75.6
+    ],
+    [
+     72.09,
+     94.8
+    ],
+    [
+     106.7,
+     113.0
+    ],
+    [
+     158.0,
+     129.0
+    ],
+    [
+     216.3,
+     140.0
+    ],
+    [
+     355.7,
+     153.0
+    ],
+    [
+     526.6,
+     154.0
+    ],
+    [
+     540.5,
+     151.0
+    ],
+    [
+     684.1,
+     147.0
+    ],
+    [
+     865.7,
+     140.0
+    ],
+    [
+     1560.0,
+     114.0
+    ],
+    [
+     2053.0,
+     98.2
+    ],
+    [
+     2737.0,
+     78.1
+    ],
+    [
+     2810.0,
+     78.1
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 8 ohm not read; under the line of |Z| near resonance, where the two agree; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 7 figure GZ1005U121TF, curve R",
+   "method": "digitized",
+   "uncertainty": "+-3.2 ohm (1.6% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     6.326,
+     23.6
+    ],
+    [
+     13.16,
+     40.5
+    ],
+    [
+     23.4,
+     51.7
+    ],
+    [
+     37.48,
+     58.4
+    ],
+    [
+     52.66,
+     59.5
+    ],
+    [
+     77.98,
+     56.3
+    ],
+    [
+     128.2,
+     47.1
+    ],
+    [
+     208.0,
+     32.8
+    ],
+    [
+     263.2,
+     23.9
+    ],
+    [
+     304.0,
+     17.2
+    ],
+    [
+     355.7,
+     9.17
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 8 ohm not read; where it lies under the line of |Z| at low frequency it is not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 7 figure GZ1005U121TF, curve X",
+   "method": "digitized",
+   "uncertainty": "+-3.2 ohm (1.6% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue pages have no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_sunlord_gz_bead.py."
+ ]
+}

@@ -81,10 +81,10 @@
    "src": "ds",
    "loc": "p. 1 Maximum ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55.0,
    "max": 150.0,
-   "cond": "junction temperature",
+   "cond": "junction temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 1 Maximum ratings"
   },
@@ -169,29 +169,29 @@
    "method": "computed"
   },
   "vf_knee_fit_V": {
-   "typ": 0.3464,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 13.1 mV",
+   "typ": 0.3445,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 13.0 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.01-0.0958 A",
    "method": "fit"
   },
   "rd_fit_ohm": {
-   "typ": 1.221,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 13.1 mV",
+   "typ": 1.214,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 13.0 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.01-0.0958 A",
    "method": "fit"
   },
   "vf_knee_fit_125C_V": {
-   "typ": 0.2182,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 17.0 mV",
+   "typ": 0.2162,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 17.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_125C over 0.01-0.0958 A",
    "method": "fit"
   },
   "rd_fit_125C_ohm": {
-   "typ": 1.717,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 17.0 mV",
+   "typ": 1.743,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 17.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_125C over 0.01-0.0958 A",
    "method": "fit"
@@ -207,112 +207,40 @@
      0.02952
     ],
     [
-     0.0001387,
-     0.03836
-    ],
-    [
-     0.0001769,
-     0.04513
-    ],
-    [
-     0.0002255,
-     0.05199
-    ],
-    [
-     0.000287,
-     0.05895
+     0.0002024,
+     0.04894
     ],
     [
      0.000365,
      0.06603
     ],
     [
-     0.0004639,
-     0.07322
-    ],
-    [
-     0.0005892,
-     0.08054
-    ],
-    [
-     0.0007479,
-     0.088
-    ],
-    [
      0.0008849,
      0.09331
     ],
     [
-     0.001141,
-     0.1012
+     0.001828,
+     0.1174
     ],
     [
-     0.001466,
-     0.1095
-    ],
-    [
-     0.00188,
-     0.1183
-    ],
-    [
-     0.002402,
-     0.1275
-    ],
-    [
-     0.003061,
-     0.137
-    ],
-    [
-     0.003888,
-     0.1468
-    ],
-    [
-     0.004922,
-     0.1567
-    ],
-    [
-     0.006208,
-     0.1667
+     0.003228,
+     0.1392
     ],
     [
      0.007428,
      0.1747
     ],
     [
-     0.008592,
-     0.181
+     0.0138,
+     0.2028
     ],
     [
-     0.01061,
-     0.1906
-    ],
-    [
-     0.0131,
-     0.2003
-    ],
-    [
-     0.02034,
-     0.2229
-    ],
-    [
-     0.02739,
-     0.2419
-    ],
-    [
-     0.03382,
-     0.2567
+     0.02673,
+     0.2403
     ],
     [
      0.04464,
      0.2786
-    ],
-    [
-     0.05694,
-     0.2984
-    ],
-    [
-     0.07929,
-     0.3293
     ],
     [
      0.09575,
@@ -323,7 +251,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT54ALT1G"
   },
   "vf_vs_if_125C": {
    "x": "if_A",
@@ -334,96 +263,40 @@
      0.0552
     ],
     [
-     0.0001419,
-     0.06544
+     0.0002058,
+     0.07693
     ],
     [
-     0.0001851,
-     0.07361
-    ],
-    [
-     0.0002413,
-     0.0819
-    ],
-    [
-     0.0003142,
-     0.09035
-    ],
-    [
-     0.0004083,
-     0.09899
-    ],
-    [
-     0.0005296,
-     0.1078
-    ],
-    [
-     0.0006855,
-     0.1169
+     0.0003677,
+     0.09553
     ],
     [
      0.0008849,
      0.1263
     ],
     [
-     0.001274,
-     0.1395
+     0.001769,
+     0.1519
     ],
     [
-     0.00163,
-     0.1488
+     0.00305,
+     0.1727
     ],
     [
-     0.002084,
-     0.1581
+     0.006748,
+     0.2025
     ],
     [
-     0.002662,
-     0.1675
+     0.01438,
+     0.2349
     ],
     [
-     0.003401,
-     0.1769
+     0.02526,
+     0.265
     ],
     [
-     0.004347,
-     0.1862
-    ],
-    [
-     0.005563,
-     0.1954
-    ],
-    [
-     0.007428,
-     0.2061
-    ],
-    [
-     0.009281,
-     0.2151
-    ],
-    [
-     0.01364,
-     0.2323
-    ],
-    [
-     0.01969,
-     0.2508
-    ],
-    [
-     0.02785,
-     0.2708
-    ],
-    [
-     0.04192,
-     0.2981
-    ],
-    [
-     0.05933,
-     0.324
-    ],
-    [
-     0.08109,
-     0.3532
+     0.0396,
+     0.2941
     ],
     [
      0.09575,
@@ -434,7 +307,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT54ALT1G"
   },
   "vf_vs_if_85C": {
    "x": "if_A",
@@ -445,100 +319,40 @@
      0.1261
     ],
     [
-     0.0001324,
-     0.134
+     0.0002061,
+     0.1471
     ],
     [
-     0.0001631,
-     0.1401
+     0.0003643,
+     0.1642
     ],
     [
-     0.0002008,
-     0.1463
+     0.0008713,
+     0.1909
     ],
     [
-     0.0002471,
-     0.1525
+     0.00175,
+     0.2121
     ],
     [
-     0.000304,
-     0.1587
-    ],
-    [
-     0.0003739,
-     0.165
-    ],
-    [
-     0.0004597,
-     0.1713
-    ],
-    [
-     0.0005968,
-     0.1793
-    ],
-    [
-     0.0008482,
-     0.19
-    ],
-    [
-     0.00114,
-     0.199
-    ],
-    [
-     0.001531,
-     0.208
-    ],
-    [
-     0.002055,
-     0.2171
-    ],
-    [
-     0.002754,
-     0.2264
-    ],
-    [
-     0.003681,
-     0.2359
-    ],
-    [
-     0.004902,
-     0.2459
+     0.00306,
+     0.2298
     ],
     [
      0.007228,
      0.2603
     ],
     [
-     0.009847,
-     0.2723
+     0.01534,
+     0.2911
     ],
     [
-     0.01214,
-     0.281
+     0.02483,
+     0.3134
     ],
     [
-     0.01495,
-     0.2899
-    ],
-    [
-     0.01836,
-     0.2991
-    ],
-    [
-     0.02247,
-     0.3085
-    ],
-    [
-     0.02742,
-     0.3182
-    ],
-    [
-     0.03334,
-     0.328
-    ],
-    [
-     0.04035,
-     0.338
+     0.03718,
+     0.3337
     ],
     [
      0.09575,
@@ -549,7 +363,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT54ALT1G"
   },
   "vf_vs_if": {
    "x": "if_A",
@@ -560,112 +375,36 @@
      0.2215
     ],
     [
-     0.0001343,
-     0.2285
+     0.0002042,
+     0.2389
     ],
     [
-     0.0001677,
-     0.234
+     0.0003637,
+     0.2536
     ],
     [
-     0.0002093,
-     0.2395
-    ],
-    [
-     0.0002611,
-     0.2451
-    ],
-    [
-     0.0003256,
-     0.2508
-    ],
-    [
-     0.0004061,
-     0.2564
-    ],
-    [
-     0.0005065,
-     0.2621
-    ],
-    [
-     0.0007159,
-     0.2711
-    ],
-    [
-     0.0008157,
-     0.2746
-    ],
-    [
-     0.001008,
-     0.2799
-    ],
-    [
-     0.001245,
-     0.2854
+     0.000883,
+     0.2765
     ],
     [
      0.001711,
      0.2934
     ],
     [
-     0.001983,
-     0.2969
+     0.003153,
+     0.3084
     ],
     [
-     0.002611,
-     0.3034
+     0.007417,
+     0.3354
     ],
     [
-     0.00346,
-     0.3111
+     0.01542,
+     0.3611
     ],
     [
-     0.003973,
-     0.3153
-    ],
-    [
-     0.005222,
-     0.324
-    ],
-    [
-     0.006865,
-     0.3329
-    ],
-    [
-     0.008694,
-     0.3407
-    ],
-    [
-     0.01161,
-     0.3507
-    ],
-    [
-     0.01428,
-     0.3583
-    ],
-    [
-     0.01751,
-     0.3659
-    ],
-    [
-     0.02141,
-     0.3737
-    ],
-    [
-     0.02611,
-     0.3817
-    ],
-    [
-     0.0318,
-     0.39
-    ],
-    [
-     0.03867,
-     0.3986
-    ],
-    [
-     0.04789,
-     0.4084
+     0.03682,
+     0.3964
     ],
     [
      0.09575,
@@ -676,7 +415,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT54ALT1G"
   },
   "vf_vs_if_m40C": {
    "x": "if_A",
@@ -687,68 +427,36 @@
      0.3345
     ],
     [
-     0.0001046,
-     0.3354
+     0.0002014,
+     0.3479
     ],
     [
-     0.0001721,
-     0.3449
+     0.0003493,
+     0.3585
     ],
     [
-     0.0002833,
-     0.3544
+     0.0008558,
+     0.376
     ],
     [
-     0.0004661,
-     0.364
+     0.001704,
+     0.39
     ],
     [
-     0.0007664,
-     0.3738
+     0.002949,
+     0.4015
     ],
     [
-     0.001259,
-     0.3837
+     0.007281,
+     0.4214
     ],
     [
-     0.002065,
-     0.3939
+     0.01438,
+     0.438
     ],
     [
-     0.003381,
-     0.4044
-    ],
-    [
-     0.005523,
-     0.4152
-    ],
-    [
-     0.008729,
-     0.4256
-    ],
-    [
-     0.01253,
-     0.4344
-    ],
-    [
-     0.01792,
-     0.4438
-    ],
-    [
-     0.02547,
-     0.4541
-    ],
-    [
-     0.03588,
-     0.4653
-    ],
-    [
-     0.04997,
-     0.4776
-    ],
-    [
-     0.06862,
-     0.4913
+     0.04353,
+     0.4725
     ],
     [
      0.09472,
@@ -759,7 +467,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT54ALT1G"
   },
   "vf_vs_if_m55C": {
    "x": "if_A",
@@ -770,72 +479,28 @@
      0.3569
     ],
     [
-     0.0001046,
-     0.3577
+     0.0003442,
+     0.3792
     ],
     [
-     0.0001776,
-     0.3672
+     0.0008231,
+     0.3952
     ],
     [
-     0.0003016,
-     0.3768
+     0.002853,
+     0.4193
     ],
     [
-     0.0005117,
-     0.3864
+     0.006881,
+     0.4375
     ],
     [
-     0.0008677,
-     0.3962
+     0.01388,
+     0.4534
     ],
     [
-     0.00147,
-     0.4062
-    ],
-    [
-     0.002486,
-     0.4165
-    ],
-    [
-     0.004197,
-     0.4271
-    ],
-    [
-     0.007072,
-     0.4381
-    ],
-    [
-     0.007863,
-     0.4404
-    ],
-    [
-     0.01089,
-     0.4476
-    ],
-    [
-     0.01505,
-     0.4553
-    ],
-    [
-     0.02074,
-     0.4636
-    ],
-    [
-     0.02841,
-     0.4726
-    ],
-    [
-     0.03866,
-     0.4824
-    ],
-    [
-     0.05211,
-     0.4932
-    ],
-    [
-     0.06947,
-     0.505
+     0.04428,
+     0.4873
     ],
     [
      0.09472,
@@ -846,7 +511,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAT54ALT1G"
   },
   "ir_vs_vr": {
    "x": "vr_V",
@@ -857,60 +523,20 @@
      0.05349
     ],
     [
-     2.167,
-     0.06028
+     4.159,
+     0.06825
     ],
     [
-     4.044,
-     0.06768
-    ],
-    [
-     4.941,
-     0.07288
-    ],
-    [
-     7.788,
-     0.09418
-    ],
-    [
-     9.536,
-     0.1045
-    ],
-    [
-     10.79,
-     0.1132
-    ],
-    [
-     13.03,
-     0.1321
-    ],
-    [
-     16.03,
-     0.1605
-    ],
-    [
-     17.78,
-     0.18
+     10.7,
+     0.1126
     ],
     [
      20.02,
      0.2087
     ],
     [
-     22.52,
-     0.2484
-    ],
-    [
      24.52,
      0.2867
-    ],
-    [
-     27.26,
-     0.3523
-    ],
-    [
-     28.51,
-     0.3894
     ],
     [
      30.0,
@@ -932,44 +558,16 @@
      5.103
     ],
     [
-     2.689,
-     5.782
-    ],
-    [
      4.39,
      6.323
-    ],
-    [
-     6.04,
-     7.163
-    ],
-    [
-     11.54,
-     9.748
     ],
     [
      14.28,
      10.73
     ],
     [
-     18.03,
-     12.83
-    ],
-    [
      22.27,
      15.85
-    ],
-    [
-     23.77,
-     17.14
-    ],
-    [
-     26.01,
-     19.37
-    ],
-    [
-     28.01,
-     21.69
     ],
     [
      30.0,
@@ -991,44 +589,16 @@
      51.2
     ],
     [
-     2.689,
-     57.22
-    ],
-    [
      4.044,
      60.81
-    ],
-    [
-     4.941,
-     64.09
-    ],
-    [
-     6.04,
-     69.33
-    ],
-    [
-     13.53,
-     98.61
     ],
     [
      16.28,
      106.5
     ],
     [
-     20.02,
-     124.2
-    ],
-    [
      23.27,
      143.2
-    ],
-    [
-     26.76,
-     168.9
-    ],
-    [
-     28.51,
-     184.5
     ],
     [
      30.0,
@@ -1054,28 +624,12 @@
      207.1
     ],
     [
-     7.54,
-     253.3
-    ],
-    [
      15.53,
      352.5
     ],
     [
-     20.02,
-     417.3
-    ],
-    [
      23.02,
      471.6
-    ],
-    [
-     26.01,
-     535.3
-    ],
-    [
-     28.26,
-     595.6
     ],
     [
      30.0,
@@ -1097,20 +651,12 @@
      13.35
     ],
     [
-     0.1686,
-     12.67
-    ],
-    [
      0.2601,
      12.09
     ],
     [
      0.3652,
      11.5
-    ],
-    [
-     0.4855,
-     10.91
     ],
     [
      0.6224,
@@ -1121,10 +667,6 @@
      9.736
     ],
     [
-     0.9525,
-     9.165
-    ],
-    [
      1.149,
      8.611
     ],
@@ -1133,16 +675,8 @@
      6.882
     ],
     [
-     2.205,
-     6.51
-    ],
-    [
      2.444,
      6.156
-    ],
-    [
-     2.722,
-     5.832
     ],
     [
      3.127,
@@ -1157,28 +691,20 @@
      4.508
     ],
     [
-     6.223,
-     4.032
-    ],
-    [
      7.457,
      3.743
     ],
     [
-     10.49,
-     3.338
+     11.1,
+     3.268
     ],
     [
-     12.33,
-     3.146
+     13.85,
+     3.033
     ],
     [
-     19.92,
-     2.625
-    ],
-    [
-     24.75,
-     2.446
+     21.12,
+     2.572
     ],
     [
      29.92,
@@ -1205,10 +731,44 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
- "notes": [
-  "cj_pF: the typical curve reads 9.03, the table 7.6 typical (+19%). Both are kept.",
-  "ir_uA: the typical curve reads 0.297, the table 0.5 typical (-41%). Both are kept."
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_pF"
+   ],
+   "says": "cj_pF: the typical curve reads 9.06, the table 7.6 typical (+19%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "ir_uA"
+   ],
+   "says": "ir_uA: the typical curve reads 0.3, the table 0.5 typical (-40%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_1mA_V"
+   ],
+   "says": "vf_1mA_V: the typical curve reads 0.279 V, the table 0.29 V typical (-11 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_30mA_V"
+   ],
+   "says": "vf_30mA_V: the typical curve reads 0.385 V, the table 0.41 V typical (-25 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
  ]
 }

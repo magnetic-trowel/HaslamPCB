@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP2221A",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "MCP2221A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/32195ef6277148468f7fe98dfc48fc2d.pdf?productCode=C130462",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "7760f2692b2469e1b0290244de95d73e75adfc27229182406be012e4cd688fcb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "cond": "IDD, VDD = 5.0 V: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 58, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IDD, VDD = 5.0 V: max 15 mA",
+   "src": "ds",
+   "loc": "p. 58, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "13 mA typ, 15 mA max at 5 V, 10 and 12 mA at 3 V; standby 46 uA. The current of the GPIO loads comes on top.",
+   "used": "the 5 V values."
+  }
+ ]
+}

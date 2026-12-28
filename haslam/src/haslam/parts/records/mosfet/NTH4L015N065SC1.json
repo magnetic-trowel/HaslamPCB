@@ -1,0 +1,1039 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTH4L015N065SC1",
+ "manufacturer": "onsemi",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "NTH4L015N065SC1: 650 V N-channel silicon carbide, 12 / 18 mohm typ/max at VGS 18 V, Qg 283 nC typ, Qrr 234 nC, gate limits -8 to 22 V, TO-247-4.",
+ "family": "onsemi EliteSiC silicon carbide (SiC) MOSFETs",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nth4l015n065sc1-d.pdf",
+   "revision": "January, 2023 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "5971d4ea0b31b98a13174f91663e4ebfa342fbf2ca1a1d91f3f13b147fa76580"
+  }
+ ],
+ "package": {
+  "name": "TO-247-4 (onsemi CASE 340CJ)",
+  "body_mm": [
+   22.54,
+   15.6,
+   5.2
+  ],
+  "pins": {
+   "1": "D",
+   "2": "S",
+   "3": "S (driver source, gate return)",
+   "4": "G"
+  },
+  "loc": "p. 7 case outline 340CJ: D and E nominal, A maximum; leads at 5.08 (1 to 2) and 2.54 mm; pins from the drawing on p. 1",
+  "note": "Through-hole. The sheet gives no hole or land pattern, so none is stored. The case is the drain.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 650.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "min": -8.0,
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_drive_V": {
+   "min": -5.0,
+   "max": 18.0,
+   "cond": "recommended operating values",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 142.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc100_A": {
+   "max": 100.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 483.0,
+   "cond": "pulsed, 25 C, limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 500.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.084,
+   "cond": "single pulse, 1 mH, IAS 13 A, starting at 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction and storage temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 0.3,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 40.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 650.0,
+   "cond": "VGS 0 V, ID 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 10.0,
+   "cond": "VDS 650 V, VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_uA": {
+   "max": 0.25,
+   "cond": "VGS at both limits, VDS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.8,
+   "typ": 2.5,
+   "max": 4.3,
+   "cond": "VDS = VGS, ID 25 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "VGS 18 V, ID 75 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_175C_mohm": {
+   "typ": 16.0,
+   "cond": "VGS 18 V, ID 75 A, 175 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_15V_mohm": {
+   "typ": 15.0,
+   "cond": "VGS 15 V, ID 75 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 4790.0,
+   "cond": "VDS 325 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 430.0,
+   "cond": "VDS 325 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 33.0,
+   "cond": "VDS 325 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 283.0,
+   "cond": "VDS 520 V, ID 75 A, VGS -5 to 18 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 72.0,
+   "cond": "VDS 520 V, ID 75 A, VGS -5 to 18 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 64.0,
+   "cond": "VDS 520 V, ID 75 A, VGS -5 to 18 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 1.6,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 23.0,
+   "cond": "VDS 400 V, ID 75 A, gate drive -5 to 18 V, RG 2.2 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 26.0,
+   "cond": "VDS 400 V, ID 75 A, gate drive -5 to 18 V, RG 2.2 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 49.0,
+   "cond": "VDS 400 V, ID 75 A, gate drive -5 to 18 V, RG 2.2 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 9.6,
+   "cond": "VDS 400 V, ID 75 A, gate drive -5 to 18 V, RG 2.2 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 4.8,
+   "cond": "IS 75 A, VGS -5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 28.0,
+   "cond": "IS 75 A, di/dt 1000 A/us, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 234.0,
+   "cond": "IS 75 A, di/dt 1000 A/us, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 261.0,
+   "cond": "VDS 325 V, VGS 0 V; not tabulated",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 5) from 0 to 325 V; the curve starts at 0.1 V and is held constant below"
+  },
+  "eoss_nJ": {
+   "typ": 29100.0,
+   "cond": "VDS 325 V, VGS 0 V; not tabulated",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss times VDS over the Coss curve (p. 5) from 0 to 325 V; the curve starts at 0.1 V and is held constant below"
+  },
+  "vgs_plateau_V": {
+   "typ": 8.12,
+   "cond": "VDS 520 V, ID 75 A, 25 C; VGS at Qgs + Qgd/2 on the gate-charge curve",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5, \"Figure 7. Gate-to-Source Voltage vs. Total Charge\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -55.02,
+     1.138
+    ],
+    [
+     -18.65,
+     1.058
+    ],
+    [
+     9.666,
+     1.013
+    ],
+    [
+     25.31,
+     0.9999
+    ],
+    [
+     43.89,
+     1.01
+    ],
+    [
+     79.93,
+     1.068
+    ],
+    [
+     113.6,
+     1.145
+    ],
+    [
+     143.7,
+     1.24
+    ],
+    [
+     174.4,
+     1.364
+    ]
+   ],
+   "cond": "VGS 18 V, ID 75 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 3. On-Resistance Variation with Temperature\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 175 C it gives a resistance that reads 16.4 against 16 typ in the table"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     9.041,
+     119.8
+    ],
+    [
+     9.22,
+     103.9
+    ],
+    [
+     9.473,
+     84.06
+    ],
+    [
+     9.651,
+     73.49
+    ],
+    [
+     9.85,
+     64.33
+    ],
+    [
+     10.12,
+     54.94
+    ],
+    [
+     10.35,
+     49.23
+    ],
+    [
+     10.7,
+     42.24
+    ],
+    [
+     11.15,
+     35.6
+    ],
+    [
+     11.65,
+     30.41
+    ],
+    [
+     12.17,
+     26.45
+    ],
+    [
+     13.4,
+     20.48
+    ],
+    [
+     15.4,
+     15.43
+    ],
+    [
+     18.0,
+     12.41
+    ]
+   ],
+   "cond": "ID 75 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 4. On-Resistance vs. Gate-to-Source Voltage\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 18 V reads 12.4 against 12 typ in the table"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.1012,
+     9170.0
+    ],
+    [
+     0.7038,
+     8407.0
+    ],
+    [
+     1.796,
+     6775.0
+    ],
+    [
+     2.068,
+     6570.0
+    ],
+    [
+     3.101,
+     6291.0
+    ],
+    [
+     3.164,
+     6282.0
+    ],
+    [
+     15.57,
+     5911.0
+    ],
+    [
+     112.6,
+     5507.0
+    ],
+    [
+     305.1,
+     4732.0
+    ],
+    [
+     362.0,
+     4543.0
+    ],
+    [
+     648.5,
+     3841.0
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 1 MHz, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5, \"Figure 8. Capacitance vs. Drain-to-Source Voltage\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 325 V reads 4.66e+03 against 4790 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.1012,
+     9270.0
+    ],
+    [
+     0.3679,
+     8567.0
+    ],
+    [
+     0.9718,
+     7089.0
+    ],
+    [
+     1.41,
+     5920.0
+    ],
+    [
+     2.083,
+     4924.0
+    ],
+    [
+     2.312,
+     4715.0
+    ],
+    [
+     2.962,
+     4314.0
+    ],
+    [
+     4.076,
+     3900.0
+    ],
+    [
+     9.436,
+     2906.0
+    ],
+    [
+     9.964,
+     2799.0
+    ],
+    [
+     10.67,
+     2608.0
+    ],
+    [
+     12.03,
+     2117.0
+    ],
+    [
+     12.63,
+     1992.0
+    ],
+    [
+     13.25,
+     1905.0
+    ],
+    [
+     14.23,
+     1818.0
+    ],
+    [
+     19.63,
+     1561.0
+    ],
+    [
+     26.37,
+     1367.0
+    ],
+    [
+     36.75,
+     1173.0
+    ],
+    [
+     49.99,
+     1019.0
+    ],
+    [
+     77.11,
+     833.9
+    ],
+    [
+     109.9,
+     706.1
+    ],
+    [
+     146.7,
+     616.6
+    ],
+    [
+     230.2,
+     493.7
+    ],
+    [
+     277.3,
+     449.9
+    ],
+    [
+     298.5,
+     436.6
+    ],
+    [
+     399.3,
+     401.4
+    ],
+    [
+     407.3,
+     399.7
+    ],
+    [
+     650.0,
+     378.2
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 1 MHz, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5, \"Figure 8. Capacitance vs. Drain-to-Source Voltage\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 325 V reads 425 against 430 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.1007,
+     4066.0
+    ],
+    [
+     0.4195,
+     3580.0
+    ],
+    [
+     0.652,
+     3206.0
+    ],
+    [
+     0.9616,
+     2697.0
+    ],
+    [
+     1.193,
+     2090.0
+    ],
+    [
+     1.392,
+     1725.0
+    ],
+    [
+     1.737,
+     1313.0
+    ],
+    [
+     1.957,
+     1140.0
+    ],
+    [
+     2.12,
+     1044.0
+    ],
+    [
+     2.522,
+     876.8
+    ],
+    [
+     2.843,
+     788.5
+    ],
+    [
+     3.326,
+     702.4
+    ],
+    [
+     4.31,
+     601.8
+    ],
+    [
+     4.551,
+     584.9
+    ],
+    [
+     6.144,
+     504.8
+    ],
+    [
+     9.448,
+     415.4
+    ],
+    [
+     9.57,
+     410.8
+    ],
+    [
+     10.25,
+     371.6
+    ],
+    [
+     10.81,
+     324.9
+    ],
+    [
+     10.95,
+     310.4
+    ],
+    [
+     11.86,
+     203.4
+    ],
+    [
+     12.29,
+     174.0
+    ],
+    [
+     12.84,
+     148.2
+    ],
+    [
+     13.25,
+     136.1
+    ],
+    [
+     14.11,
+     122.6
+    ],
+    [
+     14.71,
+     117.9
+    ],
+    [
+     16.32,
+     110.3
+    ],
+    [
+     18.41,
+     103.0
+    ],
+    [
+     21.77,
+     94.66
+    ],
+    [
+     28.2,
+     83.95
+    ],
+    [
+     44.09,
+     69.85
+    ],
+    [
+     68.55,
+     59.36
+    ],
+    [
+     91.94,
+     53.64
+    ],
+    [
+     163.3,
+     44.39
+    ],
+    [
+     272.3,
+     37.84
+    ],
+    [
+     284.5,
+     37.35
+    ],
+    [
+     333.8,
+     36.43
+    ],
+    [
+     407.9,
+     35.94
+    ],
+    [
+     650.0,
+     38.26
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 1 MHz, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5, \"Figure 8. Capacitance vs. Drain-to-Source Voltage\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 325 V reads 36.5 against 33 typ in the table (+11%: the figure and the table disagree)"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     27.45,
+     0.0
+    ],
+    [
+     72.01,
+     8.117
+    ],
+    [
+     142.5,
+     8.117
+    ],
+    [
+     289.5,
+     20.0
+    ]
+   ],
+   "cond": "VDS 520 V, ID 75 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5, \"Figure 7. Gate-to-Source Voltage vs. Total Charge\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "from -5 to 18 V reads 265 against 283 typ in the table; the figure starts at -5 V; the 27.4 nC up to 0 V are left out here, and the charge axis is that of the figure"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     2.774,
+     1.325
+    ],
+    [
+     2.802,
+     1.632
+    ],
+    [
+     2.841,
+     2.155
+    ],
+    [
+     2.873,
+     2.549
+    ],
+    [
+     2.932,
+     3.392
+    ],
+    [
+     2.986,
+     4.105
+    ],
+    [
+     3.07,
+     5.509
+    ],
+    [
+     3.124,
+     6.63
+    ],
+    [
+     3.132,
+     6.833
+    ],
+    [
+     3.169,
+     8.025
+    ],
+    [
+     3.27,
+     10.25
+    ],
+    [
+     3.275,
+     10.39
+    ],
+    [
+     3.32,
+     12.03
+    ],
+    [
+     3.35,
+     12.52
+    ],
+    [
+     3.355,
+     12.66
+    ],
+    [
+     3.398,
+     14.33
+    ],
+    [
+     3.505,
+     17.9
+    ],
+    [
+     3.557,
+     20.41
+    ],
+    [
+     3.749,
+     28.59
+    ],
+    [
+     3.769,
+     30.08
+    ],
+    [
+     3.865,
+     34.35
+    ],
+    [
+     4.1,
+     48.2
+    ],
+    [
+     4.259,
+     60.27
+    ],
+    [
+     4.359,
+     66.29
+    ],
+    [
+     4.68,
+     93.42
+    ],
+    [
+     4.806,
+     107.3
+    ],
+    [
+     5.118,
+     139.5
+    ],
+    [
+     5.431,
+     182.1
+    ],
+    [
+     5.55,
+     197.0
+    ],
+    [
+     6.039,
+     280.0
+    ]
+   ],
+   "cond": "VGS -5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 6. Diode Forward Voltage vs. Current\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 75 A reads 4.46 against 4.8 typ in the table"
+  },
+  "body_diode_175C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     2.432,
+     1.354
+    ],
+    [
+     2.461,
+     1.592
+    ],
+    [
+     2.503,
+     2.035
+    ],
+    [
+     2.543,
+     2.567
+    ],
+    [
+     2.578,
+     3.154
+    ],
+    [
+     2.611,
+     3.711
+    ],
+    [
+     2.643,
+     4.373
+    ],
+    [
+     2.735,
+     6.39
+    ],
+    [
+     2.796,
+     7.646
+    ],
+    [
+     2.803,
+     7.804
+    ],
+    [
+     2.85,
+     9.517
+    ],
+    [
+     2.88,
+     10.01
+    ],
+    [
+     2.919,
+     11.54
+    ],
+    [
+     2.967,
+     12.77
+    ],
+    [
+     3.013,
+     14.27
+    ],
+    [
+     3.09,
+     17.81
+    ],
+    [
+     3.13,
+     19.07
+    ],
+    [
+     3.259,
+     25.09
+    ],
+    [
+     3.377,
+     30.95
+    ],
+    [
+     3.499,
+     38.63
+    ],
+    [
+     3.642,
+     47.31
+    ],
+    [
+     3.83,
+     62.31
+    ],
+    [
+     3.93,
+     69.75
+    ],
+    [
+     4.067,
+     82.74
+    ],
+    [
+     4.416,
+     116.5
+    ],
+    [
+     4.461,
+     123.4
+    ],
+    [
+     4.909,
+     176.3
+    ],
+    [
+     4.98,
+     187.6
+    ],
+    [
+     5.39,
+     247.5
+    ],
+    [
+     5.619,
+     280.0
+    ]
+   ],
+   "cond": "VGS -5 V, 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 6. Diode Forward Voltage vs. Current\"",
+   "uncertainty": "line vertices read from the PDF vectors (tools/parts/figauto.py), axes fitted to the printed labels; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The maker has models on its site; none was read."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "crss_vs_vds"
+   ],
+   "says": "crss_vs_vds: at 325 V reads 36.5 against 33 typ in the table (+11%: the figure and the table disagree)",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The gate limits are not symmetrical: a driver for silicon MOSFETs that swings to its full negative supply can exceed the negative one."
+ ]
+}

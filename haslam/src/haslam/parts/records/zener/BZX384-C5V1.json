@@ -1,0 +1,320 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX384-C5V1",
+ "manufacturer": "Nexperia",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX384-C5V1: 5.1 V, 4.8 to 5.4 V, 300 mW Zener diode, SOD-323, at most 60 ohm at 5 mA.",
+ "family": "Nexperia BZX384 series, voltage regulator diode, 300 mW",
+ "variants": [
+  {
+   "mpn": "BZX384-C5V1",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c773df4d2305e2d654be5bae94e5e78b.pdf?productCode=C454981",
+   "revision": "BZX384_SER Rev. 4, 1 January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "a381ee1ec1ad5a2b2a77d1888ef95e846891aafd2f3d159b620c641cec395cdb",
+   "note": "data sheet of the series. It is a copy kept by LCSC."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 4.8,
+   "typ": 5.1,
+   "max": 5.4,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation",
+   "same_as": "BZT52C5V1-7-F"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "same_as": "BZT52C5V1-7-F"
+  },
+  "zz_ohm": {
+   "max": 60.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "same_as": "BZT52C5V1-7-F"
+  },
+  "zzk_ohm": {
+   "max": 480.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "same_as": "BZT52C5V1-7-F"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "same_as": "BZT52C5V1-7-F"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "VR 2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "same_as": "BZT52C5V1-7-F"
+  },
+  "ir_at_V": {
+   "typ": 2.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "same_as": "BZT52C5V1-7-F"
+  },
+  "tempco_mV_K": {
+   "min": -2.7,
+   "max": 1.2,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, pulse test tp up to 100 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 300.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "Tamb up to 25 C, FR4 board, single-sided copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 415.0,
+   "cond": "in free air, FR4 board, single-sided copper, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "izsm_A": {
+   "max": 6.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C before the surge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "non-repetitive, tp 100 us square wave, Tj 25 C before the surge (PZSM)",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jsp_K_W": {
+   "max": 110.0,
+   "cond": "junction to the solder point of the cathode tab",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01,
+     0.5841
+    ],
+    [
+     0.1,
+     0.6465
+    ],
+    [
+     1,
+     0.7189
+    ],
+    [
+     2,
+     0.7425
+    ],
+    [
+     3,
+     0.7563
+    ],
+    [
+     5,
+     0.7737
+    ],
+    [
+     7,
+     0.7852
+    ],
+    [
+     10,
+     0.7974
+    ],
+    [
+     20,
+     0.8217
+    ],
+    [
+     30,
+     0.8367
+    ],
+    [
+     50,
+     0.8571
+    ],
+    [
+     70,
+     0.8722
+    ],
+    [
+     100,
+     0.8905
+    ],
+    [
+     200,
+     0.9365
+    ]
+   ],
+   "cond": "25 C, typical, drawn for the 75 V types",
+   "loc": "p. 9 Fig. 5",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZX384-C12"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1e-05,
+     1.564
+    ],
+    [
+     0.0001,
+     2.011
+    ],
+    [
+     0.001,
+     2.512
+    ],
+    [
+     0.01,
+     3.137
+    ],
+    [
+     0.1,
+     3.912
+    ],
+    [
+     1,
+     4.684
+    ],
+    [
+     2,
+     4.859
+    ],
+    [
+     5,
+     5.027
+    ],
+    [
+     10,
+     5.111
+    ],
+    [
+     15,
+     5.151
+    ],
+    [
+     19,
+     5.173
+    ]
+   ],
+   "cond": "25 C, typical, the curve labelled with this voltage",
+   "src": "ds",
+   "loc": "p. 9 Fig. 8",
+   "method": "digitized",
+   "uncertainty": "about 0.04 V, half the width of the drawn line or 0.5 % of the axis",
+   "note": "At the test current of 5 mA the figure reads 5.027 V, -1.4 % from the nominal 5.1 V.",
+   "same_as": "BZT52H-C5V1"
+  }
+ },
+ "package": {
+  "name": "SOD-323 (Nexperia SOD323)",
+  "body_mm": [
+   1.8,
+   1.35,
+   1.1
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0,
+    0.6,
+    0.6
+   ],
+   [
+    2,
+    1.1,
+    0,
+    0.6,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 10 Fig. 11 outline, maxima, pin 1 at the marking band; pin 1 cathode from p. 2 Table 2. p. 11 Fig. 12 reflow footprint: solder lands 0.6 x 0.6 mm, 2.2 mm between centres"
+ },
+ "gaps": [
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two test currents only and no typical impedance figure"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives capacitance at VR 0 V only"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's product pages and its folder of SPICE models refuse automated requests (403)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

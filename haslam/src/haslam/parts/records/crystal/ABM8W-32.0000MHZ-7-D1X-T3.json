@@ -1,0 +1,158 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ABM8W-32.0000MHZ-7-D1X-T3",
+ "manufacturer": "Abracon",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ABM8W-32.0000MHZ-7-D1X-T3: quartz crystal, 32 MHz, 7 pF, 3225 ceramic, 4 pads.",
+ "family": "Abracon ABM8W",
+ "variants": [
+  {
+   "mpn": "ABM8W-16.0000MHZ-8-B1U-T3",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABM8W-24.0000MHZ-6-D1X-T3",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABM8W-32.0000MHZ-7-D1X-T3",
+   "note": "this record"
+  },
+  {
+   "mpn": "ABM8W-40.0000MHZ-4-D1X-T3",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://abracon.com/datasheets/ABM8W.pdf",
+   "revision": "07-11-22",
+   "retrieved": "2026-12-25",
+   "sha256": "4d54a1fc429dd7eeb1dcced091759e4cd668f308646af1bf84dd24d3295b9b65"
+  }
+ ],
+ "package": {
+  "name": "3225 ceramic, 4 pads",
+  "body_mm": [
+   3.2,
+   2.5,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    0.8,
+    1.4,
+    1.15
+   ],
+   [
+    2,
+    1.1,
+    0.8,
+    1.4,
+    1.15
+   ],
+   [
+    3,
+    1.1,
+    -0.8,
+    1.4,
+    1.15
+   ],
+   [
+    4,
+    -1.1,
+    -0.8,
+    1.4,
+    1.15
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "GND",
+   "3": "XTAL2",
+   "4": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 7 drawings, land pattern pads 1.40 x 1.15, pitch 2.20 and 1.60 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 32000000.0,
+   "cond": "the frequency in the part number, in MHz",
+   "src": "ds",
+   "loc": "p. 2 part identification",
+   "method": "computed"
+  },
+  "load_capacitance_pF": {
+   "typ": 7.0,
+   "cond": "chosen by the part number",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 40.0,
+   "cond": "30.0000 to 39.9999 MHz, typically below 20 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 2.0,
+   "cond": "typically below 1.2 pF",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "typ": 10.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 10.0,
+   "min": -10.0,
+   "cond": "25 C, option 1",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating, option D",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating, option D",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "over the operating range against 25 C, option X",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints it only in the circuits of p. 5, for 10, 27 and 50 MHz at 4 and 6 pF (1.54 to 4.14 fF), not at the frequency of this part."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet prints equivalent circuits (C0, R1, L1, C1) on p. 5, none at the frequency of this part."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

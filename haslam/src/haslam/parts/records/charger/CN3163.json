@@ -1,0 +1,185 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CN3163",
+ "manufacturer": "Consonance Electronic",
+ "class": "charger",
+ "status": "research record",
+ "summary": "CN3163: 1 A linear charger for one lithium cell, 4.2 V (higher by a resistor), adapts the current to a weak source such as a solar panel, trickle charge, thermal regulation, two status outputs, SOP-8 with exposed pad (eSOP8).",
+ "family": "CN3163",
+ "variants": [
+  {
+   "mpn": "CN3163",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5220d27a3c20dba25ac5b4fb63e86047.pdf?productCode=C559031",
+   "revision": "REV 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "7d0dc5229ca5f9c15c564ed1c153569cac167a7dfcf9cea68a6b742b47cde2a2",
+   "note": "copy of the maker's sheet kept by LCSC under C559031"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.4,
+   "max": 6.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.52,
+   "cond": "falling threshold of 2.4 V typical (2.65 V maximum) plus the hysteresis of 0.12 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "vreg_V": {
+   "min": 4.158,
+   "typ": 4.2,
+   "max": 4.242,
+   "cond": "FB joined to BAT, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 1.0,
+   "cond": "largest programmable continuous charge current (features)",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1188.0,
+   "cond": "charge current times RISET",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "RISET 1.18 k, battery 2.4 V, over the 1000 mA fast charge current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.814,
+   "typ": 2.94,
+   "max": 3.066,
+   "cond": "FB rising; the sheet gives percent of the 4.2 V regulation voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.0797,
+   "typ": 0.0996,
+   "max": 0.12,
+   "cond": "ISET pin threshold of 96, 120 and 144 mV over its 1.205 V while charging",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "min": 350.0,
+   "typ": 500.0,
+   "max": 660.0,
+   "cond": "no load at BAT",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "max": 3.0,
+   "cond": "sleep mode, no input",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 130.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "every pin",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CH = 1188 V/R_ISET",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "R_ISET 1.188 kohm: 1000 mA, the example of the sheet"
+  }
+ },
+ "notes": [
+  "The table gives 900, 1000 and 1100 mA with 1.18 kohm at ISET (p. 5).",
+  "DONE and CHRG are open-drain outputs, active low.",
+  "A resistor Rx between FB and the battery raises the regulation voltage by 3.707E-6 V per ohm, with less accuracy (p. 7).",
+  "The exposed pad must be soldered to ground (p. 11)."
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad (eSOP8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "loc": "p. 1 pin configuration, p. 12 outline (D 4.7-5.1, E 3.8-4.0, A to 1.75 mm)",
+  "pins": {
+   "1": "TEMP",
+   "2": "ISET",
+   "3": "GND",
+   "4": "VIN",
+   "5": "BAT",
+   "6": "DONE",
+   "7": "CHRG",
+   "8": "FB",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "recharge_drop_V",
+   "reason": "the sheet restarts a charge by the current, above 30 % of the fast charge current, not by the battery voltage (p. 5)"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet prints TBD (p. 4)"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet gives the regulated junction temperature only"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

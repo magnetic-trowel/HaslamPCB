@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9564",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9564(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9564.pdf",
+   "revision": "Product data sheet, 2006 Sep 01",
+   "retrieved": "2026-12-25",
+   "sha256": "cf524d41f7a48761b62fcd4ac54a91e1150fa7f07ef98db6ca34cce70ba597b1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.006,
+   "cond": "IDD, operating, no load: max 6.0 mA",
+   "src": "ds",
+   "loc": "p. 21, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed.",
+   "used": "that maximum."
+  }
+ ]
+}

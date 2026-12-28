@@ -1,0 +1,220 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9E101FJ-LBH2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9E101FJ-LBH2: 7 to 36 V input, 1 A synchronous buck, 300/300 mohm switches, 570 kHz, current-mode control with external compensation, SOP-J8.",
+ "family": "BD9E101FJ-LB",
+ "variants": [
+  {
+   "mpn": "BD9E101FJ-LBH2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9e101fj-lb-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "80029978521cda5e0e10b791eed62aad7e3747bf039eb3078d318f40e47c20c9",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOP-J8",
+  "loc": "pins from p. 2",
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "EN",
+   "4": "AGND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "PGND",
+   "8": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 185.2,
+   "cond": "one-layer board",
+   "src": "ds",
+   "loc": "p. 25 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2500.0,
+   "cond": "VFB 1.1 V, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "Ta 25 C, VIN 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 484.0,
+   "typ": 570.0,
+   "max": 656.0,
+   "cond": "Ta 25 C, VIN 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "max": 95.0,
+   "cond": "Ta 25 C, VIN 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 3.0,
+   "cond": "over current limit",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "uvlo_falling_V": {
+   "min": 6.1,
+   "typ": 6.4,
+   "max": 6.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "Ta 25 C, VIN 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "Ta 25 C, VIN 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VIN 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 1.5,
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "Ta 25 C, VIN 24 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "cond": "shortest output pulse the setting may ask for (note 2)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "cond": "highest: VIN times 0.7",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.5 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 570 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "484 to 656 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 22",
+   "check": "computed: R1 40 kohm, R2 10 kohm: 5.0 V (40 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

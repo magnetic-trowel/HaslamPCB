@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CCGM1A1",
+ "manufacturer": "Cologne Chip",
+ "class": "ic",
+ "status": "board record",
+ "match": "CCGM1A1(?!\\d)",
+ "summary": "FPGA, 0.9 to 1.1 V core, 20480 logic elements",
+ "family": "Cologne Chip GateMate",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.colognechip.com/docs/ds1001-gatemate1-datasheet-latest.pdf",
+   "revision": "November 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "3634d568a26ba6894637805c1533507c2bb779ad619cecb58a3005e4d6d940cf"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.012,
+   "cond": "core leakage, economy mode, 1.0 V, +20 C: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 158, Table 4.2, Ileak economy"
+  },
+  "supply_leakage_hot_A": {
+   "typ": 0.13,
+   "cond": "core leakage, economy mode, 1.0 V, +85 C: typ 130 mA",
+   "src": "ds",
+   "loc": "p. 158, Table 4.2, Ileak economy"
+  },
+  "supply_A": {
+   "max": 1.72,
+   "cond": "the maker's stress test of the largest load (shift registers in 100 % of the logic, 150 MHz): total power 1.72 W at 1.0 V core voltage, taken as 1.72 A of the core",
+   "src": "ds",
+   "loc": "p. 160, Figure 4.2",
+   "type": "range over designs",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, +-0.02"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The figure gives the total power of the chip, at 100 % use 0.58 W (50 MHz), 1.09 W (100 MHz) and 1.72 W (150 MHz) at 1.0 V, at 50 % use 0.35 W to 0.9 W; ordinary designs toggle less.",
+   "used": "From the core leakage at room temperature to the largest power at 1.0 V, all of it counted as core current."
+  }
+ ]
+}

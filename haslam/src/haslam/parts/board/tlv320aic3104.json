@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV320AIC3104",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TLV320AIC3104",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv320aic3104.pdf",
+   "revision": "SLAS510G, March 2007, revised February 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "17ce38b2b2b35e44fedaad6c44fcb9c2133722dccfd5ef80e9ec2e3b8f281e9a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.009,
+   "cond": "computed: stereo playback to headphones, no signal: IDRVDD + IAVDD 6.7 mA + IDVDD 2.3 mA",
+   "src": "ds",
+   "loc": "p. 12, 8.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.01806,
+   "cond": "computed from typical values: stereo record 4.31 + 2.45 mA, stereo headphone playback 6.7 + 2.3 mA, PLL 1.4 + 0.9 mA",
+   "src": "ds",
+   "loc": "p. 12, 8.5 Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without a signal; the headphone current comes on top. DVDD is a 1.8 V rail of its own.",
+   "used": "headphone playback as nominal, everything on as the high end"
+  }
+ ]
+}

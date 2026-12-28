@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMH5401",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LMH5401",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmh5401.pdf",
+   "revision": "SBOS710D, October 2014, revised February 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "d6458905e26469feee2bcb6b13aa9b4d55e442943b57515276f73b2e5c09ef71"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.15,
+   "max": 5.25,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.055,
+   "cond": "quiescent current 55 mA typ, 5 V, enabled",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.062,
+   "cond": "quiescent current 62 mA max, 5 V, enabled",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  }
+ }
+}

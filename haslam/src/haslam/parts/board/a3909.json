@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A3909",
+ "manufacturer": "Allegro MicroSystems",
+ "class": "ic",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "A3909(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/68305c6f8893aef16b9c5d5e5794029c.pdf",
+   "revision": "Rev. 3, 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "8e1ceccc29a7168e8f87c5b2bd4e690c3fa362fe58c4eee8e65e362b0d4b6471"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "IBB supply current: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "IBB supply current: max 8 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VBB pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSF0101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "LSF0101(?![0-9])",
+ "summary": "LSF0101: 1-bit open-drain level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lsf0101.pdf",
+   "revision": "SDLS973 - JUNE 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "ef8f98dd94dc2e37b43d8ff7f1387c59aeeadbb79342e0088db36e2c42170009"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.0,
+   "max": 5.5,
+   "cond": "recommended reference voltages Vref_A, Vref_B, EN",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 6.0,
+   "cond": "ICC, Vref_B = VEN = 5.5 V, Vref_A = 4.5 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 11.0,
+   "cond": "CI of Vref_A, Vref_B, EN, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "Cio(off), VEN = 0 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 10.5,
+   "max": 12.5,
+   "cond": "Cio(on), VEN = 3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 294.4,
+   "max": 407.0,
+   "cond": "junction to ambient, by package: DTQ 294.4, DRY 407.0",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

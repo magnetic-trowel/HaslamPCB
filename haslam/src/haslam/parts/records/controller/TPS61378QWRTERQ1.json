@@ -1,0 +1,389 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61378QWRTERQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61378QWRTERQ1: 2.3-14 V input synchronous step-up converter with integrated 50/50 mohm switches and a 100 mohm load disconnect switch, output 4 to 18.5 V, adjustable peak current limit to 4.8 A, 200 kHz to 2.2 MHz with spread spectrum, automatic or forced PWM mode, automotive grade, WQFN-16 (RTE0016K).",
+ "family": "TPS61378-Q1",
+ "variants": [
+  {
+   "mpn": "TPS61378QWRTERQ1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61378-q1.pdf",
+   "revision": "SLVSET0F - MAY 2020 - REVISED NOVEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "1414f453a239aaa939d63016c2e03344598f7d4689e702fec23bfc4363b2d75f"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 23.0,
+   "cond": "SW, OUT, VO; -2 to 25 V for 10 ns",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 4.0,
+   "max": 18.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.04,
+   "max": 2.2,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "typ": 4.8,
+   "cond": "6 mA, VOUT 9 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "into VIN, no load; into OUT 10 typ, 20 max",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.6,
+   "max": 5.0,
+   "cond": "VIN 14 V, EN at ground",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "FB resistance 16 kohm, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "VCC 4.85 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "cond": "VCC 4.85 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_disconnect_mohm": {
+   "typ": 100.0,
+   "cond": "VCC 4.85 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 4.8,
+   "max": 5.55,
+   "cond": "RLIM 20 kohm, duty cycle 65 %",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 2050.0,
+   "typ": 2200.0,
+   "max": 2400.0,
+   "cond": "RFREQ 18 kohm; 200 typ with 218 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "synchronisation range; p. 13 gives the same range for RFREQ",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 78.0,
+   "cond": "RFREQ 18 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 70.0,
+   "cond": "COMP 1 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ovp_V": {
+   "min": 19.3,
+   "typ": 20.0,
+   "max": 20.5,
+   "cond": "VIN 3.3 V, VOUT rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 43.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 18.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 41.9/(R_FREQ + 1.05) (MHz, kohm)",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "set_by": "resistor",
+   "check": "R_FREQ 18 kohm: 2.20 MHz (computed), 2.2 MHz in the text and the table"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_UP/R_DOWN), with at least 14.4 kohm seen from FB; a single resistor from FB to ground picks a fixed output: up to 2.4 kohm 5 V, 3.6 to 4.8 kohm 5.25 V, 7.2 to 9.6 kohm 5.5 V",
+   "src": "ds",
+   "loc": "p. 18 eq. 4",
+   "check": "V_OUT 9 V with R_DOWN 100 kohm: R_UP = 1025 kohm (computed)"
+  },
+  "current_limit": {
+   "expr": "R_LIM = 90.56/I_LIM + 1.184 (kohm, A), R_LIM from ILIM to ground",
+   "src": "ds",
+   "loc": "p. 13 eq. 2",
+   "check": "4.8 A: 20.1 kohm (computed), 20 kohm in the text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-16 (RTE0016K)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "BST",
+   "3": "SW",
+   "4": "SW",
+   "5": "MODE/SYNC",
+   "6": "VCC",
+   "7": "GND",
+   "8": "GND",
+   "9": "VO",
+   "10": "OUT",
+   "11": "PG",
+   "12": "ILIM",
+   "13": "FB",
+   "14": "COMP",
+   "15": "EN",
+   "16": "FREQ",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    1.66,
+    1.66
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 RTE0016K land pattern"
+ }
+}

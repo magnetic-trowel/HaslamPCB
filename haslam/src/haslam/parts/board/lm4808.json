@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM4808",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LM4808",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4808.pdf",
+   "revision": "SNAS051D, February 2000, revised May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "fe6acbfc1860ff6c5478faa25d2c3e7475d1b8898b58f56f3044ea82fbe20e68"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, Operating Ratings"
+  },
+  "supply_A": {
+   "typ": 0.0012,
+   "cond": "VDD = 5 V, no signal",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0756,
+   "cond": "two channels, each 105 mW into 16 ohm, VDD = 5 V, dissipation 84 mW per amplifier (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 10, Power Dissipation vs Output Power",
+   "method": "digitized",
+   "uncertainty": "+-3 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 3 mA max. The figure's peak agrees with VDD^2/(2 pi^2 RL) of one amplifier, so it is taken per amplifier.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

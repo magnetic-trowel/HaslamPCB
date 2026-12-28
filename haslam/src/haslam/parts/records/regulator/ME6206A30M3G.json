@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ME6206A30M3G",
+ "manufacturer": "Microne",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "ME6206A30M3G: 300 mA CMOS low-dropout regulator, 3 V fixed output, up to 6 V input, 8 uA quiescent current, SOT-23-3.",
+ "family": "ME6206",
+ "variants": [
+  {
+   "mpn": "ME6206A18M3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6206A30M3G",
+   "note": "this record"
+  },
+  {
+   "mpn": "ME6206A33M3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6206A18XG",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6206A30XG",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6206A33XG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3425225f1def45e4a3e1d39d464c7c5f.pdf?productCode=C35259",
+   "revision": "Ver 12",
+   "retrieved": "2026-12-25",
+   "sha256": "551ef4ea12a60c092b9d8415f18cedfd91ecb75c3c8bce9ba8c1663b6656c763",
+   "note": "copy of the maker's sheet kept by LCSC under C35259"
+  }
+ ],
+ "params": {
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "max": 6.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "typ": 0.3,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "10 mA, VIN = VOUT + 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "load_regulation_mV_A": {
+   "typ": 141.4,
+   "cond": "1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /14/ mV; times 1/0.099"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.9,
+   "cond": "VIN from VOUT + 1 V to 6 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/ %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 8.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.03,
+   "cond": "VIN = VOUT + 1.5 V, output at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 380.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 50.0,
+   "cond": "10 mA, VIN = VOUT + 1 V, 1 Vpp",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.08,
+     180.0
+    ],
+    [
+     0.2,
+     380.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.028,
+     52.5
+    ],
+    [
+     0.04,
+     75.0
+    ],
+    [
+     0.08,
+     161.0
+    ],
+    [
+     0.12,
+     228.0
+    ],
+    [
+     0.2,
+     385.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 (3) Dropout voltage vs. output current, ME6206A30",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 8 mV"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.08: table 180, figure 161; 0.2: table 380, figure 385. The figure curve is used between them.",
+  "The sheet gives the code without the final G; distributors list it with the letter."
+ ],
+ "package": {
+  "name": "SOT-23-3",
+  "pins": {
+   "1": "VSS",
+   "2": "VOUT",
+   "3": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 8",
+  "body_mm": [
+   2.9,
+   1.5,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no minimum; it is characterised with 1 uF"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet gives an operating range of -25 to 85 C and no junction limit (p. 2)"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives a power rating of 300 mW only (p. 2)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives one value, with no load named"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet has no figure of the rejection"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

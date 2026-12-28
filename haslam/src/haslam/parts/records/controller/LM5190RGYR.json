@@ -1,0 +1,396 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5190RGYR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5190RGYR: 5-80 V input synchronous step-down controller for external N-channel transistors with constant current and constant voltage loops, output 0.8 to 79 V, 100 kHz to 2.2 MHz by a resistor, 7.5 V gate drive, 0.8 V reference or fixed 5 and 12 V, 15 uA sleep current, VQFN-19 (RGY0019C).",
+ "family": "LM5190",
+ "variants": [
+  {
+   "mpn": "LM5190RGYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5190.pdf",
+   "revision": "SNVSCG7 - NOVEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "1895771fca61fb3c9eec7f79ecab6f36d4f0e07c6595584a696b9443c1d1cb46"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 5.0,
+   "max": 80.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 85.0,
+   "cond": "VIN to AGND",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 79.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 40.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 21.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 21.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.3,
+   "max": 4.5,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "standby_uA": {
+   "typ": 100.0,
+   "cond": "not switching, EN 0.5 to 1 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "sleep, VIN 24 V, VOUT and BIAS at 5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.65,
+   "typ": 4.8,
+   "max": 4.95,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_rising_V": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2000.0,
+   "typ": 2200.0,
+   "max": 2400.0,
+   "cond": "RT 10 kohm to AGND, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_242k_kHz": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "RT 242 kohm to AGND, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 26.0,
+   "max": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 54.0,
+   "typ": 60.0,
+   "max": 68.0,
+   "cond": "ISNS+ to VOUT, peak",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 2.75,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 2200,
+   "cond": "by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 1 front page, p. 15 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = (1e6/f_SW - 59)/41 (kohm, kHz), to AGND (fixed) or VCC (spread spectrum)",
+   "src": "ds",
+   "loc": "p. 16 eq. 1",
+   "set_by": "resistor",
+   "check": "400 kHz: 59.5 kohm (example of the sheet)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FBT/R_FBB), R_FBT from the output to FB, R_FBB to ground; or FB to AGND for 5 V, to VCC for 12 V",
+   "src": "ds",
+   "loc": "p. 17 eq. 4",
+   "check": "V_OUT 12 V with R_FBB 7.15 kohm: R_FBT = 100.1 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_S = 60 mV/(I_OUT(CL) + dI_L/2), between ISNS+ and VOUT; the constant-current loop limits lower by the resistor at IMON/ILIM",
+   "src": "ds",
+   "loc": "p. 18 eq. 8",
+   "check": "5 mohm: 12 A peak (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-19 (RGY0019C)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "ISET",
+   "2": "RT",
+   "3": "COMP",
+   "4": "FB",
+   "5": "AGND",
+   "6": "IMON/ILIM",
+   "7": "VCC",
+   "8": "PGND",
+   "9": "LO",
+   "10": "VIN",
+   "11": "HO",
+   "12": "SW",
+   "13": "CBOOT",
+   "14": "BIAS",
+   "15": "PGOOD",
+   "16": "FPWM/SYNC",
+   "17": "EN",
+   "18": "ISNS+",
+   "19": "VOUT",
+   "20": "AGND and PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.75,
+    -2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "2",
+    -1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.65,
+    0.75,
+    0.6,
+    0.27
+   ],
+   [
+    "8",
+    -1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -0.75,
+    2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    0.75,
+    -2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0,
+    0,
+    1.7,
+    2.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 46 RGY0019C land pattern"
+ }
+}

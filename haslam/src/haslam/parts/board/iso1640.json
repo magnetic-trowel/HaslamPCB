@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1640",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ISO1640",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1640.pdf",
+   "revision": "SLLSFC2D, December 2020, revised September 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "cba68d7fd459a3dfd59ffdbb70cbcd47f95aeb134498b9104c1929686c1a936c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC1; VCC2 from 2.25 V",
+   "src": "ds",
+   "loc": "p. 8, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0101,
+   "cond": "3 to 3.6 V, all lines low: ICC1 5.2 mA + ICC2 4.9 mA (p. 16)",
+   "src": "ds",
+   "loc": "p. 15, 6.10 Supply Current Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0138,
+   "cond": "same state, maximum: ICC1 7.1 mA + ICC2 6.7 mA (p. 16)",
+   "src": "ds",
+   "loc": "p. 15, 6.10 Supply Current Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Each side has its own rail. With all lines high: 3 and 2.8 mA typ.",
+   "used": "the sum of both sides, all lines low"
+  }
+ ]
+}

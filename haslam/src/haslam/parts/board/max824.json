@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX824",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)MAX824",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/29b76a0e303dc45829c96cb8622d6f16.pdf",
+   "revision": "19-0487; Rev 5; 12/05",
+   "retrieved": "2026-12-25",
+   "sha256": "35f984a1ae054aecf9bdb9f7045749aeefae9bc73d1742f270dac11d7f544d38"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1,
+   "max": 5.5,
+   "cond": "VCC, 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "MAX824L/M, SOT23, WDI and MR open",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 2.4e-05,
+   "cond": "MAX824L/M, SOT23, WDI and MR open, maximum",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "T, S, R, Z and Y versions: 5 uA typ, 12 max.",
+   "used": "the L and M row"
+  }
+ ]
+}

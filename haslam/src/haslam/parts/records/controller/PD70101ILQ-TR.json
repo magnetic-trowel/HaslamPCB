@@ -1,0 +1,314 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PD70101ILQ-TR",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PD70101ILQ-TR: PoE powered-device interface (IEEE 802.3af) with a peak-current-mode controller and two gate drivers for an active clamp or a synchronous rectifier, 100 to 500 kHz by a resistor, 50 % duty cycle, low-power mode, QFN-32.",
+ "family": "PD70101 and PD70201",
+ "variants": [
+  {
+   "mpn": "PD70101ILQ-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "PD70201ILQ-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "PD70101ILQ",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9687138376367bb1f17fb08f5df577de.pdf?productCode=C5237658",
+   "revision": "DS00003738B",
+   "retrieved": "2026-12-25",
+   "sha256": "25d7605430c73dadf4a4d86f196d531486415c8ac51caac1a42cf35d39e391c1",
+   "note": "copy of the maker's sheet kept by LCSC under C5237658"
+  }
+ ],
+ "package": {
+  "name": "QFN-32",
+  "body_mm": [
+   5,
+   5,
+   0.9
+  ],
+  "pins": {
+   "1": "RDET",
+   "2": "PGOOD",
+   "3": "RREF",
+   "4": "RCLASS",
+   "5": "VPN_IN",
+   "6": "NC",
+   "7": "NC",
+   "8": "VPN_OUT",
+   "9": "NC",
+   "10": "ENABLE",
+   "11": "VINS",
+   "12": "HYST",
+   "13": "SYNC",
+   "14": "RFREQ",
+   "15": "SS",
+   "16": "RCLP",
+   "17": "VSN",
+   "18": "VSP",
+   "19": "COMP",
+   "20": "DAO",
+   "21": "FB",
+   "22": "GND",
+   "23": "VL",
+   "24": "SG",
+   "25": "PGND",
+   "26": "CSN",
+   "27": "CSP",
+   "28": "PG",
+   "29": "VH",
+   "30": "VCC",
+   "31": "VAUX",
+   "32": "VPP",
+   "33": "VPN_IN (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pins from p. 15 to 17, body p. 19"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.0,
+   "typ": 55.0,
+   "max": 57.0,
+   "cond": "VPP",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 285.0,
+   "typ": 315.0,
+   "max": 345.0,
+   "cond": "33.2 kohm at RFREQ",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.171,
+   "typ": 1.2,
+   "max": 1.229,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "max": 120.0,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 23.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 74.0,
+   "cond": "VPP",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "poe_uvlo_V": {
+   "min": 36.0,
+   "max": 42.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "poe_uvlo_falling_V": {
+   "min": 30.5,
+   "max": 34.5,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "inrush_limit_A": {
+   "min": 0.13,
+   "typ": 0.24,
+   "max": 0.33,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "pass_current_limit_A": {
+   "min": 1.5,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "max": 600.0,
+   "cond": "VPN_IN to VPN_OUT",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "vcc_max_V": {
+   "max": 20.0,
+   "cond": "highest operating voltage",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "supply_mA": {
+   "max": 3.0,
+   "cond": "500 kHz, no load",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.85,
+   "typ": 9.15,
+   "max": 9.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 7.3,
+   "max": 7.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 32.0,
+   "typ": 36.0,
+   "max": 40.0,
+   "cond": "33.2 kohm at RFREQ",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 500.0,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "sync_range_kHz": {
+   "min": 200.0,
+   "max": 1000.0,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 50.0,
+   "max": 100.0,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "amplified_sense_threshold_V": {
+   "min": 1.1,
+   "typ": 1.2,
+   "max": 1.3,
+   "cond": "behind the current sense amplifier",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "typ": 110.0,
+   "cond": "1 nF at PG and SG",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 44.5,
+   "max": 50.0,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 157.0,
+   "cond": "VPP 48 V, 250 kHz, limits from TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1/(90 pF*R_FREQ + 150 ns), R_FREQ from RFREQ to GND",
+   "src": "ds",
+   "loc": "p. 14 note 3",
+   "method": "text",
+   "check": "computed: 33.2 kohm: 319 kHz, the table has 315 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 12 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 31.6 kohm, 10 kohm: 5 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.24 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.48 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the amplifier brings the shunt voltage up by 5 to a threshold of 1.2 V."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the current while switching is given (supply_mA)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum of the ratings is given (tj_abs_max_C); the sheet specifies an ambient of -40 to 85 C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The layout on p. 20 gives pads of 0.80 x 0.40 mm and a 3.50 mm centre pad, and no distance between the rows."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM76",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM76C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm76.pdf",
+   "revision": "SNIS109E, January 2000, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "c2e36b2465a156763a354d719c654d7273cdf7a72af1f5737a48206e7b97f86d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00025,
+   "max": 0.0005,
+   "cond": "quiescent current, I2C active: typ 0.25 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "quiescent current, I2C active: max 0.5 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring without pause, 0.25 mA typ with and without bus traffic, 0.5 mA max; shut down 5 uA.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

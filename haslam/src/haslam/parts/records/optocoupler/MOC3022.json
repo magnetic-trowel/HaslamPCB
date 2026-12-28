@@ -1,0 +1,231 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MOC3022",
+ "manufacturer": "Lite-On Technology",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "MOC3022: optocoupler with random-phase triac output, 400 V, 5 kV, on at 10 mA, DIP-6 (MOC302X).",
+ "family": "Lite-On MOC302X, random-phase triac driver optocoupler",
+ "variants": [
+  {
+   "mpn": "MOC3020",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3020S-TA1",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3021",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3021S-TA1",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3022",
+   "note": "this record"
+  },
+  {
+   "mpn": "MOC3022S-TA1",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3023",
+   "note": "own record"
+  },
+  {
+   "mpn": "MOC3023S-TA1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d58e23e87c45429786c5302d2fad3913.pdf?productCode=C115465",
+   "revision": "BNS-OD-FC002/A4",
+   "retrieved": "2026-12-25",
+   "sha256": "64c7102cf4ed1f45874b3ebf9ab2089f213498f35a2681a2c568a2e7a30c1452"
+  }
+ ],
+ "package": {
+  "name": "DIP-6 (MOC302X)",
+  "body_mm": [
+   7.3,
+   6.5,
+   4.0
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "NC",
+   "4": "MAIN2",
+   "5": "SUBSTRATE",
+   "6": "MAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 3 package outline; height of the body only, no seated height is printed"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.15,
+   "max": 1.5,
+   "cond": "IF 20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "both chips, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "off_state_max_V": {
+   "max": 400.0,
+   "cond": "peak, either direction, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_state_V": {
+   "typ": 1.7,
+   "max": 3.0,
+   "cond": "100 mA peak, either direction",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "holding_uA": {
+   "typ": 200.0,
+   "cond": "either direction",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dvdt_off_state_V_us": {
+   "min": 1000.0,
+   "cond": "static; 240 Vrms",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "max": 10.0,
+   "cond": "main terminal voltage 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     1.08,
+     1.077
+    ],
+    [
+     1.64,
+     1.097
+    ],
+    [
+     2.86,
+     1.117
+    ],
+    [
+     4.34,
+     1.137
+    ],
+    [
+     7.58,
+     1.177
+    ],
+    [
+     13.2,
+     1.23
+    ],
+    [
+     20.1,
+     1.279
+    ],
+    [
+     40.3,
+     1.383
+    ],
+    [
+     61.2,
+     1.474
+    ],
+    [
+     80.9,
+     1.555
+    ],
+    [
+     93.0,
+     1.605
+    ]
+   ],
+   "cond": "20 C; above the 1.15 V that the table gives as typical at 20 mA",
+   "loc": "p. 7 Figure 4",
+   "method": "digitized",
+   "uncertainty": "traced on the page drawn at 400 dpi, axes set by the printed grid; reading error about 1 to 2 % of the axis",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,334 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR2128SPBF",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "IR2128SPBF: 250 mA source / 500 mA sink single floating gate driver with current sense and fault output, 600 V, lockout for 12 V drive, inverted input, for an external bootstrap diode, SOIC-8 (MS-012AA).",
+ "family": "Infineon IR2127, 600 V high-side or low-side driver with current sense",
+ "variants": [
+  {
+   "mpn": "IR2127SPBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "IR2128SPBF",
+   "note": "this record"
+  },
+  {
+   "mpn": "IR21271SPBF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ir2127-datasheet-en.pdf",
+   "revision": "Data Sheet No. PD60143-O",
+   "retrieved": "2026-12-25",
+   "sha256": "7a1a03dbfe906ade66798ce018bb155212f2e5eb3f981f7b51b10b20c37809bd"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (MS-012AA)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.34,
+    -1.905,
+    1.78,
+    0.72
+   ],
+   [
+    "2",
+    -2.34,
+    -0.635,
+    1.78,
+    0.72
+   ],
+   [
+    "3",
+    -2.34,
+    0.635,
+    1.78,
+    0.72
+   ],
+   [
+    "4",
+    -2.34,
+    1.905,
+    1.78,
+    0.72
+   ],
+   [
+    "5",
+    2.34,
+    1.905,
+    1.78,
+    0.72
+   ],
+   [
+    "6",
+    2.34,
+    0.635,
+    1.78,
+    0.72
+   ],
+   [
+    "7",
+    2.34,
+    -0.635,
+    1.78,
+    0.72
+   ],
+   [
+    "8",
+    2.34,
+    -1.905,
+    1.78,
+    0.72
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "IN*",
+   "3": "FAULT*",
+   "4": "COM",
+   "5": "VS",
+   "6": "CS",
+   "7": "HO",
+   "8": "VB"
+  },
+  "src": "ds",
+  "loc": "p. 15 case outline and footprint, 0.72 x 1.78 mm lands over 6.46 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "one output",
+   "src": "ds",
+   "loc": "p. 5 lead definitions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 20.0,
+   "cond": "VCC, logic and input, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.2,
+   "typ": 0.25,
+   "cond": "peak, output at 0 V, pulse of 10 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.42,
+   "typ": 0.5,
+   "cond": "peak, output at 15 V, pulse of 10 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 200.0,
+   "max": 250.0,
+   "cond": "1 nF, source at 0 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "1 nF, source at 600 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 80.0,
+   "max": 130.0,
+   "cond": "1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 40.0,
+   "max": 65.0,
+   "cond": "1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC and boot to source of the tables",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 120.0,
+   "cond": "VCC, input at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "SO-8, board mounted, still air",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "hs_max_V": {
+   "min": -5.0,
+   "max": 600.0,
+   "cond": "source pin VS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on the source pin",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "boot to source, input at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 50.0,
+   "cond": "boot and source at 600 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cs_blanking_ns": {
+   "min": 500.0,
+   "typ": 700.0,
+   "max": 900.0,
+   "cond": "start-up blanking of the current sense input",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cs_delay_ns": {
+   "typ": 240.0,
+   "max": 360.0,
+   "cond": "current sense to the output falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fault_low_ohm": {
+   "typ": 125.0,
+   "cond": "FAULT output, on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "boot_supply_V": {
+   "min": 12.0,
+   "max": 20.0,
+   "cond": "boot to source, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 8.8,
+   "typ": 10.3,
+   "max": 11.8,
+   "cond": "boot to source",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 9.0,
+   "max": 10.6,
+   "cond": "boot to source",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cs_threshold_V": {
+   "min": 0.18,
+   "typ": 0.25,
+   "max": 0.32,
+   "cond": "current sense input rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The output is supplied from the boot pin alone; with the source pin on ground the part is a low-side driver."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C among the ratings and an operating range for the ambient only."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "VCC feeds the input side only and has no lockout in the tables; the lockout stands on the boot supply."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "VCC feeds the input side only and has no lockout in the tables; the lockout stands on the boot supply."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "A single output: no dead time in the driver."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

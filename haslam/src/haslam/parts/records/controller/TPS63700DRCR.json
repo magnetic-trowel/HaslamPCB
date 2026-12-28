@@ -1,0 +1,356 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63700DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63700DRCR: 2.7-5.5 V input, -2 to -15 V output non-synchronous inverting buck-boost converter with an integrated 1 A high-side switch, 1.38 MHz fixed-frequency PWM, external compensation, 1.213 V reference output, VSON-10 (DRC0010J).",
+ "family": "TPS63700",
+ "variants": [
+  {
+   "mpn": "TPS63700DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63700.pdf",
+   "revision": "SLVS530D - SEPTEMBER 2005 - REVISED OCTOBER 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "95abd608f0e70d11d1acaa2c812228bedc1a0d313f37ec3e7038b10ab0c767df"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "pins VIN and IN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": -15.0,
+   "max": -2.0,
+   "cond": "adjustable output, below ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_abs_max_V": {
+   "min": -18.0,
+   "cond": "lowest voltage at OUT; at most 24 V between VIN and OUT",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.36,
+   "cond": "feature list; depends on the input to output voltage ratio",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 62.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 330.0,
+   "max": 400.0,
+   "cond": "into VIN, VIN 3.6 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_in_pin_uA": {
+   "typ": 640.0,
+   "max": 750.0,
+   "cond": "into IN, VOUT -5 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 1.5,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_V": {
+   "min": 2.1,
+   "typ": 2.35,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.86,
+   "typ": 1.0,
+   "max": 1.14,
+   "cond": "VIN 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (switch)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 440.0,
+   "max": 600.0,
+   "cond": "the inverter switch, IN to SW, VIN 3.6 V; 370 typ, 500 max at 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 87.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_min_pct": {
+   "typ": 12.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1250.0,
+   "typ": 1380.0,
+   "max": 1500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_accuracy_pct": {
+   "typ": 3.0,
+   "cond": "either way, PWM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.213,
+   "max": 1.225,
+   "cond": "VREF pin, 10 uA; FB itself regulates to 0 V, -24 to 24 mV",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ovp_V": {
+   "typ": -19.0,
+   "cond": "at the output",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "5 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed, 1.38 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1380 kHz: period 725 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = -1.213 V*R3/R2 (R3 from V_OUT to FB, R2 from FB to VREF; FB sits at 0 V)",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "check": "R2 150 kohm, R3 619 kohm: -5.01 V (computed); the sheet gives them for -5 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "given as a 12.5 % minimum duty cycle, not as a time"
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "no row for the SW pin in the ratings; OUT may go to -18 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no PSpice model"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "GND",
+   "3": "VIN",
+   "4": "EN",
+   "5": "IN",
+   "6": "SW",
+   "7": "PS_GND",
+   "8": "OUT",
+   "9": "FB",
+   "10": "VREF",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DRC0010J land pattern"
+ }
+}

@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD6E004RSER",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD6E004RSER: six-line 1.6 pF ESD protector with supply clamp; stand-off 5.5 V, clamping voltage not given, 1.6 pF.",
+ "family": "TI TPD6E004, six-line ESD protection array with supply clamp",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd6e004.pdf",
+   "revision": "SLLS799C, February 2008, revised July 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "8d6c886eb6d6bda0a260669ca6b3c3f334ef65e5962ce68904f10be97c251272"
+  }
+ ],
+ "package": {
+  "name": "UQFN-8 (RSE0008A)",
+  "body_mm": [
+   1.5,
+   1.5,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.675,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    2,
+    -0.675,
+    0.0,
+    0.55,
+    0.2
+   ],
+   [
+    3,
+    -0.675,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    5,
+    0.675,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    6,
+    0.675,
+    0.0,
+    0.55,
+    0.2
+   ],
+   [
+    7,
+    0.675,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    4,
+    0,
+    0.65,
+    0.3,
+    0.6
+   ],
+   [
+    8,
+    0,
+    -0.65,
+    0.3,
+    0.6
+   ]
+  ],
+  "loc": "example board layout RSE0008A: side pads 0.55 mm long, 0.25 mm wide at the corners and 0.2 mm between, pitch 0.5, rows 1.35 mm apart; end pads 0.3 x 0.6 mm, centres 1.3 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "I/O 3",
+   "4": "GND",
+   "5": "I/O 4",
+   "6": "I/O 5",
+   "7": "I/O 6",
+   "8": "VCC"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "4",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "8"
+   ],
+   [
+    "steering",
+    "4",
+    "2"
+   ],
+   [
+    "steering",
+    "2",
+    "8"
+   ],
+   [
+    "steering",
+    "4",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "8"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "5",
+    "8"
+   ],
+   [
+    "steering",
+    "4",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "8"
+   ],
+   [
+    "steering",
+    "4",
+    "7"
+   ],
+   [
+    "steering",
+    "7",
+    "8"
+   ],
+   [
+    "avalanche",
+    "8",
+    "4"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "3",
+   "5",
+   "6",
+   "7"
+  ],
+  "reference": "4",
+  "supply": "8"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "highest supply voltage; a line must stay between GND and VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "max": 8.0,
+   "cond": "10 uA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.001,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 1.6,
+   "max": 2.0,
+   "cond": "VCC 5 V, line at VCC/2, 10 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "half of VCC 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 138.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     1.65
+    ],
+    [
+     2.0,
+     1.57
+    ],
+    [
+     3.0,
+     1.56
+    ],
+    [
+     4.0,
+     1.6
+    ],
+    [
+     5.0,
+     1.7
+    ]
+   ],
+   "cond": "I/O to GND, VCC 5 V, typical, Figure 6-4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.03 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "vclamp_V",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "The sheet gives no clamping voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

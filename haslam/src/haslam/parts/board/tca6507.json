@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA6507",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "TCA6507(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca6507.pdf",
+   "revision": "SCPS164D, May 2007, revised February 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "e1ebdf7b06f3b50eeca9ddfdd2c1ff9df649c95bf08ae621655e60a54452df3a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.04e-05,
+   "max": 2e-05,
+   "cond": "ICC, port running, bus idle, 1.96 to 3.6 V: typ 10.4 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3e-06,
+   "max": 1.5e-05,
+   "cond": "ICC, port idle, 1.96 to 3.6 V: typ 3 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "ICC, port running, 400 kHz, 1.96 to 3.6 V: max 40 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.3 V with the ports running and the bus idle 10.4 uA typ, 20 uA max, with the bus at 400 kHz 11.4 uA typ, 40 uA max; ports idle 3 uA typ. The LED current does not come from the supply of the chip.",
+   "used": "ports running, bus idle as nominal, ports idle as the low end, bus traffic as the high end."
+  }
+ ]
+}

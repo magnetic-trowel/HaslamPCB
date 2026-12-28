@@ -1,0 +1,351 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3447MTX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3447MTX/NOPB: offline LED-driver flyback controller with power factor correction for an external MOSFET, primary-side input power regulation, triac dimming decoder with hold current, valley detection, thermal foldback, TSSOP-14 (PW0014A).",
+ "family": "LM3447",
+ "variants": [
+  {
+   "mpn": "LM3447MTX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3447MT/NOPB",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3447.pdf",
+   "revision": "SNOSC65 A",
+   "retrieved": "2026-12-25",
+   "sha256": "21f04df96309f53e61e22eecbe90c7a7d71afc12cea9d0e5fb2dc0cd8919c01b"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-14 (PW0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "VAC",
+   "2": "TSNS",
+   "3": "FLT1",
+   "4": "FLT2",
+   "5": "FF",
+   "6": "INV",
+   "7": "COMP",
+   "8": "GND",
+   "9": "ISNS",
+   "10": "GATE",
+   "11": "VCC",
+   "12": "AUX",
+   "13": "HOLD",
+   "14": "BIAS"
+  },
+  "src": "ds",
+  "loc": "p. 31 PW0014A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 7.5,
+   "typ": 14.0,
+   "max": 17.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 66.2,
+   "typ": 69,
+   "max": 71.9,
+   "cond": "one over the oscillator period of 14.5 us",
+   "src": "ds",
+   "loc": "p. 4 oscillator period",
+   "method": "computed"
+  },
+  "reference_V": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "INV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1600.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "typ": 25.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 155.0,
+   "cond": "TSSOP-14",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 165.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 9.5,
+   "typ": 10.5,
+   "max": 11.5,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.8,
+   "typ": 7.5,
+   "max": 8.3,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 3.0,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 17.7,
+   "typ": 18.89,
+   "max": 20.1,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 180.0,
+   "cond": "VCC 6.7 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.3,
+   "cond": "1 nF at GATE",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dimmer_angle_uA": {
+   "typ": 66.0,
+   "cond": "VAC input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 239.0,
+   "typ": 275.0,
+   "max": 305.0,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 170.0,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 100.0,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 76.5,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "oscillator_period_us": {
+   "min": 13.9,
+   "typ": 14.5,
+   "max": 15.1,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VCC 14 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1/14.5 us = 69 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "13.9 to 15.1 us.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R_FF/R_AC = (pi/4)*G_FF*V_REF/sqrt(L_M*P_IN*f_S), G_FF = 10, V_REF = 1 V: the input power is regulated, the LED current is the output power over the LED voltage",
+   "src": "ds",
+   "loc": "p. 14 eq. 8",
+   "method": "text",
+   "check": "The sheet has a design procedure on pp. 22 to 24."
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.275 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.55 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.275 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

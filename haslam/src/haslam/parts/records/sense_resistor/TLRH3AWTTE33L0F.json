@@ -1,0 +1,122 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLRH3AWTTE33L0F",
+ "manufacturer": "KOA Speer",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "TLRH3AWTTE33L0F: current-sense resistor, metal plate chip, 33 mohm, 2512.",
+ "family": "KOA TLRH, metal plate sense resistors",
+ "variants": [
+  {
+   "mpn": "TLRH2ATTD27L0F",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLRH3AWTTE33L0F",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLRH3APTTE10L0F",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.koaspeer.com/pdfs/TLRH.pdf",
+   "revision": "11/14/25",
+   "retrieved": "2026-12-25",
+   "sha256": "c24eb3e76bc48e18171c1f8badc3b0f5699d518a495b03accbb506abba4520ba"
+  }
+ ],
+ "package": {
+  "name": "2512",
+  "body_mm": [
+   6.3,
+   3.2,
+   0.7
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions, body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 33,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 ordering information",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "25 to 100 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 105.0,
+   "cond": "terminal, full power up to here",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -65.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives no inductance."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

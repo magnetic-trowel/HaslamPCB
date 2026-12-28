@@ -1,0 +1,455 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ILHB1812ER121V",
+ "manufacturer": "Vishay",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Vishay ILHB high-current multilayer ferrite bead, 120 ohm at 100 MHz, 6 A, 20 mohm maximum, 1812 (4532 metric)",
+ "family": "Vishay ILHB high-current multilayer ferrite bead",
+ "variants": [
+  "ILHB1812ER121V: ER is the package code (p. 1), V stands for ±25 %"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a64d032264cb01d0a8b6ddd9cb210e8d.pdf?productCode=C845118",
+   "retrieved": "2026-12-25",
+   "sha256": "69f07e64782c4d6a09ac14c168a835b432febba5d30ddb5c9fee92417837ba2a",
+   "revision": "Vishay Dale ILHB data sheet, document 34102, revision 06-Dec-16 (5 pages)"
+  }
+ ],
+ "package": {
+  "name": "1812 (4532 metric)",
+  "body_mm": [
+   4.5,
+   3.2,
+   1.75
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 Dimensions, size 1812; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 90.0,
+   "typ": 120.0,
+   "max": 150.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-1812, 120 ohm"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-1812, 120 ohm"
+  },
+  "rated_current_A": {
+   "max": 6.0,
+   "cond": "DC; the sheet does not say what the rating is based on",
+   "src": "sheet",
+   "loc": "p. 1 Standard Electrical Specifications, ILHB-1812, 120 ohm"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 Environmental Specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 Environmental Specifications"
+  },
+  "srf_MHz": {
+   "typ": 602.0,
+   "cond": "frequency of the largest |Z|, 178 ohm",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1812 120 ohm, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 4.25,
+   "typ": 4.5,
+   "max": 4.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 1812"
+  },
+  "body_width_mm": {
+   "min": 2.95,
+   "typ": 3.2,
+   "max": 3.45,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 1812"
+  },
+  "body_thickness_mm": {
+   "min": 1.25,
+   "typ": 1.5,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions, size 1812"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     2.898,
+     8.0
+    ],
+    [
+     5.792,
+     16.4
+    ],
+    [
+     11.46,
+     31.3
+    ],
+    [
+     17.22,
+     43.6
+    ],
+    [
+     24.09,
+     55.6
+    ],
+    [
+     40.89,
+     78.3
+    ],
+    [
+     57.46,
+     95.0
+    ],
+    [
+     71.4,
+     106.0
+    ],
+    [
+     89.18,
+     117.0
+    ],
+    [
+     106.4,
+     125.0
+    ],
+    [
+     136.5,
+     136.0
+    ],
+    [
+     151.7,
+     140.0
+    ],
+    [
+     183.6,
+     148.0
+    ],
+    [
+     213.1,
+     154.0
+    ],
+    [
+     295.6,
+     166.0
+    ],
+    [
+     388.1,
+     173.0
+    ],
+    [
+     598.7,
+     178.0
+    ],
+    [
+     712.9,
+     175.0
+    ],
+    [
+     789.6,
+     175.0
+    ],
+    [
+     828.0,
+     172.0
+    ],
+    [
+     925.5,
+     170.0
+    ],
+    [
+     971.7,
+     167.0
+    ],
+    [
+     1051.0,
+     166.0
+    ],
+    [
+     1111.0,
+     161.0
+    ],
+    [
+     1190.0,
+     160.0
+    ],
+    [
+     1245.0,
+     155.0
+    ],
+    [
+     1296.0,
+     156.0
+    ],
+    [
+     1386.0,
+     149.0
+    ],
+    [
+     1684.0,
+     138.0
+    ],
+    [
+     1802.0,
+     132.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1812 120 ohm, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     11.55,
+     8.06
+    ],
+    [
+     18.8,
+     18.9
+    ],
+    [
+     29.74,
+     34.3
+    ],
+    [
+     45.28,
+     53.5
+    ],
+    [
+     71.4,
+     79.8
+    ],
+    [
+     89.64,
+     94.1
+    ],
+    [
+     105.1,
+     104.0
+    ],
+    [
+     148.8,
+     125.0
+    ],
+    [
+     199.3,
+     142.0
+    ],
+    [
+     257.6,
+     155.0
+    ],
+    [
+     332.0,
+     166.0
+    ],
+    [
+     431.7,
+     174.0
+    ],
+    [
+     527.2,
+     177.0
+    ],
+    [
+     601.6,
+     177.0
+    ],
+    [
+     789.6,
+     171.0
+    ],
+    [
+     832.2,
+     168.0
+    ],
+    [
+     925.5,
+     164.0
+    ],
+    [
+     984.3,
+     159.0
+    ],
+    [
+     1066.0,
+     156.0
+    ],
+    [
+     1111.0,
+     150.0
+    ],
+    [
+     1190.0,
+     148.0
+    ],
+    [
+     1245.0,
+     141.0
+    ],
+    [
+     1307.0,
+     141.0
+    ],
+    [
+     1400.0,
+     133.0
+    ],
+    [
+     1504.0,
+     127.0
+    ],
+    [
+     1676.0,
+     120.0
+    ],
+    [
+     1743.0,
+     115.0
+    ],
+    [
+     1802.0,
+     113.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1812 120 ohm, curve R",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     3.07,
+     8.52
+    ],
+    [
+     5.85,
+     16.5
+    ],
+    [
+     9.975,
+     27.1
+    ],
+    [
+     14.74,
+     36.4
+    ],
+    [
+     21.82,
+     46.3
+    ],
+    [
+     30.48,
+     54.7
+    ],
+    [
+     40.24,
+     61.2
+    ],
+    [
+     49.46,
+     65.4
+    ],
+    [
+     65.29,
+     69.1
+    ],
+    [
+     77.47,
+     69.9
+    ],
+    [
+     115.5,
+     67.1
+    ],
+    [
+     184.1,
+     57.2
+    ],
+    [
+     235.2,
+     48.1
+    ],
+    [
+     282.9,
+     39.5
+    ],
+    [
+     361.6,
+     25.9
+    ],
+    [
+     390.5,
+     21.2
+    ],
+    [
+     434.8,
+     13.5
+    ],
+    [
+     467.3,
+     8.06
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 3 figure ILHB-1812 120 ohm, curve X",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_vishay_bead.py."
+ ]
+}

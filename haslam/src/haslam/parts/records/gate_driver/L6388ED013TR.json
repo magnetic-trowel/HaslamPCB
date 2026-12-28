@@ -1,0 +1,270 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6388ED013TR",
+ "manufacturer": "STMicroelectronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "L6388ED013TR: 400 mA source / 650 mA sink half-bridge driver with interlock and dead time, 580 V, bootstrap switch on chip, SOIC-8.",
+ "family": "ST L6388E, 600 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "L6388ED013TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/66dcc11a9d83423589a69c3a25301cc1.pdf?productCode=C23921",
+   "revision": "Doc ID 13991 Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "b9d8971d97c9d47fd05b7de92a30cfc44eed9be5d9811f0b42cd1e8dfcd7bf51",
+   "note": "copy of the maker's sheet kept by LCSC under C23921"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "LIN",
+   "2": "HIN",
+   "3": "VCC",
+   "4": "GND",
+   "5": "LVG",
+   "6": "OUT",
+   "7": "HVG",
+   "8": "VBOOT"
+  },
+  "src": "ds",
+  "loc": "p. 15 SO-8 mechanical data, typical length and width, maximum height"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 4 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "max": 17.0,
+   "cond": "recommended operating conditions; the lockout sets the lower end",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.1,
+   "typ": 9.6,
+   "max": 10.1,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.9,
+   "typ": 8.3,
+   "max": 8.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.3,
+   "typ": 0.4,
+   "cond": "short circuit, pulse shorter than 10 us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.5,
+   "typ": 0.65,
+   "cond": "short circuit, pulse shorter than 10 us",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 225.0,
+   "max": 300.0,
+   "cond": "bridge at 0 V, to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 160.0,
+   "max": 220.0,
+   "cond": "bridge at 0 V, to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC of the tables",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "VCC 15 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -45.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "SO-8",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "boot_supply_V": {
+   "max": 17.0,
+   "cond": "boot to bridge, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -3.0,
+   "max": 580.0,
+   "cond": "bridge pin, while boot to bridge stays below 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on the bridge pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 8.5,
+   "typ": 9.5,
+   "max": 10.5,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 7.2,
+   "typ": 8.2,
+   "max": 9.2,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 250.0,
+   "max": 330.0,
+   "cond": "VCC up to 9 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "max": 250.0,
+   "cond": "boot to bridge, high output on",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 10.0,
+   "cond": "boot and bridge at 600 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_switch_ohm": {
+   "typ": 125.0,
+   "cond": "bootstrap switch on chip, VCC 12.5 V or more",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 220.0,
+   "typ": 320.0,
+   "max": 420.0,
+   "cond": "internal, fixed",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "gaps": [
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

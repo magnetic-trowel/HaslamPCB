@@ -1,0 +1,176 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EKZE350ELL221MJC5S",
+ "manufacturer": "Nippon Chemi-Con",
+ "class": "capacitor",
+ "technology": "aluminium electrolytic",
+ "status": "research record",
+ "summary": "Nippon Chemi-Con KZE aluminium electrolytic, radial leads, low impedance, 220 uF +-20 % 35 V, radial can 10 x 12.5 mm, 5 mm pitch, 53 mohm impedance at 100 kHz, 1.03 A ripple at 100kHz, 105 °C, 4000 h",
+ "family": "Nippon Chemi-Con KZE aluminium electrolytic, radial leads, low impedance",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/KZELL-e.PDF",
+   "retrieved": "2026-12-25",
+   "sha256": "46db79a2b486f4eb657869eb03a2e04bc79a3644a71716d68f699d9a668c637f",
+   "revision": "Nippon Chemi-Con KZE series data sheet, CAT. No. E1001A 2026"
+  },
+  {
+   "id": "codes",
+   "kind": "datasheet",
+   "url": "https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/al-pns_all-e.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "ad068877d87139e2dfaf998c415deaa652e26c818352347e163af08f74d58325",
+   "revision": "Chemi-Con part numbering system (product code guide)"
+  }
+ ],
+ "package": {
+  "name": "radial can 10 x 12.5 mm, 5 mm pitch",
+  "body_mm": [
+   10.0,
+   10.0,
+   14.0
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-)"
+  },
+  "src": "sheet",
+  "loc": "p. 1 \"Dimensions\" and p. 2 ratings table, row EKZE350E□□221MJC5S; diameter nominal, +0.5 mm at most; body height: the maximum, length +1.5 mm; the longer lead is the anode"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 176.0,
+   "typ": 220.0,
+   "max": 264.0,
+   "cond": "120 Hz, 20 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 2 ratings table, row EKZE350E□□221MJC5S",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\""
+  },
+  "rated_V": {
+   "max": 35.0,
+   "cond": "rated voltage",
+   "src": "sheet",
+   "loc": "p. 2 ratings table, row EKZE350E□□221MJC5S"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\""
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.12,
+   "cond": "120 Hz, 20 °C, value for 35 V",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\""
+  },
+  "impedance_100kHz_mohm": {
+   "max": 53.0,
+   "cond": "100 kHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 2 ratings table, row EKZE350E□□221MJC5S",
+   "same_as": "EKZE160ELL471MJC5S",
+   "shared_as": "ECR0JXY102MLL501012"
+  },
+  "impedance_100kHz_m10C_mohm": {
+   "max": 160.0,
+   "cond": "100 kHz, -10 °C",
+   "src": "sheet",
+   "loc": "p. 2 ratings table, row EKZE350E□□221MJC5S",
+   "same_as": "EKZE160ELL471MJC5S",
+   "shared_as": "ECR0JXY102MLL501012"
+  },
+  "ripple_current_100kHz_105C_A": {
+   "max": 1.03,
+   "cond": "100 kHz, 105 °C, rms",
+   "src": "sheet",
+   "loc": "p. 2 ratings table, row EKZE350E□□221MJC5S",
+   "same_as": "EKZE160ELL471MJC5S",
+   "shared_as": "ECR0JXY102MLL501012"
+  },
+  "leakage_current_uA": {
+   "max": 77.0,
+   "cond": "I = 0.01 CV or 3 uA, whichever is greater, after 2 minutes, 20 °C",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\"",
+   "method": "computed"
+  },
+  "endurance_s": {
+   "min": 14400000.0,
+   "cond": "4000 h, DC voltage with the rated ripple current at 105 °C, their peak not above the rated voltage",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\""
+  },
+  "ripple_factor_120Hz_fraction": {
+   "typ": 0.5,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 1 \"Rated ripple current multipliers\""
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.85,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 1 \"Rated ripple current multipliers\""
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.94,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 1 \"Rated ripple current multipliers\""
+  },
+  "ripple_factor_100kHz_fraction": {
+   "typ": 1.0,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 1 \"Rated ripple current multipliers\""
+  },
+  "impedance_ratio_m25C_ratio": {
+   "max": 2.0,
+   "cond": "Z(-25 °C)/Z(+20 °C) at 120 Hz",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\""
+  },
+  "impedance_ratio_m40C_ratio": {
+   "max": 3.0,
+   "cond": "Z(-40 °C)/Z(+20 °C) at 120 Hz",
+   "src": "sheet",
+   "loc": "p. 1 \"Specifications\""
+  },
+  "lead_pitch_mm": {
+   "typ": 5.0,
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "straight leads",
+   "src": "sheet",
+   "loc": "p. 1 \"Dimensions\""
+  },
+  "body_height_mm": {
+   "typ": 12.5,
+   "max": 14.0,
+   "cond": "length without the leads",
+   "src": "sheet",
+   "loc": "p. 1 \"Dimensions\" and p. 2 ratings table, row EKZE350E□□221MJC5S"
+  }
+ },
+ "notes": [
+  "The table prints the part number without the lead code; LL (long straight leads, bulk) is taken from the maker's part numbering system.",
+  "Generated by partgen_bulkcap.py; the sheet gives no curve of impedance or ESR over frequency for this part."
+ ]
+}

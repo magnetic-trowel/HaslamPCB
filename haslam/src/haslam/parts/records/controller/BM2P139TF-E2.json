@@ -1,0 +1,257 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BM2P139TF-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BM2P139TF-E2: offline buck switcher without isolation, with a 650 V, 9.5 ohm MOSFET, fixed output of 13 V regulated at the VCC pin, 100 kHz, 0.45 A current limit, start-up source, frequency hopping, burst at light load, SOP8.",
+ "family": "BM2P139TF, BM2P135TF, BM2P137TKF, BM2P129TF",
+ "variants": [
+  {
+   "mpn": "BM2P129TF-E2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BM2P139TF-E2",
+   "note": "this record"
+  },
+  {
+   "mpn": "BM2P135TF-E2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BM2P137TKF-E2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/61ed977716a134295f524e524d1f7d23.pdf?productCode=C3192971",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "c4762a0bde8d8b4d50fdcd65ef5c5c25b537ac6579fd8cb399cd3c7c9e8bf216",
+   "note": "copy of the maker's sheet kept by LCSC under C3192971"
+  }
+ ],
+ "package": {
+  "name": "SOP8",
+  "body_mm": [
+   5,
+   4.4,
+   1.71
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "NC",
+   "3": "NC",
+   "4": "DRAIN",
+   "5": "NC",
+   "6": "NC",
+   "7": "GND_IC",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "pins p. 2, body p. 20, height p. 1"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.6,
+   "max": 14.05,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 94.0,
+   "typ": 100.0,
+   "max": 106.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 12.87,
+   "typ": 13.0,
+   "max": 13.13,
+   "cond": "VCC, the output in the buck circuit",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.395,
+   "typ": 0.45,
+   "max": 0.505,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 300.0,
+   "max": 550.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 850.0,
+   "max": 1150.0,
+   "cond": "DRAIN open, in operation",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "burst_uA": {
+   "min": 300.0,
+   "typ": 450.0,
+   "max": 550.0,
+   "cond": "in burst",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 120.0,
+   "typ": 150.0,
+   "max": 180.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_jitter_kHz": {
+   "typ": 6.0,
+   "cond": "width of the hopping",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 66.0,
+   "typ": 75.0,
+   "max": 84.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 11.2,
+   "typ": 16.0,
+   "max": 20.8,
+   "cond": "last of three steps",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dynamic_limit_A": {
+   "min": 1.187,
+   "typ": 1.4,
+   "max": 1.611,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 150.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 650.0,
+   "cond": "DRAIN",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 1.3,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "switch_mohm": {
+   "typ": 9500.0,
+   "max": 12500.0,
+   "cond": "0.25 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.2,
+   "typ": 11.1,
+   "max": 12.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.8,
+   "typ": 9.7,
+   "max": 10.6,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 1.4,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 14.05,
+   "typ": 14.95,
+   "max": 15.85,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 100 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "equations.output_setting",
+   "reason": "Fixed: the divider is inside and VCC is regulated (reference_V)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum of the ratings is given (tj_abs_max_C). The operating range is an ambient of -40 to 105 C."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power of 0.56 W at 25 C ambient on a single-layer board and a derating of 4.563 mW/K."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

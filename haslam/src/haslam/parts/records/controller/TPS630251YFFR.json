@@ -1,0 +1,244 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS630251YFFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS630251YFFR: 2.3-5.5 V input buck-boost converter with one inductor and four integrated switches, 2.9 V fixed output, 4.5 A average input current limit, 2.5 MHz, power save mode by a pin, DSBGA-20 (YFF0020).",
+ "family": "TPS630250 (adjustable), TPS630251 (2.9 V) and TPS630252 (3.3 V)",
+ "variants": [
+  {
+   "mpn": "TPS630250YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS630250RNCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS630251YFFR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS630252YFFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps630250.pdf",
+   "revision": "SLVSBJ9B - MAY 2014 - REVISED MARCH 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "7e1dc9efb5394fefebc885d5b71890b5a4bb746c21fda6c5b45cbdac0771e0d2"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN, L1, EN, VINA, PFM/PWM",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "L1; L2 no more than 4 V, 5.5 V as a transient",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "into VIN, not switching, VIN 3.6 V, VOUT 3.3 V; into VOUT 12 typ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "EN low, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.6,
+   "typ": 1.7,
+   "max": 2.0,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 35.0,
+   "cond": "step-down side, VIN 3 V, VOUT 3.3 V; 25 on the step-up side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "step-down side, VIN 3 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.5,
+   "max": 5.0,
+   "cond": "VIN 3 V, VOUT 3.3 V, TJ 65 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "average input"
+  },
+  "iout_max_A": {
+   "typ": 2.0,
+   "cond": "VIN 2.5 V and above, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "output_V": {
+   "min": 2.871,
+   "typ": 2.9,
+   "max": 2.929,
+   "cond": "PWM mode; PFM mode up to 2.987",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 11.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2500 kHz: period 400 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS630250: V_OUT = 0.8 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground, near 180 kohm; the fixed versions have the divider inside, FB tied to V_OUT",
+   "src": "ds",
+   "loc": "p. 15 eq. 7",
+   "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 562.5 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "printed for the adjustable version only; in a fixed version the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet draws the package outline only, no land pattern"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-20 (YFF0020)",
+  "body_mm": [
+   2.116,
+   1.796,
+   0.625
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VOUT",
+   "A3": "VOUT",
+   "A4": "FB",
+   "B1": "L2",
+   "B2": "L2",
+   "B3": "L2",
+   "B4": "PFM/PWM",
+   "C1": "PGND",
+   "C2": "PGND",
+   "C3": "PGND",
+   "C4": "GND",
+   "D1": "L1",
+   "D2": "L1",
+   "D3": "L1",
+   "D4": "EN",
+   "E1": "VIN",
+   "E2": "VIN",
+   "E3": "VIN",
+   "E4": "VINA"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

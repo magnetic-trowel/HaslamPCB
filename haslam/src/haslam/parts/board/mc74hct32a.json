@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HCT32A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74HCT32A?(?![0-9])",
+ "summary": "MC74HCT32A: quad 2-input OR gate, TTL-level inputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc32a-d.pdf",
+   "revision": "September, 2026 - Rev. 15",
+   "retrieved": "2026-12-25",
+   "sha256": "27ccff4aeeab711125252b94fa98befd41eb18b9db3db5a9990751ccc994b412"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Cin, upper limit",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "CPD, per buffer, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "max": 15.0,
+   "cond": "tPLH, (A or B) to Y, VCC = 5 V +-10 %, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "transition_time_ns": {
+   "max": 15.0,
+   "cond": "tTLH, tTHL, VCC = 5 V +-10 %, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "min": 116.0,
+   "max": 150.0,
+   "cond": "junction to ambient, by package: SOIC-14 NB 116, TSSOP-14 150",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

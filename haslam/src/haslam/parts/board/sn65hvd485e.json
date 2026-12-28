@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD485E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN65HVD485E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd485e.pdf",
+   "revision": "SLLS612F, June 2004, revised February 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "f102898a2225069ebc934719ca93988161fe5f581cfc1d75d93c141e24af40b4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICC, driver and receiver enabled, no load: max 2 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.0446,
+   "cond": "computed: 2 mA max plus the bus current of the driver, VOD typ 2.3 V into 54 ohm (p. 5) = 42.6 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the current without a bus load; the current of a driver on a line terminated at both ends (54 ohm) comes on top while it sends. Only a maximum of 2 mA is printed for the chip itself.",
+   "used": "driver and receiver enabled without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

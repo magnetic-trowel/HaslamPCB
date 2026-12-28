@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MKL26Z32/Z64/Z128 (FM, FT)",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MKL26Z(32|64|128)VF[MT]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/KL26P64M48SF5.pdf",
+   "revision": "Rev 5 08/2014",
+   "retrieved": "2026-12-25",
+   "sha256": "0b9079acb0fc3df6af2f00781fb5770324bebd7776574ec3b1abde5322440b28"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "run mode from Flash, 48 MHz, all peripheral clocks enabled, 3.0 V, 25 C: typ 6.0 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 9, IDD_RUN"
+  },
+  "supply_min_A": {
+   "typ": 0.0027,
+   "cond": "wait mode, 48 MHz system clock, all peripheral clocks disabled, 3.0 V: typ 2.7 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 9, IDD_WAIT"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "run mode from Flash, 48 MHz, all peripheral clocks enabled, 3.0 V, 125 C: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 10, Table 9, IDD_RUN"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripheral clocks disabled typical as the low end, enabled typical as the nominal value, the maximum at the hottest printed temperature with them enabled as the high end, all at the highest clock and 3.0 V."
+  }
+ ]
+}

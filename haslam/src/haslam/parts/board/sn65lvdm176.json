@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDM176",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDM176(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvdm176.pdf",
+   "revision": "SLLS320D, December 1998, revised July 2000",
+   "retrieved": "2026-12-25",
+   "sha256": "1c8e9e126c8c4e273bd9a2b361953d0b5e187b8df437d083d899b29263db42bd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ICC, driver and receiver enabled, driver RL = 50 ohm: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0018,
+   "cond": "ICC, driver disabled, receiver enabled, no load: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC, driver and receiver enabled, driver RL = 50 ohm: max 15 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Driver and receiver on 10 mA typ, 15 mA max, receiver only 1.8 mA.",
+   "used": "driver into 50 ohm with the receiver on; receiver only as the low end."
+  }
+ ]
+}

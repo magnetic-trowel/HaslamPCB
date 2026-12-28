@@ -1,0 +1,223 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TC3776B",
+ "manufacturer": "Shenzhen Fine Made Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TC3776B: flyback switcher with primary-side voltage and current regulation, integrated 850 V bipolar transistor, 355 mA fixed peak current, own supply without an auxiliary winding, 5 W, SOP-7.",
+ "family": "TC3776B",
+ "variants": [
+  {
+   "mpn": "TC3776B",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/42fd244a957606de6f5b1f0d5bd1d640.pdf?productCode=C841223",
+   "revision": "Version 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "fefe859fd9992b0a68b3dbb24716dbc0fbadea172d13171da33be170f71a9346",
+   "note": "copy of the maker's sheet kept by LCSC under C841223"
+  }
+ ],
+ "package": {
+  "name": "SOP-7",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.55
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "FB",
+   "3": "FB",
+   "4": "NC",
+   "5": "C",
+   "6": "C",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 1, body p. 7"
+ },
+ "params": {
+  "reference_V": {
+   "min": 1.14,
+   "typ": 1.2,
+   "max": 1.26,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.325,
+   "typ": 0.355,
+   "max": 0.385,
+   "cond": "VCC 3.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "cond": "standby",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 60.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.2,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_clamp_V": {
+   "typ": 5.1,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "max": 1.0,
+   "cond": "VCC 1 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 0.2,
+   "cond": "VCC 3.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 450.0,
+   "cond": "VCC 3.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "feedback_low_resistor_kohm": {
+   "min": 11.7,
+   "typ": 12.0,
+   "max": 12.3,
+   "cond": "VCC 3.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_max_recommended_kHz": {
+   "max": 60.0,
+   "cond": "recommended highest",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_low_kHz": {
+   "typ": 0.1,
+   "cond": "no load, 100 Hz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "VCC 3.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 3.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 850.0,
+   "cond": "collector to base, 0.1 mA",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.8,
+   "cond": "collector",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: discontinuous conduction with frequency modulation, the clock follows the load between 100 Hz and 60 kHz",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "No setting pin.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(R_FBH + 12 kohm)/12 kohm*N_S/N_P - V_D without auxiliary winding, R_FBH outside, 12 kohm inside",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "computed: 1108 kohm, 1:20 turns, V_D 0.5 V: 5.1 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "VCC is made inside; it runs between the lockout threshold and the clamp (vcc_clamp_V)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an operating range of -40 to 150 C under the limiting values. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

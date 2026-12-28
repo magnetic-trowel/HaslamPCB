@@ -1,0 +1,166 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SFH2440",
+ "manufacturer": "OSRAM",
+ "class": "photodiode",
+ "status": "research record",
+ "summary": "SFH2440: photodiode, ambient light sensor, 7.02 mm2, close to the response of the eye, SMT-DIL, clear, 2 leads.",
+ "family": "OSRAM SFH 2440",
+ "variants": [
+  {
+   "mpn": "SFH2440",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/04ae5f010f1c27215b05cf0a67b948a3.pdf?productCode=C2900227",
+   "revision": "Version 1.3 | 2021-06-08",
+   "retrieved": "2026-12-25",
+   "sha256": "0ce0e813edba98a98b74f6b94d74e7e63d7ba9068a49e9d61b16c99653c12426",
+   "note": "copy of the maker's sheet kept by LCSC under C2900227"
+  }
+ ],
+ "package": {
+  "name": "SMT-DIL, clear, 2 leads",
+  "body_mm": [
+   4.5,
+   4.0,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    3.05,
+    0,
+    1.4,
+    2.0
+   ],
+   [
+    2,
+    -3.05,
+    0,
+    1.4,
+    1.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 8 land pattern 1.4 x 2 (cathode) and 1.4 x 1.2, 4.7 apart, of a drawing without text mm; largest body without the leads"
+ },
+ "params": {
+  "dark_current_nA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "cj_pF": {
+   "typ": 135.0,
+   "cond": "VR = 0 V, 1 MHz, dark",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 620.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "half_angle_deg": {
+   "typ": 60.0,
+   "cond": "from the axis to half the sensitivity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 90.0,
+   "cond": "VR = 5 V, 50 ohm, 550 nm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.15,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "photocurrent_visible_uA": {
+   "min": 7.2,
+   "typ": 9.4,
+   "cond": "VR = 5 V, standard illuminant A, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "photocurrent_visible_at_lx": {
+   "typ": 1000.0,
+   "cond": "of photocurrent_visible_uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 90.0,
+   "cond": "VR = 5 V, 50 ohm, 550 nm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The sheet does not number the terminals: 1 is the cathode here, the wide lead."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figures of the sheet have axes that the figure reader does not know: they were not read."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The figures of the sheet have axes that the figure reader does not know: they were not read."
+  },
+  {
+   "key": "sensitivity_vs_wavelength",
+   "reason": "The figures of the sheet have axes that the figure reader does not know: they were not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

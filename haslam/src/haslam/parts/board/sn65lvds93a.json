@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS93A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS93A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds93a.pdf",
+   "revision": "SLLS992B, August 2009, revised March 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "e0ac10d1b4acebc1f4d850e38bd2f4cd07bcede4437121a35594584e108555a8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0519,
+   "cond": "ICC, VCC + PLLVCC + LVDSVCC, 75 MHz, greyscale pattern: typ 51.9 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.1022,
+   "cond": "ICC, VCC + PLLVCC + LVDSVCC, 135 MHz, worst-case pattern: typ 102.2 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.3 V into 100 ohm, core supplies together: 52 mA at 75 MHz with a grey pattern, 82 mA at 100 MHz and 102 mA at 135 MHz with the worst pattern; the I/O supply adds up to 2 mA; all typical.",
+   "used": "75 MHz as nominal, 135 MHz with the worst pattern as the high end."
+  }
+ ]
+}

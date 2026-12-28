@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9778F-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9778F-E2: 7 to 35 V input, 2 A buck with an external diode, 530 mohm P-channel switch, 50 to 500 kHz by a resistor, voltage-mode control with external compensation, up to 100 % duty cycle, SOP8.",
+ "family": "BD9778 (SOP8, HRP7), BD9001, BD9781",
+ "variants": [
+  {
+   "mpn": "BD9778F-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9778f-e.pdf",
+   "revision": "Rev.C",
+   "retrieved": "2026-12-24",
+   "sha256": "7f3a1781ba7c292ec298eecd78fee305b133b2ad114963346bd62ffc3e9fd6bc",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOP8",
+  "loc": "pins from p. 6; the sheet has no dimensioned drawing",
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "FB",
+   "4": "INV",
+   "5": "EN",
+   "6": "RT",
+   "7": "GND",
+   "8": "PVIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 7.0,
+   "max": 35.0,
+   "cond": "recommended, possible from 5 V",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 500.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VEN 0, Ta 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "max": 4200.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "switch_high_side_mohm": {
+   "typ": 530.0,
+   "max": 900.0,
+   "cond": "50 mA, printed in ohm",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 4.0,
+   "cond": "design assurance",
+   "src": "ds",
+   "loc": "p. 2",
+   "type": "peak"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 30.0,
+   "cond": "Ta -40 to 125 C, VIN 13.2 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "Ta 25 C, 0.96 to 1.04 over temperature",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "ea_sink_uA": {
+   "min": 500.0,
+   "typ": 3000.0,
+   "max": 5000.0,
+   "cond": "printed negative, -5.0 to -0.5",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "ea_source_uA": {
+   "min": 70.0,
+   "typ": 120.0,
+   "max": 170.0,
+   "cond": "Ta -40 to 125 C, VIN 13.2 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "soft_start_ms": {
+   "typ": 5.0,
+   "cond": "design assurance",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_kHz": {
+   "min": 82.0,
+   "typ": 102.0,
+   "max": 122.0,
+   "cond": "RT 390 kohm",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "en_high_V": {
+   "max": 2.6,
+   "cond": "threshold 1.7 typical",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "threshold 1.7 typical",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "SW, absolute maximum above VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f by a resistor from RT to ground: 390 kohm 102 kHz; range 40 to 800 kohm",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "table: 82 to 122 kHz at 390 kohm; other values only from the curve of the frequency.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 40 kohm, R2 10 kohm: 5.0 V"
+  }
+ },
+ "notes": [
+  "The board joins PVIN and VIN; the ordering diagram builds the code from the part, the package and the reel (p. 16)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the allowable dissipation and its derating, and no thermal resistance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

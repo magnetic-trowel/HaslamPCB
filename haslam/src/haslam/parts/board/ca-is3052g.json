@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CA-IS3052G",
+ "manufacturer": "Chipanalog",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "CA-IS3052G",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/832346a72be9b41406a7fac96cd44f37.pdf?productCode=C528764",
+   "revision": "Version 1.10",
+   "retrieved": "2026-12-25",
+   "sha256": "202103ff414ec669825e7455f335ec2e9e0355dd02a2cf63a0443454c473c120"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0463,
+   "cond": "computed: ICC1 2.3 mA + ICC2 44 mA, dominant, 60 ohm, typical",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "cond": "computed: ICC1 1.5 mA + ICC2 3 mA, recessive, typical",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0766,
+   "cond": "computed: ICC1 3.6 mA + ICC2 73 mA, dominant, 60 ohm, maxima",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. Dominant into 60 ohm: logic side 2.3 mA, bus side 44 mA typ.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

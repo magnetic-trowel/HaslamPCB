@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPT3001",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "OPT3001(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opt3001.pdf",
+   "revision": "SBOS681C",
+   "retrieved": "2026-12-24",
+   "sha256": "f2ab3d4822cbd4e6b702b09c4c22144f6d0583931e0cfc168394de9ab942ca11"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3.7e-06,
+   "cond": "IQ, active, VDD = 3.6 V, full-scale lux: typ 3.7 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.8e-06,
+   "cond": "IQ, active, dark: typ 1.8 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 3.7e-06,
+   "cond": "IQ, active, full-scale lux: typ 3.7 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "In the dark 1.8 uA typ, 2.5 uA max; at full-scale light 3.7 uA typ.",
+   "used": "full-scale light as nominal and high end, darkness as the low end."
+  }
+ ]
+}

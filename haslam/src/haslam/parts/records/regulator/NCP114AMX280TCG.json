@@ -1,0 +1,471 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP114AMX280TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP114AMX280TCG: 300 mA CMOS low-dropout regulator with enable, 2.8 V fixed output, 1.7-5.5 V input, 50 uA quiescent current, UDFN-4 (1.0 x 1.0 mm, case 517CU).",
+ "family": "NCP114",
+ "variants": [
+  {
+   "mpn": "NCP114AMX120TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX150TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX180TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX250TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX280TCG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP114AMX330TCG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp114-d.pdf",
+   "revision": "January, 2024 - Rev. 31",
+   "retrieved": "2026-12-23",
+   "sha256": "73af7f97e2e4140f2f5b3deed28c75e719ede390e629ac79b0dfc50f7191a33b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.28,
+   "max": 2.8,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.13,
+   "max": 100.3,
+   "cond": "UDFN4, 1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /12/30 mV; times 1/.299"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.6,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 95.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "range of the electrical characteristics; the power equation of the sheet takes 85 C as the limit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.0,
+   "cond": "UDFN4, 645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.22,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.744,
+   "typ": 2.8,
+   "max": 2.856,
+   "cond": "TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "VIN 3.6 V, VOUT 3.1 V, 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 155.0,
+   "max": 230.0,
+   "cond": "UDFN4, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0009907,
+     81.32
+    ],
+    [
+     0.005226,
+     45.42
+    ],
+    [
+     0.008103,
+     29.49
+    ],
+    [
+     0.01004,
+     22.2
+    ],
+    [
+     0.01205,
+     16.89
+    ],
+    [
+     0.01446,
+     12.74
+    ],
+    [
+     0.01756,
+     9.642
+    ],
+    [
+     0.02313,
+     7.046
+    ],
+    [
+     0.03,
+     5.943
+    ],
+    [
+     0.07528,
+     4.007
+    ],
+    [
+     0.1105,
+     3.122
+    ],
+    [
+     0.19,
+     2.39
+    ],
+    [
+     0.3,
+     1.996
+    ]
+   ],
+   "cond": "VIN 5.5 V, 1 uF ceramic at input and output; no minimum is required",
+   "src": "ds",
+   "loc": "p. 9 Fig. 28 output capacitor ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range",
+   "same_as": "NCP114AMX120TCG"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     7.952e-05,
+     30.08
+    ],
+    [
+     0.0552,
+     35.38
+    ],
+    [
+     0.06263,
+     36.62
+    ],
+    [
+     0.07021,
+     38.34
+    ],
+    [
+     0.07783,
+     40.63
+    ],
+    [
+     0.08539,
+     43.77
+    ],
+    [
+     0.1853,
+     94.98
+    ],
+    [
+     0.3,
+     155.2
+    ]
+   ],
+   "cond": "VOUT 2.8 V, UDFN4, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 12 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     77.0
+    ],
+    [
+     181.3,
+     75.38
+    ],
+    [
+     300.0,
+     74.0
+    ],
+    [
+     1000.0,
+     73.0
+    ],
+    [
+     1442.0,
+     70.67
+    ],
+    [
+     1987.0,
+     68.62
+    ],
+    [
+     3000.0,
+     66.0
+    ],
+    [
+     3720.0,
+     64.04
+    ],
+    [
+     5477.0,
+     60.5
+    ],
+    [
+     7726.0,
+     57.36
+    ],
+    [
+     11520.0,
+     53.45
+    ],
+    [
+     14770.0,
+     50.74
+    ],
+    [
+     18270.0,
+     48.42
+    ],
+    [
+     22590.0,
+     46.1
+    ],
+    [
+     30000.0,
+     43.0
+    ],
+    [
+     38830.0,
+     40.64
+    ],
+    [
+     50260.0,
+     38.29
+    ],
+    [
+     62310.0,
+     36.32
+    ],
+    [
+     80650.0,
+     33.96
+    ],
+    [
+     100000.0,
+     32.0
+    ],
+    [
+     147700.0,
+     29.75
+    ],
+    [
+     200000.0,
+     28.0
+    ],
+    [
+     282800.0,
+     29.0
+    ],
+    [
+     400000.0,
+     30.0
+    ],
+    [
+     496900.0,
+     33.55
+    ],
+    [
+     632500.0,
+     37.5
+    ],
+    [
+     785700.0,
+     41.05
+    ],
+    [
+     1000000.0,
+     45.0
+    ],
+    [
+     1477000.0,
+     42.75
+    ],
+    [
+     2000000.0,
+     41.0
+    ],
+    [
+     2709000.0,
+     38.38
+    ],
+    [
+     3364000.0,
+     36.5
+    ],
+    [
+     4000000.0,
+     35.0
+    ],
+    [
+     6621000.0,
+     33.35
+    ],
+    [
+     10000000.0,
+     32.0
+    ]
+   ],
+   "cond": "2.8 V output, VIN 3.8 V, 150 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 9 Figure 25 power supply rejection ratio",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "notes": [
+  "With active output discharge."
+ ],
+ "package": {
+  "name": "UDFN-4 (1.0 x 1.0 mm, case 517CU)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 18",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

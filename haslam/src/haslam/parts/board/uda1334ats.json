@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UDA1334ATS",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)UDA1334",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/UDA1334ATS.pdf",
+   "revision": "Product specification, 31 July 2000",
+   "retrieved": "2026-12-25",
+   "sha256": "bc163ea086a5c714617f5f7894ed921224d9d7ef154b4e824c0fa21eddd46b68"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 3.6,
+   "cond": "VDDA and VDDD",
+   "src": "ds",
+   "loc": "p. 11, DC CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "computed: audio mode: IDDA 3.5 mA + IDDD 2.5 mA, VDD = 3.0 V",
+   "src": "ds",
+   "loc": "p. 11, DC CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.008,
+   "cond": "computed: video mode: IDDA 3.5 mA + IDDD 4.5 mA (typical)",
+   "src": "ds",
+   "loc": "p. 11, DC CHARACTERISTICS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical currents only.",
+   "used": "audio mode as nominal, video mode as the high end"
+  }
+ ],
+ "notes": [
+  "The sheet read is an old edition; the maker may have a newer one. 2000."
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GAQY212GSX",
+ "manufacturer": "Supsic",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "GAQY212GSX: solid state relay, 60 V, 1.0 A of either polarity, on at 2 mA, 2.5 kV, SOP-4 (GAQY212GSX).",
+ "family": "Supsic GAQY212GSX, solid state relay with MOSFET output",
+ "variants": [
+  {
+   "mpn": "GAQY212GSX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ccc870d1f4970d7b9e8f7199a150be9b.pdf?productCode=C19271988",
+   "revision": "Rev 1, Dec, 2016 (in the page footers, which are drawings)",
+   "retrieved": "2026-12-25",
+   "sha256": "83adae35e86c88caa9ef2316ad50151dd100e70ef05b0d81aa8d5e6f7be62a11"
+  }
+ ],
+ "package": {
+  "name": "SOP-4 (GAQY212GSX)",
+  "body_mm": [
+   4.4,
+   4.3,
+   2.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.0,
+    -1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "2",
+    -3.0,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "3",
+    3.0,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "4",
+    3.0,
+    -1.27,
+    1.2,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "DRAIN2",
+   "4": "DRAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended mounting pad"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one normally open switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.32,
+   "max": 1.46,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "isolation_kV": {
+   "min": 2.5,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.8,
+   "max": 1.5,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 60.0,
+   "cond": "AC peak or DC, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum, 25 C ambient; less when warmer: first figure of p. 3",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 0.8,
+   "max": 2.0,
+   "cond": "the sheet recommends 5 to 30 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "typ": 0.18,
+   "max": 0.35,
+   "cond": "1 A, input 5 mA, within 1 s, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "off_leakage_uA": {
+   "max": 0.1,
+   "cond": "60 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "output_capacitance_pF": {
+   "typ": 68.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 350.0,
+   "max": 500.0,
+   "cond": "input 5 mA, 1 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 100.0,
+   "max": 300.0,
+   "cond": "input 5 mA, 1 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny2313",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny2313([^A]|$)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-reichelt.de/documents/datenblatt/A200/ATTINY2313_DATASHEET-1.pdf",
+   "revision": "2543M-AVR-10/16",
+   "retrieved": "2026-12-25",
+   "sha256": "7eec7fcd9d70119d7ea8b51f64b6ecb727d5cca2f91a10abe07b11c352728a44"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.006,
+   "cond": "active, 8 MHz, VCC = 5 V, -40 to 85 C: max 6 mA",
+   "src": "ds",
+   "loc": "p. 178, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0016,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 1.6 mA",
+   "src": "ds",
+   "loc": "p. 178, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints the active current as a maximum without a typical value; 2 mA maximum at 4 MHz and 3 V. The part runs up to 20 MHz, where it draws more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The printed maximum at 8 MHz as the high end; idle mode typical as the low end."
+  }
+ ]
+}

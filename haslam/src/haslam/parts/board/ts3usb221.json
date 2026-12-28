@@ -1,0 +1,75 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3USB221",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3USB221(?![0-9AE])",
+ "summary": "TS3USB221: USB 2.0 high-speed 2:1 switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3usb221.pdf",
+   "revision": "SCDS220M - NOVEMBER 2006 - REVISED NOVEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "d9a67a66485573edf732ed450368bb03548509037f65e10d9b4846e29c8cb05e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 30.0,
+   "cond": "ICC, static, VCC = 3.6 V or 2.7 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "Cin of the control inputs",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 3.0,
+   "max": 4.0,
+   "cond": "Cio(off), VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "Cio(on), VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "switch_on_ohm": {
+   "max": 6.0,
+   "cond": "ron, VCC = 3 V, VI = 0 V, IO = 30 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 57.7,
+   "max": 204.8,
+   "cond": "junction to ambient, by package: DRC 57.7, RSE 204.8",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

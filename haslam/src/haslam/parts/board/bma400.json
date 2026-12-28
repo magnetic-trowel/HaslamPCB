@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMA400",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMA400(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma400-ds000.pdf",
+   "revision": "Rev. 06",
+   "retrieved": "2026-12-25",
+   "sha256": "8b48f12e94450b86404597c33f2edf1b542940bc1fa9e0a89d4981f25a8b1e8f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.72,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 9, electrical specification"
+  },
+  "supply_A": {
+   "typ": 1.45e-05,
+   "cond": "IDD total, normal mode, OSR = 3, 25 C: typ 14.5 uA",
+   "src": "ds",
+   "loc": "p. 9, electrical specification"
+  },
+  "supply_min_A": {
+   "typ": 8.5e-07,
+   "cond": "IDD total, low-power mode, 25 Hz: typ 850 nA",
+   "src": "ds",
+   "loc": "p. 9, electrical specification"
+  },
+  "supply_max_A": {
+   "typ": 1.45e-05,
+   "cond": "IDD total, normal mode, OSR = 3, 25 C: typ 14.5 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 9, electrical specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Normal mode takes 3.5 to 14.5 uA by oversampling, low-power mode 0.85 uA, sleep 160 nA. No maximum is printed.",
+   "used": "normal mode at the highest oversampling, which is the busiest state."
+  }
+ ]
+}

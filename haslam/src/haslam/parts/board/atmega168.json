@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega168 (not the A, P, PA, PB and V types)",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATmega168(?![A-Z0-9]|-P)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ff9a0490bde9619424bee73230efdfc4.pdf",
+   "revision": "DS40002074A",
+   "retrieved": "2026-12-25",
+   "sha256": "cfbe9a6c5b9245e881ba6feca43d1ac61d0bce378c5cd5bc99a13a7f18bdf2c0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.012,
+   "cond": "active, 8 MHz, VCC = 5 V, -40 to 85 C: max 12 mA",
+   "src": "ds",
+   "loc": "p. 318, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The sheet prints the maximum only; the part runs up to 20 MHz, where it draws more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The maximum of the active mode at 8 MHz as the high end."
+  }
+ ]
+}

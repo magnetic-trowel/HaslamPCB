@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCF8316A",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)MCF8316A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/mcf8316a.pdf",
+   "revision": "SLLSFI0C, August 2021, revised June 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "776118b5072d3c1973d83650904d0fad897c91d68b59d27ce4d53817a2c01a13"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 24,
+   "max": 35,
+   "cond": "VM",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "VM active, 25 kHz PWM, buck with 47 uH, no motor",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "VM active, 25 kHz PWM, buck in resistor mode, no motor, maximum",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 8,
+   "cond": "peak winding current",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5, 6.1 Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current and the load of the buck and AVDD regulators come on top.",
+   "used": "the driver's own current"
+  }
+ ],
+ "notes": [
+  "The sheet prints only the sum of the high-side and low-side on-resistance: 95 mohm typ, 125 max at VM > 6 V, 1 A, 25 C (p. 8); no value per switch is recorded."
+ ]
+}

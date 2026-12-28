@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA314",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA314(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa2314.pdf",
+   "revision": "SBOS563G, revised June 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "65f748b4bc4fd25a1138b0fe5ef5864aae7d78f50f6844d359057230416d3575"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00015,
+   "cond": "quiescent current per amplifier, IO = 0, VS = 5 V: typ 0.15 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00021,
+   "cond": "quiescent current per amplifier, IO = 0, VS = 5 V: max 0.21 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

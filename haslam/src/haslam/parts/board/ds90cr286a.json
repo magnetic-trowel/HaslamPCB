@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90CR286A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90CR286A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90cr286a.pdf",
+   "revision": "SNLS043H, May 2000, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "6f2ce6c78d2d5068a836fad0de03b243f60b3a140cdbc7156f077baeaa7b3fe6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.081,
+   "cond": "ICCRW, worst case pattern, 66 MHz: typ 81 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.105,
+   "cond": "ICCRW, worst case pattern, 66 MHz: max 105 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.049,
+   "cond": "ICCRW, worst case pattern, 33 MHz: typ 49 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Worst-case pattern: 81 mA typ, 105 mA max at 66 MHz, 49 mA at 33 MHz, all outputs into 8 pF.",
+   "used": "66 MHz; 33 MHz as the low end."
+  }
+ ]
+}

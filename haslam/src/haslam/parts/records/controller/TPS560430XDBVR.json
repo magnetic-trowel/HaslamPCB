@@ -14,6 +14,18 @@
   {
    "mpn": "TPS560430X3FDBVR",
    "note": "own record"
+  },
+  {
+   "mpn": "TPS560430XFDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS560430YDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS560430YFDBVR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -74,9 +86,9 @@
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 31.0,
-   "cond": "JEDEC board",
+   "cond": "JEDEC board, case bottom",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -212,6 +224,13 @@
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
+  "sw_abs_max_V": {
+   "min": -3.5,
+   "max": 38.0,
+   "cond": "SW, less than 10 ns; DC -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
   "reference_V": {
    "min": 0.985,
    "typ": 1.0,
@@ -226,6 +245,12 @@
    "src": "ds",
    "loc": "p. 3 text",
    "method": "text"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   }
  },
  "equations": {
@@ -234,11 +259,11 @@
    "src": "ds",
    "loc": "p. 6 oscillator frequency",
    "method": "table",
-   "check": "1100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 250 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "1100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 250 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
-   "expr": "Adjustable version: V_OUT = 1.0 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground). 3.3 V version: FB goes to V_OUT",
+   "expr": "Adjustable version: V_OUT = 1.0 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground). Fixed 3.3 V version: FB goes to V_OUT",
    "src": "ds",
    "loc": "p. 11 and p. 17 output voltage setting",
    "check": "V_OUT 5 V with R_FBB 22.1 kohm: R_FBT = 88.4 kohm (computed); the sheet finds 88.4 kohm"

@@ -1,0 +1,144 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSTCC2M00G53-R0",
+ "manufacturer": "Murata",
+ "class": "resonator",
+ "status": "research record",
+ "summary": "CSTCC2M00G53-R0: ceramic resonator, 2 MHz, two capacitors of 15 pF inside, 7230 ceramic, 3 pads.",
+ "family": "Murata CSTCC_G",
+ "variants": [
+  {
+   "mpn": "CSTCC2M00G53-R0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c23e0f92fefcbe858deb42364656fa2e.pdf?productCode=C32180",
+   "revision": "P17E",
+   "retrieved": "2026-12-25",
+   "sha256": "1a3ad6f2ffdf1aeef35286d1d129c414eeff086f869c9192cc11ab2399634f21",
+   "note": "copy of the maker's sheet kept by LCSC under C32180"
+  }
+ ],
+ "package": {
+  "name": "7230 ceramic, 3 pads",
+  "body_mm": [
+   7.2,
+   3.0,
+   1.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.5,
+    0,
+    1.2,
+    3.8
+   ],
+   [
+    2,
+    0,
+    0,
+    1.4,
+    3.8
+   ],
+   [
+    3,
+    2.5,
+    0,
+    1.2,
+    3.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "GND",
+   "3": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 7 drawings, land pattern pads 1.2, 1.4 and 1.2 x 3.8 (to 4.4), pitch 2.5 mm; nominal body, the sheet prints no tolerance"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 2000000,
+   "cond": "the frequency in the part number, in MHz",
+   "src": "ds",
+   "loc": "p. 6 part numbering",
+   "method": "computed"
+  },
+  "frequency_tolerance_pct": {
+   "max": 0.5,
+   "min": -0.5,
+   "cond": "25 C, connected in the direction printed: 1 at the input of the inverter, 3 at its output",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "frequency_stability_pct": {
+   "max": 0.3,
+   "min": -0.3,
+   "cond": "-20 to 80 C; the catalogue says that it varies with the frequency and the capacitors inside",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "load_capacitance_pF": {
+   "typ": 15.0,
+   "cond": "each of the two inside, from the digit of the part number",
+   "src": "ds",
+   "loc": "p. 6 part numbering",
+   "method": "computed"
+  },
+  "esr_ohm": {
+   "max": 80.0,
+   "cond": "the limit of the band the frequency lies in; 16.1 is the standard value (p. 31)",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "typ": 17.3264,
+   "cond": "standard value of the equivalent circuit, not a limit",
+   "src": "ds",
+   "loc": "p. 31 electrical characteristics"
+  },
+  "motional_inductance_mH": {
+   "typ": 1.8473,
+   "cond": "standard value of the equivalent circuit, not a limit",
+   "src": "ds",
+   "loc": "p. 31 electrical characteristics"
+  },
+  "motional_capacitance_fF": {
+   "typ": 3823.5,
+   "cond": "standard value of the equivalent circuit, not a limit",
+   "src": "ds",
+   "loc": "p. 31 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The catalogue gives an ageing of +-0.3 % (p. 16) and warns that the figures may not hold when the part is connected the other way round."
+ ],
+ "gaps": [
+  {
+   "key": "temperature_min_C",
+   "reason": "The catalogue prints no operating range, only the -20 to 80 C over which the stability is stated."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The catalogue prints no operating range, only the -20 to 80 C over which the stability is stated."
+  },
+  {
+   "key": "drive_level_uW",
+   "reason": "The catalogue prints no drive level."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

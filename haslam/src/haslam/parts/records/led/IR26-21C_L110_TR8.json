@@ -1,0 +1,170 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR26-21C/L110/TR8",
+ "manufacturer": "Everlight",
+ "class": "led",
+ "chips": {
+  "infrared": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "IR26-21C/L110/TR8: LED, infrared emitter, 940 nm, GaAlAs, 1206 (3216 metric).",
+ "family": "Everlight IR26-21C",
+ "variants": [
+  {
+   "mpn": "IR26-21C/L110/TR8",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/IR26-21C-L110-TR8.pdf",
+   "revision": "DIR-0000975 Rev:3",
+   "retrieved": "2026-12-25",
+   "sha256": "8515c7732cc7091a567ff6f65311a593cbaa91a949ac480ba6b9665160483293"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   2.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.625,
+    0,
+    0.75,
+    1.6
+   ],
+   [
+    2,
+    1.625,
+    0,
+    0.75,
+    1.6
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.; the lens looks through a hole of 2.5 mm between them, of a drawing that is a picture",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended pads, length, width and gap 0.75 1.6 2.5 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 65.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.13,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -25.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 20.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "radiant_intensity_mW_sr": {
+   "min": 1.0,
+   "typ": 3.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The axis of the figure is printed in powers of ten that the figure reader does not know: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure draws its line as an outline in pieces: it was not read."
+  },
+  {
+   "key": "ifp_max_mA",
+   "reason": "The sheet rates no pulse; its figures end at 1 A in pulses of 100 us with a duty of 1 %."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

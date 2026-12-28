@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV5053",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DRV5053(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv5053.pdf",
+   "revision": "SLIS153D, May 2014, revised February 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "80aebab55793b9b7274af95c6c2ef0c82cc69fa81e0d9567c446a067c3cb226c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0027,
+   "cond": "ICC, 25 C: typ 2.7 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0036,
+   "cond": "ICC, 125 C: max 3.6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "2.7 mA typ at 25 C, 3.6 mA max at 125 C, over 2.5 to 38 V; the current into the output pin is separate.",
+   "used": "the printed values."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-C5",
+ "manufacturer": "Espressif Systems",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ESP32[-_ ]?C5(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://documentation.espressif.com/esp32-c5_datasheet_en.pdf",
+   "revision": "Version 1.5",
+   "retrieved": "2026-12-24",
+   "sha256": "e3cb7ad57b6fdf165ded30bdb75b4972c92fbe0a9159666eb553999032f1dc22"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 70, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.087,
+   "cond": "Wi-Fi RX, 802.11n HT20, 2.4 GHz, 100 % duty cycle, peak as tabulated",
+   "src": "ds",
+   "loc": "p. 72, Table 5-7"
+  },
+  "supply_max_A": {
+   "typ": 0.408,
+   "cond": "5 GHz Wi-Fi TX, 802.11a 6 Mbps @18 dBm, 100 % duty cycle, peak as tabulated",
+   "src": "ds",
+   "loc": "p. 73, Table 5-8"
+  },
+  "supply_min_A": {
+   "typ": 0.018,
+   "cond": "modem-sleep, CPU idle at 240 MHz, peripheral clocks disabled",
+   "src": "ds",
+   "loc": "p. 74, Table 5-11"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "All currents are typical peaks at 3.3 V and 25 C; the sheet prints no maximum. Receiving at 5 GHz takes 110 mA.",
+   "used": "CPU idle with the radio off as the low end, receiving as nominal, transmitting as the high end."
+  }
+ ]
+}

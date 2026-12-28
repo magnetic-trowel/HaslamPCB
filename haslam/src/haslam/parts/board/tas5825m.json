@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TAS5825M",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TAS5825M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tas5825m.pdf",
+   "revision": "SLASEH7H, October 2019, revised January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "ed7865c3189587e68f7a65d9848909a13f25af9d1b3930a8a24af11275e503ea"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.055,
+   "cond": "playing, no load: DVDD 25.5 mA (3.3 V, full DSP flow) + PVDD 29.5 mA (13.5 V, 384 kHz hybrid modulation)",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 2.8035,
+   "cond": "PVDD: 2 x 30 W into 8 ohm (THD+N 1 %) / (efficiency 90 % x 24 V) = 2.778 A, + DVDD 25.5 mA",
+   "src": "ds",
+   "loc": "p. 8, 7.5 Electrical Characteristics (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The efficiency of 90 % stands on the first page. 38 W per channel (THD+N 10 %) is printed as an instantaneous power: 3.54 A. The number is the sum over both rails.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

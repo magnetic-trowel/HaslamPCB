@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SST39VF040",
+ "manufacturer": "Microchip (SST)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "SST39[LV]F0[124]0(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/406f13c11d944519b4ea113900723c66.pdf?productCode=C645927",
+   "revision": "DS25023B",
+   "retrieved": "2026-12-25",
+   "sha256": "568ff0c0d089eab6212737a831e830c15d7d76623b68435a1e2dcc4cb862ca3b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.02,
+   "cond": "IDD, read at f = 1/TRC min, all I/Os open: max 20 mA",
+   "src": "ds",
+   "loc": "p. 12, DC operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "IDD, program and erase: max 30 mA",
+   "src": "ds",
+   "loc": "p. 12, DC operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 20 mA at the shortest cycle, program and erase 30 mA, standby 15 uA; the features name 5 mA as the typical active current at 14 MHz. The 5 V parts SST39SF0x0 have a sheet of their own.",
+   "used": "read as the nominal state, program and erase as the busiest one."
+  }
+ ]
+}

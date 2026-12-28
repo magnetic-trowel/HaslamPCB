@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GBJ2506",
+ "manufacturer": "GOODWORK",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "GBJ2506: bridge rectifier, 25 A with a heat sink, 600 V, GBJ.",
+ "family": "GOODWORK GBJ25005 to GBJ2510, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "GBJ2506",
+   "note": "this record"
+  },
+  {
+   "mpn": "GBJ2508",
+   "note": "own record"
+  },
+  {
+   "mpn": "GBJ2510",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/866389be6531885b25787b99e17705fc.pdf?productCode=C525765",
+   "revision": "REV 2.0 2025 JAN",
+   "retrieved": "2026-12-25",
+   "sha256": "58f28c96e256abc6df57653659d34998b6e521af0bd77b6db7ea1da095624e26",
+   "note": "copy of the maker's sheet kept by LCSC under C525765"
+  }
+ ],
+ "package": {
+  "name": "GBJ",
+  "body_mm": [
+   30.3,
+   4.8,
+   20.3
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "MINUS"
+  },
+  "src": "ds",
+  "loc": "p. 3 package outline"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 600.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 25.0,
+   "cond": "output of the bridge, case at 100 C with a heat sink",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 350.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.05,
+   "cond": "12.5 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 12.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 85.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_free_air_A": {
+   "max": 4.2,
+   "cond": "output of the bridge, without a heat sink",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 500.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.6,
+   "cond": "junction to case, copper plate of 300 x 300 x 1.6 mm; face not stated",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.009762,
+     0.5241
+    ],
+    [
+     0.05411,
+     0.5829
+    ],
+    [
+     0.2817,
+     0.6661
+    ],
+    [
+     1.312,
+     0.7688
+    ],
+    [
+     5.214,
+     0.8859
+    ],
+    [
+     16.84,
+     1.012
+    ],
+    [
+     42.1,
+     1.143
+    ],
+    [
+     77.69,
+     1.274
+    ],
+    [
+     100.8,
+     1.399
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 FIG.2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale, and the axis labels stand up to 0.5% of the frame off its grid"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     -0.2181,
+     0.9934
+    ],
+    [
+     74.95,
+     1.383
+    ],
+    [
+     164.8,
+     1.719
+    ],
+    [
+     365.6,
+     2.36
+    ],
+    [
+     465.0,
+     2.914
+    ],
+    [
+     556.0,
+     4.014
+    ],
+    [
+     632.9,
+     6.52
+    ],
+    [
+     690.0,
+     13.2
+    ]
+   ],
+   "cond": "100 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 FIG.3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here from left to right, seen from the marked side."
+ ],
+ "gaps": [
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "theta_K_W",
+   "reason": "The sheet gives junction to case only."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "Figure 3 (p. 2) shows a curve at 100 C only."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives the capacitance at 4 V only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

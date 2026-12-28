@@ -1,0 +1,87 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HC4538A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)?74HC4538A?(?![0-9])",
+ "summary": "MC74HC4538A: dual precision monostable.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc4538a-d.pdf",
+   "revision": "July, 2026 - Rev. 17",
+   "retrieved": "2026-12-25",
+   "sha256": "1f2c6adb478dbd792b65d922b2761af2583b68148009a27c4499a6b93cbef312"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Cin, upper limit",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 150.0,
+   "cond": "CPD, per multivibrator, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "max": 35.0,
+   "cond": "tPLH, tPHL, input A or B to Q, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "transition_time_ns": {
+   "max": 15.0,
+   "cond": "tTLH, tTHL, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "max": 130.0,
+   "cond": "ICC, standby, per package, VI = VCC or GND, VCC = 6 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of onsemi"
+  }
+ ]
+}

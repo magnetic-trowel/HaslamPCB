@@ -1,0 +1,237 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS82673SIPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS82673SIPR: 2.3-4.8 V input, 600 mA step-down module with integrated inductor and capacitors, 1.26 V fixed output, 5.5 MHz, light load mode by a pin, 2.9x2.3 mm uSIP-8, 1 mm high, uSIP-8 (SIP0008A).",
+ "family": "TPS8267x",
+ "variants": [
+  {
+   "mpn": "TPS82671SIPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS82672SIPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS82673SIPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS82675SIPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS82676SIPR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps82671.pdf",
+   "revision": "SLVSAI0J - OCTOBER 2010 - REVISED MAY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "ac258a46b2b9958647ef0decc72067c4ce0ab39a0289edae2e65b126f4951c62"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 4.8,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.6,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 125.0,
+   "cond": "to the top; 70 to the bottom",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 40.0,
+   "cond": "not switching; 5.8 mA typ in PWM operation",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.05,
+   "max": 2.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 1.1,
+   "cond": "peak input current",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "clock_kHz": {
+   "min": 4900.0,
+   "typ": 5450.0,
+   "max": 6000.0,
+   "cond": "PWM operation",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "output_V": {
+   "typ": 1.26,
+   "cond": "fixed; tolerance -2 % and +3 to +4 % in pulse frequency mode, 2 % in PWM",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 5.5 MHz, spread",
+   "src": "ds",
+   "loc": "p. 7 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "5450 kHz, V_IN 5 V, V_OUT 1.26 V: on time (V_OUT/V_IN)/f = 46 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output, 1.26 V",
+   "src": "ds",
+   "loc": "p. 4 device comparison table",
+   "check": "1.26 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "uSIP-8 (SIP0008A)",
+  "body_mm": [
+   2.9,
+   2.3,
+   1
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VIN",
+   "A3": "VIN",
+   "B1": "MODE",
+   "B2": "EN",
+   "C1": "GND",
+   "C2": "GND",
+   "C3": "GND"
+  },
+  "lands_mm": [
+   [
+    "A1",
+    -1.0,
+    -0.8,
+    0.3,
+    0.3
+   ],
+   [
+    "A2",
+    0.0,
+    -0.8,
+    0.3,
+    0.3
+   ],
+   [
+    "A3",
+    1.0,
+    -0.8,
+    0.3,
+    0.3
+   ],
+   [
+    "B1",
+    -1.0,
+    0.0,
+    0.3,
+    0.3
+   ],
+   [
+    "B2",
+    0.0,
+    0.0,
+    0.3,
+    0.3
+   ],
+   [
+    "C1",
+    -1.0,
+    0.8,
+    0.3,
+    0.3
+   ],
+   [
+    "C2",
+    0.0,
+    0.8,
+    0.3,
+    0.3
+   ],
+   [
+    "C3",
+    1.0,
+    0.8,
+    0.3,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 SIP0008A land pattern"
+ }
+}

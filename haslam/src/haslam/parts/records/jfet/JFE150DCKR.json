@@ -1,0 +1,193 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JFE150DCKR",
+ "manufacturer": "Texas Instruments",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "JFE150DCKR: ultra-low noise N-channel JFET with clamp diodes at the gate, 40 V, 68 mS, SC70-5 (SOT-353, TI DCK0005A).",
+ "family": "Texas Instruments JFE150, ultra-low noise N-channel JFET",
+ "variants": [
+  {
+   "mpn": "JFE150DCKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6b4cf7389a1cc6011fc8fad6d61387e8.pdf?productCode=C2940502",
+   "revision": "ZHCSLR8A",
+   "retrieved": "2026-12-25",
+   "sha256": "56ee9e6c0ddb503ece29f8266f7e4fea41fddf5a66784a0b56d6653b3b3a0ee9",
+   "note": "copy of the maker's sheet kept by LCSC under C2940502"
+  }
+ ],
+ "package": {
+  "name": "SC70-5 (SOT-353, TI DCK0005A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    -0.65,
+    0.9,
+    0.4
+   ],
+   [
+    2,
+    -1.1,
+    0,
+    0.9,
+    0.4
+   ],
+   [
+    3,
+    -1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    4,
+    1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    5,
+    1.1,
+    -0.65,
+    0.9,
+    0.4
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "VCH",
+   "2": "VCL",
+   "3": "G",
+   "4": "S",
+   "5": "D"
+  },
+  "src": "ds",
+  "loc": "p. 24 land pattern data: pads 0.4 x 0.9 mm, pitch 0.65, rows 2.2 mm apart. Body the middle of the limits, height maximum (p. 23)"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 20.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.9,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "VDS 10 V, ID 0.1 µA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 24.0,
+   "typ": 35.0,
+   "max": 46.0,
+   "cond": "VDS 10 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "igss_nA": {
+   "typ": 0.0002,
+   "max": 0.01,
+   "cond": "gate current at VDS 2 V, VGS -0.7 V, clamps at 5 V and -5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.055,
+   "typ": 0.068,
+   "max": 0.08,
+   "cond": "VDS 10 V, VGS 0",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 24.0,
+   "cond": "VDS 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 7.0,
+   "cond": "VDS 0",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_nV_rtHz": {
+   "typ": 0.9,
+   "cond": "VDS 5 V, ID 2 mA, 1 kHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 197.1,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "id_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet limits the junction temperature, not the power."
+  },
+  {
+   "key": "id_vs_vgs",
+   "reason": "The drain current figures could not be read from the page."
+  },
+  {
+   "key": "id_vs_vds",
+   "reason": "The drain current figures could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR10510YSDX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR10510YSDX: 3-5.5 V input, 1 A step-down converter with an integrated P-channel switch and an external diode, fixed adjustable output, current mode with internal compensation, 0.6 V reference, WSON-6 (NGG0006A).",
+ "family": "LMR10510",
+ "variants": [
+  {
+   "mpn": "LMR10510XMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR10510YMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR10510YSDX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr10510.pdf",
+   "revision": "SNVS727C - OCTOBER 2011 - REVISED JUNE 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "7d8899f89a947c4a0aef25de2431327e6aedf01886e40f5244a618506d6d20e3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.75,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "shutdown_uA": {
+   "typ": 0.03,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.73,
+   "max": 2.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.85,
+   "typ": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2250.0,
+   "typ": 3000.0,
+   "max": 3750.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 4300.0,
+   "max": 6500.0,
+   "cond": "switching, FB at 0.55 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 82.0,
+   "typ": 90.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_min_pct": {
+   "typ": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "WSON",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "no air flow",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 18.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.6 MHz typ (LMR10510X) or 3 MHz typ (LMR10510Y); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "3000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 120 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 section 9.2.1.6",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 20 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet prints a minimum duty cycle instead (duty_min_pct)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (NGG0006A)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "GND",
+   "3": "SW",
+   "4": "VIND",
+   "5": "VINA",
+   "6": "EN",
+   "7": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "2",
+    -1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "3",
+    -1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "4",
+    1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "5",
+    1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "6",
+    1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.6,
+    2.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 NGG0006A land pattern"
+ }
+}

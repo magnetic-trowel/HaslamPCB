@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO6441",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "X?ISO6441(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso6441.pdf",
+   "revision": "SLLSG01D, September 2024, revised October 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "86127cafea7a6204f1aed95ae157ec9ee6f16ea1ba8e101bc340ac92f719cd7f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0091,
+   "cond": "computed: ICC1 5.9 mA + ICC2 3.2 mA, 1 Mbps, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 13, supply current characteristics, 5 V supply",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0054,
+   "cond": "computed: ICC1 3.2 mA + ICC2 2.2 mA, DC, outputs at the default level, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 13, supply current characteristics, 5 V supply",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0137,
+   "cond": "computed: ICC1 8.1 mA + ICC2 5.6 mA, 10 Mbps, 5 V, maxima",
+   "src": "ds",
+   "loc": "p. 13, supply current characteristics, 5 V supply",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. All channels switching: 1 Mbps 9.1 mA, 10 Mbps 11.2 mA, 100 Mbps 29.9 mA; with all inputs at the level opposite to the default 12.4 mA.",
+   "used": "1 Mbps as nominal, 10 Mbps maxima as the high end, DC as the low end."
+  }
+ ]
+}

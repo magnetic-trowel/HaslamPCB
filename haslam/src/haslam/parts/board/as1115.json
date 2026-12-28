@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS1115",
+ "manufacturer": "ams",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)AS1115",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5c3be31f338adba337d1e43fbda84611.pdf",
+   "revision": "Revision 1.08",
+   "retrieved": "2026-12-25",
+   "sha256": "b0d6e65ddcfcde031500606400d68c333e14581331e3ed220a0289237dcada95"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "typ": 0.335,
+   "cond": "VDD = 5 V, all segments and decimal points on at 40 mA; includes the LED current",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "typ": 0.335,
+   "cond": "the same row, every segment lit (typical)",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_min_A": {
+   "typ": 0.00035,
+   "cond": "VDD = 5 V, RSET open, segments off: the chip without LED current",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The segment current flows through VDD and is set by RSET; the segments are multiplexed over eight digits. Shutdown: 0.2 uA typ.",
+   "used": "all segments lit at 40 mA as nominal, the RSET-open row as the low end"
+  }
+ ]
+}

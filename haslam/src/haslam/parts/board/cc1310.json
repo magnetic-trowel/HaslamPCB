@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC1310",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC1310(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc1310.pdf",
+   "revision": "SWRS181D, September 2015, revised July 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "a0b541a1e5622d0b71997e26525ad8b469438ba8831ae834c3c8619d82af9c3c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0055,
+   "cond": "radio RX, 868 MHz: typ 5.5 mA",
+   "src": "ds",
+   "loc": "p. 16, power consumption summary"
+  },
+  "supply_min_A": {
+   "typ": 0.00057,
+   "cond": "idle, supply systems and RAM powered: typ 570 uA",
+   "src": "ds",
+   "loc": "p. 16, power consumption summary"
+  },
+  "supply_max_A": {
+   "typ": 0.0251,
+   "cond": "radio TX, boost mode, 15 dBm, 433.92 MHz: typ 25.1 mA",
+   "src": "ds",
+   "loc": "p. 16, power consumption summary"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V: receiving at 868 MHz 5.5 mA, sending at 10 dBm 13.4 mA, at 14 dBm 23.5 mA, at 15 dBm (433 MHz) 25.1 mA, processor at 48 MHz 2.5 mA, idle 570 uA, standing by 0.7 uA. No maximum is printed.",
+   "used": "receiving as nominal, idle as the low end, the highest output power as the high end."
+  }
+ ]
+}

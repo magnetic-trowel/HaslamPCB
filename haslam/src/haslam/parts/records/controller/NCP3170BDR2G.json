@@ -83,7 +83,12 @@
     0.6
    ]
   ],
-  "loc": "p. 26 \"Soldering footprint\": pads 1.52 x 0.6 mm, 1.27 pitch, 4.0 inside and 7.0 outside. Pins from p. 2",
+  "loc": "p. 26 \"Soldering footprint\": pads 1.52 x 0.6 mm, 1.27 pitch, 4.0 inside and 7.0 outside. Pins from p. 2; body (greatest height) from the drawing on p. 26",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
   "pins": {
    "1": "PGND",
    "2": "VIN",
@@ -109,7 +114,7 @@
    "max": 20.0,
    "cond": "VIN",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 absolute maximum ratings"
   },
   "uvlo_V": {
    "typ": 4.41,
@@ -223,7 +228,7 @@
    "max": 150.0,
    "cond": "absolute maximum junction temperature",
    "src": "ds",
-   "loc": "p. 3 electrical characteristics"
+   "loc": "p. 3 absolute maximum ratings"
   },
   "theta_ja_K_W": {
    "typ": 87.0,
@@ -233,7 +238,7 @@
   },
   "theta_jc_K_W": {
    "typ": 37.8,
-   "cond": "note 2",
+   "cond": "junction to case, note 2, face not stated",
    "src": "ds",
    "loc": "p. 3 thermal characteristics"
   },
@@ -264,6 +269,24 @@
    "cond": "B version, VIN 12 V",
    "src": "ds",
    "loc": "p. 4 electrical characteristics"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "VSW, absolute maximum above VIN; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "cond": "VSW, 35 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 10.0,
+   "cond": "VSW, 35 ns, above the input",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
   }
  },
  "curves": {
@@ -660,6 +683,10 @@
   {
    "key": "en_low_V",
    "reason": "One threshold only, en_high_V."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
   },
   {
    "key": "spice_model",

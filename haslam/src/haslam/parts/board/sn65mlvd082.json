@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65MLVD082",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65MLVD08[02](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65mlvd082.pdf",
+   "revision": "SLLS581B, September 2003, revised September 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "b91c5c740e5669031d45fb0f5e0beb4972167f7e01413fad4e3fc5630f47d9f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.14,
+   "cond": "ICC, both enabled, RL = 50 ohm: typ 140 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.038,
+   "cond": "ICC, receivers only: typ 38 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.18,
+   "cond": "ICC, both enabled, RL = 50 ohm: max 180 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Eight channels. Drivers and receivers on into 50 ohm 140 mA typ, 180 mA max; drivers only 110 mA; receivers only 38 mA; all off 5 mA.",
+   "used": "all drivers into 50 ohm with the receivers on; receivers only as the low end."
+  }
+ ]
+}

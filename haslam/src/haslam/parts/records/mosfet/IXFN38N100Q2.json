@@ -1,0 +1,398 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IXFN38N100Q2",
+ "manufacturer": "IXYS",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "1000 V N-channel MOSFET in SOT-227B; 250 mohm max at VGS 10 V, Qg 250 nC at 10 V, VGS max 30 V, 38 A continuous.",
+ "family": "IXYS IXFN series HiPerFET Power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bf738670f8e948e63355b01739e5b1c3.pdf?productCode=C497192",
+   "revision": "DS99027A(06/03)",
+   "retrieved": "2026-12-25",
+   "sha256": "90a1f99cbb2941f6dc535d485ceafe11741d587f4ee17baa17a3009c2b81330c"
+  }
+ ],
+ "package": {
+  "name": "SOT-227B (miniBLOC, IXYS)",
+  "body_mm": [
+   38.115,
+   25.285,
+   12.22
+  ],
+  "pins": {
+   "G": "G",
+   "S1": "S",
+   "S2": "S",
+   "D": "D"
+  },
+  "note": "Isolated module with four M4 screw terminals. The sheet gives them no numbers; seen on p. 1 the gate and one source are side by side, the drain and the other source opposite. S1 and S2 are names given here to the two source terminals.",
+  "loc": "p. 2 outline SOT-227B: middles of H 38.00-38.23, N 25.15-25.42, J 11.68-12.22 mm; terminals named on p. 1. The height in body_mm, 12.22 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 1000.0,
+   "cond": "TJ 25 C to 150 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 30.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 38.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 152.0,
+   "cond": "pulsed, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ias_A": {
+   "max": 38.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_tc25_W": {
+   "max": 890.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, under \"Maximum Ratings\"",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 1000.0,
+   "cond": "VGS 0 V, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 2.5,
+   "max": 5.0,
+   "cond": "VDS = VGS, ID 8 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 200.0,
+   "cond": "VGS 30 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "max": 250.0,
+   "cond": "VGS 10 V, ID 19 A (0.5 ID25), TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 24.0,
+   "typ": 40.0,
+   "cond": "VDS 20 V, ID 19 A (0.5 ID25)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 7200.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 950.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 170.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 25.0,
+   "cond": "VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 28.0,
+   "cond": "VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 57.0,
+   "cond": "VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 15.0,
+   "cond": "VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 250.0,
+   "cond": "VDS 500 V (0.5 VDSS), ID 19 A (0.5 ID25), VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 60.0,
+   "cond": "VDS 500 V (0.5 VDSS), ID 19 A (0.5 ID25), VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 105.0,
+   "cond": "VDS 500 V (0.5 VDSS), ID 19 A (0.5 ID25), VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 0.14,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "is_A": {
+   "max": 38.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ism_A": {
+   "max": 152.0,
+   "cond": "pulsed body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.5,
+   "cond": "IS 38 A (rated IS), VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 300.0,
+   "cond": "IF 25 A, di/dt 100 A/us, VR 100 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 1400.0,
+   "cond": "IF 25 A, di/dt 100 A/us, VR 100 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "irrm_A": {
+   "typ": 9.0,
+   "cond": "IF 25 A, di/dt 100 A/us, VR 100 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 5.0,
+   "cond": "single pulse, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idss_125C_uA": {
+   "max": 3000.0,
+   "cond": "VDS 1000 V (VDSS), VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_plateau_V": {
+   "typ": 5.55,
+   "cond": "VDS 500 V; VGS at Qgs + Qgd/2 = 112 nC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Gate Charge\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -39.74,
+     0.5297
+    ],
+    [
+     -10.31,
+     0.7121
+    ],
+    [
+     24.61,
+     0.9997
+    ],
+    [
+     50.42,
+     1.236
+    ],
+    [
+     75.23,
+     1.509
+    ],
+    [
+     100.2,
+     1.86
+    ],
+    [
+     125.0,
+     2.265
+    ],
+    [
+     149.8,
+     2.695
+    ]
+   ],
+   "cond": "VGS 10 V, ID 19 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"RDS(on) Normalized ... vs. Junction Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.04408,
+     0.0
+    ],
+    [
+     11.03,
+     1.134
+    ],
+    [
+     23.38,
+     2.283
+    ],
+    [
+     34.37,
+     3.366
+    ],
+    [
+     47.77,
+     4.457
+    ],
+    [
+     51.08,
+     4.672
+    ],
+    [
+     57.7,
+     5.003
+    ],
+    [
+     70.05,
+     5.325
+    ],
+    [
+     75.47,
+     5.383
+    ],
+    [
+     106.6,
+     5.548
+    ],
+    [
+     152.3,
+     5.548
+    ],
+    [
+     173.3,
+     5.763
+    ],
+    [
+     184.5,
+     6.309
+    ],
+    [
+     201.2,
+     7.235
+    ],
+    [
+     210.1,
+     7.78
+    ],
+    [
+     240.4,
+     9.429
+    ]
+   ],
+   "cond": "VDS 500 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Gate Charge\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "the curve ends at 9.43 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The capacitance figure on p. 4 could not be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The capacitance figure on p. 4 could not be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No RDS(on) against VGS figure of the sheet could be read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The package has screw terminals; the sheet prints no board drawing."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The sheet prints 50 mA for the drain leakage at 25 C, above its own 3 mA at 125 C and clearly a misprint; the 25 C value was left out.",
+  "Read from a distributor's copy of the sheet (DS99027A(06/03)); the maker may have issued a later one."
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP111T-300E/LB",
+ "manufacturer": "Microchip",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "MCP111T-300E/LB: Voltage detector without a time-out, 2.930 V, open drain, active low, no time-out, SC-70 (LB).",
+ "family": "MCP111, MCP112",
+ "variants": [
+  {
+   "mpn": "MCP111T-195I/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP111T-240E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP111T-270E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP111T-290E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP111T-300E/LB",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP111T-315E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP111T-450E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP111T-475E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP112T-290E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP112T-300E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP112T-315E/LB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP112T-475E/LB",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "VOUT",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0cbcc579c26cd25705a229c8523a38d8.pdf?productCode=C625163",
+   "revision": "DS20001889F",
+   "retrieved": "2026-12-25",
+   "sha256": "8cfcaedafe8089314017e8e45e2b6d1b9681d0853714498344d29b32d76c082b",
+   "note": "copy of the maker's sheet kept by LCSC under C625163"
+  }
+ ],
+ "package": {
+  "name": "SC-70 (LB)",
+  "body_mm": [
+   2,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.65,
+    0.85,
+    0.5
+   ],
+   [
+    "2",
+    -1.1,
+    0.65,
+    0.85,
+    0.5
+   ],
+   [
+    "3",
+    1.1,
+    0,
+    0.85,
+    0.5
+   ]
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "VSS",
+   "3": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 20 land pattern C04-2060B"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.857,
+   "typ": 2.93,
+   "max": 3.003,
+   "cond": "falling supply, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.49,
+   "cond": "the limits of the threshold from its typical 2.930 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 2 VDD trip point",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "min": 29.0,
+   "max": 176.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "typ": 0.09,
+   "cond": "no time-out: the delay from the rising supply to the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "10 uA, output below 0.2 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "0.5 mA, supply at the lowest threshold",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 5.5,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "supply_A": {
+   "max": 1.75e-06,
+   "cond": "1 to 5.5 V; the sheet prints the typical value as below 1 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.75e-06,
+   "cond": "1 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 130.0,
+   "cond": "from 250 mV above the highest to 250 mV below the lowest threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "specified range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 340.0,
+   "cond": "SC-70",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature with power applied",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "threshold_25C_V": {
+   "min": 2.886,
+   "typ": 2.93,
+   "max": 2.974,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_drain_leakage_uA": {
+   "typ": 0.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 2-18 is measured on MCP111-195, MCP112-300, MCP112-475 alone."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

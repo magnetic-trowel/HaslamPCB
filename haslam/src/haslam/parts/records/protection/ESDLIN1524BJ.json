@@ -1,0 +1,348 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDLIN1524BJ",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDLIN1524BJ: one-line asymmetric LIN bus protector, +24 V and -15 V, in SOD323; stand-off 24 V, clamps at 50 V max at 3 A (8/20 us pulse), 16 pF.",
+ "family": "ST ESDLIN1524BJ",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c8963e73b96c9274e533aa79ea058553.pdf?productCode=C130452",
+   "revision": "ESDLIN1524BJ, DocID12658 Rev 4, October 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "3554c5d4bde0a4c97835ef07482dcfdbd1bf42ac0fd267ccc3efab92f3df0a71"
+  }
+ ],
+ "package": {
+  "name": "SOD323 (ST, ESDLIN1524BJ)",
+  "body_mm": [
+   1.66,
+   1.28,
+   1.17
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.07,
+    0,
+    0.86,
+    0.54
+   ],
+   [
+    2,
+    1.07,
+    0,
+    0.86,
+    0.54
+   ]
+  ],
+  "loc": "p. 7 Figure 13 footprint: pads 0.86 x 0.54 mm, 1.28 mm between them, 3.00 mm over both; body middles, height maximum",
+  "note": "The bar indicates pin 1.",
+  "pins": {
+   "2": "LIN line (24 V side)",
+   "1": "GND (bar, 15 V side)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "2",
+    "1"
+   ]
+  ],
+  "lines": [
+   "2"
+  ],
+  "reference": "1"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "pin 2 positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vrwm_negative_V": {
+   "max": 15.0,
+   "cond": "pin 1 positive; magnitude",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 25.4,
+   "typ": 27.8,
+   "max": 30.3,
+   "cond": "5 mA, pin 2 positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_negative_V": {
+   "min": 17.1,
+   "typ": 18.9,
+   "max": 20.3,
+   "cond": "5 mA, pin 1 positive; magnitude",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.05,
+   "cond": "24 V, pin 2 positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 16.0,
+   "max": 20.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us, pin 2 positive; 5 A with pin 1 positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 160.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "ISO 10605, 330 pF, 330 Ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "ISO 10605, 330 pF, 330 Ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 40.0,
+   "cond": "1 A, 8/20 us pulse, pin 2 positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 50.0,
+   "cond": "8/20 us pulse, pin 2 positive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.005,
+     30.3
+    ],
+    [
+     1.0,
+     40.0
+    ],
+    [
+     3.0,
+     50.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 2 positive, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.005,
+     20.3
+    ],
+    [
+     1.0,
+     25.0
+    ],
+    [
+     5.0,
+     35.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 1 positive, maxima, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     15.99
+    ],
+    [
+     0.144,
+     15.63
+    ],
+    [
+     0.2306,
+     15.26
+    ],
+    [
+     0.3748,
+     14.94
+    ],
+    [
+     0.8384,
+     13.28
+    ],
+    [
+     1.097,
+     12.71
+    ],
+    [
+     1.184,
+     12.43
+    ],
+    [
+     1.474,
+     11.98
+    ],
+    [
+     1.561,
+     11.74
+    ],
+    [
+     1.705,
+     11.62
+    ],
+    [
+     1.791,
+     11.42
+    ],
+    [
+     2.284,
+     10.85
+    ],
+    [
+     2.428,
+     10.77
+    ],
+    [
+     2.514,
+     10.61
+    ],
+    [
+     3.499,
+     9.842
+    ],
+    [
+     5.175,
+     8.993
+    ],
+    [
+     6.621,
+     8.466
+    ],
+    [
+     8.441,
+     7.979
+    ],
+    [
+     9.772,
+     7.778
+    ],
+    [
+     10.0,
+     7.657
+    ],
+    [
+     10.99,
+     7.536
+    ],
+    [
+     11.1,
+     7.455
+    ],
+    [
+     12.89,
+     7.251
+    ],
+    [
+     12.98,
+     7.171
+    ],
+    [
+     15.7,
+     6.848
+    ],
+    [
+     18.01,
+     6.687
+    ],
+    [
+     18.1,
+     6.603
+    ],
+    [
+     23.99,
+     6.2
+    ]
+   ],
+   "cond": "24 V side, 1 MHz, 30 mV rms, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

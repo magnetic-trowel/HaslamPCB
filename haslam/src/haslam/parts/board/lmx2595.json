@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2595",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2595",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2595.pdf",
+   "revision": "SNAS736C, June 2017, revised April 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "72f6068e9dcd2578ff9457055d50f560163009b621e779b3fbcd4047cc277ded"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.34,
+   "cond": "ICC, one output at 14 GHz, 3 dBm: typ 340 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.34,
+   "cond": "ICC, one output at 14 GHz, 3 dBm: typ 340 mA, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One output at 14 GHz 340 mA typ, held in reset 170 mA, powered down 5 mA. No maximum is printed; the second output and the doubler take more.",
+   "used": "that state; the busiest state printed, so also the high end."
+  }
+ ]
+}

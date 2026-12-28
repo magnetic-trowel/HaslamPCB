@@ -4,7 +4,7 @@
  "manufacturer": "Texas Instruments",
  "class": "controller",
  "status": "research record",
- "summary": "TPS610995DRVR: 0.7-5.5 V input synchronous step-up converter with integrated 250/300 mohm switches, 1 A valley current limit with a 0.35 A current ripple, 3.6 V fixed output, 1 uA quiescent current, pass-through when the input is higher than the output, WSON-6 (DRV0006A).",
+ "summary": "TPS610995DRVR: 0.7-5.5 V input synchronous step-up converter with integrated switches of 250/300 mohm at 5 V output (300/350 at 3.3 V), 1 A valley current limit with a current ripple of 0.35 A at 5 V output, 3.6 V fixed output, 1 uA quiescent current, pass-through when the input is higher than the output, WSON-6 (DRV0006A).",
  "family": "TPS61099 (adjustable) and the fixed TPS610992 to TPS610997, one data sheet",
  "variants": [
   {
@@ -14,6 +14,34 @@
   {
    "mpn": "TPS610995DRVR",
    "note": "this record"
+  },
+  {
+   "mpn": "TPS61099YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS610992YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS610993YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS610994YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS610995YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS610996YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS610997YFFR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -66,25 +94,25 @@
   },
   "theta_ja_K_W": {
    "typ": 71.7,
-   "cond": "DRV, JEDEC board",
+   "cond": "DRV, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 83.0,
-   "cond": "DRV, JEDEC board",
+   "cond": "DRV, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 33.9,
-   "cond": "DRV, JEDEC board",
+   "cond": "DRV, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 14.4,
-   "cond": "DRV, JEDEC board",
+   "cond": "DRV, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -119,21 +147,23 @@
    "loc": "p. 5 Specifications"
   },
   "switch_low_side_mohm": {
-   "typ": 250.0,
-   "cond": "VOUT 5.0 V; 300 at 3.3 V, 400 at 1.8 V",
+   "min": 250.0,
+   "max": 300.0,
+   "cond": "3.6 V lies between the printed rows for 5 and 3.3 V: their typical values",
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
   "switch_high_side_mohm": {
-   "typ": 300.0,
-   "max": 350.0,
-   "cond": "VOUT 5.0 V; 350 typ at 3.3 V, 500 typ at 1.8 V",
+   "min": 300.0,
+   "max": 450.0,
+   "cond": "3.6 V lies between the printed rows for 5 and 3.3 V: 300 typ, 350 max and 350 typ, 450 max",
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
   "current_ripple_A": {
-   "typ": 0.35,
-   "cond": "VOUT 5.0 V; 300 mA at 3.3 V, 250 mA at 1.8 V",
+   "min": 0.3,
+   "max": 0.35,
+   "cond": "3.6 V lies between the printed rows for 5 and 3.3 V: their typical values",
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
@@ -169,6 +199,13 @@
    "cond": "junction temperature falling",
    "src": "ds",
    "loc": "p. 6 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   },
   "output_V": {
    "min": 3.53,
@@ -216,17 +253,17 @@
    "method": "model"
   },
   "model_switch_low_side_mohm": {
-   "typ": 250.0,
-   "cond": "one switch for every output voltage",
+   "typ": 300.0,
+   "cond": "SW to ground (S3), the same for every output voltage",
    "src": "model",
-   "loc": "TPS610995_TRANS.LIB: .MODEL _u3_S4 Ron=250m",
+   "loc": "TPS610995_TRANS.LIB: .MODEL _u3_S3 Ron=300m",
    "method": "model"
   },
   "model_switch_high_side_mohm": {
-   "typ": 300.0,
-   "cond": "rectifier switch",
+   "typ": 250.0,
+   "cond": "rectifier, SW to VOUT (S4)",
    "src": "model",
-   "loc": "TPS610995_TRANS.LIB: .MODEL _u3_S3 Ron=300m",
+   "loc": "TPS610995_TRANS.LIB: .MODEL _u3_S4 Ron=250m",
    "method": "model"
   }
  },
@@ -239,7 +276,7 @@
    "set_by": "none"
   },
   "output_setting": {
-   "expr": "TPS61099: V_OUT = 1.0 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "expr": "TPS61099: V_OUT = 1.0 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground). Fixed versions: FB goes to ground, the divider is inside",
    "src": "ds",
    "loc": "feedback reference voltage, p. 5",
    "check": "V_OUT 5 V with R2 100 kohm: R1 = 400 kohm (computed)"
@@ -270,9 +307,6 @@
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
  ],
- "notes": [
-  "FB goes to ground on the fixed version."
- ],
  "package": {
   "name": "WSON-6 (DRV0006A)",
   "body_mm": [
@@ -287,7 +321,7 @@
    "4": "EN",
    "5": "SW",
    "6": "VIN",
-   "7": "EP"
+   "7": "GND (exposed pad)"
   },
   "lands_mm": [
    [
@@ -342,5 +376,19 @@
   ],
   "src": "ds",
   "loc": "p. 29 DRV0006A land pattern"
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_high_side_mohm",
+    "model_switch_high_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_high_side_mohm: the data sheet gives min 300/max 450 (3.6 V lies between the printed rows for 5 and 3.3 V: 300 typ, 350 max and 350 typ, 450 max; p. 5 Specifications), the maker's model typ 250 (rectifier, SW to VOUT (S4))."
+  }
+ ],
+ "notes": [
+  "FB goes to ground on the fixed version."
+ ]
 }

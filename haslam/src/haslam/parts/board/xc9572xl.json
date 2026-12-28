@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9572XL",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "XC9572XL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3d149c5857b8a4f0d4f8735395b17825.pdf",
+   "revision": "DS057 (v2.0) April 3, 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "658863fc1c4034b9658fa893ef9ab5515f98c8ed2baca6c1f5fe5d9cf477285a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "operating supply current, low power mode, 1 MHz, no load: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, ICC"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "VCCINT, supply of the internal logic: min 3.0 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The printed current is at 1 MHz, far below the clock of most boards. The formula on page 1 adds 0.04 x toggling share x macrocells mA per MHz: with all 72 in use and its 12 % toggling 0.35 mA per MHz. The sheet prints no maximum. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The printed operating current as the nominal value."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS91M040",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS91M040(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds91m040.pdf",
+   "revision": "SNLS283M, February 2008, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "9be2a4c2c06208b6ae493a055e4170eec7d1f4b2067bf05663655846ccb9d397"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.067,
+   "cond": "ICCD, driver, RL = 50 ohm: typ 67 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.075,
+   "cond": "ICCD, driver, RL = 50 ohm: max 75 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.032,
+   "cond": "ICCR, receivers only: typ 32 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Four drivers into 50 ohm 67 mA typ, 75 mA max; receivers only 32 mA; outputs off 22 mA.",
+   "used": "all drivers on; receivers only as the low end."
+  }
+ ]
+}

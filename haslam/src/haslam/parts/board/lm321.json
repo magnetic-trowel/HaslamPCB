@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM321",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM321(?!LV|[0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm321.pdf",
+   "revision": "SNOS935C, February 2001, revised December 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "e3d705f7dd3ce13abfb77cd72d3d2e5e74b543c7cc594806984d133dd50f44ab"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00043,
+   "cond": "IS supply current, no load, V+ = 5 V, V- = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00115,
+   "cond": "IS supply current, no load, V+ = 5 V, maximum",
+   "src": "ds",
+   "loc": "p. 4, 6.5 Electrical Characteristics"
+  }
+ }
+}

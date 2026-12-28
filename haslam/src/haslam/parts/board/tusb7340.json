@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB7340",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB7340(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb7340.pdf",
+   "revision": "SLLSE76R",
+   "retrieved": "2026-12-25",
+   "sha256": "4b753625a88f9bb4f9c0c9fc39ade244431a2613685f6052791b2698b9991b9c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.712,
+   "cond": "computed: 597 mA + 115 mA, two devices at SuperSpeed, typical",
+   "src": "ds",
+   "loc": "p. 13, power consumption table",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.995,
+   "cond": "computed: 880 mA + 115 mA, four devices at SuperSpeed, typical, the busiest state",
+   "src": "ds",
+   "loc": "p. 13, power consumption table",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.067,
+   "cond": "computed: 63 mA + 4 mA, device idle, typical",
+   "src": "ds",
+   "loc": "p. 13, power consumption table",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Two rails, 1.05 V and 3.3 V; the values are the sum of both, typical: one SuperSpeed device 420 + 115 mA, two 597 + 115 mA, four 880 + 115 mA, no device 63 + 4 mA.",
+   "used": "two devices transferring at SuperSpeed as nominal, four as the high end; without a device the chip only waits, so that is the low end."
+  }
+ ]
+}

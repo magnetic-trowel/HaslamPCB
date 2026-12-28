@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CB3T3257",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CB3T3257(?![0-9])",
+ "summary": "SN74CB3T3257: quad 2-to-1 bus switch, 5 V tolerant level shifter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cb3t3257.pdf",
+   "revision": "SCDS149B - OCTOBER 2003 - REVISED DECEMBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "0517abdbbc57970e19fe73e74025b9881ab804cd48f7345fde6ccdeabf03b721"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, VCC = 3.6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "CI, control input, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "rON, VCC = 3 V, VI = 0 V, IO = 32 mA",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 120.0,
+   "max": 130.3,
+   "cond": "junction to ambient, by package: DGV 120, PW 129.1, DYY 130.3",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

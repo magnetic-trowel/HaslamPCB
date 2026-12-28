@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACS711",
+ "manufacturer": "Allegro",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)ACS711",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/acs711-datasheet.pdf",
+   "revision": "ACS711A-DS, Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "be02d41a71b47dc3af0c0a097c21b2b320a26a45fb882a1e6c319669a9dc2c36"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "quiescent current 4 mA typ, VCC = 3.3 V, output open",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0055,
+   "cond": "quiescent current 5.5 mA max, VCC = 3.3 V, output open",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

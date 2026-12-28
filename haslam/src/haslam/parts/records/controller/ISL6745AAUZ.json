@@ -1,0 +1,306 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6745AAUZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6745AAUZ: double-ended voltage-mode PWM controller for half-bridge and full-bridge converters, two 1 A gate drivers with a supply pin of their own, adjustable dead time, oscillator to 2 MHz, MSOP-10 (M10.118).",
+ "family": "ISL6745A",
+ "variants": [
+  {
+   "mpn": "ISL6745AAUZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6745AAUZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6745a-datasheet",
+   "revision": "FN6703 Rev.2.00",
+   "retrieved": "2026-12-25",
+   "sha256": "5febc0946e79c49c915c1700e068e14b50529bfa7451e623c6c9d7508ea1c80c"
+  }
+ ],
+ "package": {
+  "name": "MSOP-10 (M10.118)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.4,
+    0.29
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.4,
+    0.29
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.4,
+    0.29
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.4,
+    0.29
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.4,
+    0.29
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.4,
+    0.29
+   ]
+  ],
+  "pins": {
+   "1": "SS",
+   "2": "RTD",
+   "3": "VERR",
+   "4": "CS",
+   "5": "CT",
+   "6": "GND",
+   "7": "OUTA",
+   "8": "OUTB",
+   "9": "VDDP",
+   "10": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 12 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 16.0,
+   "cond": "supply voltage range, typical",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 155.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "startup_uA": {
+   "max": 175.0,
+   "cond": "VDD below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_1nF_uA": {
+   "typ": 5000.0,
+   "max": 8500.0,
+   "cond": "1 nF at each output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 5.9,
+   "typ": 6.3,
+   "max": 6.6,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.3,
+   "typ": 5.7,
+   "max": 6.3,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.6,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 550.0,
+   "typ": 600.0,
+   "max": 650.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 35.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 94.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "timing_current_uA": {
+   "min": 143.0,
+   "typ": 156.0,
+   "max": 170.0,
+   "cond": "CT pin, charging",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 17.0,
+   "max": 60.0,
+   "cond": "1 nF, VDD 12 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 60.0,
+   "cond": "1 nF, VDD 12 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VDD 9 to 16 V, RTD 51.1 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1/(t_C + t_D), t_C = 1.25e4*C_T, t_D = R_TD*C_T/55, C_T from CT to GND, R_TD from RTD to GND; each output switches at half of it",
+   "src": "ds",
+   "loc": "p. 9 eq. 2 to 4, gain of 55 p. 5",
+   "method": "text",
+   "check": "computed: 470 pF, 51.1 kohm: 158 kHz of the oscillator",
+   "set_by": "capacitor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.6 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a capacitor and a resistor; the tables give no test point."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names 2 MHz as the highest clock of the oscillator and no lower end."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "reference_V",
+   "reason": "No voltage error amplifier inside: the error signal comes from outside at VERR."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "No voltage error amplifier inside: the error signal comes from outside at VERR."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.6 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the current with 1 nF at each output (quiescent_1nF_uA)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -98,10 +98,10 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 1.5,
    "typ": 2.0,
-   "cond": "output current; falls with the voltage across the part (figures 16 and 17)",
+   "cond": "printed as ISC, \"Output current\"; falls with the voltage across the part (figures 16 and 17)",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table"
   },
@@ -120,7 +120,7 @@
   },
   "theta_jc_K_W": {
    "typ": 15.0,
-   "cond": "SOT-223",
+   "cond": "junction to case, SOT-223",
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
@@ -186,7 +186,8 @@
    "cond": "VIN = VOUT + 1 V",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LDL1117S15R"
   },
   "esr_max_vs_cout": {
    "x": "cout_uF",
@@ -197,7 +198,7 @@
      6.1
     ],
     [
-     22,
+     22.0,
      6.3
     ]
    ],
@@ -205,14 +206,15 @@
    "src": "ds",
    "loc": "p. 12 Figure 21 stability plan",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "LDL1117S15R"
   },
   "esr_min_vs_cout": {
    "x": "cout_uF",
    "y": "esr_ohm",
    "points": [
     [
-     1,
+     1.0,
      0.02
     ],
     [
@@ -220,15 +222,23 @@
      0.021
     ],
     [
+     3.377,
+     0.0169
+    ],
+    [
      4.7,
      0.0143
     ],
     [
-     10,
+     10.0,
      0.0177
     ],
     [
-     22,
+     15.58,
+     0.01402
+    ],
+    [
+     22.0,
      0.0117
     ]
    ],
@@ -236,7 +246,8 @@
    "src": "ds",
    "loc": "p. 12 Figure 20 stability plan",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "LDL1117S15R"
   }
  },
  "package": {
@@ -266,6 +277,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only current_short_A"
   }
  ]
 }

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA129",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA129(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina128.pdf",
+   "revision": "SBOS051G, October 1995, revised January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "971d68f301b07e81031e05040a872018f02cdae4c7913ed0171eba39a1cd67d4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "VS, single supply",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "quiescent current 700 uA typ, VIN = 0 V, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.00075,
+   "cond": "quiescent current 750 uA max, VIN = 0 V, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)"
+  }
+ }
+}

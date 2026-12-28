@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EG2133",
+ "manufacturer": "EG Micro",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "EG2133: 1.2 A source / 1.4 A sink three-phase half-bridge driver, three high-side inputs and three inverted low-side inputs with interlock and dead time, 300 V, for external bootstrap diodes, TSSOP-20.",
+ "family": "EG Micro EG2133, 300 V three-phase half-bridge driver",
+ "variants": [
+  {
+   "mpn": "EG2133",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/513f070ea227b95180e172d255d5eea1.pdf?productCode=C190343",
+   "revision": "EG2133 芯片数据手册 V1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "cb1763c8cf9df8e3c324a0958ebc8f93f5af208902fe2258549345f49cbd9245",
+   "note": "copy of the maker's sheet kept by LCSC under C190343"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-20",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "HIN1",
+   "2": "HIN2",
+   "3": "HIN3",
+   "4": "LIN1*",
+   "5": "LIN2*",
+   "6": "LIN3*",
+   "7": "VCC",
+   "8": "GND",
+   "9": "LO3",
+   "10": "LO2",
+   "11": "LO1",
+   "12": "VS3",
+   "13": "HO3",
+   "14": "VB3",
+   "15": "VS2",
+   "16": "HO2",
+   "17": "VB2",
+   "18": "VS1",
+   "19": "HO1",
+   "20": "VB1"
+  },
+  "src": "ds",
+  "loc": "p. 12 TSSOP20 outline, middles of the printed limits, maximum height"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 6,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 5 and 6 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.2,
+   "cond": "output at 0 V, pulse up to 10 us",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.4,
+   "cond": "output at 12 V, pulse up to 10 us",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 7.0,
+   "max": 10.0,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 3.0,
+   "max": 4.5,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "low side, to the output rising",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "low side, to the output falling",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 25.0,
+   "max": 200.0,
+   "cond": "1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 20.0,
+   "max": 100.0,
+   "cond": "1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times (CL=1nF)",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC of the switching times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "VCC, inputs at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "hs_max_V": {
+   "max": 300.0,
+   "cond": "the ratings limit the boot pin to this value and the bridge pin to the boot pin; no operating range is printed",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_open_uA": {
+   "max": 300.0,
+   "cond": "VCC 12 V, inputs open",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "boot to bridge, inputs at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "boot and bridge at 300 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_high_on_ns": {
+   "typ": 220.0,
+   "max": 400.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 300.0,
+   "cond": "internal, fixed, no load",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The table prints the quiescent current of VCC twice: 300 uA at most with open inputs, 0.1 uA typical and 10 uA at most with driven inputs.",
+  "The table prints the output drops in amperes; they are read as volts."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "dvdt_immunity_V_ns",
+   "reason": "The sheet gives no slew rate of the bridge pin."
+  },
+  {
+   "key": "boot_supply_V",
+   "reason": "The sheet prints the absolute limit of 25 V between the boot and bridge pins only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

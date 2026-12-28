@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATA6561",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "ATA6561(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/20005991B.pdf",
+   "revision": "DS20005991B",
+   "retrieved": "2026-12-24",
+   "sha256": "614139eaed80df36969f78df73c0b98f4437a1ccc60286cd0bacf867da92e686"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VVCC 4.5 to 5.5 V (VIO 2.8 to 5.5 V)",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics, Supply pin VCC"
+  },
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "IVCC_dom normal mode, dominant, VTXD = 0 V, 60 ohm bus load: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics, Supply pin VCC"
+  },
+  "supply_min_A": {
+   "typ": 0.0025,
+   "cond": "IVCC_sil silent mode, VTXD = VVIO: typ 2.5 mA",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics, Supply pin VCC"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "IVCC_dom dominant maximum",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics, Supply pin VCC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the bus state: silent mode 1.9 / 2.5 / 3.2 mA (min / typ / max), normal mode recessive 2 to 5 mA (no typical value), normal mode dominant 20 / 50 / 70 mA, standby 7 uA typ (12 uA max). The pin VIO draws 80 uA (recessive) or 350 uA (dominant) typ additionally.",
+   "used": "range from the silent-mode typical (the quietest state of a node on a running bus) to the dominant maximum, with the dominant typical as the nominal value: a node that transmits draws the dominant current for the time it holds the bus dominant, and how long that is depends on the bus traffic, which the data sheet does not give."
+  }
+ ]
+}

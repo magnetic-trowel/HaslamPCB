@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM45BIM3, LM45CIM3",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)LM45(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm45.pdf",
+   "revision": "SNIS117C, August 1999, revised February 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "8e8a97187b53b7dbcc5a78bebe65db02659fd4f1e012195f186877daead7cb96"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 10,
+   "cond": "+VS",
+   "src": "ds",
+   "loc": "p. 2, electrical specifications"
+  },
+  "supply_A": {
+   "max": 0.00012,
+   "cond": "quiescent current, 4 to 10 V, 25 C: max 120 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00016,
+   "cond": "quiescent current, 4 to 10 V, over temperature: max 160 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ }
+}

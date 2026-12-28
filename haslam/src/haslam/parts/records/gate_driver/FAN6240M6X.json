@@ -1,0 +1,265 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN6240M6X",
+ "manufacturer": "onsemi",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "FAN6240M6X: synchronous rectifier controller with gate driver for one MOSFET of a discontinuous flyback converter: the drain voltage of the MOSFET switches the gate, no logic input; 2.8 to 20 V supply, internal 5 V supply of the gate, adaptive dead time, up to 200 kHz, SOT-23-6 (MA06E).",
+ "family": "FAN6240",
+ "control": "drain voltage",
+ "variants": [
+  {
+   "mpn": "FAN6240M6X",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/20a4773238f8834f6b82e4394ccc3698.pdf?productCode=C606017",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "a583a7439feba5a6e89907379989cd2bcc1684437c643c865e17b83d154e3c64",
+   "note": "copy of the maker's sheet kept by LCSC under C606017"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (MA06E)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1,
+    0.7
+   ],
+   [
+    2,
+    -1.3,
+    -0.0,
+    1,
+    0.7
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    5,
+    1.3,
+    -0.0,
+    1,
+    0.7
+   ],
+   [
+    6,
+    1.3,
+    -0.95,
+    1,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "GATE",
+   "2": "GND",
+   "3": "VDD",
+   "4": "VIN",
+   "5": "SOURCE",
+   "6": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "p. 9 drawing with land pattern, pins p. 4"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "1 gate driver output",
+   "src": "ds",
+   "loc": "p. 4 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 2.8,
+   "max": 20.0,
+   "cond": "VIN, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.1,
+   "typ": 3.4,
+   "max": 3.7,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 20.0,
+   "cond": "output rising, VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 20.0,
+   "cond": "output falling, VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 10.0,
+   "cond": "1 to 4 V, 3.3 nF, VIN 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "cond": "4 to 1 V, 3.3 nF, VIN 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 3.3,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "computed"
+  },
+  "switching_supply_V": {
+   "typ": 6,
+   "cond": "supply of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "max": 235.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "drain_sense_abs_max_V": {
+   "min": -1.0,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "supply_mA": {
+   "typ": 2.0,
+   "max": 3.5,
+   "cond": "100 kHz, 3.3 nF, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_supply_V": {
+   "min": 5.0,
+   "typ": 5.25,
+   "max": 5.5,
+   "cond": "VDD, VIN 20 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_threshold_mV": {
+   "min": -235.0,
+   "typ": -210.0,
+   "max": -185.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 300.0,
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "lower limit",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 1000.0,
+   "typ": 1200.0,
+   "max": 1400.0,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "typ": 290.0,
+   "cond": "target of the tuning",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rout_high_ohm",
+   "reason": "The table gives the output voltages without a current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The table gives the output voltages without a current."
+  },
+  {
+   "key": "source_current_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sink_current_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the operating current is given (supply_mA)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the ratings is given (tj_abs_max_C). The electrical table holds for TJ -40 to 125 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

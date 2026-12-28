@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25Q128JW",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25Q128JW",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/70fc4c5c1b8da492957e5b99bf0a9a17.pdf?productCode=C2689660",
+   "revision": "Revision E",
+   "retrieved": "2026-12-24",
+   "sha256": "f83b49e22e8a4455dba5236c13e38711227605fcb1d8aa43e22f44cfbac7f238"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "ICC4 page program current: typ 15 mA",
+   "src": "ds",
+   "loc": "p. 63, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC4 page program current: max 20 mA",
+   "src": "ds",
+   "loc": "p. 63, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read currents are printed as maxima: 15, 18 and 20 mA at 50, 80 and 104 MHz; program and erase 15 mA typ, 20 mA max. The chip runs at 1.8 V.",
+   "used": "program or erase, typ, as nominal; the maxima of reading at 104 MHz and of program and erase agree."
+  }
+ ]
+}

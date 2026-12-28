@@ -1,0 +1,179 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MM5Z5V1T1G",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MM5Z5V1T1G: 5.1 V, 4.8 to 5.4 V, 500 mW Zener diode, SOD-523, at most 60 ohm at 5 mA.",
+ "family": "onsemi MM5Z series, Zener voltage regulator, 500 mW",
+ "variants": [
+  {
+   "mpn": "MM5Z5V1T1G",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mm5z2v4t1-d.pdf",
+   "revision": "MM5Z2V4T1/D, April 2025, Rev. 19",
+   "retrieved": "2026-12-25",
+   "sha256": "6193cd63c7867ae00700bdd7aaec9ed7fd37019d2b696cdea6afc9c1e2f86694",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 4.8,
+   "typ": 5.1,
+   "max": 5.4,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 60.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 500.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "VR 2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 2.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tempco_mV_K": {
+   "min": -2.7,
+   "max": 1.2,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, all types",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 225.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "FR-4 board (note 1), 25 C; derate 4.0 mW/K above",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 250.0,
+   "cond": "FR-4 board (note 1)",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction and storage temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vz_1mA_V": {
+   "min": 4.2,
+   "max": 5.3,
+   "cond": "1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "package": {
+  "name": "SOD-523 (onsemi CASE 502)",
+  "body_mm": [
+   1.3,
+   0.9,
+   0.7
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.66,
+    0,
+    0.48,
+    0.4
+   ],
+   [
+    2,
+    0.66,
+    0,
+    0.48,
+    0.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 4 case outline 502, maxima, style 1 pin 1 cathode; recommended mounting footprint: pads 0.48 x 0.40 mm, 1.80 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet has tables and a derating figure only; the table gives maxima of impedance at two currents and of capacitance at 0 V"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet has tables and a derating figure only; the table gives maxima of impedance at two currents and of capacitance at 0 V"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet has tables and a derating figure only; the table gives maxima of impedance at two currents and of capacitance at 0 V"
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library was not searched for this series"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

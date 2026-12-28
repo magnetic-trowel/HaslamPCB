@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1SMA4746",
+ "manufacturer": "Panjit",
+ "class": "zener",
+ "status": "research record",
+ "summary": "1SMA4746: 18 V, 17.1 to 18.9 V, 1 W Zener diode, SMA, at most 20 ohm at 14 mA.",
+ "family": "Panjit 1SMA47xx series, Zener diode, passivated junction, 1 W",
+ "variants": [
+  {
+   "mpn": "1SMA4746",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/1SMA4728_SERIES.pdf",
+   "revision": "1SMA4728_SERIES-REV.10S, May 15, 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "cbc0f6d7b775a9cbf6621e40813cbfa752c1c7793df57bbbd175c7bc456b41b2",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 17.1,
+   "typ": 18.0,
+   "max": 18.9,
+   "cond": "14 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 14.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 20.0,
+   "cond": "14 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 750.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 13.7 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 13.7,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 61.0,
+   "cond": "VR 0 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 5 Figure 9",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "TA 50 C, mounted on 5 mm2 land areas of 0.013 mm copper (note A)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "typical, minimum recommended pad layout (note D)",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifsm_A": {
+   "max": 10.0,
+   "cond": "8.3 ms single half sine wave on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     34.8
+    ],
+    [
+     5,
+     9.85
+    ],
+    [
+     20,
+     5.38
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage",
+   "loc": "p. 4 Figure 7",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     17.864
+    ],
+    [
+     1.5,
+     17.879
+    ],
+    [
+     2,
+     17.89
+    ],
+    [
+     3,
+     17.907
+    ],
+    [
+     5,
+     17.931
+    ],
+    [
+     7,
+     17.95
+    ],
+    [
+     10,
+     17.973
+    ],
+    [
+     14.0,
+     18.0
+    ],
+    [
+     15,
+     18.006
+    ],
+    [
+     20,
+     18.035
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 4 Figure 7 and the table of electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 14 mA plus the integral of zz_vs_iz"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     61.0
+    ],
+    [
+     1.0,
+     41.3
+    ],
+    [
+     9.0,
+     29.7
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 5 Figure 9",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     2,
+     0.7522
+    ],
+    [
+     3,
+     0.7639
+    ],
+    [
+     5,
+     0.7787
+    ],
+    [
+     7,
+     0.7885
+    ],
+    [
+     10,
+     0.7999
+    ],
+    [
+     20,
+     0.8571
+    ],
+    [
+     30,
+     0.8906
+    ],
+    [
+     50,
+     0.9327
+    ],
+    [
+     70,
+     0.9604
+    ],
+    [
+     100,
+     0.9898
+    ],
+    [
+     200,
+     1.047
+    ]
+   ],
+   "cond": "25 C, the maximum line of the two that the figure draws",
+   "loc": "p. 5 Figure 10",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "1SMA4728"
+  }
+ },
+ "package": {
+  "name": "SMA (DO-214AC, Panjit)",
+  "body_mm": [
+   4.6,
+   2.9,
+   2.44
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.865,
+    0,
+    2.07,
+    2.06
+   ],
+   [
+    2,
+    1.865,
+    0,
+    2.07,
+    2.06
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 package drawing SMA, maxima, pin 1 cathode; p. 6 mounting pad layout: pads 2.07 x 2.06 mm, gap 1.66, 5.80 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "FIGURE 2 draws ranges of the temperature coefficient; part a covers 6.8 to 12 V, the axis of part b does not read (its labels are not in a scale)"
+  },
+  {
+   "key": "vf_V",
+   "reason": "FIGURE 10 draws forward curves; the tables give no forward limit"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "the tables give no forward limit and so no test current"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

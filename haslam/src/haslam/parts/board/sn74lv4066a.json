@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LV4066A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LV4066A(?![0-9])",
+ "summary": "SN74LV4066A: quad analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lv4066a.pdf",
+   "revision": "SCLS427J - APRIL 1999 - REVISED FEBRUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "f7a68beb15cfaac48fe06cabf309482a9f73072c40750c24684f0aaa088b3809"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, static, -40°C to 85°C, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 4.5,
+   "cond": "Cpd, CL = 50 pF, f = 10 MHz 25°C 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 0.6,
+   "max": 4.0,
+   "cond": "tpd, COM or Yn to Yn or COM, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 91.9,
+   "max": 150.6,
+   "cond": "junction to ambient, by package: D 128.8, PW 150.6, RGY 91.9",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM811",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)STM81[012]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c365470b24eb033dfb78f613b33c8c5.pdf",
+   "revision": "Doc ID 9873 Rev 5, January 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "24f3f88facdeb21028443657ce934dc30d52610bb84e29607d36598b7e0602ca"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1,
+   "max": 5.5,
+   "cond": "VCC, 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 14, "
+  },
+  "supply_A": {
+   "typ": 7e-06,
+   "cond": "VCC below 5.5 V",
+   "src": "ds",
+   "loc": "p. 14, "
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "VCC below 5.5 V, maximum",
+   "src": "ds",
+   "loc": "p. 14, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Below 3.6 V: 5.5 uA typ, 10 max.",
+   "used": "the 5.5 V row"
+  }
+ ]
+}

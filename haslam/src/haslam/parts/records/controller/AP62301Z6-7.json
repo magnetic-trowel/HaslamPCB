@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP62301Z6-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP62301Z6-7: 4.2 to 18 V input, 3 A synchronous buck, 75/45 mohm switches, 750 kHz, constant on-time control, fixed-frequency mode down to no load, SOT-563.",
+ "family": "AP62300, AP62301, AP62300T",
+ "variants": [
+  {
+   "mpn": "AP62301Z6-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/39f294ec336cc1babd868de1c14c9ac3.pdf?productCode=C1880390",
+   "revision": "Rev. 4 - 2",
+   "retrieved": "2026-12-23",
+   "sha256": "a9c6bcf391ba2df0e2e81cd1c881f579b4fdf000e9ba87073920cb4ffba1e1cc",
+   "note": "copy of the maker's sheet kept by LCSC under C1880390"
+  }
+ ],
+ "package": {
+  "name": "SOT-563",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.635,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    2,
+    -0.635,
+    -0.0,
+    0.67,
+    0.3
+   ],
+   [
+    3,
+    -0.635,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    4,
+    0.635,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    5,
+    0.635,
+    -0.0,
+    0.67,
+    0.3
+   ],
+   [
+    6,
+    0.635,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "loc": "p. 21: nominal body, greatest height; p. 22 \"Suggested Pad Layout\": pads 0.67 x 0.30, rows 1.27 apart, 0.50 pitch, 0.60 between the rows. Pins from p. 3",
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "BST",
+   "5": "EN",
+   "6": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 160.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.2,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 7.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 275.0,
+   "cond": "VFB 0.85 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.9,
+   "max": 4.15,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.6,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 75.0,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 45.0,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_valley_A": {
+   "min": 3.2,
+   "typ": 3.7,
+   "max": 4.2,
+   "cond": "lower switch, not tested in production",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "typ": 750.0,
+   "cond": "VOUT 5 V, continuous conduction",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "typ": 220.0,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_rising_V": {
+   "typ": 1.2,
+   "max": 1.25,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_falling_V": {
+   "min": 1.04,
+   "typ": 1.1,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 2.5,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TJ 25 C, VIN 12 V; limits over -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 750 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "Typical, at 5 V output; a constant on-time.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "computed: R1 31.25 kohm, R2 10 kohm: 3.3 V (31.25 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "Only the limit in the lower switch is printed (current_limit_valley_A)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

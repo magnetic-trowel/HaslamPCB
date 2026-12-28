@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9E304FP4-LBZTL",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9E304FP4-LBZTL: 4.5 to 36 V input, 3 A synchronous buck, 100/60 mohm switches, 300 kHz, current-mode control with external compensation, light-load mode, TSOT23-8L.",
+ "family": "BD9E304FP4-LBZ",
+ "variants": [
+  {
+   "mpn": "BD9E304FP4-LBZTL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9e304fp4-lbz-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "c1b78603fcced42b461e6893c041ff284c485288e792dcf3c7837731f0d3ead2",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-8L",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 42",
+  "body_mm": [
+   2.92,
+   1.6,
+   0.95
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "GND",
+   "4": "FB",
+   "5": "COMP",
+   "6": "SS",
+   "7": "SW",
+   "8": "BOOT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 39.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "recommended operating conditions, note 1, the ratings allow 150 C",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 82.8,
+   "cond": "4-layer board (2s2p), 182.4 on one layer",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 45.0,
+   "max": 90.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 15.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 255.0,
+   "typ": 300.0,
+   "max": 345.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "min": 30.0,
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "upper switch, not tested at outgoing inspection (note 3)",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 3.0,
+   "typ": 3.5,
+   "max": 4.0,
+   "cond": "lower switch, not tested at outgoing inspection (note 3)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 4.05,
+   "typ": 4.25,
+   "max": 4.45,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.3,
+   "typ": 0.35,
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.2,
+   "max": 1.3,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_falling_V": {
+   "min": 1.0,
+   "typ": 1.1,
+   "max": 1.2,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 1.75,
+   "typ": 2.5,
+   "max": 3.25,
+   "cond": "SS open",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 2.5,
+   "max": 3.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gm_uS": {
+   "typ": 42.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 33"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 11.76,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 33"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.7,
+   "cond": "and at least 0.1 times VIN, highest: VIN times 0.8",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "cond": "SW, 30 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 300 kHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "255 to 345 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 33",
+   "check": "computed: R1 110 kohm, R2 15 kohm: 5.0 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -96,6 +96,10 @@ class Use(unittest.TestCase):
         self.assertTrue(rf.stable(r,.1,15.)[0])
         self.assertTrue(rf.stable(r,10.,1.)[0])
         self.assertIsNone(rf.stable(r,.1)[0])
+        for i in (15.,99.):                                             # the limit stands above the figure's 100 mA there
+            ok,why = rf.stable(get('TL431ACDBZR'),1.,i)
+            self.assertFalse(ok)
+            self.assertIn('of the figure needed',str(why))
         self.assertFalse(rf.stable(get('REF3425IDBVR'),.01)[0])
 
 

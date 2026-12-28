@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD233",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN65HVD23[345](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd233.pdf",
+   "revision": "SLLS557H, November 2002, revised November 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "f4873db5abea0d7eedfda21dcc9072ee52bc103f173e511cde174f80325d9323"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 6, 8.3 recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.056,
+   "cond": "computed: ICC dominant, no load, max 6 mA, plus VOD(D) max 3 V / 60 ohm = 50 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, driver: ICC and VOD(D)",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "max": 0.006,
+   "cond": "ICC, recessive, D at VCC, no load: max 6 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, driver"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The supply current is printed without a bus load, as a maximum only: 6 mA, dominant or recessive. With the bus terminated by 60 ohm the dominant differential voltage is 2 V typ, 3 V max, and that load current flows from VCC through the driver.",
+   "used": "recessive maximum for the low end, dominant into the 60 ohm bus (computed from the sheet maxima) as the high end; the evaluator assumes the nominal value from it."
+  }
+ ]
+}

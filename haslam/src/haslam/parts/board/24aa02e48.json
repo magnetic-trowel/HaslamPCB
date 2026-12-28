@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24AA02E48",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24AA025?E(48|64)(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7413a724c1c04fe88539bcd5657a2b12.pdf",
+   "revision": "DS20002124G",
+   "retrieved": "2026-12-24",
+   "sha256": "f846efffb9da99ee2d971436d0be546c57014cb047c8eb9f2d43fee2b2f2dcc6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "ICC write, VCC = 5.5 V, SCL = 400 kHz: typ 0.1 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, D8"
+  },
+  "supply_min_A": {
+   "typ": 5e-05,
+   "cond": "ICC read: typ 0.05 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, D9"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "ICC read: max 1 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, D9"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The maxima are 20 to 30 times the typical values (write 3 mA max against 0.1 mA typ); standby 10 nA.",
+   "used": "write typical as nominal, read typical as the low end, read maximum as the high end; the write maximum, for a 5 ms write at 5.5 V, is left out."
+  }
+ ]
+}

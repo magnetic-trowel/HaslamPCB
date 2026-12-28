@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AM26LV32",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "AM26LV32(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/am26lv32.pdf",
+   "revision": "SLLS202H, revised August 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "9a2044c1eae1d29944c23a39c401e55df2ded2c44867681e74103ee7e5b55723"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "ICC, no load, line inputs open: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.017,
+   "cond": "ICC, no load, line inputs open: max 17 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The value is without a load and without switching.",
+   "used": "as printed."
+  }
+ ]
+}

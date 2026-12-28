@@ -1,0 +1,264 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8117AFRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8117AFRZ: 4.5 to 60 V input, synchronous buck controller for external N-channel MOSFETs, 100 kHz to 2 MHz set by a resistor, valley current-mode control sensed at the lower MOSFET, input feed-forward, external compensation, 40 ns least on-time, internal 5 V supply, QFN-16 4 x 4 mm.",
+ "family": "ISL8117A",
+ "variants": [
+  {
+   "mpn": "ISL8117AFRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8117a-datasheet",
+   "revision": "Rev 1.00",
+   "retrieved": "2026-12-24",
+   "sha256": "84810c7ed06c1edf5756b9f8e512a3e3edac4129887786d286d9d098b8b399f9",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-16 4 x 4 mm, exposed pad",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 23: nominal body, greatest height; pins from p. 3 and p. 4",
+  "pins": {
+   "1": "MOD/SYNC",
+   "2": "PGOOD",
+   "3": "RT",
+   "4": "SS/TRK",
+   "5": "COMP",
+   "6": "FB",
+   "7": "PGND",
+   "8": "LGATE/OCS",
+   "9": "VCC5V",
+   "10": "ISEN",
+   "11": "PHASE",
+   "12": "UGATE",
+   "13": "BOOT",
+   "14": "VIN",
+   "15": "EXTBIAS",
+   "16": "EN",
+   "EP": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 62.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 62.5,
+   "cond": "PHASE",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 4000.0,
+   "cond": "active, not switching",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "vcc_V": {
+   "min": 4.85,
+   "typ": 5.1,
+   "max": 5.4,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.2,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_falling_V": {
+   "min": 3.35,
+   "typ": 3.5,
+   "max": 3.85,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_rising_V": {
+   "min": 1.25,
+   "typ": 1.6,
+   "max": 1.95,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_falling_V": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.55,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_uA": {
+   "typ": 2.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "1 % over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ea_gain_dB": {
+   "typ": 88.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ea_gbw_MHz": {
+   "typ": 8.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "typ": 308.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ramp_V": {
+   "typ": 0.6,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 250.0,
+   "typ": 300.0,
+   "max": 350.0,
+   "cond": "RT at GND",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 39.2/f_SW - 1.96, kohm and MHz; RT at GND 300 kHz, RT at VCC5V or open 600 kHz",
+   "src": "ds",
+   "loc": "p. 4 eq. 1",
+   "check": "1.05 MHz: 35.4 kohm (table, p. 8: 36 kohm).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), figures chosen for the check: R1 from the output to FB, R2 from FB to ground",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 45 kohm, R2 10 kohm: 3.3 V (45 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  },
+  "current_limit_setting": {
+   "expr": "R_OCSET = r_DS(on)*I_OC/(0.7 + 3.5*R_CS), kohm, mohm, A, R_CS in kohm; R_OCSET from LGATE/OCS to ground, 10 kohm when absent",
+   "src": "ds",
+   "loc": "p. 16 eq. 7, p. 4",
+   "check": "computed: 5 mohm, 30 A, R_CS 4 kohm: 10.2 kohm"
+  }
+ },
+ "notes": [
+  "PHASE is rated -5 V below 20 ns (p. 7).",
+  "Least on-time 60 ns in diode emulation (p. 14)."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "Set by a resistor at LGATE/OCS and the on-resistance of the lower MOSFET (p. 16); see equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a temperature range of -40 to 125 C and 150 C as the greatest junction temperature among the ratings."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "100 kHz to 2 MHz (p. 4), printed with two units; see equations.clock_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

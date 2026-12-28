@@ -1,0 +1,152 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LVK25R005FER",
+ "manufacturer": "Ohmite",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "LVK25R005FER: current-sense resistor, metal alloy chip with four terminals, 5 mohm, 1224.",
+ "family": "Ohmite LVK, four-terminal sense resistors",
+ "variants": [
+  {
+   "mpn": "LVK12R012FER",
+   "note": "own record"
+  },
+  {
+   "mpn": "LVK24R020FER",
+   "note": "own record"
+  },
+  {
+   "mpn": "LVK25R005FER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/62864922e72d928bf0818c5c7931586e.pdf?productCode=C2479080",
+   "revision": "rev 7/20-1",
+   "retrieved": "2026-12-25",
+   "sha256": "013ef8bf6c2a25188bba1516c866a3bbc19931ef5306bbed7473b2c76d4284ec",
+   "note": "copy of the maker's sheet kept by LCSC under C2479080"
+  }
+ ],
+ "package": {
+  "name": "1224",
+  "body_mm": [
+   6.4,
+   3.2,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.15,
+    -1.8,
+    3.3,
+    1.4
+   ],
+   [
+    2,
+    2.15,
+    -1.8,
+    3.3,
+    1.4
+   ],
+   [
+    3,
+    2.15,
+    1.8,
+    3.3,
+    1.4
+   ],
+   [
+    4,
+    -2.15,
+    1.8,
+    3.3,
+    1.4
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The sheet does not number the terminals: 1 to 4 run clockwise from the top left. The current runs across the short side of this size, so the two force terminals share one half of the long side; either half may be used.",
+  "pins": {
+   "1": "FORCE1",
+   "2": "SENSE1",
+   "3": "SENSE2",
+   "4": "FORCE2"
+  },
+  "src": "ds",
+  "loc": "p. 2 land pattern: pads 3.3 x 1.4 mm, 1 apart along the long side of the part, 2.2 across. Body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 5,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 3 ordering information",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 100.0,
+   "min": -100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 125.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives no inductance."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

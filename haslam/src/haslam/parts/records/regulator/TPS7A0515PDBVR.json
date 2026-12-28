@@ -134,7 +134,7 @@
    "src": "ds",
    "loc": "p. 6 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 104.3,
    "cond": "DBV, case top",
    "src": "ds",
@@ -251,7 +251,8 @@
    "cond": "30 mA",
    "src": "ds",
    "loc": "p. 8 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A0508PDBVR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -262,16 +263,20 @@
      1.227
     ],
     [
+     0.0007284,
+     1.261
+    ],
+    [
+     0.0008031,
+     1.279
+    ],
+    [
      0.001409,
      1.37
     ],
     [
      0.001608,
      3.2
-    ],
-    [
-     0.002002,
-     3.234
     ],
     [
      0.004996,
@@ -302,10 +307,6 @@
      5.421
     ],
     [
-     0.07,
-     5.563
-    ],
-    [
      0.07998,
      5.664
     ],
@@ -326,7 +327,8 @@
    "src": "ds",
    "loc": "p. 10 Fig. 5 ground current vs. output current up to 200 mA",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7A0508PDBVR"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",

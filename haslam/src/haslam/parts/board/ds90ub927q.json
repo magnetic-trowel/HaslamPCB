@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB927Q",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB927Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub927q-q1.pdf",
+   "revision": "SNLS416D, June 2012, revised January 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "882bc7f27e3e3321b256f7a2fb9c43cb029f1577a8f8a3f28748070ace696e59"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.135,
+   "max": 0.16,
+   "cond": "IDD1, checkerboard, 85 MHz, 3.6 V: typ 135 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.16,
+   "cond": "IDD1, checkerboard, 85 MHz, 3.6 V: max 160 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Checkerboard pattern at 85 MHz: VDD33 135 mA typ, 160 mA max; powered down 1 mA. VDDIO takes up to 0.6 mA more, not in it.",
+   "used": "the checkerboard pattern as nominal and maximum."
+  }
+ ]
+}

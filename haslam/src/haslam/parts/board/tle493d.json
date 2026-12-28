@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE493D-W2B6",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TLE493D-?W2B6(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ec015240877aa678d927fe4e640f4e2e.pdf?productCode=C3715872",
+   "revision": "Ver. 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "acffd3b763adaa41f57cc673010395123886bfbf39e17282430b6914445ace7c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.001,
+   "typ": 0.0034,
+   "max": 0.005,
+   "cond": "IDD_fm, fast mode: typ 3.4 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "IDD-PUP, current at power-up: max 10 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Fast mode, measuring all the time, 3.4 mA typ, 5 mA max; at power-up up to 10 mA; power-down 7 nA; the low-power modes average far less by their update rate.",
+   "used": "fast mode as nominal, the power-up peak as the high end."
+  }
+ ]
+}

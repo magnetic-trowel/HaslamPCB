@@ -1,0 +1,270 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICE3PCS03G",
+ "manufacturer": "Infineon Technologies",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ICE3PCS03G: power factor controller for a continuous-conduction boost with an external MOSFET, average current mode, 21 to 250 kHz by a resistor, brown-out, digital voltage loop, PG-DSO-8.",
+ "family": "ICE3PCS03G",
+ "variants": [
+  {
+   "mpn": "ICE3PCS03G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/774f1fafb0a54454b2c490e7b1b63239.pdf?productCode=C71544",
+   "revision": "ICE3PCS03G",
+   "retrieved": "2026-12-25",
+   "sha256": "0c103622b0ab1acac68e738994d94d93c1b1e51fe8e1c8a8432453562f08c04c",
+   "note": "copy of the maker's sheet kept by LCSC under C71544"
+  }
+ ],
+ "package": {
+  "name": "PG-DSO-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "ISENSE",
+   "2": "GND",
+   "3": "ICOMP",
+   "4": "FREQ",
+   "5": "BOP",
+   "6": "VSENSE",
+   "7": "VCC",
+   "8": "GATE"
+  },
+  "src": "ds",
+  "loc": "pins from p. 5, body p. 19"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 62.5,
+   "typ": 65.0,
+   "max": 67.5,
+   "cond": "67 kohm at FREQ",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.47,
+   "typ": 2.5,
+   "max": 2.53,
+   "cond": "VSENSE",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -25.0,
+   "max": 125.0,
+   "cond": "operating range table; VCC 18 V, 65 kHz, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 185.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 14 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 14 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 14 ratings"
+  },
+  "clock_range_kHz": {
+   "min": 21.0,
+   "max": 250.0,
+   "cond": "VCC 18 V, 65 kHz, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "sync_range_kHz": {
+   "min": 50.0,
+   "max": 150.0,
+   "cond": "VCC 18 V, 65 kHz, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.5,
+   "typ": 12.0,
+   "max": 12.9,
+   "cond": "VCC 18 V, 65 kHz, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 10.5,
+   "typ": 11.0,
+   "max": 11.9,
+   "cond": "VCC 18 V, 65 kHz, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.45,
+   "cond": "VCC 18 V, 65 kHz, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 380.0,
+   "max": 680.0,
+   "cond": "VCC 1.2 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 6.4,
+   "max": 8.5,
+   "cond": "1 nF at GATE",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 3500.0,
+   "max": 4700.0,
+   "cond": "VSENSE 0.4 V",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 93.0,
+   "typ": 95.0,
+   "max": 98.5,
+   "cond": "67 kohm at FREQ",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 310.0,
+   "typ": 600.0,
+   "max": 920.0,
+   "cond": "67 kohm at FREQ",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "BOP falling",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 1.2,
+   "typ": 1.25,
+   "max": 1.3,
+   "cond": "BOP rising",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.65,
+   "typ": 2.7,
+   "max": 2.77,
+   "cond": "VSENSE rising",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 365.0,
+   "typ": 400.0,
+   "max": 435.0,
+   "cond": "below ground, at ISENSE",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "cond": "blanking of the peak limit",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 30.0,
+   "cond": "1 nF, 20 to 80 %",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 25.0,
+   "cond": "1 nF, 80 to 20 %",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By a resistor from FREQ to GND: 212 kohm 21 kHz, 67 kohm 65 kHz, 17 kohm 250 kHz",
+   "src": "ds",
+   "loc": "p. 16 variable frequency section",
+   "method": "text",
+   "check": "computed from the table: R*f is 4.45, 4.36 and 4.25 GHz*ohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 18 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1590 kohm, 10 kohm: 400 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.4 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.8 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "VCC runs from the turn-off threshold (uvlo_falling_V) to 25 V."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the current while switching is given (supply_mA)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a smallest duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.4 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

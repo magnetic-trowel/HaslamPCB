@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1203D40R2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1203D40R2G: current-mode flyback controller for an external MOSFET, 40 kHz version, skip cycle, 500 V start-up source, SOIC-8.",
+ "family": "NCP1203",
+ "variants": [
+  {
+   "mpn": "NCP1203D40R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1203-d.pdf",
+   "revision": "Rev. 13",
+   "retrieved": "2026-12-24",
+   "sha256": "e0560b3ca77ad7e272e77bc92d323b3f56fe4032d50ced191966ead7a854ade1",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "loc": "pins from p. 2; body (greatest height) and lands from the drawing on p. 15",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "Adj",
+   "2": "FB",
+   "3": "CS",
+   "4": "GND",
+   "5": "Drv",
+   "6": "VCC",
+   "7": "NC",
+   "8": "HV"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "hv_abs_max_V": {
+   "max": 500.0,
+   "cond": "pin HV, VCC decoupled with 10 uF",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.0,
+   "cond": "SOIC",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 57.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 12.2,
+   "typ": 12.8,
+   "max": 14.0,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 7.2,
+   "typ": 7.8,
+   "max": 8.4,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 880.0,
+   "cond": "no load at Drv",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "supply_mA": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "1 nF at Drv",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_source_mA": {
+   "min": 3.5,
+   "typ": 6.0,
+   "max": 9.0,
+   "cond": "VCC 10 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_threshold_mV": {
+   "min": 850.0,
+   "typ": 920.0,
+   "max": 1000.0,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sense_delay_ns": {
+   "typ": 90.0,
+   "max": 160.0,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "blanking_ns": {
+   "typ": 230.0,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 37.0,
+   "typ": 42.0,
+   "max": 47.0,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 74.0,
+   "typ": 80.0,
+   "max": 87.0,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TJ 25 C, VCC 11 V, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 42 kHz typical fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "The 40 kHz version.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.92 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "check": "computed: 0.5 ohm: 1.84 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 16 V."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.92 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and the delay (sense_delay_ns)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The first page names SPICE models on the site of the maker; none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

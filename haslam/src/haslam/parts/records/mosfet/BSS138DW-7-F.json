@@ -1,0 +1,485 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BSS138DW-7-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "50 V dual N-channel MOSFET in SOT363; 1.4 / 3.5 ohm typ/max at VGS 10 V, VGS max 20 V, 0.2 A continuous.",
+ "family": "Diodes Incorporated BSS series enhancement mode MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8ef824878b8194094ba735246e644b6d.pdf?productCode=C154900",
+   "revision": "DS30203 Rev. 16 - 2, September 2021",
+   "retrieved": "2026-12-23",
+   "sha256": "f5b0b172378a1acc517e17be751e1f540b228a302054f42da0fc1eaf772f84e9"
+  }
+ ],
+ "package": {
+  "name": "SOT363 (Diodes Incorporated)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "G1",
+   "3": "D2",
+   "4": "S2",
+   "5": "G2",
+   "6": "D1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    2,
+    0.0,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    3,
+    0.65,
+    0.95,
+    0.42,
+    0.6
+   ],
+   [
+    4,
+    0.65,
+    -0.95,
+    0.42,
+    0.6
+   ],
+   [
+    5,
+    0.0,
+    -0.95,
+    0.42,
+    0.6
+   ],
+   [
+    6,
+    -0.65,
+    -0.95,
+    0.42,
+    0.6
+   ]
+  ],
+  "loc": "p. 5 \"Suggested Pad Layout\": pads 0.42 x 0.60 mm, pitch 0.65, rows 1.90 apart, 2.50 over all. Body: middles of the outline, height maximum 1.00 (A2) over a standoff of 0.10 (A1). The sheet names the leads by place and the case is the same turned by 180 degrees; counted from the source S1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 50.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "bvdss_V": {
+   "min": 50.0,
+   "typ": 75.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.5,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 0.5,
+   "cond": "VDS 50 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1400.0,
+   "max": 3500.0,
+   "cond": "VGS 10 V, ID 0.22 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.1,
+   "cond": "VDS 25 V, ID 0.2 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "max": 50.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 31.7,
+   "note": "The table gives the maximum only; typ is read from the curve on p. 4, \"Fig. 10 Capacitance vs. Drain-Source Voltage\"."
+  },
+  "coss_pF": {
+   "max": 25.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 8.52,
+   "note": "The table gives the maximum only; typ is read from the curve on p. 4, \"Fig. 10 Capacitance vs. Drain-Source Voltage\"."
+  },
+  "crss_pF": {
+   "max": 8.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 3.33,
+   "note": "The table gives the maximum only; typ is read from the curve on p. 4, \"Fig. 10 Capacitance vs. Drain-Source Voltage\"."
+  },
+  "td_on_ns": {
+   "max": 20.0,
+   "cond": "VDS 30 V, ID 0.2 A, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "max": 20.0,
+   "cond": "VDS 30 V, ID 0.2 A, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_A": {
+   "max": 0.2,
+   "cond": "continuous, TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 625.0,
+   "cond": "junction to ambient, 1 in x 0.85 in FR-4 board, suggested pads",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "qoss_nC": {
+   "typ": 0.124,
+   "cond": "VDS 10 V, VGS 0 V; not tabulated",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 4) from 0 to 10 V"
+  },
+  "eoss_nJ": {
+   "typ": 0.507,
+   "cond": "VDS 10 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss*V over the same curve"
+  }
+ },
+ "curves": {
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     -0.1438,
+     42.95
+    ],
+    [
+     -0.05109,
+     41.0
+    ],
+    [
+     0.1596,
+     39.5
+    ],
+    [
+     0.4184,
+     38.34
+    ],
+    [
+     1.312,
+     36.23
+    ],
+    [
+     1.622,
+     35.72
+    ],
+    [
+     5.462,
+     32.73
+    ],
+    [
+     6.108,
+     32.45
+    ],
+    [
+     12.08,
+     31.37
+    ],
+    [
+     25.0,
+     30.6
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig. 10 Capacitance vs. Drain-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 31.7 against 31.7 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     -0.03526,
+     31.02
+    ],
+    [
+     0.2351,
+     26.5
+    ],
+    [
+     0.2978,
+     25.69
+    ],
+    [
+     0.6051,
+     22.36
+    ],
+    [
+     0.8444,
+     20.42
+    ],
+    [
+     1.268,
+     17.91
+    ],
+    [
+     2.157,
+     14.63
+    ],
+    [
+     2.8,
+     13.13
+    ],
+    [
+     3.406,
+     12.11
+    ],
+    [
+     4.728,
+     10.71
+    ],
+    [
+     5.578,
+     10.09
+    ],
+    [
+     7.051,
+     9.354
+    ],
+    [
+     9.791,
+     8.561
+    ],
+    [
+     9.961,
+     8.524
+    ],
+    [
+     13.69,
+     7.874
+    ],
+    [
+     25.07,
+     6.564
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig. 10 Capacitance vs. Drain-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 8.52 against 8.52 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     -0.1139,
+     21.44
+    ],
+    [
+     0.5821,
+     15.3
+    ],
+    [
+     0.7942,
+     13.9
+    ],
+    [
+     1.162,
+     12.07
+    ],
+    [
+     1.87,
+     9.608
+    ],
+    [
+     2.356,
+     8.419
+    ],
+    [
+     2.703,
+     7.725
+    ],
+    [
+     3.403,
+     6.643
+    ],
+    [
+     3.676,
+     6.302
+    ],
+    [
+     4.565,
+     5.429
+    ],
+    [
+     5.544,
+     4.743
+    ],
+    [
+     5.631,
+     4.695
+    ],
+    [
+     6.9,
+     4.113
+    ],
+    [
+     9.27,
+     3.46
+    ],
+    [
+     11.15,
+     3.163
+    ],
+    [
+     12.75,
+     2.983
+    ],
+    [
+     14.04,
+     2.877
+    ],
+    [
+     25.01,
+     2.194
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig. 10 Capacitance vs. Drain-Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 3.33 against 3.33 typ in the table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The RDS(on) against temperature figure on p. 3 could not be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No gate-charge figure of the sheet could be read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No RDS(on) against VGS figure of the sheet could be read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate-source charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate-drain charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "body_diode_vf_V",
+   "reason": "No body-diode voltage in the table."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (DS30203 Rev. 16 - 2, September 2021); the maker may have issued a later one.",
+  "Two equal transistors in one package. Every current, resistance, charge and capacitance is for one transistor. The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both."
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32L010F4/K4",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32L010[FK]4",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fd5c526cbc784393d4683da6fc0a0b02.pdf",
+   "revision": "DS12323 Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "726f3aaf6245710a1ddbeba9b53f104dc0a8abdcd3b220ef119242acc4b89d0e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0053,
+   "cond": "Run mode from Flash, external clock with PLL, range 1, 32 MHz, all peripherals disabled: typ 5.3 mA",
+   "src": "ds",
+   "loc": "p. 43, Table 19"
+  },
+  "supply_min_A": {
+   "typ": 0.00135,
+   "cond": "Sleep mode, Flash off, external clock with PLL, range 1, 32 MHz, all peripherals disabled: typ 1350 uA",
+   "src": "ds",
+   "loc": "p. 46, Table 23"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "Run mode from Flash, external clock with PLL, range 1, 32 MHz, all peripherals disabled, maximum: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 43, Table 19"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 1.8 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 40, general operating conditions"
+  },
+  "clock_max_kHz": {
+   "max": 32000.0,
+   "cond": "core and bus clock fHCLK: max 32 MHz",
+   "src": "ds",
+   "loc": "p. 40, general operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum as the high end, all at the highest clock."
+  }
+ ]
+}

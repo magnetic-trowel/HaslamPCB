@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB216",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TUSB216(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb216.pdf",
+   "revision": "SLLSEZ6D, February 2019, revised December 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "93ea15041986dceaf6e16bbf34d7c4fa44e255f3d4df3f924c1746999a41234b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "max": 0.036,
+   "cond": "IACTIVE_HS, 480 Mbps traffic: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00075,
+   "max": 0.0014,
+   "cond": "IFS, 12 Mbps traffic: typ 0.75 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.036,
+   "cond": "IACTIVE_HS, 480 Mbps traffic: max 36 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High-speed channel 22 mA typ, 36 mA max with the strongest setting, the same with and without traffic; suspended, at full speed and disconnected 0.75 to 0.8 mA typ.",
+   "used": "a high-speed channel as nominal and maximum, a full-speed channel as the low end."
+  }
+ ]
+}

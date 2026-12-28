@@ -1,0 +1,155 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DLW32SH220XK2L",
+ "manufacturer": "Murata",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for CAN bus and other automotive lines (DLW32SH_XK2), turns 1:1, 22 µH, 500 mohm each winding, 0.25 A, 200 V between windings.",
+ "family": "Murata DLW32SH_XK2, wire-wound chip, ferrite, for CAN bus and other automotive lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fd7f9c47a8d54ebb9ae266dc30817e93.pdf?productCode=C171005",
+   "revision": "JEFL243C-9119-01",
+   "retrieved": "2026-12-25",
+   "sha256": "a066594fa258691bf8d2532b7ec079fdf3847eecc0829e2726242d878a5f3897",
+   "note": "copy of the maker's sheet kept by LCSC under C171005"
+  }
+ ],
+ "package": {
+  "name": "1210 (3.2 x 2.5 mm, DLW32SH)",
+  "body_mm": [
+   3.2,
+   2.5,
+   2.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.525,
+    -0.5,
+    1.05,
+    0.6
+   ],
+   [
+    "3",
+    1.525,
+    -0.5,
+    1.05,
+    0.6
+   ],
+   [
+    "2",
+    1.525,
+    0.5,
+    1.05,
+    0.6
+   ],
+   [
+    "1",
+    -1.525,
+    0.5,
+    1.05,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.2 +-0.2 x 2.5 +-0.2 mm, height 2.35 +-0.15 mm (body_mm holds the maximum), pins numbered in the view from below; p. 7 land pattern: 4.1 x 1.6 mm over all, 2 mm and 0.4 mm between the pads"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 equivalent circuit: 1 to 2 and 4 to 3, dots at 1 and 4 and \"No polarity\"",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 500.0,
+   "cond": "each winding (p. 3 item 9.4)",
+   "src": "ds",
+   "loc": "p. 1 table, row DLW32SH220XK2L"
+  },
+  "rated_current_A": {
+   "max": 0.25,
+   "cond": "in each winding",
+   "src": "ds",
+   "loc": "p. 1 table, row DLW32SH220XK2L"
+  },
+  "rated_V": {
+   "max": 80.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 table, row DLW32SH220XK2L"
+  },
+  "isolation_kV": {
+   "min": 0.2,
+   "cond": "Vdc, 1 to 5 s, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 table, row DLW32SH220XK2L"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 22.0,
+   "cond": "both windings in parallel (p. 3 item 9.1), which at full coupling is the inductance of each; 0.1 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row DLW32SH220XK2L"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 50,
+   "cond": "both windings in parallel (p. 3 item 9.1), which at full coupling is the inductance of each; 0.1 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row DLW32SH220XK2L"
+  }
+ },
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The data sheet has no figure of it."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The data sheet has no figure of it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

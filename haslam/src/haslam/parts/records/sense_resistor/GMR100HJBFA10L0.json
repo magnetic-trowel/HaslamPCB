@@ -1,0 +1,118 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GMR100HJBFA10L0",
+ "manufacturer": "ROHM",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "GMR100HJBFA10L0: current-sense resistor, metal plate chip, 10 mohm, 2512.",
+ "family": "ROHM GMR, high power metal plate shunt resistors on a heat spreader",
+ "variants": [
+  {
+   "mpn": "GMR100HJBFA10L0",
+   "note": "this record"
+  },
+  {
+   "mpn": "GMR320HJAAFD5L00",
+   "note": "own record"
+  },
+  {
+   "mpn": "GMR50HJBFA10L0",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/passive/resistor/chip_resistor/gmr-e.pdf",
+   "revision": "2026.03 Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "eb94f0b264aa31914b258df86cb23c4ca61cf5f51d740be98995acb9ff9668a0"
+  }
+ ],
+ "package": {
+  "name": "2512",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 1 size column"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 10,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 2 part number list",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "20 to 60 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 7.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "terminal, full power up to here",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -65.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The sheet also rates the part at a higher terminal temperature: 5 W at 110 C (p. 1)."
+ ],
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives no inductance."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "power_zero_C",
+   "reason": "The sheet is a series overview without a derating curve."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

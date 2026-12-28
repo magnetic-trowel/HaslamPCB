@@ -1,0 +1,260 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9615MUV-LBE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9615MUV-LBE2: 3.5 to 60 V input, non-synchronous boost and flyback controller for an external N-channel MOSFET, 100 kHz to 2.5 MHz set by a resistor, synchronizable, voltage-mode control with external compensation, current limit by a sense resistor, 50 or 90 % duty limit, VQFN16KV3030.",
+ "family": "BD9615MUV-LB",
+ "variants": [
+  {
+   "mpn": "BD9615MUV-LBE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9615muv-lb-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "52a36449ac74508835a1617f5c35714ee2acd4b2f99b5d5968774f89b7522923",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN16KV3030, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "loc": "p. 29: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "SYNC",
+   "2": "MDT",
+   "3": "RT",
+   "4": "SS",
+   "5": "MON",
+   "6": "COMP",
+   "7": "FB",
+   "8": "OCP_P",
+   "9": "OCP_M",
+   "10": "GND",
+   "11": "OUT",
+   "12": "VREG",
+   "13": "VCC",
+   "14": "EN",
+   "15": "VREF",
+   "16": "PGDB",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 62.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 57.5,
+   "cond": "4-layer board (2s2p)",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 3.5,
+   "typ": 12.0,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "typ": 500.0,
+   "max": 2500.0,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "VFB 1.2 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 2.9,
+   "typ": 3.1,
+   "max": 3.3,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.03,
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_V": {
+   "min": 4.8,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "VREG, supply of the driver",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "min": 82.0,
+   "typ": 90.0,
+   "max": 98.0,
+   "cond": "MDT low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_sink_uA": {
+   "min": 500.0,
+   "typ": 1500.0,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_source_uA": {
+   "min": 100.0,
+   "typ": 180.0,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "gate_pullup_ohm": {
+   "min": 1.5,
+   "typ": 3.0,
+   "max": 4.5,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "gate_pulldown_ohm": {
+   "min": 0.8,
+   "typ": 1.7,
+   "max": 2.6,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_sense_threshold_mV": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "OCP_P to OCP_M",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "hiccup_off_ms": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_threshold_V": {
+   "min": 1.7,
+   "typ": 1.8,
+   "max": 1.9,
+   "cond": "Ta 25 C, VCC 12 V, VEN 3 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_osc = 1/(20e-9 + R_RT/50e9), Hz and ohm",
+   "src": "ds",
+   "loc": "p. 8",
+   "check": "computed: 100 kohm: 495 kHz (table: 500 kHz).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), figures chosen for the check",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "computed: R1 56 kohm, R2 4 kohm: 12.0 V (56 kohm, 4 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range and 150 C as absolute maximum."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: 100 mV across the user resistor between OCP_P and OCP_M; see current_sense_threshold_mV."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The controller has no switch pin."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

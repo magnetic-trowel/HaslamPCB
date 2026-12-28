@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SY8201ABC",
+ "manufacturer": "Silergy",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SY8201ABC: 4.5 to 27 V input, 1 A synchronous buck, 350/150 mohm switches, 500 kHz, constant on-time control, SOT23-6.",
+ "family": "SY8201",
+ "variants": [
+  {
+   "mpn": "SY8201ABC",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6d009f16ea684c28a2de4d96785c83fd.pdf",
+   "revision": "Rev.2",
+   "retrieved": "2026-12-24",
+   "sha256": "3adb9d3cf854aac2494e5302a68672330d6690093e671b370ee86411bdacc85b",
+   "note": "copy of the maker's sheet kept by LCSC under C108052"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 4",
+  "body_mm": [
+   2.95,
+   1.6,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.6
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    1.0,
+    0.6
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.6
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.6
+   ],
+   [
+    5,
+    1.2,
+    -0.0,
+    1.0,
+    0.6
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.0,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "BS",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "IN",
+   "6": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 27.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 130.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "valley"
+  },
+  "en_rising_V": {
+   "min": 1.5,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_falling_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "max": 4.5,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.4,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "heavy load, no limits",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above IN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -4.0,
+   "cond": "LX, 50 ns",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 3.0,
+   "cond": "LX, 50 ns, above the input",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz at heavy load fixed",
+   "src": "ds",
+   "loc": "p. 1 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "computed: R1 45.3 kohm, R2 10 kohm: 3.318 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

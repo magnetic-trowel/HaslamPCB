@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB2534",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB2534(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f11ea53eaedbba52ce3c1fa46f348447.pdf?productCode=C633344",
+   "revision": "DS00001713D",
+   "retrieved": "2026-12-25",
+   "sha256": "3a3c7a3bafc03245c6cf0d190b99b8dc2cde2eda327b42665005afa9f94ce00c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.095,
+   "max": 0.11,
+   "cond": "VDD33, high-speed host, 2 high-speed devices: typ 95 mA",
+   "src": "ds",
+   "loc": "p. 35, table 9-1"
+  },
+  "supply_min_A": {
+   "typ": 0.045,
+   "max": 0.05,
+   "cond": "VDD33, high-speed host, 1 full-speed device: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 35, table 9-1"
+  },
+  "supply_max_A": {
+   "max": 0.175,
+   "cond": "VDD33, high-speed host, 4 high-speed devices: max 175 mA",
+   "src": "ds",
+   "loc": "p. 35, table 9-1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High-speed host, by the devices attached: one high-speed device 65 mA, two 95 mA, three 125 mA, four 155 mA typ, 175 mA max; four full-speed devices 65 mA; not configured 30 mA; suspended 0.32 mA. The current of the ports passes outside the chip.",
+   "used": "two high-speed devices as nominal, four as the high end, one full-speed device as the low end."
+  }
+ ]
+}

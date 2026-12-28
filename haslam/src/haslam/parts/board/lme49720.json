@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LME49720",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LME49720",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lme49720.pdf",
+   "revision": "SNAS393D, revised November 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "79d8884b4810fa2fb3dd2142338cd9abdac63ecd736c825e3a57652cb5e41c94"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "IS total quiescent current, both amplifiers, IOUT = 0: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "IS total quiescent current: max 12 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The value is without load; what the outputs deliver comes on top.",
+   "used": "as printed."
+  }
+ ]
+}

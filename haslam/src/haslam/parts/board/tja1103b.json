@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1103B",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TJA1103B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1103.pdf",
+   "revision": "Rev. 3.0, 16 January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "ffe644507930f35d6fb2b3bda0e2724a77a9efb06f7dd68b16a17e55917917a0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.074,
+   "cond": "computed: VREGA_IN 22 mA + VREGD_IN 52 mA, 100BASE-T1 and SGMII link up, typical",
+   "src": "ds",
+   "loc": "p. 191, current consumption, single supply mode",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.052,
+   "cond": "computed: VREGA_IN 22 mA + VREGD_IN 30 mA, SGMII link down, typical",
+   "src": "ds",
+   "loc": "p. 191, current consumption, single supply mode",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.089,
+   "cond": "computed: VREGA_IN 27 mA + VREGD_IN 62 mA, 100BASE-T1 and SGMII link up, maxima",
+   "src": "ds",
+   "loc": "p. 191, current consumption, single supply mode",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Single supply mode, two 3.3 V pins; the values are the sum of both: 100BASE-T1 and SGMII link up 22 + 52 mA typ, 27 + 62 mA max, with the SGMII link down 22 + 30 mA; the I/O supply takes up to 14 mA more.",
+   "used": "both links up as nominal and maximum, the SGMII link down as the low end."
+  }
+ ]
+}

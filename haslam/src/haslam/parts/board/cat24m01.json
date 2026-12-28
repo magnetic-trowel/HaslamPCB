@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CAT24M01",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CAT24M01(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cat24m01-d.pdf",
+   "revision": "Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "5d45d33708d1b10fd9ebf74e28a2b71a52929e66ca86bfe29a3b939f7d25c424"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.001,
+   "cond": "ICCR, read, 400 kHz or 1 MHz: max 1 mA",
+   "src": "ds",
+   "loc": "p. 2, DC operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICCW, write, 5.5 V: max 5.0 mA",
+   "src": "ds",
+   "loc": "p. 2, DC operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 1 mA, write 5.0 mA at 5.5 V (3.5 mA at 1.8 V); standby 2 uA.",
+   "used": "read as the nominal state, write as the busiest one."
+  }
+ ]
+}

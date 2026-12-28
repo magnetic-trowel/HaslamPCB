@@ -1,0 +1,314 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV890200PDR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCV890200PDR2G: 4.5 to 28 V input (withstands 40 V), 2 A automotive buck, 650 mohm switch, external Schottky, 2 MHz (1 MHz above 20 V), external compensation, SOIC-8 EP.",
+ "family": "NCV890200",
+ "variants": [
+  {
+   "mpn": "NCV890200PDR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv890200-d.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "49babbcaff90e35353766c612bafb74cd29250982044e58b94ad98c4e9af7215",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 EP, exposed pad (GND)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 18",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.76
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.76
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.76
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.76
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.76
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.76
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.76
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.76
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.51,
+    3.2
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "DRV",
+   "3": "GND",
+   "4": "EN",
+   "5": "COMP",
+   "6": "FB",
+   "7": "BST",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "range of the table",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.7,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "1 square inch, 4-layer board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "max": 5.0,
+   "cond": "VIN 13.2 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "max": 3000.0,
+   "cond": "VIN 13.2 V, enabled",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "max": 4.5,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "min": 3.9,
+   "max": 4.4,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "max": 0.2,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "max": 2.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 0.8,
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.786,
+   "typ": 0.8,
+   "max": 0.814,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "min": 600.0,
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "VIN 4.5 to 18 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2000.0,
+   "max": 2200.0,
+   "cond": "VIN 4.5 to 18 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_high_input_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "VIN 20 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "max": 650.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "min": 45.0,
+   "max": 70.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "off_time_min_ns": {
+   "min": 30.0,
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "500 kHz",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 2.2,
+   "typ": 2.45,
+   "max": 2.7,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "max": 190.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "min": 5.0,
+   "max": 20.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "cond": "SW, 20 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "Falls to 1 MHz above 20 V at the input and further in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + RFB1/RFB2), RFB1 from the output to FB, RFB2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 14 Figure 29",
+   "check": "computed from the values of the sheet: 100 ohm, 31.6 ohm: 3.33 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

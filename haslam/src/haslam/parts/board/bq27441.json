@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ27441-G1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ27441(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq27441-g1.pdf",
+   "revision": "SLUSBH1C, November 2013, revised December 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "8779b67adfe7683f4a142d582424f5a85f66645cdd912121836e172578f301e6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.45,
+   "max": 4.5,
+   "cond": "BAT pin regulator input",
+   "src": "ds",
+   "loc": "p. 7, dc characteristics"
+  },
+  "supply_A": {
+   "typ": 9.3e-05,
+   "cond": "ICC, NORMAL mode, load above the sleep current: typ 93 uA",
+   "src": "ds",
+   "loc": "p. 6, dc characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.1e-05,
+   "cond": "ISLP, SLEEP mode: typ 21 uA",
+   "src": "ds",
+   "loc": "p. 6, dc characteristics"
+  }
+ }
+}

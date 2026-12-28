@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds2.pdf",
+   "revision": "SLLS373M, revised March 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "9d045ddafb5f3e5e28b5ba46f2d8c00b6911fd04cc7b0a2110bee27236aa9aca"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "ICC, no load, steady state: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, receiver"
+  },
+  "supply_max_A": {
+   "max": 0.007,
+   "cond": "ICC, no load, steady state: max 7 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, receiver"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The value is without a load and without switching.",
+   "used": "as printed."
+  }
+ ]
+}

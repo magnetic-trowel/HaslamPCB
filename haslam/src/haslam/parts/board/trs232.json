@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TRS232",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TRS232(?![0-9E])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/trs232.pdf",
+   "revision": "SLLS861A, August 2007, revised September 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "b1c5ab0d7a725bf7285e698c044638793eadee67208793db9cd7dfe70dcec8ef"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0136,
+   "cond": "computed: 8 mA typ with open outputs (p. 4) + 2 x 2 x 7 V / 5 kohm",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.008,
+   "max": 0.01,
+   "cond": "ICC, outputs open: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0193,
+   "cond": "computed: 10 mA max with open outputs (p. 4) + 2 x 2 x 7 V typ / 3 kohm",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With open outputs 8 mA typ, 10 mA max. A connected receiver (3 to 7 kohm, 5 kohm typ) loads each driver output at 7 V typ, idle or not, and the charge pump draws at least twice that current from VCC.",
+   "used": "open outputs as the low end, two 5 kohm receivers as nominal, the maximum with two 3 kohm receivers as the high end."
+  }
+ ]
+}

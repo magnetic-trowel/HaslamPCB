@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90CR288A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90CR288A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90cr288a.pdf",
+   "revision": "SNLS056G, October 1999, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "d5640e35f4ac7bb29d93eeee23cdbec551e553aba13cd9bed0be3ce3b0493c8d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.081,
+   "max": 0.114,
+   "cond": "ICCRW, worst case pattern, 66 MHz: typ 81 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.049,
+   "max": 0.07,
+   "cond": "ICCRW, worst case pattern, 33 MHz: typ 49 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.135,
+   "cond": "ICCRW, worst case pattern, 85 MHz: max 135 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiver, worst case pattern, 8 pF: 81 mA typ at 66 MHz, 96 mA typ, 135 mA max at 85 MHz, 49 mA typ at 33 MHz; powered down 140 uA.",
+   "used": "66 MHz as nominal, 33 MHz as the low end, 85 MHz as the high end."
+  }
+ ]
+}

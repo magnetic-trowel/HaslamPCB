@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC4245A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC4245A?(?![0-9])",
+ "summary": "SN74LVC4245A: octal bus transceiver between a 5 V and a 3.3 V supply.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc4245a.pdf",
+   "revision": "SCAS375K - MARCH 1994 - REVISED MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "29a63cd196f43f2ba0a0f5d704a0acb70c056766bda7eca36be95e0117a5f2b0"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage VCCA; VCCB: 4.6 V",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 18.0,
+   "cond": "ICCA (5 V side), static, IO = 0, VCCA = 5.5 V; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 15.0,
+   "cond": "ICCB (3.3 V side), static, IO = 0, VCCB = 3.6 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 39.5,
+   "cond": "Cpd per transceiver, outputs enabled, CL = 0, f = 10 MHz, VCCA = 4.5 to 5.5 V, VCCB = 2.7 to 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, operating characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Ci of the control inputs, VI = VCCA or GND, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 90.7,
+   "max": 100.6,
+   "cond": "junction to ambient, by package: DB 90.7, PW 100.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

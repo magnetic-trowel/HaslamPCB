@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MR25H10",
+ "manufacturer": "Everspin",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MR25H10(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/78f55d3ce1df4533ffb25f3edfbccd7d.pdf?productCode=C246234",
+   "revision": "Rev. 9.5, 3/2018",
+   "retrieved": "2026-12-25",
+   "sha256": "fa087d5d464106bfa2d8821a2a18df927198248da077d612c2c27e6cc34235dd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "IDDR, active read, 40 MHz: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 11, table 3.4"
+  },
+  "supply_max_A": {
+   "typ": 0.023,
+   "max": 0.027,
+   "cond": "IDDW, active write, 40 MHz: typ 23 mA",
+   "src": "ds",
+   "loc": "p. 11, table 3.4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 6 mA typ, 10 mA max at 40 MHz, 2.5 mA at 1 MHz, writing 23 mA typ, 27 mA max at 40 MHz; standby 90 uA.",
+   "used": "reading at 40 MHz as nominal, writing at 40 MHz as the high end."
+  }
+ ]
+}

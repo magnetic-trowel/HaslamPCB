@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SST26VF020A",
+ "manufacturer": "Microchip (SST)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "SST26VF0[24]0A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b75cc15a2c04a5ca74395c93be116432.pdf?productCode=C1015629",
+   "revision": "DS20006279A",
+   "retrieved": "2026-12-25",
+   "sha256": "96b38530346f8849ac6877ff7a38202ba367579e87c57b1cba674c03c1507214"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "max": 0.015,
+   "cond": "IDDR1, read at 40 MHz: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 42, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "IDDW, program and erase: max 25 mA",
+   "src": "ds",
+   "loc": "p. 42, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read at 40 MHz 8 mA typ, 15 mA max, at 104 MHz 20 mA max; program and erase 25 mA max; standby 15 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

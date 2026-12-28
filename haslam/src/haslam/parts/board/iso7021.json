@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO7021",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO7021(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso7021.pdf",
+   "revision": "SLLSFA0C, July 2019, revised May 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "e962dad91a272d72550576fb4d7417eaf3d453ec8c7abf9f6a68b07e7e16a71a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3.18e-05,
+   "cond": "computed: ICC1 15.9 uA + ICC2 15.9 uA, 100 kbps, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 8, supply current characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 1.18e-05,
+   "cond": "computed: ICC1 5.9 uA + ICC2 5.9 uA, DC, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 8, supply current characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 5.54e-05,
+   "cond": "computed: ICC1 27.7 uA + ICC2 27.7 uA, 100 kbps, 5 V, maxima",
+   "src": "ds",
+   "loc": "p. 8, supply current characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. Ultra-low-power part without output load: DC 11.8 uA, 10 kbps 14.4 uA, 100 kbps 31.8 uA; the current grows with the data rate and the load.",
+   "used": "100 kbps, DC as the low end."
+  }
+ ]
+}

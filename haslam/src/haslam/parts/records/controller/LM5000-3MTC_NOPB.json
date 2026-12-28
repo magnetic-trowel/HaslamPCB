@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5000-3MTC/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5000-3MTC/NOPB: 3.1-40 V input flyback, forward and boost regulator with an integrated 80 V, 0.16 ohm switch to ground, 2 A peak limit, current mode, 300 or 700 kHz by the pin FS, TSSOP-16 (PW0016A).",
+ "family": "LM5000",
+ "variants": [
+  {
+   "mpn": "LM5000-3MTC/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5000SD-3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5000SD-6/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5000-3MTCX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5000.pdf",
+   "revision": "SNVS176D - MAY 2004 - REVISED MARCH 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "a4f1a1ab505e2e7e49b12868661534f41118851c661ca011b812428bb4f35cec"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "SHDN",
+   "4": "AGND",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "SW",
+   "10": "SW",
+   "11": "SW",
+   "12": "BYP",
+   "13": "VIN",
+   "14": "SS",
+   "15": "FS",
+   "16": "TEST"
+  },
+  "src": "ds",
+  "loc": "p. 25 PW0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.1,
+   "max": 40.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 240.0,
+   "typ": 300.0,
+   "max": 360.0,
+   "cond": "FS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.233,
+   "typ": 1.259,
+   "max": 1.284,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.35,
+   "typ": 2.0,
+   "max": 2.7,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 165.0,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 2500.0,
+   "cond": "not switching, FS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "TSSOP, package only",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 80.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 18.0,
+   "max": 30.0,
+   "cond": "SHDN 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 150.0,
+   "typ": 410.0,
+   "max": 750.0,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "cond": "FS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 160.0,
+   "max": 445.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.74,
+   "typ": 2.92,
+   "max": 3.1,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "typ": 11.0,
+   "max": 14.0,
+   "cond": "VIN 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_high_kHz": {
+   "min": 550.0,
+   "typ": 700.0,
+   "max": 840.0,
+   "cond": "FS open",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 300,
+   "max": 700,
+   "cond": "the two typical values the pin FS selects",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FS to ground: 300 kHz, FS open: 700 kHz",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.259 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 3 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 85.3 kohm, 10 kohm: 12 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28810DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28810DR: offline LED-lighting controller with power factor correction for flyback, buck or boost stages with an external MOSFET in critical conduction, multiplier, zero energy detection, starts at 15.8 V, SOIC-8 (D0008A).",
+ "family": "UCC28810, UCC28811",
+ "variants": [
+  {
+   "mpn": "UCC28810DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28811DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28810D",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28810.pdf",
+   "revision": "SLUS865 - OCTOBER 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "3b90687cd25828df118ab2df02e97539167b436b6de374078609316f0ebaffe5"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VSENSE",
+   "2": "EAOUT",
+   "3": "VINS",
+   "4": "ISENSE",
+   "5": "TZE",
+   "6": "GND",
+   "7": "GDRV",
+   "8": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 34 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "max": 18.0,
+   "cond": "operating voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "VSENSE",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 6000.0,
+   "cond": "75 kHz, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 105,
+   "cond": "the range of the tables and of the ordering table, TA = TJ",
+   "src": "ds",
+   "loc": "p. 4 table heading",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "clamped inside",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vcc_zener_V": {
+   "min": 18.0,
+   "typ": 19.0,
+   "max": 20.0,
+   "cond": "25 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 75.0,
+   "max": 125.0,
+   "cond": "VDD 12 V, TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "75 kHz, 1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.4,
+   "typ": 9.7,
+   "max": 10.0,
+   "cond": "VDD 12 V, TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 60.0,
+   "typ": 90.0,
+   "max": 130.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 200.0,
+   "typ": 400.0,
+   "cond": "VDD 12 V, TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "VDD 12 V, TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1550.0,
+   "typ": 1700.0,
+   "max": 1800.0,
+   "cond": "VDD 12 V, TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "max": 75.0,
+   "cond": "1 nF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 10.0,
+   "max": 50.0,
+   "cond": "1 nF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tze_threshold_V": {
+   "min": 1.0,
+   "typ": 1.25,
+   "max": 1.8,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 15.4,
+   "typ": 15.8,
+   "max": 16.4,
+   "cond": "VDD 12 V, TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 5.8,
+   "typ": 6.3,
+   "max": 6.8,
+   "cond": "VDD 12 V, TJ -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 2",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 4 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 190 kohm, 10 kohm: 50 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.7 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 3.4 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.7 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

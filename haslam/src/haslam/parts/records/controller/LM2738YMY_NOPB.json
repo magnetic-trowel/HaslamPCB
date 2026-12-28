@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2738YMY/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2738YMY: 3-20 V input, 1.5 A non-synchronous (external Schottky) step-down converter with an integrated 250 mohm high-side switch, 550 kHz fixed frequency, current mode with internal compensation, 0.8 V reference, VSSOP-8 with pad (DGN0008A).",
+ "family": "LM2738",
+ "variants": [
+  {
+   "mpn": "LM2738XMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2738XSD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2738YMY/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2738YSD/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2738.pdf",
+   "revision": "SNVS556C - APRIL 2008 - REVISED JANUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "2b1805b4c3e0d6752c30b204ef86cfc403fd7946dae44d2ea4ea64bb2acf17c6"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 24.0,
+   "cond": "VIN, VCC",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 24.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.7,
+   "max": 2.9,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "typ": 2.3,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "0.4 A, 3 V from BOOST to SW",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.9,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "quiescent_uA": {
+   "typ": 1900.0,
+   "cond": "not switching; switching 1.9 typ, 3 max mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.4,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "max": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 364.0,
+   "typ": 550.0,
+   "max": 676.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 95.0,
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_min_pct": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.9,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 44.6,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.2,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 13.2,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.8,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version, 550 kHz",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "550 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 500 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 18 eq. 22 and 23",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 31.25 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "0.8 V and up; no upper figure in volts"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 with pad (DGN0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "BOOST",
+   "2": "VIN",
+   "3": "VCC",
+   "4": "EN",
+   "5": "GND",
+   "6": "FB",
+   "7": "GND",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 42 DGN0008A land pattern"
+ }
+}

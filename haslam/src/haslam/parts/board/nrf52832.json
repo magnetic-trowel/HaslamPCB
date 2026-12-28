@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF52832",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)NRF52832(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1aa6d7c89b6eb7e9c334420a8d103737.pdf",
+   "revision": "Product Specification v1.4",
+   "retrieved": "2026-12-24",
+   "sha256": "d58d2aaba50f64a7c9da46c62a1898c12f27a8ee1ce2ac4d6f8751b86a2051f2"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.0037,
+   "cond": "CPU running from Flash, cache enabled, DC/DC at 3 V: 3.7 mA",
+   "src": "ds",
+   "loc": "p. 21, CPU electrical specification"
+  },
+  "supply_A": {
+   "typ": 0.0092,
+   "cond": "CPU running CoreMark from Flash, radio 0 dBm TX at 1 Mb/s: 9.2 mA",
+   "src": "ds",
+   "loc": "p. 77, current consumption: radio protocol configurations"
+  },
+  "supply_max_A": {
+   "typ": 0.0166,
+   "cond": "transmitting at +4 dBm without the DC/DC converter, CPU not included: typ 16.6 mA",
+   "src": "ds",
+   "loc": "p. 230, radio electrical specification, ITX,PLUS4dBM"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The mean current of a Bluetooth device is far below these states, since CPU and radio sleep most of the time (System ON idle 1.2 to 1.9 uA). No maximum is printed.",
+   "used": "CPU alone as the low end, CPU and radio together as nominal, transmission at +4 dBm as the high end."
+  }
+ ]
+}

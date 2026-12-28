@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA1620",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)INA1620",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina1620.pdf",
+   "revision": "SBOS859B, March 2018, revised July 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "9eb2e4869cfd0f313604205b9937749afe51bbcb3310b8115b133a731b7593cb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0052,
+   "cond": "quiescent current per channel 2.6 mA typ x 2, VEN = 2 V, IOUT = 0 A",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0066,
+   "cond": "quiescent current per channel 3.3 mA max x 2, VEN = 2 V, IOUT = 0 A",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

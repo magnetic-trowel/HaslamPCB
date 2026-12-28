@@ -1,0 +1,281 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GS66504B",
+ "manufacturer": "GaN Systems",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "GS66504B: 650 V N-channel enhancement-mode GaN transistor, 100 / 130 mohm typ/max at VGS 6 V, Qg 3.3 nC typ, no recovery charge, gate limits -10 to 7 V, GaNPX bottom-side cooled 5.0 x 6.6 mm.",
+ "family": "GaN Systems GS665 650 V gallium nitride (GaN) transistors",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3d2fcea577a96569c322fb430478aaa1.pdf?productCode=C2856303",
+   "revision": "Rev 200402",
+   "retrieved": "2026-12-25",
+   "sha256": "af7d1a0b7e83f00815bc61d253bdd1080d304fead62aa2888aaf468560609de4",
+   "note": "copy of the maker's sheet kept by LCSC under C2856303"
+  }
+ ],
+ "package": {
+  "name": "GaNPX bottom-side cooled 5.0 x 6.6 mm (GaN Systems)",
+  "body_mm": [
+   6.56,
+   5.01,
+   0.587
+  ],
+  "pins": {
+   "1": "D",
+   "2": "G",
+   "3": "S (also the thermal pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    0,
+    -2.91,
+    3.76,
+    0.6
+   ],
+   [
+    2,
+    -2.13,
+    1.81,
+    0.6,
+    1.0
+   ],
+   [
+    3,
+    0.55,
+    1.67,
+    3.76,
+    3.07
+   ]
+  ],
+  "loc": "p. 11 recommended footprint, origin at the middle of the package, y down; package dimensions on the next page: A 5.01, B 6.56, height C 0.51 +0.077",
+  "note": "The maker asks for a separate source-sense trace to the source land for the gate loop.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 650.0,
+   "cond": "absolute maximum; the part has no avalanche rating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vds_transient_V": {
+   "max": 750.0,
+   "cond": "under 1 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_max_V": {
+   "min": -10.0,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_surge_V": {
+   "min": -20.0,
+   "max": 10.0,
+   "cond": "under 1 us",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 15.0,
+   "cond": "continuous, case at 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_tc100_A": {
+   "max": 12.5,
+   "cond": "continuous, case at 100 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 30.0,
+   "cond": "50 us pulse, VGS 6 V",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature, printed in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "junction to case, bottom side",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 28.0,
+   "cond": "junction to ambient, four-layer board with 2 oz copper, 25 x 25 mm under the thermal and drain pads",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 650.0,
+   "cond": "VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "VGS 6 V, ID 4.5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_150C_mohm": {
+   "typ": 258.0,
+   "cond": "VGS 6 V, ID 4.5 A, 150 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.1,
+   "typ": 1.7,
+   "max": 2.6,
+   "cond": "VDS = VGS, ID 3.5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "igss_uA": {
+   "typ": 80.0,
+   "cond": "VGS 6 V, VDS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_plateau_V": {
+   "typ": 3.0,
+   "cond": "VDS 400 V, ID 15 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "typ": 1.0,
+   "max": 25.0,
+   "cond": "VDS 650 V, VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_150C_uA": {
+   "typ": 200.0,
+   "cond": "VDS 650 V, VGS 0 V, 150 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 1.4,
+   "cond": "f 5 MHz, open drain",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 120.0,
+   "cond": "VDS 400 V, VGS 0 V, f 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 31.0,
+   "cond": "VDS 400 V, VGS 0 V, f 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 1.1,
+   "cond": "VDS 400 V, VGS 0 V, f 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "co_er_pF": {
+   "typ": 47.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "co_tr_pF": {
+   "typ": 75.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 3.3,
+   "cond": "VDS 400 V, VGS 0 to 6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 0.9,
+   "cond": "VDS 400 V, VGS 0 to 6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 1.4,
+   "cond": "VDS 400 V, VGS 0 to 6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 30.0,
+   "cond": "VDS 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 0.0,
+   "cond": "the sheet gives zero: there is no body diode and no minority charge; the output charge qoss_nC still has to be moved",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eoss_uJ": {
+   "typ": 3.8,
+   "cond": "VDS 400 V, VGS 0 V, f 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "body_diode_vf_V",
+   "reason": "The table gives no reverse voltage; it stands only in figures that are pictures. With the gate at 0 V the channel conducts in reverse from about the threshold voltage, more with a negative gate voltage."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figure of the sheet is a picture without vectors; not read. The on-resistance at 25 and 150 C is in the table."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figure of the sheet is a picture without vectors; not read. The capacitances at 400 V, the output charge and the effective output capacitances are in the table."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names SPICE models of the maker; none was read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figure of the sheet is a picture without vectors; not read."
+  }
+ ],
+ "notes": [
+  "GaN transistor, not a silicon MOSFET: the gate stands only -10 to 7 V, and the sheet's on-resistance is at 6 V. A 10 V or 12 V gate drive destroys it.",
+  "There is no body diode. In reverse the channel conducts at body_diode_vf_V with the gate at 0 V, and a negative gate voltage adds to that drop. No recovery charge is stored, but the output charge is moved at every edge."
+ ]
+}

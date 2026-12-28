@@ -23,11 +23,13 @@ import json
 import math
 import re
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 
 from haslam.parts import board as part_records
+from haslam.parts.lookuptable import candidates
 from haslam.parts.library import match_problem  # noqa: F401  the limits of a record's match, re-exported
 
 SOURCES = ("intent", "board", "part_table", "physics", "prior")
@@ -96,22 +98,30 @@ def parts_table():
     return part_records.table()
 
 
-def match_rank(pattern, text, value=None):
-    """How well a part-table or datasheet-library pattern names a part: None when it does not match, else a
-    sortable key (it matched the value itself, the length of the match). A match must start at a word
-    boundary ('CM5' names a Compute Module 5, not the 'PCM5102' it sits inside), and the longest match is the
-    most specific ('AP2112K-1.8' beats a family-wide 'AP2112' that a 3.3 V variant's entry carries)."""
+@lru_cache(maxsize=None)          # one pattern per record: a cache smaller than the table compiles every pattern again at each lookup
+def _compiled(pattern):
     pat = re.sub(r"^\(\?i\)", "", pattern or "")
-    if not pat:
-        return None
     try:
-        rx = re.compile(r"(?<![A-Za-z0-9])(?:" + pat + ")", re.I)
+        return re.compile(r"(?<![A-Za-z0-9])(?:" + pat + ")", re.I) if pat else None
     except re.error:
         return None
+
+
+def match_of(pattern, text):
+    """The match of a part-table pattern in a text, from a word boundary, or None."""
+    rx = _compiled(pattern)
+    return rx.search(text or "") if rx else None
+
+
+def match_rank(pattern, text, value=None):
+    """How well a part-table or datasheet-library pattern names a part: None when it does not match, else a
+    sortable key (it matched the value itself, the length of the match, how early it starts). A match must start at a word
+    boundary ('CM5' names a Compute Module 5, not the 'PCM5102' it sits inside), and the longest match is the
+    most specific ('AP2112K-1.8' beats a family-wide 'AP2112' that a 3.3 V variant's entry carries). Of two equally
+    long ones the earlier in the text wins: the value stands before the footprint, which is often a similar part's."""
     for on_value, t in ((True, value), (False, text)):
-        m = rx.search(t or "") if t is not None else None
-        if m:
-            return (on_value, len(m.group(0)))
+        if m := match_of(pattern, t):
+            return (on_value, len(m.group(0)), -m.start())
     return None
 
 
@@ -129,16 +139,67 @@ def best_match(entries, pattern_of, text, value=None, name_of=None):
     return best
 
 
-def lookup(text, amps=None, maker=""):
+@lru_cache(maxsize=4096)
+def _names(text):
+    """The text with which a record names this one (the match of the best board record, or the word of a full record), or ''."""
+    hits = [m.group(0) for e in candidates(text) if (m := match_of(e["match"], text))]
+    return max([*hits, part_records.full(text)[2]], key=len)
+
+
+# a word of a value that is a part number: letters and at least two digits, but no quantity (100uF, 3V3), no size (128x64) and no
+# order code of a distributor (C2920042) and no land pattern (SOT95P280X145-5N), which say nothing against the footprint
+_NO_PART = re.compile(r"[A-Z]+\d+P\d+X\d+[\dA-Z-]*|\d[\d.]*[a-zA-Z]{1,4}\d?|\d+(\.\d+)?x[\dx.]+(mm)?|C\d{4,}", re.I)
+
+
+def names_a_part(value):
+    """True when a value holds a part number, known or not."""
+    return any(len(p := part_records.plain(w)) >= 5 and re.search(r"[A-Z]", p) and len(re.findall(r"\d", p)) >= 2
+               and not _NO_PART.fullmatch(w) for w in re.split(r"[\s_:,;()/]+", value or ""))
+
+
+def part_words(text, value):
+    """The words of a board's text that may name its part. A value that names a part decides: the footprint, often that of a
+    similar part, is left out, except where it spells out the part that the value names (ESP32 on ESP32-S3-WROOM-1) or is the
+    start of the value (LM2596-5.0 on LM2596). Any other value ('MCU', '~') leaves it to the whole text. The footprint's library
+    nickname never counts: it names the library's subject (RP2040_minimal:LED_0603), not the part."""
+    value = value or ""
+    rest = text[len(value):] if text.startswith(value) else text
+    rest = re.sub(r"(?<!\S)[^\s:]+:(?=\S)", "", rest).strip()
+    known = part_records.plain(_names(value))
+    if known:
+        return " ".join([value, *(n for n in rest.split() if any(
+            part_records.plain(n[m.start():]).startswith(known) for m in re.finditer(r"(?<![A-Za-z0-9])[A-Za-z0-9]", n)))])
+    if names_a_part(value):
+        starts = lambda n: len(part_records.plain(n)) >= part_records.FAMILY_MIN and re.search(r"\d", n) \
+            and part_records.plain(value).startswith(part_records.plain(n))
+        return " ".join([value, *(n for n in rest.split() if starts(n))])
+    return f"{value} {rest}".strip()
+
+
+def part_text(part):
+    """The words that may name a brief's part: its value and footprint, with the value deciding (part_words)."""
+    value = str(part.get("value") or "")
+    return part_words(f"{value} {part.get('lib_id') or ''}", value)
+
+
+def lookup(text, amps=None, maker="", value=None):
     """{name: (typ, lo, hi, source text)} for the part a board's text names: the full record with that part number, else the
     range over the family it starts, with the board record that names it best (match_rank: from a word boundary, the most
     specific) for what those leave out (haslam.parts.board.lookup). The source text starts with the document and says
-    AMBIGUOUS where the records disagree. amps: a diode's forward current, for its drop vf_V; maker: whom the board
-    names as the part's maker, without whom a type number many makers use is no one part there."""
+    AMBIGUOUS where the records disagree.
+
+    text: the part's value, footprint and part-number fields, in that order; amps: a diode's forward current, for its drop
+    vf_V; maker: whom the board names as the part's maker, without whom a type number many makers use is no one part there;
+    value: the value (with part-number fields, where the caller has them) on its own, which then decides against the
+    footprint (part_words)."""
     from haslam.intent.facts import interval
-    best = best_match(parts_table(), lambda e: e["match"], text)
+    if value is not None:
+        text = part_words(text, value)
+    best = best_match(candidates(text), lambda e: e["match"], text)
+    best = best and part_records.entry(best["name"])
+    extra = best_match(part_records.supplements(), lambda e: e["match"], text)
     return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(
-        text, best, amps, maker, supplement=best_match(part_records.supplements(), lambda e: e["match"], text)).items()}
+        text, best, amps, maker, supplement=extra).items()}
 
 
 def intent_value(intent, section, key, name):

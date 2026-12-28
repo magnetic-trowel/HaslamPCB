@@ -1,0 +1,568 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BFN26 (Infineon)",
+ "manufacturer": "Infineon",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BFN26 (Infineon): 300 V 200 mA NPN high-voltage transistor in SOT-23; hFE 40 or more (IC 10 mA), VCE(sat) 0.5 V max (IC 20 mA, IB 2 mA), no SPICE model.",
+ "family": "Infineon BFN26 (Infineon)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-bfn24-datasheet-en.pdf",
+   "revision": "2011-12-19",
+   "retrieved": "2026-12-25",
+   "sha256": "417f256485e986acc718391b3c6faab7e9c3541acc11f21076d6c7f49808de48"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Infineon SOT23)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    1.1,
+    0.8,
+    0.9
+   ],
+   [
+    2,
+    1.0,
+    1.1,
+    0.8,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -1.1,
+    0.8,
+    0.9
+   ]
+  ],
+  "loc": "p. 7 foot print: pads 0.8 x 0.9, 1.2 between the lower two, 1.3 between the rows; same page: outline; p. 1 pin configuration; the height is the nominal value plus its tolerance",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 300.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 300.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.2,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 0.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.1,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_solder_W": {
+   "max": 0.36,
+   "cond": "TS 74 C, at the soldering point",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_js_K_W": {
+   "max": 210.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 25.0,
+   "cond": "IC 1 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 40.0,
+   "cond": "IC 10 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_30mA_ratio": {
+   "min": 30.0,
+   "cond": "IC 30 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 20 mA, IB 2 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.02,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 0.9,
+   "cond": "IC 20 mA, IB 2 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 70.0,
+   "cond": "IC 20 mA, VCE 10 V, f 20 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 1.5,
+   "cond": "VCB 30 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 250 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.0001035,
+     100.0
+    ],
+    [
+     0.02996,
+     100.0
+    ],
+    [
+     0.03645,
+     99.39
+    ],
+    [
+     0.05299,
+     94.81
+    ],
+    [
+     0.08637,
+     81.57
+    ],
+    [
+     0.1114,
+     70.39
+    ],
+    [
+     0.155,
+     53.7
+    ],
+    [
+     0.1969,
+     42.68
+    ],
+    [
+     0.2115,
+     39.45
+    ],
+    [
+     0.2477,
+     32.78
+    ],
+    [
+     0.2579,
+     31.05
+    ],
+    [
+     0.3,
+     24.97
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 DC current gain",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     0.0001031,
+     0.5685
+    ],
+    [
+     0.0002675,
+     0.5929
+    ],
+    [
+     0.0005571,
+     0.6117
+    ],
+    [
+     0.001674,
+     0.6398
+    ],
+    [
+     0.00375,
+     0.6604
+    ],
+    [
+     0.007257,
+     0.6773
+    ],
+    [
+     0.01626,
+     0.6979
+    ],
+    [
+     0.029,
+     0.7154
+    ],
+    [
+     0.05095,
+     0.7456
+    ],
+    [
+     0.05858,
+     0.7544
+    ],
+    [
+     0.1154,
+     0.8135
+    ],
+    [
+     0.1435,
+     0.838
+    ],
+    [
+     0.2201,
+     0.8918
+    ],
+    [
+     0.2997,
+     0.9381
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Collector current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "ft_vs_ic": {
+   "x": "ic_A",
+   "y": "ft_MHz",
+   "points": [
+    [
+     0.001009,
+     15.97
+    ],
+    [
+     0.001365,
+     19.73
+    ],
+    [
+     0.001888,
+     24.21
+    ],
+    [
+     0.001991,
+     24.96
+    ],
+    [
+     0.002883,
+     30.72
+    ],
+    [
+     0.003842,
+     35.66
+    ],
+    [
+     0.004532,
+     38.56
+    ],
+    [
+     0.006819,
+     46.4
+    ],
+    [
+     0.008459,
+     50.91
+    ],
+    [
+     0.01018,
+     54.73
+    ],
+    [
+     0.01522,
+     63.7
+    ],
+    [
+     0.02222,
+     72.34
+    ],
+    [
+     0.02347,
+     73.19
+    ],
+    [
+     0.02968,
+     75.12
+    ],
+    [
+     0.03355,
+     75.12
+    ],
+    [
+     0.03782,
+     74.46
+    ],
+    [
+     0.04723,
+     71.36
+    ],
+    [
+     0.04966,
+     70.26
+    ],
+    [
+     0.05708,
+     66.46
+    ],
+    [
+     0.07235,
+     58.56
+    ],
+    [
+     0.08645,
+     50.73
+    ],
+    [
+     0.0969,
+     43.38
+    ],
+    [
+     0.1,
+     39.96
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Transition frequency",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "cib_vs_veb": {
+   "x": "veb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.07152,
+     86.81
+    ],
+    [
+     0.1725,
+     83.28
+    ],
+    [
+     0.273,
+     80.32
+    ],
+    [
+     0.474,
+     75.37
+    ],
+    [
+     0.5745,
+     73.3
+    ],
+    [
+     0.883,
+     68.23
+    ],
+    [
+     1.393,
+     62.18
+    ],
+    [
+     2.169,
+     55.71
+    ],
+    [
+     3.325,
+     49.43
+    ],
+    [
+     3.834,
+     47.9
+    ],
+    [
+     4.208,
+     45.71
+    ],
+    [
+     4.473,
+     45.59
+    ],
+    [
+     6.477,
+     40.66
+    ],
+    [
+     7.999,
+     38.01
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Collector-base and emitter-base capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "cob_vs_vcb": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.07152,
+     7.91
+    ],
+    [
+     0.5745,
+     6.141
+    ],
+    [
+     1.594,
+     4.839
+    ],
+    [
+     4.473,
+     3.513
+    ],
+    [
+     8.846,
+     2.629
+    ],
+    [
+     20.0,
+     1.652
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Collector-base and emitter-base capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the soldering point only (theta_js_K_W) and refers to an application note for the rest."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; the typical curve is in cib_vs_veb."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no saturation voltage."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V); the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the soldering point only (pd_solder_W), not at an ambient temperature."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

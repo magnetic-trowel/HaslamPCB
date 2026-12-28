@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "APX803",
+ "manufacturer": "Diodes Incorporated",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)APX803",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/80394c57a6c7705080bc46e236adb98f.pdf",
+   "revision": "DS32131 Rev. 3 - 3, March 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "49f1f0449cde1d5a871b5113df8c0e4e7880d6c2643e988faa666777254224d5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 3e-05,
+   "cond": "VCC = threshold + 0.2 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "VCC = threshold + 0.2 V, maximum",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ }
+}

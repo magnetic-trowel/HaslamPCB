@@ -1,0 +1,1078 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SCS210AG",
+ "manufacturer": "ROHM",
+ "class": "diode",
+ "status": "research record",
+ "summary": "SCS210AG: 650 V 10 A silicon carbide Schottky diode in TO-220-2; VF 1.35 V typ (IF 10 A), IR 200 uA max at 25 C, CJ 360 pF, no SPICE model.",
+ "family": "ROHM SCS2 series, silicon carbide (SiC) Schottky diode, 2nd generation",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/discrete/sic/sbd/scs210ag-e.pdf",
+   "revision": "9.Maｙ.2018 - Rev.003",
+   "retrieved": "2026-12-25",
+   "sha256": "ba271a974be0cfa6123cc8da71b294f9e6613bff6e893ba69652a7b0768f7e84"
+  }
+ ],
+ "package": {
+  "name": "TO-220-2 (TO-220AC)",
+  "pins": {
+   "1": "K (cathode, tab)",
+   "2": "K (cathode)",
+   "3": "A (anode)"
+  },
+  "loc": "p. 1 outline, pins numbered as in the sheet: (1) is the tab",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 650.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 10.0,
+   "cond": "continuous, TC 135 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 38.0,
+   "cond": "half sine pulse of 10 ms, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_150C_A": {
+   "max": 30.0,
+   "cond": "half sine pulse of 10 ms, 150 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_10us_A": {
+   "max": 150.0,
+   "cond": "square pulse of 10 us, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 44.0,
+   "cond": "repetitive peak, duty 10 %, TC 100 C, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 78.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 175.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "typ": 1.35,
+   "max": 1.55,
+   "cond": "IF 10 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_150C_V": {
+   "typ": 1.55,
+   "cond": "IF 10 A, 150 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_175C_V": {
+   "typ": 1.63,
+   "cond": "IF 10 A, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 2.0,
+   "max": 200.0,
+   "cond": "VR 600 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_150C_uA": {
+   "typ": 30.0,
+   "cond": "VR 600 V, 150 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_175C_uA": {
+   "typ": 70.0,
+   "cond": "VR 600 V, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 360.0,
+   "cond": "total capacitance, VR 1 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_600V_pF": {
+   "typ": 37.0,
+   "cond": "total capacitance, VR 600 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_400V_nC": {
+   "typ": 15.0,
+   "cond": "total capacitive charge, VR 400 V, 350 A/us, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 31.2,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 627 V",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 VR - Ct Characteristics",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.9042,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 15.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 1-10 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.04571,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 15.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 1-10 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.8022,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 21.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 1-10 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.06893,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 21.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 1-10 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_175C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.4393
+    ],
+    [
+     0.002243,
+     0.4713
+    ],
+    [
+     0.00414,
+     0.4961
+    ],
+    [
+     0.01092,
+     0.5363
+    ],
+    [
+     0.02175,
+     0.5654
+    ],
+    [
+     0.04014,
+     0.5913
+    ],
+    [
+     0.1032,
+     0.6342
+    ],
+    [
+     0.222,
+     0.6765
+    ],
+    [
+     0.5708,
+     0.7463
+    ],
+    [
+     1.228,
+     0.844
+    ],
+    [
+     1.668,
+     0.8971
+    ],
+    [
+     5.314,
+     1.225
+    ],
+    [
+     7.116,
+     1.397
+    ],
+    [
+     10.15,
+     1.656
+    ],
+    [
+     15.37,
+     2.127
+    ],
+    [
+     17.71,
+     2.357
+    ],
+    [
+     19.27,
+     2.5
+    ]
+   ],
+   "cond": "TA 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 VF - IF Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.5305
+    ],
+    [
+     0.002361,
+     0.5622
+    ],
+    [
+     0.004585,
+     0.589
+    ],
+    [
+     0.01149,
+     0.6264
+    ],
+    [
+     0.02472,
+     0.6579
+    ],
+    [
+     0.04446,
+     0.6828
+    ],
+    [
+     0.1006,
+     0.7187
+    ],
+    [
+     0.2336,
+     0.7575
+    ],
+    [
+     0.5424,
+     0.8046
+    ],
+    [
+     1.895,
+     0.9393
+    ],
+    [
+     7.297,
+     1.308
+    ],
+    [
+     11.27,
+     1.567
+    ],
+    [
+     19.87,
+     2.159
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 VF - IF Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.6155
+    ],
+    [
+     0.002132,
+     0.6414
+    ],
+    [
+     0.003835,
+     0.6621
+    ],
+    [
+     0.00937,
+     0.693
+    ],
+    [
+     0.01819,
+     0.7144
+    ],
+    [
+     0.03444,
+     0.7342
+    ],
+    [
+     0.1086,
+     0.7713
+    ],
+    [
+     0.2587,
+     0.8131
+    ],
+    [
+     1.137,
+     0.9046
+    ],
+    [
+     1.711,
+     0.9491
+    ],
+    [
+     7.052,
+     1.251
+    ],
+    [
+     12.56,
+     1.533
+    ],
+    [
+     19.78,
+     1.918
+    ]
+   ],
+   "cond": "TA 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 VF - IF Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.7054
+    ],
+    [
+     0.002422,
+     0.7284
+    ],
+    [
+     0.004469,
+     0.7443
+    ],
+    [
+     0.01273,
+     0.772
+    ],
+    [
+     0.02737,
+     0.7938
+    ],
+    [
+     0.05051,
+     0.8124
+    ],
+    [
+     0.1332,
+     0.8427
+    ],
+    [
+     0.2723,
+     0.8718
+    ],
+    [
+     0.5287,
+     0.9031
+    ],
+    [
+     1.847,
+     0.9922
+    ],
+    [
+     7.119,
+     1.233
+    ],
+    [
+     19.75,
+     1.768
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 VF - IF Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m25C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.001,
+     0.7854
+    ],
+    [
+     0.002301,
+     0.8053
+    ],
+    [
+     0.004356,
+     0.8205
+    ],
+    [
+     0.01149,
+     0.8437
+    ],
+    [
+     0.02409,
+     0.8614
+    ],
+    [
+     0.04446,
+     0.876
+    ],
+    [
+     0.1266,
+     0.9019
+    ],
+    [
+     0.2588,
+     0.9251
+    ],
+    [
+     0.5026,
+     0.9504
+    ],
+    [
+     1.054,
+     0.9897
+    ],
+    [
+     1.848,
+     1.035
+    ],
+    [
+     7.031,
+     1.247
+    ],
+    [
+     19.74,
+     1.713
+    ]
+   ],
+   "cond": "TA -25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 VF - IF Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr_m25C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     378.3,
+     0.001
+    ],
+    [
+     392.1,
+     0.00157
+    ],
+    [
+     410.8,
+     0.002805
+    ],
+    [
+     425.0,
+     0.004302
+    ],
+    [
+     444.5,
+     0.007687
+    ],
+    [
+     458.9,
+     0.01179
+    ],
+    [
+     478.2,
+     0.02107
+    ],
+    [
+     491.6,
+     0.03134
+    ],
+    [
+     511.3,
+     0.05601
+    ],
+    [
+     524.9,
+     0.08332
+    ],
+    [
+     542.8,
+     0.1411
+    ],
+    [
+     555.0,
+     0.2021
+    ],
+    [
+     572.0,
+     0.3295
+    ],
+    [
+     583.9,
+     0.4611
+    ],
+    [
+     598.0,
+     0.6811
+    ],
+    [
+     618.9,
+     1.19
+    ],
+    [
+     632.3,
+     1.685
+    ],
+    [
+     650.0,
+     2.652
+    ]
+   ],
+   "cond": "TA -25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 VR - IR Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     330.7,
+     0.001
+    ],
+    [
+     346.7,
+     0.001487
+    ],
+    [
+     367.8,
+     0.002575
+    ],
+    [
+     383.1,
+     0.003878
+    ],
+    [
+     405.5,
+     0.006979
+    ],
+    [
+     420.4,
+     0.0104
+    ],
+    [
+     441.3,
+     0.01841
+    ],
+    [
+     456.2,
+     0.02776
+    ],
+    [
+     477.1,
+     0.04945
+    ],
+    [
+     491.7,
+     0.07382
+    ],
+    [
+     511.8,
+     0.1278
+    ],
+    [
+     524.9,
+     0.1829
+    ],
+    [
+     544.3,
+     0.3116
+    ],
+    [
+     557.5,
+     0.4466
+    ],
+    [
+     574.1,
+     0.6983
+    ],
+    [
+     586.1,
+     0.9544
+    ],
+    [
+     600.6,
+     1.381
+    ],
+    [
+     620.4,
+     2.25
+    ],
+    [
+     633.2,
+     3.052
+    ],
+    [
+     650.0,
+     4.525
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 VR - IR Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     202.3,
+     0.001
+    ],
+    [
+     224.2,
+     0.001524
+    ],
+    [
+     254.8,
+     0.002722
+    ],
+    [
+     277.2,
+     0.004152
+    ],
+    [
+     307.0,
+     0.007331
+    ],
+    [
+     328.5,
+     0.01108
+    ],
+    [
+     358.3,
+     0.01978
+    ],
+    [
+     378.4,
+     0.02942
+    ],
+    [
+     407.4,
+     0.05254
+    ],
+    [
+     426.7,
+     0.07813
+    ],
+    [
+     453.0,
+     0.1353
+    ],
+    [
+     471.2,
+     0.1997
+    ],
+    [
+     495.1,
+     0.3373
+    ],
+    [
+     511.4,
+     0.4876
+    ],
+    [
+     532.4,
+     0.7905
+    ],
+    [
+     546.8,
+     1.112
+    ],
+    [
+     565.2,
+     1.735
+    ],
+    [
+     577.3,
+     2.312
+    ],
+    [
+     594.8,
+     3.439
+    ],
+    [
+     617.4,
+     5.566
+    ],
+    [
+     632.7,
+     7.603
+    ],
+    [
+     650.0,
+     10.73
+    ]
+   ],
+   "cond": "TA 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 VR - IR Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     52.93,
+     0.005949
+    ],
+    [
+     69.65,
+     0.008998
+    ],
+    [
+     119.2,
+     0.02277
+    ],
+    [
+     150.2,
+     0.03552
+    ],
+    [
+     201.0,
+     0.06854
+    ],
+    [
+     239.8,
+     0.1084
+    ],
+    [
+     292.0,
+     0.1933
+    ],
+    [
+     327.8,
+     0.2889
+    ],
+    [
+     374.1,
+     0.4926
+    ],
+    [
+     404.0,
+     0.7116
+    ],
+    [
+     443.6,
+     1.2
+    ],
+    [
+     469.7,
+     1.731
+    ],
+    [
+     501.0,
+     2.748
+    ],
+    [
+     522.2,
+     3.825
+    ],
+    [
+     548.6,
+     5.863
+    ],
+    [
+     584.6,
+     10.74
+    ],
+    [
+     612.4,
+     17.05
+    ],
+    [
+     650.0,
+     31.65
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 VR - IR Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_175C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     51.81,
+     0.2017
+    ],
+    [
+     76.56,
+     0.3205
+    ],
+    [
+     136.9,
+     0.7237
+    ],
+    [
+     177.1,
+     1.142
+    ],
+    [
+     239.8,
+     2.177
+    ],
+    [
+     284.6,
+     3.318
+    ],
+    [
+     344.2,
+     5.714
+    ],
+    [
+     384.5,
+     8.207
+    ],
+    [
+     435.3,
+     13.19
+    ],
+    [
+     468.1,
+     18.18
+    ],
+    [
+     508.4,
+     27.5
+    ],
+    [
+     532.2,
+     35.53
+    ],
+    [
+     563.6,
+     50.52
+    ],
+    [
+     600.9,
+     78.62
+    ],
+    [
+     621.8,
+     101.2
+    ],
+    [
+     650.0,
+     144.5
+    ]
+   ],
+   "cond": "TA 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 VR - IR Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.01033,
+     505.0
+    ],
+    [
+     0.4242,
+     429.5
+    ],
+    [
+     0.7605,
+     387.2
+    ],
+    [
+     1.599,
+     319.9
+    ],
+    [
+     2.51,
+     277.5
+    ],
+    [
+     3.545,
+     244.7
+    ],
+    [
+     5.715,
+     202.0
+    ],
+    [
+     8.287,
+     172.3
+    ],
+    [
+     11.1,
+     152.6
+    ],
+    [
+     14.47,
+     136.6
+    ],
+    [
+     22.12,
+     112.9
+    ],
+    [
+     30.42,
+     97.7
+    ],
+    [
+     39.67,
+     86.24
+    ],
+    [
+     60.65,
+     70.56
+    ],
+    [
+     85.64,
+     59.95
+    ],
+    [
+     111.7,
+     52.94
+    ],
+    [
+     141.8,
+     47.45
+    ],
+    [
+     170.7,
+     44.11
+    ],
+    [
+     222.6,
+     41.35
+    ],
+    [
+     322.8,
+     39.11
+    ],
+    [
+     626.7,
+     36.98
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 VR - Ct Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "body_mm",
+   "reason": "The sheet draws the outline and gives no dimensions."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ir_uA"
+   ],
+   "says": "ir_uA: the typical curve reads 1.36, the table 2 typical (-32%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_175C_V"
+   ],
+   "says": "vf_175C_V: the typical curve reads 1.643 V, the table 1.63 V typical (+13 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

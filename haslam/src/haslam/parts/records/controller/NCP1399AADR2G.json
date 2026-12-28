@@ -1,0 +1,389 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1399AADR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1399AADR2G: current-mode LLC controller with 600 V half-bridge drivers, 20 to 750 kHz, off mode at the remote or skip pin, brown-out input, control output for a power factor stage, SOIC-16 less pins 2 and 13.",
+ "family": "NCP1399",
+ "variants": [
+  {
+   "mpn": "NCP1399AADR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1399-d.pdf",
+   "revision": "Rev. 19",
+   "retrieved": "2026-12-25",
+   "sha256": "08c778c9c49aaa4cf9cdcd1d5c4fa574285314f2abde3c06e686bf1990332012"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 less pins 2 and 13",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -4.445,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    -2.74,
+    3.175,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    -2.74,
+    4.445,
+    1.52,
+    0.6
+   ],
+   [
+    9,
+    2.74,
+    4.445,
+    1.52,
+    0.6
+   ],
+   [
+    10,
+    2.74,
+    3.175,
+    1.52,
+    0.6
+   ],
+   [
+    11,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    12,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    14,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    15,
+    2.74,
+    -3.175,
+    1.52,
+    0.6
+   ],
+   [
+    16,
+    2.74,
+    -4.445,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "HV",
+   "3": "VBULK/PFC_FB",
+   "4": "SKIP/REM",
+   "5": "LLC_FB",
+   "6": "LLC_CS",
+   "7": "OTP/OVP",
+   "8": "P_ON/OFF",
+   "9": "PFC_MODE",
+   "10": "VCC",
+   "11": "GND",
+   "12": "MLOWER",
+   "14": "MUPPER",
+   "15": "HB",
+   "16": "VBOOT"
+  },
+  "src": "ds",
+  "loc": "p. 46 soldering footprint, case 751DU"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 600.0,
+   "cond": "pin HV",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VBOOT to HB",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 15.3,
+   "typ": 15.8,
+   "max": 16.3,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.0,
+   "typ": 9.5,
+   "max": 10.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 6.0,
+   "typ": 9.0,
+   "max": 13.0,
+   "cond": "VCC 0.5 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "min": 4.0,
+   "typ": 5.4,
+   "max": 7.0,
+   "cond": "100 kHz, 1 nF on each driver, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 9.0,
+   "max": 10.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 7.2,
+   "typ": 8.2,
+   "max": 9.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "min": 20.0,
+   "typ": 45.0,
+   "max": 80.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "min": 5.0,
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "min": 4.0,
+   "typ": 16.0,
+   "max": 32.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "min": 1.0,
+   "typ": 5.0,
+   "max": 11.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.5,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 1.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 7.3,
+   "typ": 7.7,
+   "max": 8.4,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "max": 250.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 360.0,
+   "typ": 440.0,
+   "max": 540.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "fault_sense_V": {
+   "min": 2.5,
+   "typ": 2.7,
+   "max": 2.9,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.965,
+   "typ": 1.0,
+   "max": 1.035,
+   "cond": "pin VBULK",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 124.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the high side switch is on until the current sense voltage reaches the feedback, the low side switch then for the same time",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "20 to 750 kHz are named on the first page.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load, 20 to 750 kHz on the first page."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 20 V."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The feedback voltage sets the peak voltage at the current sense pin; fault_sense_V is the threshold of the fault."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the maximum ratings is given (tj_abs_max_C)."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the supply current with a load of 1 nF (supply_mA) and in skip mode."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

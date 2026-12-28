@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ6623DI",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AOZ6623DI: 4.5 to 18 V input, 3 A synchronous buck, 150/80 mohm switches, 550 kHz, internal compensation, 3 x 3 mm DFN.",
+ "family": "AOZ6623DI",
+ "variants": [
+  {
+   "mpn": "AOZ6623DI",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/datasheets/AOZ6623DI.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "b843a7c8c9cf0e77212094e036bdcb11d647ecb8e5901c5307c563da77879b1c",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN-8 3x3, exposed pad (ground)",
+  "loc": "pins from p. 2; body (greatest height) and lands from the drawing on p. 13",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    2,
+    -1.4,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    3,
+    -1.4,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    4,
+    -1.4,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    5,
+    1.4,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    6,
+    1.4,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    7,
+    1.4,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    8,
+    1.4,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.25,
+    2.7
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "LX",
+   "3": "LX",
+   "4": "VIN",
+   "5": "FB",
+   "6": "NC",
+   "7": "EN",
+   "8": "BST",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum, the only junction limit printed",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: 0.85 times VIN",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.1,
+   "max": 4.35,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_falling_V": {
+   "min": 3.4,
+   "typ": 3.7,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 550.0,
+   "cond": "VFB 1.2 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 1.5,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 550.0,
+   "max": 660.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 88.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_min_pct": {
+   "max": 7.5,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.5,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 22.0,
+   "cond": "LX, 20 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 550 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 frequency",
+   "check": "400 to 660 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 31.6 kohm, R2 10 kohm: 3.328 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet limits the duty ratio (duty_min_pct) and gives no time."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM82913RDUR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM82913RDUR: 3-17 V input, 3 A low-noise step-down power module with inductor inside, output 0.8 to 5.5 V, 2.2 or 1 MHz by a resistor and synchronisation, compensation for a second filter with a ferrite bead, 0.8 V reference, noise reduction pin, B0QFN-28 (RDU0028A).",
+ "family": "TPSM82912 (2 A) and TPSM82913 (3 A)",
+ "variants": [
+  {
+   "mpn": "TPSM82912RDUR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM82913RDUR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm82913.pdf",
+   "revision": "SLVSGJ4C - OCTOBER 2022 - REVISED JULY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "40dfe6a47568f2042682c8e363827c2a5c973bf973ff73b0545e1788a94c2d35"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN, EN/SYNC, PG, S-CONF",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1980.0,
+   "typ": 2200.0,
+   "max": 2420.0,
+   "cond": "2.2 MHz setting; 0.9 to 1.18 MHz in the 1 MHz setting",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 1000.0,
+   "max": 2200.0,
+   "cond": "the two settings",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 1900.0,
+   "max": 2420.0,
+   "cond": "2.2 MHz setting; 0.86 to 1.2 MHz in the other",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "VIN 5 V and up, 1 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 57.0,
+   "max": 95.0,
+   "cond": "VIN 5 V and up",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 20.0,
+   "max": 39.0,
+   "cond": "VIN 5 V and up",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "cond": "no load, switching at 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 70.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.85,
+   "typ": 2.92,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 0.97,
+   "typ": 1.01,
+   "max": 1.04,
+   "cond": "EN/SYNC rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 67.5,
+   "typ": 75.0,
+   "max": 82.5,
+   "cond": "out of NR/SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "noise_out_uV": {
+   "typ": 13.3,
+   "cond": "100 Hz to 100 kHz, 5 V to 1.2 V, 2.2 MHz, 220 nF",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 31.3,
+   "cond": "JEDEC board; 30.2 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.7,
+   "typ": 4.3,
+   "max": 5.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "typ": 4.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW is 2.2 MHz or 1 MHz by the step of the resistor from S-CONF to ground, which also sets spread spectrum, output discharge and synchronisation; see the table of the sheet",
+   "src": "ds",
+   "loc": "Table 7-1 and p. 19",
+   "set_by": "resistor",
+   "check": "2.2 MHz setting: 1.98 to 2.42 MHz in the table on p. 6"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 24 eq. 6",
+   "check": "V_OUT 1.2 V with R2 4.99 kohm: R1 = 2.495 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "four corner lands are L-shaped and were not transcribed; see the drawing on p. 36"
+  }
+ ],
+ "package": {
+  "name": "B0QFN-28 (RDU0028A)",
+  "body_mm": [
+   5.5,
+   4.5,
+   1.9
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "PGND",
+   "3": "PGND",
+   "4": "SW",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "PGND",
+   "10": "VOUT",
+   "11": "VOUT",
+   "12": "VOUT",
+   "13": "VOUT",
+   "14": "VOUT",
+   "15": "VOUT",
+   "16": "PGND",
+   "17": "PGND",
+   "18": "VIN",
+   "19": "PG",
+   "20": "PSNS",
+   "21": "NR/SS",
+   "22": "FB",
+   "23": "S-CONF",
+   "24": "EN/SYNC",
+   "25": "PGND",
+   "26": "PGND",
+   "27": "VOUT",
+   "28": "PGND"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ },
+ "notes": [
+  "The sheet prints a formula for the soft-start time (p. 24 eq. 7 and 8); it is not stored in this record"
+ ]
+}

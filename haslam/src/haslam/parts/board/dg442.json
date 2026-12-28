@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DG442",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "DG442(?![0-9EL])",
+ "summary": "DG442: quad SPST analog switch, 44 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/53cf8f30c7c55ff2cd1a33ec534ffbdb.pdf?productCode=C2673321",
+   "revision": "S11-1066-Rev. J, 30-May-11",
+   "retrieved": "2026-12-25",
+   "sha256": "d3ef9ff8d11f638b1b91da391935df268b7fc739e9781b8b3cd1d15060f612aa",
+   "note": "copy of the maker's sheet kept by LCSC under C2673321"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 44.0,
+   "cond": "absolute maximum V+ to V-",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 100.0,
+   "cond": "I+, V+ = 16.5 V, V- = -16.5 V, VIN = 0 or 5 V",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 50.0,
+   "max": 85.0,
+   "cond": "RDS(on), V+ = 13.5 V, V- = -13.5 V, IS = -10 mA, room temperature",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "CS(off), CD(off), f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 16.0,
+   "cond": "CD(on), f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Vishay"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83620",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83620",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83620.pdf",
+   "revision": "SNLS339C, January 2011, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "2fb105d27fcfbe460e5afe85a86f8a4b438298c35ab2f3238710243135e289a7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.088,
+   "cond": "Idd, 100BASE-TX full duplex, 3.3 V: typ 88 mA",
+   "src": "ds",
+   "loc": "p. 14, DC specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.105,
+   "cond": "Idd, 10BASE-T full duplex, 3.3 V: typ 105 mA",
+   "src": "ds",
+   "loc": "p. 14, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All supplies at 3.3 V, outputs unloaded: 100BASE-TX 88 mA typ, 10BASE-T 105 mA typ, powered down 10 mA. No maximum is printed; the sheet does not say whether the current through the transformer is in it.",
+   "used": "100BASE-TX as nominal, 10BASE-T as the high end."
+  }
+ ]
+}

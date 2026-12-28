@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M24SR64-Y",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "M24SR(64|16|04|02)?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2842ff80831cc14f511bdbef7b69f73d.pdf?productCode=C222221",
+   "revision": "DocID023790 Rev 20",
+   "retrieved": "2026-12-25",
+   "sha256": "8aca87eee46df89f1881d2ff987ffe8161ed17bdc8346a1bd96cb9061117456d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0002,
+   "cond": "ICC2, read binary, 3.3 V, 1 MHz, RF off: max 200 uA",
+   "src": "ds",
+   "loc": "p. 69, I2C DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "ICC3, update binary, 3.3 V, RF off: max 500 uA",
+   "src": "ds",
+   "loc": "p. 69, I2C DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed for the contact supply: session open 150 uA, reading 200 uA at 1 MHz, writing 500 uA; standby 5 uA.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB2422",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB2422(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/00001726B.pdf",
+   "revision": "DS00001726B",
+   "retrieved": "2026-12-24",
+   "sha256": "4a9ad71cd6535368f9535d08924dbff9c21c0554d5fbf01cf06ae0d92a44fc0d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "VDD33 3.3 V supply voltage",
+   "src": "ds",
+   "loc": "p. 35, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.07,
+   "cond": "IHCH2 Hi-Speed host, 2 downstream ports: typ 70 mA",
+   "src": "ds",
+   "loc": "p. 37, Table 5-1"
+  },
+  "supply_min_A": {
+   "typ": 0.029,
+   "cond": "IFCC1 Full-Speed host, 1 downstream port: typ 29 mA",
+   "src": "ds",
+   "loc": "p. 37, Table 5-1"
+  },
+  "supply_max_A": {
+   "max": 0.089,
+   "cond": "IHCH2 Hi-Speed host, 2 downstream ports: max 89 mA",
+   "src": "ds",
+   "loc": "p. 37, Table 5-1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows bus speed and number of active ports; suspend draws 425 uA.",
+   "used": "one Full-Speed port as the low end, two Hi-Speed ports as nominal and maximum."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FST3245",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FST3245(?![0-9])",
+ "summary": "FST3245: 8-bit bus switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fst3245-d.pdf",
+   "revision": "Rev. 1.0.3, December 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "9b232c1124014e7de09c9d4f464d54a70e8f898a5f36f5bb84c1fe69d5d804ea"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 3.0,
+   "cond": "ICC, static, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "CIN of the control pin, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "CI/O, /OE = VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_on_ohm": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "RON, VCC = 4.5 V, VIN = 2.4 V, 15 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ }
+}

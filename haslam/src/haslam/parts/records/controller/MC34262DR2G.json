@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC34262DR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MC34262DR2G: power factor controller for a critical-conduction boost with an external MOSFET, peak current control with a multiplier, start timer, over-voltage comparator, 36 V zener clamp on VCC, ambient of 0 to 85 C, SOIC-8.",
+ "family": "MC34262, MC33262",
+ "variants": [
+  {
+   "mpn": "MC34262DR2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "MC33262DR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC34262DG",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/01ef844bdccbc9c81c836cbb6e162159.pdf?productCode=C60992",
+   "revision": "Rev. 14",
+   "retrieved": "2026-12-25",
+   "sha256": "d6aa35fbedb60d152ca6f6e708b4c84bde746001a98ed746771e5aaac70e6d08",
+   "note": "copy of the maker's sheet kept by LCSC under C60992"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "COMP",
+   "3": "MULT",
+   "4": "CS",
+   "5": "ZCD",
+   "6": "GND",
+   "7": "DRV",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 19 soldering footprint, case 751"
+ },
+ "params": {
+  "vin_V": {
+   "min": 12.0,
+   "max": 28.0,
+   "cond": "test range of the line regulation",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.465,
+   "typ": 2.5,
+   "max": 2.535,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 6500.0,
+   "max": 12000.0,
+   "cond": "in operation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature; VCC 12 V, typical at TA 25 C, limits over the ambient range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gate_abs_max_A": {
+   "max": 0.5,
+   "cond": "source or sink",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "zcd_threshold_V": {
+   "min": 1.33,
+   "typ": 1.6,
+   "max": 1.87,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "zcd_hysteresis_mV": {
+   "min": 100.0,
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "VCC 12 V, typical at TA 25 C, limits over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1300.0,
+   "typ": 1500.0,
+   "max": 1800.0,
+   "cond": "highest",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "VCC 12 V, typical at TA 25 C, limits over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "max": 120.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 50.0,
+   "max": 120.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 14.0,
+   "typ": 16.0,
+   "max": 18.0,
+   "cond": "highest, VCC 30 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 200.0,
+   "typ": 620.0,
+   "cond": "VCC 12 V, typical at TA 25 C, limits over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.5,
+   "typ": 13.0,
+   "max": 14.5,
+   "cond": "VCC 12 V, typical at TA 25 C, limits over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "VCC 12 V, typical at TA 25 C, limits over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 3.8,
+   "typ": 5.0,
+   "max": 6.2,
+   "cond": "VCC 12 V, typical at TA 25 C, limits over the ambient range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "VCC 7 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 9.0,
+   "max": 20.0,
+   "cond": "50 kHz, 1 nF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 30.0,
+   "typ": 36.0,
+   "cond": "25 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "The timer starts the converter again 620 us after the current reached zero (p. 8).",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 7 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1590 kohm, 10 kohm: 400 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.5 V/R7, R7 in the source of the MOSFET",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 3 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Clamped inside, up to 30 mA of supply and zener current (vcc_zener_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

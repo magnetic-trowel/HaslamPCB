@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32U585xI",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32U585",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/75ce1d6cd97531d8b576adb1e07db8fe.pdf",
+   "revision": "DS13086 Rev 8",
+   "retrieved": "2026-12-25",
+   "sha256": "ac5f2122a70b73a327d33614f3bc1af7acbdf7e1f4609eac6b2b3d6d511ec1f4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0135,
+   "cond": "Run mode from Flash, instruction cache on, LDO regulator, range 1, 160 MHz, all peripherals disabled: typ 13.50 mA",
+   "src": "ds",
+   "loc": "p. 162, Table 38"
+  },
+  "supply_min_A": {
+   "typ": 0.00435,
+   "cond": "Sleep mode, Flash off, LDO regulator, range 1, 160 MHz, all peripherals disabled: typ 4.35 mA",
+   "src": "ds",
+   "loc": "p. 169, Table 45"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "Run mode from Flash, instruction cache on, LDO regulator, range 1, 160 MHz, all peripherals disabled, 85 C: max 26.00 mA",
+   "src": "ds",
+   "loc": "p. 162, Table 38"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). With the on-chip SMPS regulator (order codes with Q) the typical value at VDD = 3.0 V is 7.15 mA. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

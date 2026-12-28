@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY8C4244/CY8C4245",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "CY8C424[45X]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ee6131b.mit.edu/document/psoc4_datasheet.pdf",
+   "revision": "001-87197 Rev. *B",
+   "retrieved": "2026-12-25",
+   "sha256": "f253829cebf9469dc60b88e0758b950310e53746e70a58d2725ed8e11b291666"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0128,
+   "cond": "active mode from Flash, 48 MHz, VDDD = 3.3 V, 25 C: typ 12.8 mA",
+   "src": "ds",
+   "loc": "p. 14, DC specifications, IDD14"
+  },
+  "supply_min_A": {
+   "typ": 0.0022,
+   "cond": "active mode from Flash, 6 MHz, VDDD = 3.3 V, 25 C: typ 2.2 mA",
+   "src": "ds",
+   "loc": "p. 14, DC specifications, IDD6"
+  },
+  "supply_max_A": {
+   "max": 0.0138,
+   "cond": "active mode from Flash, 48 MHz, maximum over VDDD and temperature: max 13.8 mA",
+   "src": "ds",
+   "loc": "p. 14, DC specifications, IDD15"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The analogue blocks (opamps, SAR converter, CapSense) and the digital blocks have their own currents in the sheet. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "6 MHz as the low end, 48 MHz typical as the nominal value and its maximum as the high end."
+  }
+ ],
+ "notes": [
+  "An on-chip regulator makes the core supply; its capacitor is on the VCCD pin."
+ ]
+}

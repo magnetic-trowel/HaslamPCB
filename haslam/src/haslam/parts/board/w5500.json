@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W5500",
+ "manufacturer": "WIZnet",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "W5500(?!-EVB|[0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.wiznet.io/img/products/w5500/w5500_ds_v109e.pdf",
+   "revision": "Version 1.0.9",
+   "retrieved": "2026-12-24",
+   "sha256": "b488d332d911a0cd2b537ca1cedfb3f6947e1025e6affca6241d811c24272270"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.97,
+   "typ": 3.3,
+   "max": 3.63,
+   "cond": "VDD and AVDD",
+   "src": "ds",
+   "loc": "p. 59, 5.3 DC Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.128,
+   "cond": "100M link, VDD = AVDD = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 60, 5.4 Power Dissipation"
+  },
+  "supply_max_A": {
+   "typ": 0.132,
+   "cond": "100M transmitting (IDD1, normal operation, also page 59): the largest stated current, a typical value; the data sheet gives no maximum",
+   "src": "ds",
+   "loc": "p. 60, 5.4 Power Dissipation"
+  },
+  "supply_min_A": {
+   "typ": 0.065,
+   "cond": "un-link (auto-negotiation mode), VDD = AVDD = 3.3 V, 25 C: typ 65 mA",
+   "src": "ds",
+   "loc": "p. 60, 5.4 Power Dissipation"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Table 5.4 gives typical currents only: 100M link 128 mA, 10M link 75 mA, un-linked 65 mA, 100M transmitting 132 mA, 10M transmitting 79 mA, power down 13 mA; the DC characteristics (p. 59) give IDD1 132 mA typ in normal operation; no maximum is printed. Whether the current into the centre taps of the transformer is included is not stated.",
+   "used": "range from the un-linked state (65 mA) to 100M transmitting (132 mA, the largest stated, a typical value), with the 100M link (128 mA) as the nominal value."
+  }
+ ]
+}

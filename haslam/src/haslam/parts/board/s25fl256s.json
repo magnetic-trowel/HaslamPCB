@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S25FL256S",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "S25FL(128|256)S",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-s25fl128s-s25fl256s-128-mb-16-mb-256-mb-32-mb-fl-s-flash-spi-multi-io-3-v-datasheet-en.pdf",
+   "revision": "001-98283 Rev. *T, 2025-04-21",
+   "retrieved": "2026-12-25",
+   "sha256": "e8827e742d791a99e464ab8b694ff1354ef5322ca51b195d4e0f1afbec9457c4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.061,
+   "cond": "ICC1, quad read, SDR 104 MHz: max 61 mA",
+   "src": "ds",
+   "loc": "p. 34, DC characteristics, -40 to 85 C"
+  },
+  "supply_max_A": {
+   "max": 0.1,
+   "cond": "ICC2, page program: max 100 mA",
+   "src": "ds",
+   "loc": "p. 34, DC characteristics, -40 to 85 C"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: serial read 16 mA at 50 MHz and 33 mA at 133 MHz, quad read 61 mA at 104 MHz, 90 mA double rate; program and erase 100 mA; standby 100 uA. The output load is not in it.",
+   "used": "quad read at 104 MHz as nominal, program and erase as the high end."
+  }
+ ]
+}

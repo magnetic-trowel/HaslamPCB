@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6562DTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L6562DTR: power factor controller for a transition-mode boost with an external MOSFET, peak current mode with multiplier, two-step over-voltage protection, disable at the zero-current pin, SOIC-8.",
+ "family": "L6562",
+ "variants": [
+  {
+   "mpn": "L6562DTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "L6562D",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/48a0d9c441f83d18688c0d9b62b85e28.pdf?productCode=C52750",
+   "revision": "Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "015ac73cbd46a6054e9a8f53f4da6b45b27b8895047a996a0d5831589bd98e8e",
+   "note": "copy of the maker's sheet kept by LCSC under C52750"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "INV",
+   "2": "COMP",
+   "3": "MULT",
+   "4": "CS",
+   "5": "ZCD",
+   "6": "GND",
+   "7": "GD",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 14"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.3,
+   "max": 22.0,
+   "cond": "operating range after turn-on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.465,
+   "typ": 2.5,
+   "max": 2.535,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3750.0,
+   "cond": "after turn-on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature; VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "SO8 package",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.7,
+   "typ": 9.5,
+   "max": 10.3,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 22.0,
+   "typ": 25.0,
+   "max": 28.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "VCC 11 V, before turn-on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.5,
+   "max": 5.0,
+   "cond": "70 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1600.0,
+   "typ": 1700.0,
+   "max": 1800.0,
+   "cond": "COMP at its upper clamp",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "max": 350.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "zcd_trip_V": {
+   "typ": 1.6,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 75.0,
+   "typ": 130.0,
+   "max": 300.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ovp_current_uA": {
+   "min": 35.0,
+   "typ": 40.0,
+   "max": 45.0,
+   "cond": "dynamic over-voltage, into COMP",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 70.0,
+   "cond": "VCC 12 V, 1 nF at GD, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 10.0,
+   "typ": 12.0,
+   "max": 15.0,
+   "cond": "clamp, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 2",
+   "method": "text",
+   "check": "No setting pin.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 3 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1590 kohm, 10 kohm: 400 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.7 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 3.4 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the delay of the current sense comparator (sense_delay_ns)."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Self-limited by the zener diode at the supply pin (vcc_zener_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.7 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

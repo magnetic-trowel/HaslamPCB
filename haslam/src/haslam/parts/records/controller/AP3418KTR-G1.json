@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3418KTR-G1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3418KTR-G1: 2.5 to 5.5 V input, 1.5 A synchronous buck, 200/150 mohm switches, 1.4 MHz, current-mode control with internal compensation, 100 % duty, SOT25.",
+ "family": "AP3418",
+ "variants": [
+  {
+   "mpn": "AP3418KTR-G1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b54f947d08404f4aaa37390e97a24826.pdf?productCode=C500769",
+   "revision": "Rev. 3 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "fe393af5b06614d046da67dab8db7d7d2078cb2378dab78af7f3ca79c44d5efb",
+   "note": "copy of the maker's sheet kept by LCSC under C500769"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT25)",
+  "body_mm": [
+   2.96,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.3,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "loc": "p. 9: body at mid tolerance, greatest height; p. 10 \"Suggested Pad Layout\": X 0.7, Y 1.0, G 1.6, Z 3.6, E1 0.95. Pins from p. 1",
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "SW",
+   "4": "VIN",
+   "5": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 62.0,
+   "max": 100.0,
+   "cond": "VFB 0.65 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "cond": "printed in ohm, 0.2 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "cond": "printed in ohm, 0.2 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.8,
+   "typ": 2.3,
+   "cond": "VFB 0.55 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 1120.0,
+   "typ": 1400.0,
+   "max": 1680.0,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 100.0,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TA 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "1.12 to 1.68 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 1 circuit; p. 4 reference",
+   "check": "computed: R1 316 kohm, R2 100 kohm: 2.496 V; the sheet draws the divider and prints no formula. (316 kohm, 100 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

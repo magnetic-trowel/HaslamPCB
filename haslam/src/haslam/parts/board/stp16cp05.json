@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STP16CP05",
+ "manufacturer": "STMicroelectronics",
+ "class": "driver",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)STP16CP05",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cb531294c22a7526ec2e7d4a3ed08021.pdf",
+   "revision": "DocID12568 Rev 13, March 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "b53e1c3cd75b340ce8c541c55ff953a2069f1739a93793984d0be9a78f16219d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "VDD, all outputs on, 20 mA each (Rext = 1 kohm), typical only; the current of the LEDs is not in it",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_max_A": {
+   "typ": 0.0117,
+   "cond": "VDD, all outputs on, Rext = 250 ohm (typical, the highest row printed)",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "one output",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "output voltage, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "theta_ja_K_W": {
+   "typ": 55,
+   "cond": "TSSOP24; exposed pad 37.5, SO-24 42.7",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the current set by Rext: 4.5 mA at 1 kohm, 11.7 at 250 ohm.",
+   "used": "1 kohm as nominal, 250 ohm as the high end"
+  }
+ ]
+}

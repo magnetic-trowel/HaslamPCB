@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3A44159",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3A44159(?![0-9])",
+ "summary": "TS3A44159: quad SPDT analog switch, 0.45 ohm.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3a44159.pdf",
+   "revision": "SCDS225B - MARCH 2007 - REVISED JANUARY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "6c0cecb9f339f257263b22e4d6fb8e89a514770eced22344e3ec8d77be480b27"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.15,
+   "max": 0.4,
+   "cond": "ICC, VI = VCC or GND, VCC = 4.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "digital input, VI = VCC or GND, VCC = 4.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 0.3,
+   "max": 0.45,
+   "cond": "on-resistance, VCC = 4.3 V, VNO or VNC = 2.5 V, ICOM = -100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 50.0,
+   "cond": "switch off, NC, NO, VCC = 4.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 160.0,
+   "cond": "switch on, COM, VCC = 4.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 45.4,
+   "max": 108.0,
+   "cond": "junction to ambient, by package: PW 108.0, RGT 45.4, RSV 107.1",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

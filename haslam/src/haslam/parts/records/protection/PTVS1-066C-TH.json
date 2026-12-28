@@ -1,0 +1,160 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTVS1-066C-TH",
+ "manufacturer": "Bourns",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PTVS1-066C-TH: 66 V, 1 kA (8/20 us) bidirectional surge protector with leads for through holes; stand-off 66 V, clamps at 86 V typical at 1000 A (8/20 us pulse), 744 pF.",
+ "family": "Bourns PTVS1-xxxC-TH, 1 kA surge protectors for AC and DC power lines",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/ptvs1-xxxc-th.pdf",
+   "revision": "PTVS1-xxxC-TH High Voltage, High Current TVS Diodes, REV. 10/26",
+   "retrieved": "2026-12-25",
+   "sha256": "930f050c4ff1442780d764fd5a23c8f2e798b4648ed0e4babf2e9fe0e9bfb37a"
+  }
+ ],
+ "package": {
+  "name": "axial body, leads formed for through holes (Bourns PTVS1-xxxC-TH)",
+  "loc": "p. 3 \"Product Dimensions\": 24.15 mm (dimension A), body 8.50 mm (D), 7.00 mm (F) and 6.00 mm (G) at most; no hole pattern is printed",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 66.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 71.0,
+   "typ": 75.0,
+   "max": 80.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "66 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 1000.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "cj_pF": {
+   "typ": 744.0,
+   "cond": "10 kHz, 1 V RMS",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_tempco_pct_C": {
+   "typ": 0.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 86.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.01,
+     75.0
+    ],
+    [
+     1000.0,
+     86.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical, read when the current peaks; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives only a human body model class, 3B."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "The sheet rates the current, 1 kA, and not the power."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 3 \"Product Dimensions\": 24.15 mm (dimension A), body 8.50 mm (D), 7.00 mm (F) and 6.00 mm (G) at most; no hole pattern is printed."
+  }
+ ],
+ "notes": []
+}

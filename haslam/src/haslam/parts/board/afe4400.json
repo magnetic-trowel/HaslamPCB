@@ -1,0 +1,38 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AFE4400",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)AFE4400",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/afe4400.pdf",
+   "revision": "SBAS601H, December 2012, revised July 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "f8d729a380f19cdb3474dfb915b211282a4617b05e7ea413249f542e32d6402d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00104,
+   "cond": "computed: receiver analog 0.7 mA (stage 2 on) + receiver digital 0.27 mA + LED driver 55 uA + transmitter control 15 uA",
+   "src": "ds",
+   "loc": "p. 11, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Typical values only. The LED current pulses flow from the LED supply and are not in this number.",
+   "used": "the chip alone"
+  }
+ ]
+}

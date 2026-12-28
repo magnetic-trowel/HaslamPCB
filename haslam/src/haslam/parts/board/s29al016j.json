@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S29AL016J",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "S29AL016J",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/141b590cf0ee63491502f8adbe7582ab.pdf?productCode=C914935",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "5f00f0ce139527db456211d797333513ff58d7cd94bc334543816b6c97528a21"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "ICC1, active read, 5 MHz: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICC2, active erase or program: max 30 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading at 5 MHz 7 mA typ, 12 mA max; program and erase 20 mA typ, 30 mA max. The output load is not in it.",
+   "used": "reading at 5 MHz as nominal, program and erase as the high end."
+  }
+ ]
+}

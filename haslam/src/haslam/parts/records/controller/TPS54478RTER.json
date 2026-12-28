@@ -1,0 +1,335 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54478RTER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54478RTER: 2.95-6 V input, 4 A synchronous step-down converter with integrated 30/30 mohm switches, 200 kHz to 2 MHz by a resistor, synchronizable, 0.6 V reference, peak current mode control, hiccup current limit, power good, soft start and tracking, WQFN-16 (RTE0016F).",
+ "family": "TPS54478",
+ "variants": [
+  {
+   "mpn": "TPS54478RTER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54478.pdf",
+   "revision": "SLVSAS2B - JUNE 2011 - REVISED APRIL 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "ceeaf8f04a3510537ec9f067e3a5ead6b1daca2a3fbfa8a618ddb3169092c1da"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.95,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 2.5,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 525.0,
+   "max": 700.0,
+   "cond": "VSENSE 0.7 V, VIN 5 V, 25 C, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "BOOT-PH 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.2,
+   "typ": 6.5,
+   "max": 8.2,
+   "cond": "VIN 6 V, 500 kHz",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2000.0,
+   "cond": "by a resistor",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "RT 78.7 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 5 V, 2 A; 120 typ without load (p. 16)",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 2.2,
+   "cond": "SS/TR above 0.15 V; 45 typ below",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 90066/f_SW^1.135 kohm (f_SW in kHz) from RT/CLK to ground; f_SW = 23439/R_T^0.8813",
+   "src": "ds",
+   "loc": "p. 16 eq. 7 and 8",
+   "set_by": "resistor",
+   "check": "500 kHz: 77.8 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 20 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "C_SS (nF) = 3*t_SS (ms), from SS/TR to ground",
+   "src": "ds",
+   "loc": "p. 14 eq. 4",
+   "check": "5 ms: 15 nF (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 = (V_START*1.21/1.3 - V_STOP)/(0.64 uA*(1 - 1.21/1.3) + 2.76 uA), R2 = R1*1.21 V/(V_STOP - 1.21 V + R1*3.4 uA), R1 from the input to EN, R2 from EN to ground",
+   "src": "ds",
+   "loc": "p. 14 eq. 2 and 3",
+   "check": "on at 3.2 V, off at 2.8 V: 63.64 and 42.6 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "no range in the tables of the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "notes": [
+  "The thermal table of the sheet prints the rows below junction-to-ambient against the wrong names (junction-to-case (top) 0.7 C/W, junction-to-top parameter 50.7 C/W); only junction-to-ambient is recorded."
+ ],
+ "package": {
+  "name": "WQFN-16 (RTE0016F)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VIN",
+   "3": "GND",
+   "4": "GND",
+   "5": "AGND",
+   "6": "VSENSE",
+   "7": "COMP",
+   "8": "RT/CLK",
+   "9": "SS/TR",
+   "10": "PH",
+   "11": "PH",
+   "12": "PH",
+   "13": "BOOT",
+   "14": "PWRGD",
+   "15": "EN",
+   "16": "VIN",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    1.65,
+    1.65
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 RTE0016F land pattern"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM1803A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)PCM1803",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1803a.pdf",
+   "revision": "SLES142B, June 2005, revised July 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "2daa1969e11ddfc4376412713ce9d7d008e4efda925e58778f9faf243444c1c7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0142,
+   "cond": "computed: fS = 44.1 kHz: ICC 7.7 mA typ (5 V) + IDD 6.5 mA typ (3.3 V)",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.019,
+   "cond": "computed: fS = 44.1 kHz: ICC 10 mA max + IDD 9 mA max",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives one current per supply: VCC 5 V and VDD 3.3 V.",
+   "used": "their sum; the parts sit on two rails"
+  }
+ ]
+}

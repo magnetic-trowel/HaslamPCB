@@ -1,0 +1,360 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MB4S-E3/80",
+ "manufacturer": "Vishay General Semiconductor",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "MB4S-E3/80: bridge rectifier, 0.5 A, 400 V, MBS (TO-269AA).",
+ "family": "Vishay MB2S to MB6S, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "MB2S-E3/80",
+   "note": "own record"
+  },
+  {
+   "mpn": "MB4S-E3/80",
+   "note": "this record"
+  },
+  {
+   "mpn": "MB6S-E3/80",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/37e683963619425e89cfeeb562547dd8.pdf?productCode=C145443",
+   "revision": "19-Aug-13",
+   "retrieved": "2026-12-25",
+   "sha256": "754715a081b1ee4187ca8149abffeb0c107d823ac1283f643ca676bfc1862c47",
+   "note": "copy of the maker's sheet kept by LCSC under C145443"
+  }
+ ],
+ "package": {
+  "name": "MBS (TO-269AA)",
+  "body_mm": [
+   4.95,
+   4.1,
+   2.9
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.075,
+    -1.27,
+    0.76,
+    0.58
+   ],
+   [
+    "2",
+    -3.075,
+    1.27,
+    0.76,
+    0.58
+   ],
+   [
+    "3",
+    3.075,
+    1.27,
+    0.76,
+    0.58
+   ],
+   [
+    "4",
+    3.075,
+    -1.27,
+    0.76,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "MINUS",
+   "3": "AC1",
+   "4": "AC2"
+  },
+  "src": "ds",
+  "loc": "p. 3 mounting pad layout"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 400.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 0.5,
+   "cond": "output of the bridge, on a glass-epoxy board",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 35.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 5.0,
+   "cond": "t < 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "0.4 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 13.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 85.0,
+   "cond": "junction to ambient, glass-epoxy board, 1.3 x 1.3 mm lands",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 100.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 20.0,
+   "cond": "junction to lead, glass-epoxy board, 1.3 x 1.3 mm lands",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01008,
+     0.6892
+    ],
+    [
+     0.09927,
+     0.7976
+    ],
+    [
+     0.4946,
+     0.8935
+    ],
+    [
+     0.9904,
+     0.9569
+    ],
+    [
+     1.431,
+     0.9992
+    ],
+    [
+     2.643,
+     1.095
+    ],
+    [
+     4.42,
+     1.199
+    ],
+    [
+     6.37,
+     1.297
+    ],
+    [
+     9.952,
+     1.436
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.009929,
+     0.4687
+    ],
+    [
+     0.0695,
+     0.5974
+    ],
+    [
+     0.1003,
+     0.6254
+    ],
+    [
+     0.2688,
+     0.7095
+    ],
+    [
+     0.7027,
+     0.7998
+    ],
+    [
+     1.012,
+     0.8466
+    ],
+    [
+     2.5,
+     0.9967
+    ],
+    [
+     3.915,
+     1.1
+    ],
+    [
+     5.197,
+     1.201
+    ],
+    [
+     9.804,
+     1.502
+    ]
+   ],
+   "cond": "150 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     35.38,
+     0.03614
+    ],
+    [
+     79.05,
+     0.04438
+    ],
+    [
+     156.9,
+     0.06175
+    ],
+    [
+     398.4,
+     0.125
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     38.28,
+     14.56
+    ],
+    [
+     160.9,
+     22.03
+    ],
+    [
+     240.7,
+     25.43
+    ],
+    [
+     400.3,
+     29.99
+    ]
+   ],
+   "cond": "125 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.09869,
+     24.06
+    ],
+    [
+     0.4861,
+     20.0
+    ],
+    [
+     2.205,
+     15.28
+    ],
+    [
+     10.06,
+     10.57
+    ],
+    [
+     30.43,
+     7.68
+    ],
+    [
+     94.06,
+     5.065
+    ],
+    [
+     199.5,
+     3.941
+    ]
+   ],
+   "cond": "25 C, 1 MHz, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here anticlockwise from plus, seen from above."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

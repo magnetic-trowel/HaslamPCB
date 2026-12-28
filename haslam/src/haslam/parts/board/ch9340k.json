@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH9340K",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH9340(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b241eff319424c71541b821860b13c43.pdf?productCode=C503470",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "f7f1553a42fa9d43d042b80a3bde6e0c94cd012ebded4791d380ada70d232047"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "max": 0.01,
+   "cond": "ICC, VCC = V3 = 3.3 V: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, VCC = V3 = 3.3 V: max 10 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.3 V 5 mA typ, 10 mA max; suspended 0.06 mA.",
+   "used": "normal operation at 3.3 V."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMM150",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMM150(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5ee5ad6866025d77883836479a28ceb9.pdf",
+   "revision": "Revision 1.0",
+   "retrieved": "2026-12-24",
+   "sha256": "83d6e55eadc9944f16444cb22accf41a92b2b935a321e98d827d8c83bd0b93ad"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.62,
+   "typ": 2.4,
+   "max": 3.6,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 6, Table 1"
+  },
+  "supply_min_A": {
+   "typ": 0.00017,
+   "cond": "active mode average, low power preset, ODR = 10 Hz: typ 170 uA",
+   "src": "ds",
+   "loc": "p. 6, Table 1"
+  },
+  "supply_A": {
+   "typ": 0.0005,
+   "cond": "active mode average, regular preset, ODR = 10 Hz: typ 0.5 mA",
+   "src": "ds",
+   "loc": "p. 6, Table 1"
+  },
+  "supply_max_A": {
+   "typ": 0.018,
+   "max": 0.02,
+   "cond": "peak supply current in the measurement phase: typ 18 mA, max 20 mA",
+   "src": "ds",
+   "loc": "p. 7, Table 1 (continued)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Averages at 10 Hz by preset: 0.8 mA enhanced regular, 4.9 mA high accuracy. Every measurement draws the peak for its short duration.",
+   "used": "regular preset as nominal, low power preset as the low end, the measurement peak as the high end."
+  }
+ ]
+}

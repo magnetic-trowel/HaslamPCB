@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC3220S",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC3220[RS](?!F)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc3220sf.pdf",
+   "revision": "SWAS035C, September 2016, revised May 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "b982a744a2d763647993407ec5d3a5ed94a25208a2278d555a2dae5763a71d9e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.059,
+   "cond": "processor active, RX, 54 OFDM: typ 59 mA",
+   "src": "ds",
+   "loc": "p. 29, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.0122,
+   "cond": "network processor idle connected, MCU asleep: typ 12.2 mA",
+   "src": "ds",
+   "loc": "p. 29, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.45,
+   "cond": "peak calibration current, VBAT = 3.3 V: typ 450 mA",
+   "src": "ds",
+   "loc": "p. 30, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V with the processor running: receiving 59 mA, sending 223 to 272 mA at full power, idle but connected 15.3 mA; calibration, at start and after temperature changes, peaks at 450 mA at 3.3 V for up to 24 ms. No maximum is printed. More at lower supply voltages.",
+   "used": "receiving as nominal, idle but connected with the processor asleep as the low end, the calibration peak at 3.3 V as the high end."
+  }
+ ]
+}

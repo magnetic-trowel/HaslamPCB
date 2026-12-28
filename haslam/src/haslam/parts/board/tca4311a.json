@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA4311A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TCA4311A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca4311a.pdf",
+   "revision": "SCPS226C, January 2011, revised August 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "d01087e7243208dbeef2af833161aa3f405b0887910111568bac9cd65584a068"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0051,
+   "max": 0.007,
+   "cond": "ICC, SDAIN = SCLIN = 0 V, 5.5 V: typ 5.1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.007,
+   "cond": "ICC, SDAIN = SCLIN = 0 V, 5.5 V: max 7 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One operating state is printed, both inputs low at 5.5 V, 5.1 mA typ, 7 mA max; disabled 0.1 uA.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

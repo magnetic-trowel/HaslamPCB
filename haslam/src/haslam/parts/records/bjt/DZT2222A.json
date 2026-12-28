@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DZT2222A",
+ "manufacturer": "Diodes Incorporated",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "DZT2222A: 40 V 600 mA NPN switching transistor in SOT-223; hFE 100-300 (IC 150 mA), VCE(sat) 0.3 V max (IC 150 mA, IB 15 mA), no SPICE model.",
+ "family": "Diodes Incorporated DZT2222A",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/36c33a9e572410a73c1142f36fd49aa4.pdf?productCode=C155501",
+   "revision": "DS30481 Rev. 6-2, January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "ee6979915c567e4338f219d3485b71d18e79a42e08b6322c09ce3501e1f01daf"
+  }
+ ],
+ "package": {
+  "name": "SOT-223 (Diodes SOT223)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.65
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E",
+   "4": "C (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.3,
+    3.2,
+    1.2,
+    1.6
+   ],
+   [
+    2,
+    0,
+    3.2,
+    1.2,
+    1.6
+   ],
+   [
+    3,
+    2.3,
+    3.2,
+    1.2,
+    1.6
+   ],
+   [
+    4,
+    0,
+    -3.2,
+    3.3,
+    1.6
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The sheet names the leads and does not number them; numbered here as usual for the case.",
+  "loc": "p. 7 suggested pad layout: pads 1.20 x 1.60 at 2.30 pitch, tab 3.30 x 1.60, rows 6.40 apart, 8.00 over all; p. 7 outline (typical D, E and A); p. 1 pin-out top view; the height is the largest value of the outline",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 40.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 75.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.6,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.83,
+   "cond": "TA 25 C, single-sided 1.6 mm FR-4 board, minimum recommended pads",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 150.0,
+   "cond": "junction to ambient, single-sided 1.6 mm FR-4 board, minimum recommended pads",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 53.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "hfe_0A1m_ratio": {
+   "min": 35.0,
+   "cond": "IC 0.1 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 50.0,
+   "typ": 263.0,
+   "cond": "IC 1 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_10mA_ratio": {
+   "min": 75.0,
+   "typ": 223.0,
+   "cond": "IC 10 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "typ": 229.0,
+   "max": 300.0,
+   "cond": "IC 150 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "typ": 67.0,
+   "cond": "IC 500 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.11,
+   "max": 0.3,
+   "cond": "IC 150 mA, IB 15 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_500mA_V": {
+   "typ": 0.31,
+   "max": 1.0,
+   "cond": "IC 500 mA, IB 50 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "min": 0.6,
+   "typ": 0.87,
+   "max": 1.2,
+   "cond": "IC 150 mA, IB 15 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_500mA_V": {
+   "typ": 1.04,
+   "max": 2.0,
+   "cond": "IC 500 mA, IB 50 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 300.0,
+   "cond": "IC 20 mA, VCE 20 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 8.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cib_pF": {
+   "max": 25.0,
+   "cond": "VEB 0.5 V, IC 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "delay_time_ns": {
+   "typ": 3.9,
+   "max": 10.0,
+   "cond": "VCE 30 V, VEB off 0.5 V, IC 150 mA, IB1 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 6.4,
+   "max": 25.0,
+   "cond": "VCE 30 V, VEB off 0.5 V, IC 150 mA, IB1 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "typ": 188.0,
+   "max": 225.0,
+   "cond": "VCE 30 V, IC 150 mA, IB1 = -IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 42.0,
+   "max": 60.0,
+   "cond": "VCE 30 V, IC 150 mA, IB1 = -IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "VCB 50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "VEB 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The typical gain at 0.1 mA is printed as 2.12 beside a minimum of 35 and is not taken over."
+ ]
+}

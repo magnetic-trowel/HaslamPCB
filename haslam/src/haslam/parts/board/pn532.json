@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PN532",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "PN532(?![02-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/nxp/data-sheets/PN532_C1.pdf",
+   "revision": "Rev. 3.6, 28 November 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "46c4f04c44a36dfded8088e62cbcfe8cd3f785c460bb14f161ce0160ef84822d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VBAT battery supply voltage",
+   "src": "ds",
+   "loc": "p. 4, quick reference data"
+  },
+  "supply_A": {
+   "typ": 0.091,
+   "cond": "computed: IDVDD 25 mA + IAVDD 6 mA + ITVDD 60 mA, typical, during RF transmission",
+   "src": "ds",
+   "loc": "p. 4, quick reference data",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.031,
+   "cond": "computed: IDVDD 25 mA + IAVDD 6 mA, typical, transmitter off",
+   "src": "ds",
+   "loc": "p. 4, quick reference data",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.181,
+   "cond": "computed: IDVDD 25 mA typ + IAVDD 6 mA typ + ITVDD 150 mA max",
+   "src": "ds",
+   "loc": "p. 4, quick reference data",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Digital 25 mA, analog 6 mA and transmitter 60 mA typ, up to 150 mA with the antenna; all run from VBAT.",
+   "used": "sending as nominal and maximum, the field off as the low end."
+  }
+ ]
+}

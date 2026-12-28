@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8205MIRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8205MIRZ: 2.6 to 5.5 V input, 5 A module with a synchronous buck and its inductor, 36/13 mohm switches, 1.8 MHz or 680 kHz to 3.5 MHz by a resistor, synchronizable, current-mode control with internal or external compensation, light-load skip mode, 100 % duty, power good, 4.5 x 7.5 x 1.85 mm.",
+ "family": "ISL8205M (5 A), ISL8202M (3 A)",
+ "variants": [
+  {
+   "mpn": "ISL8205MIRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8205m-datasheet",
+   "revision": "Rev 4.02",
+   "retrieved": "2026-12-25",
+   "sha256": "2a9104125217bf695c9d6b3cf3920be5a3365ba4c7e77577730366b42698cafb",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-22 4.5 x 7.5 mm module",
+  "body_mm": [
+   7.5,
+   4.5,
+   1.9
+  ],
+  "loc": "p. 22: nominal body, greatest height; the pads differ in size. Pins from p. 4 and pp. 4, 5",
+  "pins": {
+   "1": "FB",
+   "2": "VSENSE",
+   "3": "PGND",
+   "4": "VSENSE",
+   "5": "NC",
+   "6": "VOUT",
+   "7": "NC",
+   "8": "NC",
+   "9": "SW",
+   "10": "NC",
+   "11": "VIN",
+   "12": "PG",
+   "13": "SYNC",
+   "14": "PGND",
+   "15": "EN",
+   "16": "FS",
+   "17": "SS",
+   "18": "COMP",
+   "19": "FB",
+   "20": "PGND",
+   "21": "SW",
+   "22": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.8,
+   "cond": "dc, 7 V for 20 ms",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "dc",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 27.4,
+   "cond": "on the evaluation board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.8,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.6,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.5,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.25,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "cond": "no load, skip mode",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 18000.0,
+   "max": 24000.0,
+   "cond": "1.6 MHz, no load",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 20.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "SS at ground",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_uA": {
+   "min": 1.45,
+   "typ": 1.85,
+   "max": 2.25,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "min": 7.5,
+   "typ": 9.0,
+   "max": 11.0,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7",
+   "type": "peak"
+  },
+  "ea_gm_uS": {
+   "typ": 120.0,
+   "cond": "external compensation, 60 with the internal one",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 36.0,
+   "max": 63.0,
+   "cond": "VIN 5 V, 0.2 A",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 13.0,
+   "max": 30.0,
+   "cond": "VIN 5 V, 0.2 A",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "max": 115.0,
+   "cond": "SYNC high",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "min": 1600.0,
+   "typ": 1835.0,
+   "max": 2070.0,
+   "cond": "FS at VIN",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "output_discharge_ohm": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V, VOUT 1.2 V, TA 25 C; limits over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 16"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.5,
+   "max": 7.0,
+   "cond": "SW, 100 ns low, 20 ms high",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FS[kohm] = 220000/f_OSC[kHz] - 14, R_FS from FS to SGND; FS at VIN: 1.8 MHz",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "1600 kHz: 123.5 kohm (table, p. 7: 124 kohm).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.600 V*(R_SET + 100 kohm)/R_SET, R_SET from FB to SGND, the upper 100 kohm inside the module",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "check": "49.9 kohm: 1.80 V (table 2, p. 14: 1.8 V)."
+  },
+  "soft_start": {
+   "expr": "C_SS[uF] = 3.1*t_SS[s], below 33 nF",
+   "src": "ds",
+   "loc": "p. 16 eq. 2",
+   "check": "computed: 5 ms: 15.5 nF"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 125 C as the end of the junction range among the ratings."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "680 kHz to 3.5 MHz (p. 1), printed with two units."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 23); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA333",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA333(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina333.pdf",
+   "revision": "SBOS445C, July 2008, revised December 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "446404e162fbb07e0ba30cfc07581208c29f8948d83a00f6e560985a7b5e7602"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VS supply voltage",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "quiescent current 50 uA typ, VIN = VS/2, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics (continued)"
+  },
+  "supply_max_A": {
+   "max": 7.5e-05,
+   "cond": "quiescent current 75 uA max, VIN = VS/2, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics (continued)"
+  }
+ }
+}

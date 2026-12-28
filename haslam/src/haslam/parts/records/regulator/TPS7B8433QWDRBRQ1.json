@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7B8433QWDRBRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7B8433QWDRBRQ1: 150 mA automotive low-dropout regulator with enable, 3.3 V fixed output, 3-40 V input, 18 uA quiescent current, VSON-8 (DRB0008J).",
+ "family": "TPS7B84-Q1",
+ "variants": [
+  {
+   "mpn": "TPS7B8433QDCYRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8450QDCYRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8401QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8433QWDRBRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7B8450QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8480QWDRBRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7b84-q1.pdf",
+   "revision": "SBVS361C - APRIL 2020 - REVISED NOVEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "54a45cfc8f6c54ec4c57b263ea02faada0d1b8238a2c906ad53b2831b438fb62"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 42.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "max": 4.0,
+   "cond": "EN at 0 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.18,
+   "typ": 0.22,
+   "max": 0.26,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 2.6,
+   "typ": 2.7,
+   "max": 2.82,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "max": 220.0,
+   "cond": "recommended operating conditions; 1 uF effective is the minimum for stability",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 2000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "logic high",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "logic low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.8,
+   "cond": "DRB",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.5,
+   "cond": "DRB, exposed pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 55.6,
+   "cond": "DRB, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "vout_V": {
+   "min": 3.2752,
+   "typ": 3.3,
+   "max": 3.3247,
+   "cond": "0.1 to 150 mA, TJ -40 to 150 C, DRB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±0.75% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.1823,
+   "cond": "0.1 mA, VIN from VOUT + 0.5 V to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.2 %; times 10*V/(39.5-V)"
+  },
+  "load_regulation_mV_A": {
+   "max": 44.03,
+   "cond": "0.1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.2 %; times 10*V/.1499"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 26.0,
+   "cond": "typ 25 C, max -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 155.0,
+   "max": 225.0,
+   "cond": "DRB, fixed output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     26.0
+    ],
+    [
+     0.0005,
+     35.0
+    ]
+   ],
+   "cond": "0: typ 25 C, max -40 to 150 C; 0.0005: TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS7B8401QWDRBRQ1"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.105,
+     125.0
+    ],
+    [
+     0.15,
+     155.0
+    ]
+   ],
+   "cond": "DRB, fixed output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.105,
+     175.0
+    ],
+    [
+     0.15,
+     225.0
+    ]
+   ],
+   "cond": "DRB, fixed output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "VSON-8 (DRB0008J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "NC",
+   "4": "NC",
+   "5": "GND",
+   "6": "NC",
+   "7": "EN",
+   "8": "IN",
+   "9": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "2",
+    -1.4,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "3",
+    -1.4,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "4",
+    -1.4,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "5",
+    1.4,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "6",
+    1.4,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "7",
+    1.4,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "8",
+    1.4,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DRB0008J land pattern"
+ },
+ "gaps": [
+  {
+   "key": "psrr_dB",
+   "reason": "the table has no ripple rejection; Fig. 5-9 and 5-10 (p. 8) show it for a 5 V output"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

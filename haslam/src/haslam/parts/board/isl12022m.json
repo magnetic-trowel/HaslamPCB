@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL12022M",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "ISL12022M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl12022m-datasheet",
+   "revision": "FN6668 Rev. 11.00",
+   "retrieved": "2026-12-25",
+   "sha256": "ecdfc7514d56d23674227f4b064f9a6e1a4125c094b1c9694e4d8a9280499694"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.1e-06,
+   "cond": "IDD1, I2C not active, no conversion, 5 V: typ 4.1 uA",
+   "src": "ds",
+   "loc": "p. 6, DC operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "IDD2, I2C active, 5 V: max 500 uA",
+   "src": "ds",
+   "loc": "p. 6, DC operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Time keeping 4.1 uA typ at 5 V, a temperature conversion 120 uA typ, bus traffic 200 uA typ, 500 uA max.",
+   "used": "time keeping as nominal, bus traffic as the high end."
+  }
+ ]
+}

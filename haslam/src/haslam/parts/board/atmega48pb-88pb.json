@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega48PB/ATmega88PB",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATmega(48|88)PB",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/35ad6c32a4ce50986f8d04c4f00950d1.pdf",
+   "revision": "DS40001909A",
+   "retrieved": "2026-12-25",
+   "sha256": "e2967df80f75da483014bdd4ce23645826635def5ca3bf13471df8f17e4669f4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00461,
+   "cond": "active, 8 MHz, VCC = 5 V: typ 4.61 mA",
+   "src": "ds",
+   "loc": "p. 344, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.00084,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 0.84 mA",
+   "src": "ds",
+   "loc": "p. 344, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "active, 8 MHz, VCC = 5 V, -40 to 85 C: max 9 mA",
+   "src": "ds",
+   "loc": "p. 344, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The part runs up to 20 MHz, where it draws more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN9611MX",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN9611MX: power factor controller for two interleaved critical-conduction boost channels with external MOSFETs, voltage mode with fixed on time, line feedforward, phase shedding at light load, two 2 A sink and 1 A source drivers, brown-out detection, SOIC-16 (case 751BG).",
+ "family": "FAN9611",
+ "variants": [
+  {
+   "mpn": "FAN9611MX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan9611-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "f5cd1716c3384a4907f0e5a022fc387c22a31ef7c38f5c872367624bb0de1979"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 (case 751BG)",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "ZCD1",
+   "2": "ZCD2",
+   "3": "5VB",
+   "4": "MOT",
+   "5": "AGND",
+   "6": "SS",
+   "7": "COMP",
+   "8": "FB",
+   "9": "OVP",
+   "10": "VIN",
+   "11": "PGND",
+   "12": "DRV2",
+   "13": "DRV1",
+   "14": "VDD",
+   "15": "CS2",
+   "16": "CS1"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 35"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.91,
+   "typ": 3.0,
+   "max": 3.075,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3700.0,
+   "max": 5200.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 50.0,
+   "max": 120.0,
+   "cond": "estimate over a range of operating conditions",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 9.5,
+   "typ": 10.0,
+   "max": 10.5,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 7.5,
+   "max": 8.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 2.5,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 80.0,
+   "max": 110.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "50 kHz, 2 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.8,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "5VB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 50.0,
+   "typ": 78.0,
+   "max": 115.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 3.4,
+   "typ": 5.0,
+   "max": 6.6,
+   "cond": "125 kohm at MOT, VIN 2.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 12.5,
+   "typ": 16.5,
+   "max": 20.0,
+   "cond": "restart timer",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 400.0,
+   "typ": 525.0,
+   "max": 630.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 190.0,
+   "typ": 210.0,
+   "max": 230.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 85.0,
+   "max": 100.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 5.0,
+   "max": 20.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.76,
+   "typ": 0.925,
+   "max": 1.1,
+   "cond": "pin VIN",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "16.5 to 525 kHz, the restart timer and the frequency clamp.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.0 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1290 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.21 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.42 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives 0 us."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.21 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The table holds to a junction of 125 C; the operating conditions name the ambient only. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

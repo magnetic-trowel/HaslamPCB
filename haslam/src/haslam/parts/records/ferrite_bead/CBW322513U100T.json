@@ -1,0 +1,314 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBW322513U100T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBW multilayer chip ferrite high-current bead, 10 ohm at 100 MHz, 5 A, 30 mohm maximum, 1210 (3225 metric)",
+ "family": "Fenghua CBW multilayer chip ferrite high-current bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/291665d275b6a0ba4f069e03b6373f33.pdf?productCode=C124083",
+   "retrieved": "2026-12-25",
+   "sha256": "b13a6d7d51d35be295635aa31eee22216fea56d29c62e1be066318566e086e7c",
+   "revision": "Fenghua \"Multilayer Chip Ferrite High Current Beads\", CBW series, version A1 (2025-03-10), 31 pages (file of 2025-03)"
+  }
+ ],
+ "package": {
+  "name": "1210 (3225 metric)",
+  "body_mm": [
+   3.2,
+   2.5,
+   1.5
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 322513; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 6 Electrical Characteristics, row CBW322513U100T"
+  },
+  "dcr_mohm": {
+   "max": 30.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 6 Electrical Characteristics, row CBW322513U100T"
+  },
+  "rated_current_A": {
+   "max": 5.0,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated; up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 6 Electrical Characteristics, row CBW322513U100T; meaning: p. 2 Rated current"
+  },
+  "rated_current_125C_A": {
+   "max": 1.0,
+   "cond": "DC, operating temperature 125 °C; straight line from 5 A at 85 °C",
+   "src": "sheet",
+   "loc": "p. 15 derating chart, line 5 A",
+   "method": "digitized",
+   "uncertainty": "+-0.05 A"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 322513"
+  },
+  "body_width_mm": {
+   "min": 2.3,
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 322513"
+  },
+  "body_thickness_mm": {
+   "min": 1.1,
+   "typ": 1.3,
+   "max": 1.5,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 322513"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     15.99,
+     1.21
+    ],
+    [
+     24.87,
+     1.87
+    ],
+    [
+     35.96,
+     2.71
+    ],
+    [
+     49.26,
+     3.75
+    ],
+    [
+     67.14,
+     5.26
+    ],
+    [
+     79.87,
+     6.54
+    ],
+    [
+     92.18,
+     7.91
+    ],
+    [
+     121.0,
+     11.2
+    ],
+    [
+     149.7,
+     13.7
+    ],
+    [
+     197.0,
+     16.2
+    ],
+    [
+     251.9,
+     18.0
+    ],
+    [
+     294.3,
+     19.0
+    ],
+    [
+     349.1,
+     20.0
+    ],
+    [
+     535.8,
+     22.6
+    ],
+    [
+     785.0,
+     25.3
+    ],
+    [
+     997.0,
+     27.1
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 1.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 27 figure CBW322513U100T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.3 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     106.4,
+     1.3
+    ],
+    [
+     122.3,
+     2.47
+    ],
+    [
+     147.2,
+     4.75
+    ],
+    [
+     174.6,
+     7.04
+    ],
+    [
+     202.0,
+     8.94
+    ],
+    [
+     229.4,
+     10.5
+    ],
+    [
+     289.3,
+     13.0
+    ],
+    [
+     366.6,
+     15.1
+    ],
+    [
+     461.2,
+     16.9
+    ],
+    [
+     598.5,
+     18.8
+    ],
+    [
+     797.5,
+     21.0
+    ],
+    [
+     997.0,
+     22.8
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 1.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 27 figure CBW322513U100T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-0.3 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     15.99,
+     1.21
+    ],
+    [
+     34.72,
+     2.61
+    ],
+    [
+     48.47,
+     3.68
+    ],
+    [
+     60.78,
+     4.7
+    ],
+    [
+     82.39,
+     6.8
+    ],
+    [
+     111.7,
+     10.1
+    ],
+    [
+     129.8,
+     11.6
+    ],
+    [
+     152.2,
+     12.8
+    ],
+    [
+     184.6,
+     13.6
+    ],
+    [
+     239.4,
+     13.9
+    ],
+    [
+     374.0,
+     13.5
+    ],
+    [
+     488.9,
+     13.6
+    ],
+    [
+     997.0,
+     14.6
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 1.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 27 figure CBW322513U100T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-0.3 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The sheet prints the same curves for CBW322513U110T, CBW322513U000T.",
+  "The |Z| curve gives 8.84 ohm at 100 MHz, the table 10 ohm: both are from the sheet, the difference is inside the tolerance.",
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

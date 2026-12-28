@@ -1,0 +1,512 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRF740PBF",
+ "manufacturer": "Vishay",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "400 V N-channel MOSFET in TO-220AB; 550 mohm max at VGS 10 V, Qg 63 nC max at 10 V, VGS max 20 V, 10 A continuous.",
+ "family": "IRF740PBF",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e6ec3eeb1b254252be0f0f21d8f3a147.pdf?productCode=C2570",
+   "revision": "S11-0507-Rev. C, 21-Mar-11, document 91054",
+   "retrieved": "2026-12-25",
+   "sha256": "65e85050397c1ed9b63762f645404792da3d99a8c8ae4da9ab98ea609d92af81"
+  }
+ ],
+ "package": {
+  "name": "TO-220AB (Vishay outline 5471)",
+  "body_mm": [
+   10.275,
+   4.45,
+   15.49
+  ],
+  "loc": "p. 8 package information T14-0413-Rev. P, 16-Jun-14: E 10.04-10.51 and A 4.25-4.65 (middles), D 14.85-15.49 (maximum, tab included); leads in line, e 2.41-2.67, b 0.69-1.01 x c 0.36-0.61 mm",
+  "note": "Through-hole. The sheet gives no hole or land pattern, so none is stored. The tab is the drain.",
+  "src": "ds",
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S"
+  }
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 400.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 10.0,
+   "cond": "continuous, TC 25 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_100C_A": {
+   "max": 6.3,
+   "cond": "continuous, TC 100 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 40.0,
+   "cond": "pulse width limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.52,
+   "cond": "VDD 50 V, TJ 25 C before, L 9.1 mH, RG 25 ohm, IAS 10 A",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 125.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "is_A": {
+   "max": 10.0,
+   "cond": "body diode current, continuous",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.0,
+   "cond": "junction to case (drain tab)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 62.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_cs_K_W": {
+   "typ": 0.5,
+   "cond": "case to sink, flat, greased",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 400.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 25.0,
+   "cond": "VDS 400 V, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 250.0,
+   "cond": "VDS 320 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, either sign",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 2.0,
+   "max": 4.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 5.8,
+   "cond": "VDS 50 V, ID 6.0 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "max": 550.0,
+   "cond": "VGS 10 V, ID 6.0 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 2.0,
+   "cond": "VGS 0 V, IS 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "typ": 0.932,
+   "note": "The table gives the maximum only; typ is read from the curve on p. 4, \"Fig. 7 - Typical Source-Drain Diode Forward Voltage\"."
+  },
+  "trr_ns": {
+   "typ": 370.0,
+   "max": 790.0,
+   "cond": "IF 10 A, dI/dt 100 A/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 3800.0,
+   "max": 8200.0,
+   "cond": "IF 10 A, dI/dt 100 A/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1400.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 330.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 120.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "max": 63.0,
+   "cond": "VDS 320 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "max": 9.0,
+   "cond": "VDS 320 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "max": 32.0,
+   "cond": "VDS 320 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 14.0,
+   "cond": "VDD 200 V, ID 10 A, RG 9.1 ohm, RD 20 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 27.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 50.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 24.0,
+   "cond": "as td_on_ns",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -57.05,
+     0.4973
+    ],
+    [
+     -33.03,
+     0.5969
+    ],
+    [
+     -5.082,
+     0.7623
+    ],
+    [
+     21.94,
+     0.9621
+    ],
+    [
+     51.89,
+     1.23
+    ],
+    [
+     74.08,
+     1.451
+    ],
+    [
+     93.14,
+     1.665
+    ],
+    [
+     126.5,
+     2.089
+    ],
+    [
+     148.6,
+     2.412
+    ]
+   ],
+   "cond": "VGS 10 V, ID 10 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Fig. 4 - Normalized On-Resistance vs. Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "body_diode_150C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.5021,
+     1.016
+    ],
+    [
+     0.52,
+     1.285
+    ],
+    [
+     0.5416,
+     1.616
+    ],
+    [
+     0.5715,
+     2.256
+    ],
+    [
+     0.5868,
+     2.621
+    ],
+    [
+     0.6248,
+     3.665
+    ],
+    [
+     0.6381,
+     4.082
+    ],
+    [
+     0.6972,
+     6.184
+    ],
+    [
+     0.7115,
+     6.761
+    ],
+    [
+     0.7743,
+     9.445
+    ],
+    [
+     0.8161,
+     11.41
+    ],
+    [
+     0.9321,
+     17.01
+    ],
+    [
+     0.9518,
+     17.94
+    ],
+    [
+     1.058,
+     23.47
+    ],
+    [
+     1.096,
+     25.54
+    ],
+    [
+     1.206,
+     32.15
+    ],
+    [
+     1.362,
+     42.0
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig. 7 - Typical Source-Drain Diode Forward Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.637,
+     0.1016
+    ],
+    [
+     0.6555,
+     0.1567
+    ],
+    [
+     0.6632,
+     0.1872
+    ],
+    [
+     0.6674,
+     0.2108
+    ],
+    [
+     0.6778,
+     0.2945
+    ],
+    [
+     0.6844,
+     0.3635
+    ],
+    [
+     0.6948,
+     0.4772
+    ],
+    [
+     0.7154,
+     0.7162
+    ],
+    [
+     0.7335,
+     1.02
+    ],
+    [
+     0.7448,
+     1.267
+    ],
+    [
+     0.7537,
+     1.501
+    ],
+    [
+     0.7589,
+     1.648
+    ],
+    [
+     0.7765,
+     2.237
+    ],
+    [
+     0.7961,
+     3.031
+    ],
+    [
+     0.8096,
+     3.592
+    ],
+    [
+     0.8354,
+     4.63
+    ],
+    [
+     0.8588,
+     5.83
+    ],
+    [
+     0.8985,
+     7.942
+    ],
+    [
+     0.9138,
+     8.945
+    ],
+    [
+     0.9516,
+     11.3
+    ],
+    [
+     0.9743,
+     13.0
+    ],
+    [
+     1.04,
+     17.95
+    ],
+    [
+     1.111,
+     23.6
+    ],
+    [
+     1.187,
+     29.6
+    ],
+    [
+     1.267,
+     35.52
+    ],
+    [
+     1.352,
+     40.87
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Fig. 7 - Typical Source-Drain Diode Forward Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "Fig. 5 contradicts the table: at 25 V it draws a reverse transfer capacitance of about 45 pF, the table gives 120 pF typical. The table is kept and the figure not taken over."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "Fig. 5 contradicts the table: at 25 V it draws a reverse transfer capacitance of about 45 pF, the table gives 120 pF typical. The table is kept and the figure not taken over."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "Fig. 6 draws three curves, for VDS 80 V, 200 V and 320 V, that share much of their length; not digitized."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The sheet has no figure of RDS(on) against gate voltage."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was fetched: the sheet names none, and the product page was not read."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS193",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS193(?![0-9])",
+ "summary": "SN74LS193: 4-bit binary up/down counter, dual clock.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls193.pdf",
+   "revision": "SDLS074 - DECEMBER 1972 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "6eb02c68ae307527717f0f4f71139bf100d28881feca9615ef762ce92aea78c4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "ICC, VCC = MAX, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.034,
+   "cond": "ICC, VCC = MAX",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 30.0,
+   "max": 47.0,
+   "cond": "tPHL, up or down to Q, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ }
+}

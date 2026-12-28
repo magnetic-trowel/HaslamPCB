@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GL850G",
+ "manufacturer": "Genesys Logic",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "GL850G",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://dl.radxa.com/rock/docs/hw/ds/GL850G.pdf",
+   "revision": "Revision 1.22, May 11, 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "73058df7347219b9b171ecff19142c1641b2ef48a40a64d00fb7a282263c7971"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0703,
+   "cond": "ICC, high-speed host, 4 high-speed ports active: typ 70.3 mA",
+   "src": "ds",
+   "loc": "p. 32, table 6.6"
+  },
+  "supply_min_A": {
+   "typ": 0.0703,
+   "cond": "ICC, high-speed host, 4 high-speed ports active: typ 70.3 mA, the smallest value in use",
+   "src": "ds",
+   "loc": "p. 32, table 6.6"
+  },
+  "supply_max_A": {
+   "typ": 0.0853,
+   "cond": "ICC, full-speed host, 4 full-speed ports active: typ 85.3 mA",
+   "src": "ds",
+   "loc": "p. 32, table 6.6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only, by speed of the host and of the devices: four ports at high speed 70.3 mA, four at full speed 85.3 mA, one 72.6 to 75.7 mA, none 73.3 to 75.6 mA; suspended 753 uA. The current of the devices on the ports is not in it.",
+   "used": "four high-speed ports as nominal and low end, the smallest printed for a hub in use; four full-speed ports as the high end."
+  }
+ ]
+}

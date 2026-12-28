@@ -107,7 +107,7 @@
    "6": "CT",
    "7": "VOUT",
    "8": "VOUT",
-   "9": "thermal pad"
+   "9": "GND (exposed pad)"
   },
   "src": "ds",
   "loc": "p. 30 DSG0008A land pattern"
@@ -167,7 +167,7 @@
   },
   "tj_max_C": {
    "max": 125.0,
-   "cond": "absolute maximum",
+   "cond": "operating junction temperature by the text on p. 5, printed as maximum junction temperature in the absolute maximum table",
    "src": "ds",
    "loc": "p. 5 electrical characteristics"
   },
@@ -239,9 +239,9 @@
    "src": "ds",
    "loc": "p. 6 thermal characteristics"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 13.2,
-   "cond": "DSG",
+   "cond": "DSG, case bottom",
    "src": "ds",
    "loc": "p. 6 thermal characteristics"
   }
@@ -284,7 +284,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 9 Figure 6; the curves of 0.8 to 5 V coincide",
-   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "TPS22965DSGR"
   },
   "rds_on_vs_vin": {
    "x": "vin_V",
@@ -318,7 +319,8 @@
    "cond": "typical, VBIAS 5 V, 200 mA, 25 C",
    "method": "table",
    "loc": "p. 6 electrical characteristics",
-   "src": "ds"
+   "src": "ds",
+   "same_as": "TPS22965DSGR"
   }
  },
  "equations": {

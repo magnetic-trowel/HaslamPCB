@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TBD62083A",
+ "manufacturer": "Toshiba",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)TBD62083",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d3b9d43e9198e5b000ae69785823fe0f.pdf",
+   "revision": "2016-05-11",
+   "retrieved": "2026-12-25",
+   "sha256": "43a9a6e87c35083195d4ae9432b82567a3f7ad455adc03d1ba8746cdf0e4f4e8"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "one output; the package limits several outputs together (tables on p. 4)",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 50,
+   "cond": "output voltage",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "switch_low_side_mohm": {
+   "typ": 2000,
+   "max": 3250,
+   "cond": "350 mA, input at 5 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "Eight channel DMOS low-side array, pin compatible with the ULN2803A; the load current flows from the load rail into the outputs."
+ ]
+}

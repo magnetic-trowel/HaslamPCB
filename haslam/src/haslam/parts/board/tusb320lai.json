@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB320LAI",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB320LAI",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
+   "revision": "SLLSEQ8D",
+   "retrieved": "2026-12-25",
+   "sha256": "62f7b3f65338e25ebd6fd46ef04474ba806b06b1cc04bc0b3d7b8191b01ca87d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 7e-05,
+   "cond": "IACTIVE_UFP, active mode: typ 70 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 7e-05,
+   "cond": "IACTIVE_UFP, active mode: typ 70 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "70 uA in active mode and while waiting for a connection, one typical value; switched off 0.04 uA. The current sourced into the CC pins, up to 330 uA as a source of 3 A, comes on top.",
+   "used": "the active mode; no high end."
+  }
+ ]
+}

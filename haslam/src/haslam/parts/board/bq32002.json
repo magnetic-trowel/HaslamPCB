@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ32002",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "BQ32002",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq32002.pdf",
+   "revision": "SLUSA96B, August 2010, revised April 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "8f78331d8f0834e7aa7f97e9c45472a73a79d51b0a7a22c37606e47adabcd4a6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 6.5e-05,
+   "max": 0.0002,
+   "cond": "ICC, VCC supply current: typ 65 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "ICC, VCC supply current: max 200 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 65 uA typ, 200 uA max. From the backup supply it takes 0.9 uA typ.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

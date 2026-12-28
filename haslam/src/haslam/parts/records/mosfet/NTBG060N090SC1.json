@@ -1,0 +1,351 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTBG060N090SC1",
+ "manufacturer": "onsemi",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "NTBG060N090SC1: 900 V N-channel silicon carbide, 60 / 84 mohm typ/max at VGS 15 V, Qg 88 nC typ, Qrr 80 nC, gate limits -8 to 22 V, TO-263-7.",
+ "family": "onsemi EliteSiC silicon carbide (SiC) MOSFETs",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ntbg060n090sc1-d.pdf",
+   "revision": "January, 2023 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "f66dc60623e0bf4f52b269bffbbe7aaf73cca37bfb19a16ba2370bdb2971836b"
+  }
+ ],
+ "package": {
+  "name": "TO-263-7 (D2PAK-7, onsemi CASE 418BJ)",
+  "body_mm": [
+   9.9,
+   9.2,
+   4.7
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S (driver source, gate return)",
+   "3": "S",
+   "4": "S",
+   "5": "S",
+   "6": "S",
+   "7": "S",
+   "8": "D (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.81,
+    6.4,
+    0.95,
+    3.0
+   ],
+   [
+    2,
+    -2.54,
+    6.4,
+    0.95,
+    3.0
+   ],
+   [
+    3,
+    -1.27,
+    6.4,
+    0.95,
+    3.0
+   ],
+   [
+    4,
+    0.0,
+    6.4,
+    0.95,
+    3.0
+   ],
+   [
+    5,
+    1.27,
+    6.4,
+    0.95,
+    3.0
+   ],
+   [
+    6,
+    2.54,
+    6.4,
+    0.95,
+    3.0
+   ],
+   [
+    7,
+    3.81,
+    6.4,
+    0.95,
+    3.0
+   ],
+   [
+    8,
+    0,
+    -3.3,
+    10.5,
+    5.1
+   ],
+   [
+    8,
+    -3.75,
+    -6.875,
+    3.0,
+    2.05
+   ],
+   [
+    8,
+    3.75,
+    -6.875,
+    3.0,
+    2.05
+   ]
+  ],
+  "loc": "p. 7 case outline 418BJ: E and D nominal, A maximum; land pattern recommendation beside it: tab 10.50 x 7.15 with a notch 4.50 x 2.05, leads 0.95 x 3.00 at 1.27, 5.65 between, 15.80 over all. Origin at the middle of the pattern, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 900.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "min": -8.0,
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_drive_V": {
+   "min": -5.0,
+   "max": 15.0,
+   "cond": "recommended operating values",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 44.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 176.0,
+   "cond": "pulsed, 25 C, limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 211.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.162,
+   "cond": "single pulse, 1 mH, IAS 18 A, starting at 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction and storage temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 0.7,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 41.0,
+   "cond": "junction to ambient, on FR-4 with 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 900.0,
+   "cond": "VGS 0 V, ID 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 100.0,
+   "cond": "VDS 900 V, VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_uA": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "VGS at both limits, VDS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.8,
+   "typ": 2.7,
+   "max": 4.3,
+   "cond": "VDS = VGS, ID 5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 60.0,
+   "max": 84.0,
+   "cond": "VGS 15 V, ID 20 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_175C_mohm": {
+   "typ": 76.0,
+   "max": 135.0,
+   "cond": "VGS 15 V, ID 20 A, 175 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_18V_mohm": {
+   "typ": 43.0,
+   "cond": "VGS 18 V, ID 20 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1800.0,
+   "cond": "VDS 450 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 115.0,
+   "cond": "VDS 450 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 12.0,
+   "cond": "VDS 450 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 88.0,
+   "cond": "VDS 720 V, ID 10 A, VGS -5 to 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 27.0,
+   "cond": "VDS 720 V, ID 10 A, VGS -5 to 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 28.0,
+   "cond": "VDS 720 V, ID 10 A, VGS -5 to 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 3.0,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 24.0,
+   "max": 40.0,
+   "cond": "VDS 720 V, ID 20 A, gate drive -5 to 15 V, RG 2.5 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 23.0,
+   "max": 66.0,
+   "cond": "VDS 720 V, ID 20 A, gate drive -5 to 15 V, RG 2.5 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 35.0,
+   "max": 74.0,
+   "cond": "VDS 720 V, ID 20 A, gate drive -5 to 15 V, RG 2.5 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 11.0,
+   "max": 20.0,
+   "cond": "VDS 720 V, ID 20 A, gate drive -5 to 15 V, RG 2.5 ohm, inductive load, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 3.9,
+   "cond": "IS 10 A, VGS -5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 18.0,
+   "cond": "IS 30 A, di/dt 1000 A/us, VDS 720 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 80.0,
+   "cond": "IS 30 A, di/dt 1000 A/us, VDS 720 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "qoss_nC",
+   "reason": "The figures of this sheet are pictures without vectors; not read."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are pictures without vectors; not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are pictures without vectors; not read."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The maker has models on its site; none was read."
+  },
+  {
+   "key": "rds_on_vs_vgs_25C",
+   "reason": "The figures of this sheet are pictures without vectors; not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are pictures without vectors; not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are pictures without vectors; not read."
+  }
+ ],
+ "notes": [
+  "The gate limits are not symmetrical: a driver for silicon MOSFETs that swings to its full negative supply can exceed the negative one."
+ ]
+}

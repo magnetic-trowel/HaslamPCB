@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDCV304",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CDCV304(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cdcv304.pdf",
+   "revision": "SCAS643I, September 2000, revised October 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "8a59b8afe0eacc035f18b8b9fc8dddd14f62114a7aeec2eb4b16a224ad1c797b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.037,
+   "cond": "IDD, dynamic, 67 MHz, VDD = 3.6 V: max 37 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, dynamic at 67 MHz: 37 mA at 3.6 V, 28 mA at 2.7 V; it follows the frequency.",
+   "used": "the 3.6 V maximum."
+  }
+ ]
+}

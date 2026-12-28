@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVCH8T245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVCH8T245(?![0-9])",
+ "summary": "SN74LVCH8T245: 8-bit level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvch8t245.pdf",
+   "revision": "SCES637D - AUGUST 2005 - REVISED MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "30d0c1c87773bd7ac7213d38ac7f56fbab266f9626b2a8387e2344905dc523c4"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 5.0,
+   "cond": "Ci, VI = VCCA or GND VCCA = VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 2.4,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 0.8,
+   "max": 6.2,
+   "cond": "tpd, A to B, VCCA = VCCB = 3.3 V, CL = 15 pF",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltages VCCA and VCCB",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 12.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA = VCCB = 1.65 to 4.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 37.4,
+   "max": 100.6,
+   "cond": "junction to ambient, by package: DB 88.5, DGV 91.1, PW 100.6, RHL 37.4",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_abs_max_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

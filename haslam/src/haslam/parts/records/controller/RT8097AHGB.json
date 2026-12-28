@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT8097AHGB",
+ "manufacturer": "Richtek",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT8097AHGB: 2.7 to 6 V input, 2 A synchronous buck, 100/70 mohm switches, 1 MHz, constant on-time current-mode control, hiccup, SOT-23-5.",
+ "family": "RT8097A (H: hiccup, L: latched off)",
+ "variants": [
+  {
+   "mpn": "RT8097AHGB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d43ba57a5318cc513d561a52ab577013.pdf",
+   "revision": "DS8097A-12",
+   "retrieved": "2026-12-24",
+   "sha256": "4ed1ac41fb3041a5fd7a5223f1f11d8e1ac455978aa610706e0cc3f5624e9e35",
+   "note": "copy of the maker's sheet kept by LCSC under C3031686"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 15",
+  "body_mm": [
+   2.896,
+   1.6,
+   1.295
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "LX",
+   "4": "VIN",
+   "5": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 97.8,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.1,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "reference_V": {
+   "min": 0.593,
+   "typ": 0.6,
+   "max": 0.607,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 22.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.2,
+   "typ": 3.1,
+   "max": 3.9,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "valley"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.25,
+   "max": 2.5,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 1.2,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "off_time_min_ns": {
+   "min": 70.0,
+   "typ": 120.0,
+   "max": 180.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -4.5,
+   "max": 7.5,
+   "cond": "LX, below 20 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 45.3 kohm, R2 10 kohm: 3.318 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

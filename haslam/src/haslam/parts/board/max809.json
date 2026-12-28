@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX809",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)MAX809(?![0-9]|[A-Z]EUR)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/max809s-d.pdf",
+   "revision": "MAX809S/D, Rev. 30",
+   "retrieved": "2026-12-25",
+   "sha256": "36b21a175c2da401a7b336f6d50e6a24d10055625c6b77cae3a6082abd211287"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "VCC, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 5e-07,
+   "cond": "supply current, VCC = 3.3 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 1.2e-06,
+   "cond": "supply current, VCC = 3.3 V, -40 to 85 C, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "notes": [
+  "Maxim and other makers sell the same number with other limits."
+ ]
+}

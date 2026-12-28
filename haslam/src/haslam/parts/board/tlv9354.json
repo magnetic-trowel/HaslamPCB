@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV9354",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV9354",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv9354.pdf",
+   "revision": "SBOS994E, November 2019, revised January 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "62340564d0ba6841d47620138eebbfd202c15b33467f33161ab7d7ce74529495"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 40,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 7, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0026,
+   "cond": "quiescent current per amplifier 650 uA typ x 4, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0032,
+   "cond": "quiescent current per amplifier 800 uA max x 4, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

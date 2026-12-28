@@ -1,0 +1,384 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54531DDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54531DDAR: 3.5-28 V input, 5 A non-synchronous (external Schottky) step-down converter with an integrated 80 mohm high-side switch, 570 kHz fixed-frequency peak current mode, pulse skipping at light load, 0.8 V reference, external compensation, HSOIC-8 with pad (DDA0008B).",
+ "family": "TPS54531",
+ "variants": [
+  {
+   "mpn": "TPS54531DDAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54531.pdf",
+   "revision": "SLVSBI5B - MAY 2013 - REVISED OCTOBER 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "e244dd4e08fc202610361a90f7ae429d90115f19d4266ac11c93ffaa59d728e2"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVM872",
+   "revision": "SLVM872 \"TPS54531 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "9c600c70cc2a2cb6f81eebd749eed3fc8275196037003a0c6ccf7d28a0aedbaa",
+   "note": "TPS54531_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 30.0,
+   "cond": "PH",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 63.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 31.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 14.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 31.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "max": 3.5,
+   "cond": "VIN rising and falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 4.0,
+   "cond": "EN 0 V, VIN 12 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 110.0,
+   "max": 190.0,
+   "cond": "not switching, VSENSE 0.85 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "typ": 1.25,
+   "max": 1.35,
+   "cond": "EN, rising and falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_pullup_uA": {
+   "typ": 1.0,
+   "cond": "out of EN, 50 mV below the threshold; 4 at 50 mV above",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.772,
+   "typ": 0.8,
+   "max": 0.828,
+   "cond": "VSENSE",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "BOOT - PH 6 V, VIN 12 V; 115 typ, 200 max at 3 V, VIN 3.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 92.0,
+   "cond": "COMP 1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gain_V_V": {
+   "typ": 800.0,
+   "cond": "DC gain, by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "comp_to_current_gain_A_V": {
+   "typ": 20.0,
+   "cond": "COMP to switch current, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "skip_current_mA": {
+   "typ": 160.0,
+   "cond": "switch current below which pulses are skipped",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.3,
+   "typ": 10.5,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_current_uA": {
+   "typ": 2.0,
+   "cond": "out of SS, 0.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 456.0,
+   "typ": 570.0,
+   "max": 684.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 105.0,
+   "max": 130.0,
+   "cond": "VIN 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 93.0,
+   "cond": "BOOT - PH 6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 0.8,
+   "cond": "reference",
+   "src": "model",
+   "loc": "TPS54531_TRANS.LIB: 0,if(V(VIN)<0.8,V(VIN),0.8))",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 80.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS54531_TRANS.LIB: .MODEL _U42_S3 Ron=80m",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 8.5,
+   "cond": "peak",
+   "src": "model",
+   "loc": "TPS54531_TRANS.LIB: V(OC) >8.5,5,0",
+   "method": "model"
+  },
+  "model_ea_ro_Mohm": {
+   "typ": 8.696,
+   "cond": "COMP to ground; with 5.4 pF in parallel",
+   "src": "model",
+   "loc": "TPS54531_TRANS.LIB: GND COMP 8.696Meg",
+   "method": "model"
+  },
+  "model_ea_current_uA": {
+   "typ": 7.0,
+   "cond": "limit of the error amplifier output, each way",
+   "src": "model",
+   "loc": "TPS54531_TRANS.LIB: ,0.000007),-1*max(",
+   "method": "model"
+  },
+  "model_skip_current_mA": {
+   "typ": 160.0,
+   "cond": "pulse-skipping threshold",
+   "src": "model",
+   "loc": "TPS54531_TRANS.LIB: <0.160,0,5))",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 571.43,
+   "cond": "VSENSE above 0.6 V",
+   "src": "model",
+   "loc": "TPS54531_TRANS.LIB: PULSE 0 5 0 20n 20n 1.63u 1.75u",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 570 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "570 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 482 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R5/R6) (R5 from V_OUT to FB, R6 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 4 and 5",
+   "check": "V_OUT 3.3 V with R6 3.24 kohm: R5 = 10.12 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM872",
+   "kind": "spice",
+   "note": "TPS54531 PSpice transient model, TPS54531_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "EN",
+   "4": "SS",
+   "5": "VSENSE",
+   "6": "COMP",
+   "7": "GND",
+   "8": "PH",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DDA0008B land pattern"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3840",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPS3840",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3840.pdf",
+   "revision": "SNVSB03E, December 2018, revised May 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "052f98de1256ff235b09499ae54008e1113a9f0bd55fe826165c6c0e628020c0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 10,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 3e-07,
+   "cond": "VDD above the threshold, 1.5 to 10 V",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 7e-07,
+   "cond": "VDD above the threshold, 1.5 to 10 V, maximum",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMM350",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMM350(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cb76cfcd01604bd6d57b8ab311d583fc.pdf?productCode=C17225907",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "a79338230dca5dade0233e1cc975f5fcfed4f149610f56c0a37cef14fcd59100"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0002,
+   "cond": "Idd,n,rp, ODR = 100 Hz, averaging = 2: typ 200 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0035,
+   "cond": "IDDpk,m, in measurement: 3.5 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 100 Hz: 200 uA with averaging of 2, 350 uA with averaging of 4; the peak of a measurement is 3.5 mA.",
+   "used": "100 Hz with averaging of 2 as nominal, the measurement peak as the high end."
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS27081ADDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS27081ADDCR: 1 to 8 V, 3 A, 32 mOhm P-channel load switch with its N-channel driver, both ends of the gate on pins, SOT-23-THIN-6 (DDC0006A).",
+ "family": "Texas Instruments TPS27081A, load switch",
+ "variants": [
+  {
+   "mpn": "TPS27081ADDCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps27081a.pdf",
+   "revision": "SLVSBE9E - APRIL 2012 - REVISED JUNE 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "1380107318824b4983eda765711e446719ce59787f8059b01cb37b9ea9366574"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "R2",
+   "2": "VOUT",
+   "3": "VOUT",
+   "4": "VIN",
+   "5": "ON/OFF",
+   "6": "R1/C1"
+  },
+  "src": "ds",
+  "loc": "p. 24 DDC0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 8.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.1,
+   "max": 8.0,
+   "cond": "VIN and VOUT to pin R2",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "maximum continuous drain current at TJ 105 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 32.0,
+   "max": 55.0,
+   "cond": "gate drive 4.5 V, 3 A, typ at 25 C, max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.15,
+   "max": 0.75,
+   "cond": "VIN 8 V, off, 10 kohm from VIN to R1/C1, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1.44,
+   "cond": "VIN 5 V, R1 10 kohm, R2 1 kohm, C1 1000 pF, 10 uF load",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "recommended operating junction temperature; 150 absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.0,
+   "cond": "DDC, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 9.5,
+   "cond": "below 300 us, 2 % duty cycle, TJ 105 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 55.0,
+   "cond": "gate drive 4.5 V, 3 A, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 4.5,
+   "cond": "gate to source voltage of rds_on_mohm, which is the input voltage with R2 at ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 82.0,
+   "max": 147.0,
+   "cond": "gate drive 1.8 V, 2 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "ON/OFF, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "ON/OFF, VIN 5 V, 25 C; 0.2 at 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 43.0,
+   "cond": "DDC",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 17.8,
+   "cond": "DDC",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.2,
+     155.0
+    ],
+    [
+     1.5,
+     93.0
+    ],
+    [
+     1.8,
+     82.0
+    ],
+    [
+     2.5,
+     50.0
+    ],
+    [
+     3.0,
+     44.0
+    ],
+    [
+     4.5,
+     32.0
+    ]
+   ],
+   "cond": "typical, 25 C, 0.5 to 3 A; x = gate drive, the input voltage with R2 at ground",
+   "method": "table",
+   "loc": "p. 5 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "tRISE = 3.9*R2*C1/VIN^(2/3), s with ohm, F and V, 10 to 90 %; within 20 %, R1 above 10 times R2",
+   "src": "ds",
+   "loc": "p. 11 equation 3",
+   "method": "text",
+   "check": "R2 1 kohm, C1 1000 pF at 5 V gives 1.33 us; the table has 1.44"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The current while on is VIN over the external resistor R1 (plus R2): the part has no supply of its own."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "No reverse blocking: the body diode of the switch conducts from the output to the input."
+  },
+  {
+   "key": "turn_on_us",
+   "reason": "Set by the external parts; see the rise time."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Figures 1 to 7 draw the voltage drop against the current at 25 and 85 C, with steps too coarse to divide by the current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

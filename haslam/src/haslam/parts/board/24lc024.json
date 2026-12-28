@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24LC024",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24LC02[45](?![0-9UE])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c704040124ac6537689e7db5132e7fe7.pdf?productCode=C184083",
+   "revision": "DS21210N",
+   "retrieved": "2026-12-25",
+   "sha256": "4da2ab11b5cd7c4ac5381ab12e785d00423d636da99b7dca255615de89c39435"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-05,
+   "max": 0.001,
+   "cond": "D9, read, 400 kHz: typ 0.05 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "D8, write, 5.5 V, 400 kHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 2, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 0.05 mA typ, 1 mA max, writing 0.1 mA typ, 3 mA max, at 5.5 V; standby 1 uA max.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

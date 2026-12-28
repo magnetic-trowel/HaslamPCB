@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MJE13003 (UTC)",
+ "manufacturer": "Unisonic Technologies",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MJE13003 (UTC): 400 V 1.5 A NPN high-voltage switching transistor in TO-126; hFE 14-57 (IC 500 mA), VCE(sat) 0.5 V max (IC 500 mA, IB 100 mA), no SPICE model.",
+ "family": "Unisonic Technologies MJE13003 (UTC)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9ec564dd92004bde8d48a6d3b29ea6e9.pdf?productCode=C71141",
+   "revision": "QW-R204-004.T, 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "6c1586a422d05ed6d07248e253bf139b4639d1135eed8d740fcd52249078d2d2"
+  }
+ ],
+ "package": {
+  "name": "TO-126 (UTC)",
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 2 pin assignment",
+  "note": "The sheet has no dimensioned outline.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 400.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 700.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vces_max_V": {
+   "max": 700.0,
+   "cond": "collector to emitter, base shorted",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vebo_max_V": {
+   "max": 9.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 3.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.75,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 20.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.4,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 14.0,
+   "max": 57.0,
+   "cond": "IC 500 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_1A_ratio": {
+   "min": 5.0,
+   "max": 30.0,
+   "cond": "IC 1 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 500 mA, IB 100 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 5.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_1A_V": {
+   "max": 1.0,
+   "cond": "IC 1 A, IB 250 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_1A5_V": {
+   "max": 3.0,
+   "cond": "IC 1.5 A, IB 500 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 1.0,
+   "cond": "IC 500 mA, IB 100 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_1A_V": {
+   "max": 1.2,
+   "cond": "IC 1 A, IB 250 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_1A_100C_V": {
+   "max": 1.0,
+   "cond": "IC 1 A, IB 250 mA, pulsed, TC 100 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_1A_100C_V": {
+   "max": 1.1,
+   "cond": "IC 1 A, IB 250 mA, pulsed, TC 100 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 4.0,
+   "typ": 10.0,
+   "cond": "IC 100 mA, VCE 10 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 21.0,
+   "cond": "VCB 10 V, IE 0, .1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "delay_time_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "VCC 125 V, IC 1 A, IB1 = IB2 = 0.2 A, resistive load",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "VCC 125 V, IC 1 A, IB1 = IB2 = 0.2 A, resistive load",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "VCC 125 V, IC 1 A, IB1 = IB2 = 0.2 A, resistive load",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 400.0,
+   "max": 700.0,
+   "cond": "VCC 125 V, IC 1 A, IB1 = IB2 = 0.2 A, resistive load",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "storage_time_inductive_100C_ns": {
+   "typ": 1700.0,
+   "max": 4000.0,
+   "cond": "IC 1 A, clamped at 300 V, IB1 0.2 A, VBE(off) 5 V, TC 100 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "crossover_time_inductive_100C_ns": {
+   "typ": 290.0,
+   "max": 750.0,
+   "cond": "IC 1 A, clamped at 300 V, IB1 0.2 A, VBE(off) 5 V, TC 100 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "fall_time_inductive_100C_ns": {
+   "typ": 150.0,
+   "cond": "IC 1 A, clamped at 300 V, IB1 0.2 A, VBE(off) 5 V, TC 100 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "iebo_mA": {
+   "max": 1.0,
+   "cond": "VEB 9 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The figures of the sheet are not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The figures of the sheet are not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The figures of the sheet are not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The figures of the sheet are not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "Sold in the gain groups A to H between 14 and 57 at 0.5 A; the limits here are those of the whole type.",
+  "Some order codes in TO-126C and TO-92 have the leads the other way round (ECB); the pins here are those of TO-126."
+ ]
+}

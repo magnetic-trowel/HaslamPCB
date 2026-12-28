@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS2DTW12",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS2DTW12(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a14fb44be8ecec07ec14857534dafdbf.pdf?productCode=C2655085",
+   "revision": "DS12825 Rev 3, July 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "9446b856ef087ecb4d802e7c0cb3d4aaacf889796693efba1faa56b49009c7d0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 9e-05,
+   "cond": "IddHR, high-performance mode: typ 90 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 5e-06,
+   "cond": "IddLP, low-power mode, 100 Hz: typ 5 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 9e-05,
+   "cond": "IddHR, high-performance mode: typ 90 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High-performance mode 90 uA; low-power mode 5 uA at 100 Hz, 0.38 uA at 1.6 Hz; power-down 50 nA; all typical.",
+   "used": "high-performance mode as nominal and maximum, low-power mode at 100 Hz as the low end."
+  }
+ ]
+}

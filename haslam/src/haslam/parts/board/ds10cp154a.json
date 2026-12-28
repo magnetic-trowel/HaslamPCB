@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS10CP154A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS10CP154A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds10cp154a.pdf",
+   "revision": "SNLS306C, August 2008, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "2152387064801720edb9798bd74dde7957675a1200b5a282acf2e7fed4108229"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.115,
+   "max": 0.14,
+   "cond": "ICC3, quad buffer mode: typ 115 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.103,
+   "max": 0.125,
+   "cond": "ICC2, broadcast mode: typ 103 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.14,
+   "cond": "ICC3, quad buffer mode: max 140 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Four buffers 115 mA typ, 140 mA max, one input to four outputs 103 mA typ, 125 mA max; powered down 40 mA typ.",
+   "used": "four buffers as nominal and maximum, one input to four outputs as the low end."
+  }
+ ]
+}

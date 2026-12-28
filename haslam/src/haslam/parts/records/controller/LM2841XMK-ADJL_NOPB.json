@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2841XMK-ADJL/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2841XMK-ADJL: 4.5-42 V input, 300 mA non-synchronous (external Schottky) step-down converter with an integrated 0.9 ohm high-side switch, 550 kHz fixed-frequency peak current mode, 0.765 V reference, internal compensation and soft start, SOT-23-THIN-6 (DDC0006A).",
+ "family": "LM2841 (300 mA) and LM2842 (600 mA), X 550 kHz and Y 1.25 MHz",
+ "variants": [
+  {
+   "mpn": "LM2841XMK-ADJL/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2841YMK-ADJL/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2842XMK-ADJL/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2842YMK-ADJL/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2841.pdf",
+   "revision": "SNVS540K - MARCH 2009 - REVISED APRIL 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "8a38a14f123a248efb01cc98c1e4bba3d2faa586f68f311ede68ba5062ff8302"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM859",
+   "revision": "SNVM859 \"LM2841X PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "1eee6e0e8c07556a3c45e5effb8c46a60c6c47a1fbf56f617270cdb91e97a33a",
+   "note": "LM2841X_trans.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 121.0,
+   "cond": "4 layers, JEDEC board, simulated",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 94.0,
+   "cond": "4 layers, JEDEC board, simulated",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 1750.0,
+   "cond": "on, not switching, max over temperature; 1.35 mA typ switching without load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "max": 1600.0,
+   "cond": "with the bond wires, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 100.0,
+   "max": 1000.0,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.747,
+   "typ": 0.765,
+   "max": 0.782,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "by design and simulation"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.7,
+   "max": 4.4,
+   "cond": "max over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.25,
+   "typ": 3.5,
+   "cond": "min over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "min": 2.3,
+   "cond": "SHDN, device on, over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "SHDN, device off, over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 0.525,
+   "max": 0.9,
+   "cond": "0 % duty cycle, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)",
+   "note": "lower at high duty cycle or below 6 V input"
+  },
+  "clock_kHz": {
+   "min": 325.0,
+   "typ": 550.0,
+   "max": 750.0,
+   "cond": "X version, VFB 0.5 V; limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "140 kHz typ at VFB 0 V"
+  },
+  "duty_max_pct": {
+   "min": 88.0,
+   "typ": 94.0,
+   "cond": "X version; min over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 110.0,
+   "max": 370.0,
+   "cond": "X version; max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "model_reference_V": {
+   "typ": 0.765,
+   "cond": "at the nominal temperature",
+   "src": "model",
+   "loc": "LM2841X_trans.lib: 0.765 + (V(TEMP )/52.5)",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 0.525,
+   "cond": "switch current",
+   "src": "model",
+   "loc": "LM2841X_trans.lib: IF(I(VIL1) > 0.525 , 0 , 5)",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 550.0,
+   "cond": "period 1.818 us",
+   "src": "model",
+   "loc": "LM2841X_trans.lib: VCLOCK CLOCK 0 PULSE 0 5 0 1N 1N 1.818181818181818E-8 1.818181818181818E-6",
+   "method": "computed"
+  },
+  "model_duty_max_pct": {
+   "typ": 93.0,
+   "cond": "1.6909 us of 1.818 us",
+   "src": "model",
+   "loc": "LM2841X_trans.lib: VCLOCK2 Dmax 0 PULSE 0 5 1.6909",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version: X 550 kHz (325 to 750), Y 1.25 MHz (0.95 to 1.5); no setting pin. It falls with the feedback voltage in overload",
+   "src": "ds",
+   "loc": "p. 5 fSW",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "550 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 500 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground, 100 ohm to 10 kohm)",
+   "src": "ds",
+   "loc": "p. 12 eq. 3",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 33.14 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM859",
+   "kind": "spice",
+   "note": "LM2841X PSpice transient model, LM2841X_trans.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DDC0006A land pattern"
+ }
+}

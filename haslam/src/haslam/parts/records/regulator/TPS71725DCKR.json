@@ -1,0 +1,348 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS71725DCKR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS71725DCKR: 150 mA low-noise CMOS low-dropout regulator with enable, 2.5 V fixed output, 2.5-6.5 V input, 67 dB ripple rejection at 100 kHz, SC70-5 (DCK0005A).",
+ "family": "TPS717",
+ "variants": [
+  {
+   "mpn": "TPS71701DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS71712DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS71715DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS71718DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS71725DCKR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS71728DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS71730DCKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS71733DCKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps717.pdf",
+   "revision": "SBVS068I - FEBRUARY 2006 - REVISED JANUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "097c06c992eab88dbbb2befdc005fae9f3a3463ce8c46d5a1e4884fa48a0e51e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 1.5,
+   "cond": "EN at most 0.4 V, VIN 2.5 to 4.5 V, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.2,
+   "typ": 0.325,
+   "max": 0.575,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 279.2,
+   "cond": "DCK",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 57.5,
+   "cond": "DCK, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 1000.0,
+   "cond": "output capacitor, maximum",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.45,
+   "max": 2.49,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled, VIN up to 5.5 V; 1.25 V above",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.425,
+   "typ": 2.5,
+   "max": 2.575,
+   "cond": "VIN from VOUT + 0.5 V to 6.5 V, 0 to 150 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3.0% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.125,
+   "cond": "VIN from VOUT + 0.5 V to 6.5 V, 5 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 70.0,
+   "cond": "0 to 150 mA; printed in uV/mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 45.0,
+   "max": 80.0,
+   "cond": "0.1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN 3.8 V, VOUT 2.8 V, 150 mA, 10 nF at NR",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     70.0
+    ],
+    [
+     1000.0,
+     70.0
+    ],
+    [
+     10000.0,
+     67.0
+    ],
+    [
+     100000.0,
+     67.0
+    ],
+    [
+     1000000.0,
+     45.0
+    ]
+   ],
+   "cond": "VIN 3.8 V, VOUT 2.8 V, 150 mA, 10 nF at NR",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS71701DCKR"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     45.0
+    ],
+    [
+     0.15,
+     100.0
+    ]
+   ],
+   "cond": "0.0001: 0.1 mA; 0.15: 150 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS71701DCKR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.00492,
+     72.99
+    ],
+    [
+     0.006553,
+     74.39
+    ],
+    [
+     0.01009,
+     75.78
+    ],
+    [
+     0.03269,
+     83.21
+    ],
+    [
+     0.04412,
+     86.46
+    ],
+    [
+     0.07625,
+     93.89
+    ],
+    [
+     0.08931,
+     96.21
+    ],
+    [
+     0.1497,
+     109.2
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 9 ground pin current vs output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "TPS71701DCKR"
+  }
+ },
+ "package": {
+  "name": "SC70-5 (DCK0005A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NR",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.1,
+    -0.65,
+    0.95,
+    0.4
+   ],
+   [
+    "2",
+    -1.1,
+    0.0,
+    0.95,
+    0.4
+   ],
+   [
+    "3",
+    -1.1,
+    0.65,
+    0.95,
+    0.4
+   ],
+   [
+    "4",
+    1.1,
+    0.65,
+    0.95,
+    0.4
+   ],
+   [
+    "5",
+    1.1,
+    -0.65,
+    0.95,
+    0.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 45 DCK0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "not measured below 2.6 V of output, where the minimum input sets the headroom (p. 6 note 3)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

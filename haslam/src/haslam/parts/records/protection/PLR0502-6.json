@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PLR0502-6",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PLR0502-6: two-line 5.0 V, 0.9 pF ESD protector with supply clamp in SOT-563; stand-off 5 V, clamps at 17 V max at 3 A (8/20 us pulse), 0.9 pF.",
+ "family": "ProTek PLR0502-6, two-line ultra low capacitance ESD protector",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/plr0502-6.pdf",
+   "revision": "05516.R1 5/17",
+   "retrieved": "2026-12-25",
+   "sha256": "9819a6b7a88f5b0617d5c9e7fb4c188c64e7615872bd24214d04246904e00a0c"
+  }
+ ],
+ "package": {
+  "name": "SOT-563 (SC-89, ProTek)",
+  "body_mm": [
+   1.6,
+   1.175,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.725,
+    -0.5,
+    0.85,
+    0.3
+   ],
+   [
+    2,
+    -0.725,
+    0.0,
+    0.85,
+    0.3
+   ],
+   [
+    3,
+    -0.725,
+    0.5,
+    0.85,
+    0.3
+   ],
+   [
+    4,
+    0.725,
+    0.5,
+    0.85,
+    0.3
+   ],
+   [
+    5,
+    0.725,
+    0.0,
+    0.85,
+    0.3
+   ],
+   [
+    6,
+    0.725,
+    -0.5,
+    0.85,
+    0.3
+   ]
+  ],
+  "loc": "\"Pad layout dimensions\": pads 0.30 x 0.85 mm, pitch 0.50, rows 1.45 mm apart, 2.30 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1 (joined to 6)",
+   "2": "GND",
+   "3": "I/O 2 (joined to 4)",
+   "4": "I/O 2 (joined to 3)",
+   "5": "REF",
+   "6": "I/O 1 (joined to 1)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 0.9,
+   "cond": "I/O to GND, 0 V, 1 MHz (note 1)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 50.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "cj_line_line_pF": {
+   "max": 0.7,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 11.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 17.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     11.0
+    ],
+    [
+     3.0,
+     17.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,678 @@
+# defaults
+trim: yes
+maker: Jiangsu JieJie Microelectronics
+
+# JMSH0401AGQ
+file: lcsc/C5117897
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 6
+revision: Rev. 2.5
+family: Jiangsu JieJie Microelectronics JMSH series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 20 A', 'gate_at': 'VDS 20 V, ID 20 A', 'temp': '10/20', 'diode_t': (125, 25), 'figures': {'rds_v': (1, 0, 'R DS(ON) (mΩ) 10 0 2 4 6 8 against VGS (V)'), 'gate': (1, 1, 'Gate Charge'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (4, 0, 'Figure 7: Body-Diode Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 6.0, 5.0, 4.5, 4.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//197|1|continuous, TC 25 C
+id_tc100_A|1|//139|1|continuous, TC 100 C
+idm_A|1|//748|1|pulsed
+ias_A|1|//36|1|single pulse
+eas_J|1|//194|0.001|single pulse
+pd_tc25_W|1|//136|1|TC 25 C
+pd_tc100_W|1|//68|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_ja_K_W|2|/48/57|1|junction to ambient
+theta_jc_K_W|2|/1.1/1.3|1|junction to case
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.2/2.8/3.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 32 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 32 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/1.3/1.7|1|VGS 10 V, ID 20 A, TJ 25 C
+gfs_S|2|/90/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.68/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3015/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2000/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/18.0/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/42/|1|VDS 20 V, ID 20 A, VGS 10 V
+qg_6V_nC|2|/27/|1|VDS 20 V, ID 20 A, VGS 6 V
+qgs_nC|2|/12.8/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgd_nC|2|/8.0/|1|VDS 20 V, ID 20 A, VGS 10 V
+td_on_ns|2|/16.0/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+tr_ns|2|/20/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+td_off_ns|2|/51/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+tf_ns|2|/27/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+trr_ns|2|/49/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/44/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/3.0/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//136|1|continuous body diode current, TC 25 C
+
+# JMSH0606AGQ
+file: lcsc/C19268961
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 6
+revision: Rev. 1.1
+family: Jiangsu JieJie Microelectronics JMSH series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'cap': (4, 0, 'Figure 8: Capacitance Characteristics'), 'diode': (4, 1, 'Figure 7: Body-Diode Characteristics')}, 'temp': '10/20', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 8.0, 6.0, 5.5, 4.8, 4.5, 4.2, 3.8), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+theta_ja_K_W|2|/52/60|1|junction to ambient
+theta_jc_K_W|2|/1.5/1.8|1|junction to case
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//103|1|continuous, TC 25 C
+id_tc100_A|1|//72|1|continuous, TC 100 C
+idm_A|1|//269|1|pulsed
+eas_J|1|//216|0.001|single pulse
+pd_tc25_W|1|//100|1|TC 25 C
+pd_tc100_W|1|//50|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.2/2.9/3.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 48 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/3.7/4.7|1|VGS 10 V, ID 20 A, TJ 25 C
+gfs_S|2|/80/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.70/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1492/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/940/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/109/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/34/|1|VDS 30 V, ID 20 A, VGS 10 V
+qg_6V_nC|2|/21/|1|VDS 30 V, ID 20 A, VGS 6 V
+qgs_nC|2|/11.4/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/5.0/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/12.6/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+tr_ns|2|/27/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+td_off_ns|2|/28/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+tf_ns|2|/8.0/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+trr_ns|2|/35/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/25/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/2.2/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//100|1|continuous body diode current, TC 25 C
+
+# JMSH1004BGQ
+file: lcsc/C7527401
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 5
+revision: Rev. 1.3
+family: Jiangsu JieJie Microelectronics JMSH series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (3, 4, 'Figure 5: Body-Diode Characteristics'), 'cap': (3, 5, 'Figure 6: Capacitance Characteristics')}, 'temp': '10/20', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 6.0, 4.5, 4.0, 3.7, 3.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 20 A the output curve gives 7.67 mohm (its VDS over its ID), the table 3.3 mohm typical, 4.3 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/42/50|1|junction to ambient
+theta_jc_K_W|2|/0.85/1.0|1|junction to case
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//138|1|continuous, TC 25 C
+id_tc100_A|1|//98|1|continuous, TC 100 C
+idm_A|1|//553|1|pulsed
+ias_A|1|//68|1|single pulse
+eas_J|1|//231|0.001|single pulse
+pd_tc25_W|1|//176|1|TC 25 C
+pd_tc100_W|1|//88|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/2.7/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 80 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 80 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/3.3/4.3|1|VGS 10 V, ID 20 A, TJ 25 C
+gfs_S|2|/100/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.70/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3434/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/906/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/14.0/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/57/|1|VDS 50 V, ID 20 A, VGS 10 V
+qg_6V_nC|2|/38/|1|VDS 50 V, ID 20 A, VGS 6 V
+qgs_nC|2|/11.0/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgd_nC|2|/16.1/|1|VDS 50 V, ID 20 A, VGS 10 V
+td_on_ns|2|/14.1/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+tr_ns|2|/34/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+td_off_ns|2|/60/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+tf_ns|2|/50/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+trr_ns|2|/59/|1|IF 15 A, di/dt 100 A/us
+qrr_nC|2|/62/|1|IF 15 A, di/dt 100 A/us
+rg_ohm|2|/2.3/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//176|1|continuous body diode current, TC 25 C
+
+# JMSL0302AG
+file: lcsc/C2890410
+polarity: N
+package: JJ_PDFN56
+pkg_page: 5
+revision: Rev. 3.6
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (3, 4, 'Figure 5: Body-Diode Characteristics'), 'cap': (3, 5, 'Figure 6: Capacitance Characteristics')}, 'temp': '10/20 4.5/15', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 5.0, 4.5, 4.0, 3.5, 3.3, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 6.1 mohm (its VDS over its ID), the table 1.3 mohm typical, 1.6 maximum; at VGS 4.5 V and 15 A the output curve gives 6.92 mohm (its VDS over its ID), the table 2 mohm typical, 2.9 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/50/65|1|junction to ambient
+theta_jc_K_W|2|/1.2/1.6|1|junction to case
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//178|1|continuous, TC 25 C
+id_tc100_A|1|//110|1|continuous, TC 100 C
+idm_A|1|//485|1|pulsed
+ias_A|1|//45|1|single pulse
+eas_J|1|//101|0.001|single pulse
+pd_tc25_W|1|//78|1|TC 25 C
+pd_tc100_W|1|//31|1|TC 100 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+vgs_th_V|2|1.2/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/1.3/1.6|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/2.0/2.9|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/100/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.68/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2975/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2650/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/117/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/39/|1|VDS 15 V, ID 20 A, VGS 10 V
+qg_nC|2|/19.0/|1|VDS 15 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/8.6/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/5.0/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/6.0/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tr_ns|2|/9.0/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+td_off_ns|2|/26/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tf_ns|2|/10.0/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+trr_ns|2|/51/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/57/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.4/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//78|1|continuous body diode current, TC 25 C
+
+# JMSL0302AU
+file: lcsc/C2938488
+polarity: N
+package: JJ_PDFN33
+pkg_page: 5
+revision: Rev. 2.3
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (3, 4, 'Figure 5: Body-Diode Characteristics'), 'cap': (3, 5, 'Figure 6: Capacitance Characteristics')}, 'temp': '10/20 4.5/15', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 5.0, 4.5, 4.0, 3.5, 3.3, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 6.1 mohm (its VDS over its ID), the table 1.2 mohm typical, 1.5 maximum; at VGS 4.5 V and 15 A the output curve gives 6.92 mohm (its VDS over its ID), the table 2 mohm typical, 2.5 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/50/65|1|junction to ambient
+theta_jc_K_W|2|/2.0/2.5|1|junction to case
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//145|1|continuous, TC 25 C
+id_tc100_A|1|//91|1|continuous, TC 100 C
+idm_A|1|//450|1|pulsed
+ias_A|1|//45|1|single pulse
+eas_J|1|//101|0.001|single pulse
+pd_tc25_W|1|//50|1|TC 25 C
+pd_tc100_W|1|//20|1|TC 100 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+vgs_th_V|2|1.2/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/1.2/1.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/2.0/2.5|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/100/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.68/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2975/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2650/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/117/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/39/|1|VDS 15 V, ID 20 A, VGS 10 V
+qg_nC|2|/19.0/|1|VDS 15 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/8.6/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/5.0/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/6.0/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tr_ns|2|/9.0/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+td_off_ns|2|/26/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tf_ns|2|/10.0/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+trr_ns|2|/51/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/57/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.4/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//50|1|continuous body diode current, TC 25 C
+
+# JMSL0303AG
+file: lcsc/C5854719
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 5
+revision: Rev. 1.3
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'transfer': (3, 0, 'Figure 2: Transfer Characteristics'), 'output': (3, 1, 'Figure 1: Saturation Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (3, 4, 'Figure 5: Body-Diode Characteristics'), 'cap': (3, 5, 'Figure 6: Capacitance Characteristics')}, 'temp': '10/20 4.5/15', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 0, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 1, 'ID vs. VDS', (10.0, 5.0, 4.5, 4.0, 3.5, 3.0, 2.7, 2.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 6.05 mohm (its VDS over its ID), the table 1.7 mohm typical, 2.2 maximum; at VGS 4.5 V and 15 A the output curve gives 6.78 mohm (its VDS over its ID), the table 2.4 mohm typical, 3.2 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/50/65|1|junction to ambient
+theta_jc_K_W|2|/1.5/2.0|1|junction to case
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//136|1|continuous, TC 25 C
+id_tc100_A|1|//86|1|continuous, TC 100 C
+idm_A|1|//540|1|pulsed
+ias_A|1|//35|1|single pulse
+eas_J|1|//61|0.001|single pulse
+pd_tc25_W|1|//63|1|TC 25 C
+pd_tc100_W|1|//25|1|TC 100 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+vgs_th_V|2|1.2/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/1.7/2.2|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/2.4/3.2|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/95/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.69/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2091/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1539/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/147/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/32/|1|VDS 15 V, ID 20 A, VGS 10 V
+qg_nC|2|/15.4/|1|VDS 15 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/4.4/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/5.1/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/6.2/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 6 ohm
+tr_ns|2|/7.8/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 6 ohm
+td_off_ns|2|/35/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 6 ohm
+tf_ns|2|/20/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 6 ohm
+trr_ns|2|/40/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/35/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.2/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//63|1|continuous body diode current, TC 25 C
+
+# JMSL0406AG
+file: lcsc/C2890432
+polarity: N
+package: JJ_PDFN56
+pkg_page: 5
+revision: Rev. 1.1
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (3, 4, 'Figure 5: Body-Diode Characteristics'), 'cap': (3, 5, 'Figure 6: Capacitance Characteristics')}, 'temp': '10/20 4.5/15', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 4.5, 4.0, 3.5, 3.3, 3.0, 2.7), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 7.62 mohm (its VDS over its ID), the table 4.2 mohm typical, 5.2 maximum; at VGS 4.5 V and 15 A the output curve gives 8.94 mohm (its VDS over its ID), the table 5.8 mohm typical, 7.6 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/50/60|1|junction to ambient
+theta_jc_K_W|2|/2.3/3.0|1|junction to case
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//70|1|continuous, TC 25 C
+id_tc100_A|1|//44|1|continuous, TC 100 C
+idm_A|1|//254|1|pulsed
+ias_A|1|//27|1|single pulse
+eas_J|1|//36|0.001|single pulse
+pd_tc25_W|1|//42|1|TC 25 C
+pd_tc100_W|1|//17|1|TC 100 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 32 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 32 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/4.2/5.2|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/5.8/7.6|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/80/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.69/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1204/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/536/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/51/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/17.9/|1|VDS 20 V, ID 20 A, VGS 10 V
+qg_nC|2|/9.7/|1|VDS 20 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/3.2/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgd_nC|2|/4.0/|1|VDS 20 V, ID 20 A, VGS 10 V
+td_on_ns|2|/4.8/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+tr_ns|2|/8.6/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+td_off_ns|2|/23/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+tf_ns|2|/15.2/|1|VDS 20 V, VGS 10 V, RL 1 ohm, RG 6 ohm
+trr_ns|2|/50/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/42/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.8/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//42|1|continuous body diode current, TC 25 C
+
+# JMSL0603BGQ
+file: lcsc/C7527408
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 6
+revision: Rev. 1.2
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (4, 0, 'Figure 7: Body-Diode Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'temp': '10/20 4.5/15', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 8.0, 7.0, 3.8, 3.5, 3.2, 2.6), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+theta_ja_K_W|2|/45/55|1|junction to ambient
+theta_jc_K_W|2|/1.1/1.3|1|junction to case
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//147|1|continuous, TC 25 C
+id_tc100_A|1|//104|1|continuous, TC 100 C
+idm_A|1|//588|1|pulsed
+eas_J|1|//338|0.001|single pulse
+pd_tc25_W|1|//136|1|TC 25 C
+pd_tc100_W|1|//68|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 48 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/2.4/3.0|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/3.4/4.4|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/77/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.65/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3174/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/872/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/39/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/51/|1|VDS 30 V, ID 20 A, VGS 10 V
+qg_nC|2|/25/|1|VDS 30 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/10.1/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/9.5/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/15.9/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+tr_ns|2|/67/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+td_off_ns|2|/64/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+tf_ns|2|/108/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+trr_ns|2|/49/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/52/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.5/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//136|1|continuous body diode current, TC 25 C
+
+# JMSL0606AG
+file: lcsc/C2890434
+polarity: N
+package: JJ_PDFN56
+pkg_page: 5
+revision: Rev. 1.0
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (3, 4, 'Figure 5: Body-Diode Characteristics'), 'cap': (3, 5, 'Figure 6: Capacitance Characteristics')}, 'temp': '10/20 4.5/15', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 4.5, 4.0, 3.5, 3.3, 3.0, 2.7, 2.5, 2.3), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 9.63 mohm (its VDS over its ID), the table 4 mohm typical, 5 maximum; at VGS 4.5 V and 15 A the output curve gives 10.6 mohm (its VDS over its ID), the table 5.2 mohm typical, 6.5 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/50/65|1|junction to ambient
+theta_jc_K_W|2|/1.3/1.6|1|junction to case
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//97|1|continuous, TC 25 C
+id_tc100_A|1|//61|1|continuous, TC 100 C
+idm_A|1|//360|1|pulsed
+ias_A|1|//39|1|single pulse
+eas_J|1|//76|0.001|single pulse
+pd_tc25_W|1|//78|1|TC 25 C
+pd_tc100_W|1|//31|1|TC 100 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 48 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/4.0/5.0|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/5.2/6.5|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/121/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.70/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2030/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/445/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.4/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/32/|1|VDS 30 V, ID 20 A, VGS 10 V
+qg_nC|2|/14.9/|1|VDS 30 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/4.4/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/4.9/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/6.3/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+tr_ns|2|/7.8/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+td_off_ns|2|/39/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+tf_ns|2|/15.5/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+trr_ns|2|/39/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/45/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.78/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//121|1|continuous body diode current, TC 25 C
+
+# JMSL0606AGQ
+file: lcsc/C7527409
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 6
+revision: Rev. 2.1
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'transfer': (3, 0, 'Figure 2: Transfer Characteristics'), 'output': (3, 1, 'Figure 1: Saturation Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (4, 0, 'Figure 7: Body-Diode Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'temp': '10/20 4.5/15', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 0, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 1, 'ID vs. VDS', (10.0, 4.5, 4.0, 3.5, 3.3, 3.0, 2.7, 2.5, 2.3), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 9.59 mohm (its VDS over its ID), the table 4 mohm typical, 5 maximum; at VGS 4.5 V and 15 A the output curve gives 10.7 mohm (its VDS over its ID), the table 5.2 mohm typical, 6.5 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/52/62|1|junction to ambient
+theta_jc_K_W|2|/1.6/1.8|1|junction to case
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//103|1|continuous, TC 25 C
+id_tc100_A|1|//73|1|continuous, TC 100 C
+idm_A|1|//412|1|pulsed
+ias_A|1|//25|1|single pulse
+eas_J|1|//94|0.001|single pulse
+pd_tc25_W|1|//94|1|TC 25 C
+pd_tc100_W|1|//47|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 48 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/4.0/5.0|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/5.2/6.5|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/95/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.70/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2030/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/445/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.4/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/32/|1|VDS 30 V, ID 20 A, VGS 10 V
+qg_nC|2|/14.9/|1|VDS 30 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/4.4/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/4.9/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/6.3/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+tr_ns|2|/7.8/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+td_off_ns|2|/39/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+tf_ns|2|/15.5/|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 6 ohm
+trr_ns|2|/39/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/45/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.8/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//94|1|continuous body diode current, TC 25 C
+
+# JMSL1006AG
+file: lcsc/C2890417
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 5
+revision: Rev. 2.2
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'ribbons': True, 'rules': True, 'tol': 0.008, 'diode_t': (125, 25), 'figures': {'output': (3, 0, 'Figure 1: Saturation Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (3, 4, 'Figure 5: Body-Diode Characteristics'), 'cap': (3, 5, 'Figure 6: Capacitance Characteristics')}, 'temp': '10/20', 'skip': {'gate': 'The sheet has no gate-charge figure.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 4.5, 4.0, 3.5, 3.3, 3.0, 2.7), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 20 A the output curve gives 7.47 mohm (its VDS over its ID), the table 4.7 mohm typical, 5.9 maximum; at VGS 4.5 V and 15 A the output curve gives 8.54 mohm (its VDS over its ID), the table 5.9 mohm typical, 7.7 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/50/65|1|junction to ambient
+theta_jc_K_W|2|/0.74/0.96|1|junction to case
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//108|1|continuous, TC 25 C
+id_tc100_A|1|//68|1|continuous, TC 100 C
+idm_A|1|//388|1|pulsed
+ias_A|1|//47|1|single pulse
+eas_J|1|//110|0.001|single pulse
+pd_tc25_W|1|//130|1|TC 25 C
+pd_tc100_W|1|//52|1|TC 100 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.9/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 80 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 80 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/4.7/5.9|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/5.9/7.7|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/112/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.71/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2604/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/567/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/9.6/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/42/|1|VDS 50 V, ID 20 A, VGS 10 V
+qg_nC|2|/28/|1|VDS 50 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/6.5/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgd_nC|2|/9.7/|1|VDS 50 V, ID 20 A, VGS 10 V
+td_on_ns|2|/11.3/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+tr_ns|2|/17.6/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+td_off_ns|2|/46/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+tf_ns|2|/36/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+trr_ns|2|/49/|1|IF 15 A, di/dt 100 A/us
+qrr_nC|2|/44/|1|IF 15 A, di/dt 100 A/us
+rg_ohm|2|/1.8/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//130|1|continuous body diode current, TC 25 C
+
+# JMSL1010PG
+file: lcsc/C48391323
+polarity: N
+package: JJ_PDFN56_8L
+pkg_page: 6
+revision: Rev. 1.0
+family: Jiangsu JieJie Microelectronics JMSL series MOSFET; the sheet names no cell technology
+curves: {'gate_at': 'VDS 50 V, ID 20 A', 'temp': '10/20 4.5/15', 'diode_t': (125, 25), 'figures': {'gate': (1, 1, 'Gate Charge'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: RDS(ON) vs. Junction Temperature'), 'diode': (4, 0, 'Figure 7: Body-Diode Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'ID vs. VDS', (10.0, 6.0, 4.5, 4.0, 3.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V|at VGS 10 V and 20 A the output curve gives 8.6 mohm (its VDS over its ID), the table 6.4 mohm typical, 7.7 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+theta_ja_K_W|2|/50/65|1|junction to ambient
+theta_jc_K_W|2|/1.6/2.0|1|junction to case
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//74|1|continuous, TC 25 C
+id_tc100_A|1|//46|1|continuous, TC 100 C
+idm_A|1|//296|1|pulsed
+eas_J|1|//96|0.001|single pulse
+pd_tc25_W|1|//78|1|TC 25 C
+pd_tc100_W|1|//31|1|TC 100 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/2.0/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 80 V, VGS 0 V
+idss_55C_uA|2|//5.0|1|VDS 80 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/6.4/7.7|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/9.2/11.0|1|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/30/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.70/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1959/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/731/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/36/|1|VDS 50 V, ID 20 A, VGS 10 V
+qg_nC|2|/18.2/|1|VDS 50 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/7.8/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgd_nC|2|/8.8/|1|VDS 50 V, ID 20 A, VGS 10 V
+td_on_ns|2|/10.7/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+tr_ns|2|/21/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+td_off_ns|2|/31/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+tf_ns|2|/10.7/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+trr_ns|2|/40/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/41/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/2.0/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//74|1|continuous body diode current, TC 25 C
+
+# JMTG130P04A
+file: lcsc/C5159451
+polarity: P
+package: JJ_PDFN56_T
+pkg_page: 6
+revision: Version : 1.1
+family: Jiangsu JieJie Microelectronics JMTG series trench MOSFET
+curves: {'diode_t': (125, 25), 'figures': {'diode': (3, 3, 'Figure 4: Body Diode Characteristics')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'cap': 'The capacitance figure on p. 3 could not be read curve by curve.', 'gate': 'The gate-charge figure on p. 3 could not be read as one curve.'}}
+channel: {'transfer': (3, 1, 'Figure 2: Typical Transfer Characteristics', 'the figure states no VDS', (25, 125)), 'way': {'tol': 0.006, 'crossing': True}, 'pieces': True}
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+id_A|1|//35|1|continuous, TC 25 C
+id_tc100_A|1|//23|1|continuous, TC 100 C
+idm_A|1|//140|1|pulsed
+eas_J|1|//121|0.001|single pulse
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//38|1|TC 25 C
+theta_jc_K_W|1|//3.3|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|/9.4/12.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/13.4/18.5|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 35 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3800/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/329/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/289/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/68/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgs_nC|2|/10/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgd_nC|2|/14/|1|VDS 20 V, ID 20 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+tr_ns|2|/82/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+td_off_ns|2|/93/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+tf_ns|2|/74/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+trr_ns|2|/20/|1|IF 30 A, di/dt 100 A/us
+qrr_nC|2|/13/|1|IF 30 A, di/dt 100 A/us
+is_A|2|//35|1|continuous body diode current
+
+# JMTP4407A
+file: lcsc/C7527416
+polarity: P
+package: JJ_SO8
+pkg_page: 6
+revision: undated (the sheet prints no revision)
+family: Jiangsu JieJie Microelectronics JMTP series trench MOSFET
+curves: {'diode_t': (125, 25, -55), 'temp': '10/12', 'figures': {'rds_t': (4, 1, 'Figure 10: Maximum Continuous Drian Current vs. Ambient Temperature'), 'diode': (3, 3, '-IS (A) against -VSD (V)'), 'gate': (3, 4, '-VGS (V) against Qg (nC)'), 'cap': (3, 5, 'C (pF) against -VDS (V)')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Typical Transfer Characteristics', 'VDS 5 V', (-55, 25, 125)), 'output': (3, 0, 'Figure 1: Output Characteristics', (10.0, 4.5, 3.5, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 12 A the output curve gives 11.9 mohm (its VDS over its ID), the table 7.6 mohm typical, 10 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12|1|continuous, TA 25 C
+id_100C_A|1|//8|1|continuous, TA 100 C
+idm_A|1|//48|1|pulsed
+eas_J|1|//64|0.001|single pulse
+pd_W|1|//1.5|1|TA 25 C
+theta_ja_K_W|1|//82|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/7.6/10|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_4V5_mohm|2|/10.1/13|1|VGS 4.5 V, ID 8 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 30 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2252/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/306/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/222/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/41/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgs_nC|2|/7/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgd_nC|2|/10/|1|VDS 15 V, ID 10 A, VGS 10 V
+td_on_ns|2|/6/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+tr_ns|2|/2/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/90/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+tf_ns|2|/52/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+trr_ns|2|/15/|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/6/|1|IF 10 A, di/dt 100 A/us
+is_A|2|//12|1|continuous body diode current
+
+# JMTQ130P04A
+file: lcsc/C5307873
+polarity: P
+package: JJ_PDFN33_T
+pkg_page: 6
+revision: Version : 1.2
+family: Jiangsu JieJie Microelectronics JMTQ series trench MOSFET
+curves: {'figures': {'rds_t': (4, 1, 'Figure 8: Normalized on Resistance vs. Junction Temperature')}, 'crossing': True, 'tol': 0.008, 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (125, 25), 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The curve of Figure 5 was not found among the lines of the drawing; not read.', 'cap': 'The logarithmic axis of Figure 6 could not be fitted to its labels; not read.', 'diode': 'Only one of the two curves of Figure 4 was found as a line; not read.'}, 'pieces': True}
+channel: {'transfer': (3, 1, 'Figure 2: Typical Transfer Characteristics', 'VDS not stated in the figure', (25, 125))}
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+id_A|1|//30|1|continuous, TC 25 C
+id_tc100_A|1|//20|1|continuous, TC 100 C
+idm_A|1|//120|1|pulsed
+eas_J|1|//110|0.001|single pulse
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+pd_tc25_W|1|//20|1|TC 25 C
+theta_jc_K_W|1|//6.3|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|/10.3/13|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/13.6/19|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 30 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3700/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/340/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/290/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/68/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgs_nC|2|/10/|1|VDS 20 V, ID 20 A, VGS 10 V
+qgd_nC|2|/14/|1|VDS 20 V, ID 20 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+tr_ns|2|/82/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+td_off_ns|2|/93/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+tf_ns|2|/74/|1|VDS 20 V, VGS 10 V, ID 20 A, RG 2.4 ohm
+trr_ns|2|/20/|1|IF 30 A, di/dt 100 A/us
+qrr_nC|2|/13/|1|IF 30 A, di/dt 100 A/us
+is_A|2|//30|1|continuous body diode current

@@ -1,0 +1,183 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCD0402G1",
+ "manufacturer": "NationStar",
+ "class": "led",
+ "chips": {
+  "green": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "NCD0402G1: LED, green, 0402 (1005 metric).",
+ "family": "NationStar NCD0402, chip LED",
+ "variants": [
+  {
+   "mpn": "NCD0402G1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3ef27e1d06d585dc1d40cc88a660fdcb.pdf?productCode=C130723",
+   "revision": "FGH/BD-0053.01-21B",
+   "retrieved": "2026-12-25",
+   "sha256": "5932e94c41e09d056dab091aab644fc2aee05d5c31723915719467fb0a617361",
+   "note": "copy of the maker's sheet kept by LCSC under C130723"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.375,
+    0,
+    0.35,
+    0.5
+   ],
+   [
+    2,
+    0.375,
+    0,
+    0.35,
+    0.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. 1 is the cathode.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended pads, length, width and gap 0.35 0.5 0.4 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "min": 2.5,
+   "typ": 2.8,
+   "max": 3.6,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 5.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 50.0,
+   "cond": "1/10 duty, pulses of 0.1 ms or less",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.072,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_min_C": {
+   "min": -30.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 520.0,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "min": 513.0,
+   "typ": 522.0,
+   "max": 532.0,
+   "cond": "dominant, 5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 100.0,
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The sheet has no figure of it."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The sheet has no figure of it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

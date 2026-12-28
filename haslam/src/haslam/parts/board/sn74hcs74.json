@@ -1,0 +1,106 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HCS74",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74HCS74(?![0-9])",
+ "summary": "SN74HCS74: dual D flip-flop with preset and clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf",
+   "revision": "SCLS782D - NOVEMBER 2019 - REVISED DECEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "539992c18c14f387758a93f4ee10a7b79ef5758119061df398aa9c502a54b0d0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or 0, IO = 0, VCC = 6 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 5.0,
+   "cond": "Ci, VCC = 2 to 6 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 10.0,
+   "cond": "Cpd, no load, VCC = 2 to 6 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 4.0,
+   "typ": 4.3,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.18,
+   "max": 0.3,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 5.0,
+   "max": 9.0,
+   "cond": "tt at VCC = 4.5 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "propagation_delay_ns": {
+   "typ": 8.0,
+   "max": 19.0,
+   "cond": "tpd, CLK to Q, VCC = 4.5 V, CL = 50 pF, typ at 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 109.7,
+   "max": 236.5,
+   "cond": "junction to ambient, by package: PW 151.7, D 133.6, BQA 109.7, DYY 236.5",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

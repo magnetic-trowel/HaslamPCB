@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADT7420",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADT7420(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dc8a90741234ecda47f6101354a70fbd.pdf?productCode=C89843",
+   "revision": "Rev. PrE, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "45cdc1492aa29e21b756cd43e64e458730cb2755eb7db33e50bfc11ff4fee8fd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00021,
+   "max": 0.000265,
+   "cond": "supply current while converting, 3.3 V: typ 210 uA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_min_A": {
+   "typ": 4.6e-05,
+   "cond": "one sample a second, 3.3 V: typ 46 uA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "supply current while converting, 5.5 V: max 300 uA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "While converting at 3.3 V 210 uA typ, 265 uA max, at 5.5 V 250 and 300 uA; one sample a second takes 46 uA, shutdown 2 uA. The copy read is a preliminary edition.",
+   "used": "converting at 3.3 V as nominal, the 5.5 V maximum as the high end, one sample a second as the low end."
+  }
+ ]
+}

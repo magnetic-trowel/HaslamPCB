@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX31760",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MAX31760(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7d79fdfb8d93cccba8a2e5fc01b6dd4.pdf?productCode=C400159",
+   "revision": "Rev 0",
+   "retrieved": "2026-12-25",
+   "sha256": "4c1a4c452c562b3069103e59c0f39d0c2e0e548389d5e55c7b64f5732117785b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0026,
+   "max": 0.004,
+   "cond": "IDD, normal operation: typ 2.6 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "IDD, normal operation: max 4 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Running 2.6 mA typ, 4 mA max, standing by 2 mA typ, 3 mA max; the fan has its own supply.",
+   "used": "running as nominal and maximum."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75DP159",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN[67]5DP159(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75dp159.pdf",
+   "revision": "SLLSEJ2G, July 2015, revised March 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "c21fb12bec7a7cf6785c0c5bf47edca06f8b796b3be28affd859735de1e0dd8a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.33,
+   "cond": "computed: ICC1 35 mA + IDD1 295 mA, TMDS retimer at 6 Gbps, typical",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.375,
+   "cond": "computed: ICC1 50 mA + IDD1 325 mA, TMDS retimer at 6 Gbps, maxima",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails (3.3 V and 1.1 V); the sum is the current of both. Retiming 6 Gbps 330 mA typ. The current of the TMDS outputs comes from the sink.",
+   "used": "retiming 6 Gbps."
+  }
+ ]
+}

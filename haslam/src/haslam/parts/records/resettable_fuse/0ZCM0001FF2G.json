@@ -1,0 +1,194 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0ZCM0001FF2G",
+ "manufacturer": "Bel Fuse",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "0ZCM0001FF2G: resettable fuse, polymer PTC, 0.01 A hold, 60 V, 0603.",
+ "family": "Bel Fuse 0ZCM, 0603 resettable fuse",
+ "variants": [
+  {
+   "mpn": "0ZCM0001FF2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "0ZCM0002FF2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/circuit-protection/ds-cp-0zcm-series.pdf",
+   "revision": "Rev. 0ZCM Apr2020",
+   "retrieved": "2026-12-25",
+   "sha256": "f272333c545b4caee95534ad439893ef085992e72c498b7b1721522fda8595a4"
+  }
+ ],
+ "package": {
+  "name": "0603",
+  "body_mm": [
+   1.8,
+   1.0,
+   0.85
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.6,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 0.60 0.80 0.80 mm; largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.01,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 0.03,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 60.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 40.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 15000.0,
+   "cond": "new part, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 100000.0,
+   "cond": "1 h after a trip or after soldering, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 0.2,
+   "cond": "23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 1.0,
+   "cond": "at trip_at_A, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.5,
+   "cond": "tripped, 23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     0.0163
+    ],
+    [
+     -20,
+     0.0143
+    ],
+    [
+     0,
+     0.0123
+    ],
+    [
+     23,
+     0.01
+    ],
+    [
+     30,
+     0.0095
+    ],
+    [
+     40,
+     0.0088
+    ],
+    [
+     50,
+     0.008
+    ],
+    [
+     60,
+     0.0072
+    ],
+    [
+     70,
+     0.0066
+    ],
+    [
+     85,
+     0.0056
+    ]
+   ],
+   "cond": "still air",
+   "method": "computed",
+   "loc": "p. 3 temperature derating table, percent of the hold current",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The figure is a picture without lines to read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

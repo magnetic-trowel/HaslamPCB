@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1103A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TJA1103A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1103.pdf",
+   "revision": "Rev. 3.0, 16 January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "ffe644507930f35d6fb2b3bda0e2724a77a9efb06f7dd68b16a17e55917917a0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.039,
+   "cond": "computed: VREGA_IN 22 mA + VREGD_IN 17 mA, 100BASE-T1 link up, typical",
+   "src": "ds",
+   "loc": "p. 191, current consumption, single supply mode",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.064,
+   "cond": "computed: VREGA_IN 27 mA + VREGD_IN 37 mA, 100BASE-T1 link up, maxima",
+   "src": "ds",
+   "loc": "p. 191, current consumption, single supply mode",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Single supply mode, two 3.3 V pins; the values are the sum of both: link up 22 + 17 mA typ, 27 + 37 mA max, standby 1 + 2 mA; the I/O supply takes up to 14 mA more.",
+   "used": "link up as nominal and maximum."
+  }
+ ]
+}

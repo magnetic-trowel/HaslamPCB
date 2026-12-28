@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25L12833F",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25L12833F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fb8767125336221fb4f6dd0830f604cd.pdf?productCode=C2802709",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "b26659f61da53028b6b351234caea76b360db3afacddc652667a931e9fac3155"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.014,
+   "cond": "ICC1, VCC read: typ 14 mA",
+   "src": "ds",
+   "loc": "p. 75, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC4, sector or block erase: max 25 mA",
+   "src": "ds",
+   "loc": "p. 75, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 14 mA typ, 20 mA max; program 14 and 20 mA, erase 14 and 25 mA; standby 10 uA typ.",
+   "used": "reading as nominal, erase as the high end."
+  }
+ ]
+}

@@ -110,10 +110,17 @@
     -1.905,
     2.03,
     0.51
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.6,
+    7.7
    ]
   ],
   "src": "ds",
-  "loc": "p. 16 ESOP8 Recommended Land Pattern: 0.51 x 2.03 mm pads at 1.27 mm pitch, 7.62 mm outer extent, so pad centres at x = +/-(7.62 - 2.03)/2 = +/-2.795 mm (computed); thermal pad 3.56 mm tall (y) with 0.38 mm vias at 0.76 mm pitch, its width is not dimensioned (omitted). body_mm = [D, E1, A max]. Pins from the p. 2 pin configuration and p. 5 pin description; pins 1-4 at x < 0 from top to bottom."
+  "loc": "p. 16 ESOP8 Recommended Land Pattern: 0.51 x 2.03 mm pads at 1.27 mm pitch, 7.62 mm outer extent, so pad centres at x = +/-(7.62 - 2.03)/2 = +/-2.795 mm (computed); 3.56 mm is the distance between the two rows of pads. The thermal land, 2.6 x 7.7 mm, is longer than the body and carries 3 x 10 holes of 0.38 mm at 0.76 mm; it is not dimensioned and was scaled from the drawing (pad of the package 1.8 to 2.6 x 2.7 to 3.5 mm). body_mm = [D, E1, A max]. Pins from the p. 2 pin configuration and p. 5 pin description; pins 1-4 at x < 0 from top to bottom."
  },
  "params": {
   "vin_V": {
@@ -316,7 +323,7 @@
   },
   "theta_jc_K_W": {
    "typ": 10,
-   "cond": "ESOP8, JESD51-7 4-layer PCB (Note 4); SOP8 45 C/W",
+   "cond": "junction to case, ESOP8, JESD51-7 4-layer PCB (Note 4); SOP8 45 C/W",
    "src": "ds",
    "loc": "Thermal Performance p. 3"
   },

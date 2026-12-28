@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AM26C31",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "AM26C31(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/am26c31.pdf",
+   "revision": "SLLS103P, December 1990, revised March 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "f164827cfe36d322cad02f8e1c3fcbca489013e02ba31f08d049294cd53546f7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "ICC, quiescent: typ 100 uA (p. 5: no load, VI = 0 or 5 V)",
+   "src": "ds",
+   "loc": "p. 1, features"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC, quiescent, one input at 2.4 V or 0.5 V: max 3 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The quiescent current only: 100 uA typ with the inputs at the rails, 1.5 mA typ, 3 mA max per input at TTL levels. Terminated lines add the output current of each channel.",
+   "used": "the inputs at the rails as nominal, one input at a TTL level as the high end; no load."
+  }
+ ]
+}

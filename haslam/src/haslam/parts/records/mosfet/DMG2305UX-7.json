@@ -114,7 +114,7 @@
   },
   "theta_jc_K_W": {
    "max": 33.0,
-   "cond": "junction to case",
+   "cond": "junction to case, face not stated",
    "src": "ds",
    "loc": "p. 2 thermal characteristics"
   },
@@ -258,40 +258,8 @@
      0.9986
     ],
     [
-     26.21,
-     1.002
-    ],
-    [
-     42.76,
-     1.06
-    ],
-    [
-     83.87,
-     1.215
-    ],
-    [
-     107.8,
-     1.303
-    ],
-    [
-     116.4,
-     1.339
-    ],
-    [
-     123.7,
-     1.365
-    ],
-    [
      125.5,
      1.369
-    ],
-    [
-     125.8,
-     1.373
-    ],
-    [
-     129.2,
-     1.384
     ],
     [
      148.9,
@@ -302,7 +270,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 5 On-Resistance Variation with Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "rds_on_vs_temperature_2V5": {
    "x": "temperature_C",
@@ -313,32 +281,8 @@
      0.749
     ],
     [
-     -13.8,
-     0.8641
-    ],
-    [
-     24.09,
-     0.995
-    ],
-    [
      25.81,
      0.9986
-    ],
-    [
-     26.2,
-     1.002
-    ],
-    [
-     57.15,
-     1.115
-    ],
-    [
-     85.5,
-     1.225
-    ],
-    [
-     133.1,
-     1.404
     ],
     [
      148.8,
@@ -349,7 +293,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 5 On-Resistance Variation with Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -360,23 +304,7 @@
      0.0
     ],
     [
-     0.4409,
-     0.0
-    ],
-    [
      0.4469,
-     0.05249
-    ],
-    [
-     0.4729,
-     0.0
-    ],
-    [
-     0.4772,
-     0.0
-    ],
-    [
-     0.4789,
      0.05249
     ],
     [
@@ -388,40 +316,12 @@
      0.1323
     ],
     [
-     0.5308,
-     0.0
-    ],
-    [
      0.5588,
      0.0
     ],
     [
-     0.5672,
-     0.1104
-    ],
-    [
-     0.5948,
-     0.2125
-    ],
-    [
-     0.6292,
-     0.4304
-    ],
-    [
-     0.6507,
-     0.4788
-    ],
-    [
-     0.6787,
-     0.7454
-    ],
-    [
      0.6907,
      0.7988
-    ],
-    [
-     0.7438,
-     1.374
     ],
     [
      0.7906,
@@ -432,20 +332,12 @@
      2.143
     ],
     [
-     0.8004,
-     2.294
-    ],
-    [
      0.8482,
      3.434
     ],
     [
      0.9025,
      5.037
-    ],
-    [
-     0.9194,
-     5.753
     ],
     [
      0.9415,
@@ -466,18 +358,6 @@
     [
      1.01,
      10.02
-    ],
-    [
-     1.011,
-     10.1
-    ],
-    [
-     1.015,
-     10.32
-    ],
-    [
-     1.03,
-     11.15
     ],
     [
      1.039,
@@ -508,7 +388,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8 Diode Forward Voltage vs. Current\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   }
  },
  "models": [],

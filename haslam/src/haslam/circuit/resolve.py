@@ -127,7 +127,7 @@ def _cell_bus(s):
     return s.get('rail') or s.get('vout')
 
 
-def _converter_bounds(net, structs, nets, text):
+def _converter_bounds(net, structs, nets, text, value):
     """[(lo or None, hi or None, why)] what the converters on `net` say of its volts: their parts' input and output
     ranges (haslam.circuit.part_limits), and a step-down stage's output below its input, a step-up's above it, wherever
     the other rail's volts are stated."""
@@ -146,7 +146,7 @@ def _converter_bounds(net, structs, nets, text):
         elif net == vin and cls == 'boost':
             ends.append('buck')                          # the same part's input range
         for side in ends:
-            r = bus_range(t, side) if t else None
+            r = bus_range(t, side, value(s.get('controller'))) if t else None
             if r:
                 out.append((r[0], r[1], f"{name}: {r[2]}"))
         if four or cls == 'inverting':
@@ -174,7 +174,7 @@ def _within(lo, hi, bounds):
     return lo, hi, why
 
 
-def _cell_v_prior(s, nets, structs=(), text=lambda u: ''):
+def _cell_v_prior(s, nets, structs=(), text=lambda u: '', value=lambda u: None):
     """(V, lo, hi, basis) of a converter on a bus of unknown voltage: the class prior of converter inputs, narrowed to what
     the board bounds the bus to and to what the converters on it can take and make of it (_converter_bounds), and below
     the switch's rating (a part is not run above V_abs / RATING_MARGIN) where no part states its range. The value is the
@@ -184,7 +184,7 @@ def _cell_v_prior(s, nets, structs=(), text=lambda u: ''):
     ex = s.get('excite') or {}
     bus = _cell_bus(s)
     iv = ((nets.get(bus) or {}).get('volts_belief') or {}).get('interval')
-    bounds = _converter_bounds(bus, structs or [s], nets, text)
+    bounds = _converter_bounds(bus, structs or [s], nets, text, value)
     va = ex.get('V_abs') and ex['V_abs'] / CR.RATING_MARGIN
     part = any(b[1] for b in bounds)
     # a part's own range replaces the class prior's ends (a 0.9 V boost, an 80 V buck); the board's interval only narrows
@@ -216,6 +216,7 @@ def resolve(brief, nl=None, roles=None):
     structs = brief.get('structures') or []
     parts = brief.get('parts') or {}
     ref = lambda u: (parts.get(u) or {}).get('ref')
+    value = lambda u: str((parts.get(u) or {}).get('value') or '')
     text = lambda u: ' '.join(str((parts.get(u) or {}).get(k) or '') for k in ('value', 'lib_id', 'description'))
     stated = _applied(brief)
     # a value marked assumed by an earlier pass that the facts now state is no longer an assumption
@@ -253,7 +254,7 @@ def resolve(brief, nl=None, roles=None):
             continue
         bus = _cell_bus(s)
         if bus in nets and nets[bus].get('volts') is None:
-            v, lo, hi, basis = _cell_v_prior(s, nets, structs, text)
+            v, lo, hi, basis = _cell_v_prior(s, nets, structs, text, value)
             _assume_net(bus, nets[bus], v, lo, hi, 'prior', f"bus of {s['id']}: {basis}")
     # 1b. a controller's input net behind a 0-ohm resistor from its cell's bus is that bus: a voltage read from the net's name
     #     ("5V_VIN" of a 5 V buck's block) yields to the bus's where the two cannot both be
@@ -285,7 +286,7 @@ def resolve(brief, nl=None, roles=None):
         if d is None or d.get('volts') is not None:
             continue
         lo, hi, why = _rail_bounds(d, known)
-        lo, hi, more = _within(lo, hi, _converter_bounds(n, structs, nets, text))
+        lo, hi, more = _within(lo, hi, _converter_bounds(n, structs, nets, text, value))
         why += ''.join(f"; {w}" for w in more)
         v = gmean(lo, hi)
         if (d.get('volts_belief') or {}).get('below_ground'):
@@ -301,7 +302,7 @@ def resolve(brief, nl=None, roles=None):
         ex = s.setdefault('excite', {})
         ctrl = s.get('controller')
         cref = ref(ctrl)
-        tab = lookup(text(ctrl)) if ctrl else {}
+        tab = lookup(text(ctrl), value=value(ctrl)) if ctrl else {}
         # V: the bus's (or a path's input) volts, assumed when the bus's are
         if ex.get('V') is None or (ex.get('assumed') or {}).get('V'):
             net = _cell_bus(s) if kind == 'commutation_cell' else (s.get('rail_in') if s.get('rail_in') in nets else s.get('rail_out'))

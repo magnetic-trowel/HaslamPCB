@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HM628128D",
+ "manufacturer": "Hitachi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "HM628128",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ece-classes.usc.edu/ee459/library/datasheets/628128.pdf",
+   "revision": "ADE-203-996 (Z), Rev. 0.0, Jan. 20, 1999",
+   "retrieved": "2026-12-25",
+   "sha256": "8a01102b8af82249a08e05518ceacf773e353bb40d2b537472121a0975aaa145"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.06,
+   "cond": "ICC1, average operating current, shortest cycle: max 60 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.02,
+   "cond": "ICC2, average operating current, cycle time 1 us: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "D version, 5 V: cycling at the shortest cycle 60 mA max, one access per microsecond 6 mA typ, 20 mA max; deselected 2 uA typ.",
+   "used": "reading or writing at the shortest cycle as nominal, one access per microsecond as the low end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM-45605",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICM-?45605(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b7253ac14e4ca9fe2d314742a90167f.pdf?productCode=C38673635",
+   "revision": "Revision 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "f80e11130d4ccb49c6bb8fb1bde14700b193167637ec27bbbccc4b23ee8b4aec"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00042,
+   "cond": "6-axis, low-noise mode, 1600 Hz: typ 420 uA",
+   "src": "ds",
+   "loc": "p. 19, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6.7e-05,
+   "cond": "3-axis accelerometer, low-power mode, 50 Hz: typ 67 uA",
+   "src": "ds",
+   "loc": "p. 19, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00044,
+   "cond": "6-axis, low-noise mode, 6400 Hz: typ 440 uA",
+   "src": "ds",
+   "loc": "p. 19, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Low-noise mode with both on 420 uA at 1600 Hz, 440 uA at 6400 Hz; low-power mode at 50 Hz 220 uA; accelerometer alone from 15 uA; all typical.",
+   "used": "both on at 1600 Hz as nominal, at 6400 Hz as the high end, the accelerometer alone in low-power mode as the low end."
+  }
+ ]
+}

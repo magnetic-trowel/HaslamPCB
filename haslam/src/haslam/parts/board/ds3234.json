@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS3234",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS3234",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b67fa620ba8f64d24cb2c46e23094cf8.pdf?productCode=C143318",
+   "revision": "Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "cd71a93f7cf81430e4da2fcadc6c7bb6855d5099097b45b90dfb00492a352eaa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.00012,
+   "cond": "ICCS, standby, 32 kHz and SQW output off, VCC = 3.63 V: max 120 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0007,
+   "cond": "ICCA, active, SCLK = 4 MHz, VCC = 5.5 V: max 700 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: interface idle 120 uA at 3.63 V and 160 uA at 5.5 V, active 400 and 700 uA at 4 MHz, a temperature conversion 500 and 600 uA.",
+   "used": "interface idle at 3.63 V as nominal, the interface active at 5.5 V as the high end."
+  }
+ ]
+}

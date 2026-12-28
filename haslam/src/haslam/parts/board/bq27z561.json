@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ27Z561",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ27Z561(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq27z561.pdf",
+   "revision": "SLUSCY0C, May 2018, revised September 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "295a3287617541494db488f4b7de1c94beccf00bc5bc79cac25be1d6aedff24f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "max": 5.5,
+   "cond": "VBAT, no operating restrictions",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_A": {
+   "typ": 6e-05,
+   "cond": "INORMAL, standard operating conditions: typ 60 uA",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Supply Current"
+  },
+  "supply_min_A": {
+   "typ": 1.1e-05,
+   "cond": "ISLEEP: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 5, 5.5 Supply Current"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IFLASHERASE, while the flash is erased: max 15 mA",
+   "src": "ds",
+   "loc": "p. 7, flash memory"
+  }
+ }
+}

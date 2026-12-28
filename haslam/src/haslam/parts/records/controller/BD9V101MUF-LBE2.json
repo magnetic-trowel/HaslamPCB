@@ -1,0 +1,274 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9V101MUF-LBE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9V101MUF-LBE2: 16 to 60 V input, 1 A synchronous buck, 600/400 mohm switches, 2.1 MHz with an on time down to 20 ns, current-mode control with external compensation, power good, VQFN24FV4040.",
+ "family": "BD9V101MUF-LB",
+ "variants": [
+  {
+   "mpn": "BD9V101MUF-LBE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9v101muf-lb-e.pdf",
+   "revision": "Rev.001",
+   "retrieved": "2026-12-24",
+   "sha256": "f9f59ee22f80293e951eef9b49a123a0ae2a3502c62ecf9f31b9d2b9a88f9a54",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN24FV4040, exposed pad",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 38: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "PVIN",
+   "4": "PVIN",
+   "5": "PVIN",
+   "6": "PVIN",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "PGND",
+   "10": "PGND",
+   "11": "N.C.",
+   "12": "N.C.",
+   "13": "SW",
+   "14": "SW",
+   "15": "BST",
+   "16": "N.C.",
+   "17": "VREGH",
+   "18": "PGOOD",
+   "19": "RT",
+   "20": "COMP",
+   "21": "GND",
+   "22": "FB",
+   "23": "VMON",
+   "24": "N.C.",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.9,
+   "cond": "4-layer board (2s2p)",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "psi_jt_K_W": {
+   "typ": 9.0,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vin_V": {
+   "min": 16.0,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "typ": 9.0,
+   "max": 20.0,
+   "cond": "0.5 A, not tested on every part",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_range_kHz": {
+   "min": 1900.0,
+   "max": 2300.0,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "cin_uF": {
+   "min": 1.2,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 5.0,
+   "cond": "VEN 0, Tj 105 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3800.0,
+   "cond": "VFB 2 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_ms": {
+   "min": 0.7,
+   "typ": 1.1,
+   "max": 1.5,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 600.0,
+   "max": 900.0,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "max": 600.0,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 2.4,
+   "max": 3.3,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1900.0,
+   "typ": 2100.0,
+   "max": 2300.0,
+   "cond": "RRT 7.5 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_falling_V": {
+   "min": 12.5,
+   "typ": 13.7,
+   "max": 15.0,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_rising_V": {
+   "min": 13.5,
+   "typ": 14.7,
+   "max": 16.0,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "vin_ovp_V": {
+   "min": 60.0,
+   "typ": 62.5,
+   "max": 65.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ea_gm_uS": {
+   "typ": 300.0,
+   "cond": "Tj 25 C, VIN 48 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 23"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by a resistor from RT to GND: 7.5 kohm 2.1 MHz, 6.9 to 8.1 kohm allowed",
+   "src": "ds",
+   "loc": "p. 7, p. 24 table 2",
+   "check": "7.5 kohm: 1.9 to 2.3 MHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 22",
+   "check": "computed: R1 31.25 kohm, R2 10 kohm: 3.3 V (31.25 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The ratings do not name SW; BST may stand at -0.3 to 70 V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

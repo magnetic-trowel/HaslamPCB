@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5523",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)LP5523(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5523.pdf",
+   "revision": "SNVS550E, September 2009, revised January 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "f241cb8e6502fc80dabbd83e72c3ae304c6029c34ca66f9bf40398211db14855"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "charge pump in 1x mode, no load, LED current sources off, VDD = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The LED current passes through VDD and is not in this number; in 1.5x mode the chip alone takes 1.8 mA.",
+   "used": "no-load row"
+  }
+ ]
+}

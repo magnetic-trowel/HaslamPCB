@@ -1,0 +1,70 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA3116D2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TPA3116D2",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa3116d2.pdf",
+   "revision": "SLOS708G, April 2012, revised December 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "4339471f438d786c444b4776925e75cf3a4ceafb8d6fad5de709d080670271a0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 26,
+   "cond": "PVCC, AVCC",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120,
+   "cond": "drain-source on-resistance measured pin to pin, PVCC = 21 V, 500 mA, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6, 6.5 DC Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120,
+   "cond": "drain-source on-resistance measured pin to pin, PVCC = 21 V, 500 mA, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6, 6.5 DC Electrical Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 14,
+   "cond": "TPA3116D2 on its evaluation board with heat sink",
+   "src": "ds",
+   "loc": "p. 6, 6.4 Thermal Information"
+  },
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "no load or filter, PVCC = 12 V",
+   "src": "ds",
+   "loc": "p. 6, 6.5 DC Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 5.291,
+   "cond": "2 x 50 W into 4 ohm (THD+N 10 %, PVCC = 21 V) / (efficiency 90 % x 21 V)",
+   "src": "ds",
+   "loc": "p. 7, AC Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. The first page prints an efficiency above 90 %. No signal at 24 V: 32 mA typ, 50 max; the clock is set by pins between 400 kHz and 1.2 MHz.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GAL16V8 quarter-power grades (Q)",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "GAL16V8[A-D]-[12][05]Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://people.ece.ubc.ca/edc/485/gal16v8.pdf",
+   "revision": "August 2000",
+   "retrieved": "2026-12-25",
+   "sha256": "bbe7bc602f62cd54973b0de11c75371440651c94f29e5cfd487a070fc11dc8e5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "operating, 15 MHz toggle, outputs open, grades Q-10 to Q-25: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "operating, 15 MHz toggle, outputs open, grades Q-10 to Q-25: max 55 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The values are of commercial parts; the industrial Q-20 and Q-25 are listed up to 65 mA.",
+   "used": "Typical as the nominal value, maximum as the high end."
+  }
+ ]
+}

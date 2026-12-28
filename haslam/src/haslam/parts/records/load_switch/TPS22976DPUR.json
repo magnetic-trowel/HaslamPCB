@@ -159,7 +159,7 @@
    "12": "CT1",
    "13": "VOUT1",
    "14": "VOUT1",
-   "15": "thermal pad"
+   "15": "GND (exposed pad)"
   },
   "src": "ds",
   "loc": "p. 38 DPU land pattern (drawing)"
@@ -225,7 +225,7 @@
    "src": "ds",
    "loc": "p. 6 electrical characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 125.0,
    "cond": "absolute maximum",
    "src": "ds",
@@ -293,9 +293,9 @@
    "src": "ds",
    "loc": "p. 4 thermal characteristics"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 6.5,
-   "cond": "DPU",
+   "cond": "DPU, case bottom",
    "src": "ds",
    "loc": "p. 5 thermal characteristics"
   },
@@ -382,6 +382,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

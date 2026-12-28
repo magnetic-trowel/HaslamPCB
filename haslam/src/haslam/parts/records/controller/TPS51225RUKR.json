@@ -1,0 +1,372 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51225RUKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51225RUKR: 5.5-24 V input dual synchronous step-down controller for external N-channel transistors with 5 V and 3.3 V linear regulators, D-CAP adaptive on-time, 300 and 355 kHz, 2 V reference, low-side on-resistance current limit, charge pump clock, the 5 V regulator goes off with EN1, WQFN-20 (RUK0020B).",
+ "family": "TPS51225",
+ "variants": [
+  {
+   "mpn": "TPS51225RUKR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS51225BRUKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS51225CRUKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51225.pdf",
+   "revision": "SLUSAV0B - JANUARY 2012 - REVISED SEPTEMBER 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "7b64a064670ec0f2c2d72d5a328c95087511ff11c3ddffcb000654f6586e9fd4"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 5.5,
+   "max": 24.0,
+   "cond": "input range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 94.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 58.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 64.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 31.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 58.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 860.0,
+   "cond": "VIN, no load, VO1 at 0 V; 30 typ with VO1 at 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.98,
+   "typ": 2.0,
+   "max": 2.02,
+   "cond": "VFB1 and VFB2",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 240.0,
+   "typ": 300.0,
+   "max": 360.0,
+   "cond": "channel 1, VIN 20 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_2_kHz": {
+   "min": 280.0,
+   "typ": 355.0,
+   "max": 430.0,
+   "cond": "channel 2, VIN 20 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "CS1 and CS2 source",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "standby_uA": {
+   "typ": 95.0,
+   "cond": "both channels off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-times, 300 kHz (channel 1) and 355 kHz (channel 2); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "300 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 917 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT - ripple/2 - 2.0 V)*R2/2.0 V, R1 from the output to VFB, R2 10 to 20 kohm to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 5",
+   "check": "V_OUT 5 V, no ripple, R2 10 kohm: 15 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "V_TRIP = R_CS*I_CS/8 + 1 mV; valley current V_TRIP/R_DS(on)",
+   "src": "ds",
+   "loc": "p. 14 eq. 3",
+   "check": "R_CS 100 kohm: 126 mV (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "no figure found in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "WQFN-20 (RUK0020B)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "CS1",
+   "2": "VFB1",
+   "3": "VREG3",
+   "4": "VFB2",
+   "5": "CS2",
+   "6": "EN2",
+   "7": "PGOOD",
+   "8": "SW2",
+   "9": "VBST2",
+   "10": "DRVH2",
+   "11": "DRVL2",
+   "12": "VIN",
+   "13": "VREG5",
+   "14": "VO1",
+   "15": "DRVL1",
+   "16": "DRVH1",
+   "17": "VBST1",
+   "18": "SW1",
+   "19": "VCLK",
+   "20": "EN1",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "2",
+    -1.4,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "4",
+    -1.4,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "5",
+    -1.4,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "6",
+    -0.8,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "7",
+    -0.4,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "8",
+    0.0,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "9",
+    0.4,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "10",
+    0.8,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "11",
+    1.4,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "12",
+    1.4,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "13",
+    1.4,
+    -0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "14",
+    1.4,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "15",
+    1.4,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "16",
+    0.8,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "17",
+    0.4,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "18",
+    -0.0,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "19",
+    -0.4,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "20",
+    -0.8,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "21",
+    0,
+    0,
+    1.7,
+    1.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 RUK0020B land pattern"
+ }
+}

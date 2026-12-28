@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV2254",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV2254",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv2254.pdf",
+   "revision": "SLOS185D, February 1997, revised August 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "e713b45a4166fd6f5051cf7786d555cfbf620a34a2abd088fc8c126573ad5f3f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00014,
+   "cond": "quiescent current of the four amplifiers together 140 uA typ, all four amplifiers, VDD = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "quiescent current of the four amplifiers together 250 uA max, all four amplifiers, VDD = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  }
+ }
+}

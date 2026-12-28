@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3886",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LM3886",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3886.pdf",
+   "revision": "SNAS091C, May 1999, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "1d26c4411fff51a8d7e320432425f13c5e32cccaec1afb39c044810bd0508d5d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 20,
+   "max": 84,
+   "cond": "total supply, V+ to V-",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "no signal, +-28 V: 50 mA from the positive and 50 mA into the negative rail",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 2.3,
+   "cond": "50 W into 8 ohm, +-35 V, dissipation 30.5 W: 80.5 W / 70 V = 1.15 A on each of the two rails, both counted",
+   "src": "ds",
+   "loc": "p. 14, Power Dissipation vs Output Power",
+   "method": "digitized",
+   "uncertainty": "+-60 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 85 mA max per rail. The part has a ground pin, so the evaluator splits the number over the two rails.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}
