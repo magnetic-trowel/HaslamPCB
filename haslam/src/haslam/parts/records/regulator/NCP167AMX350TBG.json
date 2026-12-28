@@ -1,0 +1,256 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP167AMX350TBG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP167AMX350TBG: 700 mA low-noise low-dropout regulator with enable, 3.5 V fixed output, 1.9-5.5 V input, 85 dB ripple rejection at 1 kHz, XDFN-4 (1.0 x 1.0 mm, case 711AJ).",
+ "family": "NCP167",
+ "variants": [
+  {
+   "mpn": "NCP167AMX180TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX280TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX285TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX300TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX330TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167BMX330TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX350TBG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp167-d.pdf",
+   "revision": "May, 2023 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "f43517c444670936b7358e8d5b039c2de982db176e05afb7b415f2654e5f993b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.9,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.43,
+   "typ": 3.5,
+   "max": 3.57,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 0 to 700 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.7,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.7,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 70.0,
+   "cond": "XDFN4, 1 to 700 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/ %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 1.05,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 9.7,
+   "max": 18.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "EN at 0.4 V or less, VIN 4.8 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 8.5,
+   "cond": "rms, 10 Hz to 100 kHz, 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 198.0,
+   "cond": "XDFN4, JESD51-7 board",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 1700.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 85.0,
+   "cond": "VOUT 3.3 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     83.0
+    ],
+    [
+     1000.0,
+     85.0
+    ],
+    [
+     10000.0,
+     80.0
+    ],
+    [
+     100000.0,
+     63.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP167AMX180TBG"
+  }
+ },
+ "notes": [
+  "With active output discharge (version A)."
+ ],
+ "package": {
+  "name": "XDFN-4 (1.0 x 1.0 mm, case 711AJ)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.43
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives 1.8 V and 3.3 V outputs only (315 and 190 mV typ at 700 mA, p. 3)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

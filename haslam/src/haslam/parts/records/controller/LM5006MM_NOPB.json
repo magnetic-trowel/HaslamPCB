@@ -1,0 +1,263 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5006MM/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5006MM: 6-75 V input, 600 mA step-down converter with an integrated 0.56 ohm switch and a gate driver for an optional synchronous rectifier, constant on-time without loop compensation, on-time by a resistor, input undervoltage flag, 2.5 V reference, VSSOP-10 (DGS0010A).",
+ "family": "LM5006",
+ "variants": [
+  {
+   "mpn": "LM5006MM/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5006.pdf",
+   "revision": "SNVS646B - FEBRUARY 2011 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "5a268c964a7dae0e57455f0f750c88d74b7315d5db4cce45c1dc4d19f8fdc8c9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 75.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 80.0,
+   "cond": "VIN to RTN",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1320.0,
+   "cond": "FB at 3 V, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 20.0,
+   "max": 70.0,
+   "cond": "RT/SD at 0 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vcc_uvlo_rising_V": {
+   "typ": 4.0,
+   "max": 4.8,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 560.0,
+   "max": 1100.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 1.175,
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications",
+   "type": "peak"
+  },
+  "off_time_min_ns": {
+   "typ": 260.0,
+   "max": 347.0,
+   "cond": "VIN 6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 200.0,
+   "cond": "lowest on-time the sheet recommends, for proper current limit",
+   "src": "ds",
+   "loc": "p. 13 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 2.4365,
+   "typ": 2.5,
+   "max": 2.5625,
+   "cond": "trip point for switch on",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "DGS package, board not stated beside the value",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT*(V_IN - 0.5)/(1.25e-10*V_IN*(R_T + 500)) (Hz, V, ohm), R_T from VIN to RT/SD, in continuous conduction; t_ON = 1.25e-10*(R_T + 500)/(V_IN - 0.5) + 30 ns",
+   "src": "ds",
+   "loc": "p. 11; p. 13 eq. 5",
+   "set_by": "resistor",
+   "check": "V_OUT 10 V, 249 kohm: 317 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 4",
+   "check": "V_OUT 10 V with R_FB1 1 kohm: R_FB2 = 3 kohm (computed)"
+  },
+  "uvlo_divider": {
+   "expr": "R_UV2 = (V_UVH - V_UVL)/5 uA from the input to UV, R_UV1 = 2.5 V*R_UV2/(V_UVL - 2.5 V) from UV to ground",
+   "src": "ds",
+   "loc": "p. 17 eq. 13 and 14",
+   "check": "15 and 14 V: 200 and 43.5 kohm, as printed",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "no range is printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-10 (DGS0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BST",
+   "3": "LG",
+   "4": "RTN",
+   "5": "UV",
+   "6": "UVO",
+   "7": "FB",
+   "8": "RT/SD",
+   "9": "VCC",
+   "10": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DGS0010A land pattern"
+ }
+}

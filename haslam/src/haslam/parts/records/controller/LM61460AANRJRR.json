@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM61460AANRJRR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM61460AANRJRR: 3-36 V input (3.95 V to start), 6 A synchronous step-down converter with integrated 41/21 mohm switches, 200 kHz to 2.2 MHz peak current mode set by a resistor, pulse skipping at light load, 1 V reference, internal compensation, power good, VQFN-HR-14 (RJR0014A).",
+ "family": "LM61460",
+ "variants": [
+  {
+   "mpn": "LM61460AANRJRR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm61460.pdf",
+   "revision": "SNVSBD5D - MAY 2019 - REVISED JULY 2022",
+   "retrieved": "2026-12-22",
+   "sha256": "2c8a0bf340c70aa3ac29e586146804d7651822e14bee0897f6415ee9e56be84d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 36.0,
+   "cond": "after start-up; 3.95 V needed to start",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN1, VIN2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 58.7,
+   "cond": "JESD 51-7",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_ja_board_K_W": {
+   "typ": 25.0,
+   "cond": "maker's evaluation board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 18.0,
+   "cond": "into VIN, not switching, VFB + 5 %, BIAS 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.6,
+   "max": 6.0,
+   "cond": "EN 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "typ": 1.263,
+   "cond": "EN rising, +/-5 %; hysteresis 28 % typ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "typ": 1.0,
+   "cond": "FB, +/-1 % (p. 6)",
+   "src": "ds",
+   "loc": "p. 19 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 360.0,
+   "typ": 400.0,
+   "max": 440.0,
+   "cond": "RT 33.2 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "set by the resistor at RT or a clock",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 41.0,
+   "max": 82.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 21.0,
+   "max": 45.0,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 8.9,
+   "typ": 10.3,
+   "max": 11.5,
+   "cond": "duty cycle near 0; falls with duty cycle",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_valley_A": {
+   "min": 6.1,
+   "typ": 7.1,
+   "max": 8.1,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "on_time_min_ns": {
+   "typ": 55.0,
+   "max": 70.0,
+   "cond": "VIN 20 V, 2 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 65.0,
+   "max": 85.0,
+   "cond": "VIN 4 V, 1 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 3.5,
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "first pulse to 90 % of the reference",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "min": 158.0,
+   "typ": 168.0,
+   "max": 180.0,
+   "cond": "10 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "SW to AGND and PGND; the upper limit is VIN + 0.3 V; 2 V beyond either end is allowed for up to 200 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT (kohm) = (1/f_SW (kHz) - 3.3e-5)*1.346e4",
+   "src": "ds",
+   "loc": "p. 15 eq. 2",
+   "check": "400 kHz: (0.0025 - 0.000033)*13460 = 33.2 kohm (computed), as in the table",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 19 and p. 30 eq. 3",
+   "check": "V_OUT 3.3 V with R_FBB 43.2 kohm: R_FBT = 99.36 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMBW2",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "irregular lands, drawn on p. 56 (RJR0014A); not transcribed"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-14 (RJR0014A)",
+  "body_mm": [
+   4,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "BIAS",
+   "2": "VCC",
+   "3": "AGND",
+   "4": "FB",
+   "5": "PGOOD",
+   "6": "RT",
+   "7": "EN/SYNC",
+   "8": "VIN1",
+   "9": "PGND1",
+   "10": "SW",
+   "11": "PGND2",
+   "12": "VIN2",
+   "13": "RBOOT",
+   "14": "CBOOT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

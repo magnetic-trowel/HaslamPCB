@@ -1,0 +1,285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS629210DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS629210DRLR: 3-17 V input, 1 A synchronous step-down converter with integrated 250/85 mohm switches, DCS-Control, 2.5 or 1 MHz by a pin, output 0.4 to 5.5 V by a divider or one resistor, 4 uA quiescent current, SOT583, SOT-5X3-8 (DRL0008A).",
+ "family": "TPS629210",
+ "variants": [
+  {
+   "mpn": "TPS629210DRLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps629210.pdf",
+   "revision": "SLVSGE0B - AUGUST 2021 - REVISED JANUARY 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "e8262c1f7cad72f16de2598af403a97ade307146091cc9abc2dea0ba9c62437c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 20.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "cond": "power save mode, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.25,
+   "max": 1.5,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.85,
+   "typ": 2.95,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.65,
+   "typ": 2.75,
+   "max": 2.85,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 250.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 85.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 1.8,
+   "max": 2.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 1.3,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "2.5 MHz setting; 1 MHz with the other",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "external divider",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 1000,
+   "max": 2500,
+   "cond": "typical values of the two settings",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "A resistor from MODE/S-CONF to GND or a logic level selects 2.5 MHz or 1 MHz, read at start",
+   "src": "ds",
+   "loc": "p. 5",
+   "set_by": "pin",
+   "check": "2.5 or 1 MHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) with the external divider (R1 from V_OUT to FB/VSET); or 16 fixed outputs from 0.4 to 5.5 V by one resistor at FB/VSET",
+   "src": "ds",
+   "loc": "p. 20 eq. 12",
+   "check": "R1 200 kohm, R2 100 kohm: 1.8 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-5X3-8 (DRL0008A)",
+  "body_mm": [
+   2.1,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "FB/VSET",
+   "2": "PG",
+   "3": "VOS",
+   "4": "SW",
+   "5": "GND",
+   "6": "VIN",
+   "7": "EN",
+   "8": "MODE/S-CONF"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    -0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "7",
+    0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "8",
+    0.74,
+    -0.75,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 49 DRL0008A land pattern"
+ }
+}

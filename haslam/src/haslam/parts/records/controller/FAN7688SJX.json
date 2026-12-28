@@ -1,0 +1,371 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN7688SJX",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN7688SJX: resonant half-bridge or full-bridge controller for the secondary side, charge current mode, two outputs for the primary side drivers, two outputs for the synchronous rectifiers with adaptive dead time, PWM at light load, SOP-16 (case 565BF).",
+ "family": "FAN7688",
+ "variants": [
+  {
+   "mpn": "FAN7688SJX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan7688-d.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "1356126c4ece5ca2c1fb134272ea375f154f067c15ba232d7f990a9729ba2ea5"
+  }
+ ],
+ "package": {
+  "name": "SOP-16 (case 565BF)",
+  "body_mm": [
+   10.2,
+   5.3,
+   2.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -3.57,
+    -4.445,
+    2.13,
+    0.6
+   ],
+   [
+    2,
+    -3.57,
+    -3.175,
+    2.13,
+    0.6
+   ],
+   [
+    3,
+    -3.57,
+    -1.905,
+    2.13,
+    0.6
+   ],
+   [
+    4,
+    -3.57,
+    -0.635,
+    2.13,
+    0.6
+   ],
+   [
+    5,
+    -3.57,
+    0.635,
+    2.13,
+    0.6
+   ],
+   [
+    6,
+    -3.57,
+    1.905,
+    2.13,
+    0.6
+   ],
+   [
+    7,
+    -3.57,
+    3.175,
+    2.13,
+    0.6
+   ],
+   [
+    8,
+    -3.57,
+    4.445,
+    2.13,
+    0.6
+   ],
+   [
+    9,
+    3.57,
+    4.445,
+    2.13,
+    0.6
+   ],
+   [
+    10,
+    3.57,
+    3.175,
+    2.13,
+    0.6
+   ],
+   [
+    11,
+    3.57,
+    1.905,
+    2.13,
+    0.6
+   ],
+   [
+    12,
+    3.57,
+    0.635,
+    2.13,
+    0.6
+   ],
+   [
+    13,
+    3.57,
+    -0.635,
+    2.13,
+    0.6
+   ],
+   [
+    14,
+    3.57,
+    -1.905,
+    2.13,
+    0.6
+   ],
+   [
+    15,
+    3.57,
+    -3.175,
+    2.13,
+    0.6
+   ],
+   [
+    16,
+    3.57,
+    -4.445,
+    2.13,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "5VB",
+   "2": "PWMS",
+   "3": "FMIN",
+   "4": "FB",
+   "5": "COMP",
+   "6": "SS",
+   "7": "ICS",
+   "8": "CS",
+   "9": "RDT",
+   "10": "SR1DS",
+   "11": "SROUT2",
+   "12": "SROUT1",
+   "13": "PROUT2",
+   "14": "PROUT1",
+   "15": "VDD",
+   "16": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 31 land pattern, case 565BF, numbers in the drawing, pins p. 2"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 96.0,
+   "typ": 100.0,
+   "max": 104.0,
+   "cond": "10 kohm at FMIN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.35,
+   "typ": 2.4,
+   "max": 2.45,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2800.0,
+   "cond": "COMP 0.1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 102.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "startup_uA": {
+   "typ": 80.0,
+   "max": 115.0,
+   "cond": "VDD 9 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 13.0,
+   "cond": "100 kHz, 1 nF on the primary and the rectifier outputs",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 8.5,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.94,
+   "typ": 5.0,
+   "max": 5.06,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 210.0,
+   "typ": 300.0,
+   "max": 390.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 36.0,
+   "typ": 39.0,
+   "max": 42.0,
+   "cond": "40 kohm at FMIN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 635.0,
+   "typ": 690.0,
+   "max": 735.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 50.0,
+   "cond": "each output, PFM",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ocp_threshold_V": {
+   "min": 3.3,
+   "typ": 3.5,
+   "max": 3.7,
+   "cond": "CS",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.14,
+   "cond": "PROUT",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.15,
+   "cond": "PROUT",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 100.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 85.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 120.0,
+   "typ": 135.0,
+   "max": 150.0,
+   "cond": "VDD 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW(min) = 100 kHz*10 kohm/R_FMIN, R_FMIN from FMIN to GND at most 25.5 kohm. The error voltage sets the clock above that",
+   "src": "ds",
+   "loc": "p. 23 eq. 1",
+   "method": "text",
+   "check": "computed: 20 kohm: 50 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.4 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 5 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 40 kohm, 10 kohm: 12 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "clock_min_kHz and clock_max_kHz give the two ends of the table."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the integrated current signal at ICS and the threshold at CS (ocp_threshold_V) behind a current transformer."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 20 V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The tables hold from -40 to 125 C; the operating conditions name the ambient only. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

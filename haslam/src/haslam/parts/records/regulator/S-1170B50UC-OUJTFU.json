@@ -1,0 +1,411 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S-1170B50UC-OUJTFU",
+ "manufacturer": "ABLIC",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "S-1170B50UC-OUJTFU: 800 mA CMOS low-dropout regulator with enable, 5 V fixed output, 2-6.5 V input, 80 uA quiescent current, SOT-89-5 (UP005-A).",
+ "family": "S-1170",
+ "variants": [
+  {
+   "mpn": "S-1170B30UC-OTPTFU",
+   "note": "own record"
+  },
+  {
+   "mpn": "S-1170B33UC-OTSTFU",
+   "note": "own record"
+  },
+  {
+   "mpn": "S-1170B50UC-OUJTFU",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ablic.com/en/doc/datasheet/voltage_regulator/S1170_E.pdf",
+   "revision": "Rev.4.1_02",
+   "retrieved": "2026-12-25",
+   "sha256": "9428c4e61c93325da9e0c26ee4a22e27fc0c71700e59be27efbb15bcd6e5af8f"
+  }
+ ],
+ "params": {
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "VIN to VSS",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.8,
+   "cond": "output 5 % low, VIN at least VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.95,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "100 mA, VIN = VOUT + 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.99x,1.01x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 2.5,
+   "max": 15.0,
+   "cond": "100 mA, VIN from VOUT + 0.5 V to 6.5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.3 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 100.3,
+   "max": 334.4,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /30/100 mV; times 1/.299"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "max": 160.0,
+   "cond": "no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "ON/OFF pin off",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.35,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 4.7,
+   "cond": "condition of application",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 500.0,
+   "cond": "condition of application",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "on",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "off",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 120.0,
+   "max": 180.0,
+   "cond": "output 2 % low, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "100 mA, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.5567
+    ],
+    [
+     0.009596,
+     6.339
+    ],
+    [
+     0.3003,
+     146.4
+    ],
+    [
+     0.6,
+     294.4
+    ],
+    [
+     0.7998,
+     403.4
+    ]
+   ],
+   "cond": "VOUT 5 V; middle of three curves, which the figure labels 85 C and the top one 25 C: the labels look swapped, 25 C fits",
+   "src": "ds",
+   "loc": "p. 19 (3) dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     63.0
+    ],
+    [
+     18.2,
+     66.38
+    ],
+    [
+     31.62,
+     69.5
+    ],
+    [
+     50.12,
+     72.1
+    ],
+    [
+     75.86,
+     74.44
+    ],
+    [
+     100.0,
+     76.0
+    ],
+    [
+     200.0,
+     76.0
+    ],
+    [
+     363.6,
+     72.66
+    ],
+    [
+     575.9,
+     70.09
+    ],
+    [
+     1000.0,
+     67.0
+    ],
+    [
+     1318.0,
+     64.84
+    ],
+    [
+     2089.0,
+     61.24
+    ],
+    [
+     3020.0,
+     58.36
+    ],
+    [
+     4365.0,
+     55.48
+    ],
+    [
+     5754.0,
+     53.32
+    ],
+    [
+     7244.0,
+     51.52
+    ],
+    [
+     9120.0,
+     49.72
+    ],
+    [
+     13720.0,
+     46.53
+    ],
+    [
+     18820.0,
+     44.06
+    ],
+    [
+     24670.0,
+     41.94
+    ],
+    [
+     32340.0,
+     39.82
+    ],
+    [
+     46420.0,
+     37.0
+    ],
+    [
+     60860.0,
+     34.88
+    ],
+    [
+     79790.0,
+     32.76
+    ],
+    [
+     100000.0,
+     31.0
+    ],
+    [
+     150000.0,
+     31.0
+    ],
+    [
+     168200.0,
+     32.98
+    ],
+    [
+     192900.0,
+     35.35
+    ],
+    [
+     221300.0,
+     37.73
+    ],
+    [
+     253900.0,
+     40.1
+    ],
+    [
+     334200.0,
+     44.85
+    ],
+    [
+     383400.0,
+     47.23
+    ],
+    [
+     450000.0,
+     50.0
+    ],
+    [
+     578400.0,
+     45.6
+    ],
+    [
+     710200.0,
+     42.0
+    ],
+    [
+     852400.0,
+     38.8
+    ],
+    [
+     1000000.0,
+     36.0
+    ]
+   ],
+   "cond": "VOUT 5 V, VIN 6 V, 100 mA, 4.7 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 21 (7)",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "SOT-89-5 (UP005-A)",
+  "pins": {
+   "1": "ON/OFF",
+   "2": "VSS",
+   "3": "NC",
+   "4": "VIN",
+   "5": "VOUT",
+   "TAB": "VSS"
+  },
+  "src": "ds",
+  "loc": "p. 24",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.5
+  ],
+  "note": "the tab is one piece with the middle lead; the pin table does not name it"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives the current into a short only (p. 8)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "not given; the ambient range is -40 to 85 C (p. 7)"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not given; the sheet has a power dissipation at 25 C instead (p. 7)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current at no load only"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern for this package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current"
+   ],
+   "says": "At 300 mA the table on p. 8 gives 0.12 V typical and 0.18 V maximum, the middle curve on p. 19 shows 0.146 V.",
+   "used": "dropout_mV holds the table; the curve holds the figure"
+  }
+ ]
+}

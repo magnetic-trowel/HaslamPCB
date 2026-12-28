@@ -1,0 +1,663 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV33375D-5.0R2G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV33375D-5.0R2G: 300 mA bipolar low-dropout regulator with on/off control, 5 V fixed output, 125 uA quiescent current, SOIC-8 (case 751).",
+ "family": "MC33375",
+ "variants": [
+  {
+   "mpn": "MC33375ST-1.8T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33375ST-3.3T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33375D-2.5G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV33375D-5.0R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc33375-d.pdf",
+   "revision": "July, 2025 - Rev. 19",
+   "retrieved": "2026-12-25",
+   "sha256": "90a04e1580b1495f444d14ec05cb83b051388fc1ddfe948efec86a40faeb6863"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "max": 12.0,
+   "cond": "the tables specify the part from VOUT + 1 V up to this; the sheet states no operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "output current of the ratings",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.3333,
+   "max": 1.667,
+   "cond": "250 mA, VIN from VOUT + 1 V to 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2.0/10 mV; times 1/(11-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 20.0,
+   "max": 100.0,
+   "cond": "0 to 250 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /5.0/25 mV; times 4"
+  },
+  "noise_uV": {
+   "typ": 160.0,
+   "cond": "50 mA, 10 Hz to 100 kHz, 1 uF; 46 with 200 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 125.0,
+   "max": 200.0,
+   "cond": "no load, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 4.0,
+   "cond": "off",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.45,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.4,
+   "cond": "on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.95,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "0 to 250 mA, 25 C; 2 % over temperature up to 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.22,
+   "cond": "0.68 or more when it sits over 2 cm away",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "off",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 25.0,
+   "cond": "SOIC-8; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 260.0,
+   "max": 500.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 65.0,
+   "typ": 75.0,
+   "cond": "VIN swings 4 V from VOUT + 1.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 8400.0,
+   "cond": "stable at every point of the figure: VOUT 3.0 V, 1 uF; stable below the curve",
+   "src": "ds",
+   "loc": "p. 9 Figure 24. ESR",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     100.0
+    ],
+    [
+     0.1,
+     200.0
+    ],
+    [
+     0.25,
+     400.0
+    ],
+    [
+     0.3,
+     500.0
+    ]
+   ],
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MC33375D-2.5G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     67.5
+    ],
+    [
+     400.0,
+     69.0
+    ],
+    [
+     1000.0,
+     68.0
+    ],
+    [
+     1452.0,
+     66.12
+    ],
+    [
+     2000.0,
+     64.5
+    ],
+    [
+     2764.0,
+     61.5
+    ],
+    [
+     3819.0,
+     58.5
+    ],
+    [
+     5135.0,
+     55.77
+    ],
+    [
+     6885.0,
+     53.23
+    ],
+    [
+     10000.0,
+     50.0
+    ],
+    [
+     13160.0,
+     46.75
+    ],
+    [
+     17800.0,
+     43.17
+    ],
+    [
+     22800.0,
+     40.25
+    ],
+    [
+     27630.0,
+     37.98
+    ],
+    [
+     36330.0,
+     34.3
+    ],
+    [
+     44000.0,
+     31.59
+    ],
+    [
+     50460.0,
+     29.66
+    ],
+    [
+     57850.0,
+     27.73
+    ],
+    [
+     72010.0,
+     24.64
+    ],
+    [
+     84860.0,
+     22.32
+    ],
+    [
+     100000.0,
+     20.0
+    ]
+   ],
+   "cond": "10 mA; the figure does not name the output voltage",
+   "src": "ds",
+   "loc": "p. 7 Figure 13",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "MC33375D-2.5G"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     25.0
+    ],
+    [
+     0.1,
+     115.0
+    ],
+    [
+     0.25,
+     220.0
+    ],
+    [
+     0.3,
+     260.0
+    ]
+   ],
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MC33375D-2.5G"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001017,
+     1.021
+    ],
+    [
+     0.001037,
+     1.155
+    ],
+    [
+     0.00122,
+     1.155
+    ],
+    [
+     0.001275,
+     1.28
+    ],
+    [
+     0.001623,
+     1.223
+    ],
+    [
+     0.001807,
+     1.385
+    ],
+    [
+     0.002066,
+     1.587
+    ],
+    [
+     0.002299,
+     1.924
+    ],
+    [
+     0.002629,
+     2.346
+    ],
+    [
+     0.002848,
+     2.722
+    ],
+    [
+     0.003344,
+     3.476
+    ],
+    [
+     0.003721,
+     4.133
+    ],
+    [
+     0.004252,
+     4.955
+    ],
+    [
+     0.00499,
+     6.156
+    ],
+    [
+     0.005405,
+     6.757
+    ],
+    [
+     0.006012,
+     7.691
+    ],
+    [
+     0.006866,
+     8.859
+    ],
+    [
+     0.007435,
+     9.652
+    ],
+    [
+     0.009165,
+     11.75
+    ],
+    [
+     0.01049,
+     13.3
+    ],
+    [
+     0.01149,
+     14.57
+    ],
+    [
+     0.01259,
+     16.11
+    ],
+    [
+     0.01379,
+     17.86
+    ],
+    [
+     0.0158,
+     20.83
+    ],
+    [
+     0.01849,
+     24.53
+    ],
+    [
+     0.02251,
+     29.46
+    ],
+    [
+     0.02603,
+     33.35
+    ],
+    [
+     0.03162,
+     39.93
+    ],
+    [
+     0.03636,
+     45.49
+    ],
+    [
+     0.0427,
+     52.36
+    ],
+    [
+     0.04792,
+     57.42
+    ],
+    [
+     0.05972,
+     67.34
+    ],
+    [
+     0.0687,
+     74.82
+    ],
+    [
+     0.08313,
+     85.75
+    ],
+    [
+     0.1023,
+     99.93
+    ],
+    [
+     0.1137,
+     109.4
+    ],
+    [
+     0.1449,
+     135.0
+    ],
+    [
+     0.1725,
+     154.1
+    ],
+    [
+     0.2112,
+     177.3
+    ],
+    [
+     0.245,
+     196.7
+    ],
+    [
+     0.3142,
+     241.5
+    ]
+   ],
+   "cond": "the figure names neither the output voltage nor the temperature",
+   "src": "ds",
+   "loc": "p. 5 Figure 7. dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.9 % of the axis range",
+   "same_as": "MC33375D-2.5G"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.005,
+     100.0
+    ],
+    [
+     0.01,
+     72.0
+    ],
+    [
+     0.025,
+     30.0
+    ],
+    [
+     0.05,
+     13.0
+    ],
+    [
+     0.075,
+     9.3
+    ],
+    [
+     0.1,
+     8.8
+    ],
+    [
+     0.3,
+     8.4
+    ]
+   ],
+   "cond": "VOUT 3.0 V, 1 uF; stable below the curve",
+   "src": "ds",
+   "loc": "p. 9 Figure 24. ESR",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "MC33375D-2.5G"
+  }
+ },
+ "package": {
+  "name": "SOIC-8 (case 751)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "GND",
+   "4": "ON/OFF",
+   "5": "NC",
+   "6": "GND",
+   "7": "GND",
+   "8": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 15 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -2.75,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "2",
+    -2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "3",
+    -2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "4",
+    -2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "5",
+    2.75,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    "6",
+    2.75,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "7",
+    2.75,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    "8",
+    2.75,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives the current into a short only (p. 3)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the table gives the quiescent current at no load only; the figures show it against input voltage"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency"
+   ],
+   "says": "At 120 Hz the table on p. 3 gives 75 dB typical and 65 dB minimum, Figure 13 on p. 7 shows about 68 dB.",
+   "used": "psrr_dB holds the table; the curve holds the figure"
+  }
+ ],
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.01: table 25, figure 12.73; 0.1: table 115, figure 98.23; 0.25: table 220, figure 199.9; 0.3: table 260, figure 232.3. The figure curve is used between them."
+ ]
+}

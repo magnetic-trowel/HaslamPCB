@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM64406RCHR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM64406RCHR: 3-36 V input step-down power module with two inductors and 37/24 mohm switches inside, two outputs of 3 A or one of 6 A, stackable, 0.8 to 16 V by dividers or fixed 3.3 and 5 V, 300 kHz to 2.2 MHz by a resistor, current mode, synchronizable, 6.5 mm x 7 mm x 2 mm, QFN-28 (RCH0028B).",
+ "family": "TPSM64404 and TPSM64406",
+ "variants": [
+  {
+   "mpn": "TPSM64404RCHR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM64406RCHR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm64404.pdf",
+   "revision": "SLVSHK8C - DECEMBER 2023 - REVISED JUNE 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "16df3668afbacfe9463763fe9cd98c92367935aba6c9a13fe87b2336439761a7"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions; 3.8 V at most needed to start",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN1, VIN2, transient",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 16.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 2200.0,
+   "cond": "by a resistor at RT",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 20.0,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 5.5,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 18.0,
+   "cond": "dual output, 3.3 and 5 V, bias from the output, TJ 125 C; 15 to 25 typ with one output",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 8.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.5,
+   "max": 3.8,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.55,
+   "max": 3.0,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "adjustable output",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 360.0,
+   "typ": 400.0,
+   "max": 450.0,
+   "cond": "R_T 39.2 kohm",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 37.0,
+   "max": 75.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 23.9,
+   "max": 50.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "max": 62.0,
+   "cond": "VIN 20 V, 2 A",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "min": 160.0,
+   "typ": 170.0,
+   "max": 180.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "each output, device comparison table",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "iout_total_A": {
+   "max": 6.0,
+   "cond": "all outputs together: 3 + 3",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "computed"
+  },
+  "current_limit_A": {
+   "min": 4.6,
+   "typ": 5.5,
+   "max": 6.8,
+   "cond": "each phase",
+   "src": "ds",
+   "loc": "p. 9 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 2.8,
+   "typ": 3.7,
+   "max": 4.5,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T (kohm) = 16.4/f (MHz) - 0.633, from RT to AGND",
+   "src": "ds",
+   "loc": "p. 20 eq. 3",
+   "set_by": "resistor",
+   "check": "0.4 MHz: 40.37 kohm (computed, as in the sheet)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, 100 kohm; R_FBB from FB to AGND); FB1 or FB2 at VCC: 5 V, to AGND through 300 ohm or less: 3.3 V",
+   "src": "ds",
+   "loc": "p. 21 eq. 4, p. 8",
+   "check": "R_FBB 32 kohm: 3.3 V (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.25 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 1, with the threshold of p. 8",
+   "check": "on at 6 V with R_ENB 100 kohm: 380 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the module has many lands of several sizes; they were not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "QFN-28 (RCH0028B)",
+  "body_mm": [
+   7,
+   6.5,
+   2.1
+  ],
+  "pins": {
+   "1": "PG1",
+   "2": "EN1",
+   "3": "BIAS/VOSNS1",
+   "4": "FB1",
+   "5": "VCC",
+   "6": "AGND",
+   "7": "RT",
+   "8": "FB2/SS",
+   "9": "VOSNS2/COMP",
+   "10": "EN2",
+   "11": "CONFIG",
+   "12": "PG2/SYNC_OUT",
+   "13": "PGND2",
+   "14": "VIN2",
+   "15": "BOOT2",
+   "16": "SW2",
+   "17": "SW2",
+   "18": "VOUT2",
+   "19": "VOUT2",
+   "20": "VOUT1",
+   "21": "VOUT1",
+   "22": "SW1",
+   "23": "SW1",
+   "24": "BOOT1",
+   "25": "VIN1",
+   "26": "PGND1",
+   "27": "SYNC/MODE",
+   "28": "PGND"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

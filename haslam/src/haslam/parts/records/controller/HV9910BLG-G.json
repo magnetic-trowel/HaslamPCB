@@ -1,0 +1,213 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HV9910BLG-G",
+ "manufacturer": "Microchip Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "HV9910BLG-G: 8-450 V input LED-driver controller for an external MOSFET, buck, boost and buck-boost, peak current mode with a fixed clock or a fixed off time by a resistor, 250 mV sense, PWM and linear dimming, SOIC-8.",
+ "family": "HV9910B",
+ "variants": [
+  {
+   "mpn": "HV9910BLG-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/17a0dbe8d0513c0579636a8321517760.pdf?productCode=C9099",
+   "revision": "DS20005344A",
+   "retrieved": "2026-12-25",
+   "sha256": "69b6d679b136d5637a231326da0822c96f59a8e52a65f643c5a4dd476a921d7f",
+   "note": "copy of the maker's sheet kept by LCSC under C9099"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "CS",
+   "3": "GND",
+   "4": "GATE",
+   "5": "PWMD",
+   "6": "VDD",
+   "7": "LD",
+   "8": "RT"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 10"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 450.0,
+   "cond": "DC input voltage range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "RT 226 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.225,
+   "typ": 0.25,
+   "max": 0.275,
+   "cond": "CS, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 128.0,
+   "cond": "8-pin SOIC, in the text",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 470.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "PWMD to ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 7.25,
+   "typ": 7.5,
+   "max": 7.75,
+   "cond": "VDD regulator, VIN 8 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 6.45,
+   "typ": 6.7,
+   "max": 6.95,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 150.0,
+   "typ": 215.0,
+   "max": 280.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_1M_kHz": {
+   "min": 20.0,
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "RT 1 Mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_source_A": {
+   "min": 0.165,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "min": 0.165,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "500 pF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "500 pF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_OSC = (R_T + 22)/25, t in us, R_T in kohm from RT to GND for a fixed clock, from RT to GATE for a fixed off time",
+   "src": "ds",
+   "loc": "p. 7, section 3.3",
+   "method": "text",
+   "check": "computed: 226 kohm: 100.8 kHz, 1 Mohm: 24.5 kHz, the table rows",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.25 V/(1.15*R_CS) with 30 % ripple, R_CS from the source to ground; V_LD in place of 0.25 V when lower",
+   "src": "ds",
+   "loc": "p. 6, section 3.0",
+   "method": "text",
+   "check": "computed: 0.62 ohm: 0.35 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The text gives 1 mA plus the gate charge times the clock (p. 6); no row in the tables."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Table points at 25 and 100 kHz, no range."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.25 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the operating temperature of -40 to 125 C is given, in the ratings."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

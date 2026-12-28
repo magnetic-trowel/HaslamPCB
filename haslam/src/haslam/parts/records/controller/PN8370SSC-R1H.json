@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PN8370SSC-R1H",
+ "manufacturer": "Wuxi Chipown Micro-electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PN8370SSC-R1H: quasi-resonant flyback switcher with primary-side voltage and current regulation, integrated 650 V, 2.5 ohm MOSFET, start-up source, external current shunt, SOP-7 for 12 W, SOP-7.",
+ "family": "PN8370",
+ "variants": [
+  {
+   "mpn": "PN8370SSC-R1H",
+   "note": "this record"
+  },
+  {
+   "mpn": "PN8370NEC-T1H",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3663f8a1234c4dce90bb7b5e115ffdcf.pdf?productCode=C130362",
+   "revision": "Rev.A.1612",
+   "retrieved": "2026-12-25",
+   "sha256": "e779fa65dcfdbbe4dc95c1d2f03f60c8db7ab88d1b81485426ba39cd8111d670",
+   "note": "copy of the maker's sheet kept by LCSC under C130362"
+  }
+ ],
+ "package": {
+  "name": "SOP-7",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "NC",
+   "3": "FB",
+   "4": "CS",
+   "5": "SW",
+   "6": "SW",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 9"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 30.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.525,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 300.0,
+   "typ": 500.0,
+   "max": 700.0,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 650.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "drain_start_V": {
+   "typ": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.5,
+   "typ": 16.5,
+   "max": 18.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.5,
+   "max": 9.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 30.0,
+   "typ": 34.0,
+   "max": 38.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 2500.0,
+   "cond": "1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 485.0,
+   "typ": 500.0,
+   "max": 515.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 300.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 150.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the clock follows the load, the switch turns on in a valley of the drain voltage",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "Frequency modulation at heavy load, peak current modulation below 25 kHz.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2)*N_S/N_AUX, R1 from the auxiliary winding to FB, R2 to GND",
+   "src": "ds",
+   "loc": "p. 5 eq. 3",
+   "method": "text",
+   "check": "computed: 47 kohm, 10 kohm, 5:14 turns: 5.1 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the shunt at CS sets it."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet names 80 C/W for SOP-7 and 40 C/W for DIP-8 without saying to where."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

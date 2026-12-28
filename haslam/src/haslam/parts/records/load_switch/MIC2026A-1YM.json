@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC2026A-1YM",
+ "manufacturer": "Microchip Technology (Micrel)",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "MIC2026A-1YM: two 2.7 to 5.5 V, 0.5 A, 100 mOhm power switches with fixed current limit, restarting after thermal shutdown, enabled by a high level, SOIC-8 (M).",
+ "family": "Micrel MIC20xx, USB power switch",
+ "variants": [
+  {
+   "mpn": "MIC2026A-1YM",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC2026A-2YM",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC2076A-1YM",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC2076A-2YM",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2c4bd335e70a366d5b0c04d558ff54b5.pdf?productCode=C627741",
+   "revision": "M9999-072309-B",
+   "retrieved": "2026-12-24",
+   "sha256": "81810cd0151fc121968d0f7f5c344ae30fdd6e3584924b4d11e11d90b9ebd7e2",
+   "note": "copy of the maker's sheet kept by LCSC under C627741"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (M)",
+  "body_mm": [
+   4.93,
+   3.94,
+   1.73
+  ],
+  "pins": {
+   "1": "ENA",
+   "2": "FLGA",
+   "3": "FLGB",
+   "4": "ENB",
+   "5": "OUTB",
+   "6": "GND",
+   "7": "IN",
+   "8": "OUTA"
+  },
+  "src": "ds",
+  "loc": "p. 16 package drawing, nominal length and width"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two switches",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.5,
+   "cond": "minimum continuous current of each switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "VIN 5 V, 0.5 A, 25 C, one switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "VIN 5 V, both switches on, output open",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.75,
+   "max": 5.0,
+   "cond": "both switches off, output open",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 1.0,
+   "max": 1.25,
+   "cond": "load ramped up, one switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 500.0,
+   "typ": 1500.0,
+   "max": 4900.0,
+   "cond": "10 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "SOIC",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "en_high_V": {
+   "max": 2.4,
+   "cond": "threshold, low to high",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "threshold, high to low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_3V3_mohm": {
+   "typ": 90.0,
+   "max": 170.0,
+   "cond": "VIN 3.3 V, 0.5 A, 25 C, one switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_short_A": {
+   "min": 0.5,
+   "typ": 0.7,
+   "max": 1.25,
+   "cond": "enabled into a short, one switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 20.0,
+   "cond": "short applied to an enabled switch",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1300.0,
+   "max": 5000.0,
+   "cond": "delay, 10 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 32.0,
+   "max": 100.0,
+   "cond": "delay, 10 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 1.5,
+   "typ": 3.5,
+   "max": 7.0,
+   "cond": "from the short circuit to the flag",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.2,
+   "typ": 2.45,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "each switch, junction temperature rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "typ": 120.0,
+   "cond": "each switch",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "typ": 2.25,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     89.0
+    ],
+    [
+     -20.0,
+     90.0
+    ],
+    [
+     0.0,
+     94.0
+    ],
+    [
+     25.0,
+     101.0
+    ],
+    [
+     40.0,
+     107.5
+    ],
+    [
+     60.0,
+     114.5
+    ],
+    [
+     85.0,
+     118.5
+    ]
+   ],
+   "cond": "typical, VIN 5 V",
+   "method": "digitized",
+   "loc": "p. 6 figure RDS_ON vs. Temperature, 5 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.7,
+     94.0
+    ],
+    [
+     3.0,
+     92.0
+    ],
+    [
+     4.0,
+     95.5
+    ],
+    [
+     4.5,
+     99.0
+    ],
+    [
+     5.0,
+     102.5
+    ],
+    [
+     5.5,
+     102.0
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "loc": "p. 6 figure RDS_ON vs. VIN, 25 C curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet says \"internally limited\"; each switch is shut down at 140 C."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The features say that no reverse current flows; the table has no value."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8201MIRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8201MIRZ: 1 to 20 V input, 10 A module with a synchronous buck, its MOSFETs and inductor, 5 or 12 V bias supply, 600 kHz, voltage-mode control with internal compensation, one resistor for the output voltage, 0.6 to 5 V output, current limit by the on-resistance of the lower MOSFET, 15 x 15 x 3.5 mm.",
+ "family": "ISL8201M",
+ "variants": [
+  {
+   "mpn": "ISL8201MIRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8201m-datasheet",
+   "revision": "Rev 3.00",
+   "retrieved": "2026-12-25",
+   "sha256": "8b3c297a5dff2c6b62a2dc6c86897f7cb3798982b41f3d778927881f87fb29d5",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-15 15 x 15 mm module",
+  "body_mm": [
+   15.0,
+   15.0,
+   3.7
+  ],
+  "loc": "p. 15: nominal body, greatest height (3.5 plus 0.2); the pads differ in size. Pins from p. 3",
+  "pins": {
+   "1": "PGND",
+   "2": "PGND",
+   "3": "PGND",
+   "4": "PGND",
+   "5": "PVCC",
+   "6": "NC",
+   "7": "ISET",
+   "8": "NC",
+   "9": "VIN",
+   "10": "PHASE",
+   "11": "PGND",
+   "12": "VOUT",
+   "13": "COMP/EN",
+   "14": "FB",
+   "15": "NC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "sw_abs_max_V": {
+   "min": -1.2,
+   "max": 30.0,
+   "cond": "rating of the internal lower MOSFET",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 13.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 20.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 10000.0,
+   "cond": "no load, VOUT 1.5 V, PVCC 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_V": {
+   "min": 6.5,
+   "typ": 12.0,
+   "max": 14.4,
+   "cond": "PVCC, wide range, or 4.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 10.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.9,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "PVCC rising",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 510.0,
+   "typ": 600.0,
+   "max": 660.0,
+   "cond": "VIN 12 V, VOUT 1.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "within 1.5 % over -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 600 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "510 to 660 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6*(1 + 9.76 kohm/R_FB), R_FB from FB to ground, the upper 9.76 kohm inside the module",
+   "src": "ds",
+   "loc": "p. 7 eq. 1",
+   "check": "4.87 kohm: 1.80 V (table 1, p. 8: 1.8 V)."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The ratings give VIN to PHASE, -1.2 to 30 V (p. 4), not VIN to ground."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Set by the internal 3.57 kohm at ISET, a resistor beside it, and the on-resistance of the lower MOSFET (p. 7, p. 10); no figure in the table."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 125 C as the greatest junction temperature among the ratings."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 16); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

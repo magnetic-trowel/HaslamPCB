@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9148G50DER-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XC9148G50DER-G: 0.9 to 6 V input, 5 V synchronous boost, 200/170 mohm switches, 2.4 A current limit, 3 MHz, PWM/PFM automatic, internal compensation, load disconnect, output discharge, undervoltage lockout, USP-6C 1.8 x 2.0 mm.",
+ "family": "XC9147 (PWM), XC9148 (PWM/PFM)",
+ "variants": [
+  {
+   "mpn": "XC9148G50DER-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/aadd47f88178eaf8100f935cf3696aca.pdf?productCode=C6035670",
+   "revision": "ETR04028-004b",
+   "retrieved": "2026-12-25",
+   "sha256": "8bf5af39453b21c015dcca7de40e3ded268663ebf333b2b4461c9882fb1c80b3",
+   "note": "copy of the maker's sheet kept by LCSC under C6035670"
+  }
+ ],
+ "package": {
+  "name": "DFN-6 (USP-6C) 1.8 x 2.0 mm, exposed pad",
+  "body_mm": [
+   2.0,
+   1.8,
+   0.6
+  ],
+  "loc": "p. 1: 1.8 x 2.0 x 0.6 mm; pins from p. 5; the package drawing is on the web site of the maker",
+  "pins": {
+   "1": "BAT",
+   "2": "AGND",
+   "3": "CE",
+   "4": "PGND",
+   "5": "LX",
+   "6": "VOUT",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 83.3,
+   "cond": "used for the output-current curves, board not stated",
+   "src": "ds",
+   "loc": "p. 36 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "vin_V": {
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "current_limit_A": {
+   "min": 1.59,
+   "typ": 2.42,
+   "max": 3.1,
+   "cond": "VBAT 4.8 V",
+   "src": "ds",
+   "loc": "p. 9",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 48.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "min": 2400.0,
+   "typ": 3000.0,
+   "max": 3600.0,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "duty_max_pct": {
+   "min": 83.0,
+   "typ": 93.0,
+   "max": 98.0,
+   "cond": "VBAT 1.7 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "pfm_current_A": {
+   "typ": 0.28,
+   "max": 0.5,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "VCE 0",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "cond": "design value, printed in ohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "cond": "design value, printed in ohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "soft_start_ms": {
+   "min": 0.2,
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "output_discharge_ohm": {
+   "min": 100.0,
+   "typ": 180.0,
+   "max": 400.0,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_high_V": {
+   "min": 0.8,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_rising_V": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.73,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.07,
+   "typ": 0.15,
+   "max": 0.215,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "inductor_uH": {
+   "typ": 2.2,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "cin_uF": {
+   "typ": 10.0,
+   "cond": "Ta 25 C, VBAT 1.5 V, VCE 3.3 V",
+   "src": "ds",
+   "loc": "p. 11"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 3 MHz fixed",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "check": "2.4 to 3.6 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V, fixed; other codes of the G type: 2.2 to 5.5 V in steps of 0.1 V",
+   "src": "ds",
+   "loc": "p. 4, p. 9",
+   "check": "The characters after XC9148G name the output voltage."
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,448 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SI34062-A-GM",
+ "manufacturer": "Skyworks Solutions",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SI34062-A-GM: PoE powered-device interface (IEEE 802.3at) with input bridges, a current-mode converter with an integrated 120 V, 0.9 ohm switch and a driver for a synchronous rectifier, sleep mode with wake and LED pins, 250 kHz or set by a resistor, QFN-24.",
+ "family": "Si3406x",
+ "variants": [
+  {
+   "mpn": "SI3406-A-GM",
+   "note": "own record"
+  },
+  {
+   "mpn": "SI34061-A-GM",
+   "note": "own record"
+  },
+  {
+   "mpn": "SI34062-A-GM",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1fa805e2d2afbca9f54dc5c2df99a697.pdf?productCode=C5753851",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "a2bbc5a4f5b7b3b45210f35c6daf2b510d88dbfdd7db674aa9259ed0d3597a4d",
+   "note": "copy of the maker's sheet kept by LCSC under C5753851"
+  }
+ ],
+ "package": {
+  "name": "QFN-24",
+  "body_mm": [
+   5,
+   5,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.45,
+    -1.625,
+    0.85,
+    0.35
+   ],
+   [
+    2,
+    -2.45,
+    -0.975,
+    0.85,
+    0.35
+   ],
+   [
+    3,
+    -2.45,
+    -0.325,
+    0.85,
+    0.35
+   ],
+   [
+    4,
+    -2.45,
+    0.325,
+    0.85,
+    0.35
+   ],
+   [
+    5,
+    -2.45,
+    0.975,
+    0.85,
+    0.35
+   ],
+   [
+    6,
+    -2.45,
+    1.625,
+    0.85,
+    0.35
+   ],
+   [
+    7,
+    -1.625,
+    2.45,
+    0.35,
+    0.85
+   ],
+   [
+    8,
+    -0.975,
+    2.45,
+    0.35,
+    0.85
+   ],
+   [
+    9,
+    -0.325,
+    2.45,
+    0.35,
+    0.85
+   ],
+   [
+    10,
+    0.325,
+    2.45,
+    0.35,
+    0.85
+   ],
+   [
+    11,
+    0.975,
+    2.45,
+    0.35,
+    0.85
+   ],
+   [
+    12,
+    1.625,
+    2.45,
+    0.35,
+    0.85
+   ],
+   [
+    13,
+    2.45,
+    1.625,
+    0.85,
+    0.35
+   ],
+   [
+    14,
+    2.45,
+    0.975,
+    0.85,
+    0.35
+   ],
+   [
+    15,
+    2.45,
+    0.325,
+    0.85,
+    0.35
+   ],
+   [
+    16,
+    2.45,
+    -0.325,
+    0.85,
+    0.35
+   ],
+   [
+    17,
+    2.45,
+    -0.975,
+    0.85,
+    0.35
+   ],
+   [
+    18,
+    2.45,
+    -1.625,
+    0.85,
+    0.35
+   ],
+   [
+    19,
+    1.625,
+    -2.45,
+    0.35,
+    0.85
+   ],
+   [
+    20,
+    0.975,
+    -2.45,
+    0.35,
+    0.85
+   ],
+   [
+    21,
+    0.325,
+    -2.45,
+    0.35,
+    0.85
+   ],
+   [
+    22,
+    -0.325,
+    -2.45,
+    0.35,
+    0.85
+   ],
+   [
+    23,
+    -0.975,
+    -2.45,
+    0.35,
+    0.85
+   ],
+   [
+    24,
+    -1.625,
+    -2.45,
+    0.35,
+    0.85
+   ],
+   [
+    "EP",
+    0,
+    0,
+    3.1,
+    3.1
+   ]
+  ],
+  "pins": {
+   "1": "FBH",
+   "2": "EROUT",
+   "3": "FBL",
+   "4": "VDD",
+   "5": "LED",
+   "6": "WAKE",
+   "7": "nSLEEP",
+   "8": "RDET",
+   "9": "HSO",
+   "10": "RCL",
+   "11": "RFREQ",
+   "12": "SP2",
+   "13": "SP1",
+   "14": "VPOS",
+   "15": "CT2",
+   "16": "CT1",
+   "17": "nT2P",
+   "18": "VT15",
+   "19": "SYNCL",
+   "20": "V11",
+   "21": "MODE",
+   "22": "SWO",
+   "23": "VSS",
+   "24": "ISNS",
+   "EP": "VNEG (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 31 lands table 6.4, pins p. 19, body p. 29"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 57.0,
+   "cond": "VPORT",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 215.0,
+   "typ": 250.0,
+   "max": 290.0,
+   "cond": "internal oscillator",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.28,
+   "typ": 1.32,
+   "max": 1.36,
+   "cond": "FBL, FBH",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "max": 2.7,
+   "cond": "switch",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics",
+   "type": "peak"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.5,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 18 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.7,
+   "max": 100.0,
+   "cond": "VPOS to VNEG",
+   "src": "ds",
+   "loc": "p. 14 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.7,
+   "max": 120.0,
+   "cond": "SWO",
+   "src": "ds",
+   "loc": "p. 14 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 14 ratings"
+  },
+  "poe_uvlo_V": {
+   "min": 34.0,
+   "typ": 37.0,
+   "max": 40.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "poe_uvlo_falling_V": {
+   "min": 30.0,
+   "typ": 32.0,
+   "max": 34.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "inrush_limit_A": {
+   "min": 0.1,
+   "typ": 0.17,
+   "max": 0.2,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "min": 650.0,
+   "typ": 1500.0,
+   "max": 2900.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "clock_215k_kHz": {
+   "min": 75.0,
+   "typ": 95.0,
+   "max": 115.0,
+   "cond": "215 kohm at RFREQ",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "clock_39k_kHz": {
+   "min": 420.0,
+   "typ": 470.0,
+   "max": 520.0,
+   "cond": "39 kohm at RFREQ",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "max": 75.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "average_sense_threshold_mV": {
+   "min": -305.0,
+   "typ": -270.0,
+   "max": -255.0,
+   "cond": "ISNS",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 15.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 900.0,
+   "max": 1200.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.0,
+   "max": 5.0,
+   "cond": "VPORT 57 V, 250 kHz",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "250 kHz with RFREQ at VPOS, or a resistor from RFREQ to VPOS: 215 kohm for 95 kHz, 39 kohm for 470 kHz, a curve in between",
+   "src": "ds",
+   "loc": "p. 17",
+   "method": "text",
+   "check": "The curve is on p. 9. The sheet prints no formula.",
+   "set_by": "resistor"
+  },
+  "average_limit_setting": {
+   "expr": "I_avg(max) = 0.270 V/R_SENSE, R_SENSE from ISNS to VSS",
+   "src": "ds",
+   "loc": "p. 17",
+   "method": "text",
+   "check": "computed: 0.33 ohm: 0.82 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "A divider at FBL (flyback) or FBH (buck, referred to VPOS) sets it, see reference_V. The sheet prints no formula."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the current of the running converter is given (supply_mA)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the rating is given (tj_abs_max_C). The electrical table holds for TJ -40 to 125 C."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The sheet gives a curve and two points of it (clock_215k_kHz, clock_39k_kHz)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

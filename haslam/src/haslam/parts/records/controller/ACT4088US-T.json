@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACT4088US-T",
+ "manufacturer": "Qorvo (Active-Semi)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ACT4088US-T: 4.5 to 28 V input, 1.5 A non-synchronous (external Schottky) buck, 300 mohm switch, 1.4 MHz, current-mode control with internal compensation, frequency foldback and hiccup, SOT23-6.",
+ "family": "ACT4088",
+ "variants": [
+  {
+   "mpn": "ACT4088US-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://img.pcbx.com/dev/null/ACT4088US-T-Active-Semi.pdf",
+   "revision": "Rev. 3.0, Nov. 13, 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "d11e69b2abdc9be6c2889da4e7bec593d603be06d1566fe7ebc8feada4a65dba",
+   "note": "copy of the maker's sheet kept by LCSC under act4088_px"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   3.0,
+   1.6,
+   1.25
+  ],
+  "loc": "p. 11: nominal body, greatest height; no land pattern. Pins from p. 2",
+  "pins": {
+   "1": "SW",
+   "2": "IN",
+   "3": "EN",
+   "4": "FB",
+   "5": "G",
+   "6": "BST"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "at 12 V input and 5 V output",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "uvlo_rising_V": {
+   "min": 4.0,
+   "typ": 4.2,
+   "max": 4.49,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.79,
+   "typ": 0.81,
+   "max": 0.83,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "typ": 1.8,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1100.0,
+   "typ": 1400.0,
+   "max": 1600.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_short_kHz": {
+   "typ": 467.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "typ": 92.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 75.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_rising_V": {
+   "min": 1.12,
+   "typ": 1.24,
+   "max": 1.36,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "VFB 1.0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "inductor_uH": {
+   "typ": 4.7,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 1.0,
+   "cond": "SW, absolute maximum above IN; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "1.1 to 1.6 MHz; a third of it with FB below 0.3 V (p. 8).",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.81 V*(1 + R1/R2), figures chosen for the check with the upper resistor the sheet names",
+   "src": "ds",
+   "loc": "p. 6",
+   "check": "computed: R1 49.9 kohm, R2 9.76 kohm: 4.951 V (9.76 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5070MTC-50/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5070MTC-50/NOPB: PoE powered-device interface (IEEE 802.3af) with a current-mode controller for an isolated or non-isolated converter with an external MOSFET, 80 V input rating, 50 % duty cycle, TSSOP-16 (PW0016A).",
+ "family": "LM5070",
+ "variants": [
+  {
+   "mpn": "LM5070MTC-80/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5070MTC-50/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5070MTCX-50/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5070.pdf",
+   "revision": "SNVS308G - OCTOBER 2004 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "346a5a876d624a2ba333f3d6a07211e3b04afdf9468d4ca87d806b14a6986eda"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "RSIG",
+   "3": "RCLASS",
+   "4": "UVLO",
+   "5": "UVLORTN",
+   "6": "RCLP",
+   "7": "VEE",
+   "8": "RTN",
+   "9": "OUT",
+   "10": "VCC",
+   "11": "FB",
+   "12": "COMP",
+   "13": "CS",
+   "14": "RT/SYNC",
+   "15": "SS",
+   "16": "ARTN"
+  },
+  "src": "ds",
+  "loc": "p. 25 PW0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 75.0,
+   "cond": "operating ratings, the converter starts with the UVLO divider",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.212,
+   "typ": 1.25,
+   "max": 1.288,
+   "cond": "typical value from the text on the pin FB, limits from the table",
+   "src": "ds",
+   "loc": "p. 5 error amplifier input voltage",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "into VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 125.0,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 80.0,
+   "cond": "VIN and RTN to VEE",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vcc_V": {
+   "min": 8.1,
+   "max": 15.0,
+   "cond": "from outside, operating ratings",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "poe_uvlo_reference_V": {
+   "min": 1.95,
+   "typ": 2.0,
+   "max": 2.05,
+   "cond": "pin UVLO",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "typ": 1000.0,
+   "max": 2200.0,
+   "cond": "350 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pass_current_limit_A": {
+   "min": 0.35,
+   "typ": 0.39,
+   "max": 0.42,
+   "cond": "0 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.9,
+   "typ": 6.25,
+   "max": 6.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 440.0,
+   "typ": 500.0,
+   "max": 560.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 20.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 55.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 50.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "RT 30.3 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_10k5_kHz": {
+   "min": 505.0,
+   "typ": 580.0,
+   "max": 665.0,
+   "cond": "RT 10.5 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 5 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 30 kohm, 10 kohm: 5 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  },
+  "clock_setting": {
+   "expr": "R_T = 1/(f*330e-12), f the clock at the output, from RT to ARTN",
+   "src": "ds",
+   "loc": "p. 13 eq. 3",
+   "method": "text",
+   "check": "computed: 100 kHz: 30.3 kohm, the oscillator runs at twice the output clock",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Two points in the table."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

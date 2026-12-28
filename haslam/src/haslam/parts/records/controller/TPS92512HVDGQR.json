@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92512HVDGQR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92512HVDGQR: 4.5-60 V input LED-driver buck with an integrated 0.2 ohm high-side switch, 2.5 A, peak current mode, 100 kHz to 2 MHz set by a resistor, up to 300 mV sense, PWM and analog dimming, HVSSOP-10 with pad (DGQ0010D).",
+ "family": "TPS92512, TPS92512HV",
+ "variants": [
+  {
+   "mpn": "TPS92512DGQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS92512HVDGQR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92512HVDGQT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92512.pdf",
+   "revision": "SLVSCT1B - FEBRUARY 2015 - REVISED APRIL 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8252a3394395e1cc1a91554dbb4c7998c76ac2b529fbc3790a386a8dee34e454"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-10 with pad (DGQ0010D)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.2,
+    3.1
+   ]
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "UVLO",
+   "4": "PDIM",
+   "5": "RT/CLK",
+   "6": "IADJ",
+   "7": "ISENSE",
+   "8": "COMP",
+   "9": "GND",
+   "10": "PH",
+   "11": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 29 DGQ0010D land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 447.0,
+   "typ": 557.0,
+   "max": 648.0,
+   "cond": "VIN 6 V, RRT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.285,
+   "typ": 0.3,
+   "max": 0.309,
+   "cond": "ISENSE, IADJ clamped at 1.8 V, TJ 25 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 6.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 140.0,
+   "cond": "COMP 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 337.0,
+   "max": 407.0,
+   "cond": "not switching, ISENSE 220 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 66.7,
+   "cond": "DGQ package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2000.0,
+   "cond": "set by a resistor",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sync_range_kHz": {
+   "min": 300.0,
+   "max": 2000.0,
+   "cond": "external clock",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.8,
+   "cond": "DGQ package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.4,
+   "cond": "DGQ package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "uvlo_V": {
+   "typ": 2.94,
+   "cond": "rising and falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 11.5,
+   "cond": "UVLO 0 V, VIN 4.5 V to the highest input",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.12,
+   "typ": 1.22,
+   "max": 1.3,
+   "cond": "UVLO pin rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "max": 342.0,
+   "cond": "BOOT - PH 6 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 331.0,
+   "cond": "IADJ 1.2 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_rising_V": {
+   "typ": 1.34,
+   "max": 1.45,
+   "cond": "PDIM",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 0.79,
+   "typ": 0.88,
+   "cond": "PDIM",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 65.0,
+   "cond": "PH",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = (206033/R_RT)**(1/1.092), f_SW in kHz, R_RT in kohm from RT/CLK to GND",
+   "src": "ds",
+   "loc": "p. 10 eq. 6",
+   "method": "text",
+   "check": "computed: 200 kohm: 574 kHz, table row 557 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = V_IADJ/(6*R_ISENSE), V_IADJ from 0.18 to 1.8 V, clamped at 1.8 V, R_ISENSE from ISENSE to GND",
+   "src": "ds",
+   "loc": "p. 3 pin IADJ, p. 18 eq. 32",
+   "method": "text",
+   "check": "computed: 1.8 V, 0.2 ohm: 1.5 A, the example of the sheet"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8560IRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8560IRZ: 9 to 60 V input, 2 A buck for an external diode, 0.19 ohm switch, 100 to 600 kHz set by a resistor and a capacitor, synchronizable, voltage-mode control with input feed-forward and external compensation, QFN-20 6 x 6 mm.",
+ "family": "ISL8560",
+ "variants": [
+  {
+   "mpn": "ISL8560IRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8560-datasheet",
+   "revision": "Rev 7.00",
+   "retrieved": "2026-12-24",
+   "sha256": "e6549b071f95cd025de711c51e91aeafbd304ebaeb33f6bca6b1b41e394de429",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-20 6 x 6 mm, exposed pad",
+  "body_mm": [
+   6.0,
+   6.0,
+   1.0
+  ],
+  "loc": "p. 17: nominal body, greatest height; pins from p. 1 and 4",
+  "pins": {
+   "1": "LX",
+   "2": "LX",
+   "3": "BOOT",
+   "4": "EN",
+   "5": "VCC5",
+   "6": "SYNC",
+   "7": "RTCT",
+   "8": "SGND",
+   "9": "FB",
+   "10": "COMP",
+   "11": "REF",
+   "12": "PGOOD",
+   "13": "PGND",
+   "14": "SS",
+   "15": "LX",
+   "16": "LX",
+   "17": "VIN",
+   "18": "VIN",
+   "19": "VIN",
+   "20": "VIN",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 72.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 60.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vin_V": {
+   "min": 9.0,
+   "typ": 24.0,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "shutdown_uA": {
+   "typ": 60.0,
+   "max": 110.0,
+   "cond": "EN high, VIN 60 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "typ": 3600.0,
+   "max": 4000.0,
+   "cond": "VIN 9 V, VFB 1.5 V, 6.0 mA at 60 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "vcc_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "uvlo_rising_V": {
+   "min": 7.8,
+   "max": 8.9,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.18,
+   "typ": 0.3,
+   "max": 0.55,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 96.0,
+   "cond": "300 kHz",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "cond": "300 kHz",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "sync_range_kHz": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_kHz": {
+   "typ": 725.0,
+   "cond": "RT 27.4 kohm, CT 220 pF, test point above the range for use",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "off_time_min_ns": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ramp_V": {
+   "typ": 1.0,
+   "cond": "VIN 9 V, VIN/9 at other inputs",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "min": 3900.0,
+   "typ": 5700.0,
+   "max": 7200.0,
+   "cond": "printed in mS",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gbw_MHz": {
+   "typ": 15.0,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.194,
+   "typ": 1.21,
+   "max": 1.222,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.2,
+   "typ": 4.0,
+   "max": 4.8,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 190.0,
+   "max": 355.0,
+   "cond": "printed in ohm, 2 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 2.6,
+   "cond": "EN high disables",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 1.2,
+   "cond": "EN low enables",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 48 V, VOUT 5 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "typ": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "C = 6.25/R*(1000/f_OSC - 0.3), nF, kohm, kHz; R from VIN to RTCT, C from RTCT to GND",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "computed: 500 kHz, R 20 kohm: 0.53 nF.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "R3 = R2*1.21 V/(V_OUT - 1.21 V), R2 (1 to 10 kohm) from the output to FB, R3 from FB to ground",
+   "src": "ds",
+   "loc": "p. 11 eq. 3",
+   "check": "computed: 5 V, R2 10 kohm: 3.19 kohm."
+  }
+ },
+ "notes": [
+  "The equation of the clock gives 791 kHz for the parts of the 725 kHz test point.",
+  "The text gives 4.5 A for the peak current limit (p. 11), the table 4.0 A."
+ ],
+ "gaps": [
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

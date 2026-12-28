@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SE5218ALG-LF",
+ "manufacturer": "Seaward Electronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "SE5218ALG-LF: 500 mA CMOS low-dropout regulator with enable, 3.3 V fixed output, up to 5.5 V input, 65 uA quiescent current, SOT-23-5.",
+ "family": "SE5218",
+ "variants": [
+  {
+   "mpn": "SE5218ALG-LF",
+   "note": "this record"
+  },
+  {
+   "mpn": "SE5218BLG-LF",
+   "note": "own record"
+  },
+  {
+   "mpn": "SE5218CLG-LF",
+   "note": "own record"
+  },
+  {
+   "mpn": "SE5218DLG-LF",
+   "note": "own record"
+  },
+  {
+   "mpn": "SE5218FLG-LF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eb534d56fa6847aeb30dfed50dbda081.pdf?productCode=C118233",
+   "revision": "4/19/2016",
+   "retrieved": "2026-12-25",
+   "sha256": "ccd9d56290f8ab6a4762ca814b22e2a3dd34b892baa0e000f5d101b46b82d1c7",
+   "note": "copy of the maker's sheet kept by LCSC under C118233"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.8,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 230.0,
+   "cond": "SOT-23-5L",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "line_regulation_mV_V": {
+   "typ": 33.0,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.0/ %/V; times 10*V"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 101.0,
+   "cond": "10 to 500 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.5/ %; times 10*V/.49"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.8,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "minimum for stability",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 600.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.4,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 65.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 59.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     15.0
+    ],
+    [
+     0.15,
+     175.0
+    ],
+    [
+     0.25,
+     320.0
+    ],
+    [
+     0.4,
+     600.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     56.5
+    ],
+    [
+     1000.0,
+     56.0
+    ],
+    [
+     1830.0,
+     54.9
+    ],
+    [
+     3000.0,
+     54.0
+    ],
+    [
+     5000.0,
+     52.0
+    ],
+    [
+     6818.0,
+     50.21
+    ],
+    [
+     10000.0,
+     48.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 5 V, 1 Vpp",
+   "src": "ds",
+   "loc": "p. 5 PSRR (VOUT = 3.3 V)",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     67.0
+    ],
+    [
+     0.1,
+     73.0
+    ],
+    [
+     0.2,
+     79.0
+    ],
+    [
+     0.35,
+     91.0
+    ],
+    [
+     0.5,
+     105.0
+    ]
+   ],
+   "cond": "VIN 5 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 IQ vs IOUT",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 uA"
+  }
+ },
+ "notes": [
+  "The sheet is marked preliminary."
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 7",
+  "body_mm": [
+   2.925,
+   1.625,
+   1.3
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet asks for 1 uF or more and states no limit for the resistance"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

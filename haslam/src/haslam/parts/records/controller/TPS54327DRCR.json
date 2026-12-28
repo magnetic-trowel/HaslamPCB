@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54327DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54327DRCR: 4.5-18 V input, 3 A synchronous step-down converter with integrated 100/70 mohm switches, D-CAP2 adaptive on-time at 700 kHz, forced continuous conduction, 0.765 V reference, adjustable soft start, VSON-10 (DRC0010J).",
+ "family": "TPS54327",
+ "variants": [
+  {
+   "mpn": "TPS54327DDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS54327DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54327.pdf",
+   "revision": "SLVSAG1C - DECEMBER 2010 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "c5ab8cf8604495780781b4f8aeb1eec08058be9bdf4467e5808452bbd4f00f64"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "max": 1200.0,
+   "cond": "not switching, VFB at 0.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.8,
+   "max": 10.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.749,
+   "typ": 0.765,
+   "max": 0.781,
+   "cond": "output 1.05 V, continuous mode, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.2,
+   "max": 5.7,
+   "cond": "inductor 1.5 uH, TA -20 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)",
+   "note": "the comparator limits the valley of the inductor current; the table does not say which current it states"
+  },
+  "soft_start_uA": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "not tested",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 700.0,
+   "cond": "pseudo-constant",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "25 C, VBST-SW 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 55.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the adaptive on-time, 700 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 8 PWM frequency and adaptive on-time control",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "700 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 393 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "V_OUT 3.3 V with R2 22.1 kohm: R1 = 73.23 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.765 V*1.1/2 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 8 eq. 1",
+   "check": "10 nF: 4.21 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VFB",
+   "3": "VREG5",
+   "4": "SS",
+   "5": "GND",
+   "6": "SW",
+   "7": "SW",
+   "8": "VBST",
+   "9": "VIN",
+   "10": "VIN",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 DRC0010J land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: the front page and p. 8 have 700 kHz, section 7.4.1 has 650 kHz; they disagree",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

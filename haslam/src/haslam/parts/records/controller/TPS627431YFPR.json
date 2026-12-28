@@ -1,0 +1,328 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS627431YFPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS627431YFPR: 2.15-5.5 V input, 400 mA synchronous step-down converter with integrated 450/220 mohm switches, 360 nA quiescent current, DCS-Control at 1.2 MHz with power save mode, output 1.3/1.4/1.6/1.7/1.9/2.0/2.9/3.1 V chosen by three pins, DSBGA-8 (YFP0008).",
+ "family": "TPS62743/TPS627431 (0.3/0.4 A, different voltage sets, one data sheet)",
+ "variants": [
+  {
+   "mpn": "TPS62743YFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS627431YFPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62743.pdf",
+   "revision": "SLVSCQ0B - JUNE 2015 - REVISED MARCH 2021",
+   "retrieved": "2026-12-23",
+   "sha256": "61ff394a5c496d84454aa4c87883c1085cd737b4656d8e4e7b4ffa938caedd48"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMAU9",
+   "revision": "SLVMAU9 \"TPS62743 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "9f1e62c4e7efd6c18ae954813c3da36485e9c218d98e07af52998995c2cf91c5",
+   "note": "TPS62743_TRANS.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.15,
+   "max": 5.5,
+   "cond": "recommended operating conditions; down to 2 V once started",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 103.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 20.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 0.36,
+   "max": 1.8,
+   "cond": "no load, VOUT 1.8 V, not switching; 460 nA switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.07,
+   "max": 1.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.075,
+   "max": 2.15,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.925,
+   "max": 2.0,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "max": 1.1,
+   "cond": "threshold, VIN 2.2 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "threshold, VIN 2.2 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 450.0,
+   "max": 1120.0,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 220.0,
+   "max": 650.0,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 225.0,
+   "cond": "VOUT 2 V, no load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 50.0,
+   "cond": "VIN 2.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_us": {
+   "typ": 700.0,
+   "max": 1200.0,
+   "cond": "VIN 2.2 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1200.0,
+   "cond": "PWM mode; varies with input voltage and load",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text",
+   "note": "typical only"
+  },
+  "iout_max_A": {
+   "max": 0.4,
+   "cond": "VIN at least 0.7 V above VOUT and 3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vout_V": {
+   "min": 1.3,
+   "max": 3.1,
+   "cond": "8 steps chosen by VSEL1 to VSEL3",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.59,
+   "typ": 0.65,
+   "max": 0.8,
+   "cond": "VIN 3 to 5.5 V; 650 mA typ on the low side too",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "SW to ground, DC; the upper limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.075,
+   "cond": "VIN rising",
+   "src": "model",
+   "loc": "TPS62743_TRANS.lib: V_U4_V1 U4_N171212 0 2.075",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 1.2 MHz typ in PWM mode, proportional to the load in power save mode",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "set_by": "fixed",
+   "check": "1200 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 300 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "No divider: VSEL3, VSEL2 and VSEL1 as a binary number choose one of eight voltages",
+   "src": "ds",
+   "loc": "p. 3 output voltage setting",
+   "method": "table",
+   "check": "VSEL3 low, VSEL2 high, VSEL1 low: 1.8 V (TPS62743), 1.6 V (TPS627431)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMAU9",
+   "kind": "spice",
+   "note": "TPS62743 PSpice transient model, TPS62743_TRANS.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "the divider is inside; the output voltage is chosen by VSEL1 to VSEL3"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "Model values are from the vendor model of the TPS62743; its current limit belongs to that part and is left out here."
+ ],
+ "package": {
+  "name": "DSBGA-8 (YFP0008)",
+  "body_mm": [
+   1.56,
+   0.87,
+   0.531
+  ],
+  "pins": {
+   "A1": "SW",
+   "A2": "VIN",
+   "B1": "EN",
+   "B2": "GND",
+   "C1": "VSEL1",
+   "C2": "VOS",
+   "D1": "VSEL2",
+   "D2": "VSEL3"
+  },
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.6,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.2,
+    -0.6,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.2,
+    -0.2,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.2,
+    -0.2,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.2,
+    0.2,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.2,
+    0.2,
+    0.23,
+    0.23
+   ],
+   [
+    "D1",
+    -0.2,
+    0.6,
+    0.23,
+    0.23
+   ],
+   [
+    "D2",
+    0.2,
+    0.6,
+    0.23,
+    0.23
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 22 YFP0008 land pattern"
+ }
+}

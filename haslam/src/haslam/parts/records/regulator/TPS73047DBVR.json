@@ -1,0 +1,335 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS73047DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS73047DBVR: 200 mA CMOS low-dropout regulator with enable, 4.7 V fixed output, 2.7-5.5 V input, SOT-23-5 (DBV0005A).",
+ "family": "TPS730",
+ "variants": [
+  {
+   "mpn": "TPS73001DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73018DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73025DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73028DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS730285DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73030DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73033DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73047DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps730.pdf",
+   "revision": "SBVS054K - NOVEMBER 2004 - REVISED JUNE 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "ba08deb68c80cc8708f9b93430fd088490cea7b5c8da5579e334552edd7adbd0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "new chip; 6 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.32,
+   "max": 0.46,
+   "cond": "output at 90 %, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.175,
+   "cond": "output at 0 V, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 1000.0,
+   "cond": "ground current from 0 to 200 mA, new chip; 170 typ, 220 max for the legacy chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "EN at 0 V, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 1.32,
+   "max": 1.6,
+   "cond": "VIN rising, new chip; 2.25 to 2.65 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "typ": 10.0,
+   "cond": "recommended operating conditions; 4.7 for outputs below 1.8 V",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.85,
+   "cond": "enabled, new chip; 1.7 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.425,
+   "cond": "disabled, new chip; 0.7 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 182.3,
+   "cond": "DBV, 5 pins, new chip",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 114.8,
+   "cond": "DBV, 5 pins, new chip, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vout_V": {
+   "min": 4.606,
+   "typ": 4.7,
+   "max": 4.794,
+   "cond": "0 to 200 mA, VIN from VOUT + 1 V to 5.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 2.35,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 25.0,
+   "cond": "0 to 200 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /5/ mV; times 5"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "200 mA, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 120.0,
+   "max": 210.0,
+   "cond": "input 0.1 V below the nominal output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     65.0
+    ],
+    [
+     10000.0,
+     49.0
+    ],
+    [
+     100000.0,
+     39.0
+    ]
+   ],
+   "cond": "100: 200 mA, new chip; 10000: 200 mA, new chip; 70 for the legacy chip; 100000: 200 mA, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS73001DBVR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.001021,
+     0.9574
+    ],
+    [
+     0.032,
+     30.0
+    ],
+    [
+     0.2,
+     40.0
+    ]
+   ],
+   "cond": "25 C, new chip, VOUT 2.8 V",
+   "src": "ds",
+   "loc": "p. 10 Figure 5-24 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1 mV",
+   "same_as": "TPS73001DBVR"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current"
+   ],
+   "says": "At 200 mA the table on p. 5 gives 120 mV typical without naming a chip, Figure 5-24 on p. 10 shows about 40 mV for the new chip and Figure 5-23 about 155 mV for the legacy one.",
+   "used": "dropout_mV holds the table; the curve holds the new-chip figure"
+  }
+ ],
+ "notes": [
+  "TI ships two chips under this number. The record holds the new-silicon values where the sheet tells them apart."
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS40007DGQR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS40007DGQR: 2.25-5.5 V input synchronous step-down controller for external N-channel transistors, 300 kHz, 0.7 V reference, voltage mode control, predictive gate drive, high-side on-resistance current limit, safe start into a precharged output, HVSSOP-10 (DGQ0010D).",
+ "family": "TPS4000x",
+ "variants": [
+  {
+   "mpn": "TPS40007DGQR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS40009DGQR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps40007.pdf",
+   "revision": "SLUS589B- NOVEMBER 2003 - REVISED FEBRUARY 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "23bd0ed211cc6eb5f5b340e7f0b0990b156b1d8a50c31e3c5824b282e7ba2ac9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.25,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "max": 2000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 250.0,
+   "max": 450.0,
+   "cond": "SS/SD low",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 1.95,
+   "typ": 2.05,
+   "max": 2.15,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.69,
+   "typ": 0.7,
+   "max": 0.711,
+   "cond": "over line and temperature",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 11.0,
+   "typ": 15.0,
+   "max": 19.0,
+   "cond": "ILIM sink, VDD 5 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 250.0,
+   "typ": 300.0,
+   "max": 350.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 300 kHz (TPS40007) or 600 kHz (TPS40009); no setting pin",
+   "src": "ds",
+   "loc": "p. 3 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "300 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 1200 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.7 V*(1 + R6/R8), R6 from V_OUT to FB, R8 from FB to ground; the sheet prints no equation, only the application circuit",
+   "src": "ds",
+   "loc": "p. 17 figure 12",
+   "check": "R6 10 kohm, R8 3.92 kohm: 2.49 V (computed), the circuit is for 2.5 V"
+  },
+  "current_limit_setting": {
+   "expr": "The high-side MOSFET drop I*R_DS(on) is compared with R_ILIM*15 uA, R_ILIM from VDD to ILIM",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "10 kohm, 5 mohm: 30 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "only a power rating in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-10 (DGQ0010D)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "ILIM",
+   "2": "FB",
+   "3": "COMP",
+   "4": "SS/SD",
+   "5": "GND",
+   "6": "LDRV",
+   "7": "VDD",
+   "8": "SW",
+   "9": "HDRV",
+   "10": "BOOT",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.83,
+    1.89
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DGQ0010D land pattern"
+ }
+}

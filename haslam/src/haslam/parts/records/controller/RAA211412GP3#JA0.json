@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA211412GP3#JA0",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA211412GP3#JA0: 5.8 to 45 V input, 1 A non-synchronous (external Schottky) buck, 600 mohm switch, 630 kHz, peak current-mode control with internal compensation, light-load pulse skipping, TSOT23-6.",
+ "family": "RAA211412",
+ "variants": [
+  {
+   "mpn": "RAA211412GP3#JA0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa211412-datasheet",
+   "revision": "Rev.1.03",
+   "retrieved": "2026-12-25",
+   "sha256": "3ed524e4927933b6407cb2c8fde66cf60eed802975f2fe2b582a5e9581305e77",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (TSOT23-6)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    5,
+    1.2,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "loc": "p. 15: nominal body, greatest height; \"Typical Recommended Land Pattern\": pads 1.20 x 0.60, rows 2.40 apart, 0.95 pitch. Pins from p. 4",
+  "pins": {
+   "1": "BST",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 55.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 114.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 5.8,
+   "max": 45.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "up to the greatest duty, 89 to 91 %",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "VFB 0.825 V, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 5.1,
+   "typ": 5.4,
+   "max": 5.7,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.0,
+   "typ": 1.275,
+   "max": 1.55,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.8,
+   "max": 0.824,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 600.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 567.0,
+   "typ": 630.0,
+   "max": 693.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "max": 125.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "off_time_min_ns": {
+   "typ": 162.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "typ": 1.36,
+   "max": 2.3,
+   "cond": "duty 0.9, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "clock_short_kHz": {
+   "typ": 105.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "hiccup_off_ms": {
+   "typ": 23.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 158.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 28.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 630 kHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "567 to 693 kHz; lower at light load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), table 1: 3.3 V",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 61.9 kohm, R2 20 kohm: 3.276 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

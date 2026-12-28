@@ -1,0 +1,390 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HIP2103FRTAAZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "HIP2103FRTAAZ: 1 A source / 2 A sink half-bridge driver, two TTL inputs, sleep mode, 40 V bridge (50 V in transients), 4 V lockout version, boot transistor on the chip, TDFN-8-EP.",
+ "family": "Renesas (Intersil) HIP2103, HIP2104, 60 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "HIP2103FRTAAZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "HIP2104FRAANZ",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/hip2103-hip2104-datasheet",
+   "revision": "FN8276 Rev.2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "6e033b3a4cc0b9964d85cf6aec276195b276d070c68ca00238363470f4aa700b"
+  }
+ ],
+ "package": {
+  "name": "TDFN-8-EP",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.45,
+    -0.975,
+    0.5,
+    0.3
+   ],
+   [
+    "2",
+    -1.45,
+    -0.325,
+    0.5,
+    0.3
+   ],
+   [
+    "3",
+    -1.45,
+    0.325,
+    0.5,
+    0.3
+   ],
+   [
+    "4",
+    -1.45,
+    0.975,
+    0.5,
+    0.3
+   ],
+   [
+    "5",
+    1.45,
+    0.975,
+    0.5,
+    0.3
+   ],
+   [
+    "6",
+    1.45,
+    0.325,
+    0.5,
+    0.3
+   ],
+   [
+    "7",
+    1.45,
+    -0.325,
+    0.5,
+    0.3
+   ],
+   [
+    "8",
+    1.45,
+    -0.975,
+    0.5,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.5,
+    2.3
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "HI",
+   "3": "LI",
+   "4": "VSS",
+   "5": "LO",
+   "6": "HS",
+   "7": "HO",
+   "8": "HB",
+   "9": "VSS (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 28 L8.3x3A outline and land pattern: rows 2.90 mm apart, pads 0.30 x 0.50 mm, middle pad 2.30 x 1.50 mm; height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "the outputs LO and HO of the pin table, counted",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.54,
+   "cond": "VDD falling threshold plus the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 10 DC electrical specifications",
+   "method": "computed"
+  },
+  "uvlo_falling_V": {
+   "min": 3.98,
+   "typ": 4.2,
+   "max": 4.36,
+   "cond": "VDD, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.0,
+   "cond": "peak, 12 V supply, 1 nF",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 2.0,
+   "cond": "peak, 12 V supply, 1 nF",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 2.3,
+   "typ": 6.47,
+   "max": 15.0,
+   "cond": "limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 0.61,
+   "typ": 2.68,
+   "max": 11.0,
+   "cond": "limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 7.0,
+   "typ": 21.0,
+   "max": 32.0,
+   "cond": "low side, 12 V supply, to the output rising",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 13.0,
+   "typ": 27.0,
+   "max": 39.0,
+   "cond": "low side, 12 V supply, to the output falling",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "min": 7.0,
+   "typ": 20.5,
+   "max": 35.0,
+   "cond": "low side, 12 V supply, 1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "min": 3.0,
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "low side, 12 V supply, 1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD of the switching times",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.0,
+   "cond": "DFN-8, test board of high conductivity with vias",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "hs_max_V": {
+   "max": 40.0,
+   "cond": "HS, continuous, recommended operating conditions; -10 to 50 V in transients",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -10.0,
+   "max": 60.0,
+   "cond": "HS",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "boot_abs_max_V": {
+   "max": 66.0,
+   "cond": "HB to VSS",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "boot_supply_V": {
+   "min": -0.3,
+   "max": 14.0,
+   "cond": "HB to HS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "maximum operating junction temperature",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "boot_quiescent_uA": {
+   "typ": 135.0,
+   "max": 160.0,
+   "cond": "HB to HS, high side on",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 120.0,
+   "max": 145.0,
+   "cond": "HB to VSS at 60 V, HS at 50 V, inputs low; the table calls it the quiescent current from HB to VSS",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.267,
+   "typ": 0.34,
+   "max": 0.37,
+   "cond": "VDD, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 1.18,
+   "typ": 1.44,
+   "max": 1.63,
+   "cond": "VDD 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.73,
+   "typ": 2.06,
+   "max": 2.4,
+   "cond": "VDD 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "boot_switch_ohm": {
+   "min": 2.42,
+   "typ": 8.2,
+   "max": 15.0,
+   "cond": "transistor on the chip that charges the boot capacitor while LO is on, 100 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_high_on_ns": {
+   "min": 9.0,
+   "typ": 23.0,
+   "max": 35.0,
+   "cond": "high side, 12 V supply",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "min": 10.0,
+   "typ": 23.0,
+   "max": 35.0,
+   "cond": "high side, 12 V supply",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "min": -8.0,
+   "typ": -2.5,
+   "max": 3.0,
+   "cond": "HO rising against LO falling; -4.2 typ for LO rising against HO falling",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "sleep_uA": {
+   "typ": 9.4,
+   "max": 20.0,
+   "cond": "both inputs high for longer than the delay",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "operating_10kHz_uA": {
+   "typ": 661.0,
+   "max": 825.0,
+   "cond": "10 kHz, half duty, no load",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.0,
+   "cond": "DFN-8, case bottom",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  }
+ },
+ "notes": [
+  "Both inputs high set the sleep mode after 9 to 27 us; the part does not see it as a fault."
+ ],
+ "gaps": [
+  {
+   "key": "boot_uvlo_rising_V",
+   "reason": "The table gives no lockout of the boot supply."
+  },
+  {
+   "key": "dvdt_immunity_V_ns",
+   "reason": "The sheet gives no slew rate of HS."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the current in sleep mode and at 10 and 20 kHz only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

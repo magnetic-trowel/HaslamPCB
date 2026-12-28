@@ -1,0 +1,223 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ST1S40IPHR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ST1S40IPHR: 4 to 18 V input, 3 A synchronous buck, 95/69 mohm switches, 850 kHz, current-mode control with internal compensation, 100 % duty, HSOP-8.",
+ "family": "ST1S40",
+ "variants": [
+  {
+   "mpn": "ST1S40IPHR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b5250fa4ce7db879cf52c795209d8196.pdf?productCode=C2070599",
+   "revision": "DocID17928 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "93224c9f2f985870ce8a873a95565acacbbd3d8c741d646f127910d83f7b9455",
+   "note": "copy of the maker's sheet kept by LCSC under C2070599"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad (HSOP-8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "loc": "p. 27: nominal body, greatest height; pins from p. 3",
+  "pins": {
+   "1": "VINA",
+   "2": "EN",
+   "3": "FB",
+   "4": "AGND",
+   "5": "NC",
+   "6": "VINSW",
+   "7": "SW",
+   "8": "PGND",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 40.0,
+   "cond": "demonstration board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 4.0,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.9,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 95.0,
+   "cond": "0.75 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 69.0,
+   "cond": "0.75 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "max": 6.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 700.0,
+   "typ": 850.0,
+   "max": 1000.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 100.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2500.0,
+   "cond": "no load, VFB 1.2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 15.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "SW, absolute maximum above VINSW; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 850 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "0.7 to 1 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 10 kohm, R2 20 kohm: 1.2 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

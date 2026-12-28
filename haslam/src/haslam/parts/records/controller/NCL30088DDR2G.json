@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCL30088DDR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCL30088DDR2G: quasi-resonant LED controller with primary-side control of the LED current and power factor correction for an external MOSFET, for buck-boost and SEPIC with an output above the peak of the low line, thermal foldback, all protections auto-recovery, SOIC-8.",
+ "family": "NCL30088",
+ "variants": [
+  {
+   "mpn": "NCL30088BDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCL30088DDR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncl30088-d.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "b1b567a617d070f13a874d2b7791b8e9a0195e4880581c9a94d1d593dab0b244"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "ZCD",
+   "2": "VS",
+   "3": "COMP",
+   "4": "SD",
+   "5": "CS",
+   "6": "GND",
+   "7": "DRV",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 26 soldering footprint, case 751"
+ },
+ "params": {
+  "reference_V": {
+   "min": 0.19,
+   "typ": 0.2,
+   "max": 0.21,
+   "cond": "current reference",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 180.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 16.0,
+   "typ": 18.0,
+   "max": 20.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.2,
+   "typ": 8.8,
+   "max": 9.4,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 8.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 13.0,
+   "max": 30.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.0,
+   "max": 4.5,
+   "cond": "65 kHz, 470 pF at DRV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 25.5,
+   "typ": 26.8,
+   "max": 28.5,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 950.0,
+   "typ": 1000.0,
+   "max": 1050.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 240.0,
+   "typ": 300.0,
+   "max": 360.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 26.0,
+   "typ": 36.0,
+   "max": 46.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 30.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 13.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.3,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.5,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 40.0,
+   "cond": "470 pF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "cond": "470 pF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 10.0,
+   "typ": 12.0,
+   "max": 14.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 150.0,
+   "max": 170.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 50.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "pin VS rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.85,
+   "typ": 0.9,
+   "max": 0.95,
+   "cond": "pin VS falling",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: quasi-resonant, the switch turns on in a valley of its voltage, so the clock follows the load and the input",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "The valley changes with the line range and with the dimming.",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.2 V/(2*N_PS*R_sense), N_PS = N_S/N_P, 1 without isolation, R_sense at CS",
+   "src": "ds",
+   "loc": "p. 19 eq. 1",
+   "method": "text",
+   "check": "computed: 1, 0.5 ohm: 0.2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load and the input: the switch turns on in a valley of its voltage."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 30 V."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the operating temperature range of -40 to 125 C and the maximum junction temperature are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

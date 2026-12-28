@@ -1,0 +1,521 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65263RHBR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS65263RHBR: 4.5-18 V input, three synchronous step-down converters of 3, 2 and 2 A with integrated switches, 600 kHz, peak current mode, 0.6 V reference, start voltage by dividers, then 0.68 to 1.95 V in 10 mV steps over I2C, soft start and enable of each output by its own pin, VQFN-32 (RHB0032E).",
+ "family": "TPS65263",
+ "variants": [
+  {
+   "mpn": "TPS65263RHBR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65263.pdf",
+   "revision": "SLVSCN0C - JUNE 2014 - REVISED MAY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "78575063dd7d6e6c08be1cf6487a0118b52028481811ceed822f2ecb6348d274"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "PVIN1, PVIN2, PVIN3, VIN",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "buck 1, continuous; buck 2 and 3 2 A each",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_total_A": {
+   "max": 7.0,
+   "cond": "all outputs together: 3 + 2 + 2",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "computed"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum; the recommended conditions give only TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 25.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 740.0,
+   "cond": "all three on, not switching; 360 to 380 with one",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 8.0,
+   "cond": "all off",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.0,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.5,
+   "typ": 3.75,
+   "max": 4.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 550.0,
+   "typ": 600.0,
+   "max": 650.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 4.3,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "each SS pin",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 5.5,
+   "max": 6.5,
+   "cond": "buck 1",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak"
+  },
+  "current_limit_23_A": {
+   "min": 2.6,
+   "typ": 3.3,
+   "max": 4.0,
+   "cond": "buck 2 and buck 3, peak",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 105.0,
+   "cond": "buck 1, VIN 12 V; buck 2 and 3 140",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 65.0,
+   "cond": "buck 1, VIN 12 V; buck 2 and 3 90",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed, 600 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 20 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/5 uA, C_SS from the soft-start pin to ground; each converter has its own pin",
+   "src": "ds",
+   "loc": "p. 18 eq. 4",
+   "check": "10 nF: 1.2 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 = (V_START*1.15/1.2 - V_STOP)/(3.8 uA*(1 - 1.15/1.2) + 3 uA), R2 = R1*1.15 V/(V_STOP - 1.15 V + R1*6.8 uA), R1 from the input to EN, R2 from EN to ground",
+   "src": "ds",
+   "loc": "p. 17 eq. 2 and 3",
+   "check": "on at 8 V, off at 7 V: 211.1 and 33.3 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "the sheet gives only the range over I2C, 0.68 to 1.95 V, not the range with a divider"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-32 (RHB0032E)",
+  "body_mm": [
+   5,
+   5,
+   1
+  ],
+  "pins": {
+   "1": "EN3",
+   "2": "SDA",
+   "3": "SCL",
+   "4": "AGND",
+   "5": "VOUT2",
+   "6": "FB2",
+   "7": "COMP2",
+   "8": "SS2",
+   "9": "BST2",
+   "10": "LX2",
+   "11": "PGND2",
+   "12": "PVIN2",
+   "13": "PVIN3",
+   "14": "PGND3",
+   "15": "LX3",
+   "16": "BST3",
+   "17": "SS3",
+   "18": "COMP3",
+   "19": "FB3",
+   "20": "VOUT3",
+   "21": "VOUT1",
+   "22": "FB1",
+   "23": "COMP1",
+   "24": "SS1",
+   "25": "BST1",
+   "26": "LX1",
+   "27": "PGND1",
+   "28": "PVIN1",
+   "29": "VIN",
+   "30": "V7V",
+   "31": "EN1",
+   "32": "EN2",
+   "33": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.4,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -2.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -2.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -2.4,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -1.75,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    -1.25,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    -0.75,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    -0.25,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    0.25,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    0.75,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "15",
+    1.25,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "16",
+    1.75,
+    2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "17",
+    2.4,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    2.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "20",
+    2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "21",
+    2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "22",
+    2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "23",
+    2.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "24",
+    2.4,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "25",
+    1.75,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "26",
+    1.25,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "27",
+    0.75,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "28",
+    0.25,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "29",
+    -0.25,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "30",
+    -0.75,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "31",
+    -1.25,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "32",
+    -1.75,
+    -2.4,
+    0.25,
+    0.6
+   ],
+   [
+    "33",
+    0,
+    0,
+    3.45,
+    3.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 46 RHB0032E land pattern"
+ }
+}

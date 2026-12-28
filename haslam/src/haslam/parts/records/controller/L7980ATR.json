@@ -1,0 +1,255 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L7980ATR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L7980ATR: 4.5 to 28 V input, 2 A non-synchronous (external Schottky) buck, 160 mohm switch, 250 kHz to 1 MHz set by a resistor, synchronizable, voltage-mode control with feed-forward and external compensation, 100 % duty, HSOP-8.",
+ "family": "L7980",
+ "variants": [
+  {
+   "mpn": "L7980ATR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/90a46dce1275bf1f4694c01d9ba1b5f1.pdf?productCode=C222241",
+   "revision": "DocID15181 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "38fda1a60c05069ed7049ae2623688f3ab9ed1a6d1cd3ac089aae030a1582271",
+   "note": "copy of the maker's sheet kept by LCSC under C222241"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad (HSOP-8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "loc": "p. 40: nominal body, greatest height; pins from p. 4",
+  "pins": {
+   "1": "OUT",
+   "2": "SYNCH",
+   "3": "EN",
+   "4": "COMP",
+   "5": "FB",
+   "6": "FSW",
+   "7": "GND",
+   "8": "VCC",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 40.0,
+   "cond": "HSOP-8 on the demonstration board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "uvlo_rising_V": {
+   "max": 4.4,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.12,
+   "max": 0.35,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 160.0,
+   "max": 180.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "typ": 3.0,
+   "max": 3.5,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 250.0,
+   "max": 275.0,
+   "cond": "FSW open",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_max_kHz": {
+   "typ": 1000.0,
+   "cond": "33 kohm from FSW to GND",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "max": 100.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.593,
+   "typ": 0.6,
+   "max": 0.607,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "max": 2400.0,
+   "cond": "VFB 0.8 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 7.4,
+   "typ": 8.2,
+   "max": 9.1,
+   "cond": "FSW open",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_source_mA": {
+   "typ": 17.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_sink_mA": {
+   "typ": 25.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ea_gain_dB": {
+   "typ": 100.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TJ 25 C, VCC 12 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "OUT, absolute maximum above VCC; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FSW = 28.5e9/(f_SW - 250e3) - 3.23e3 ohm, R_FSW from FSW to GND; 250 kHz with the pin open",
+   "src": "ds",
+   "loc": "p. 10 figure 6",
+   "check": "computed: 1 MHz: 34.8 kohm; the table on p. 6 gives 33 kohm.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 45 kohm, R2 10 kohm: 3.3 V (45 kohm, 10 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The pin table does not list the exposed pad."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The sheet prints no range: 250 kHz with the pin open and 1 MHz at 33 kohm (clock_max_kHz)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

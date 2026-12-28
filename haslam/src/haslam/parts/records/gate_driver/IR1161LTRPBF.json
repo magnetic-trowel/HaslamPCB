@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR1161LTRPBF",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "IR1161LTRPBF: synchronous rectifier controller with gate driver for one MOSFET of a flyback, forward or half-bridge converter: the drain voltage of the MOSFET switches the gate, no logic input; 4.75 to 18 V supply, 200 V drain sense, shortest on time by a resistor, up to 500 kHz, SOT-23-5.",
+ "family": "IR1161L",
+ "control": "drain voltage",
+ "variants": [
+  {
+   "mpn": "IR1161LTRPBF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7efb910f781a90a3931bd04d94b98379.pdf?productCode=C537531",
+   "revision": "2016-07-01",
+   "retrieved": "2026-12-25",
+   "sha256": "676fb529647d31c341b3126ed907ac2f699f80eb71ac3ff1591b22a56a5c69b5",
+   "note": "copy of the maker's sheet kept by LCSC under C537531"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "GND",
+   "3": "MOT",
+   "4": "VD",
+   "5": "GATE"
+  },
+  "src": "ds",
+  "loc": "pins from p. 7, body p. 21"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "1 gate driver output",
+   "src": "ds",
+   "loc": "p. 7 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.75,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.25,
+   "typ": 4.5,
+   "max": 4.75,
+   "cond": "VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.15,
+   "typ": 4.4,
+   "max": 4.65,
+   "cond": "VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 2.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "output rising, VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 50.0,
+   "max": 60.0,
+   "cond": "output falling, VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 20.0,
+   "cond": "VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 13.0,
+   "cond": "VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "computed"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "supply of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 650.0,
+   "max": 1100.0,
+   "cond": "RMOT 50 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 212.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "drain_sense_abs_max_V": {
+   "min": -1.0,
+   "max": 200.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "clock_max_kHz": {
+   "max": 500.0,
+   "cond": "VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "VCC 12 V, 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 5.0,
+   "max": 8.0,
+   "cond": "1 nF, 500 kHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 10.0,
+   "max": 50.0,
+   "cond": "VCC 0.1 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_threshold_mV": {
+   "min": -8.0,
+   "typ": -4.0,
+   "max": 0.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_threshold_mV": {
+   "min": -263.0,
+   "typ": -230.0,
+   "max": -197.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "RMOT 24 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rout_high_ohm",
+   "reason": "The table gives the output voltage at 5 mA only."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The table gives the output voltage only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

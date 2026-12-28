@@ -1,0 +1,189 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3602AKTR-G1",
+ "manufacturer": "Diodes Incorporated (formerly BCD Semiconductor)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3602AKTR-G1: 2.7 to 5 V input, regulated charge pump (step-up doubler) with a fixed 5 V output, 100 mA, 1.2 MHz, no inductor, SOT-23-6.",
+ "family": "AP3602A (5 V output), AP3602B (4.5 V output)",
+ "variants": [
+  {
+   "mpn": "AP3602AKTR-G1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e7b07bcc8935fa208cd4cf7fe9e29ce4.pdf?productCode=C460358",
+   "revision": "Rev. 2. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "222998f6fa7a894c738eb8ff62d0bb70931653b764eed5c5e104a75fd6ba2f0a",
+   "note": "copy of the maker's sheet kept by LCSC under C460358"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.45
+  ],
+  "loc": "p. 16: body at mid tolerance, greatest height; pins from p. 2",
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "SHDN",
+   "4": "C-",
+   "5": "VIN",
+   "6": "C+"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 300.0,
+   "cond": "no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.0,
+   "cond": "recommended operating range VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 13.0,
+   "max": 30.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_V": {
+   "min": 4.8,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "50 mA from 2.7 V, 100 mA from 3.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "VIN 2.7 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_ripple_mV": {
+   "typ": 30.0,
+   "cond": "peak to peak, VIN 3 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "typ": 1200.0,
+   "cond": "free running",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "TA 25 C, CFLY 1 uF, CIN and COUT 10 uF",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "TA 25 C, CFLY 1 uF, CIN and COUT 10 uF",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 0.2,
+   "cond": "turn-on time, VIN 3 V, no load",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_short_circuit_mA": {
+   "typ": 300.0,
+   "cond": "VIN 3 V, output at GND",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "cfly_uF": {
+   "typ": 1.0,
+   "cond": "of the table",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "cout_uF": {
+   "typ": 10.0,
+   "cond": "of the table",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature of the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "Typical only.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V fixed (AP3602B: 4.5 V)",
+   "src": "ds",
+   "loc": "p. 5",
+   "check": "4.8 to 5.2 V."
+  }
+ },
+ "notes": [
+  "A flying capacitor moves the charge: there is no switch node and no inductor."
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "Fixed output with an internal divider (output_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "A charge pump without an inductor; the sheet gives the current into a short circuit (output_short_circuit_mA)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "A charge pump: no on time is controlled."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

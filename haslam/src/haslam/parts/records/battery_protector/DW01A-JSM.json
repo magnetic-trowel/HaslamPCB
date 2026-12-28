@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DW01A-JSM",
+ "manufacturer": "JSMSEMI",
+ "class": "battery_protector",
+ "status": "research record",
+ "summary": "DW01A-JSM: single-cell lithium battery protector for two external N-channel MOSFETs, overcharge 4.28 V, overdischarge 2.4 V, charge overcurrent protection, charges a cell at 0 V, SOT-23-6.",
+ "family": "JSMSEMI DW01A, protector of one lithium cell for external MOSFETs",
+ "variants": [
+  {
+   "mpn": "DW01A-JSM",
+   "note": "this record; the data sheet calls the part DW01A"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/103df86704042dc595537d80642df74b.pdf?productCode=C39846919",
+   "revision": "JSMSEMI DW01A data sheet, 7 pages, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "bcab0a79def73369b2da0369c36d5b05674c57a7aa24522e94624a860e77ab06",
+   "note": "copy of the maker's sheet kept by LCSC under C39846919; its pages are pictures, read by eye"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "DO",
+   "2": "VM",
+   "3": "CO",
+   "4": "NC",
+   "5": "VCC",
+   "6": "VSS"
+  },
+  "src": "ds",
+  "loc": "p. 3 figure 2 and table 2; p. 7 outline, nominal length and width, largest height"
+ },
+ "params": {
+  "supply_V": {
+   "min": 1.0,
+   "max": 5.5,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "vbat_abs_max_V": {
+   "min": -0.3,
+   "max": 6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 table 3"
+  },
+  "sense_below_supply_max_V": {
+   "max": 15,
+   "cond": "VCC less VM; VM at most 0.3 V above VCC",
+   "src": "ds",
+   "loc": "p. 3 table 3"
+  },
+  "ambient_max_C": {
+   "min": -40,
+   "max": 85,
+   "cond": "operating ambient temperature",
+   "src": "ds",
+   "loc": "p. 3 table 3"
+  },
+  "quiescent_uA": {
+   "typ": 1.5,
+   "max": 5.0,
+   "cond": "VCC 3.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "powerdown_uA": {
+   "typ": 0.7,
+   "max": 1.5,
+   "cond": "VCC 1.5 V, after an overdischarge; the part recovers by itself",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "overcharge_V": {
+   "min": 4.23,
+   "typ": 4.28,
+   "max": 4.33,
+   "cond": "VCC 3.5 V to 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "overcharge_release_V": {
+   "min": 4.03,
+   "typ": 4.08,
+   "max": 4.13,
+   "cond": "VCC 4.5 V to 3.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "overdischarge_V": {
+   "min": 2.3,
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "VCC 3.5 V to 2.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "overdischarge_release_V": {
+   "min": 2.9,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "VCC 2.0 V to 3.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "discharge_overcurrent_V": {
+   "min": 0.12,
+   "typ": 0.15,
+   "max": 0.18,
+   "cond": "VM to VSS 0 V to 0.20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "short_circuit_V": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VM to VSS 0 V to 1.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "charge_overcurrent_V": {
+   "min": -0.18,
+   "typ": -0.15,
+   "max": -0.12,
+   "cond": "VSS to VM 0 V to 0.30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "overcharge_delay_ms": {
+   "typ": 80,
+   "max": 160,
+   "cond": "VCC 3.5 V to 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "overdischarge_delay_ms": {
+   "typ": 40,
+   "max": 80,
+   "cond": "VCC 3.5 V to 2.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "discharge_overcurrent_delay_ms": {
+   "typ": 10,
+   "max": 20,
+   "cond": "VM to VSS 0 V to 0.20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "charge_overcurrent_delay_ms": {
+   "typ": 10,
+   "max": 20,
+   "cond": "VSS to VM 0 V to 0.30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "short_circuit_delay_us": {
+   "typ": 300,
+   "max": 600,
+   "cond": "VM to VSS 0 V to 1.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  },
+  "charge_0V_start_V": {
+   "min": 1.2,
+   "cond": "charger voltage that starts to charge a cell at 0 V",
+   "src": "ds",
+   "loc": "p. 4 table 4"
+  }
+ },
+ "notes": [
+  "Other makers sell a DW01A with other thresholds, delays and currents: a board that names only DW01A leaves the maker open."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV71312PDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV71312PDBVR: 150 mA CMOS low-dropout regulator with enable and output discharge, 1.2 V fixed output, 1.4-5.5 V input, stable without capacitors, fold-back current limit, SOT-23-5 (DBV0005A).",
+ "family": "TLV713P",
+ "variants": [
+  {
+   "mpn": "TLV71312PDBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV71318PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV71325PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV71328PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV71333PDBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv713.pdf",
+   "revision": "SBVS195F - SEPTEMBER 2012 - REVISED AUGUST 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "0c4fadac13a91715e790163bbeb314b335a91fca4ff3a890a9a000c44fb474f1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 66.67,
+   "max": 200.0,
+   "cond": "0 to 150 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/30 mV; times 1/.15"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at most 0.4 V, VIN 2.0 to 5.5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.18,
+   "cond": "VIN 0.5 V above the output, TJ -40 to 85 C; folds back as the output falls",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.04,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 249.0,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 172.7,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.0,
+   "typ": 0.1,
+   "max": 100.0,
+   "cond": "recommended operating conditions; stable without an output capacitor",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.182,
+   "typ": 1.2,
+   "max": 1.218,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.2857,
+   "max": 1.429,
+   "cond": "VIN from 2 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1/5 mV; times 1/3.5"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN 3.3 V, VOUT 2.8 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 600.0,
+   "max": 1020.0,
+   "cond": "output 2 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     70.0
+    ],
+    [
+     10000.0,
+     55.0
+    ],
+    [
+     1000000.0,
+     55.0
+    ]
+   ],
+   "cond": "VIN 3.3 V, VOUT 2.8 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0004094,
+     42.54
+    ],
+    [
+     0.0151,
+     54.98
+    ],
+    [
+     0.03007,
+     56.92
+    ],
+    [
+     0.04507,
+     56.98
+    ],
+    [
+     0.06006,
+     60.54
+    ],
+    [
+     0.07504,
+     59.77
+    ],
+    [
+     0.09005,
+     63.44
+    ],
+    [
+     0.105,
+     63.82
+    ],
+    [
+     0.12,
+     65.61
+    ],
+    [
+     0.135,
+     67.81
+    ],
+    [
+     0.15,
+     70.94
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9 Figure 7 ground pin current vs output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; the part is stable with any output capacitor or none (p. 1)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_vs_frequency"
+   ],
+   "says": "The table on p. 7 gives 55 dB typical at 10 kHz and 30 mA (2.8 V part); Figures 9 and 10 on p. 9 (1.8 V part) show about 45 dB there.",
+   "used": "the table"
+  }
+ ]
+}

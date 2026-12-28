@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCPL-3120-500E",
+ "manufacturer": "Broadcom",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "HCPL-3120-500E: isolated single 2.5 A gate driver with a light-emitting diode as input, 12.3 V lockout, 3.75 kV rms, SMD-8.",
+ "family": "Broadcom (Avago) HCPL-3120, HCNW3120, optocoupled gate driver",
+ "variants": [
+  {
+   "mpn": "HCPL-3120-500E",
+   "note": "this record"
+  },
+  {
+   "mpn": "HCNW3120-500E",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5a1f22e6feb2babd35e5ec2e43368c65.pdf?productCode=C49269355",
+   "revision": "AV02-0161EN",
+   "retrieved": "2026-12-25",
+   "sha256": "6c4e7e1bfb50782233593e7bc5c6c5cf0e8384cdfd307530a7fa2730174f5cc8",
+   "note": "copy of the maker's sheet kept by LCSC under C49269355"
+  }
+ ],
+ "package": {
+  "name": "SMD-8",
+  "body_mm": [
+   9.65,
+   6.35,
+   4.46
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.45,
+    -3.81,
+    2.0,
+    1.016
+   ],
+   [
+    "2",
+    -4.45,
+    -1.27,
+    2.0,
+    1.27
+   ],
+   [
+    "3",
+    -4.45,
+    1.27,
+    2.0,
+    1.27
+   ],
+   [
+    "4",
+    -4.45,
+    3.81,
+    2.0,
+    1.016
+   ],
+   [
+    "5",
+    4.45,
+    3.81,
+    2.0,
+    1.016
+   ],
+   [
+    "6",
+    4.45,
+    1.27,
+    2.0,
+    1.27
+   ],
+   [
+    "7",
+    4.45,
+    -1.27,
+    2.0,
+    1.27
+   ],
+   [
+    "8",
+    4.45,
+    -3.81,
+    2.0,
+    1.016
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "ANODE",
+   "3": "CATHODE",
+   "4": "NC",
+   "5": "VEE",
+   "6": "VO",
+   "7": "VO",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 5 gull-wing outline (height: body 3.56 +0.13 mm over the seating plane by 0.635 +0.13 mm) and land pattern: 10.9 mm over all, pads 2.0 mm long, 1.016 mm wide at the corners and 1.27 mm inside, at the lead pitch of 2.54 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 functional diagram",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 15.0,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.3,
+   "max": 13.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.5,
+   "typ": 10.7,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.5,
+   "typ": 1.5,
+   "cond": "peak, 4 V of drop at the high and 2.5 V at the low level; 2 A or more at 15 V of drop",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.5,
+   "typ": 2.0,
+   "cond": "peak, 4 V of drop at the high and 2.5 V at the low level; 2 A or more at 15 V of drop",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 2.67,
+   "max": 8.0,
+   "cond": "4 V of drop over the peak current there; at 100 mA the high level is 3 V typ under the supply",
+   "src": "ds",
+   "loc": "p. 14 electrical specifications",
+   "method": "computed"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 100.0,
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 100.0,
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 100.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 100.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the switching times, behind 10 ohm",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 30.0,
+   "cond": "output supply of the switching times",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 5000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "limit of the thermal model for the diode and the output IC; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 194.0,
+   "cond": "output IC to ambient, its own power alone, with 83 K/W from case to ambient measured in still air on a board of 2.5 x 2.5 inch with small traces; the diode adds 140 K/W",
+   "src": "ds",
+   "loc": "p. 25 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 35.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 13 ratings"
+  },
+  "input_current_mA": {
+   "min": 7.0,
+   "max": 16.0,
+   "cond": "forward current of the input for the on state",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 2.3,
+   "max": 5.0,
+   "cond": "forward current that turns the output on",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.2,
+   "typ": 1.5,
+   "max": 1.8,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 25.0,
+   "typ": 35.0,
+   "cond": "common-mode transient immunity, 25 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.1,
+   "cond": "clearance of the package, the lesser of clearance and creepage",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The gate resistor of the switching times is in series with the output, so the delays hold for the gate, not for the pin alone.",
+  "This record describes the gull-wing surface-mount leads; the same number with -000E has through-hole leads."
+ ],
+ "gaps": [
+  {
+   "key": "input_supply_V",
+   "reason": "The input is a diode: it needs no supply."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

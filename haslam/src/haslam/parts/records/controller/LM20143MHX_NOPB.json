@@ -1,0 +1,388 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM20143MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM20143MHX: 2.95-5.5 V input, 3 A synchronous step-down converter with integrated switches, 500 kHz to 1.5 MHz by a resistor, peak current mode with external compensation, 0.8 V reference, soft start or tracking, power good, adjustable input lockout, HTSSOP-16 with pad (PWP0016A).",
+ "family": "LM20143",
+ "variants": [
+  {
+   "mpn": "LM20143MHX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm20143.pdf",
+   "revision": "SNVS528H - OCTOBER 2007 - REVISED JANUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "06701a42cb706b14f5a9d2a87d2382123d80d50bb08345833790785a02a2ceda"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.95,
+   "max": 5.5,
+   "cond": "AVIN, PVIN, operating ratings",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "AVIN, PVIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "VIN 2.95 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.3,
+   "typ": 4.8,
+   "max": 5.3,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 36.0,
+   "max": 55.0,
+   "cond": "3.5 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 32.0,
+   "max": 52.0,
+   "cond": "3.5 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 3500.0,
+   "max": 6000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 90.0,
+   "max": 180.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.45,
+   "typ": 2.7,
+   "max": 2.95,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 4.5,
+   "max": 7.0,
+   "cond": "SS/TRK at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1350.0,
+   "typ": 1500.0,
+   "max": 1650.0,
+   "cond": "RT 49.9 kohm; 450/510/570 with 249 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 85.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.08,
+   "typ": 1.18,
+   "max": 1.28,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 450.0,
+   "typ": 510.0,
+   "max": 600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 20.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 12.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 500,
+   "max": 1500,
+   "cond": "by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 1 features, p. 21",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 154750/f - 55 (kohm, kHz), from RT to ground",
+   "src": "ds",
+   "loc": "p. 21 eq. 10",
+   "set_by": "resistor",
+   "check": "1500 kHz: 48.2 kohm (computed); the table has 49.9 kohm"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 20",
+   "check": "V_OUT 1.2 V with R_FB2 10 kohm: R_FB1 = 5 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/5 uA, C_SS from the soft-start pin to ground; the table of characteristics has 4.5 uA typ",
+   "src": "ds",
+   "loc": "p. 21 eq. 11",
+   "check": "10 nF: 1.6 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "0.8 V up to near the input voltage by the duty cycle limit; no range in the tables"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "SS/TRK",
+   "2": "FB",
+   "3": "PGOOD",
+   "4": "COMP",
+   "5": "NC",
+   "6": "PVIN",
+   "7": "PVIN",
+   "8": "SW",
+   "9": "SW",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "EN",
+   "13": "VCC",
+   "14": "AVIN",
+   "15": "AGND",
+   "16": "RT",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 PWP0016A land pattern"
+ }
+}

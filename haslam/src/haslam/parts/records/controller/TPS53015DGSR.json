@@ -1,0 +1,314 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS53015DGSR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS53015DGSR: 4.5-28 V input synchronous step-down controller for external N-channel transistors, D-CAP2 adaptive on-time, 500 kHz, 0.773 V reference, output to 7 V, low-side on-resistance current limit by a resistor, 1.4 ms soft start, pulse skipping at light load, power good, VSSOP-10 (DGS0010A).",
+ "family": "TPS53015",
+ "variants": [
+  {
+   "mpn": "TPS53015DGSR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps53015.pdf",
+   "revision": "SLVSBF0D - JULY 2012 - REVISED JULY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5a802bc1a9ba38dd1c45623d315202688a52c77b9e6a6425e4a0d68aef935e1f"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VIN, EN, SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.77,
+   "max": 7.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 109.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 31.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 54.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 54.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 660.0,
+   "cond": "VFB 0.8 V, SW at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 6.0,
+   "cond": "EN at 0 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.7653,
+   "typ": 0.773,
+   "max": 0.7807,
+   "cond": "output 1.05 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "on_time_ns": {
+   "typ": 250.0,
+   "cond": "output 1.05 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 230.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 121.0,
+   "typ": 174.0,
+   "max": 220.0,
+   "cond": "27 kohm from DRVL to ground, 25 C; 336 typ with 75 kohm, 50 typ with 6.8 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 3.2,
+   "max": 4.7,
+   "cond": "DRVH, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.4,
+   "max": 2.4,
+   "cond": "DRVH, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 6.9,
+   "max": 8.2,
+   "cond": "DRVL, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 0.8,
+   "max": 1.7,
+   "cond": "DRVL, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.0,
+   "cond": "VREG5",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "25 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 500 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 1 front page",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.773 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 17 eq. 11",
+   "check": "V_OUT 1.05 V with R2 10 kohm: R1 = 3.583 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCL = V_TRIP/R_DS(on) + half the ripple current; V_TRIP by the resistor from DRVL to PGND: 6.8 kohm 0.050 V, 11 0.087, 18 0.125, 27 0.174, 39 0.224, 56 0.274, 75 0.336 V",
+   "src": "ds",
+   "loc": "p. 11 table 6-1 and eq. 1",
+   "method": "table",
+   "check": "27 kohm, 10 mohm: 17.4 A valley (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet gives the on-time at one point only, see on_time_ns"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-10 (DGS0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VFB",
+   "2": "PG",
+   "3": "VREG5",
+   "4": "EN",
+   "5": "VIN",
+   "6": "PGND",
+   "7": "DRVL",
+   "8": "SW",
+   "9": "DRVH",
+   "10": "VBST"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DGS0010A land pattern"
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP12700BDNR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP12700BDNR2G: current-mode PWM controller for isolated converters with an external MOSFET, 9 to 100 V start-up regulator, 100 kHz to 1 MHz by a resistor, current sense threshold 495 mV, auto-recovery protections, MSOP-10.",
+ "family": "NCP12700",
+ "variants": [
+  {
+   "mpn": "NCP12700BDNR2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP12700CDNR2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp12700-d.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "0ae750f051d09f11274f49e9f7d1cd56e67c88783de24a255370633568f7e888"
+  }
+ ],
+ "package": {
+  "name": "MSOP-10",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.25,
+    -1.0,
+    0.85,
+    0.29
+   ],
+   [
+    2,
+    -2.25,
+    -0.5,
+    0.85,
+    0.29
+   ],
+   [
+    3,
+    -2.25,
+    -0.0,
+    0.85,
+    0.29
+   ],
+   [
+    4,
+    -2.25,
+    0.5,
+    0.85,
+    0.29
+   ],
+   [
+    5,
+    -2.25,
+    1.0,
+    0.85,
+    0.29
+   ],
+   [
+    6,
+    2.25,
+    1.0,
+    0.85,
+    0.29
+   ],
+   [
+    7,
+    2.25,
+    0.5,
+    0.85,
+    0.29
+   ],
+   [
+    8,
+    2.25,
+    -0.0,
+    0.85,
+    0.29
+   ],
+   [
+    9,
+    2.25,
+    -0.5,
+    0.85,
+    0.29
+   ],
+   [
+    10,
+    2.25,
+    -1.0,
+    0.85,
+    0.29
+   ]
+  ],
+  "pins": {
+   "1": "UVLO",
+   "2": "FLT",
+   "3": "SS",
+   "4": "RT",
+   "5": "COMP",
+   "6": "CS",
+   "7": "GND",
+   "8": "DRV",
+   "9": "VCC",
+   "10": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 20 soldering footprint, case 846AE"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 185.0,
+   "typ": 200.0,
+   "max": 215.0,
+   "cond": "49.9 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 4000.0,
+   "cond": "DRV open, COMP 2 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 165.0,
+   "cond": "MSOP10",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 120.0,
+   "cond": "VIN, MSOP10",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vcc_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vcc_V": {
+   "min": 7.6,
+   "typ": 8.0,
+   "max": 8.4,
+   "cond": "regulated, 5 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.2,
+   "typ": 6.5,
+   "max": 6.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 50.0,
+   "cond": "UVLO at 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "max": 750.0,
+   "cond": "UVLO at 0.7 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "max": 75.0,
+   "cond": "VIN 12 V, VCC 12 V, 49.9 kohm, 1 nF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 75.0,
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "VIN 12 V, VCC 12 V, 49.9 kohm, 1 nF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 24.0,
+   "typ": 30.0,
+   "max": 36.0,
+   "cond": "overload",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 76.0,
+   "typ": 80.0,
+   "max": 84.0,
+   "cond": "VIN 12 V, VCC 12 V, 49.9 kohm, 1 nF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 12.0,
+   "typ": 15.0,
+   "max": 18.0,
+   "cond": "VIN 12 V, VCC 12 V, 49.9 kohm, 1 nF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_100k_kHz": {
+   "min": 95.0,
+   "typ": 100.0,
+   "max": 105.0,
+   "cond": "100 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_20k_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "20 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_9k09_kHz": {
+   "typ": 1000.0,
+   "cond": "9.09 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 0.765,
+   "typ": 0.8,
+   "max": 0.83,
+   "cond": "UVLO rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 465.0,
+   "typ": 495.0,
+   "max": 525.0,
+   "cond": "VIN 12 V, VCC 12 V, 49.9 kohm, 1 nF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "typ": 625.0,
+   "cond": "VIN 12 V, VCC 12 V, 49.9 kohm, 1 nF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1/(R_T*100 pF), R_T from RT to ground",
+   "src": "ds",
+   "loc": "p. 13 eq. 5",
+   "method": "text",
+   "check": "computed: 49.9 kohm: 200 kHz, the table row",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.495 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.99 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The text names 100 kHz to 1 MHz (p. 13); the table has four points from 100 kHz to 1 MHz."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.495 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

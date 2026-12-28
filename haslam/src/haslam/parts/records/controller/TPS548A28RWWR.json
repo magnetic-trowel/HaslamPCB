@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS548A28RWWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS548A28RWWR: 4-16 V input (from 2.7 V with an external 3.3 V supply), 15 A synchronous step-down converter with integrated 10.2/3.1 mohm switches, D-CAP3 adaptive on-time, 600, 800 or 1000 kHz and the light load mode by a resistor, 0.6 V reference with differential sensing, current limit by a resistor, soft start or external reference, power good, VQFN-HR-21 (RWW0021A).",
+ "family": "TPS548A28",
+ "variants": [
+  {
+   "mpn": "TPS548A28RWWR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps548a28.pdf",
+   "revision": "SNVSBB1D - MARCH 2020 - REVISED JULY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "53be7f1254d17a13516bbaea7fd50f56cfaee5a7afd4b8c689f7359d9bae3ea1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 16.0,
+   "cond": "without external bias",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 15.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.5,
+   "cond": "JEDEC board, by the heading of the table; 26.6 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 18.2,
+   "cond": "JEDEC board, by the heading of the table; 26.6 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.2,
+   "cond": "JEDEC board, by the heading of the table; 26.6 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "JEDEC board, by the heading of the table; 26.6 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 11.2,
+   "cond": "JEDEC board, by the heading of the table; 26.6 junction to ambient on the evaluation module",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 680.0,
+   "max": 850.0,
+   "cond": "into VIN, not switching, no external bias on VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 9.5,
+   "max": 20.0,
+   "cond": "EN at 0 V, no external bias on VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.87,
+   "max": 2.94,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.597,
+   "typ": 0.6,
+   "max": 0.603,
+   "cond": "TJ 0 to 85 C; typical value at 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 540.0,
+   "typ": 620.0,
+   "max": 700.0,
+   "cond": "MODE at AGND",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "max": 85.0,
+   "cond": "first pulse",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "max": 220.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 10.2,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 3.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_clamp_A": {
+   "min": 15.1,
+   "typ": 18.4,
+   "max": 21.4,
+   "cond": "largest limit, small TRIP resistor",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "valley (low side)"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 600,
+   "max": 1000,
+   "cond": "the lowest and the highest of the three settings, nominal",
+   "src": "ds",
+   "loc": "p. 17 table of the MODE pin",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "MODE to VCC 600 kHz, 243 kohm to AGND 800, 121 kohm to AGND 1000, all with pulse skipping; 60.4 kohm to AGND 1000, 30.1 kohm to AGND 800, short to AGND 600 kHz, forced continuous conduction",
+   "src": "ds",
+   "loc": "p. 17 table of the MODE pin",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "60.4 kohm: 1000 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "V_OUT 1.2 V with R2 10 kohm: R1 = 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_TRIP = 60000/(I_OCP - half the ripple current) (ohm, A), I_OCP the load current at the limit; 4.0 to 14.7 kohm",
+   "src": "ds",
+   "loc": "p. 19 eq. 4",
+   "check": "valley 12 A: 5 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/36 uA, C_SS from the soft-start pin to ground; 1.5 ms typ at least, by the internal ramp",
+   "src": "ds",
+   "loc": "p. 16 eq. 2",
+   "check": "10 nF: 0.167 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor at TRIP, see equations.current_limit_setting; the table gives only the clamp"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the lands of this package are long bars of several sizes; they were not transcribed, see the drawing in the sheet, p. 47"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-21 (RWW0021A)",
+  "body_mm": [
+   4,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "AGND",
+   "3": "TRIP",
+   "4": "MODE",
+   "5": "SS/REFIN",
+   "6": "VSNS-",
+   "7": "FB",
+   "8": "EN",
+   "9": "PGOOD",
+   "10": "VIN",
+   "11": "PGND",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "PGND",
+   "16": "PGND",
+   "17": "PGND",
+   "18": "PGND",
+   "19": "VCC",
+   "20": "SW",
+   "21": "VIN"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

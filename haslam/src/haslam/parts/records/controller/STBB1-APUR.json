@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STBB1-APUR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "STBB1-APUR: 2 to 5.5 V input, synchronous buck-boost 1.2 to 5.5 V, 130 mohm switches, 2.3 A switch current limit, 1.5 MHz, synchronizable, internal compensation, pulse-skipping mode, DFN-10 3 x 3 mm.",
+ "family": "STBB1-AXX",
+ "variants": [
+  {
+   "mpn": "STBB1-APUR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/334baee1fda3e6d75908df85c89b3a83.pdf?productCode=C967636",
+   "revision": "DS8642 - Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "9e286b1afe39df29386a8c6ce344695b0e63389e0737456d2ff548e77e7643b6",
+   "note": "copy of the maker's sheet kept by LCSC under C967636"
+  }
+ ],
+ "package": {
+  "name": "DFN-10 3 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.325,
+    -1.0,
+    0.5,
+    0.3
+   ],
+   [
+    2,
+    -1.325,
+    -0.5,
+    0.5,
+    0.3
+   ],
+   [
+    3,
+    -1.325,
+    -0.0,
+    0.5,
+    0.3
+   ],
+   [
+    4,
+    -1.325,
+    0.5,
+    0.5,
+    0.3
+   ],
+   [
+    5,
+    -1.325,
+    1.0,
+    0.5,
+    0.3
+   ],
+   [
+    6,
+    1.325,
+    1.0,
+    0.5,
+    0.3
+   ],
+   [
+    7,
+    1.325,
+    0.5,
+    0.5,
+    0.3
+   ],
+   [
+    8,
+    1.325,
+    -0.0,
+    0.5,
+    0.3
+   ],
+   [
+    9,
+    1.325,
+    -0.5,
+    0.5,
+    0.3
+   ],
+   [
+    10,
+    1.325,
+    -1.0,
+    0.5,
+    0.3
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.75,
+    3.1
+   ]
+  ],
+  "loc": "p. 17: nominal body, greatest height; p. 18 \"recommended footprint\": pads 0.5 x 0.3, 3.15 over all, 0.5 pitch, pad 3.1 x 1.75. Pins from p. 4",
+  "pins": {
+   "1": "VOUT",
+   "2": "SW2",
+   "3": "PGND",
+   "4": "SW1",
+   "5": "VIN",
+   "6": "EN",
+   "7": "MODE/SYNC",
+   "8": "VINA",
+   "9": "GND",
+   "10": "FB",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW1 and SW2",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.96,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.9,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "VIN, VINA and VEN 3.6 V, TJ -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 1.5,
+   "typ": 1.6,
+   "cond": "VIN, VINA and VEN 3.6 V, TJ -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.49,
+   "typ": 0.5,
+   "max": 0.51,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 160.0,
+   "max": 250.0,
+   "cond": "VFB 0.7 V, MODE 0, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 600.0,
+   "max": 750.0,
+   "cond": "VFB 0.7 V, MODE at VIN",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 1300.0,
+   "typ": 1500.0,
+   "max": 1750.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sync_range_kHz": {
+   "min": 1300.0,
+   "max": 2000.0,
+   "cond": "VIN, VINA and VEN 3.6 V, TJ -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN, VINA and VEN 3.6 V, TJ -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN, VINA and VEN 3.6 V, TJ -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 2.3,
+   "max": 2.6,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "switch_low_side_mohm": {
+   "typ": 130.0,
+   "max": 350.0,
+   "cond": "N-channel switches, printed in ohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 130.0,
+   "max": 350.0,
+   "cond": "P-channel switches, printed in ohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN, VINA and VEN 3.6 V, TJ -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "1.3 to 1.75 MHz; an external clock at MODE/SYNC replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "computed: R1 560 kohm, R2 100 kohm: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

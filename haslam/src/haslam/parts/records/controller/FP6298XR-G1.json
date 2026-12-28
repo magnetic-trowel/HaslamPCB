@@ -1,0 +1,209 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FP6298XR-G1",
+ "manufacturer": "Feeling Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FP6298XR-G1: 2.6 to 5.5 V input, boost up to 12 V, 80 mohm switch with 4.5 A current limit adjustable by a resistor, external Schottky, 500 kHz, current-mode control with internal compensation, SOP-8 with exposed pad.",
+ "family": "FP6298",
+ "variants": [
+  {
+   "mpn": "FP6298XR-G1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ed9d1f0ad7f48b59418a09226c39a20.pdf?productCode=C88319",
+   "revision": "Rev. 0.64",
+   "retrieved": "2026-12-25",
+   "sha256": "fb59e8d123fd124027494ba7747fa8dd232ca1ea25e250b11c107b0b0e7086a8",
+   "note": "copy of the maker's sheet kept by LCSC under C88319"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad",
+  "body_mm": [
+   4.89,
+   3.9,
+   1.752
+  ],
+  "loc": "p. 10: body at mid tolerance, greatest height; pins from p. 2",
+  "pins": {
+   "1": "PGND",
+   "2": "OC",
+   "3": "VCC",
+   "4": "EN",
+   "5": "GND",
+   "6": "FB",
+   "7": "NC",
+   "8": "LX",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": 0.0,
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 83.0,
+   "cond": "low-conductivity board (JEDEC 51-3)",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.6,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "uvlo_V": {
+   "typ": 2.2,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 200.0,
+   "cond": "VFB 0.66 V, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 6500.0,
+   "cond": "VFB 0.55 V, switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 0.96,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_mohm": {
+   "typ": 80.0,
+   "cond": "2 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 4.5,
+   "cond": "TA 25 C, VCC 3.3 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_limit_range_A": {
+   "min": 0.5,
+   "max": 4.5,
+   "cond": "by 500 to 26 kohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "400 to 600 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: R1 73 kohm, R2 10 kohm: 4.98 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

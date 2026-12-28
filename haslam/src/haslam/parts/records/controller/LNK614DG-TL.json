@@ -1,0 +1,350 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LNK614DG-TL",
+ "manufacturer": "Power Integrations",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LNK614DG-TL: offline primary-side regulated flyback switcher with a 700 V, 24 ohm MOSFET and a 250 mA peak limit, cable drop compensation, constant voltage and constant current from the feedback winding, about 66 kHz, supplied from the drain, SO-8, 7 pins.",
+ "family": "LinkSwitch-II",
+ "variants": [
+  {
+   "mpn": "LNK603DG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK613DG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK604DG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK604PG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK614DG-TL",
+   "note": "this record"
+  },
+  {
+   "mpn": "LNK614PG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK605DG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK615DG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK606DG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK606PG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK616DG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "LNK616PG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.power.com/sites/default/files/documents/linkswitch-ii_family_datasheet.pdf",
+   "revision": "LNK603-606/613-616",
+   "retrieved": "2026-12-25",
+   "sha256": "a839fc69afb4b98ff9d33e989e819d1fe70961c4a0f3f48db9e927b8c3f13e2c"
+  }
+ ],
+ "package": {
+  "name": "SO-8, 7 pins",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.45,
+    -1.905,
+    2.0,
+    0.6
+   ],
+   [
+    2,
+    -2.45,
+    -0.635,
+    2.0,
+    0.6
+   ],
+   [
+    4,
+    -2.45,
+    1.905,
+    2.0,
+    0.6
+   ],
+   [
+    5,
+    2.45,
+    1.905,
+    2.0,
+    0.6
+   ],
+   [
+    6,
+    2.45,
+    0.635,
+    2.0,
+    0.6
+   ],
+   [
+    7,
+    2.45,
+    -0.635,
+    2.0,
+    0.6
+   ],
+   [
+    8,
+    2.45,
+    -1.905,
+    2.0,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "BP/M",
+   "4": "D",
+   "5": "S",
+   "6": "S",
+   "7": "S",
+   "8": "S"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 16"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 58.0,
+   "typ": 65.0,
+   "max": 72.0,
+   "cond": "TJ 25 C, on time times feedback current 2 mA*us",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.975,
+   "typ": 2.0,
+   "max": 2.025,
+   "cond": "FB pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.233,
+   "typ": 0.25,
+   "max": 0.267,
+   "cond": "di/dt 60 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 700.0,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 280.0,
+   "max": 330.0,
+   "cond": "drain supply, FB above the threshold",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "soldered to 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "duty_max_pct": {
+   "typ": 55.0,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fb_auto_restart_V": {
+   "min": 0.65,
+   "typ": 0.72,
+   "max": 0.79,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "bypass_V": {
+   "min": 5.65,
+   "typ": 6.0,
+   "max": 6.25,
+   "cond": "BP/M pin",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "bypass_hysteresis_V": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "bypass_shunt_V": {
+   "min": 6.2,
+   "typ": 6.5,
+   "max": 6.8,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "fb_sampling_us": {
+   "min": 2.35,
+   "typ": 2.55,
+   "max": 2.75,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 170.0,
+   "typ": 215.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 142.0,
+   "max": 150.0,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 60.0,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "min": 50.0,
+   "cond": "SOURCE 0 V, TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "auto_restart_on_ms": {
+   "typ": 450.0,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 100.0,
+   "cond": "soldered to 0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 30.0,
+   "cond": "SOURCE pin close to the plastic",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.4,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "supply_mA": {
+   "typ": 0.44,
+   "max": 0.52,
+   "cond": "drain supply, switching",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 24000.0,
+   "max": 28000.0,
+   "cond": "50 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Set with the output current by the feedback network, 60 to 85 kHz; lower in constant-current mode",
+   "src": "ds",
+   "loc": "p. 8 output frequency, p. 10 note G",
+   "method": "text",
+   "check": "65 or 66 kHz at 2 mA*us, TJ 25 C.",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain; the table gives only the lowest drain voltage (drain_supply_min_V) and the breakdown voltage."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The part takes its supply from the drain; see sw_abs_max_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 150 C stands under the absolute maximum ratings. See tj_abs_max_C."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The sheet gives the threshold of the feedback pin and no formula for the output."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No row; p. 10 note G says programmable between 60 and 85 kHz."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

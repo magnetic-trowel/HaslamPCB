@@ -1,0 +1,203 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S-812C50AUA-C3ET2U",
+ "manufacturer": "ABLIC",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "S-812C50AUA-C3ET2U: 75 mA CMOS regulator, 5 V fixed output, up to 16 V input, 1 uA quiescent current, stable without an output capacitor, SOT-89-3 (UP003-A).",
+ "family": "S-812C",
+ "variants": [
+  {
+   "mpn": "S-812C33AUA-C2NT2U",
+   "note": "own record"
+  },
+  {
+   "mpn": "S-812C50AUA-C3ET2U",
+   "note": "this record"
+  },
+  {
+   "mpn": "S-812C33BMC-C4NT2U",
+   "note": "own record"
+  },
+  {
+   "mpn": "S-812C50BMC-C5ET2U",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ablic.com/en/doc/datasheet/voltage_regulator/S812C_E.pdf",
+   "revision": "Rev.7.0_01",
+   "retrieved": "2026-12-25",
+   "sha256": "e0b4e910c732905315144a2317f796bd3bc57e8e6c57fe548bcf6d84ab70a188"
+  }
+ ],
+ "params": {
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "vin_V": {
+   "max": 16.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "VIN to VSS",
+   "src": "ds",
+   "loc": "p. 13 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "10 mA, VIN = VOUT + 2 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.075,
+   "cond": "output 5 % low, VIN from VOUT + 2 V to 16 V",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 1.2,
+   "max": 2.1,
+   "cond": "no load, VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "1 mA, VIN from VOUT + 1 V to 16 V",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 340.0,
+   "max": 1600.0,
+   "cond": "0.001 to 50 mA",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /17/80 mV; times 1/0.05"
+  },
+  "cout_esr_mohm": {
+   "max": 10000.0,
+   "cond": "with a tantalum or aluminum electrolytic capacitor",
+   "src": "ds",
+   "loc": "p. 22 output capacitor"
+  },
+  "dropout_mV": {
+   "typ": 120.0,
+   "max": 250.0,
+   "cond": "output 2 % low, TA 25 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.01,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.007,
+     91.0
+    ],
+    [
+     0.02,
+     262.0
+    ],
+    [
+     0.03,
+     398.0
+    ],
+    [
+     0.05,
+     655.0
+    ]
+   ],
+   "cond": "VOUT 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 27 4",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 10 mV"
+  }
+ },
+ "package": {
+  "name": "SOT-89-3 (UP003-A)",
+  "pins": {
+   "1": "VSS",
+   "2": "VIN",
+   "3": "VOUT",
+   "TAB": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 43",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.5
+  ],
+  "note": "the tab is one piece with the middle lead; the pin table does not name it"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "this version has no short-circuit protection (p. 8)"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "none is needed: the part is stable without an output capacitor (p. 22)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "not given; the ambient range is -40 to 85 C (p. 13)"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not given; the sheet has a power dissipation at 25 C instead (p. 13)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current at no load only"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern for this package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

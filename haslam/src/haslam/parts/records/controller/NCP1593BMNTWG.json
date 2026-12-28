@@ -1,0 +1,313 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1593BMNTWG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1593BMNTWG: 4 to 5.5 V input, 3 A synchronous buck, 90/60 mohm switches, 1 MHz, current-mode control with internal compensation, 100 % duty, power good, DFN-10 3 x 3 mm.",
+ "family": "NCP1593 (A: soft-start pin)",
+ "variants": [
+  {
+   "mpn": "NCP1593BMNTWG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f3be2b6ca65bb055a6c96000c80956b2.pdf?productCode=C892154",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "e51c579bf424fdbd475fc949e7544f172e1965e79b21ba2be6835f0a93a64965",
+   "note": "copy of the maker's sheet kept by LCSC under C892154"
+  }
+ ],
+ "package": {
+  "name": "DFN-10 3 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.375,
+    -1.0,
+    0.55,
+    0.3
+   ],
+   [
+    2,
+    -1.375,
+    -0.5,
+    0.55,
+    0.3
+   ],
+   [
+    3,
+    -1.375,
+    -0.0,
+    0.55,
+    0.3
+   ],
+   [
+    4,
+    -1.375,
+    0.5,
+    0.55,
+    0.3
+   ],
+   [
+    5,
+    -1.375,
+    1.0,
+    0.55,
+    0.3
+   ],
+   [
+    6,
+    1.375,
+    1.0,
+    0.55,
+    0.3
+   ],
+   [
+    7,
+    1.375,
+    0.5,
+    0.55,
+    0.3
+   ],
+   [
+    8,
+    1.375,
+    -0.0,
+    0.55,
+    0.3
+   ],
+   [
+    9,
+    1.375,
+    -0.5,
+    0.55,
+    0.3
+   ],
+   [
+    10,
+    1.375,
+    -1.0,
+    0.55,
+    0.3
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.9,
+    2.64
+   ]
+  ],
+  "loc": "p. 13: nominal body, greatest height; \"Soldering footprint\": pads 0.55 x 0.30, 3.30 over all, 0.50 pitch, pad 2.64 x 1.90. Pins from p. 1",
+  "pins": {
+   "1": "LX",
+   "2": "LX",
+   "3": "LX",
+   "4": "PG",
+   "5": "EN",
+   "6": "FB",
+   "7": "NC",
+   "8": "VCCA",
+   "9": "VCCP",
+   "10": "VCCP",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 68.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.0,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "uvlo_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.9,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.32,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "VCC pin",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 1.8,
+   "max": 3.0,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 95.0,
+   "cond": "regulating, 100 % in dropout",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 35.0,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 5.1,
+   "cond": "TJ 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 870.0,
+   "typ": 1000.0,
+   "max": 1130.0,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "max": 190.0,
+   "cond": "0.1 A, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "0.1 A, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 0.58,
+   "max": 0.65,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 185.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TJ -40 to 125 C, VCC 4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.7,
+   "cond": "LX, absolute maximum above VIN; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "0.87 to 1.13 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 31.6 kohm, R2 10 kohm: 2.496 V (31.6 kohm, 10 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

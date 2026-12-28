@@ -1,0 +1,246 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZ21700SILR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZ21700SILR: 3-17 V input, 0.65 A synchronous step-down power module with the 2.2 uH inductor and 82/40 mohm switches inside, output 0.9 to 6 V, power save mode, soft start pin, power good, MicroSiP-8 (SIL0008E).",
+ "family": "LMZ21700",
+ "variants": [
+  {
+   "mpn": "LMZ21700SILR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmz21700.pdf",
+   "revision": "SNVS872D - AUGUST 2012 - REVISED AUGUST 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "d6921cd2121a807a0ff4da9da38adce1716f8ead0a15cbe4cc1fcdb50b2b7835"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.7869,
+   "typ": 0.803,
+   "max": 0.8191,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 82.0,
+   "cond": "VIN 6 V and up; 120 typ at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "cond": "VIN 6 V and up; 50 typ at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "typ": 2.2,
+   "cond": "inside the module",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_dcr_mohm": {
+   "typ": 92.0,
+   "cond": "inside the module",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 28.0,
+   "cond": "no load, not switching; 25 max to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 5.0,
+   "cond": "EN low; 4 max to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 20.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.65,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.5,
+   "max": 1.9,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "typ": 0.9,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 2.2,
+   "typ": 2.5,
+   "max": 2.8,
+   "cond": "out of SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock pin: the on time follows the input voltage, and the frequency depends on the output voltage and the load",
+   "src": "ds",
+   "loc": "p. 9 and the frequency curves of section 8.2.3",
+   "check": "low outputs run at a lower frequency; the sheet gives curves for each output",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.803 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 4 with the reference of p. 6; the equation prints 0.8 V",
+   "check": "V_OUT 1.8 V with R2 82 kohm: R1 = 101.8 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.25 V/2.5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "check": "10 nF: 5 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "given only as curves over the load for each output voltage"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no drawing of the package, only its body size on the front page"
+  }
+ ],
+ "package": {
+  "name": "MicroSiP-8 (SIL0008E)",
+  "body_mm": [
+   3.5,
+   3.5,
+   1.75
+  ],
+  "pins": {
+   "1": "SS",
+   "2": "FB",
+   "3": "PG",
+   "4": "VOUT",
+   "5": "GND",
+   "6": "VOS",
+   "7": "EN",
+   "8": "VIN",
+   "9": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

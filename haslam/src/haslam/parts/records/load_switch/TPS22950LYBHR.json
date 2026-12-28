@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22950LYBHR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22950LYBHR: 1.8 to 5.5 V, 34 mOhm load switch with adjustable current limit, output discharge and fault output; 2.7 A, stays off after an overload of 0.12 ms, DSBGA-6 (YBH0006-C02).",
+ "family": "Texas Instruments TPS22950, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22950CDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22950YBHR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22950LYBHR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+   "revision": "SLVSFJ2B - DECEMBER 2020 - REVISED FEBRUARY 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "e0f4f5766ba30309af96287e20345b34b38986da59bb0e644bf5401e009c0c66"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-6 (YBH0006-C02)",
+  "body_mm": [
+   1.106,
+   0.706,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.19999999999999996,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "A2",
+    0.20000000000000007,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "B1",
+    -0.19999999999999996,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "B2",
+    0.20000000000000007,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "C1",
+    -0.19999999999999996,
+    0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "C2",
+    0.20000000000000007,
+    0.4,
+    0.2,
+    0.2
+   ]
+  ],
+  "pins": {
+   "A1": "ON",
+   "A2": "FLT",
+   "B1": "VIN",
+   "B2": "VOUT",
+   "C1": "GND",
+   "C2": "ILIM"
+  },
+  "src": "ds",
+  "loc": "p. 22 YBH0006-C02 land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VON, VFLT",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.7,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 34.0,
+   "max": 41.0,
+   "cond": "VIN 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 44.0,
+   "max": 60.0,
+   "cond": "on, output open, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 0.4,
+   "cond": "off, output at ground, 25 C; 46 max to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.54,
+   "typ": 2.0,
+   "max": 2.46,
+   "cond": "RILIM 610 ohm, 0.5 V over the switch",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 600.0,
+   "cond": "VIN 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "VIN 5 V, off",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 135.8,
+   "cond": "YBH, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 4.1,
+   "cond": "TJ 85 C, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.35,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 54.0,
+   "cond": "VIN 5 V, 200 mA, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 5.0,
+   "cond": "hard short",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 800.0,
+   "cond": "VIN 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 20.0,
+   "cond": "VIN 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "typ": 150.0,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.4,
+   "cond": "YBH",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 39.5,
+   "cond": "YBH",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.8,
+     67.0
+    ],
+    [
+     3.3,
+     41.0
+    ],
+    [
+     5.0,
+     34.0
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 6 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS22950CDDCR"
+  },
+  "current_limit_vs_resistor": {
+   "x": "rilim_kohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     1.15,
+     1.0
+    ],
+    [
+     2.21,
+     0.5
+    ]
+   ],
+   "cond": "typical; the table goes on with 610 ohm: 2 A and 19.2 kohm: 0.05 A",
+   "method": "table",
+   "loc": "p. 6 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS22950CDDCR"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "ILIM = 1.18*RILIM^-1.072, A with RILIM in kohm",
+   "src": "ds",
+   "loc": "p. 14 equation 1",
+   "method": "text",
+   "check": "0.61 kohm gives 2.0 A, as in the table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Figure 7-3 is against the input voltage, with curves at -40, 25, 85 and 125 C; the table has 41 mOhm max at 25 C, 49 to 85 C and 54 to 125 C."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "This version has no reverse current blocking (p. 3)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

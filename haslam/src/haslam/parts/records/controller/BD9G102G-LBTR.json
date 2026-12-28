@@ -1,0 +1,209 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9G102G-LBTR",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9G102G-LBTR: 6 to 42 V input, 0.5 A non-synchronous (external Schottky) buck, 800 mohm switch, 1 MHz, current-mode control, internal compensation, SSOP6.",
+ "family": "BD9G102G-LBTR",
+ "variants": [
+  {
+   "mpn": "BD9G102G-LBTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9g102g-lb-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "b6ea779af292f833832bb7030433594cb59b793137ad78e62875fb458bdbf57e",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SSOP6",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 26",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.25
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VCC",
+   "6": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 42.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "FB 1.2 V, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.735,
+   "typ": 0.75,
+   "max": 0.765,
+   "cond": "Ta 25 C, VCC 18 V, VOUT 5 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Ta 25 C, VCC 18 V, VOUT 5 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 800.0,
+   "cond": "Ta 25 C, VCC 18 V, VOUT 5 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "Ta 25 C, VCC 18 V, VOUT 5 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.2,
+   "cond": "over-current threshold of the switch",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "uvlo_falling_V": {
+   "min": 5.0,
+   "typ": 5.3,
+   "max": 5.6,
+   "cond": "VCC falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "max": 0.4,
+   "cond": "Ta 25 C, VCC 18 V, VOUT 5 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.7,
+   "typ": 1.8,
+   "max": 1.9,
+   "cond": "output active",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "shut down",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, absolute maximum ratings (the only junction limit printed)",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 185.4,
+   "cond": "4-layer board (2s2p), 376.5 on one layer",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 0.75,
+   "cond": "highest: VCC times 0.8",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "inductor_uH": {
+   "min": 15.0,
+   "cond": "least value",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 oscillating frequency",
+   "check": "0.80 to 1.20 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.75 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 20",
+   "check": "computed: R1 39 kohm, R2 6.8 kohm: 5.051 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

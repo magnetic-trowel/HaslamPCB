@@ -1,0 +1,343 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRS2982STRPBF",
+ "manufacturer": "Infineon Technologies",
+ "class": "controller",
+ "status": "research record",
+ "summary": "IRS2982STRPBF: flyback controller for LED drivers and supplies with an external MOSFET, critical conduction, voltage mode with power factor correction, 600 V start-up source, 0.4 V reference for voltage or current regulation, SOIC-8.",
+ "family": "IRS2982S",
+ "variants": [
+  {
+   "mpn": "IRS2982STRPBF",
+   "note": "this record"
+  },
+  {
+   "mpn": "IRS2982SPBF",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0fe1cfd03a284be9006b50da012d4bf8.pdf?productCode=C538356",
+   "revision": "2020-01-15",
+   "retrieved": "2026-12-25",
+   "sha256": "02cc6b6aa955a9109823f9f24a1b809fc0b452d149fa3e03a2c29c28708e7e23",
+   "note": "copy of the maker's sheet kept by LCSC under C538356"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.34,
+    -1.905,
+    1.78,
+    0.72
+   ],
+   [
+    2,
+    -2.34,
+    -0.635,
+    1.78,
+    0.72
+   ],
+   [
+    3,
+    -2.34,
+    0.635,
+    1.78,
+    0.72
+   ],
+   [
+    4,
+    -2.34,
+    1.905,
+    1.78,
+    0.72
+   ],
+   [
+    5,
+    2.34,
+    1.905,
+    1.78,
+    0.72
+   ],
+   [
+    6,
+    2.34,
+    0.635,
+    1.78,
+    0.72
+   ],
+   [
+    7,
+    2.34,
+    -0.635,
+    1.78,
+    0.72
+   ],
+   [
+    8,
+    2.34,
+    -1.905,
+    1.78,
+    0.72
+   ]
+  ],
+  "pins": {
+   "1": "HV",
+   "2": "FB",
+   "3": "COMP",
+   "4": "ZX",
+   "5": "CS",
+   "6": "COM",
+   "7": "OUT",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 9, body and footprint p. 21, numbers in the drawing"
+ },
+ "params": {
+  "reference_V": {
+   "min": 0.392,
+   "typ": 0.4,
+   "max": 0.408,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 143.0,
+   "typ": 168.0,
+   "max": 194.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 1000.0,
+   "typ": 1450.0,
+   "max": 2300.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -25.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "8-lead SOIC",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 19.8,
+   "typ": 20.8,
+   "max": 21.8,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 600.0,
+   "cond": "HV pin",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 11.5,
+   "typ": 12.5,
+   "max": 13.5,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.5,
+   "typ": 10.5,
+   "max": 11.5,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.5,
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 50.0,
+   "max": 200.0,
+   "cond": "VCC 6 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 100.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 264.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 18.0,
+   "typ": 30.0,
+   "max": 45.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 2600.0,
+   "typ": 3120.0,
+   "max": 3600.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "typ": 320.0,
+   "cond": "from the shortest on and off times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1140.0,
+   "typ": 1200.0,
+   "max": 1260.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 110.0,
+   "max": 200.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 4.85,
+   "typ": 5.1,
+   "max": 5.35,
+   "cond": "ZX pin",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 60.0,
+   "max": 110.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 70.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.2,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.4,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 60.0,
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "VCC 14 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 14",
+   "method": "text",
+   "check": "The clock ends at about 320 kHz.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_FB = 0.4 V: I_LED = 0.4 V/R_S with a shunt in the LED return, or V_OUT = 0.4 V*(1 + R1/R2) with a divider",
+   "src": "ds",
+   "loc": "p. 7 regulation reference, p. 13 voltage/current regulation",
+   "method": "text",
+   "check": "computed: 0.4 ohm: 1 A"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.2 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.4 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "vin_V",
+   "reason": "VCC runs from the start threshold (uvlo_rising_V) to 18 V."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Self-limited by the zener diode at the supply pin (vcc_zener_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.2 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

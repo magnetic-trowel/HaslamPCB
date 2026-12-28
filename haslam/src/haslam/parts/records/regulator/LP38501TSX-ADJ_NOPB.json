@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP38501TSX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP38501TSX-ADJ: 3 A CMOS low-dropout regulator, adjustable output 0.6-5 V, 2.7-5.5 V input, TO-263-5 (KTT).",
+ "family": "LP3850x",
+ "variants": [
+  {
+   "mpn": "LP38503TSX-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38501TSX-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp38503-adj.pdf",
+   "revision": "SNVS522I - AUGUST 2007 - REVISED AUGUST 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1784e9b9b4a3ff363a10003199512660dfd21b6c1d9ace6424939b7650d28d3b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 0.584,
+   "typ": 0.605,
+   "max": 0.626,
+   "cond": "ADJ, 10 mA to 3 A, TJ 25 C; 0.575 to 0.635 V over temperature, the A grade 0.587 to 0.623 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "ground current from 10 mA to 3 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 6.0,
+   "cond": "peak output current with the output 5 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 6.0,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 100.0,
+   "cond": "rms, 100 Hz to 100 kHz, 10 uF ceramic",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.8,
+   "cond": "KTT",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.4,
+   "cond": "KTT, tab",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.0,
+   "cond": "KTT, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "any type of capacitor, 20 % tolerance",
+   "src": "ds",
+   "loc": "p. 15 output capacitor"
+  },
+  "shutdown_uA": {
+   "typ": 0.025,
+   "max": 0.125,
+   "cond": "EN low, TJ 25 C; 15 max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "output on",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.65,
+   "cond": "output off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 420.0,
+   "max": 550.0,
+   "cond": "output 2 % low, TJ 25 C; 665 max over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 3.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 56.0,
+   "cond": "3 A, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     58.0
+    ],
+    [
+     1000.0,
+     56.0
+    ]
+   ],
+   "cond": "3 A, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     420.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 6 dropout voltage vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 10 mV"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1300.0
+    ],
+    [
+     0.25,
+     1600.0
+    ],
+    [
+     0.5,
+     1700.0
+    ],
+    [
+     2.0,
+     2060.0
+    ],
+    [
+     2.8,
+     2220.0
+    ],
+    [
+     3.0,
+     2320.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 3 ground current vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 40 uA"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_ADJ*(1 + R1/R2) + I_ADJ*R1, R1 from OUT to ADJ, R2 from ADJ to ground and at most 10 kohm, V_ADJ 0.605 V",
+   "loc": "p. 16 setting the output voltage",
+   "check": "R1 44.2 kohm, R2 10 kohm: 0.605*(1 + 4.42) + 50 nA*44.2 kohm = 3.28 V (computed)"
+  }
+ },
+ "package": {
+  "name": "TO-263-5 (KTT)",
+  "pins": {
+   "1": "EN",
+   "2": "IN",
+   "3": "GND",
+   "4": "OUT",
+   "5": "ADJ",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 27 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -7.085,
+    -3.4,
+    2.16,
+    1.07
+   ],
+   [
+    "2",
+    -7.085,
+    -1.7,
+    2.16,
+    1.07
+   ],
+   [
+    "3",
+    -7.085,
+    0.0,
+    2.16,
+    1.07
+   ],
+   [
+    "4",
+    -7.085,
+    1.7,
+    2.16,
+    1.07
+   ],
+   [
+    "5",
+    -7.085,
+    3.4,
+    2.16,
+    1.07
+   ],
+   [
+    "TAB",
+    2.635,
+    0,
+    5.08,
+    8.33
+   ],
+   [
+    "TAB",
+    6.13,
+    0,
+    1.91,
+    10.8
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.04 %/V typ (p. 5): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.12 %/A typ (p. 5): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet sets no lower and no upper limit (p. 16)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

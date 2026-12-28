@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM61480RPHR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM61480RPHR: 3-36 V input, 8 A synchronous step-down converter with symmetrical input pins, 200 kHz to 2.2 MHz by a resistor, a pin or a clock, 1 V reference, adjustable switch node rise time, spread spectrum by a pin, under 1 uA quiescent current from the input, QFN-16 with wettable flanks, VQFN-HR-16 (RPH0016A).",
+ "family": "LM62460/LM61480/LM61495",
+ "variants": [
+  {
+   "mpn": "LM62460RPHR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM61480RPHR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM61495RPHR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm62460.pdf",
+   "revision": "SNVSBZ4A - FEBRUARY 2020 - REVISED NOVEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "fa42a6527af0e35056b8cc7970e1066fb01668743485eba0e2b7678d35fe2b49"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions; 3.7 V to start",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "transient; 36 V continuous",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 51.3,
+   "cond": "JESD 51-7 board; 21.6 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 19.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 0.662,
+   "max": 10.0,
+   "cond": "into VIN, not switching, BIAS at 5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.662,
+   "max": 7.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "max": 3.7,
+   "cond": "VIN at which the VCC lockout is released",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 21.0,
+   "max": 39.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 13.0,
+   "max": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 62.0,
+   "max": 81.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 70.0,
+   "max": 103.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1900.0,
+   "typ": 2200.0,
+   "max": 2420.0,
+   "cond": "RT at GND; 350 to 440 kHz with RT at VCC",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "min": 158.0,
+   "typ": 168.0,
+   "max": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "iout_max_A": {
+   "max": 8.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 11.5,
+   "typ": 13.8,
+   "max": 15.6,
+   "cond": "high side, short circuit, duty cycle near 0",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 8.0,
+   "typ": 9.2,
+   "max": 10.4,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT(kohm) = 16.4/f_SW(MHz) - 0.633; RT at GND 2.2 MHz, RT at VCC 400 kHz",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "set_by": "resistor",
+   "check": "400 kHz: 40.37 kohm, 40.2 chosen"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 output voltage divider",
+   "check": "V_OUT 5 V with R2 24.9 kohm: R1 = 99.6 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.263 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 2, with the threshold of p. 6",
+   "check": "on at 6 V with R_ENB 100 kohm: 375.1 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the corner lands are L-shaped, which the record cannot hold; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-16 (RPH0016A)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "PGND2",
+   "2": "VIN2",
+   "3": "RBOOT",
+   "4": "CBOOT",
+   "5": "BIAS",
+   "6": "VCC",
+   "7": "FB",
+   "8": "AGND",
+   "9": "RT",
+   "10": "RESET",
+   "11": "SPSP",
+   "12": "SYNC/MODE",
+   "13": "EN",
+   "14": "VIN1",
+   "15": "PGND1",
+   "16": "SW"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

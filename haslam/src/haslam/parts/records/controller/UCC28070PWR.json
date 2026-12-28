@@ -1,0 +1,434 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28070PWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28070PWR: two-phase interleaved power factor controller for continuous-conduction boosts with external gate drivers, average current mode, clock by a resistor, frequency dithering, TSSOP-20 (PW0020A).",
+ "family": "UCC28070, UCC28070A",
+ "variants": [
+  {
+   "mpn": "UCC28070PWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28070DWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28070PW",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28070.pdf",
+   "revision": "SLUSAW0C - MARCH 2012 - REVISED JULY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "632656aea01a24385aef19bd1ef3c9aae1eb9c0bbe43bdd6958f31be2ddb3d77"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-20 (PW0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "CDR",
+   "2": "RDM",
+   "3": "VAO",
+   "4": "VSENSE",
+   "5": "VINAC",
+   "6": "IMO",
+   "7": "RSYNTH",
+   "8": "CSB",
+   "9": "CSA",
+   "10": "PKLMT",
+   "11": "CAOB",
+   "12": "CAOA",
+   "13": "VREF",
+   "14": "GDA",
+   "15": "VCC",
+   "16": "GND",
+   "17": "GDB",
+   "18": "SS",
+   "19": "RT",
+   "20": "DMAX"
+  },
+  "src": "ds",
+  "loc": "p. 52 PW0020A land pattern"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 95.0,
+   "typ": 100.0,
+   "max": 105.0,
+   "cond": "RRT 75 kohm, RDMX 68.1 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.97,
+   "typ": 3.0,
+   "max": 3.03,
+   "cond": "VSENSE, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 9000.0,
+   "max": 12000.0,
+   "cond": "VSENSE 3 V, switching",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 99.9,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vcc_zener_V": {
+   "min": 23.0,
+   "typ": 25.0,
+   "max": 27.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 7000.0,
+   "cond": "VSENSE 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_uA": {
+   "max": 200.0,
+   "cond": "VCC 7 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.8,
+   "typ": 10.2,
+   "max": 10.6,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 1.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 5.82,
+   "typ": 6.0,
+   "max": 6.18,
+   "cond": "VREF pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_24k9_kHz": {
+   "min": 270.0,
+   "typ": 290.0,
+   "max": 330.0,
+   "cond": "RRT 24.9 kohm, RDMX 22.6 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 92.0,
+   "typ": 95.0,
+   "max": 98.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 50.0,
+   "typ": 150.0,
+   "max": 250.0,
+   "cond": "RRT 24.9 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 70.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "ovp_pct": {
+   "min": 104.0,
+   "typ": 106.0,
+   "max": 108.0,
+   "cond": "of the regulated voltage",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 3270.0,
+   "typ": 3300.0,
+   "max": 3330.0,
+   "cond": "PKLMT 3.3 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 18.0,
+   "max": 30.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 12.0,
+   "max": 25.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 11.5,
+   "typ": 13.0,
+   "max": 15.0,
+   "cond": "VCC 20 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.1,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_PWM = 7500/R_RT, R_RT in kohm from RT to ground, f in kHz",
+   "src": "ds",
+   "loc": "p. 18 eq. 3",
+   "method": "text",
+   "check": "computed: 75 kohm: 100 kHz, the table row",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3 V*(1 + R_FB1/R_FB2), R_FB1 from the output to the feedback pin, R_FB2 from there to GND",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "computed: 1290 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "The voltage at PKLMT is the threshold for the peak voltage at CSA and CSB, set by a divider from VREF",
+   "src": "ds",
+   "loc": "p. 4 pin PKLMT",
+   "method": "text",
+   "check": "3.3 V at PKLMT: 3.27 to 3.33 V at CSx."
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The recommended range runs from 1 V above the turn-on threshold of VCC to 21 V; no single number is printed for its lower end."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The table has test points at 100 and 290 kHz and no range for this version."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: a current transformer and the voltage at PKLMT set it."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The ratings give -40 to 125 C as the absolute maximum (tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

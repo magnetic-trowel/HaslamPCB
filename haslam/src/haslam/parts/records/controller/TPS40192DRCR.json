@@ -1,0 +1,312 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS40192DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS40192DRCR: 4.5-18 V input synchronous step-down controller for external N-channel transistors, 600 kHz, 0.591 V reference, voltage mode control, short-circuit threshold on the low-side on-resistance picked by a resistor, power good, VSON-10 (DRC0010J).",
+ "family": "TPS4019x",
+ "variants": [
+  {
+   "mpn": "TPS40192DRCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS40193DRCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps40192.pdf",
+   "revision": "SLUS719H - MARCH 2007 - REVISED MAY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "c3c28fa678e78869465f25e7e3c0a2ad5eede79c5ea6f36589f7db365581d214"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 51.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 21.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 22.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.585,
+   "typ": 0.591,
+   "max": 0.594,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 4000.0,
+   "cond": "ENABLE high",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 45.0,
+   "max": 70.0,
+   "cond": "ENABLE low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "max": 110.0,
+   "cond": "minimum controlled pulse; the sheet does not say more",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "short_circuit_threshold_mV": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "low side, COMP to ground open",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "short_circuit_threshold_4k_mV": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "low side, 4 kohm from COMP to ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "short_circuit_threshold_12k_mV": {
+   "min": 228.0,
+   "typ": 280.0,
+   "max": 342.0,
+   "cond": "low side, 12 kohm from COMP to ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "short_circuit_threshold_high_side_mV": {
+   "min": 400.0,
+   "typ": 550.0,
+   "max": 650.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.2,
+   "max": 4.4,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 600 kHz (TPS40192) or 300 kHz (TPS40193) by version; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.591 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 20 and 21 eq. 30",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 20.46 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_SCP = V_ILIM/R_DS(on) of the low-side MOSFET, V_ILIM 100, 200 or 280 mV by the resistor from COMP to ground (4 kohm, open, 12 kohm)",
+   "src": "ds",
+   "loc": "p. 12 eq. 2 and 3",
+   "check": "200 mV, 5 mohm: 40 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "ENABLE",
+   "2": "FB",
+   "3": "COMP",
+   "4": "VDD",
+   "5": "PGD",
+   "6": "BP5",
+   "7": "LDRV",
+   "8": "BOOT",
+   "9": "SW",
+   "10": "HDRV",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 DRC0010J land pattern"
+ }
+}

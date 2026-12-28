@@ -1,0 +1,264 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP3064BDR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP3064BDR2G: boost, buck or inverting regulator with a 40 V, 1.5 A Darlington switch, 150 kHz by a capacitor, comparator with a 1.25 V reference, on/off input, SOIC-8.",
+ "family": "NCP3064",
+ "variants": [
+  {
+   "mpn": "NCP3064BDR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp3064-d.pdf",
+   "revision": "Rev. 9",
+   "retrieved": "2026-12-24",
+   "sha256": "61014f6a10958a1a175d09fb25a4504c41e5b0663dd400b4303c8f04a43b8de7",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 19",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "SWC",
+   "2": "SWE",
+   "3": "CT",
+   "4": "GND",
+   "5": "CII",
+   "6": "VCC",
+   "7": "Ipk",
+   "8": "ON/OFF"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 42.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "reference_V": {
+   "typ": 1.25,
+   "cond": "tolerance 1.5 %, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.4,
+   "cond": "TJ -40 to 125 C, VCC 5.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "TJ -40 to 125 C, VCC 5.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 85.0,
+   "max": 100.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "typ": 180.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "clock_kHz": {
+   "min": 110.0,
+   "typ": 150.0,
+   "max": 190.0,
+   "cond": "CT 2.2 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_threshold_mV": {
+   "min": 165.0,
+   "typ": 200.0,
+   "max": 235.0,
+   "cond": "between VCC and Ipk",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_vce_V": {
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "1.0 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "supply_mA": {
+   "max": 7.0,
+   "cond": "VCC 5 to 40 V, switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "TJ -40 to 125 C, VCC 5.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_current_abs_max_A": {
+   "max": 1.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "collector to emitter",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "clock_max_kHz": {
+   "max": 250.0,
+   "cond": "the text, the first page names 150 kHz operation",
+   "src": "ds",
+   "loc": "p. 9"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "C_T = 381.6e-6/f_osc - 343e-12",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 150 kHz: 2.2 nF, the table row",
+   "set_by": "capacitor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_TH*(R1/R2 + 1), V_TH 1.25 V, R1 from the output to CII, R2 from CII to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 3 kohm, 1 kohm: 5.0 V"
+  },
+  "current_limit_setting": {
+   "expr": "R_SC = 0.20 V/I_pk(switch)",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 1.33 A: 0.15 ohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: 200 mV across the user shunt between VCC and Ipk; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet gives only the supply current while switching (supply_mA)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Only a highest value is printed (250 kHz, p. 9); the sheet names 150 kHz as its frequency and no lowest one."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

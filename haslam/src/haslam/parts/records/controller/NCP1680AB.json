@@ -1,0 +1,405 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1680AB",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1680AB: power factor controller for a bridgeless totem-pole boost, critical conduction with frequency foldback up to 275 kHz, 5 V outputs for the drivers of the two fast switches, 12 V outputs for the drivers of the two slow switches, zero-current and current sense at one resistor, internal compensation, SOIC-16.",
+ "family": "NCP1680",
+ "variants": [
+  {
+   "mpn": "NCP1680AA",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1680AB",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP1680AC",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1680-d.pdf",
+   "revision": "Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "3574275c3f95499fd3cfb6334d3b461f8188d273a3d3463bd41a30123ba3ee93"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.64,
+    -4.445,
+    1.12,
+    0.58
+   ],
+   [
+    2,
+    -2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    3,
+    -2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    4,
+    -2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    5,
+    -2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    6,
+    -2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    7,
+    -2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    8,
+    -2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    9,
+    2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    10,
+    2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    11,
+    2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    12,
+    2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    13,
+    2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    14,
+    2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    15,
+    2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    16,
+    2.64,
+    -4.445,
+    1.12,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "FAULT",
+   "2": "PFCOK",
+   "3": "FB",
+   "4": "SKIP",
+   "5": "GND",
+   "6": "ZCD",
+   "7": "SRH",
+   "8": "SRL",
+   "9": "POLARITY",
+   "10": "PGND",
+   "11": "PWML",
+   "12": "PWMH",
+   "13": "VCC",
+   "14": "AUX",
+   "15": "LVSNS1",
+   "16": "LVSNS2"
+  },
+  "src": "ds",
+  "loc": "p. 37 mounting footprint, case 751B, numbers in the drawing"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.56,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 200.0,
+   "typ": 260.0,
+   "max": 320.0,
+   "cond": "VFB above the reference",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2200.0,
+   "cond": "fault, no switching",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 145.0,
+   "cond": "1 oz copper, 0.155 square inch",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 9.75,
+   "typ": 10.5,
+   "max": 11.25,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.2,
+   "typ": 8.8,
+   "max": 9.4,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.2,
+   "typ": 1.7,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.3,
+   "max": 4.0,
+   "cond": "100 kHz, drivers open",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 540.0,
+   "max": 900.0,
+   "cond": "skip mode",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 1.02,
+   "typ": 1.1,
+   "max": 1.18,
+   "cond": "between LVSNS1 and LVSNS2",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.92,
+   "typ": 1.0,
+   "max": 1.08,
+   "cond": "between LVSNS1 and LVSNS2",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 95.0,
+   "cond": "PWML, PWMH, 1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "cond": "PWML, PWMH, 1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "PWML, PWMH",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "PWML, PWMH",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 90.0,
+   "typ": 130.0,
+   "max": 170.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "PWML, PWMH",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 25.0,
+   "typ": 30.5,
+   "max": 36.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 9.0,
+   "typ": 10.2,
+   "max": 11.4,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "typ": 275.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "zcd_current_limit_mV": {
+   "min": 560.0,
+   "typ": 600.0,
+   "max": 640.0,
+   "cond": "low line",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "zcd_current_limit_high_line_mV": {
+   "min": 325.0,
+   "typ": 360.0,
+   "max": 395.0,
+   "cond": "VCC 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "Between clock_min_kHz and clock_max_kHz with frequency foldback.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 8 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1550 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.6 V/R_ZCD at low line, R_ZCD in the return of the inductor current",
+   "src": "ds",
+   "loc": "p. 31 eq. 3",
+   "method": "text",
+   "check": "computed: 0.05 ohm: 12 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 30 V."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the resistor at ZCD sets it, see zcd_current_limit_mV."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

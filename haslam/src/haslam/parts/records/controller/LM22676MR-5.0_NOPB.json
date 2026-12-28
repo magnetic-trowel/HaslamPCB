@@ -1,0 +1,329 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM22676MR-5.0/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM22676MR-5.0: 4.5-42 V input, 3 A non-synchronous (external Schottky) step-down converter with an integrated 0.1 ohm high-side switch, 500 kHz fixed-frequency voltage mode with input feed-forward and internal compensation, 5 V fixed output, enable, HSOIC-8 with pad (DDA0008B).",
+ "family": "LM22676 (fixed 5 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM22676MR-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM22676MR-5.0/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM22676TJ-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM22676TJ-5.0/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm22676.pdf",
+   "revision": "SNVS587L - SEPTEMBER 2008 - REVISED NOVEMBER 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "204d6ecc647f21e31a598c1f337de55b0a953c26bb37dbc190ddbc9eb5937ea1"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM819",
+   "revision": "SNVM819 \"LM22676-5.0 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "6cb9934180ad0b761748ceaea1d12de7ad71f5968f6a8f2cc5efb307d19be161",
+   "note": "LM22676-5.0_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 43.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 3400.0,
+   "max": 6000.0,
+   "cond": "VFB 5 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.4,
+   "typ": 4.2,
+   "max": 5.3,
+   "cond": "25 C; 3.35 to 5.5 A over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 100.0,
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 1.3,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_hysteresis_V": {
+   "typ": 0.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "HSOIC-8 with pad, board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 160.0,
+   "cond": "this package, 25 C; 0.2 ohm max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 4.925,
+   "typ": 5.0,
+   "max": 5.075,
+   "cond": "FB, VIN 8 to 42 V, 25 C; 4.9 to 5.1 V over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0,
+   "cond": "SW above VIN, DC; printed as VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "cond": "SW to GND, DC; -10 V for pulses up to 50 ns; the upper limit is VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "model_reference_V": {
+   "typ": 1.285,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LM22676-5.0_TRANS.LIB: VBG BG GND DC=1.285",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 4.2,
+   "cond": "switch current",
+   "src": "model",
+   "loc": "LM22676-5.0_TRANS.LIB: VCL 17 Gnd DC=4.2",
+   "method": "model"
+  },
+  "model_pwm_delay_ns": {
+   "typ": 30.0,
+   "cond": "PWM comparator",
+   "src": "model",
+   "loc": "LM22676-5.0_TRANS.LIB: XPWMCOMP Ramp 6 RESET COMPWDEL PARAMS: TD=30n",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 500 kHz typ (400 to 600 kHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 12 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 833 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable version: V_OUT = 1.285 V*(1 + RFBT/RFBB) (RFBT from V_OUT to FB, RFBB from FB to ground, about 1 kohm). Fixed version: FB goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 13 eq. 10",
+   "check": "V_OUT 3.3 V with RFBB 1 kohm: RFBT = 1.568 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM819",
+   "kind": "spice",
+   "note": "LM22676-5.0 PSpice transient model, LM22676-5.0_TRANS.LIB; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM314",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM183",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider of 7.38 and 2.55 kohm is inside (p. 13)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "NC",
+   "3": "NC",
+   "4": "FB",
+   "5": "EN",
+   "6": "GND",
+   "7": "VIN",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 DDA0008B land pattern"
+ }
+}

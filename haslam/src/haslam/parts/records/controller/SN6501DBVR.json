@@ -1,0 +1,231 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN6501DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SN6501DBVR: push-pull transformer driver with two 14 V, 0.6 ohm switches to ground, 410 kHz at 5 V, SOT-23-5 (DBV0005A).",
+ "family": "SN6501 push-pull transformer driver",
+ "variants": [
+  {
+   "mpn": "SN6501DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "SN6501DBVT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn6501.pdf",
+   "revision": "SLLSEA0I - FEBRUARY 2012 - REVISED JANUARY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "e8d64d8f2668d3952bcefb93aab0dd87005ba8b494e2fb0c9f6af8bf72f8595e"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "D1",
+   "2": "VCC",
+   "3": "D2",
+   "4": "GND",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 36 DBV0005A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "typ": 410.0,
+   "max": 620.0,
+   "cond": "VCC 5 V +/- 10 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 700.0,
+   "cond": "VCC 5 V +/- 10 %, no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 208.3,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 14.0,
+   "cond": "D1, D2",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.5,
+   "cond": "peak, D1, D2",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 170.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 87.1,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.35,
+   "cond": "switch current on the primary side, VCC 5 V +/- 10 %, swing of 3.8 V or more at D1 and D2",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iout_3V3_A": {
+   "max": 0.15,
+   "cond": "switch current on the primary side, VCC 3.3 V +/- 10 %, swing of 2.5 V or more",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600.0,
+   "max": 2000.0,
+   "cond": "VCC 5 V +/- 10 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_low_side_vin3v3_mohm": {
+   "typ": 1000.0,
+   "max": 3000.0,
+   "cond": "VCC 3.3 V +/- 10 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_3V3_uA": {
+   "typ": 150.0,
+   "max": 400.0,
+   "cond": "VCC 3.3 V +/- 10 %, no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_3V3_kHz": {
+   "min": 250.0,
+   "typ": 360.0,
+   "max": 550.0,
+   "cond": "VCC 3.3 V +/- 10 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "typ": 50.0,
+   "cond": "break before make, VCC 5 V +/- 10 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 410 kHz at 5 V, 360 kHz at 3.3 V, fixed inside",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "No setting pin.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "Open loop: the part has no feedback."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Open loop: the turns ratio of the transformer sets the output."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Each switch is on for half a period less the break before make; no shortest on time is given."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The part has no current limit."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the ambient range of -40 to 125 C and the absolute maximum of the junction. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

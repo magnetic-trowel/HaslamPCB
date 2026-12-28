@@ -1,0 +1,421 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC25710DWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC25710DWR: LLC half-bridge controller for LED strings on the secondary side, two gate-drive transformer outputs with a fixed dead time, LED current loop with a reference from outside, series dimming switch output, SOIC-20 wide (DW0020A).",
+ "family": "UCC25710",
+ "variants": [
+  {
+   "mpn": "UCC25710DWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC25710DW",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc25710.pdf",
+   "revision": "SLUSAD7B - APRIL 2011 - REVISED JULY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "4d98a9de2c69fcc8c74dfbedd4025847bffd6c83451977f7fe7e65d0fd18853e"
+  }
+ ],
+ "package": {
+  "name": "SOIC-20 wide (DW0020A)",
+  "body_mm": [
+   12.8,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.65,
+    -5.715,
+    2,
+    0.6
+   ],
+   [
+    "2",
+    -4.65,
+    -4.445,
+    2,
+    0.6
+   ],
+   [
+    "3",
+    -4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "4",
+    -4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "5",
+    -4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "6",
+    -4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "7",
+    -4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "8",
+    -4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "9",
+    -4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "10",
+    -4.65,
+    5.715,
+    2,
+    0.6
+   ],
+   [
+    "11",
+    4.65,
+    5.715,
+    2,
+    0.6
+   ],
+   [
+    "12",
+    4.65,
+    4.445,
+    2,
+    0.6
+   ],
+   [
+    "13",
+    4.65,
+    3.175,
+    2,
+    0.6
+   ],
+   [
+    "14",
+    4.65,
+    1.905,
+    2,
+    0.6
+   ],
+   [
+    "15",
+    4.65,
+    0.635,
+    2,
+    0.6
+   ],
+   [
+    "16",
+    4.65,
+    -0.635,
+    2,
+    0.6
+   ],
+   [
+    "17",
+    4.65,
+    -1.905,
+    2,
+    0.6
+   ],
+   [
+    "18",
+    4.65,
+    -3.175,
+    2,
+    0.6
+   ],
+   [
+    "19",
+    4.65,
+    -4.445,
+    2,
+    0.6
+   ],
+   [
+    "20",
+    4.65,
+    -5.715,
+    2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "GD1",
+   "3": "GD2",
+   "4": "GND",
+   "5": "VREF",
+   "6": "LEDSW",
+   "7": "DTY",
+   "8": "DADJ",
+   "9": "DIM",
+   "10": "BLON",
+   "11": "UV",
+   "12": "OV",
+   "13": "CL",
+   "14": "DSR",
+   "15": "CREF",
+   "16": "CS",
+   "17": "ICOMP",
+   "18": "SS",
+   "19": "FMAX",
+   "20": "FMIN"
+  },
+  "src": "ds",
+  "loc": "p. 39 DW0020A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 11.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "max": 2100.0,
+   "cond": "switching at 30 kHz",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 79.0,
+   "cond": "DW package",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 43.0,
+   "cond": "DW package",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 240.0,
+   "max": 350.0,
+   "cond": "BLON 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.6,
+   "typ": 9.3,
+   "max": 10.1,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.3,
+   "typ": 9.0,
+   "max": 9.6,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.2,
+   "typ": 0.35,
+   "max": 0.5,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.95,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "VREF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 2.5,
+   "max": 3.0,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 29.5,
+   "typ": 30.5,
+   "max": 31.5,
+   "cond": "RMIN 100 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 275.0,
+   "typ": 300.0,
+   "max": 320.0,
+   "cond": "RMIN 100 kohm, RMAX 4.99 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 14.0,
+   "max": 30.0,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.46,
+   "typ": 2.6,
+   "max": 2.74,
+   "cond": "OV pin",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 950.0,
+   "max": 1000.0,
+   "cond": "CL pin",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 160.0,
+   "max": 185.0,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "max": 45.0,
+   "cond": "VCC 12 V, RMIN 100 kohm, RMAX 4.99 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_MIN = 0.15/(49.2 pF*f_min), R_MAX = 0.0664/(49.2 pF*(f_max - f_min)), from FMIN and FMAX to GND",
+   "src": "ds",
+   "loc": "p. 24 eq. 7, p. 25 eq. 8",
+   "method": "text",
+   "check": "computed: 100 kohm: 30.5 kHz, 4.99 kohm: 270 kHz more, as in the table",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = V_CREF/R_CS, V_CREF from 0.5 to 2.6 V by a divider from VREF",
+   "src": "ds",
+   "loc": "p. 23 eq. 5, p. 3",
+   "method": "text",
+   "check": "computed: 1.65 V, 3.3 ohm: 0.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Variable clock between two limits set by resistors."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The text names 30 kHz as the lowest and 350 kHz as the highest clock (p. 24)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The LED current reference is set outside at CREF."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Resonant converter: each switch is on for half a period less the dead time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.95 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

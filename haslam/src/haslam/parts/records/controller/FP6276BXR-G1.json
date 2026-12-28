@@ -1,0 +1,228 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FP6276BXR-G1",
+ "manufacturer": "Feeling Technology",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FP6276BXR-G1: 2.4 to 4.5 V input, synchronous boost, 40/40 mohm switches, 6 A current limit adjustable by a resistor, 500 kHz, current-mode control with internal compensation, pulse skipping at light load, SOP-8 with exposed pad.",
+ "family": "FP6276B",
+ "variants": [
+  {
+   "mpn": "FP6276BXR-G1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7cceee064f3946e98c022628abe9f62b.pdf?productCode=C82652",
+   "revision": "Rev. 0.66",
+   "retrieved": "2026-12-25",
+   "sha256": "f46290e35f85966eb24f57c28bd0483b105317ac096cc6b94183415d93f896ba",
+   "note": "copy of the maker's sheet kept by LCSC under C82652"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad",
+  "body_mm": [
+   4.89,
+   3.9,
+   1.752
+  ],
+  "loc": "p. 12: body at mid tolerance, greatest height; pins from p. 2",
+  "pins": {
+   "1": "LX",
+   "2": "LX",
+   "3": "VIN",
+   "4": "EN",
+   "5": "GND",
+   "6": "FB",
+   "7": "OC",
+   "8": "VO",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 60.0,
+   "cond": "low-conductivity board (JEDEC 51-3)",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.4,
+   "max": 4.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "uvlo_V": {
+   "typ": 2.1,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "TA 25 C, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 280.0,
+   "cond": "VFB 0.65 V, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "precharge_A": {
+   "min": 3.0,
+   "cond": "linear charging of the output while VOUT is below VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "VFB 0.55 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 0.96,
+   "cond": "TA 25 C, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "TA 25 C, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 7.0,
+   "cond": "VIN 4.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 40.0,
+   "cond": "rectifier",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "cond": "boost switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 6.0,
+   "cond": "OC open",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_limit_range_A": {
+   "min": 0.8,
+   "max": 5.0,
+   "cond": "by 300 to 37.5 kohm",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TA 25 C, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "Typical only.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 75 kohm, R2 10 kohm: 5.1 V (75 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "notes": [
+  "Current limit (p. 8): I_OCP = 180000/R_OC + 0.2 A."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

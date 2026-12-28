@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN4860UC5X",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN4860UC5X: 2.3 to 4.5 V input, 5.0 V fixed output synchronous boost, 200 mA, light-load mode, 3 MHz, WLCSP-6.",
+ "family": "FAN4860",
+ "variants": [
+  {
+   "mpn": "FAN4860UC5X",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan4860-d.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-24",
+   "sha256": "c000a1e7320a0f60a2a3e374775ca5c9a20de21b209bbbec4638c22f1eb910d0",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-6, 0.4 mm pitch",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 17",
+  "body_mm": [
+   1.23,
+   0.88,
+   0.625
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "A2",
+    0.2,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "B1",
+    -0.2,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "B2",
+    0.2,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "C1",
+    -0.2,
+    0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "C2",
+    0.2,
+    0.4,
+    0.2,
+    0.2
+   ]
+  ],
+  "pins": {
+   "A1": "VIN",
+   "B1": "SW",
+   "C1": "EN",
+   "C2": "FB",
+   "B2": "VOUT",
+   "A2": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 4.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 37.0,
+   "max": 45.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.5,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.19,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.05,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 4.8,
+   "typ": 5.05,
+   "max": 5.15,
+   "cond": "VIN 2.3 to 4.5 V, up to 200 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "min": 195.0,
+   "typ": 240.0,
+   "max": 265.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "min": 0.2,
+   "cond": "VIN 2.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 0.93,
+   "typ": 1.1,
+   "max": 1.32,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "soft_start_us": {
+   "typ": 100.0,
+   "max": 300.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_mohm": {
+   "typ": 300.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "rectifier_mohm": {
+   "typ": 400.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.0,
+   "max": 6.5,
+   "cond": "SW, 10 ns, 3 MHz",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 3 MHz",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "In continuous conduction, from the text; the table gives the off time.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V fixed",
+   "src": "ds",
+   "loc": "p. 4",
+   "check": "Other voltages are other order codes."
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Only the text names 3 MHz, in continuous conduction (pp. 1 and 13); the table gives the off time (off_time_min_ns)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Fixed output voltage; see vout_V."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "A minimum on time in proportion to VIN is described (p. 13), without a value."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

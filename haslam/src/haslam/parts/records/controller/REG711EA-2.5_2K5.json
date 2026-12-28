@@ -1,0 +1,181 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "REG711EA-2.5/2K5",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "REG711EA-2.5: Regulated charge pump that steps down or up, 2.5 V fixed output, 50 mA from an input up to 5.5 V, 1 MHz with pulse skipping, one flying capacitor, MSOP-8, VSSOP-8 (DGK).",
+ "family": "REG711",
+ "variants": [
+  {
+   "mpn": "REG711EA-5/2K5",
+   "note": "own record"
+  },
+  {
+   "mpn": "REG711EA-3.3/250",
+   "note": "own record"
+  },
+  {
+   "mpn": "REG711EA-3/2K5",
+   "note": "own record"
+  },
+  {
+   "mpn": "REG711EA-2.5/2K5",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/reg711-33.pdf",
+   "revision": "revision not printed on page 1",
+   "retrieved": "2026-12-25",
+   "sha256": "babde230a15d9c7ce2434513a5ae4c1263516bc4ed91d89661d0cbe9d7080464"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "min": 0.05,
+   "cond": "nominal output current",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 2.0,
+   "cond": "VIN 1.8 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "during an active period",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "current_short_A": {
+   "typ": 0.08,
+   "cond": "short-circuit output current",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "output_ripple_mV": {
+   "typ": 40.0,
+   "cond": "peak to peak, 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "recovers at 140 C",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "MSOP-8",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "output_V": {
+   "min": 2.38,
+   "typ": 2.5,
+   "max": 2.62,
+   "cond": "15 mA from 1.8 V, 50 mA from 2.0 V input",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "guaranteed start-up",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1 MHz; the output is regulated by skipped cycles; no setting pin",
+   "src": "ds",
+   "loc": "p. 2 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1000 kHz, V_IN 5 V, V_OUT 2.5 V: on time (V_OUT/V_IN)/f = 500 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output of the version, 2.5, 2.7, 3, 3.3 or 5 V",
+   "src": "ds",
+   "loc": "p. 2 output voltage",
+   "check": "REG711-3.3: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "no recommended junction maximum; the specified ambient range is -40 to 85 C"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet holds no package drawing"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "only the current into a shorted output is printed, see current_short_A"
+  }
+ ],
+ "notes": [
+  "Body from the DGK0008A drawing that other TI sheets carry for this package; this sheet holds no drawing."
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "EN",
+   "3": "VIN",
+   "4": "GND",
+   "5": "PGND",
+   "6": "CPUMP-",
+   "7": "CPUMP+",
+   "8": "VOUT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

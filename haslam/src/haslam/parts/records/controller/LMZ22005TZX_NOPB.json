@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZ22005TZX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZ22005TZX: 6-20 V input, 5 A synchronous step-down power module with a shielded inductor inside, output 0.8 to 6 V, 812 kHz with synchronisation from 650 to 950 kHz, 0.796 V reference, soft start and tracking pin, one-sided TO-PMOD package, TO-PMOD-7 (NDW0007A).",
+ "family": "LMZ22005",
+ "variants": [
+  {
+   "mpn": "LMZ22005TZX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmz22005.pdf",
+   "revision": "SNVS686L - MARCH 2011 - REVISED JUNE 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "cbd25cd821dc07c28221fd1e6126b63393ceb652753334d5c5bae5460127e0ea"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 24.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.796,
+   "max": 0.816,
+   "cond": "3 A, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 711.0,
+   "typ": 812.0,
+   "max": 914.0,
+   "cond": "free running",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 650.0,
+   "max": 950.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.4,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "average output"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.279,
+   "max": 1.458,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2600.0,
+   "cond": "not switching, FB at 0.86 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 40.0,
+   "typ": 50.0,
+   "max": 60.0,
+   "cond": "out of SS/TRK",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 83.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 19.3,
+   "cond": "4-layer evaluation board, 60 vias, no air flow",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.9,
+   "cond": "no air flow",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 812 kHz typ; the SYNC pin takes 650 to 950 kHz",
+   "src": "ds",
+   "loc": "p. 5 free-running oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "812 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 339 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.796 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 20 eq. 4 and 5",
+   "check": "V_OUT 3.3 V with R2 1.07 kohm: R1 = 3.366 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.796 V/50 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 21 eq. 6",
+   "check": "10 nF: 0.159 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.279 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 19 eq. 1",
+   "check": "42.2 and 12.7 kohm: 5.53 V (computed; the sheet has 5.46)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TO-PMOD-7 (NDW0007A)",
+  "body_mm": [
+   10.16,
+   9.85,
+   4.57
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SYNC",
+   "3": "EN",
+   "4": "AGND",
+   "5": "FB",
+   "6": "SS/TRK",
+   "7": "VOUT",
+   "8": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    7.66,
+    3.81,
+    3.06,
+    0.89
+   ],
+   [
+    "2",
+    7.66,
+    2.54,
+    3.06,
+    0.89
+   ],
+   [
+    "3",
+    7.66,
+    1.27,
+    3.06,
+    0.89
+   ],
+   [
+    "4",
+    7.66,
+    0.0,
+    3.06,
+    0.89
+   ],
+   [
+    "5",
+    7.66,
+    -1.27,
+    3.06,
+    0.89
+   ],
+   [
+    "6",
+    7.66,
+    -2.54,
+    3.06,
+    0.89
+   ],
+   [
+    "7",
+    7.66,
+    -3.81,
+    3.06,
+    0.89
+   ],
+   [
+    "8",
+    0.355,
+    0,
+    8.54,
+    5.35
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 NDW0007A land pattern"
+ }
+}

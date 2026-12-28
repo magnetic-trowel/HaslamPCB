@@ -1,0 +1,385 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC6901D331MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "XC6901D331MR-G: 200 mA negative CMOS low-dropout regulator with positive enable and output discharge, -3.3 V fixed output, 2.4-14.5 V input, 100 uA quiescent current, SOT-25 (SOT-23-5).",
+ "family": "XC6901",
+ "variants": [
+  {
+   "mpn": "XC6901D121MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6901D251MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6901D301MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6901D331MR-G",
+   "note": "this record"
+  },
+  {
+   "mpn": "XC6901D501MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6901DC01MR-G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/92723874fa1c125e8110cdf0f833a866.pdf?productCode=C6036440",
+   "revision": "ETR03043-007",
+   "retrieved": "2026-12-25",
+   "sha256": "66e95ece943c723335da6ee2810bdb11bf523076beb05788afbd309d50a9ef18",
+   "note": "copy of the maker's sheet kept by LCSC under C6036440"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.4,
+   "max": 14.5,
+   "cond": "with the enable at 1.5 V; the limit is 16 V less the enable voltage, 12.4 V at 3.6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "less the voltage at CE",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.2,
+   "cond": "input 2 V beyond the output, or 4.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 202.0,
+   "max": 606.1,
+   "cond": "1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/60 mV; times 1/.099"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.33,
+   "max": 6.6,
+   "cond": "20 mA, input to 14.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.20 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "no load, input 14.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "disabled, input 14.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.21,
+   "typ": 0.3,
+   "cond": "input 2 V beyond the output, or 4.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.08,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "the power dissipation figure is drawn to this junction temperature; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 166.67,
+   "cond": "SOT-25, 40 x 40 mm board with half of it copper",
+   "src": "ds",
+   "loc": "p. 24 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 100.0,
+   "cond": "recommended range for all conditions",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "enabled; a positive voltage",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.2505,
+   "typ": 3.3,
+   "max": 3.3495,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.985x,1.015x of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 45.0,
+   "cond": "20 mA, 0.5 V of ripple",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 102.0,
+   "max": 142.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.02,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01022,
+     51.02
+    ],
+    [
+     0.05,
+     235.3
+    ],
+    [
+     0.1,
+     469.6
+    ],
+    [
+     0.15,
+     729.0
+    ],
+    [
+     0.2,
+     1000.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 15 (3) dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     52.0
+    ],
+    [
+     100.0,
+     52.0
+    ],
+    [
+     186.4,
+     50.3
+    ],
+    [
+     300.0,
+     49.0
+    ],
+    [
+     401.7,
+     47.55
+    ],
+    [
+     622.3,
+     45.36
+    ],
+    [
+     1000.0,
+     43.0
+    ],
+    [
+     1491.0,
+     39.73
+    ],
+    [
+     1821.0,
+     38.09
+    ],
+    [
+     2223.0,
+     36.45
+    ],
+    [
+     3000.0,
+     34.0
+    ],
+    [
+     4821.0,
+     31.83
+    ],
+    [
+     7201.0,
+     30.0
+    ],
+    [
+     10000.0,
+     28.5
+    ],
+    [
+     11580.0,
+     28.3
+    ],
+    [
+     19330.0,
+     27.6
+    ],
+    [
+     30000.0,
+     27.0
+    ],
+    [
+     41660.0,
+     28.09
+    ],
+    [
+     57850.0,
+     29.18
+    ],
+    [
+     77460.0,
+     30.15
+    ],
+    [
+     100000.0,
+     31.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 20 mA, input 1 V beyond the output, 0.5 V of ripple",
+   "src": "ds",
+   "loc": "p. 20 (13) Ripple Rejection Rate",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign."
+ ],
+ "package": {
+  "name": "SOT-25 (SOT-23-5)",
+  "pins": {
+   "1": "GND",
+   "2": "-VIN",
+   "3": "CE",
+   "4": "NC",
+   "5": "-VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 23 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "body_mm": [
+   2.9,
+   1.6,
+   1.3
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it calls the output stable with low-ESR capacitors (p. 11)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current without load only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

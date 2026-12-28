@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92561DGNR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92561DGNR: 6.5-42 V supply LED-driver boost controller for an external MOSFET, hysteretic input current control that follows the voltage at ADJ, high power factor in offline lamps, output over-voltage protection, HVSSOP-8 with pad (DGN0008).",
+ "family": "TPS92561",
+ "variants": [
+  {
+   "mpn": "TPS92561DGNR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92561DGN",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92561.pdf",
+   "revision": "SLVSCD1C - DECEMBER 2013 - REVISED NOVEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "519806aceac254bbb7bc502b3ac0aa16307698f7bac374ed5eb55374aab898f3"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "GATE",
+   "2": "SRC",
+   "3": "VCC",
+   "4": "SEN",
+   "5": "GND",
+   "6": "ADJ",
+   "7": "OVP",
+   "8": "VP",
+   "9": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 30 DGN0008[DGH] land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 500.0,
+   "typ": 1000.0,
+   "max": 1600.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.3,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -1.0,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 64.8,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 13.2,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vcc_V": {
+   "min": 7.75,
+   "typ": 8.35,
+   "max": 8.95,
+   "cond": "VCC regulator, VP 12 to 42 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 5.0,
+   "typ": 5.44,
+   "max": 5.85,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.68,
+   "typ": 5.07,
+   "max": 5.46,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 37.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_upper_threshold_mV": {
+   "min": 17.6,
+   "typ": 29.3,
+   "max": 41.0,
+   "cond": "SEN over ADJ, ADJ 0.2 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_hysteresis_mV": {
+   "min": 40.9,
+   "typ": 60.0,
+   "max": 75.9,
+   "cond": "VCC 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 1.11,
+   "typ": 1.19,
+   "max": 1.27,
+   "cond": "OVP rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 12 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Hysteretic: the inductor current runs between (V_ADJ + 30 mV)/R_SENSE and (V_ADJ - 30 mV)/R_SENSE, so the inductor and the voltages set the clock",
+   "src": "ds",
+   "loc": "p. 8 fig. 7, p. 12",
+   "method": "text",
+   "check": "No setting pin.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "I_IN = V_ADJ/R_SENSE, R_SENSE from SEN to GND, I_LED = V_IN(rms)*V_ADJ*eta/(V_LED*R_SENSE)",
+   "src": "ds",
+   "loc": "p. 12 eq. 3 and 5",
+   "method": "text",
+   "check": "computed: 0.15 V, 1 ohm: 0.15 A input current"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Hysteretic: the inductor and the voltages set the clock."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The voltage at the pin ADJ is the reference."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the hysteretic window at SEN bounds the inductor current."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

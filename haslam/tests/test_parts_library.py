@@ -91,6 +91,15 @@ class PartLib(unittest.TestCase):
         r['package']['pins'] = {'1':'C','2':'C','EP':'C (exposed pad)'}
         self.assertEqual(partlib.check(r),[])
 
+    def test_an_exposed_pad_outside_the_body_was_compared_with_its_drawing(self):
+        # printed so by the maker: STBB1 figure 24; the drawings of TI's packages show 2.2 x 3.1 mm of metal under a body of 3 x 3 mm, partly under
+        # solder mask; in the DFN3x3A the pad ends in tie bars, 3.21 mm long; JW5116F p. 16 draws the thermal land with its holes past the body;
+        # SIL0010C (TPSM265R1 p. 29) draws a land of 0.4 x 4.1 mm, mask opening, under a body of 2.8 x 3.7 mm
+        drawn = ('DFN3x3A_8L_EP1_P','(DGR0008A)','(DGQ0010A)','(DGQ0010D)','(DGQ0010E)','(SIL0010C)')
+        out = {r['mpn']:r['package']['name'] for r in partlib.records().values() if 'lands_mm' in r.get('package',{}) and partlib.pads_outside(r['package'])}
+        self.assertEqual({m for m,name in out.items() if not any(d in name for d in drawn)},{'STBB1-APUR','JW5116FESOP#TRPBF'})
+        self.assertEqual(partlib.pads_outside(dict(body_mm=[3,2,1],lands_mm=[[i,0,1,1,1] for i in range(4)]+[['EP',0,0,2,3.1]])),['EP'])
+
     def test_what_sets_the_clock(self):
         by = lambda expr: partlib.clock_setter(dict(equations=dict(clock_setting=dict(expr=expr))))
         self.assertEqual([by(x) for x in ('Fixed internal oscillator; no setting pin','R_RT (kohm) = 48000/f_SW(kHz)','C_T = 4e-5*t_on','No clock: hysteretic','sent single pulses')],
@@ -342,6 +351,19 @@ class PartLib(unittest.TestCase):
             change(x)
             self.assertTrue(any(says in b for b in partlib.check(x)),says)
         self.foreign(r,'a JFET states',['rds_on_4V5_mohm','vds_max_V','coss_pF','qg_nC','id_A','vceo_max_V'])
+
+    def test_a_supervisor_says_what_its_output_does(self):
+        r = partlib.load(partlib.ROOT/'supervisor'/'TPS3808G33DBVR.json')
+        self.assertEqual(partlib.check(r),[])
+        for change,says in ((lambda x:x.pop('outputs'),'outputs: a list'),
+                            (lambda x:x['outputs'][0].update(active='falling'),'active low or high'),
+                            (lambda x:x['outputs'][0].update(pin='PG'),'a name of package.pins'),
+                            (lambda x:x['params'].pop('threshold_V'),'params.threshold_V'),
+                            (lambda x:x['params'].update(glitch_us=x['params']['reset_timeout_ms']),'needs its depth'),
+                            (lambda x:x.update({'class':'ldo'}),'outputs belongs')):
+            x = deepcopy(r)
+            change(x)
+            self.assertTrue(any(says in b for b in partlib.check(x)),says)
 
     def test_repository_records(self):
         for path,rec in partlib.records().items():

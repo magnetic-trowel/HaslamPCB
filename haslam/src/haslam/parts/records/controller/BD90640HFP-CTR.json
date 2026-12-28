@@ -1,0 +1,285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD90640HFP-CTR",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD90640HFP-CTR: 3.5 to 36 V input, 4 A non-synchronous (external Schottky) buck, 160 mohm P-channel switch, 50 to 600 kHz set by a resistor, synchronizable, current-mode control with external compensation, 100 % duty, HRP7.",
+ "family": "BD90640 (4 A), BD90620 (2.5 A), BD90610 (1.25 A)",
+ "variants": [
+  {
+   "mpn": "BD90640HFP-CTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd906xxefj-c-e.pdf",
+   "revision": "Rev.006",
+   "retrieved": "2026-12-25",
+   "sha256": "257e79d428b1d5aa43a56aad11ddaaa6d28d705ba9ede240476000518efc4fa7",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "HRP7, seven leads and a tab",
+  "body_mm": [
+   9.4,
+   8.0,
+   2.01
+  ],
+  "loc": "p. 39: nominal body without the tab and leads, greatest height (1.905 plus 0.1); no land pattern. Pins from p. 3",
+  "pins": {
+   "1": "VC",
+   "2": "VIN",
+   "3": "FB",
+   "4": "GND",
+   "5": "RT",
+   "6": "SW",
+   "7": "EN/SYNC",
+   "FIN": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.5,
+   "max": 36.0,
+   "cond": "start at 3.9 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "switch current, peak of the ripple included",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "up to VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "min": 250.0,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 600.0,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sync_range_kHz": {
+   "min": 50.0,
+   "max": 600.0,
+   "cond": "within 20 % of the clock set by the resistor",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "cin_uF": {
+   "min": 2.4,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 5.0,
+   "cond": "VEN 0, below 105 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 2200.0,
+   "max": 3300.0,
+   "cond": "no load, VFB 2 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 160.0,
+   "max": 320.0,
+   "cond": "30 mA",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 6.4,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 5.0,
+   "cond": "VIN 36 V, below 105 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_sink_uA": {
+   "min": 31.5,
+   "typ": 54.0,
+   "max": 76.5,
+   "cond": "VFB 1.3 V, printed negative",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_source_uA": {
+   "min": 31.5,
+   "typ": 54.0,
+   "max": 76.5,
+   "cond": "VFB 0.3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gm_uS": {
+   "min": 135.0,
+   "typ": 270.0,
+   "max": 540.0,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 5.2,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 1.13,
+   "typ": 1.38,
+   "max": 1.63,
+   "cond": "RRT 27 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RRT 27 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 0.8,
+   "typ": 1.9,
+   "max": 2.6,
+   "cond": "threshold",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.24,
+   "max": 3.5,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.52,
+   "max": 3.9,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.28,
+   "cond": "VIN 13.2 V, Ta -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "theta_ja_K_W": {
+   "typ": 17.9,
+   "cond": "4-layer board, 95.3 with one layer",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by R_RT from RT to GND: 27 kohm 500 kHz, 75 kohm 197 kHz, 82 kohm 182 kHz",
+   "src": "ds",
+   "loc": "p. 6, p. 16 table",
+   "check": "22 to 330 kohm for 600 to 50 kHz (p. 5); the table gives the values between.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), the 5 V circuit of p. 19",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "computed: R1 43 kohm, R2 8.2 kohm: 4.995 V"
+  },
+  "soft_start": {
+   "expr": "t_SS = 690.8/f_SW",
+   "src": "ds",
+   "loc": "p. 18",
+   "check": "500 kHz: 1.38 ms (table, p. 6)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The ratings do not name SW (p. 5)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 125 C and says that Tj is to be 150 C or less (p. 32)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

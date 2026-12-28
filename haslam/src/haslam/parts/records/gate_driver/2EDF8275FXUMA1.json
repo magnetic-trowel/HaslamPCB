@@ -1,0 +1,420 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2EDF8275FXUMA1",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "2EDF8275FXUMA1: isolated dual 4 A source / 8 A sink gate driver, functional isolation, 8 V lockout, narrow SO-16, SOIC-16.",
+ "family": "Infineon EiceDRIVER 2EDi (2EDF, 2EDS), isolated dual gate driver",
+ "variants": [
+  {
+   "mpn": "2EDF7275KXUMA2",
+   "note": "own record"
+  },
+  {
+   "mpn": "2EDF7275FXUMA2",
+   "note": "own record"
+  },
+  {
+   "mpn": "2EDF8275FXUMA1",
+   "note": "this record"
+  },
+  {
+   "mpn": "2EDF9275FXUMA1",
+   "note": "own record"
+  },
+  {
+   "mpn": "2EDS8265HXUMA2",
+   "note": "own record"
+  },
+  {
+   "mpn": "2EDS9265HXUMA1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-2edf7275k-datasheet-en.pdf",
+   "revision": "Rev. 2.8",
+   "retrieved": "2026-12-24",
+   "sha256": "d1e63e34dc52c7f3a9cf2fee7ee9e44eede37251b9d0ad444e30ecb32d999433"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16",
+  "body_mm": [
+   10.0,
+   4.0,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.85,
+    -4.445,
+    1.31,
+    0.65
+   ],
+   [
+    "2",
+    -2.85,
+    -3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "3",
+    -2.85,
+    -1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "4",
+    -2.85,
+    -0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "5",
+    -2.85,
+    0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "6",
+    -2.85,
+    1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "7",
+    -2.85,
+    3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "8",
+    -2.85,
+    4.445,
+    1.31,
+    0.65
+   ],
+   [
+    "9",
+    2.85,
+    4.445,
+    1.31,
+    0.65
+   ],
+   [
+    "10",
+    2.85,
+    3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "11",
+    2.85,
+    1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "12",
+    2.85,
+    0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "13",
+    2.85,
+    -0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "14",
+    2.85,
+    -1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "15",
+    2.85,
+    -3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "16",
+    2.85,
+    -4.445,
+    1.31,
+    0.65
+   ]
+  ],
+  "pins": {
+   "1": "INA",
+   "2": "INB",
+   "3": "VDDI",
+   "4": "GNDI",
+   "5": "DISABLE",
+   "6": "NC",
+   "7": "NC",
+   "8": "SLDON",
+   "9": "GNDB",
+   "10": "OUTB",
+   "11": "VDDB",
+   "12": "NC",
+   "13": "NC",
+   "14": "GNDA",
+   "15": "OUTA",
+   "16": "VDDA"
+  },
+  "src": "ds",
+  "loc": "p. 31 outline and land pattern of PG-DSO-16-11: rows 5.70 mm apart, pads 0.65 x 1.31 mm; the lands printed beside the outline are the same for the whole DSO-16"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 7 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "max": 20.0,
+   "cond": "VDDA, VDDB; the lockout sets the lower end",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.6,
+   "typ": 8.0,
+   "max": 8.4,
+   "cond": "VDDA, VDDB",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 7.0,
+   "cond": "VDDA, VDDB",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "peak, by design; limited near 5.2 A",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 8.0,
+   "cond": "peak, by design; limited near 10.2 A",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 0.42,
+   "typ": 0.85,
+   "max": 1.6,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 0.18,
+   "typ": 0.35,
+   "max": 0.75,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 31.0,
+   "typ": 37.0,
+   "max": 44.0,
+   "cond": "1.8 nF, to the output rising",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 31.0,
+   "typ": 37.0,
+   "max": 44.0,
+   "cond": "1.8 nF, to the output falling",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 6.5,
+   "cond": "1.8 nF; 12 ns at most by design",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 4.5,
+   "cond": "1.8 nF; 8 ns at most by design",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDDA and VDDB of the tables",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "cond": "for each output side, output low",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating range; use above 125 C may shorten the life",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 51.0,
+   "cond": "simulated on the four-layer board of JESD 51-7",
+   "src": "ds",
+   "loc": "p. 13 thermal characteristics"
+  },
+  "input_supply_V": {
+   "min": 3.0,
+   "max": 3.5,
+   "cond": "VDDI without the regulator on chip",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 4.0,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 12 ratings"
+  },
+  "input_quiescent_uA": {
+   "typ": 1400.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "min": 2.75,
+   "typ": 2.85,
+   "max": 2.95,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "typ": 2.7,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.65,
+   "typ": 2.0,
+   "max": 2.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "input_low_V": {
+   "typ": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "VDDA, VDDB; the raised 2 beside it is a footnote",
+   "src": "ds",
+   "loc": "p. 12 ratings"
+  },
+  "delay_matching_ns": {
+   "max": 3.0,
+   "cond": "between the channels, turn-on, inputs joined",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 18.0,
+   "cond": "shortest input pulse that passes",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 150.0,
+   "cond": "common-mode transient immunity named in the description; the ratings table prints 400 V/ns in the column for the minimum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, 10 ms, production test: functional isolation, not a safety barrier",
+   "src": "ds",
+   "loc": "p. 19 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 510.0,
+   "cond": "rms",
+   "src": "ds",
+   "loc": "p. 19 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 4.0,
+   "cond": "clearance and creepage of the package, input to output",
+   "src": "ds",
+   "loc": "p. 19 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 36.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 thermal characteristics"
+  }
+ },
+ "notes": [
+  "The input side runs from 3.0 to 3.5 V; for a higher supply the regulator on chip is switched on with SLDON at the input ground, and a resistor in series with VDDI carries the difference.",
+  "The drivers have no interlock and no dead time."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

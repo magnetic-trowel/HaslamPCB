@@ -1,0 +1,536 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7B8150QDGNRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7B8150QDGNRQ1: 150 mA automotive low-dropout regulator with enable, 5 V fixed output, 3-40 V input, 2.7 uA quiescent current at light load, HVSSOP-8 with pad (DGN0008G).",
+ "family": "TPS7B81-Q1",
+ "variants": [
+  {
+   "mpn": "TPS7B8125QDGNRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8133QDGNRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8150QDGNRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7B8133QDRVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B8150QDRVRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7b81-q1.pdf",
+   "revision": "SBVS370F - MAY 2019 - REVISED SEPTEMBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "980b5c46e32187e34af207a2f1e97fc5907eb3d73f1c03964a43ef80302d7266"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "IN, for 200 ms",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.925,
+   "typ": 5.0,
+   "max": 5.075,
+   "cond": "1 to 150 mA, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "output in regulation",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.2941,
+   "cond": "10 mA, VIN 6 to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //10 mV; times 1/34"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 1.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.18,
+   "typ": 0.51,
+   "max": 0.69,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 200.0,
+   "cond": "effective value, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 5000.0,
+   "cond": "at 10 kHz, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "logic high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "logic low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 63.9,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 12.1,
+   "cond": "DGN, exposed pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 50.2,
+   "cond": "DGN, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "load_regulation_mV_A": {
+   "max": 134.2,
+   "cond": "1 to 150 mA, DGN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //20 mV; times 1/.149"
+  },
+  "quiescent_uA": {
+   "typ": 1.9,
+   "max": 3.5,
+   "cond": "VIN 6 to 40 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "10 mA, 2.2 uF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 270.0,
+   "max": 540.0,
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.9
+    ],
+    [
+     0.0002,
+     2.7
+    ]
+   ],
+   "cond": "0: VIN 6 to 40 V, TJ -40 to 150 C; 0.0002: DGN, VIN 6 to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS7B8125QDGNRQ1"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     3.5
+    ],
+    [
+     0.0002,
+     6.5
+    ]
+   ],
+   "cond": "0: VIN 6 to 40 V, TJ -40 to 150 C; 0.0002: DGN, VIN 6 to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS7B8125QDGNRQ1"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     180.0
+    ],
+    [
+     0.15,
+     270.0
+    ]
+   ],
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     350.0
+    ],
+    [
+     0.15,
+     540.0
+    ]
+   ],
+   "cond": "DGN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     70.0,
+     71.0
+    ],
+    [
+     97.18,
+     67.88
+    ],
+    [
+     126.3,
+     65.38
+    ],
+    [
+     200.0,
+     61.0
+    ],
+    [
+     1000.0,
+     60.0
+    ],
+    [
+     1275.0,
+     56.84
+    ],
+    [
+     1587.0,
+     54.0
+    ],
+    [
+     1928.0,
+     51.47
+    ],
+    [
+     2286.0,
+     49.26
+    ],
+    [
+     3061.0,
+     45.47
+    ],
+    [
+     4000.0,
+     42.0
+    ],
+    [
+     5266.0,
+     40.35
+    ],
+    [
+     6621.0,
+     38.98
+    ],
+    [
+     10000.0,
+     36.5
+    ],
+    [
+     11780.0,
+     40.64
+    ],
+    [
+     13880.0,
+     44.77
+    ],
+    [
+     16560.0,
+     49.23
+    ],
+    [
+     20000.0,
+     54.0
+    ],
+    [
+     23030.0,
+     49.69
+    ],
+    [
+     26000.0,
+     46.0
+    ],
+    [
+     31140.0,
+     50.09
+    ],
+    [
+     37820.0,
+     54.5
+    ],
+    [
+     45290.0,
+     58.59
+    ],
+    [
+     55000.0,
+     63.0
+    ],
+    [
+     71270.0,
+     59.84
+    ],
+    [
+     90000.0,
+     57.0
+    ],
+    [
+     400000.0,
+     58.0
+    ],
+    [
+     493900.0,
+     62.16
+    ],
+    [
+     600000.0,
+     66.0
+    ],
+    [
+     795300.0,
+     61.03
+    ],
+    [
+     1000000.0,
+     57.0
+    ],
+    [
+     1316000.0,
+     53.5
+    ],
+    [
+     1689000.0,
+     50.32
+    ],
+    [
+     2168000.0,
+     47.14
+    ],
+    [
+     2648000.0,
+     44.59
+    ],
+    [
+     3000000.0,
+     43.0
+    ],
+    [
+     3515000.0,
+     41.42
+    ],
+    [
+     4825000.0,
+     38.26
+    ],
+    [
+     6417000.0,
+     35.42
+    ],
+    [
+     8011000.0,
+     33.21
+    ],
+    [
+     10000000.0,
+     31.0
+    ]
+   ],
+   "cond": "VOUT 5 V, 100 mA, no input capacitor, 10 uF",
+   "src": "ds",
+   "loc": "p. 10 Figure 5-21",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008G)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "EN",
+   "3": "NC",
+   "4": "GND",
+   "5": "GND",
+   "6": "GND",
+   "7": "NC",
+   "8": "OUT",
+   "9": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DGN0008G land pattern"
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

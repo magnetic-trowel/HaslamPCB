@@ -1,0 +1,397 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28701DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28701DBVR: 9-35 V bias supply, primary-side regulated (no optocoupler) flyback controller for an external N-channel MOSFET, constant voltage and constant current output, discontinuous conduction with valley switching, 1 to 130 kHz moved by the control law, 0 mV cable compensation at 5 V output, thermistor input, SOT-23-6 (DBV0006A).",
+ "family": "UCC28700 (cable compensation set by a resistor), UCC28701/702/703 (fixed 0, 150 and 300 mV, thermistor input)",
+ "variants": [
+  {
+   "mpn": "UCC28700DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28701DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28702DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28703DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28700.pdf",
+   "revision": "SLUSB41A - JULY 2012 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "9647423fe1ad9b8349aabfed1dd8237d75a749cce163c95f6c283a298dabee10"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 35.0,
+   "cond": "recommended, VDD bias supply; the converter runs from the rectified mains through the transformer",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 180.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 71.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 44.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 43.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 2100.0,
+   "max": 2650.0,
+   "cond": "run state, DRV unloaded",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_wait_uA": {
+   "typ": 85.0,
+   "max": 110.0,
+   "cond": "wait state, DRV unloaded",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "startup_current_uA": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "VDD 18 V, before start",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 19.0,
+   "typ": 21.0,
+   "max": 23.0,
+   "cond": "VDD turn-on",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 7.7,
+   "typ": 8.1,
+   "max": 8.45,
+   "cond": "VDD turn-off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 4.01,
+   "typ": 4.05,
+   "max": 4.09,
+   "cond": "regulating level at VS, no load, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "min": -250.0,
+   "typ": 0.0,
+   "max": 250.0,
+   "cond": "VS 4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 715.0,
+   "typ": 750.0,
+   "max": 775.0,
+   "cond": "maximum, at CS, VS 3.7 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_min_mV": {
+   "min": 230.0,
+   "typ": 250.0,
+   "max": 270.0,
+   "cond": "at CS, VS 4.35 V (light load)",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1400.0,
+   "typ": 1500.0,
+   "max": 1600.0,
+   "cond": "overcurrent threshold at CS",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "constant_current_sense_mV": {
+   "min": 310.0,
+   "typ": 319.0,
+   "max": 329.0,
+   "cond": "constant-current regulation constant V_CCR",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "leading_edge_blanking_ns": {
+   "min": 195.0,
+   "typ": 235.0,
+   "max": 275.0,
+   "cond": "CS 1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_source_A": {
+   "min": 0.02,
+   "typ": 0.025,
+   "cond": "DRV 8 V, VDD 9 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 6.0,
+   "max": 12.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_drive_V": {
+   "typ": 14.0,
+   "max": 16.0,
+   "cond": "DRV clamp, VDD 35 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ovp_V": {
+   "min": 4.52,
+   "typ": 4.6,
+   "max": 4.68,
+   "cond": "at VS, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vs_run_current_uA": {
+   "min": 190.0,
+   "typ": 220.0,
+   "max": 260.0,
+   "cond": "out of VS, rising; sets the mains turn-on",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vs_stop_current_uA": {
+   "min": 70.0,
+   "typ": 80.0,
+   "max": 95.0,
+   "cond": "out of VS, falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 120.0,
+   "typ": 130.0,
+   "max": 140.0,
+   "cond": "maximum, VS 3.7 V, average level (the frequency is dithered)",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_min_kHz": {
+   "min": 0.875,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "VS 4.35 V, average level",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "cable_compensation_mV": {
+   "typ": 0.0,
+   "cond": "at 5 V output",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "ntc_threshold_V": {
+   "typ": 0.95,
+   "cond": "shutdown, NTC falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ntc_current_uA": {
+   "typ": 105.0,
+   "cond": "out of the pin",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed limits, 1 to 130 kHz: the control law moves the frequency between its minimum and maximum with the load; the transformer sets where full load sits",
+   "src": "ds",
+   "loc": "p. 6 switching characteristics and p. 13",
+   "method": "text",
+   "check": "130 kHz: period 7692 ns (computed)",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R_S2 = R_S1*4.05 V/(N_AS*(V_OCV + V_F) - 4.05 V), R_S1 from the auxiliary winding to VS, R_S2 from VS to ground, N_AS the auxiliary to secondary turns ratio, V_F the output rectifier drop near zero current; R_S1 = V_IN(run)*1.414/(N_PA*220 uA) comes first",
+   "src": "ds",
+   "loc": "p. 10 eq. 1 and 2",
+   "check": "R_S1 100 kohm, N_AS 4, 5 V + 0.3 V: R_S2 = 23.6 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_PP(max) = 0.75 V/R_CS; for a constant output current I_OCC: R_CS = 0.319 V*N_PS/(2*I_OCC)*eta_XFMR",
+   "src": "ds",
+   "loc": "p. 11 section 8.3.1.5 and eq. 3",
+   "check": "N_PS 14, 1 A, eta 0.9: R_CS = 2.01 ohm, 0.37 A peak (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM455",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM617",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet as one number; CS is blanked for 235 ns typ"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the transformer outside sets it"
+  },
+  {
+   "key": "shutdown_uA",
+   "reason": "no enable pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "NTC",
+   "2": "VDD",
+   "3": "DRV",
+   "4": "CS",
+   "5": "GND",
+   "6": "VS"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DBV0006A land pattern"
+ }
+}

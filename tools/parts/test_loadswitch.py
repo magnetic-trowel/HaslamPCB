@@ -20,7 +20,8 @@ class Records(unittest.TestCase):
         for r in RECORDS:
             P,C = r['params'],r.get('curves',{})
             for name,x in (('rds_on_vs_vin',typ(r,'vin_at_V')),('rds_on_vs_temperature',25.)):
-                if name in C and x is not None and 'rds_on_mohm' in P:
+                said = any(a['kind']=='figure' and name in a['keys'] for a in r.get('ambiguities',[]))      # the sheet's figure and table differ
+                if name in C and x is not None and 'rds_on_mohm' in P and not said:
                     with self.subTest(r['mpn'],curve=name):
                         y,_ = ls.curve(r,name,x)
                         top = P['rds_on_mohm'].get('max',1.3*typ(r,'rds_on_mohm'))
@@ -34,7 +35,9 @@ class Records(unittest.TestCase):
                 self.assertLessEqual(P['vin_V']['max'],P['vin_abs_max_V']['max'])                  # every input has both limits
                 for lo,hi in (('uvlo_falling_V','uvlo_rising_V'),('en_low_V','en_high_V'),('en_falling_V','en_rising_V'),('rds_on_mohm','rds_on_hot_mohm'),('shutdown_uA','quiescent_uA')):
                     if lo in P and hi in P:
-                        self.assertLessEqual(typ(r,lo),typ(r,hi),lo)
+                        same = next((k for k in ('typ','max','min') if k in P[lo] and k in P[hi]),None)    # a maximum is not held against a typical value
+                        if same:
+                            self.assertLessEqual(P[lo][same],P[hi][same],lo)
 
     def test_every_switch_runs(self):
         for r in RECORDS:
@@ -71,6 +74,7 @@ class Use(unittest.TestCase):
         self.assertAlmostEqual(R('TPS2065DGNR',60),135)
         self.assertAlmostEqual(R('TPS22919DCKR',25),125)
         self.assertAlmostEqual(R('TPS22919DCKR',60),200)
+        self.assertAlmostEqual(R('NIS5132MN1TXG',140,12.),55*62/44)            # a maximum at 25 C, typical values at 25 and 140 C
         self.assertAlmostEqual(R('TPS2115APWR',125),150)                       # two maxima, at 25 and at 125 C
         self.assertEqual([round(R('TPS22810DBVR',t,12.),6) for t in (-40,0,25,26)],[86,86,86,115])
         self.assertTrue(110<R('TPS2115APWR',70)<150<R('TPS2115APWR',135))
@@ -81,7 +85,8 @@ class Use(unittest.TestCase):
                     v = typ(r,'vin_at_V')
                     y = [ls.rds_on(r,v,t,worst=True)[0]*1e3 for t in range(25,151,5)]
                     self.assertTrue(all(a<=b+1e-9 for a,b in zip(y,y[1:])),y)
-                    self.assertTrue(all(ls.rds_on(r,v,t)[0]*1e3<=q+1e-9 for t,q in zip(range(25,151,5),y)))
+                    crossed = any('rds_on_vs_temperature' in a['keys'] for a in r.get('ambiguities',[]))      # the record says that the figure and the table disagree
+                    self.assertTrue(crossed or all(ls.rds_on(r,v,t)[0]*1e3<=q+1e-9 for t,q in zip(range(25,151,5),y)))
                     for t in (-40,0) if ls.maxima(r) else ():                  # the range maxima hold there, that of 25 C as the hotter one
                         cold = ls.rds_on(r,v,t,worst=True)[0]*1e3
                         self.assertGreaterEqual(cold,min(top for _,_,top in ls.maxima(r))-1e-9)

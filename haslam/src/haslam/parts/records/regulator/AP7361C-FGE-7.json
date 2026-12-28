@@ -1,0 +1,348 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP7361C-FGE-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP7361C-FGE-7: 1 A CMOS low-dropout regulator with enable and output discharge, adjustable output, 2.2-6 V input, 60 uA quiescent current, DFN-8 (U-DFN3030-8 Type E).",
+ "family": "AP7361C",
+ "variants": [
+  {
+   "mpn": "AP7361C-FGE-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP7361C-12FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-15FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-18FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-25FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-28FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-33FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-Y5-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-18Y5-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-33Y5-13",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ede62dc0e0b0cdea60995fdce24a9165.pdf?productCode=C151007",
+   "revision": "DS37274",
+   "retrieved": "2026-12-25",
+   "sha256": "9b64f49c5975b2baf2360248a75212599bde8bf083d315d936e4f1c93b2e1f92",
+   "note": "copy of the maker's sheet kept by LCSC under C151007"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 1.0,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "typ": 1.5,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.4,
+   "cond": "output below 15 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "ceramic",
+   "src": "ds",
+   "loc": "p. 2 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "U-DFN3030-8, 2 x 2 inch board",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "ADJ, 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 5.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 10000.0,
+   "cond": "stable at every point of the figure: -40 to 85 C; the stable region starts at 0 ohm",
+   "src": "ds",
+   "loc": "p. 12 ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     10000.0,
+     55.0
+    ]
+   ],
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "AP7361C-12E-13"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     10.0
+    ],
+    [
+     1.0,
+     10.0
+    ]
+   ],
+   "cond": "-40 to 85 C; the stable region starts at 0 ohm",
+   "src": "ds",
+   "loc": "p. 12 ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "AP7361C-12E-13"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R1/R2), R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 0.8 V, R2 below 80 kohm",
+   "loc": "p. 11 adjustable operation",
+   "check": "R1 40 kohm, R2 40 kohm: 1.6 V (computed)"
+  }
+ },
+ "package": {
+  "name": "DFN-8 (U-DFN3030-8 Type E)",
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "ADJ",
+   "4": "GND",
+   "5": "EN",
+   "6": "NC",
+   "7": "NC",
+   "8": "IN",
+   "9": "exposed pad"
+  },
+  "src": "ds",
+  "loc": "p. 20 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.375,
+    -0.975,
+    0.65,
+    0.3
+   ],
+   [
+    "2",
+    -1.375,
+    -0.325,
+    0.65,
+    0.3
+   ],
+   [
+    "3",
+    -1.375,
+    0.325,
+    0.65,
+    0.3
+   ],
+   [
+    "4",
+    -1.375,
+    0.975,
+    0.65,
+    0.3
+   ],
+   [
+    "5",
+    1.375,
+    0.975,
+    0.65,
+    0.3
+   ],
+   [
+    "6",
+    1.375,
+    0.325,
+    0.65,
+    0.3
+   ],
+   [
+    "7",
+    1.375,
+    -0.325,
+    0.65,
+    0.3
+   ],
+   [
+    "8",
+    1.375,
+    -0.975,
+    0.65,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.6,
+    2.35
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   3.0,
+   0.63
+  ],
+  "note": "the sheet gives the exposed pad no net"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "it depends on the output that is set: 500 mV typical at 0.3 A for 1.2 V, 90 mV for 3.3 V (p. 5)"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.01 %/V typical and 0.1 % maximum at 100 mA (p. 5): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "1 % maximum from 1 mA to 1 A above 1.2 V (p. 5): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "The data sheet names no net for the exposed pad (pin 9)."
+ ]
+}

@@ -1,0 +1,405 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5072MHX-80/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5072MHX-80/NOPB: PoE powered-device interface (IEEE 802.3af) with a current-mode controller for an isolated or non-isolated converter with an external MOSFET, auxiliary supply inputs, programmable current limit, 100 V input rating, 80 % duty cycle, HTSSOP-16 with pad (PWP0016A).",
+ "family": "LM5072",
+ "variants": [
+  {
+   "mpn": "LM5072MHX-80/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5072MH-80/NOPB",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5072.pdf",
+   "revision": "SNVS437D - MARCH 2006 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "2880e6942fe743928c2e09c0a519d7262d55b0a7e9c7cfd0b2c55f02fa2973e5"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "pins": {
+   "1": "RT",
+   "2": "SS",
+   "3": "VIN",
+   "4": "RCLASS",
+   "5": "ICL_FAUX",
+   "6": "DCCL",
+   "7": "VEE",
+   "8": "RTN",
+   "9": "OUT",
+   "10": "VCC",
+   "11": "nPGOOD",
+   "12": "CS",
+   "13": "RAUX",
+   "14": "FB",
+   "15": "COMP",
+   "16": "ARTN",
+   "17": "VEE (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 35 PWP0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 70.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "RT 26.1 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "typical value as the middle of the two limits",
+   "src": "ds",
+   "loc": "p. 5 error amplifier input voltage",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "max": 3000.0,
+   "cond": "into VCC, 10 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "PWP package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "VIN and RTN to VEE",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vcc_V": {
+   "min": 8.0,
+   "max": 15.0,
+   "cond": "from outside, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "poe_uvlo_V": {
+   "min": 36.0,
+   "typ": 38.5,
+   "max": 40.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "poe_uvlo_falling_V": {
+   "min": 29.5,
+   "typ": 31.0,
+   "max": 32.5,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "typ": 700.0,
+   "max": 1200.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pass_current_limit_A": {
+   "min": 0.38,
+   "typ": 0.44,
+   "max": 0.51,
+   "cond": "default",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "inrush_limit_A": {
+   "min": 0.12,
+   "typ": 0.15,
+   "max": 0.18,
+   "cond": "default",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.9,
+   "typ": 6.2,
+   "max": 6.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 30.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 65.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_8k7_kHz": {
+   "min": 515.0,
+   "typ": 580.0,
+   "max": 645.0,
+   "cond": "RT 8.7 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 75.0,
+   "typ": 80.0,
+   "max": 85.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 18.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 48 V, VCC 10 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 26.2 kohm*200 kHz/f_OSC, from RT to ARTN",
+   "src": "ds",
+   "loc": "p. 22 eq. 5",
+   "method": "text",
+   "check": "computed: 200 kHz: 26.2 kohm, the table has 26.1 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 5 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 30 kohm, 10 kohm: 5 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Table points only; the text names 50 to 500 kHz (p. 11)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

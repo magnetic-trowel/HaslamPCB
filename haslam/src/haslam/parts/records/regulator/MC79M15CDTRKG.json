@@ -1,0 +1,227 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC79M15CDTRKG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MC79M15CDTRKG: 500 mA negative bipolar regulator with 1.1 V dropout, -15 V fixed output, DPAK (369C).",
+ "family": "MC79M00",
+ "variants": [
+  {
+   "mpn": "MC79M05CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC79M05BDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC79M08CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC79M12CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC79M12BDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC79M15CDTRKG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc79m00-d.pdf",
+   "revision": "February, 2026 - Rev. 16",
+   "retrieved": "2026-12-25",
+   "sha256": "a5eb70dfcb76b4e193b3f668c73b36ca1ecfb410a777a7dde32fa1698a3f2bdb"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "load regulation test range; the same in every table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 17.5,
+   "max": 30.0,
+   "cond": "input range of the output voltage row",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 14.25,
+   "max": 15.75,
+   "cond": "5 mA to 350 mA, over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.4,
+   "max": 6.4,
+   "cond": "350 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /5.0/80 mV; times 1/12.5"
+  },
+  "load_regulation_mV_A": {
+   "typ": 60.61,
+   "max": 484.8,
+   "cond": "5 mA to 500 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /30/240 mV; times 1/0.495"
+  },
+  "quiescent_uA": {
+   "typ": 4400.0,
+   "max": 8000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 90.0,
+   "cond": "rms, 10 Hz to 100 kHz, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 92.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "range of the electrical tables; 150 C is the maximum rating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 54.0,
+   "typ": 60.0,
+   "cond": "350 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign."
+ ],
+ "package": {
+  "name": "DPAK (369C)",
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "OUT",
+   "TAB": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 10 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.39,
+    -2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "3",
+    -4.39,
+    2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "TAB",
+    2.79,
+    0,
+    6.2,
+    5.8
+   ]
+  ],
+  "body_mm": [
+   6.54,
+   6.1,
+   2.28
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives neither a limit nor a current into a short"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "1.0 uF in the application circuit (p. 1): it improves stability and the transient response; the sheet states no minimum"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet says nothing about it"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

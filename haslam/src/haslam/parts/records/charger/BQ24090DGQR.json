@@ -1,0 +1,348 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24090DGQR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24090DGQR: 1 A linear charger for one lithium cell, 4.2 V, thermal regulation, input voltage regulation, 6.65 V overvoltage cutoff, USB 100 and 500 mA limits, 10 kohm thermistor input, HVSSOP-10 (DGQ0010D).",
+ "family": "bq2409x",
+ "variants": [
+  {
+   "mpn": "BQ24090DGQR",
+   "note": "this record"
+  },
+  {
+   "mpn": "BQ24091DGQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24092DGQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24093DGQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24095DGQR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24090.pdf",
+   "revision": "SLUS968H – JANUARY 2010 – REVISED APRIL 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "535d77992f2c1337b84f15a7cb41ff498f6e120396b1e2b17d27a2b933f516d7"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.45,
+   "max": 6.45,
+   "cond": "recommended operating conditions, restricted by the input regulation and the overvoltage cutoff; the row above gives 3.5 to 12 V as the voltage range of IN",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.45,
+   "cond": "VIN rising; hysteresis 227 mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.16,
+   "typ": 4.2,
+   "max": 4.23,
+   "cond": "25 mA, VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "min": 510.0,
+   "typ": 540.0,
+   "max": 565.0,
+   "cond": "charge current times RISET, 50 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.18,
+   "typ": 0.2,
+   "max": 0.22,
+   "cond": "of the fast charge current, PRE-TERM open",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "battery rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "of the fast charge current, PRE-TERM open, RISET 1 k",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "min": 0.07,
+   "typ": 0.095,
+   "max": 0.12,
+   "cond": "VIN 5 V, normal temperature; regulated voltage less the threshold",
+   "src": "ds",
+   "loc": "p. 9 recharge or refresh",
+   "method": "computed"
+  },
+  "rds_on_mohm": {
+   "typ": 650.0,
+   "max": 1040.0,
+   "cond": "0.5 A: dropout of 325 mV typ, 520 max",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "max": 1000.0,
+   "cond": "VIN 6 V, no load",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "max": 1.0,
+   "cond": "VIN 0 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 125.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.2,
+   "cond": "DGQ",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 6.5,
+   "typ": 6.65,
+   "max": 6.8,
+   "cond": "input overvoltage protection",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vin_dpm_V": {
+   "min": 4.24,
+   "typ": 4.3,
+   "max": 4.36,
+   "cond": "adaptor mode: the charge current falls to hold the input here",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "iin_max_usb500_A": {
+   "min": 0.43,
+   "typ": 0.462,
+   "max": 0.5,
+   "cond": "ISET2 high",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "iin_max_usb100_A": {
+   "min": 0.085,
+   "typ": 0.092,
+   "max": 0.1,
+   "cond": "ISET2 open",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rprog_kohm": {
+   "min": 0.54,
+   "max": 49.9,
+   "cond": "RISET",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "standby_uA": {
+   "max": 125.0,
+   "cond": "TS low",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 45.2,
+   "cond": "DGQ",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "prog_gain_low_V": {
+   "min": 480.0,
+   "typ": 527.0,
+   "max": 580.0,
+   "cond": "charge current times RISET, 25 to 50 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_OUT = K_ISET/R_ISET",
+   "src": "ds",
+   "loc": "p. 8 fast charge",
+   "method": "text",
+   "check": "BQ24090, R_ISET 0.54 kohm: 1 A, the condition of the dropout row"
+  }
+ },
+ "notes": [
+  "The JEITA versions halve the charge current between 0 and 10 C."
+ ],
+ "package": {
+  "name": "HVSSOP-10 (DGQ0010D)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.2,
+    3.1
+   ]
+  ],
+  "loc": "p. 41 DGQ0010D land pattern; the solder mask opens 1.83 x 1.89 mm of the pad",
+  "pins": {
+   "1": "IN",
+   "2": "ISET",
+   "3": "VSS",
+   "4": "PRE-TERM",
+   "5": "PG",
+   "6": "NC",
+   "7": "ISET2",
+   "8": "CHG",
+   "9": "TS",
+   "10": "OUT",
+   "11": "VSS"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet gives the regulated junction temperature only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

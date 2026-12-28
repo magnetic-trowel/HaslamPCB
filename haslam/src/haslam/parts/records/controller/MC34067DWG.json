@@ -1,0 +1,378 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC34067DWG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MC34067DWG: resonant-mode controller for zero-voltage switching push-pull and half-bridge converters, variable frequency with a fixed off time by a one-shot, two alternating 1.5 A gate drivers, fault latch, adjustable under-voltage lockout, soft start, ambient 0 to 70 C, SOIC-16 wide (case 751G).",
+ "family": "MC34067, MC33067",
+ "variants": [
+  {
+   "mpn": "MC34067DWG",
+   "note": "this record"
+  },
+  {
+   "mpn": "MC33067DWG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC34067DWR2G",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc34067-d.pdf",
+   "revision": "Rev. 15",
+   "retrieved": "2026-12-25",
+   "sha256": "63a5b4562f6c8e68499f66007abcd161910f79f960f0bc4faebfa2a34150216f"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (case 751G)",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.69,
+    -4.445,
+    1.62,
+    0.58
+   ],
+   [
+    "2",
+    -4.69,
+    -3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "3",
+    -4.69,
+    -1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "4",
+    -4.69,
+    -0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "5",
+    -4.69,
+    0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "6",
+    -4.69,
+    1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "7",
+    -4.69,
+    3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "8",
+    -4.69,
+    4.445,
+    1.62,
+    0.58
+   ],
+   [
+    "9",
+    4.69,
+    4.445,
+    1.62,
+    0.58
+   ],
+   [
+    "10",
+    4.69,
+    3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "11",
+    4.69,
+    1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "12",
+    4.69,
+    0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "13",
+    4.69,
+    -0.635,
+    1.62,
+    0.58
+   ],
+   [
+    "14",
+    4.69,
+    -1.905,
+    1.62,
+    0.58
+   ],
+   [
+    "15",
+    4.69,
+    -3.175,
+    1.62,
+    0.58
+   ],
+   [
+    "16",
+    4.69,
+    -4.445,
+    1.62,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "OSC_CHARGE",
+   "2": "OSC_RC",
+   "3": "OSC_CONTROL",
+   "4": "GND",
+   "5": "VREF",
+   "6": "EA_OUT",
+   "7": "IN-",
+   "8": "IN+",
+   "9": "EN/UVLO",
+   "10": "FAULT",
+   "11": "CSS",
+   "12": "DRIVE_B",
+   "13": "PGND",
+   "14": "DRIVE_A",
+   "15": "VCC",
+   "16": "ONE_SHOT_RC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 1, p. 16 recommended mounting footprint (read on the drawing)"
+ },
+ "params": {
+  "quiescent_uA": {
+   "typ": 27000.0,
+   "max": 35000.0,
+   "cond": "500 kHz, 1 nF at each output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 145.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.5,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "reference_output_V": {
+   "min": 5.0,
+   "typ": 5.1,
+   "max": 5.2,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 490.0,
+   "typ": 525.0,
+   "max": 550.0,
+   "cond": "oscillator, lower end",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 1850.0,
+   "typ": 2050.0,
+   "max": 2200.0,
+   "cond": "oscillator, upper end",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "one_shot_ns": {
+   "min": 235.0,
+   "typ": 250.0,
+   "max": 270.0,
+   "cond": "off time at the outputs, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 20.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_threshold_V": {
+   "min": 0.93,
+   "typ": 1.0,
+   "max": 1.07,
+   "cond": "VCC 12 V, ROSC 18.2 kohm, RVFO 2940 ohm, COSC 300 pF, RT 2370 ohm, CT 300 pF, typical at TA 25 C, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_delay_ns": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "VCC 12 V, ROSC 18.2 kohm, RVFO 2940 ohm, COSC 300 pF, RT 2370 ohm, CT 300 pF, typical at TA 25 C, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 4.5,
+   "typ": 9.0,
+   "max": 14.0,
+   "cond": "VCC 12 V, ROSC 18.2 kohm, RVFO 2940 ohm, COSC 300 pF, RT 2370 ohm, CT 300 pF, typical at TA 25 C, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.8,
+   "typ": 16.0,
+   "max": 17.2,
+   "cond": "UVLO adjust pin open",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_low_V": {
+   "min": 8.0,
+   "typ": 9.0,
+   "max": 10.0,
+   "cond": "UVLO adjust pin at VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.0,
+   "typ": 9.0,
+   "max": 10.0,
+   "cond": "UVLO adjust pin open",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_low_V": {
+   "min": 7.6,
+   "typ": 8.6,
+   "max": 9.6,
+   "cond": "UVLO adjust pin at VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 500.0,
+   "max": 800.0,
+   "cond": "VCC 13.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_OSC = (1/f_min - 70 ns)/(0.348*C_OSC); R_VFO = (2.5 V - V_EAsat)/(1.5 V*C_OSC*f_max - I_ROSC); each output switches at half of the oscillator",
+   "src": "ds",
+   "loc": "p. 9 eq. 1 to 4",
+   "method": "text",
+   "check": "computed: 18.2 kohm, 300 pF: 507 kHz, the table gives 525 kHz",
+   "set_by": "resistor"
+  },
+  "dead_time_setting": {
+   "expr": "t_OS = 0.348*R_T*C_T, both outputs are off for this time",
+   "src": "ds",
+   "loc": "p. 9 eq. 5",
+   "method": "text",
+   "check": "computed: 2370 ohm, 300 pF: 247 ns, the table gives 250 ns"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_ref*(1 + R1/R2) with a reference at the noninverting input, taken from the 5.1 V reference",
+   "src": "ds",
+   "loc": "p. 9 error amplifier",
+   "method": "text",
+   "check": "Common mode range of the error amplifier 1.5 to 5.1 V."
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the lockout thresholds; the line regulation is tested from 10 to 18 V, the rating is 20 V."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load between the two ends the resistors set (clock_min_kHz and clock_max_kHz of the oscillator at the test values)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The text names a control range of 1000:1 and no end values."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Both inputs of the error amplifier are outside; reference_output_V holds the reference."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The fault input has a threshold of 1 V, what is sensed there is set outside."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25628ERYKR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25628ERYKR: 3.9-18 V input, 2 A switching charger for one lithium cell, 1.5 MHz, power path with integrated switches, 1.5 uA battery quiescent current, set over I2C, WQFN-HR-18 (RYK0018A).",
+ "family": "BQ25628E",
+ "variants": [
+  {
+   "mpn": "BQ25628ERYKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25628e.pdf",
+   "revision": "SLUSFA4C - JUNE 2023 - REVISED FEBRUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "ad88afbe5bdf7944ce7ecf54e6834a56099cc7e1ee12b05efd97e8fd7a091a2b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.9,
+   "max": 18.0,
+   "cond": "VBUS operating range",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -2.0,
+   "max": 26.0,
+   "cond": "VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 21.0,
+   "cond": "SW; -2 V for 50 ns",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 3.2,
+   "typ": 3.35,
+   "max": 3.5,
+   "cond": "VBUS rising, for active I2C, no battery",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iin_max_A": {
+   "max": 3.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vreg_V": {
+   "min": 3.5,
+   "max": 4.8,
+   "cond": "register range in 10 mV steps; accuracy 0.4 % at TJ -10 to 85 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "icharge_max_A": {
+   "max": 2.0,
+   "cond": "recommended operating conditions; register range 0.04 to 2 A in 40 mA steps",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iprecharge_A": {
+   "min": 0.01,
+   "max": 0.31,
+   "cond": "register range in 10 mA steps",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "iterm_A": {
+   "min": 0.005,
+   "max": 0.31,
+   "cond": "register range in 5 mA steps",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.9,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "precharge to fast charge",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "recharge_drop_V": {
+   "typ": 0.1,
+   "cond": "below the regulated voltage, VRECHG = 0; 200 mV with 1",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 450.0,
+   "cond": "into VBUS at 5 V, converter switching, charge disabled, no load",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 1.5,
+   "max": 3.0,
+   "cond": "VBAT 4 V, no VBUS, battery switch on",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "battery_shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "VBAT 4 V, no VBUS, shutdown mode",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "SYS to BAT",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "ilim_gain_V": {
+   "min": 2250.0,
+   "typ": 2500.0,
+   "max": 2750.0,
+   "cond": "input current limit times RILIM, 1.6 A",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 120.0,
+   "cond": "TREG = 1, junction temperature regulation; 60 C with 0",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1350.0,
+   "typ": 1500.0,
+   "max": 1650.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "rds_on_in_mohm": {
+   "typ": 26.0,
+   "max": 34.0,
+   "cond": "VBUS to PMID, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 55.0,
+   "max": 78.0,
+   "cond": "PMID to SW, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "SW to PGND, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.68,
+   "max": 2.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 13 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 183 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHG set in 40 mA steps in a register (I2C), 0.04 to 2 A; input current limit 2500 A*ohm/R_ILIM at most",
+   "src": "ds",
+   "loc": "p. 9 charge current regulation, p. 11 K_ILIM",
+   "check": "R_ILIM 1.5 kohm: 1.67 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register, not by a resistor"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set in a register as a current, see iprecharge_A"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set in a register as a current, see iterm_A"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger without a linear pass element: see the switch_ and rds_on_bat_ values"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "battery_leakage_uA",
+   "reason": "see battery_standby_uA and battery_shutdown_uA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives no peak limit of the converter switches"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "drawn on p. 75 (RYK0018A, corner lands in L shape); not transcribed for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-HR-18 (RYK0018A)",
+  "body_mm": [
+   3,
+   2.5,
+   0.8
+  ],
+  "pins": {
+   "1": "BTST",
+   "2": "REGN",
+   "3": "PG",
+   "4": "ILIM",
+   "5": "TS_BIAS",
+   "6": "TS",
+   "7": "QON",
+   "8": "BAT",
+   "9": "SYS",
+   "10": "STAT",
+   "11": "INT",
+   "12": "SDA",
+   "13": "SCL",
+   "14": "CE",
+   "15": "GND",
+   "16": "SW",
+   "17": "PMID",
+   "18": "VBUS"
+  },
+  "src": "ds",
+  "loc": "p. 5 pin functions"
+ }
+}

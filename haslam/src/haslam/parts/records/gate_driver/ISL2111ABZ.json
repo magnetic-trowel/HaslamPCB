@@ -1,0 +1,389 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL2111ABZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "ISL2111ABZ: 3 A source / 4 A sink half-bridge driver with TTL inputs, 100 V, 7 V lockout version, on-chip bootstrap diode, SOIC-8.",
+ "family": "Renesas (Intersil) ISL2110, ISL2111, 100 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "ISL2110ABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL2111ABZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL2111BR4Z",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl2110-isl2111-datasheet",
+   "revision": "FN6295 Rev.8.01",
+   "retrieved": "2026-12-25",
+   "sha256": "81bc8415af24bd6f6957aa10f84e8cb5d5ccac596620bc30302cbc9d8a075b60"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "7",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "HB",
+   "3": "HO",
+   "4": "HS",
+   "5": "HI",
+   "6": "LI",
+   "7": "VSS",
+   "8": "LO"
+  },
+  "src": "ds",
+  "loc": "p. 15 M8.15 outline and land pattern: rows 5.20 mm apart, pads 0.60 x 2.20 mm; body middles of the printed limits, height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "the outputs LO and HO of the pin table, counted",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 8.0,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 6.1,
+   "typ": 6.6,
+   "max": 7.1,
+   "cond": "VDD, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 6.0,
+   "cond": "VDD rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics",
+   "method": "computed"
+  },
+  "source_current_A": {
+   "typ": 3.0,
+   "cond": "peak, output at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, output at 12 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.6,
+   "max": 2.3,
+   "cond": "LO and HO, drop at 100 mA over the current, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "max": 1.8,
+   "cond": "LO and HO, drop at 100 mA over the current, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 39.0,
+   "max": 50.0,
+   "cond": "low side, no load, 25 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 32.0,
+   "max": 50.0,
+   "cond": "low side, no load, 25 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 9.0,
+   "cond": "1 nF; 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 7.5,
+   "cond": "1 nF; 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "VDD and HB to HS of the tables, from their heading",
+   "src": "ds",
+   "loc": "p. 7 switching specifications heading",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "VDD, inputs low, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 95.0,
+   "cond": "SOIC, test board of high conductivity",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VDD; the sheet prints the lower limit without its sign",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "hs_max_V": {
+   "min": -1.0,
+   "max": 100.0,
+   "cond": "HS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "hs_transient_max_V": {
+   "min": -5.0,
+   "max": 105.0,
+   "cond": "HS, repetitive transient, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -1.0,
+   "max": 110.0,
+   "cond": "HS, continuous",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_abs_max_V": {
+   "max": 118.0,
+   "cond": "HB to VSS",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_supply_V": {
+   "min": 7.0,
+   "max": 14.0,
+   "cond": "HB to HS, recommended operating conditions, with HB at most VDD + 100 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "highest slew rate allowed on HS",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "HB, inputs low, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 0.05,
+   "max": 1.5,
+   "cond": "HB to VSS, HS and HB at 114 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 5.5,
+   "typ": 6.1,
+   "max": 6.8,
+   "cond": "HB to HS, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_uvlo_hysteresis_V": {
+   "typ": 0.6,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature range of the ratings",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_diode_vf_V": {
+   "typ": 0.7,
+   "max": 0.9,
+   "cond": "on-chip bootstrap diode, 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_diode_ohm": {
+   "typ": 0.7,
+   "max": 1.0,
+   "cond": "on-chip bootstrap diode, dynamic, 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_high_on_ns": {
+   "typ": 38.0,
+   "max": 50.0,
+   "cond": "high side, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "typ": 32.0,
+   "max": 50.0,
+   "cond": "high side, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "min": 1.0,
+   "typ": 8.0,
+   "cond": "between the turn-off of one side and the turn-on of the other, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 1.4,
+   "cond": "25 C; 1.8 typ for both edges",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_high_V": {
+   "max": 2.2,
+   "cond": "25 C; 1.8 typ for both edges",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 46.0,
+   "cond": "SOIC",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "typ": 5.5,
+   "cond": "HB rising threshold less the hysteresis, typical values",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "Above 14 V on VDD the highest voltage on HS falls; a figure of the sheet gives the derating."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction range of -55 to 150 C among the ratings and tables from -40 to 125 C, no recommended junction temperature."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

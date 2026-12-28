@@ -1,0 +1,237 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8012IRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8012IRZ: 2.7 to 5.5 V input, 2 A synchronous buck, 1 MHz, light-load mode by a pin, power good with timer, 3 x 3 mm DFN10.",
+ "family": "ISL8012",
+ "variants": [
+  {
+   "mpn": "ISL8012IRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8012-datasheet",
+   "revision": "Rev 2.00",
+   "retrieved": "2026-12-24",
+   "sha256": "1f1c8bcecff464ad6e177fc46c4eee2fbdb7c64a483dd1122d15d0089dbb8615",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN10 3x3, exposed pad (PGND and SGND)",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 17",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.9
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VCC",
+   "3": "EN",
+   "4": "PG",
+   "5": "MODE",
+   "6": "RSI",
+   "7": "VFB",
+   "8": "SGND",
+   "9": "PGND",
+   "10": "LX",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "junction temperature range; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "no load, light-load mode",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Ta 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "typ": 20.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "max": 220.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "max": 220.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.65,
+   "typ": 3.0,
+   "max": 3.5,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 840.0,
+   "typ": 1000.0,
+   "max": 1160.0,
+   "cond": "Ta 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 1.1,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.5,
+   "cond": "LX, 100 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R2/R3 = V_O/0.8 V - 1, R2 from the output to VFB, R3 from VFB to GND",
+   "src": "ds",
+   "loc": "p. 14 eq. 2",
+   "check": "computed: 124 kohm, 100 kohm of Figure 1: 1.79 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The printed land pattern does not give the distance between the two rows of pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

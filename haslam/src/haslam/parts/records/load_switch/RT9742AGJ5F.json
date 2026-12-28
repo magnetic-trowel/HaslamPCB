@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT9742AGJ5F",
+ "manufacturer": "Richtek Technology",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "RT9742AGJ5F: 2.7 to 6 V, 3 A, 55 mOhm N-channel power switch with fixed current limit and reverse blocking, fault output and output discharge, enabled by a high level, SOT-23-5 (TSOT-23-5 FC).",
+ "family": "Richtek RT9742, USB power switch",
+ "variants": [
+  {
+   "mpn": "RT9742GGJ5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9742HGJ5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9742EGJ5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9742CGJ5",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9742CGJ5F",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9742AGJ5F",
+   "note": "this record"
+  },
+  {
+   "mpn": "RT9742SNGV",
+   "note": "own record"
+  },
+  {
+   "mpn": "RT9742LNGV",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ac80fb148e5873083c125ecd30d3136d.pdf?productCode=C3235509",
+   "revision": "DS9742-10",
+   "retrieved": "2026-12-24",
+   "sha256": "4512463eff0aa45d4b2c84215163d9a3589d7a0a16a2d37fa7dc20015dd62f14",
+   "note": "copy of the maker's sheet kept by LCSC under C3235509"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (TSOT-23-5 FC)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "FLG",
+   "4": "EN",
+   "5": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 18 outline, middle of the limits, height the upper one"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "current in the ordering table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 55.0,
+   "cond": "VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "VIN 5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 5 V, no load, disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VIN 5 V, VOUT 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1500.0,
+   "cond": "10 to 90 %, VIN 5 V, 0.1 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 100.0,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "max": 1.0,
+   "cond": "VOUT 5 V, VIN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 126.5,
+   "cond": "JEDEC 51-7 four-layer board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 200.0,
+   "cond": "VOUT - VIN of the reverse voltage protection",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 2100.0,
+   "cond": "from the enable to 90 %, VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "max": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trip_current_A": {
+   "min": 3.05,
+   "typ": 4.2,
+   "max": 4.5,
+   "cond": "VIN 5 V, slow current ramp, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "VIN 2.7 to 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.75,
+   "cond": "VIN 2.7 to 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "typ": 10.0,
+   "cond": "from the fault to FLG",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     45.5
+    ],
+    [
+     0.0,
+     52.0
+    ],
+    [
+     25.0,
+     56.5
+    ],
+    [
+     50.0,
+     61.5
+    ],
+    [
+     75.0,
+     66.5
+    ],
+    [
+     100.0,
+     72.5
+    ],
+    [
+     125.0,
+     78.0
+    ]
+   ],
+   "cond": "typical, VIN 5 V, TSOT-23-5 (FC)",
+   "method": "digitized",
+   "loc": "p. 8 On Resistance vs. Temperature",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.7,
+     100.0
+    ],
+    [
+     3.0,
+     85.5
+    ],
+    [
+     3.5,
+     71.5
+    ],
+    [
+     4.0,
+     64.5
+    ],
+    [
+     4.5,
+     60.0
+    ],
+    [
+     5.0,
+     57.0
+    ],
+    [
+     5.5,
+     54.5
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "loc": "p. 8 On Resistance vs. Input Voltage",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

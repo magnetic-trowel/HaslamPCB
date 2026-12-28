@@ -1,0 +1,348 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC2804DTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC2804DTR: current-mode PWM controller for one external MOSFET, starts at 12.5 V, duty cycle to 50 %, 1 A gate driver, internal soft start and blanking, clock by a resistor and a capacitor to 1 MHz, SOIC-8 (D0008A).",
+ "family": "UCC2800 to UCC2805",
+ "variants": [
+  {
+   "mpn": "UCC2800DTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2801DTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2802DTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2803DTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2804DTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC2805DTR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc2800.pdf",
+   "revision": "SLUS270H - MARCH 1999 - REVISED APRIL 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "5518728244e33a63a4e29e8a3d4d8a71dc201ae852ea822c3a4d12d685db16ec"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "CS",
+   "4": "RC",
+   "5": "GND",
+   "6": "OUT",
+   "7": "VCC",
+   "8": "REF"
+  },
+  "src": "ds",
+  "loc": "p. 52 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "max": 11.0,
+   "cond": "from a low-impedance source",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.56,
+   "cond": "FB, COMP 2.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "FB 0 V, CS 0 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 117.9,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 12.0,
+   "cond": "low-impedance source",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 60.8,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 1.1,
+   "typ": 1.65,
+   "max": 1.8,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "COMP 5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1420.0,
+   "typ": 1550.0,
+   "max": 1680.0,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 41.0,
+   "max": 70.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 44.0,
+   "max": 75.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "COMP rising from 0.5 V to REF - 1 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 12.0,
+   "typ": 13.5,
+   "max": 15.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.5,
+   "typ": 12.5,
+   "max": 13.5,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.6,
+   "typ": 8.3,
+   "max": 9.0,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 3.5,
+   "typ": 4.2,
+   "max": 5.1,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 48.0,
+   "typ": 49.0,
+   "max": 50.0,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.925,
+   "typ": 5.0,
+   "max": 5.075,
+   "cond": "REF pin, TJ 25 C, 0.2 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 40.0,
+   "typ": 46.0,
+   "max": 52.0,
+   "cond": "VCC 10 V, 100 kohm and 330 pF at RC, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  },
+  "clock_setting": {
+   "expr": "f_OSC = 1.5/(R*C), R from REF to RC, C from RC to GND; the output switches at half of it",
+   "src": "ds",
+   "loc": "p. 4 eq. 1",
+   "method": "text",
+   "check": "computed: 100 kohm, 330 pF: 45.5 kHz, the table names 46 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 7 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 38 kohm, 10 kohm: 12 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names operation to 1 MHz and no lower end."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range of -40 to 125 C and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

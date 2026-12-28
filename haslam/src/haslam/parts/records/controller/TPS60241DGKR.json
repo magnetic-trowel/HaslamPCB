@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS60241DGKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS60241DGKR: Low-noise regulated charge pump that steps down or up, 5 V fixed output, 25 mA from an input up to 5.5 V, 170 uV rms output noise, 160 kHz, two flying capacitors, VSSOP-8 (DGK).",
+ "family": "TPS6024x",
+ "variants": [
+  {
+   "mpn": "TPS60240DGKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS60241DGKR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS60242DGKT",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS60243DGKR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps60240.pdf",
+   "revision": "SLVS372C - JUNE 2001 - REVISED OCTOBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4007da9d5de052922812c303acb71f8a364667f5e9204e0c25f3c4c53703e31f"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "typ": 0.025,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "no load, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 100.0,
+   "typ": 160.0,
+   "max": 300.0,
+   "cond": "internal clock",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_short_A": {
+   "max": 0.08,
+   "cond": "short-circuit output current",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "recovers at 140 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 174.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 66.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 95.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 8.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 94.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "output_V": {
+   "min": 4.875,
+   "typ": 5.0,
+   "max": 5.125,
+   "cond": "3 to 5.5 V input, up to 25 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal clock, 160 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 internal clock source",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "160 kHz, V_IN 5 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 6250 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output of the version, 2.7, 3, 3.3 or 5 V",
+   "src": "ds",
+   "loc": "p. 5 output voltage",
+   "check": "TPS60240: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum, 125 C, is printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet holds no land pattern"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "only the current into a shorted output is printed, see current_short_A"
+  }
+ ],
+ "notes": [
+  "Body from the DGK0008A drawing that other TI sheets carry for this package; this sheet holds no drawing."
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "EN",
+   "3": "C2-",
+   "4": "GND",
+   "5": "C1-",
+   "6": "VIN",
+   "7": "C1+",
+   "8": "C2+"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

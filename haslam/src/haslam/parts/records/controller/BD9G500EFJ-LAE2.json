@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9G500EFJ-LAE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9G500EFJ-LAE2: 7 to 76 V input, 5 A non-synchronous (external Schottky) buck, 100 mohm switch, 100 to 650 kHz, current-mode control with external compensation, HTSOP-J8.",
+ "family": "BD9G500EFJ-LA (the same sheet covers BD9G500UEFJ-LA)",
+ "variants": [
+  {
+   "mpn": "BD9G500EFJ-LAE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9g500efj-la-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "f3180649c0085f0e274f2ff576658b607f87e9ab4f039c2ae22d81ddab770a9c",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "HTSOP-J8, exposed pad",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 35; exposed pad: joined to the ground plane of the board",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.0
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "COMP",
+   "4": "FB",
+   "5": "RT",
+   "6": "EN",
+   "7": "BOOT",
+   "8": "VIN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 76.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 80.0,
+   "cond": "85 V for 1 ms at a duty of 50 % or less",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, absolute maximum ratings (the only junction limit printed)",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 24.3,
+   "cond": "4-layer board (2s2p), 112.8 on one layer",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 1500.0,
+   "cond": "VFB 3.0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VEN 0, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "TJ -40 to 125 C, VIN 48 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "47 kohm from RT to GND, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 650.0,
+   "cond": "resistor at RT, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "50 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 6.4,
+   "typ": 8.0,
+   "cond": "without switching, open loop, not tested at outgoing inspection (note 5)",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "uvlo_falling_V": {
+   "min": 6.1,
+   "typ": 6.4,
+   "max": 6.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "TJ -40 to 125 C, VIN 48 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "TJ -40 to 125 C, VIN 48 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "TJ -40 to 125 C, VIN 48 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 15.0,
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "TJ -40 to 125 C, VIN 48 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 350.0,
+   "cond": "shortest output pulse the setting may ask for (note 2)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gm_uS": {
+   "typ": 200.0,
+   "cond": "TJ -40 to 125 C, VIN 48 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 28"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 14.0,
+   "cond": "TJ -40 to 125 C, VIN 48 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 28"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "cond": "highest: VIN times 0.97",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.5 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT[kohm] = 18423/f_SW[kHz]^1.127, RT from RT to GND",
+   "src": "ds",
+   "loc": "p. 26",
+   "check": "computed: 200 kHz: 47.0 kohm; the table gives 200 kHz with 47 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), R1 from VOUT to FB (the sum of two resistors in the sheet), R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 28",
+   "check": "computed: R1 40 kohm, R2 10 kohm: 5.0 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

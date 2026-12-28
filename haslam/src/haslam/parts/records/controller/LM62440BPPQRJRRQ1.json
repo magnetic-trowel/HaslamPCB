@@ -1,0 +1,260 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM62440BPPQRJRRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM62440BPPQRJRRQ1: 3-36 V input, 4 A automotive synchronous step-down converter with symmetrical input pins, 3.3 V fixed output, 2.1 MHz, light load mode and spread spectrum by a pin, QFN with 14 pins, VQFN-HR-14 (RJR0014A).",
+ "family": "LM62440-Q1",
+ "variants": [
+  {
+   "mpn": "LM62440APPQRJRRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM62440ALPQRJRRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM62440BPPQRJRRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM62440BLPQRJRRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM62440CPPQRJRRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM62440CLPQRJRRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm62440-q1.pdf",
+   "revision": "SNVSAW8E - MARCH 2020 - REVISED APRIL 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "6ae0d287dc6c9e980493a67a5bf0c9370937e52e5923f6ea5ac4221bb9c4118c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions; 3.95 V to start",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN1, VIN2",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_ja_K_W": {
+   "typ": 25.0,
+   "cond": "on the LM61460-Q1 evaluation board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 18.0,
+   "cond": "into VIN, not switching, BIAS at 5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.6,
+   "max": 6.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 41.0,
+   "max": 82.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 21.0,
+   "max": 45.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 55.0,
+   "max": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 65.0,
+   "max": 85.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "min": 158.0,
+   "typ": 168.0,
+   "max": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.0,
+   "typ": 7.0,
+   "max": 8.1,
+   "cond": "high side, duty cycle near 0",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 4.0,
+   "typ": 4.8,
+   "max": 5.4,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1900.0,
+   "typ": 2100.0,
+   "max": 2300.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "output_V": {
+   "min": 3.2587,
+   "typ": 3.3,
+   "max": 3.3413,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 2.1 MHz; MODE/SYNC takes 200 to 2200 kHz",
+   "src": "ds",
+   "loc": "p. 3 device comparison table",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output, 3.3 V; FB goes to the output",
+   "src": "ds",
+   "loc": "p. 3 device comparison table",
+   "check": "3.3 V"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.263 V - 1), R_ENT from the input to EN, R_ENB from EN to ground; V_OFF = V_ON*(1 - 0.28)",
+   "src": "ds",
+   "loc": "p. 37 eq. 12, with the thresholds of p. 6",
+   "check": "on at 6 V with R_ENB 100 kohm: 375.1 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable versions have 1 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the corner lands are L-shaped, which the record cannot hold; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-14 (RJR0014A)",
+  "body_mm": [
+   4,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "BIAS",
+   "2": "VCC",
+   "3": "AGND",
+   "4": "FB",
+   "5": "PGOOD",
+   "6": "MODE/SYNC",
+   "7": "EN",
+   "8": "VIN1",
+   "9": "PGND1",
+   "10": "SW",
+   "11": "PGND2",
+   "12": "VIN2",
+   "13": "RBOOT",
+   "14": "CBOOT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

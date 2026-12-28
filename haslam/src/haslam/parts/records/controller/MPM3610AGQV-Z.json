@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPM3610AGQV-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MPM3610AGQV-Z: 4.5 to 21 V input, 1.2 A synchronous buck module with a 1 uH inductor inside, 90/40 mohm switches, 2 MHz, current-mode control with internal compensation, power good, QFN-20 3 x 5 x 1.6 mm.",
+ "family": "MPM3610A",
+ "variants": [
+  {
+   "mpn": "MPM3610AGQV-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/289c/A700000013717959.pdf",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "60d5846ad4a78791a9c4e05d0d35aaa0eede386b5d424917b09178ee49bed3ed",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-20 3 x 5 mm, module",
+  "body_mm": [
+   5.0,
+   3.0,
+   1.65
+  ],
+  "loc": "body: nominal size and greatest height of the package drawing; pins from p. 11",
+  "pins": {
+   "1": "FB",
+   "2": "VCC",
+   "3": "AGND",
+   "4": "SW",
+   "5": "SW",
+   "6": "SW",
+   "7": "OUT",
+   "8": "OUT",
+   "9": "OUT",
+   "10": "NC",
+   "11": "BST",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "NC",
+   "16": "IN",
+   "17": "EN",
+   "18": "PG",
+   "19": "NC",
+   "20": "NC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 21.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VIN times the largest duty cycle",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 6.5,
+   "max": 8.0,
+   "cond": "VEN 0, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 390.0,
+   "cond": "VFB 1 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "inductor_dcr_mohm": {
+   "typ": 60.0,
+   "cond": "inductor, dc",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 2.3,
+   "typ": 3.0,
+   "cond": "below 40 % duty",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1600.0,
+   "typ": 2000.0,
+   "max": 2400.0,
+   "cond": "VFB 0.75 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 78.0,
+   "typ": 83.0,
+   "max": 88.0,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 30.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.786,
+   "typ": 0.798,
+   "max": 0.81,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.4,
+   "max": 1.6,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.4,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.6,
+   "typ": 0.675,
+   "max": 0.75,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_V": {
+   "min": 4.75,
+   "typ": 4.9,
+   "max": 5.05,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "min": 0.8,
+   "typ": 1.6,
+   "max": 2.4,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 30.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "1600 to 2400 kHz at 25 C.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.798 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "computed: R1 102 kohm, R2 32.4 kohm: 3.31 V"
+  }
+ },
+ "notes": [
+  "The inductor and the capacitors at VCC and BST are inside the module."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

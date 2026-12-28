@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR36506R5RPER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR36506R5RPER: 3.6-65 V input (70 V transient), 0.6 A synchronous step-down converter with integrated 560/280 mohm switches, 5 V fixed output, 200 kHz to 2.2 MHz by a resistor, pulse skipping at light load, internal compensation and soft start, 1 V reference, power good, 2 x 2 mm, VQFN-HR-9 (RPE0009B).",
+ "family": "LMR36506",
+ "variants": [
+  {
+   "mpn": "LMR36506RRPER",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR36506R3RPER",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR36506R5RPER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr36506.pdf",
+   "revision": "SNVSBB6C - DECEMBER 2019 - REVISED JANUARY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "661995ffe62892b60b4295c9a05819b50fcaaea52dfb11e6e2a1402af31ec150"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.6,
+   "max": 65.0,
+   "cond": "recommended operating conditions, after start",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 70.3,
+   "cond": "SW to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.6,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 340.0,
+   "typ": 400.0,
+   "max": 460.0,
+   "cond": "39.2 kohm; 1 MHz with RT to VCC, 2.2 MHz with RT to GND",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 40.0,
+   "typ": 57.0,
+   "max": 80.0,
+   "cond": "VIN 24 V, 0.6 A",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.87,
+   "typ": 1.0,
+   "max": 1.11,
+   "cond": "short circuit, high side",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 0.6,
+   "typ": 0.7,
+   "max": 0.752,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 560.0,
+   "max": 920.0,
+   "cond": "0.3 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 280.0,
+   "max": 460.0,
+   "cond": "0.3 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 1.6,
+   "cond": "EN at 0 V, VIN 24 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.4,
+   "max": 3.5,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.45,
+   "typ": 3.0,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.16,
+   "typ": 1.263,
+   "max": 1.36,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 3.125,
+   "typ": 3.15,
+   "max": 3.22,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "min": 158.0,
+   "typ": 168.0,
+   "max": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 84.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 47.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 26.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 25.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "output_V": {
+   "min": 4.93,
+   "typ": 5.0,
+   "max": 5.07,
+   "cond": "forced PWM",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 0.8,
+   "typ": 1.2,
+   "max": 1.7,
+   "cond": "VIN pin, not switching, VIN 24 V; 14 min, 18 typ, 22 max more into VOUT/BIAS",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT to VCC: 1 MHz; RT to GND: 2.2 MHz; a resistor from RT to GND sets 200 kHz to 2.2 MHz by the curve of figure 7-4, no formula in the sheet",
+   "src": "ds",
+   "loc": "p. 14 table 7-1",
+   "set_by": "resistor",
+   "check": "39.2 kohm: 0.4 MHz typ in the table on p. 8"
+  },
+  "output_setting": {
+   "expr": "Fixed output versions have the divider inside, VOUT/BIAS tied to V_OUT; the adjustable one: V_OUT = 1.0 V*(1 + R_FBT/R_FBB), R_FBT from V_OUT to FB, R_FBB from FB to GND",
+   "src": "ds",
+   "loc": "p. 30 eq. 6",
+   "check": "V_OUT 5 V, R_FBB 24.9 kohm: R_FBT 99.6 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "printed for the adjustable version only; in a fixed version the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the corner lands are L-shaped and were not transcribed; see the drawing on p. 45"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-9 (RPE0009B)",
+  "body_mm": [
+   2,
+   2,
+   1
+  ],
+  "pins": {
+   "1": "RT",
+   "2": "PGOOD",
+   "3": "EN/UVLO",
+   "4": "VIN",
+   "5": "SW",
+   "6": "BOOT",
+   "7": "VCC",
+   "8": "VOUT/BIAS",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM84209RKHR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM84209RKHR: 4.5-28 V input, 2.5 A step-down module with integrated inductor, output of 1.2 to 6 V by a divider, 750 kHz, pulse skipping at light load, 4.5x4 mm QFN-9, QFN-9 (RKH0009A).",
+ "family": "TPSM84209",
+ "variants": [
+  {
+   "mpn": "TPSM84209RKHR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm84209.pdf",
+   "revision": "SLVSE31C - JANUARY 2018 - REVISED JULY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "8ba688bee3297b33a45e99ccbb4d9094f3fadda9b6729e97fd7f367f3b76e60c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.7,
+   "cond": "test board of the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 17.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.1,
+   "max": 4.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.581,
+   "typ": 0.596,
+   "max": 0.611,
+   "cond": "25 C, 0.2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 4.8,
+   "cond": "output overcurrent threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "output overcurrent"
+  },
+  "soft_start_ms": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 578.0,
+   "typ": 750.0,
+   "max": 923.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 750 kHz",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "750 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 367 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "check": "V_OUT 3.3 V with R_FBB 2.21 kohm: R_FBT = 9.945 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives only the shutdown current"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "large solder mask defined lands with notched edges; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "QFN-9 (RKH0009A)",
+  "body_mm": [
+   4.5,
+   4,
+   2.1
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "VIN",
+   "3": "VOUT",
+   "4": "SW",
+   "5": "SW",
+   "6": "DNC",
+   "7": "DNC",
+   "8": "GND",
+   "9": "EN"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "reference_V"
+   ],
+   "says": "reference_V: the table has 0.596 V typ (p. 5), the equation of the output voltage calculates with 0.6 V; they disagree by 0.7 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

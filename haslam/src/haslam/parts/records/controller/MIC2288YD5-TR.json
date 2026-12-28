@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC2288YD5-TR",
+ "manufacturer": "Microchip (formerly Micrel)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MIC2288YD5-TR: 2.5 to 10 V input, boost up to 34 V, bipolar switch with 0.55 V saturation at 1 A and 1.2 A current limit, external Schottky, 1.2 MHz, internal compensation, thin SOT-23-5.",
+ "family": "MIC2288 (D5: thin SOT-23-5, ML: 2 x 2 mm MLF-8 with an overvoltage pin)",
+ "variants": [
+  {
+   "mpn": "MIC2288YD5-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bf1a9cdf1643e4145951931bc53dca30.pdf?productCode=C220754",
+   "revision": "M9999-042205",
+   "retrieved": "2026-12-25",
+   "sha256": "50fa671174731710069908db6d6f87e787e87001e32f8f2f5fb295fd37339f14",
+   "note": "copy of the maker's sheet kept by LCSC under C220754"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-5",
+  "loc": "pins from p. 2",
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 34.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "switch_current_abs_max_A": {
+   "max": 2.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 256.0,
+   "cond": "thin SOT-23-5",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 10.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_V": {
+   "min": 1.8,
+   "typ": 2.1,
+   "max": 2.4,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 2800.0,
+   "max": 5000.0,
+   "cond": "VFB 2 V, not switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.227,
+   "typ": 1.24,
+   "max": 1.252,
+   "cond": "1.215 to 1.265 V over temperature",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V, VOUT 10 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "typ": 1.2,
+   "cond": "TA 25 C, VIN and VEN 3.6 V, VOUT 10 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_vce_sat_V": {
+   "typ": 0.55,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 5.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V, VOUT 10 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "TA 25 C, VIN and VEN 3.6 V, VOUT 10 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA 25 C, VIN and VEN 3.6 V, VOUT 10 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 1050.0,
+   "typ": 1200.0,
+   "max": 1350.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V, VOUT 10 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V, VOUT 10 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "1.05 to 1.35 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.24 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "computed: R1 43.2 kohm, R2 5 kohm: 11.95 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

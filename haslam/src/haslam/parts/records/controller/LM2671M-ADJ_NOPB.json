@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2671M-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2671M-ADJ: 8-40 V input, 0.5 A non-synchronous (external Schottky) step-down converter with an integrated 0.25 ohm high-side switch, 260 kHz fixed frequency with synchronisation input, internal voltage-mode compensation, adjustable output, ON/OFF and soft start pins, SOIC-8 (D0008A).",
+ "family": "LM2671 (fixed 3.3, 5, 12 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM2671M-ADJ/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2671M-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2671M-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2671M-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2671N-ADJ/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2671.pdf",
+   "revision": "SNVS008L - SEPTEMBER 1998 - REVISED JUNE 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "938807a912c2a36c4226a3392305504163100c96376fbc73d1456508404d7beb"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "load range of the output specification",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 260.0,
+   "max": 275.0,
+   "cond": "typical at 25 C, limits -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.62,
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "25 C; 0.575 to 1.25 A from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (switch), pulse by pulse"
+  },
+  "switch_high_side_mohm": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "0.5 A, 25 C; 0.6 ohm max from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3600.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "ON/OFF 0 V, 25 C; 150 max from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 95.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "ON/OFF, limit for on over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "ON/OFF, limit for off over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "enable_pullup_uA": {
+   "min": 7.0,
+   "typ": 20.0,
+   "max": 37.0,
+   "cond": "out of ON/OFF at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "sync_range_kHz": {
+   "max": 400.0,
+   "cond": "external clock at SYNC, which has to be above the internal frequency; printed in the TYP column",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_threshold_V": {
+   "min": 0.53,
+   "typ": 0.63,
+   "max": 0.73,
+   "cond": "limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 1.5,
+   "typ": 4.5,
+   "max": 6.9,
+   "cond": "limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_V": {
+   "min": 8.0,
+   "max": 40.0,
+   "cond": "full load; 6.5 V and up for 0.25 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.192,
+   "typ": 1.21,
+   "max": 1.228,
+   "cond": "25 C, 20 mA to 500 mA; 1.174 to 1.246 V from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 85.0,
+   "cond": "VFB 1.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.0,
+   "cond": "SOIC-8 with about 1 in2 of copper",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 260 kHz typ, 225 to 275 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "260 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 1058 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "ADJ: V_OUT = 1.21 V*(1 + R2/R1), R1 from FB to ground, 240 ohm to 1.5 kohm, R2 from V_OUT to FB; fixed versions: FB to the output capacitor",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "R1 1 kohm, R2 15.53 kohm: 1.21*16.53 = 20.0 V (computed); the example of the sheet asks for 20 V"
+  },
+  "soft_start": {
+   "expr": "C_SS = 4.5 uA*t_SS/(0.63 V + 2.6 V*(V_OUT + V_D)/V_IN), V_D the drop of the diode, 0.4 V",
+   "src": "ds",
+   "loc": "p. 19 eq. 1",
+   "check": "10 ms, V_IN 24 V, V_OUT 5 V: 37.0 nF (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "notes": [
+  "A part number with X after the package letters is the same part on a reel."
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "SS",
+   "3": "SYNC",
+   "4": "FB",
+   "5": "ON/OFF",
+   "6": "GND",
+   "7": "VIN",
+   "8": "VSW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 D0008A land pattern"
+ }
+}

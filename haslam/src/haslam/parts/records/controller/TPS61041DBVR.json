@@ -1,0 +1,265 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61041DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61041DBVR: 1.8-6 V input non-synchronous step-up converter with an integrated 30 V, 750 mohm switch, 250 mA peak current limit with a minimum off time of 400 ns (PFM, up to 1 MHz), output up to 28 V, SOT-23-5 (DBV0005A).",
+ "family": "TPS61040 (400 mA) and TPS61041 (250 mA)",
+ "variants": [
+  {
+   "mpn": "TPS61041DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS61040DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61041.pdf",
+   "revision": "SLVS413L - OCTOBER 2002 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "279330d35424cc3bba166755f52de918d296eec19b290ad0f1e19e9161d3b11e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 28.0,
+   "cond": "from VIN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 28.0,
+   "max": 50.0,
+   "cond": "not switching, VFB 1.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.5,
+   "max": 1.7,
+   "cond": "undervoltage lockout threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 250.0,
+   "typ": 400.0,
+   "max": 550.0,
+   "cond": "minimum off time",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_max_us": {
+   "min": 4.0,
+   "typ": 6.0,
+   "max": 7.5,
+   "cond": "maximum on time",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 750.0,
+   "max": 1250.0,
+   "cond": "VIN 2.4 V, 200 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.215,
+   "typ": 0.25,
+   "max": 0.285,
+   "cond": "TPS61041",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "reference_V": {
+   "min": 1.208,
+   "typ": 1.233,
+   "max": 1.258,
+   "cond": "feedback trip point, VIN 1.8 to 6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "max": 1000.0,
+   "cond": "recommended maximum; the frequency follows the load",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "note": "no fixed clock"
+  },
+  "theta_ja_K_W": {
+   "typ": 205.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 118.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 34.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 12.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 33.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: the switch turns on when FB is low and off at the peak current, with a minimum off time of 400 ns",
+   "src": "ds",
+   "loc": "p. 5 minimum off time and current limit",
+   "check": "f stays below 1/(t_on + 400 ns); the sheet recommends at most 1 MHz",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.233 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 5",
+   "check": "V_OUT 18 V with R2 160 kohm: R1 = 2176 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 DBV0005A land pattern"
+ }
+}

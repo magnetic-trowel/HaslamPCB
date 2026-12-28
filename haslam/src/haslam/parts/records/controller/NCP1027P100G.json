@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1027P100G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1027P100G: offline flyback switcher with a 700 V, 5.8 ohm MOSFET and a 0.8 A peak limit, 100 kHz with jitter and skip cycle, ramp compensation by a resistor, brown-out input, over-power input, optocoupler at the feedback pin, PDIP-7 (case 626A).",
+ "family": "NCP1027",
+ "variants": [
+  {
+   "mpn": "NCP1027P065G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1027P100G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1027-d.pdf",
+   "revision": "Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "6a480068f47df011479a8dd01c7faaa1b0b3e4c92ddf5b06eefbbb11259248d0"
+  }
+ ],
+ "package": {
+  "name": "PDIP-7 (case 626A)",
+  "body_mm": [
+   9.59,
+   6.6,
+   5.33
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "RAMP",
+   "3": "BO",
+   "4": "FB",
+   "5": "DRAIN",
+   "7": "OPP",
+   "8": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 30"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.72,
+   "typ": 0.8,
+   "max": 0.88,
+   "cond": "FB open, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "no copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vcc_abs_max_V": {
+   "min": -0.3,
+   "max": 10.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "drain",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_1cm2_K_W": {
+   "typ": 75.0,
+   "cond": "1 cm2 of 35 um copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 7.9,
+   "typ": 8.5,
+   "max": 8.9,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.7,
+   "typ": 7.2,
+   "max": 7.9,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 1.2,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 1.4,
+   "max": 1.9,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 5800.0,
+   "max": 7000.0,
+   "cond": "100 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 3.5,
+   "typ": 6.0,
+   "max": 8.0,
+   "cond": "VCC 0.2 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 200.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 74.0,
+   "typ": 80.0,
+   "max": 87.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.51,
+   "typ": 0.57,
+   "max": 0.62,
+   "cond": "pin 3",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 40.0,
+   "typ": 55.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 160.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 100 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part starts from the drain; an auxiliary winding supplies VCC, which a clamp holds."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the supply current while switching (supply_mA)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "See vcc_abs_max_V and sw_abs_max_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum junction temperature is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

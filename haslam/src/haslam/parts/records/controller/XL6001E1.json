@@ -1,0 +1,177 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL6001E1",
+ "manufacturer": "XLSEMI",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL6001E1: 3.6 to 24 V input, boost LED driver, 32 V 110 mohm switch with 2 A current limit, 220 mV sense voltage, external Schottky, 400 kHz, SOP-8.",
+ "family": "XL6001",
+ "variants": [
+  {
+   "mpn": "XL6001E1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9757be454b434035925102f5418ae9a4.pdf?productCode=C73343",
+   "revision": "Rev 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "7ec9a6bcadd111b4c8fa987bd33e87f3dae10fe9d60bef79f40b0075a5d8e512",
+   "note": "copy of the maker's sheet kept by LCSC under C73343"
+  }
+ ],
+ "package": {
+  "name": "SOP-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "loc": "p. 9: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "FB",
+   "4": "NC",
+   "5": "SW",
+   "6": "SW",
+   "7": "GND",
+   "8": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "free air, no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 3.6,
+   "max": 24.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "reference_V": {
+   "min": 0.209,
+   "typ": 0.22,
+   "max": 0.231,
+   "cond": "LED current sense, VIN 5 to 12 V, 24 V output",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 5000.0,
+   "cond": "VEN 2 V, VFB at VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 320.0,
+   "typ": 400.0,
+   "max": 480.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 2.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "switch_mohm": {
+   "typ": 110.0,
+   "max": 120.0,
+   "cond": "2 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "typ": 1.4,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "typ": 0.8,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 400 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "320 to 480 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.22 V/R_S, R_S from FB to GND",
+   "src": "ds",
+   "loc": "p. 3 figure 4",
+   "check": "computed: 0.68 ohm: 324 mA (0.68 ohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

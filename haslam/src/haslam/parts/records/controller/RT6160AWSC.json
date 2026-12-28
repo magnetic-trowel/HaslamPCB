@@ -1,0 +1,380 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT6160AWSC",
+ "manufacturer": "Richtek",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT6160AWSC: 2.2 to 5.5 V input, 3 A synchronous buck-boost with four switches, 25/38 mohm, 2.2 MHz, constant on-time control, 2.025 to 5.2 V output set over I2C, 2 uA quiescent current, 15-ball WL-CSP.",
+ "family": "RT6160A",
+ "variants": [
+  {
+   "mpn": "RT6160AWSC",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt61/rt6160a/product-data-sheets/pdf/DS6160A-05.pdf",
+   "revision": "DS6160A-05",
+   "retrieved": "2026-12-25",
+   "sha256": "10670f89a64089a5ad6c7e9e5753e950485dfa7fc4cb236f28bc1cf0e7682549",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WL-CSP-15B 1.4x2.3, 0.4 mm pitch",
+  "body_mm": [
+   2.3,
+   1.4,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.4,
+    -0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "A2",
+    0.0,
+    -0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "A3",
+    0.4,
+    -0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "B1",
+    -0.4,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "B2",
+    0.0,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "B3",
+    0.4,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "C1",
+    -0.4,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "C2",
+    0.0,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "C3",
+    0.4,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "D1",
+    -0.4,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "D2",
+    0.0,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "D3",
+    0.4,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "E1",
+    -0.4,
+    0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "E2",
+    0.0,
+    0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "E3",
+    0.4,
+    0.8,
+    0.24,
+    0.24
+   ]
+  ],
+  "loc": "p. 31: nominal body, greatest height; p. 32: 0.24 mm round pads (not solder-mask defined, 0.34 mm opening), 0.40 pitch. Pins from p. 4",
+  "pins": {
+   "A1": "EN",
+   "A2": "VIN",
+   "A3": "VIN",
+   "B1": "VSEL",
+   "B2": "SW1",
+   "B3": "SW1",
+   "C1": "AGND",
+   "C2": "PGND",
+   "C3": "PGND",
+   "D1": "SCL",
+   "D2": "SW2",
+   "D3": "SW2",
+   "E1": "SDA",
+   "E2": "VOUT",
+   "E3": "VOUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "SW1 and SW2",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "output_abs_max_V": {
+   "min": -0.3,
+   "max": 6.2,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "theta_ja_K_W": {
+   "typ": 53.0,
+   "cond": "4-layer board (JEDEC 51-7)",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 2.025,
+   "max": 5.2,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "VIN from 3 V up",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "inductor_uH": {
+   "min": 0.39,
+   "max": 0.56,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "cout_uF": {
+   "min": 16.0,
+   "cond": "effective, bias counted",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 2.11,
+   "typ": 2.14,
+   "max": 2.19,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_falling_V": {
+   "min": 2.02,
+   "typ": 2.05,
+   "max": 2.08,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.09,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "IOUT 0, not switching",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_leakage_uA": {
+   "typ": 1.0,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 25.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 38.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "lx_discharge_ohm": {
+   "typ": 5.0,
+   "cond": "output, VEN 0",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 8",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 4.0,
+   "typ": 4.5,
+   "max": 5.0,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "typ": 2200.0,
+   "cond": "boost or buck operation",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "on_time_min_ns": {
+   "min": 20.0,
+   "max": 60.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "off_time_min_ns": {
+   "min": 20.0,
+   "max": 60.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA and TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 8.5,
+   "cond": "SW1 and SW2, below 50 ns",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.2 MHz in boost or buck operation fixed",
+   "src": "ds",
+   "loc": "p. 9 switching frequency",
+   "check": "0.5 to 3 MHz over the operating range (forced PWM, 100 mA).",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.025 V + n*25 mV, n = 0 to 127 in the register VOUT1 (VSEL low) or VOUT2 (VSEL high)",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "n = 51: 3.3 V, the default at VSEL low; 3.45 V at VSEL high."
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set by a register, with no feedback pin; the sheet gives an accuracy of -1 to 1 % in forced PWM."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

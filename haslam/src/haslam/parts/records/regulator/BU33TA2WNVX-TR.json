@@ -1,0 +1,734 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BU33TA2WNVX-TR",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "BU33TA2WNVX-TR: 200 mA CMOS low-dropout regulator with enable and output discharge, 3.3 V fixed output, 2.5-5.5 V input, 40 uA quiescent current, for 1 uF ceramic capacitors, XSON-4 1.2x1.6 (SSON004X1216).",
+ "family": "BUxxTA2WNVX",
+ "variants": [
+  {
+   "mpn": "BU18TA2WNVX-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BU25TA2WNVX-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BU33TA2WNVX-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/linear_regulator/buxxta2wnvx-e.pdf",
+   "revision": "2011.01 - Rev.C",
+   "retrieved": "2026-12-25",
+   "sha256": "0c091aa291d5e57c647ffe7b8f1ce1953a7f372dce6875fc3bff3039f564b053"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 95.0,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "STBY at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 100.0,
+   "max": 800.1,
+   "cond": "0.01 to 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/80 mV; times 1/.09999"
+  },
+  "current_limit_A": {
+   "min": 0.25,
+   "typ": 0.4,
+   "max": 0.7,
+   "cond": "output 20 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.02,
+   "typ": 0.07,
+   "max": 0.15,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "cout_min_uF": {
+   "min": 0.5,
+   "typ": 1.0,
+   "cond": "ceramic; the value that must remain over temperature and bias",
+   "src": "ds",
+   "loc": "p. 2 output capacitor"
+  },
+  "vout_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "10 uA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.99x,1.01x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.667,
+   "max": 16.67,
+   "cond": "10 uA, VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/20 mV; times 1/1.2"
+  },
+  "psrr_dB": {
+   "min": 55.0,
+   "typ": 65.0,
+   "cond": "10 mA, -20 dBV of ripple",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "VIN = 0.98*VOUT",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 10000.0,
+   "cond": "stable at every point of the figure: example of the sheet; the hatched stable region goes down to the bottom of the figure, 0.01 ohm",
+   "src": "ds",
+   "loc": "p. 5 Fig. 4 stability area",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     60.0
+    ],
+    [
+     0.005,
+     10.0
+    ],
+    [
+     0.025,
+     17.0
+    ],
+    [
+     0.1,
+     32.0
+    ],
+    [
+     0.2,
+     95.0
+    ]
+   ],
+   "cond": "example of the sheet; the hatched stable region goes down to the bottom of the figure, 0.01 ohm",
+   "src": "ds",
+   "loc": "p. 5 Fig. 4 stability area",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "BU18TA2WNVX-TR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.003701,
+     5.084
+    ],
+    [
+     0.007699,
+     12.05
+    ],
+    [
+     0.01159,
+     16.77
+    ],
+    [
+     0.01559,
+     23.74
+    ],
+    [
+     0.01948,
+     28.21
+    ],
+    [
+     0.02348,
+     35.16
+    ],
+    [
+     0.02737,
+     39.9
+    ],
+    [
+     0.03136,
+     46.85
+    ],
+    [
+     0.03631,
+     51.58
+    ],
+    [
+     0.0402,
+     58.53
+    ],
+    [
+     0.0442,
+     63.26
+    ],
+    [
+     0.04809,
+     70.22
+    ],
+    [
+     0.05209,
+     74.95
+    ],
+    [
+     0.05598,
+     81.9
+    ],
+    [
+     0.05998,
+     86.63
+    ],
+    [
+     0.06387,
+     93.59
+    ],
+    [
+     0.06787,
+     98.06
+    ],
+    [
+     0.07176,
+     105.3
+    ],
+    [
+     0.07576,
+     109.7
+    ],
+    [
+     0.08365,
+     123.7
+    ],
+    [
+     0.08754,
+     128.4
+    ],
+    [
+     0.09154,
+     135.4
+    ],
+    [
+     0.1004,
+     147.0
+    ],
+    [
+     0.1043,
+     154.0
+    ],
+    [
+     0.1083,
+     158.7
+    ],
+    [
+     0.1162,
+     172.6
+    ],
+    [
+     0.12,
+     177.4
+    ],
+    [
+     0.1279,
+     191.3
+    ],
+    [
+     0.1319,
+     196.0
+    ],
+    [
+     0.1398,
+     209.9
+    ],
+    [
+     0.1437,
+     214.7
+    ],
+    [
+     0.1595,
+     242.5
+    ],
+    [
+     0.1684,
+     254.2
+    ],
+    [
+     0.1881,
+     289.2
+    ],
+    [
+     0.1921,
+     293.7
+    ],
+    [
+     0.2,
+     307.9
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 21 Fig. 153 dropout voltage",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.003951,
+     42.12
+    ],
+    [
+     0.01175,
+     44.29
+    ],
+    [
+     0.01559,
+     45.88
+    ],
+    [
+     0.02828,
+     49.07
+    ],
+    [
+     0.03223,
+     50.67
+    ],
+    [
+     0.04002,
+     52.84
+    ],
+    [
+     0.04387,
+     54.43
+    ],
+    [
+     0.04771,
+     55.51
+    ],
+    [
+     0.05166,
+     57.11
+    ],
+    [
+     0.06435,
+     60.81
+    ],
+    [
+     0.06819,
+     62.41
+    ],
+    [
+     0.07214,
+     63.49
+    ],
+    [
+     0.07599,
+     65.09
+    ],
+    [
+     0.08773,
+     68.85
+    ],
+    [
+     0.09553,
+     72.04
+    ],
+    [
+     0.1004,
+     73.12
+    ],
+    [
+     0.1043,
+     74.72
+    ],
+    [
+     0.1082,
+     75.8
+    ],
+    [
+     0.1276,
+     83.27
+    ],
+    [
+     0.1315,
+     84.29
+    ],
+    [
+     0.1354,
+     85.95
+    ],
+    [
+     0.1403,
+     86.97
+    ],
+    [
+     0.152,
+     91.82
+    ],
+    [
+     0.1559,
+     92.84
+    ],
+    [
+     0.1754,
+     100.4
+    ],
+    [
+     0.1802,
+     101.4
+    ],
+    [
+     0.192,
+     106.2
+    ],
+    [
+     0.1958,
+     107.3
+    ],
+    [
+     0.1998,
+     108.9
+    ]
+   ],
+   "cond": "VIN 4.3 V; the curves at -40, 25 and 85 C end together",
+   "src": "ds",
+   "loc": "p. 21 Fig. 155 IOUT - IGND",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     149.0,
+     65.85
+    ],
+    [
+     197.1,
+     65.48
+    ],
+    [
+     296.7,
+     65.48
+    ],
+    [
+     392.5,
+     65.11
+    ],
+    [
+     503.3,
+     65.11
+    ],
+    [
+     590.7,
+     64.7
+    ],
+    [
+     689.9,
+     64.7
+    ],
+    [
+     806.0,
+     64.33
+    ],
+    [
+     1002.0,
+     64.33
+    ],
+    [
+     1605.0,
+     63.23
+    ],
+    [
+     1994.0,
+     62.12
+    ],
+    [
+     2479.0,
+     60.23
+    ],
+    [
+     2988.0,
+     59.09
+    ],
+    [
+     3970.0,
+     57.61
+    ],
+    [
+     4760.0,
+     56.35
+    ],
+    [
+     4936.0,
+     56.1
+    ],
+    [
+     5948.0,
+     55.73
+    ],
+    [
+     6949.0,
+     54.25
+    ],
+    [
+     7868.0,
+     53.51
+    ],
+    [
+     8950.0,
+     52.37
+    ],
+    [
+     10140.0,
+     52.0
+    ],
+    [
+     12420.0,
+     50.77
+    ],
+    [
+     14720.0,
+     49.74
+    ],
+    [
+     20090.0,
+     48.64
+    ],
+    [
+     25080.0,
+     47.12
+    ],
+    [
+     30220.0,
+     46.38
+    ],
+    [
+     38610.0,
+     44.77
+    ],
+    [
+     49720.0,
+     43.02
+    ],
+    [
+     60170.0,
+     41.92
+    ],
+    [
+     70290.0,
+     40.77
+    ],
+    [
+     87380.0,
+     38.8
+    ],
+    [
+     109600.0,
+     36.85
+    ],
+    [
+     125600.0,
+     35.6
+    ],
+    [
+     148900.0,
+     34.05
+    ],
+    [
+     173500.0,
+     32.22
+    ],
+    [
+     197000.0,
+     30.69
+    ],
+    [
+     223100.0,
+     28.81
+    ],
+    [
+     252600.0,
+     26.92
+    ],
+    [
+     275000.0,
+     25.09
+    ],
+    [
+     295100.0,
+     23.56
+    ],
+    [
+     404500.0,
+     23.19
+    ],
+    [
+     446600.0,
+     24.72
+    ],
+    [
+     502900.0,
+     26.55
+    ],
+    [
+     543600.0,
+     28.12
+    ],
+    [
+     596700.0,
+     30.01
+    ],
+    [
+     644900.0,
+     31.52
+    ],
+    [
+     708000.0,
+     33.31
+    ],
+    [
+     805300.0,
+     36.67
+    ],
+    [
+     893200.0,
+     39.78
+    ],
+    [
+     1001000.0,
+     43.02
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 4.3 V, 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 22 Fig. 162 ripple rejection vs. frequency",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
+  }
+ },
+ "notes": [
+  "The drawing on p. 27 shows an exposed pad of 0.75 x 0.8 mm; the pin table on p. 4 does not say what it connects to."
+ ],
+ "package": {
+  "name": "XSON-4 1.2x1.6 (SSON004X1216)",
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "STBY",
+   "4": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 27",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not given; the sheet has 220 mW at 25 C and a derating instead (p. 2)"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

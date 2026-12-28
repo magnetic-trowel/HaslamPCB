@@ -1,0 +1,188 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DW01A(PUOLOP)",
+ "manufacturer": "PUOLOP",
+ "class": "battery_protector",
+ "status": "research record",
+ "summary": "DW01A(PUOLOP): single-cell lithium battery protector for two external N-channel MOSFETs, overcharge 4.3 V, overdischarge 2.5 V, recovers from an overdischarge by itself, charges a cell at 0 V, SOT-23-6.",
+ "family": "PUOLOP DW01A, protector of one lithium cell for external MOSFETs",
+ "variants": [
+  {
+   "mpn": "DW01A(PUOLOP)",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0d2b2b5e8d1207bf276387cb4ff3a495.pdf?productCode=C351410",
+   "revision": "Rev B",
+   "retrieved": "2026-12-25",
+   "sha256": "37348f602e5e5d50fd60ea868b05e5c552bd965b0a94fcf937800f9b49d4c1b1",
+   "note": "copy of the maker's sheet kept by LCSC under C351410"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "pins": {
+   "1": "OD",
+   "2": "VM",
+   "3": "OC",
+   "4": "TD",
+   "5": "VCC",
+   "6": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 2 top view"
+ },
+ "params": {
+  "vbat_abs_max_V": {
+   "max": 10.0,
+   "cond": "VDD to VSS; the sheet prints \"0.3 to 10\"",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "overcharge_V": {
+   "min": 4.25,
+   "typ": 4.3,
+   "max": 4.35,
+   "cond": "cell voltage rising, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overcharge_release_V": {
+   "min": 4.05,
+   "typ": 4.1,
+   "max": 4.15,
+   "cond": "cell voltage falling, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overcharge_delay_ms": {
+   "typ": 110.0,
+   "max": 200.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overdischarge_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "cell voltage falling, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overdischarge_release_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "cell voltage rising, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overdischarge_delay_ms": {
+   "typ": 55.0,
+   "max": 200.0,
+   "cond": "VCC 3.6 V to 2.4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_overcurrent_delay_ms": {
+   "typ": 7.0,
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_delay_us": {
+   "typ": 400.0,
+   "max": 600.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "VCC 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "powerdown_uA": {
+   "max": 4.0,
+   "cond": "VCC 1.8 V; the part recovers from an overdischarge by itself",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sense_below_supply_max_V": {
+   "max": 24.0,
+   "cond": "VDD less VM; VM at most 0.3 V above VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "charge_0V_start_V": {
+   "min": 1.2,
+   "cond": "charger voltage that starts to charge a cell at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_overcurrent_V": {
+   "min": 0.13,
+   "typ": 0.15,
+   "max": 0.17,
+   "cond": "VM to GND, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_V": {
+   "min": 0.82,
+   "typ": 1.36,
+   "max": 1.75,
+   "cond": "VM to GND, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Other makers sell a DW01A with other thresholds, delays and currents: a board that names only DW01A leaves the maker open."
+ ],
+ "gaps": [
+  {
+   "key": "charge_overcurrent_V",
+   "reason": "The data sheet gives no protection against a charge overcurrent."
+  },
+  {
+   "key": "charge_overcurrent_delay_ms",
+   "reason": "The data sheet gives no protection against a charge overcurrent."
+  },
+  {
+   "key": "supply_V",
+   "reason": "The data sheet gives no operating range, only the absolute maximum vbat_abs_max_V and the thresholds."
+  },
+  {
+   "key": "package.body_mm",
+   "reason": "The data sheet has no package drawing."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

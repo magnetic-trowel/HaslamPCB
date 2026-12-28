@@ -1,0 +1,413 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5034MTCX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5034MTCX/NOPB: 13-100 V input dual interleaved controller with two gate drivers and two active-clamp outputs, 100 V start-up regulator, peak current mode, clock and duty limit by resistors, hiccup, TSSOP-20 (PW0020A).",
+ "family": "LM5034",
+ "variants": [
+  {
+   "mpn": "LM5034MTCX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5034.pdf",
+   "revision": "SNVS347A - FEBRUARY 2005 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "5654f1b503224e4f8deba297ba9100fe962e921c9839672a5332063ea9b26282"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-20 (PW0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "OVLP",
+   "2": "VIN",
+   "3": "COMP1",
+   "4": "CS1",
+   "5": "SS1",
+   "6": "UVLO",
+   "7": "VCC1",
+   "8": "OUT1",
+   "9": "AC1",
+   "10": "GND1",
+   "11": "GND2",
+   "12": "AC2",
+   "13": "OUT2",
+   "14": "VCC2",
+   "15": "RES",
+   "16": "SS2",
+   "17": "CS2",
+   "18": "COMP2",
+   "19": "DCL",
+   "20": "RT/SYNC"
+  },
+  "src": "ds",
+  "loc": "p. 35 PW0020A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 13.0,
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 183.0,
+   "typ": 200.0,
+   "max": 217.0,
+   "cond": "each output, RT 42.2 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 4300.0,
+   "max": 7000.0,
+   "cond": "outputs open, into VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "TSSOP-20",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 105.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vcc_V": {
+   "min": 7.4,
+   "typ": 7.7,
+   "max": 8.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 42.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.5,
+   "typ": 6.2,
+   "max": 6.9,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "current of the start-up regulator, UVLO 0 V, VIN 90 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.22,
+   "typ": 1.25,
+   "max": 1.28,
+   "cond": "UVLO pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 42.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 40.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 42.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 50.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 42.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 35.0,
+   "typ": 50.0,
+   "max": 65.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 42.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_13k7_kHz": {
+   "min": 530.0,
+   "typ": 600.0,
+   "max": 670.0,
+   "cond": "each output, RT 13.7 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 76.0,
+   "cond": "UVLO 1.3 V, RDCL equal to RT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 12.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 10.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 1.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 2.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 42.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 48 V, VCC 10 V, RT 42.2 kohm, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overlap_time_ns": {
+   "min": 75.0,
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "ROVLP 70 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 17100/f - 0.001*(f - 400), R_RT in kohm from RT/SYNC to GND1, f of the oscillator in kHz, twice the clock of each output",
+   "src": "ds",
+   "loc": "p. 14 eq. 1",
+   "method": "text",
+   "check": "computed: 400 kHz: 42.75 kohm; the table has 42.2 kohm for 200 kHz at each output",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "Table points only, no range."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

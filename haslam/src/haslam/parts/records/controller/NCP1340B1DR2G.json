@@ -1,0 +1,356 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1340B1DR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1340B1DR2G: current-mode flyback controller for an external MOSFET, quasi-resonant with valley lockout, 25 kHz lowest frequency, 700 V start-up source, brown-out detection, discharge of the X2 capacitors, over-power compensation, auto-recovery protections, SOIC-8.",
+ "family": "NCP1340",
+ "variants": [
+  {
+   "mpn": "NCP1340B1DR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1340-d.pdf",
+   "revision": "Rev. 20",
+   "retrieved": "2026-12-25",
+   "sha256": "4058994b69f22729f65b8ea08ad57a5841708a882b97e626780fb01a6dff0461"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "Fault",
+   "2": "FB",
+   "3": "ZCD/OPP",
+   "4": "CS",
+   "5": "GND",
+   "6": "DRV",
+   "7": "VCC",
+   "8": "HV"
+  },
+  "src": "ds",
+  "loc": "p. 41 soldering footprint, case 751"
+ },
+ "params": {
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "50 kHz, DRV open",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 225.0,
+   "cond": "1 oz copper, 42 mm2",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "pin HV",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 16.0,
+   "typ": 17.0,
+   "max": 18.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.5,
+   "typ": 9.0,
+   "max": 9.5,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 7.5,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 2.0,
+   "typ": 3.75,
+   "max": 5.0,
+   "cond": "VCC 0.5 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 27.0,
+   "typ": 28.0,
+   "max": 29.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 107.0,
+   "typ": 112.0,
+   "max": 116.0,
+   "cond": "pin HV rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 93.0,
+   "typ": 98.0,
+   "max": 102.0,
+   "cond": "pin HV falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 5.0,
+   "max": 30.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.5,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.8,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 10.0,
+   "typ": 12.0,
+   "max": 14.0,
+   "cond": "VCC 30 V, 10 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 28.0,
+   "typ": 32.0,
+   "max": 40.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 760.0,
+   "typ": 800.0,
+   "max": 840.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 220.0,
+   "typ": 265.0,
+   "max": 330.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 95.0,
+   "max": 175.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1125.0,
+   "typ": 1200.0,
+   "max": 1275.0,
+   "cond": "immediate fault",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 2.8,
+   "typ": 4.0,
+   "max": 5.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 120.0,
+   "typ": 160.0,
+   "max": 200.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_light_load_min_kHz": {
+   "min": 21.5,
+   "typ": 25.0,
+   "max": 27.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "CDRV 100 pF, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: quasi-resonant, the switch turns on in a valley of its voltage, so the clock follows the load and the input",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "25 kHz is the lowest frequency.",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.8 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.6 A"
+  }
+ },
+ "notes": [
+  "The sheet lists this ordering code as discontinued, not recommended for new design (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.8 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 30 V."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load and the input: the switch turns on in a valley of its voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

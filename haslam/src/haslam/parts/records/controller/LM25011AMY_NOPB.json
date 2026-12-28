@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25011AMY/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25011AMY: 6-42 V input, 2 A step-down converter with an integrated 0.3 ohm switch and an external diode, constant on-time up to 2 MHz by a resistor, external ripple, shorter off-time, current limit by a sense resistor, external soft start, power good, 2.51 V reference, HVSSOP-10 with pad (DGQ0010A).",
+ "family": "LM25011",
+ "variants": [
+  {
+   "mpn": "LM25011MY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM25011AMY/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25011.pdf",
+   "revision": "SNVS617H - APRIL 2009 - REVISED NOVEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "b10e378592db9231336af326fcdcea33871791ca7ac719b723ae85b56df6393b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "VIN to SGND, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 45.0,
+   "cond": "SW to SGND, steady state",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 54.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 34.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 4.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 33.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 1600.0,
+   "cond": "not switching, FB at 3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.6,
+   "typ": 5.3,
+   "max": 5.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 115.0,
+   "typ": 130.0,
+   "max": 146.0,
+   "cond": "CS below CSG; the sheet prints it as a negative voltage",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 2.46,
+   "typ": 2.51,
+   "max": 2.56,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "cond": "lowest on-time for proper operation",
+   "src": "ds",
+   "loc": "p. 11 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 52.0,
+   "typ": 75.0,
+   "max": 93.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(4.1e-11*(R_T + 500) + V_IN*15e-9) (Hz, V, ohm), R_T from VIN to RT, in continuous conduction",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "set_by": "resistor",
+   "check": "V_OUT 5 V, 118 kohm: 992 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.51 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 4",
+   "check": "V_OUT 5 V with R_FB1 4.99 kohm: R_FB2 = 4.95 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Valley current limit = 130 mV/R_S, R_S between CS and CSG",
+   "src": "ds",
+   "loc": "p. 6 current limit",
+   "check": "50 mohm: 2.6 A (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*2.51 V/10 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 19 eq. 21",
+   "check": "10 nF: 2.51 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 2 MHz"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-10 with pad (DGQ0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "RT",
+   "3": "PGD",
+   "4": "SS",
+   "5": "SGND",
+   "6": "FB",
+   "7": "CSG",
+   "8": "CS",
+   "9": "SW",
+   "10": "BST",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.2,
+    3.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 DGQ0010A land pattern"
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR61428XMM/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR61428XMM: 1.2-14 V input step-up converter with an integrated 0.17 ohm switch and an external diode, output 1.24 to 14 V, gated oscillator with 70 % duty, 300 kHz to 2 MHz by a resistor, 80 uA quiescent current, 1.24 V reference, VSSOP-8 (DGK0008A).",
+ "family": "LMR61428",
+ "variants": [
+  {
+   "mpn": "LMR61428XMM/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr61428.pdf",
+   "revision": "SNVS815A - JUNE 2012 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "d55e65d8766ee8301b1ad1910f99abcaf65e9e0d1395eac99c141c209f411b4e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.2,
+   "max": 14.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 14.5,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vdd_V": {
+   "min": 2.5,
+   "max": 5.0,
+   "cond": "VDD pin, operating conditions",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 1.24,
+   "max": 14.0,
+   "cond": "text of the sheet",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "ambient, operating conditions",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "TJmax, absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 240.0,
+   "cond": "board not stated beside the value",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "start_up_V": {
+   "typ": 1.1,
+   "max": 1.2,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_run_V": {
+   "typ": 0.65,
+   "cond": "no load, once started",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 1.2028,
+   "typ": 1.24,
+   "max": 1.2772,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 60.0,
+   "typ": 70.0,
+   "max": 80.0,
+   "cond": "fixed duty of the switch",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "max": 110.0,
+   "cond": "into VDD, FB above 1.3 V, EN at VDD",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 2.5,
+   "cond": "VDD, BOOT and SW at 5.0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 2.85,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "switch peak"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 300,
+   "max": 2000,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 10 setting the switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No equation: R_FQ from FREQ to VDD, by the curve of figure 15; 300 kHz to 2 MHz recommended",
+   "src": "ds",
+   "loc": "p. 10 setting the switching frequency",
+   "check": "-",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.24 V*(1 + R_top/R_bottom), divider from V_OUT to FB to ground",
+   "src": "ds",
+   "loc": "p. 4 VFB; p. 9 setting the output voltage",
+   "check": "5 V with 100 k to ground: 303 k (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor at FREQ sets it; the table has no value"
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "the sheet limits SW, BOOT and VDD, there is no VIN pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "EN",
+   "3": "FREQ",
+   "4": "FB",
+   "5": "SGND",
+   "6": "VDD",
+   "7": "BOOT",
+   "8": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 20 DGK0008A land pattern"
+ }
+}

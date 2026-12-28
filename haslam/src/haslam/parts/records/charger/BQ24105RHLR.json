@@ -1,0 +1,435 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24105RHLR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24105RHLR: 4.35-16 V input, 2 A standalone synchronous switching charger for 2.1 to 15.5 V by a divider, 1.1 MHz, integrated switches, charge current by a sense resistor and a resistor, VQFN-20 (RHL0020A).",
+ "family": "bq24100, bq24103A, bq24105",
+ "variants": [
+  {
+   "mpn": "BQ24100RHLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24103ARHLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24105RHLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24103a.pdf",
+   "revision": "SLUS606P - JUNE 2004 - REVISED NOVEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "46523ece3d778e8c4872a897f4dbd8afd4e185036009594401e8dcca066f5313"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.35,
+   "max": 16.0,
+   "cond": "IN and VCC, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "IN, VCC",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.7,
+   "max": 20.0,
+   "cond": "OUT",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "icharge_max_A": {
+   "max": 2.0,
+   "cond": "output current range of the converter",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "kiset1_V_A": {
+   "typ": 1000.0,
+   "cond": "RISET1 current gain: 1 V over (RISET1 times the sense resistor) times this is the charge current",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vprecharge_ratio": {
+   "min": 0.68,
+   "typ": 0.714,
+   "max": 0.75,
+   "cond": "battery over its regulated voltage, precharge to fast charge",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "recharge_drop_V": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "each cell, below the regulated voltage",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "quiescent_uA": {
+   "max": 5000.0,
+   "cond": "into VCC, not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "standby_uA": {
+   "max": 315.0,
+   "cond": "into VCC, CE high",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "battery_leakage_uA": {
+   "max": 3.5,
+   "cond": "battery 4.2 V, sleep or not in charge, TJ 0 to 65 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "max": 400.0,
+   "cond": "VCC 7 to 16 V; 500 from 4.5 to 7 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "max": 130.0,
+   "cond": "VCC 7 to 16 V; 150 from 4.5 to 7 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.6,
+   "typ": 3.6,
+   "max": 4.5,
+   "cond": "cycle by cycle",
+   "src": "ds",
+   "loc": "p. 9 Specifications",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 1100.0,
+   "cond": "accuracy 9 %",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 39.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "reference_V": {
+   "typ": 2.1,
+   "cond": "FB in voltage regulation; accuracy 1 %, 0.5 % at 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vreg_V": {
+   "min": 2.1,
+   "max": 15.5,
+   "cond": "by the divider at FB",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.1 MHz typ, 9 % accuracy; no setting pin",
+   "src": "ds",
+   "loc": "p. 9 PWM",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 250 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHARGE = 1000 V/A*1.0 V/(R_ISET1*R_SNS); precharge and termination 1000 V/A*0.1 V/(R_ISET2*R_SNS)",
+   "src": "ds",
+   "loc": "p. 26 equations of the design example, p. 8 K(ISET1), K(ISET2)",
+   "check": "R_SNS 0.1 ohm, R_ISET1 7.5 kohm: 1.33 A; R_ISET2 7.5 kohm: 133 mA (computed)"
+  },
+  "output_setting": {
+   "expr": "V_BAT = 2.1 V*(1 + R_top/R_bottom), R_top from the battery to FB, R_bottom from FB to ground",
+   "src": "ds",
+   "loc": "p. 7 feedback regulation voltage",
+   "check": "ratio 3: 8.4 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "two resistors set the charge current, see kiset1_V_A and the equation"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set by its own resistor at ISET2, see the equation"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set by its own resistor at ISET2, see the equation"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "printed as a part of the regulated voltage, see vprecharge_ratio"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "the sheet has no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger without a linear pass element: see the switch_ and rds_on_bat_ values"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet has no regulation of the junction temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-20 (RHL0020A)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "STAT1",
+   "3": "IN",
+   "4": "IN",
+   "5": "PG",
+   "6": "VCC",
+   "7": "TTC",
+   "8": "ISET1",
+   "9": "ISET2",
+   "10": "VSS",
+   "11": "VTSB",
+   "12": "TS",
+   "13": "FB",
+   "14": "BAT",
+   "15": "SNS",
+   "16": "CE",
+   "17": "PGND",
+   "18": "PGND",
+   "19": "STAT2",
+   "20": "OUT",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.75,
+    -2.15,
+    0.24,
+    0.6
+   ],
+   [
+    "2",
+    -1.65,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.65,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.65,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.65,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -1.65,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    -1.65,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    -1.65,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    -1.65,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    -0.75,
+    2.15,
+    0.24,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    2.15,
+    0.24,
+    0.6
+   ],
+   [
+    "12",
+    1.65,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    1.65,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "14",
+    1.65,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "15",
+    1.65,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "16",
+    1.65,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "17",
+    1.65,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "18",
+    1.65,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "19",
+    1.65,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "20",
+    0.75,
+    -2.15,
+    0.24,
+    0.6
+   ],
+   [
+    "21",
+    0,
+    0,
+    2.05,
+    3.05
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 46 RHL0020A land pattern"
+ }
+}

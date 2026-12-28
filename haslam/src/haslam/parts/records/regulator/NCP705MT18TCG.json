@@ -1,0 +1,621 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP705MT18TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP705MT18TCG: 500 mA low-noise low-dropout regulator with enable and output discharge, 1.8 V fixed output, 13 uA quiescent current, WDFN-6 2x2 (case 511BR).",
+ "family": "NCP705",
+ "variants": [
+  {
+   "mpn": "NCP705MT33TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP705MT18TCG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP705MTADJTCG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp705-d.pdf",
+   "revision": "July, 2024 - Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "e2bdfade258dfbe239f98578449ef84dda832d2195364a8cd9da6b426805b27b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "at least the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.75,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 10 mA; 550 uV/V up to 4.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 12.0,
+   "cond": "0 to 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.51,
+   "typ": 0.75,
+   "max": 0.95,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 13.0,
+   "max": 25.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.12,
+   "cond": "EN at 0.4 V or less, 25 C; 2 uA at most from -40 to 85 C with VIN 2.0 to 4.5 V and EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "voltage increasing",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "voltage decreasing",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 12.0,
+   "cond": "rms, 100 Hz to 100 kHz, 2.5 V output, 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "turn_on_us": {
+   "typ": 150.0,
+   "cond": "1 uF, from EN to 98 % of the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the limits; absolute maximum 150",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 116.5,
+   "cond": "645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 900.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 17 output capacitor"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "typ": 1.8,
+   "max": 1.836,
+   "cond": "0 to 500 mA, VIN 2.5 to 5.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -2%,+2% of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 230.0,
+   "max": 350.0,
+   "cond": "2.8 V output, 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 71.0,
+   "cond": "2.8 V output, VIN 3.8 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     13.0
+    ],
+    [
+     0.5,
+     260.0
+    ]
+   ],
+   "cond": "0: no load; 0.5: 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0009531,
+     19.98
+    ],
+    [
+     0.002286,
+     13.46
+    ],
+    [
+     0.003228,
+     11.18
+    ],
+    [
+     0.005907,
+     7.763
+    ],
+    [
+     0.008602,
+     5.565
+    ],
+    [
+     0.01071,
+     4.402
+    ],
+    [
+     0.01503,
+     3.001
+    ],
+    [
+     0.01797,
+     2.574
+    ],
+    [
+     0.03088,
+     1.88
+    ],
+    [
+     0.0401,
+     1.644
+    ],
+    [
+     0.0888,
+     1.174
+    ],
+    [
+     0.1238,
+     1.013
+    ],
+    [
+     0.5,
+     0.8615
+    ]
+   ],
+   "cond": "1 uF; stable below the curve",
+   "src": "ds",
+   "loc": "p. 12 Figure 41. output capacitor ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     73.0
+    ],
+    [
+     1000.0,
+     71.0
+    ],
+    [
+     10000.0,
+     56.0
+    ]
+   ],
+   "cond": "2.8 V output, VIN 3.8 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.01,
+     58.19
+    ],
+    [
+     10.72,
+     59.48
+    ],
+    [
+     11.13,
+     60.9
+    ],
+    [
+     12.73,
+     62.0
+    ],
+    [
+     16.67,
+     63.77
+    ],
+    [
+     22.12,
+     66.91
+    ],
+    [
+     27.19,
+     68.99
+    ],
+    [
+     41.2,
+     72.52
+    ],
+    [
+     48.92,
+     73.53
+    ],
+    [
+     62.99,
+     73.98
+    ],
+    [
+     114.8,
+     72.98
+    ],
+    [
+     159.1,
+     71.88
+    ],
+    [
+     266.1,
+     71.07
+    ],
+    [
+     1326.0,
+     70.63
+    ],
+    [
+     3752.0,
+     69.26
+    ],
+    [
+     7079.0,
+     66.53
+    ],
+    [
+     12680.0,
+     62.35
+    ],
+    [
+     20500.0,
+     57.72
+    ],
+    [
+     27210.0,
+     54.5
+    ],
+    [
+     34740.0,
+     51.57
+    ],
+    [
+     43050.0,
+     48.91
+    ],
+    [
+     58910.0,
+     45.05
+    ],
+    [
+     80520.0,
+     41.33
+    ],
+    [
+     103300.0,
+     38.43
+    ],
+    [
+     120000.0,
+     36.74
+    ],
+    [
+     154500.0,
+     34.03
+    ],
+    [
+     195700.0,
+     31.59
+    ],
+    [
+     240300.0,
+     29.53
+    ],
+    [
+     305600.0,
+     27.04
+    ],
+    [
+     362900.0,
+     25.18
+    ],
+    [
+     489800.0,
+     21.61
+    ],
+    [
+     609500.0,
+     18.38
+    ],
+    [
+     723700.0,
+     15.83
+    ],
+    [
+     792800.0,
+     14.77
+    ],
+    [
+     847800.0,
+     14.29
+    ],
+    [
+     888900.0,
+     14.16
+    ],
+    [
+     956200.0,
+     14.35
+    ],
+    [
+     989400.0,
+     14.63
+    ],
+    [
+     1046000.0,
+     15.31
+    ],
+    [
+     1111000.0,
+     16.38
+    ],
+    [
+     1175000.0,
+     17.59
+    ],
+    [
+     1308000.0,
+     20.39
+    ],
+    [
+     1475000.0,
+     23.94
+    ],
+    [
+     1552000.0,
+     25.43
+    ],
+    [
+     1796000.0,
+     30.47
+    ],
+    [
+     1891000.0,
+     32.05
+    ],
+    [
+     1991000.0,
+     33.23
+    ],
+    [
+     2078000.0,
+     33.87
+    ],
+    [
+     2169000.0,
+     34.17
+    ],
+    [
+     2294000.0,
+     34.04
+    ],
+    [
+     2436000.0,
+     33.3
+    ],
+    [
+     2911000.0,
+     29.04
+    ],
+    [
+     3205000.0,
+     26.98
+    ],
+    [
+     3676000.0,
+     24.68
+    ],
+    [
+     4290000.0,
+     22.79
+    ],
+    [
+     5050000.0,
+     21.37
+    ],
+    [
+     5967000.0,
+     20.43
+    ],
+    [
+     7024000.0,
+     19.89
+    ],
+    [
+     7364000.0,
+     20.21
+    ],
+    [
+     8594000.0,
+     19.78
+    ],
+    [
+     9988000.0,
+     19.67
+    ]
+   ],
+   "cond": "VOUT 1.8 V, VIN 2.8 V, 500 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 11 Figure 35. power supply rejection ratio",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.9 % of the axis range"
+  }
+ },
+ "notes": [
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 73, figure 73.21; 1000: table 71, figure 70.71; 10000: table 56, figure 64.05. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "WDFN-6 2x2 (case 511BR)",
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "GND",
+   "4": "EN",
+   "5": "NC",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 20 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.925,
+    -0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "2",
+    -0.925,
+    0.0,
+    0.45,
+    0.4
+   ],
+   [
+    "3",
+    -0.925,
+    0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "4",
+    0.925,
+    0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "5",
+    0.925,
+    0.0,
+    0.45,
+    0.4
+   ],
+   [
+    "6",
+    0.925,
+    -0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.12,
+    1.72
+   ]
+  ],
+  "body_mm": [
+   2.0,
+   2.0,
+   0.75
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the curves are for 2.5 and 3.3 V outputs; at 1.8 V the 2.5 V minimum input already exceeds the dropout"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

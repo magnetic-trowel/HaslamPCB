@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICE2QR2280G",
+ "manufacturer": "Infineon Technologies",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ICE2QR2280G: offline quasi-resonant flyback switcher with an 800 V, 2.26 ohm MOSFET, start-up cell, active burst mode, fold-back point correction, external current sense resistor, PG-DSO-12.",
+ "family": "ICE2QR2280G",
+ "variants": [
+  {
+   "mpn": "ICE2QR2280G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5f16dcac1499f0246354d9db84ce1430.pdf?productCode=C535755",
+   "revision": "Quasi-Resonant, 800 V CoolSET",
+   "retrieved": "2026-12-25",
+   "sha256": "f7d6682f6c8a952308aa0e9838c9fb940d3797c5b765ca6a7f1dd23ac18a21e5",
+   "note": "copy of the maker's sheet kept by LCSC under C535755"
+  }
+ ],
+ "package": {
+  "name": "PG-DSO-12",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "ZC",
+   "2": "FB",
+   "3": "NC",
+   "4": "CS",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "NC",
+   "10": "NC",
+   "11": "VCC",
+   "12": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body p. 22"
+ },
+ "params": {
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2300.0,
+   "cond": "no feedback current",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 130.0,
+   "cond": "operating range table; controller, limited by its over-temperature protection",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 85.0,
+   "cond": "232 mm2 of 2 oz copper on the drain pins, Ta 25 C",
+   "src": "ds",
+   "loc": "p. 13 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 800.0,
+   "cond": "drain, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 4.9,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 13 ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 27.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 13 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 13 ratings"
+  },
+  "startup_uA": {
+   "typ": 300.0,
+   "max": 550.0,
+   "cond": "VCC 0.2 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "typ": 1.0,
+   "cond": "VCC 0.2 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 17.0,
+   "typ": 18.0,
+   "max": 19.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.8,
+   "typ": 10.5,
+   "max": 11.2,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 22.0,
+   "typ": 30.0,
+   "max": 41.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 970.0,
+   "typ": 1030.0,
+   "max": 1090.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 200.0,
+   "typ": 330.0,
+   "max": 460.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 8.5,
+   "typ": 12.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "zcd_trip_mV": {
+   "min": 50.0,
+   "typ": 100.0,
+   "max": 170.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "clock_burst_kHz": {
+   "min": 39.0,
+   "typ": 52.0,
+   "max": 65.0,
+   "cond": "active burst mode",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 24.0,
+   "typ": 25.0,
+   "max": 26.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 20.0,
+   "typ": 30.0,
+   "max": 44.0,
+   "cond": "overload",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1630.0,
+   "typ": 1680.0,
+   "max": 1780.0,
+   "cond": "short winding",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 140.0,
+   "max": 150.0,
+   "cond": "VCC 18 V, typical at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 17 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 2260.0,
+   "max": 2620.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: quasi-resonant, the switch turns on in a valley of its voltage, so the clock follows the load and the input",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "The digital frequency reduction skips valleys as the load falls.",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.03 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.06 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load and the input: the switch turns on in a valley of its voltage."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "VCC runs from the turn-off threshold (uvlo_falling_V) to the over-voltage threshold (vcc_ovp_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.03 V across the shunt from CS to ground, in the source of the internal MOSFET."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DW01A(Slkor)",
+ "manufacturer": "Slkor",
+ "class": "battery_protector",
+ "status": "research record",
+ "summary": "DW01A(Slkor): single-cell lithium battery protector for two external N-channel MOSFETs, overcharge 4.3 V, overdischarge 2.5 V, charges a cell at 0 V, SOT-23-6.",
+ "family": "Slkor DW01A, protector of one lithium cell for external MOSFETs",
+ "variants": [
+  {
+   "mpn": "DW01A(Slkor)",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7c412cac0dea0278008492f4ad08dd26.pdf?productCode=C42380662",
+   "revision": "Rev.2 -- 16 December 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "b0d78970ec138017341dd1d91563f8fab8c2cc2b703cef7a7d4dd0ed6ed46b6a",
+   "note": "copy of the maker's sheet kept by LCSC under C42380662"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "DO",
+   "2": "VM",
+   "3": "CO",
+   "4": "NC",
+   "5": "VDD",
+   "6": "VSS"
+  },
+  "src": "ds",
+  "loc": "p. 11 package dimensions, middle of the length and width given, largest body thickness 1.30 with the largest standoff 0.15"
+ },
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 10.0,
+   "cond": "power supply, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbat_abs_max_V": {
+   "min": -0.3,
+   "max": 10.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "overcharge_V": {
+   "min": 4.25,
+   "typ": 4.3,
+   "max": 4.35,
+   "cond": "cell voltage rising, 25 C; 4.3 with a tolerance of 50 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  },
+  "overcharge_release_V": {
+   "min": 4.05,
+   "typ": 4.1,
+   "max": 4.15,
+   "cond": "cell voltage falling, 25 C; 4.1 with a tolerance of 50 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  },
+  "overcharge_delay_ms": {
+   "min": 77.0,
+   "typ": 110.0,
+   "max": 143.0,
+   "cond": "VDD 3.6 V to 4.4 V, 25 C; 110 with a tolerance of 30 %, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  },
+  "overdischarge_V": {
+   "min": 2.425,
+   "typ": 2.5,
+   "max": 2.575,
+   "cond": "cell voltage falling, 25 C; 2.5 with a tolerance of 75 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  },
+  "overdischarge_release_V": {
+   "min": 2.825,
+   "typ": 2.9,
+   "max": 2.975,
+   "cond": "cell voltage rising, 25 C; 2.9 with a tolerance of 75 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  },
+  "overdischarge_delay_ms": {
+   "min": 38.5,
+   "typ": 55.0,
+   "max": 71.5,
+   "cond": "VDD 3.6 V to 2.4 V, 25 C; 55 with a tolerance of 30 %, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  },
+  "discharge_overcurrent_delay_ms": {
+   "min": 4.9,
+   "typ": 7.0,
+   "max": 9.1,
+   "cond": "discharge overcurrent, 25 C; 7 with a tolerance of 30 %, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  },
+  "short_circuit_delay_us": {
+   "min": 200.0,
+   "typ": 400.0,
+   "max": 600.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2.0,
+   "max": 6.0,
+   "cond": "VDD 3.9 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "powerdown_uA": {
+   "typ": 0.7,
+   "max": 1.0,
+   "cond": "VDD 2.0 V, low power mode after an overdischarge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sense_below_supply_max_V": {
+   "max": 35.0,
+   "cond": "VDD less VM; VM at most 0.3 V above VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "short_circuit_V": {
+   "min": 0.82,
+   "typ": 1.36,
+   "max": 1.75,
+   "cond": "VM to VSS, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "charger_detect_V": {
+   "min": -0.86,
+   "typ": -0.5,
+   "max": -0.27,
+   "cond": "VDD 3.0 V, 25 C; the sheet prints -0.27 under minimum and -0.86 under maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "charge_0V_start_V": {
+   "min": 1.2,
+   "cond": "charger voltage that starts to charge a cell at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overcurrent_release_delay_ms": {
+   "min": 1.2,
+   "typ": 1.8,
+   "max": 2.4,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "discharge_overcurrent_V": {
+   "min": 0.13,
+   "typ": 0.15,
+   "max": 0.17,
+   "cond": "VM to VSS, 25 C; 0.15 with a tolerance of 20 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "Other makers sell a DW01A with other thresholds, delays and currents: a board that names only DW01A leaves the maker open."
+ ],
+ "gaps": [
+  {
+   "key": "charge_overcurrent_V",
+   "reason": "The data sheet gives no protection against a charge overcurrent; charger_detect_V is the level at which it sees a charger after an overdischarge."
+  },
+  {
+   "key": "charge_overcurrent_delay_ms",
+   "reason": "The data sheet gives no protection against a charge overcurrent."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

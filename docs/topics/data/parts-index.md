@@ -11,11 +11,48 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 - JLC: JLCPCB assembly library tier on the retrieval date and the LCSC part code: `basic`, `preferred` (extended with JLC's preferred flag), `extended`; `none` = not listed. `req`: required facts present / required for the class ([required facts](parts-library.md#required-facts-per-class)). `models`: vendor models recorded.
 - Controller `type` is derived from the record summary by `haslam.parts.library.topology`. MOSFET `Rds` is `rds_on_mohm` at the gate drive in its `cond` (the solvers assume 4.5 V); `Rds 10 V` is `rds_on_10V_mohm`. Regulator `dropout` holds at the current in the next column. Capacitor C(5 V) and C(12 V) are small-signal capacitance at that DC bias, 25 °C.
 
-### Controllers (216)
+### Controllers (2428)
 
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| `ACT4060ASH-T` | Active-Semi | SOP-8 | async buck | 4.5/–/24 | 350/400/450 | 2.4/2.85/– | 1.267/1.293/1.319 |  |  | 9/10 | 0 |
 | `MT2492` | Aerosemi | SOT23-6 | sync buck | 4.5/–/16 | 600 | 3 | 0.588/0.6/0.612 | 60 |  | 8/10 | 0 |
+| `A6211GLJTR-T` | Allegro MicroSystems | SOIC-8 with pad | buck | 6/–/48 |  | 3/4/5 | 0.1875/0.2/0.21 | –/110/150 |  | 8/10 | 0 |
+| `AOZ1015AI` | Alpha & Omega Semiconductor | SO-8 | async buck | 4.5/–/16 | 400/500/600 | 2/–/3.6 | 0.782/0.8/0.818 |  |  | 8/10 | 0 |
+| `AOZ1016AI` | Alpha & Omega Semiconductor | SO-8 | async buck | 4.5/–/16 | 400/500/600 | 2.5/–/3.6 | 0.782/0.8/0.818 |  |  | 8/10 | 0 |
+| `AOZ1017AI` | Alpha & Omega Semiconductor | SO-8 | async buck | 4.5/–/16 | 400/500/600 | 4/–/5 | 0.782/0.8/0.818 |  |  | 8/10 | 0 |
+| `AOZ1031AI` | Alpha & Omega Semiconductor | SO-8 | sync buck | 4.5/–/18 | 500/600/700 | 4/–/5 | 0.788/0.8/0.812 |  |  | 8/10 | 0 |
+| `AOZ1036PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 400/500/600 | 5.8/6.5/– | 0.788/0.8/0.812 | 150 |  | 9/10 | 0 |
+| `AOZ1050PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 400/500/600 | 2.5/3.5/– | 0.788/0.8/0.812 | ≤150 |  | 9/10 | 0 |
+| `AOZ1051PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 400/500/600 | 3.5/4.5/– | 0.788/0.8/0.812 | ≤150 |  | 9/10 | 0 |
+| `AOZ1083CI` | Alpha & Omega Semiconductor | SOT23-6L | async buck | 3/–/26 | 1200/1500/1800 | 1.5/1.9/2.3 | 0.266/0.28/0.294 | 100 |  | 9/10 | 0 |
+| `AOZ1084DI` | Alpha & Omega Semiconductor | DFN-8 2x2 | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/2.3 | 0.147/0.16/0.173 | 150 |  | 9/10 | 0 |
+| `AOZ1210AI` | Alpha & Omega Semiconductor | SO-8 | async buck | 4.5/–/27 | 315/370/425 | 2.5/–/5 | 0.782/0.8/0.818 |  |  | 8/10 | 0 |
+| `AOZ1212AI` | Alpha & Omega Semiconductor | SO-8 | async buck | 4.5/–/27 | 315/370/425 | 4/–/6 | 0.782/0.8/0.818 |  |  | 8/10 | 0 |
+| `AOZ1237QI-01` | Alpha & Omega Semiconductor | QFN 4x4 | sync buck | 2.7/–/28 | 500 | ≥8 | 0.792/0.8/0.808 | 100 |  | 9/10 | 0 |
+| `AOZ1240AI` | Alpha & Omega Semiconductor | SO-8 | async buck | 4.5/–/32 | 315/370/425 | 2.5/–/4.5 | 0.782/0.8/0.818 |  |  | 8/10 | 0 |
+| `AOZ1267QI-01` | Alpha & Omega Semiconductor | QFN 4x4 | sync buck | 2.7/–/28 | 500 | ≥8 | 0.792/0.8/0.808 | 100 |  | 9/10 | 0 |
+| `AOZ1268QI-01` | Alpha & Omega Semiconductor | QFN 4x4 | sync buck | 6.5/–/28 | 500 | ≥12 | 0.792/0.8/0.808 | 100 |  | 9/10 | 0 |
+| `AOZ1281DI` | Alpha & Omega Semiconductor | DFN-8 2x2 | async buck | 3/–/26 | 1200/1500/1800 | 2.2/2.6/– | 0.784/0.8/0.816 | 100 |  | 9/10 | 0 |
+| `AOZ1282CI-1` | Alpha & Omega Semiconductor | SOT23-6L | async buck | 4.5/–/36 | 800/1000/1200 | 0.75/0.95/– | 0.784/0.8/0.816 | 150 |  | 9/10 | 0 |
+| `AOZ1282DI` | Alpha & Omega Semiconductor | DFN-8 2x2 | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/– | 0.784/0.8/0.816 | 150 |  | 9/10 | 0 |
+| `AOZ1905DI` | Alpha & Omega Semiconductor | DFN 3x3 | async boost | 2.7/–/5.5 | 960/1200/1440 | 2/2.7/3.5 | 1.143/1.17/1.197 |  |  | 9/10 | 0 |
+| `AOZ1915DI` | Alpha & Omega Semiconductor | DFN 4x3 | boost | 2.7/–/5.5 | 960/1200/1440 | 1.5/2.2/2.9 | 1.143/1.17/1.197 |  |  | 9/10 | 0 |
+| `AOZ3013PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 400/500/600 | 3.5/4.5/– | 0.788/0.8/0.812 | ≤150 |  | 9/10 | 0 |
+| `AOZ3015AI` | Alpha & Omega Semiconductor | SO-8 | sync buck | 4.5/–/18 | 400/500/600 | 3.5/4/– | 0.788/0.8/0.812 | 200 |  | 9/10 | 0 |
+| `AOZ3015PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 400/500/600 | 3.5/4/– | 0.788/0.8/0.812 | 200 |  | 9/10 | 0 |
+| `AOZ3017PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 410/500/600 | 4.8/5.5/– | 0.788/0.8/0.812 | ≤150 |  | 9/10 | 0 |
+| `AOZ3018PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 400/500/600 | 5.8/6.5/– | 0.788/0.8/0.812 | ≤150 |  | 9/10 | 0 |
+| `AOZ3024PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 400/500/600 | 3.5/4.5/– | 0.788/0.8/0.812 | ≤150 |  | 9/10 | 0 |
+| `AOZ3101DI` | Alpha & Omega Semiconductor | DFN-8 3x3 | sync buck | 4.5/–/18 | 400/500/600 | 2.5/3.5/4.5 | 0.784/0.8/0.816 | 90 |  | 9/10 | 0 |
+| `AOZ3103DI` | Alpha & Omega Semiconductor | DFN-8 3x3 | sync buck | 4.5/–/18 | 400/500/600 | 3.5/4.5/6.5 | 0.788/0.8/0.812 | 90 |  | 9/10 | 0 |
+| `AOZ6605PI` | Alpha & Omega Semiconductor | SO-8 with exposed pad | sync buck | 4.5/–/18 | 550/650/750 | 5.5/6/– | 0.598/0.607/0.616 | ≤110 |  | 9/10 | 0 |
+| `AOZ6622DI` | Alpha & Omega Semiconductor | DFN-8 3x3 | sync buck | 4.5/–/18 | 400/550/660 | 3/3.5/– | 0.784/0.8/0.816 |  |  | 8/10 | 0 |
+| `AOZ6623DI` | Alpha & Omega Semiconductor | DFN-8 3x3 | sync buck | 4.5/–/18 | 400/550/660 | 3.5/4.5/– | 0.784/0.8/0.816 |  |  | 8/10 | 0 |
+| `AOZ6662DI` | Alpha & Omega Semiconductor | DFN-8 3x3 | sync buck | 4.5/–/18 | 600/750/900 | 3/4/– | 0.591/0.6/0.609 | 30 |  | 9/10 | 0 |
+| `AOZ6663DI` | Alpha & Omega Semiconductor | DFN-8 3x3 | sync buck | 4.5/–/18 | 600/750/900 | 3.5/4.5/– | 0.591/0.6/0.609 | 30 |  | 9/10 | 0 |
+| `AOZ6682CI` | Alpha & Omega Semiconductor | TSOT23-6L | sync buck | 4.5/–/18 | 750 | ≥2.5 | 0.784/0.8/0.816 | 60 |  | 10/10 | 0 |
+| `AOZ6683CI` | Alpha & Omega Semiconductor | TSOT23-6L | sync buck | 4.5/–/18 | 750 | ≥3.1 | 0.784/0.8/0.816 | 60 |  | 10/10 | 0 |
 | `AOZ1280CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 3/–/26 | 1200/1500/1800 | 1.5/2/– | 0.784/0.8/0.816 | 100 | extended C41240 | 9/10 | 2 |
 | `AOZ1282CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/– | 0.784/0.8/0.816 | 150 | extended C111916 | 9/10 | 2 |
 | `AOZ1284PI` | Alpha and Omega Semiconductor | EPAD SO-8 | async buck | 3/–/36 | 160/200/240 | 5/6/– | 0.788/0.8/0.812 | 150 | extended C48060 | 9/10 | 2 |
@@ -27,36 +64,138 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LTC3115EDHD-1#TRPBF` | Analog Devices | DHD16 | sync buck-boost | 2.7/–/40 | 900/1000/1100 | 2.4/3/3.7 | 0.977/1/1.017 |  | extended C684125 | 9/10 | 1 |
 | `LTC3119EFE#PBF` | Analog Devices | FE28 | sync buck-boost | 2.5/–/18 | 900/1000/1100 | 7/8/– | 0.787/0.795/0.803 |  | extended C131299 | 9/10 | 2 |
 | `MAX17504ATP+T` | Analog Devices | 20 TQFN-EP 5 mm x 5 mm | sync buck | 4.5/–/60 | 475/500/525 | 4.4/5.1/5.85 | 0.89/0.9/0.91 | ≤135 | extended C516781 | 10/10 | 1 |
+| `AP3842CMTR-G1` | BCD Semiconductor | SOIC-8 | boost controller |  | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `AP3843CMTR-G1` | BCD Semiconductor | SOIC-8 | boost controller |  | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `AP3844CMTR-G1` | BCD Semiconductor | SOIC-8 | boost controller |  | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `AP3845CMTR-G1` | BCD Semiconductor | SOIC-8 | boost controller |  | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `BL8039CB5TR` | Belling | SOT23-5 | sync buck | 2.6/–/5.5 | 1600/2000/2400 | –/2.7/3.3 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `PT4115B89E` | CR Powtech | SOT89-5 | async buck | 6/–/30 |  |  | 0.095/0.098/0.101 |  |  | 6/10 | 0 |
+| `AP3407AKTR-G1` | Diodes | SOT-23-5 | sync buck | 2.5/–/5.5 | 1120/1400/1680 | 1.5/2/– | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `AL8805W5-7` | Diodes Incorporated | SOT25 | buck | 6/–/36 |  |  | 0.095/0.1/0.105 |  |  | 7/10 | 0 |
+| `AL8806MP8-13` | Diodes Incorporated | MSOP-8EP | buck | 6/–/36 |  |  | 0.095/0.1/0.105 |  |  | 7/10 | 0 |
+| `AL8807MP-13` | Diodes Incorporated | MSOP-8EP | buck | 6/–/36 |  |  | 0.095/0.1/0.105 |  |  | 7/10 | 0 |
+| `AL8807W5-7` | Diodes Incorporated | SOT25 | buck | 6/–/36 |  |  | 0.095/0.1/0.105 |  |  | 7/10 | 0 |
+| `AL8843SP-13` | Diodes Incorporated | SO-8EP | buck | 4.5/–/40 |  |  | 0.096/0.1/0.104 |  |  | 7/10 | 0 |
+| `AL8860MP-13` | Diodes Incorporated | MSOP-8EP | buck | 4.5/–/40 |  |  | 0.096/0.1/0.104 |  |  | 7/10 | 0 |
+| `AL8860WT-7` | Diodes Incorporated | TSOT25 | buck | 4.5/–/40 |  |  | 0.096/0.1/0.104 |  |  | 7/10 | 0 |
+| `AL8861MP-13` | Diodes Incorporated | MSOP-8EP | buck | 4.5/–/40 |  | ≥2 | 0.096/0.1/0.104 |  |  | 8/10 | 0 |
+| `AL8861WT-7` | Diodes Incorporated | TSOT25 | buck | 4.5/–/40 |  | ≥2 | 0.096/0.1/0.104 |  |  | 8/10 | 0 |
 | `AP3012KTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 2.6/–/16 | 1100/1500/1900 | 0.5 | 1.17/1.25/1.33 |  | extended C102618 | 9/10 | 1 |
+| `AP3019AKTR-G1` | Diodes Incorporated | SOT-23-6 | async boost | 2.5/–/16 | 900/1200/1500 | 0.55 | 0.188/0.2/0.212 |  |  | 9/10 | 0 |
+| `AP3031KTR-G1` | Diodes Incorporated | SOT-23-6 | async boost | 2.7/–/16 | 750/1000/1300 | 1.2/1.4/– | 0.188/0.2/0.212 |  |  | 8/10 | 0 |
+| `AP3031KTTR-G1` | Diodes Incorporated | TSOT-23-6 | async boost | 2.7/–/16 | 750/1000/1300 | 1.2/1.4/– | 0.188/0.2/0.212 |  |  | 8/10 | 0 |
+| `AP3032KTR-G1` | Diodes Incorporated | SOT-23-6 | async boost | 2.7/–/9 | 750/1000/1300 | 1.2/1.4/– | 0.188/0.2/0.212 |  |  | 9/10 | 0 |
 | `AP3211KTR-G1` | Diodes Incorporated | SOT-23-6 | async buck | 4.5/–/18 | 1100/1400/1700 | 1.8/2.4/– | 0.785/0.81/0.835 | 100 |  | 9/10 | 0 |
+| `AP3418KTR-G1` | Diodes Incorporated | SOT-23-5 | sync buck | 2.5/–/5.5 | 1120/1400/1680 | 1.8/2.3/– | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `AP3428AKTTR-G1` | Diodes Incorporated | TSOT25 | sync buck | 2.5/–/5.5 | 1500 | ≥1.3 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `AP3428KTTR-G1` | Diodes Incorporated | TSOT25 | sync buck | 2.5/–/5.5 | 1500 | ≥1.3 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
 | `AP3429AKTTR-G1` | Diodes Incorporated | TSOT25 | sync buck | 2.7/–/5.5 | 1000 | ≥3 | 0.588/0.6/0.612 |  | extended C441814 | 9/10 | 1 |
 | `AP3441SHE-7B` | Diodes Incorporated | U-DFN2020-8 | sync buck | 2.7/–/5.5 | 800/1000/1200 | ≥3.5 | 0.591/0.6/0.609 |  |  | 9/10 | 0 |
+| `AP3771BK6TR-BG1` | Diodes Incorporated | SOT26 | ? controller |  |  |  | 3.94/4/4.06 |  |  | 4/10 | 0 |
+| `AP5724WG-7` | Diodes Incorporated | SOT26 | boost | 2.7/–/5.5 | 1000/1200/1400 | 0.75 | 0.09/0.1/0.11 |  |  | 9/10 | 0 |
+| `AP5724WUG-7` | Diodes Incorporated | TSOT26 | boost | 2.7/–/5.5 | 1000/1200/1400 | 0.75 | 0.09/0.1/0.11 |  |  | 9/10 | 0 |
+| `AP5726FDCG-7` | Diodes Incorporated | DFN-6 2 x 2 mm | async boost | 2.7/–/5.5 | 1000/1200/1400 | 0.75 | 0.279/0.31/0.341 |  |  | 9/10 | 0 |
 | `AP61100Z6-7` | Diodes Incorporated | SOT563 | sync buck | 2.3/–/5.5 | 1700/2200/2700 | 1.7/2.5/– | 0.588/0.6/0.612 | 70 | extended C1858397 | 10/10 | 1 |
+| `AP61102Z6-7` | Diodes Incorporated | SOT563 | sync buck | 2.3/–/5.5 | 1700/2200/2700 | 1.7/2.5/– | 0.588/0.6/0.612 | 70 |  | 10/10 | 0 |
+| `AP61202Z6-7` | Diodes Incorporated | SOT563 | sync buck | 2.3/–/5.5 | 1300 | 2.4/3.2/– | 0.588/0.6/0.612 | 70 |  | 10/10 | 0 |
+| `AP61300Z6-7` | Diodes Incorporated | SOT563 | sync buck | 2.4/–/5.5 | 2200 | 3.5/5.5/– | 0.588/0.6/0.612 | 70 |  | 10/10 | 0 |
 | `AP62200TWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.747/0.763/0.778 | 90 | extended C2895288 | 10/10 | 1 |
+| `AP62200WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.792/0.8/0.808 | 90 |  | 10/10 | 0 |
+| `AP62200Z6-7` | Diodes Incorporated | SOT563 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.792/0.8/0.808 | 90 |  | 10/10 | 0 |
 | `AP62201WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.784/0.8/0.816 | 90 | extended C3194236 | 10/10 | 1 |
+| `AP62201Z6-7` | Diodes Incorporated | SOT563 | sync buck | 4.2/–/18 | 750 | 2/2.4/2.8 | 0.792/0.8/0.808 | 90 |  | 10/10 | 0 |
+| `AP62250WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 1300 | 3.2/3.7/4.2 | 0.792/0.8/0.808 | 65 |  | 10/10 | 0 |
+| `AP62250Z6-7` | Diodes Incorporated | SOT563 | sync buck | 4.2/–/18 | 1300 | 3.2/3.7/4.2 | 0.792/0.8/0.808 | 65 |  | 10/10 | 0 |
 | `AP62300TWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 3.2/3.7/4.2 | 0.747/0.763/0.778 | 90 | extended C1883519 | 10/10 | 2 |
+| `AP62300WU-7` | Diodes Incorporated | TSOT-23-6 | sync buck | 4.2/–/18 | 750 |  | 0.784/0.8/0.816 | 90 |  | 9/10 | 0 |
 | `AP62300Z6-7` | Diodes Incorporated | SOT563 | sync buck | 4.2/–/18 | 750 | 3.2/3.7/4.2 | 0.784/0.8/0.816 | 90 | extended C5250745 | 10/10 | 1 |
 | `AP62301WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.2/–/18 | 750 | 3.2/3.7/4.2 | 0.784/0.8/0.816 | 90 | extended C3194340 | 10/10 | 1 |
+| `AP62301Z6-7` | Diodes Incorporated | SOT-563 | sync buck | 4.2/–/18 | 750 |  | 0.784/0.8/0.816 | 90 |  | 9/10 | 0 |
 | `AP62600SJ-7` | Diodes Incorporated | V-QFN2030-12 | sync buck | 4.5/–/18 | 800 | 7.5/8.5/9.5 | 0.594/0.6/0.606 | 70 | extended C4748917 | 10/10 | 1 |
 | `AP63200WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 500 | 2.5/2.8/3.1 | 0.792/0.8/0.808 | 80 | extended C2071868 | 10/10 | 1 |
 | `AP63203WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 1100 | 2.5/2.8/3.1 |  | 80 | extended C780769 | 9/10 | 1 |
 | `AP63205WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 1100 | 2.5/2.8/3.1 |  | 80 | extended C2071056 | 9/10 | 1 |
 | `AP63300WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 450/500/550 | 4.1/4.5/4.9 | 0.792/0.8/0.808 | 80 | extended C2158012 | 10/10 | 1 |
 | `AP63301WU-7` | Diodes Incorporated | TSOT26 | sync buck | 3.8/–/32 | 450/500/550 | 4.1/4.5/4.9 | 0.792/0.8/0.808 | 80 | extended C2158003 | 10/10 | 1 |
+| `AP63357DV-7` | Diodes Incorporated | DFN 3 x 2 mm | sync buck | 3.8/–/32 | 400/450/500 | 4/5/6 | 0.792/0.8/0.808 | –/100/120 |  | 10/10 | 0 |
+| `AP64060WU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.5/–/40 | 2000 | 0.8/0.9/1.3 | 0.784/0.8/0.816 | 60 |  | 10/10 | 0 |
 | `AP64350SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 450/500/550 | 4.25/5/5.75 | 0.792/0.8/0.808 | 100 | extended C2071691 | 10/10 | 1 |
+| `AP64351SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 510/570/630 | 4.25/5/5.75 | 0.792/0.8/0.808 | 100 |  | 10/10 | 0 |
 | `AP64352SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 450/500/550 | 4.25/5/5.75 | 0.792/0.8/0.808 | 100 | extended C2071665 | 10/10 | 1 |
+| `AP64500SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 450/500/550 | 6.8/8/9.2 | 0.792/0.8/0.808 | 100 |  | 10/10 | 0 |
 | `AP64501SP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 510/570/630 | 6.8/8/9.2 | 0.792/0.8/0.808 | 100 | extended C2071517 | 10/10 | 1 |
+| `AP64502QSP-13` | Diodes Incorporated | SO-8EP | sync buck | 3.8/–/40 | 430/500/570 | 6.8/8/9.2 | 0.792/0.8/0.808 | 100 |  | 10/10 | 0 |
 | `AP65111AWU-7` | Diodes Incorporated | TSOT26 | sync buck | 4.5/–/18 | 400/500/600 | 2.5/3/– | 0.776/0.8/0.824 | 90 | extended C441826 | 9/10 | 1 |
+| `PAM2305AABADJ` | Diodes Incorporated | TSOT-23-5 | sync buck | 2.5/–/5.5 | 1200/1500/1800 | 1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `PAM2306AYPKE` | Diodes Incorporated | DFN-12 3 x 3 mm | sync ? | 2.5/–/5.5 | 1200/1500/1800 | 1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `PAM2320BECADJR` | Diodes Incorporated | SOP-8 with exposed pad | sync buck | 2.7/–/5.5 | 1200/1500/1800 | 4 | 0.591/0.6/0.609 |  |  | 9/10 | 0 |
 | `PAM2401SCADJ` | Diodes Incorporated | MSOP-8 | sync boost | 0.9/–/4.75 | 800/1000/1200 | 3 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `PAM2421AECADJR` | Diodes Incorporated | SOP-8(EP) | async boost | 2.7/–/5.5 | 520 | ≥3 | 1.237/1.262/1.287 |  |  | 9/10 | 0 |
+| `PAM2422AECADJR` | Diodes Incorporated | SOP-8(EP) | async boost | 2.7/–/5.5 | 520 | ≥4.5 | 1.237/1.262/1.287 |  |  | 9/10 | 0 |
+| `PAM2423AECADJR` | Diodes Incorporated | SOP-8(EP) | async boost | 2.7/–/5.5 | 520 | ≥5.5 | 1.237/1.262/1.287 |  |  | 9/10 | 0 |
+| `PAM2803AAF095` | Diodes Incorporated | SOT23-6 | async boost | ≥0.9 | 850/1000/1150 | ≥2 | 0.09/0.095/0.1 |  |  | 9/10 | 0 |
+| `PAM2804AAB010` | Diodes Incorporated | TSOT25 | sync buck | 2.5/–/6 | 1200/1500/1800 | 1.5 | 0.095/0.1/0.105 |  |  | 9/10 | 0 |
+| `PAM2863ECR` | Diodes Incorporated | SO-8EP | buck | 4.5/–/40 |  | 2.5 | 0.095/0.1/0.105 |  |  | 8/10 | 0 |
 | `AP3015AKTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 1/–/12 |  | 0.075/0.1/0.125 | 1.205/1.23/1.255 |  | extended C154879 | 8/10 | 1 |
+| `AP3602AKTR-G1` | Diodes Incorporated | SOT-23-6 | boost | 2.7/–/5 | 1200 |  |  |  |  | 6/10 | 0 |
+| `LSP5526-S8A` | Diodes Incorporated | SOP-8 | sync buck | 4.5/–/23 | 340 | 2.7/3.5/– | 0.9/0.925/0.95 | 220 |  | 10/10 | 0 |
 | `ETA1090D3M` | ETA Solutions | DFN3x3-12 | sync boost | 1.9/–/5.5 | 750/1000/1250 | 2.6/3.6/4.6 | 0.588/0.6/0.612 |  | extended C7465525 | 8/10 | 0 |
+| `EUP3226JIR1` | Eutech Microelectronics | DFN-10 | sync buck | 2.7/–/5.5 | 800/1000/1200 | 5 | 0.594/0.6/0.606 | 100 |  | 9/10 | 0 |
 | `EUP3458VIR1` | Eutech Microelectronics | SOT23-6 | async buck | 4.5/–/30 | 1000/1200/1400 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C89300 | 9/10 | 0 |
+| `EUP3476DIR1` | Eutech Microelectronics | SOP-8 with exposed pad | sync buck | 4.5/–/28 | 400/500/600 | 3.6/4.8/– | 0.784/0.8/0.816 | 110 |  | 9/10 | 0 |
+| `EUP3482DIR1` | Eutech Microelectronics | SOP-8 | sync buck | 4.5/–/30 | 300/340/380 | 2.5/3.5/– | 0.905/0.923/0.941 | 220 |  | 9/10 | 0 |
 | `EUP3484DIR1` | Eutech Microelectronics | SOP-8 | sync buck | 4.5/–/30 | 300/340/380 | 3.8/5.5/– | 0.907/0.925/0.943 | 220 | extended C47740 | 9/10 | 0 |
+| `FP6276BXR-G1` | Feeling Technology | SOP-8 with exposed pad | sync boost | 2.4/–/4.5 | 500 | 6 | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `FP6291LR-G11` | Feeling Technology | SOT-23-6 | async boost | 2.6/–/5.5 | 800/1000/1200 | 0.68/–/0.81 | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `FP6298XR-G1` | Feeling Technology | SOP-8 with exposed pad | async boost | 2.6/–/5.5 | 400/500/600 | 4.5 | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `ICL7660DQ3/TR` | HGSEMI | DFN-8 3x3 | ? | 3/–/8 |  |  |  |  |  | 4/10 | 0 |
+| `ICL7660M/TR` | HGSEMI | SOP-8 | ? | 3/–/8 |  |  |  |  |  | 4/10 | 0 |
+| `ICL7660MM/TR` | HGSEMI | MSOP-8 | ? | 3/–/8 |  |  |  |  |  | 4/10 | 0 |
+| `ICL7660N` | HGSEMI | DIP-8 | ? | 3/–/8 |  |  |  |  |  | 4/10 | 0 |
+| `IR3846MTRPBF` | Infineon | PQFN-26 5 x 7 mm | sync buck | 1.5/–/21 | 540/600/660 | 41/44.4/48 | 0.6 | ≤50 |  | 9/10 | 0 |
+| `IR3883MTRPBF` | Infineon | PQFN-16 3 x 3 mm | sync buck | 5.5/–/14 | 800 | 4/5.14/5.9 | 0.5 | –/20/50 |  | 10/10 | 0 |
+| `IR3897MTRPBF` | Infineon | PQFN-17 4 x 5 mm | sync buck | 1/–/21 | 540/600/660 | 5.8/7/8.2 | 0.5 | ≤60 |  | 9/10 | 0 |
+| `IR3899MTRPBF` | Infineon | PQFN-17 4 x 5 mm | sync buck | 1/–/21 | 540/600/660 | 11/12.7/15 | 0.5 | ≤60 |  | 9/10 | 0 |
+| `ICE2HS01G` | Infineon Technologies | PG-DSO-20 | sync ? controller |  | 48.25/50/51.75 |  |  |  |  | 3/10 | 0 |
+| `ICE2PCS01G` | Infineon Technologies | PG-DSO-8 | boost controller |  | 124/136/147 |  | 2.92/3/3.08 |  |  | 6/10 | 0 |
+| `ICE2PCS02G` | Infineon Technologies | PG-DSO-8 | boost controller |  | 58/65/70 |  | 2.92/3/3.08 |  |  | 6/10 | 0 |
+| `ICE2QR2280G` | Infineon Technologies | PG-DSO-12 | ? |  |  |  |  |  |  | 4/10 | 0 |
+| `ICE3BR2280JZ` | Infineon Technologies | PG-DIP-7 | ? |  | 56.5/65/73.4 |  |  |  |  | 5/10 | 0 |
+| `ICE3PCS01G` | Infineon Technologies | PG-DSO-14 | boost controller |  | 62.5/65/67.5 |  | 2.47/2.5/2.53 |  |  | 6/10 | 0 |
+| `ICE3PCS02G` | Infineon Technologies | PG-DSO-8 | boost controller |  | 62.5/65/67.5 |  | 2.47/2.5/2.53 |  |  | 6/10 | 0 |
+| `ICE3PCS03G` | Infineon Technologies | PG-DSO-8 | boost controller |  | 62.5/65/67.5 |  | 2.47/2.5/2.53 |  |  | 6/10 | 0 |
+| `IRS2982STRPBF` | Infineon Technologies | SOIC-8 | ? controller |  |  |  | 0.392/0.4/0.408 | 143/168/194 |  | 7/10 | 0 |
+| `ISL91108IIAZ-T` | Intersil | WLCSP-20 1.72 x 2.335 mm | sync buck-boost | 1.8/–/5.5 | 2400/2600/2900 | 3.7/4.2/4.7 | 0.788/0.8/0.812 | 80 |  | 9/10 | 0 |
 | `JW5116FESOP#TRPBF` | JoulWatt Technology | ESOP8 | async buck | 4.7/–/40 | 100/160/220 | 3.6/4.5/– | 0.78/0.8/0.82 | 120 | extended C5121634 | 10/10 | 0 |
+| `LD7535AGL` | Leadtrend Technology | SOT-26 | ? controller | 11/–/18 | 60/65/70 |  |  |  |  | 5/10 | 0 |
+| `LD7535GL` | Leadtrend Technology | SOT-26 | ? controller | 11/–/25 | 60/65/70 |  |  |  |  | 5/10 | 0 |
+| `LD7536RGL` | Leadtrend Technology | SOT-26 | ? controller | 10/–/24 | 60/65/70 |  |  |  |  | 5/10 | 0 |
+| `LD7575PS` | Leadtrend Technology | SOP-8 | ? controller | 11/–/25 | 60/65/70 |  |  |  |  | 5/10 | 0 |
+| `LGS5145` | Legend-Si | SOT23-6 | async buck | 5/–/55 | 1000/1200/1400 | 1.2 | 0.792/0.812/0.832 | 60 |  | 10/10 | 0 |
+| `LGS6302B5` | Legend-Si | SOT23-5 | async boost | 3/–/60 | 1050/1200/1350 | 1.5/1.7/2.1 | 1.195/1.2/1.205 |  |  | 9/10 | 0 |
+| `LGS63042EP` | Legend-Si | ESOP8 | async buck-boost | 3/–/60 | 1050/1200/1350 | 1.5/1.7/2.1 | 0.195/0.2/0.205 | 120 |  | 10/10 | 0 |
+| `XR76203ELTR-F` | MaxLinear | QFN 5x5 | sync buck | 5/–/40 | 379/435/512 |  | 0.594/0.6/0.606 | 120 |  | 9/10 | 0 |
+| `XR76205EL-F` | MaxLinear | QFN 5x5 | sync buck | 5/–/40 | 379/435/512 |  | 0.594/0.6/0.606 | 120 |  | 9/10 | 0 |
+| `XR76208EL-F` | MaxLinear | QFN 5x5 | sync buck | 5/–/40 | 379/435/512 |  | 0.594/0.6/0.606 | 120 |  | 9/10 | 0 |
+| `MIC23050-SYML` | Micrel | DFN-8 2 x 2 mm | sync buck | 2.7/–/5.5 | 3400/4000/4600 | 0.65/1/1.7 |  |  |  | 8/10 | 0 |
+| `MCP1623T-I/CHY` | Microchip | SOT-23-6 | sync boost | 0.65/–/5.5 | 370/500/630 | 0.3/0.425/– | 1.12/1.21/1.299 |  |  | 9/10 | 0 |
+| `MCP16301T-E/CH` | Microchip | SOT-23 | async buck | 4/–/30 | 425/500/550 | 1.3 | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `MCP1664T-E/OT` | Microchip | SOT-23 | async boost | 2.4/–/5.5 | 425/500/575 | 1.8 | 0.275/0.3/0.325 |  |  | 8/10 | 0 |
+| `MIC28517T-E/PHA` | Microchip | VQFN 6x6 | sync buck | 4.5/–/70 | 720/800/880 | 9.2/10/10.8 | 0.594/0.6/0.606 | 60 |  | 10/10 | 0 |
+| `MIC2250-2YD5-TR` | Microchip | TSOT-23-5 | async boost | 2.5/–/5.5 |  | 0.9/2/– | 1.2/1.24/1.277 |  |  | 7/10 | 0 |
+| `MIC2253-06YML-TR` | Microchip | DFN-12 | async boost | 2.5/–/10 | 800/1000/1200 | 3.5/4.75/8 | 1.208/1.245/1.283 |  |  | 9/10 | 0 |
+| `MIC2288YD5-TR` | Microchip | TSOT-23-5 | async boost | 2.5/–/10 | 1050/1200/1350 | 1.2 | 1.227/1.24/1.252 |  |  | 9/10 | 0 |
+| `MIC45116-1YMP-TR` | Microchip | QFN-52 8 x 8 mm module | sync buck | 4.75/–/20 | 400/600/750 |  | 0.784/0.8/0.816 |  |  | 8/10 | 0 |
+| `MIC4575WU` | Microchip | TO-263-5 | async buck | 4/–/24 | 180/200/220 | 1.7/2.2/3 | 1.193/1.23/1.267 |  |  | 8/10 | 0 |
+| `HV9910BLG-G` | Microchip Technology | SOIC-8 | sync buck-boost controller | 8/–/450 | 80/100/120 |  | 0.225/0.25/0.275 |  |  | 6/10 | 0 |
 | `MCP16311T-E/MNY` | Microchip Technology | TDFN-8 2x3 mm | sync buck | 4.4/–/30 | 425/500/575 | 1.8 | 0.784/0.8/0.816 | 40 | extended C510882 | 10/10 | 0 |
 | `MCP16331T-E/CH` | Microchip Technology | SOT-23-6 | async buck | 4.4/–/50 | 425/500/550 | 1.3 | 0.784/0.8/0.816 | 20 | extended C105695 | 10/10 | 0 |
 | `MCP1640BT-I/CHY` | Microchip Technology | SOT-23-6 | sync boost | 0.8/–/5.5 | 425/500/575 | 0.6/0.85/– | 1.175/1.21/1.245 |  | extended C478087 | 9/10 | 0 |
 | `MIC2876-AYMT-TR` | Microchip Technology | UDFN-8 2x2 mm | sync boost | 2.5/–/5.5 | 1600/2000/2400 | 3.8/4.8/5.8 | 0.8865/0.9/0.9135 | 32.5 | extended C515514 | 10/10 | 0 |
+| `PD70101ILQ-TR` | Microchip Technology | QFN-32 | sync ? controller | 0/55/57 | 285/315/345 |  | 1.171/1.2/1.229 | ≤120 |  | 7/10 | 0 |
+| `PD70201ILQ-TR` | Microchip Technology | QFN-32 | sync ? controller | 0/55/57 | 285/315/345 |  | 1.171/1.2/1.229 | ≤120 |  | 7/10 | 0 |
+| `ME2108A50M3G` | MicrOne | SOT-23-3 | async boost | 0.9/–/6.5 | 180 |  |  |  |  | 5/10 | 0 |
+| `ME2188A33M3G` | MicrOne | SOT-23-3 | sync boost | 0.9/–/5 | 320 | 0.8/1/1.2 |  |  |  | 6/10 | 0 |
 | `MP1471AGJ-Z` | Monolithic Power Systems | TSOT23-6 | sync buck | 4.5/–/16 | 410/500/590 | 3.9/4.6/– | 0.788/0.804/0.82 | 60 | extended C58565 | 10/10 | 1 |
 | `MP1482DS-LF-Z` | Monolithic Power Systems | SOIC8 | sync buck | 4.75/–/18 | 305/340/375 | 2.4/3.4/– | 0.9/0.923/0.946 | 220 | extended C14867 | 10/10 | 1 |
 | `MP1495SGJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4.5/–/16 | 410/500/580 | 4.5/6/– | 0.791/0.807/0.823 | 60 | extended C371525 | 10/10 | 1 |
@@ -73,9 +212,574 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MP28167GQ-A` | Monolithic Power Systems | QFN-16 | sync buck-boost | 2.8/–/22 | 416/520/624 | 10 | 0.985/1/1.015 | 160 | extended C3445916 | 10/10 | 1 |
 | `MP3414AGJ-Z` | Monolithic Power Systems | TSOT23-8 | sync boost | 1.8/–/5.5 | 800/1000/1200 | 3/3.6/– | 0.594/0.6/0.606 |  | extended C111682 | 9/10 | 1 |
 | `MP3437GRP` | Monolithic Power Systems | QFN-10 | sync boost | 0.8/–/16 | 500/600/700 | 8.5/9.5/11 | 0.985/1/1.015 | 130 | extended C6097138 | 10/10 | 2 |
+| `MP1475DJ-LF-Z` | Monolithic Power Systems | TSOT-23-8 | sync buck | 4.5/–/16 | 430/500/570 | 4.2/5/– | 0.791/0.807/0.823 | 40 |  | 10/10 | 0 |
+| `MP1477GTF-Z` | Monolithic Power Systems | SOT563 | sync buck | 4.2/–/17 | 600/800/1000 |  | 0.789/0.805/0.821 | 45 |  | 9/10 | 0 |
+| `MP1477HGTF-Z` | Monolithic Power Systems | SOT563 | sync buck | 4.2/–/17 | 1000/1200/1500 |  | 0.789/0.805/0.821 | 45 |  | 9/10 | 0 |
+| `MP1541DJ-LF-Z` | Monolithic Power Systems | TSOT23-5 | async boost | 2.5/–/6 | 1000/1300/1600 | 1.9 | 1.21/1.25/1.29 |  |  | 9/10 | 0 |
+| `MP1542DK-LF-Z` | Monolithic Power Systems | MSOP-8 | async boost | 2.5/–/22 | 1100/1300/1500 | 2.6 | 1.225/1.25/1.275 |  |  | 9/10 | 0 |
+| `MP2145GD-Z` | Monolithic Power Systems | QFN-12 2 x 3 mm | sync buck | 2.8/–/5.5 | 960/1200/1440 | 7.5/8.1/– | 0.594/0.6/0.606 | 50 |  | 10/10 | 0 |
+| `MP2153GTF-Z` | Monolithic Power Systems | SOT563 | sync buck | 2.5/–/5.5 | 1100 | 4/–/6 | 0.591/0.6/0.609 | 60 |  | 10/10 | 0 |
+| `MP2162GQH-Z` | Monolithic Power Systems | QFN-8 2 x 1.5 mm | sync buck | 2.5/–/6 | 1500 | 2.7/3.2/4 | 0.6 |  |  | 9/10 | 0 |
+| `MP2263GD-Z` | Monolithic Power Systems | QFN-15 2 x 3 mm | sync buck | 3.3/–/30 | 425/500/575 | 4.1/5.2/6.7 | 0.784/0.8/0.816 | 80 |  | 10/10 | 0 |
+| `MP2314GJ-Z` | Monolithic Power Systems | TSOT-23-8 | sync buck | 4.5/–/24 | 420/500/620 | 3/4/– | 0.779/0.791/0.803 | 60 |  | 10/10 | 0 |
+| `MP2318GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4.5/–/24 | 1700/2000/2400 | 3.6/4.6/– | 0.786/0.798/0.81 | 35 |  | 10/10 | 0 |
+| `MP2322GQH-Z` | Monolithic Power Systems | QFN-8 1.5 x 2 mm | sync buck | 3/–/22 | 1250 |  | 0.594/0.6/0.606 | 40 |  | 9/10 | 0 |
+| `MP2331HGTL-Z` | Monolithic Power Systems | SOT583 | sync buck | 4.2/–/24 | 960/1200/1440 |  | 0.789/0.805/0.821 | 45 |  | 9/10 | 0 |
+| `MP2338GTL-Z` | Monolithic Power Systems | SOT-583 | sync buck | 4.5/–/28 | 350/450/550 |  | 0.4925/0.5/0.5075 | 50 |  | 9/10 | 0 |
+| `MP2384GG-Z` | Monolithic Power Systems | QFN-11 2 x 2 mm | sync buck | 4.5/–/24 | 600/700/800 |  | 0.59/0.6/0.61 | 50 |  | 9/10 | 0 |
+| `MP2410AGJ-Z` | Monolithic Power Systems | SOT-23-6 | sync buck | 4.2/–/24 | 800/1000/1200 | 3.5/5/6.6 | 0.093/0.1/0.107 | 70 |  | 10/10 | 0 |
+| `MP24894GJ-Z` | Monolithic Power Systems | TSOT23-6 | buck controller | 6/–/60 |  |  | 0.194/0.2/0.206 | 100 |  | 8/10 | 0 |
+| `MP3431GL-Z` | Monolithic Power Systems | QFN-13 3 x 4 mm | sync boost | 0.8/–/13 | 500/600/700 | 19/21.5/23.5 | 0.985/1/1.015 | 80 |  | 10/10 | 0 |
+| `MP4420GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4/–/30 | 320/410/500 | 3.2/4.2/5.3 | 0.78/0.792/0.804 | 70 |  | 10/10 | 0 |
+| `MP4423GQ-Z` | Monolithic Power Systems | QFN-8 3 x 3 mm | sync buck | 4/–/30 | 320/410/500 | 3.2/4.4/5.5 | 0.78/0.792/0.804 | 70 |  | 10/10 | 0 |
+| `MP4560DN-LF-Z` | Monolithic Power Systems | SOIC-8 with exposed pad | buck | 3.8/–/55 | 800/1000/1200 | 2.6/3.2/4.5 | 0.78/0.8/0.82 | 100 |  | 10/10 | 0 |
+| `MP4572GQB-Z` | Monolithic Power Systems | QFN-12 2.5 x 3 mm | sync buck | 4.5/–/60 | 300/400/500 | 2.4/3.5/4.6 | 0.784/–/0.816 | 90 |  | 10/10 | 0 |
+| `MP9186GQ-Z` | Monolithic Power Systems | QFN-14 3 x 3 mm | sync buck | 4.5/–/20 | 400/500/600 | 7.4/9.4/– | 0.782/0.798/0.814 | 40 |  | 10/10 | 0 |
+| `MP9447GL-Z` | Monolithic Power Systems | QFN-25 3 x 4 mm | sync buck | 4.5/–/36 |  | 6/8/– | 0.803/0.815/0.827 |  |  | 8/10 | 0 |
+| `MP9943GQ-Z` | Monolithic Power Systems | QFN-8 3 x 3 mm | sync buck | 4/–/30 | 320/410/500 | 3.2/4.4/5.5 | 0.778/0.792/0.806 | 70 |  | 10/10 | 0 |
+| `MPM3610AGQV-Z` | Monolithic Power Systems | QFN-20 3 x 5 mm | sync buck | 4.5/–/21 | 1600/2000/2400 | 2.3/3/– | 0.786/0.798/0.81 | 30 |  | 10/10 | 0 |
+| `MPM3610GQV-Z` | Monolithic Power Systems | QFN-20 3 x 5 mm | sync buck | 4.5/–/21 | 1700/2000/2400 | 2.4/3/– | 0.786/0.798/0.81 | 35 |  | 10/10 | 0 |
+| `MPM3630GQV-Z` | Monolithic Power Systems | QFN-20 3 x 5 mm | sync buck | 4.5/–/18 | 1100/1400/1600 | 5/6.5/– | 0.591/0.6/0.609 | 50 |  | 10/10 | 0 |
+| `MPM3632CGQV-Z` | Monolithic Power Systems | QFN-20 3 x 5 mm | sync buck | 4/–/18 | 2700/3000/3300 |  | 0.788/0.8/0.812 | 25 |  | 9/10 | 0 |
+| `MPM3810AGQB-AEC1-Z` | Monolithic Power Systems | QFN-12 2.5 x 3 mm | sync buck | 2.6/–/6 | 2400/3500/4200 | 1.6/2.1/2.6 | 0.573/–/0.627 |  |  | 9/10 | 0 |
+| `MPM3814CGPA-Z` | Monolithic Power Systems | ECLGA-14 2.5 x 2.5 mm | sync buck | 2.75/–/6 | 2200 | 1.6/2/– | 0.591/0.6/0.609 | 80 |  | 10/10 | 0 |
+| `MPM3830GQV-Z` | Monolithic Power Systems | QFN-20 3 x 5 mm | sync buck | 2.7/–/6 | 960/1200/1440 | 3.6/4.5/6 | 0.591/0.6/0.609 | 50 |  | 10/10 | 0 |
+| `MPQ4313GRE-AEC1-Z` | Monolithic Power Systems | QFN-20 4 x 4 mm | sync buck | 3.3/–/45 | 420/470/520 | 4.4/5.5/7.2 | 0.799/0.815/0.831 | 100 |  | 10/10 | 0 |
+| `MPQ4328GRE-AEC1-Z` | Monolithic Power Systems | QFN-14 4 x 4 mm | sync buck | 3.3/–/36 | 900/1000/1100 | 5.5/7.5/9.5 | 0.79/0.8/0.81 | –/50/65 |  | 10/10 | 0 |
+| `MPQ4573GQBE-AEC1-Z` | Monolithic Power Systems | QFN-12 2.5 x 3 mm | sync buck | 4.5/–/60 | 300/400/500 | 3/3.9/5.4 | 0.792/0.8/0.808 | 90 |  | 10/10 | 0 |
+| `OKI-78SR-5/1.5-W36-C` | Murata Power Solutions | SIP-3 module | buck | 7/–/36 | 500 | 3.5 |  |  |  | 6/10 | 0 |
+| `TEA1713T` | NXP Semiconductors | SO24 | boost controller |  | 40/44/48 |  |  |  |  | 3/10 | 0 |
+| `TEA1716T/2` | NXP Semiconductors | SO24 | boost controller |  | 40/45/50 |  |  |  |  | 3/10 | 0 |
+| `TEA1721AT/N1` | NXP Semiconductors | SO7 | ? |  |  |  | 2.5/2.55/2.6 |  |  | 4/10 | 0 |
+| `TEA1733LT/N1` | NXP Semiconductors | SO8 | ? controller |  | 62/66.5/71 |  |  |  |  | 4/10 | 0 |
+| `TEA1751T` | NXP Semiconductors | SO16 | boost controller |  |  |  |  |  |  | 2/10 | 0 |
+| `TEA1755T/1` | NXP Semiconductors | SO16 | boost controller |  |  |  |  | 280/340/400 |  | 3/10 | 0 |
+| `TEA19161T/2` | NXP Semiconductors | SO16 | ? controller |  |  |  |  | 830 |  | 3/10 | 0 |
+| `TEA19162T/3` | NXP Semiconductors | SO8 | boost controller |  |  |  | 2.475/2.5/2.525 |  |  | 4/10 | 0 |
+| `CAT4137TD-GT3` | onsemi | TSOT-23-5 | boost | 2.2/–/5.5 | 700/1000/1300 | 0.25/0.3/0.4 | 0.285/0.3/0.315 |  |  | 7/10 | 0 |
+| `CAT4139TD-GT3` | onsemi | TSOT-23-5 | boost | 2.8/–/5.5 | 800/1000/1300 | ≥0.6 | 0.285/0.3/0.315 |  |  | 8/10 | 0 |
+| `CS51414EDR8G` | onsemi | SOIC-8 | async buck | 4.5/–/40 | 446/520/594 | 1.6/2.3/3 | 1.244/1.27/1.296 | ≤230 |  | 9/10 | 0 |
+| `FAN4860UC5X` | onsemi | WLCSP-6 | sync boost | 2.3/–/4.5 |  | 0.93/1.1/1.32 |  |  |  | 7/10 | 0 |
+| `FAN4860UMP5X` | onsemi | UMLP-6 2x2 | sync boost | 2.3/–/4.5 |  | 0.93/1.1/1.32 |  |  |  | 7/10 | 0 |
+| `FAN48610UC50X` | onsemi | WLCSP-9 | sync boost | 2.5/–/4.8 | 2000/2500/3000 |  |  |  |  | 7/10 | 0 |
+| `FAN48615UC08X` | onsemi | WLCSP-9 | sync boost | 2.7/–/5.5 | 1800/2300/2800 |  |  |  |  | 7/10 | 0 |
+| `FAN48619UC50X` | onsemi | WLCSP-9 | sync boost | 2.7/–/4.5 | 1800/2300/2800 |  |  |  |  | 7/10 | 0 |
+| `FAN5331SX` | onsemi | SOT-23-5 | async boost | 2.7/–/5.5 | 1150/1600/1850 | 0.7/1/– | 1.205/1.23/1.255 |  |  | 8/10 | 0 |
+| `FAN53555BUC18X` | onsemi | WLCSP-20 4x5 array | sync buck | 2.5/–/5.5 | 2050/2400/2750 | 6.3/7.4/8.5 |  |  |  | 8/10 | 0 |
+| `FAN53741UC108X` | onsemi | WLCSP-6 2x3 array | sync buck | 2.3/–/5.5 | 2250/2500/2750 | 1.55/1.934/2.35 |  |  |  | 8/10 | 0 |
+| `FAN65004B` | onsemi | PQFN-35 6 x 6 mm | sync buck | 4.5/–/65 | 425/500/575 |  | 0.594/–/0.606 | –/150/200 |  | 8/10 | 0 |
+| `FAN6961SZ` | onsemi | SOP-8 | boost controller |  |  |  | 2.475/2.5/2.525 |  |  | 5/10 | 0 |
+| `FAN7530MX` | onsemi | SOP-8 | boost controller |  |  |  | 2.465/2.5/2.535 |  |  | 5/10 | 0 |
+| `FAN7688SJX` | onsemi | SOP-16 | sync ? controller |  | 96/100/104 |  | 2.35/2.4/2.45 |  |  | 6/10 | 0 |
+| `FAN7930BMX-G` | onsemi | SOIC-8 | boost controller | 13/–/20 |  |  | 2.465/2.5/2.535 |  |  | 6/10 | 0 |
+| `FAN8060EMPX` | onsemi | DFN-10 | sync buck | 2.5/–/5.5 | 1105/1210/1350 | 1.2 | 1.181/1.205/1.229 |  |  | 8/10 | 0 |
+| `FAN9611MX` | onsemi | SOIC-16 | boost controller | 9/12/18 |  |  | 2.91/3/3.075 |  |  | 6/10 | 0 |
+| `FAN9673QX` | onsemi | LQFP-32 | boost controller | 15 | 30/32/34 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `FSL106HR` | onsemi | PDIP-8 | ? |  | 90/100/110 | 0.62/0.7/0.84 |  |  |  | 5/10 | 0 |
+| `FSL336LRLX` | onsemi | LSOP-7 | sync buck-boost |  | 45/50/55 | 1.6/1.8/2 | 2.45/2.5/2.55 |  |  | 8/10 | 0 |
+| `FSL336LRN` | onsemi | PDIP-7 | sync buck-boost |  | 45/50/55 | 1.6/1.8/2 | 2.45/2.5/2.55 |  |  | 8/10 | 0 |
+| `LM2575D2T-12R4G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575D2T-15R4G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575D2T-3.3R4G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575D2T-5R4G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575D2T-ADJR4G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.217/1.23/1.243 |  |  | 9/10 | 0 |
+| `LM2575T-12G` | onsemi | TO-220-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575T-15G` | onsemi | TO-220-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575T-3.3G` | onsemi | TO-220-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575T-5G` | onsemi | TO-220-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.235 |  |  | 9/10 | 0 |
+| `LM2575T-ADJG` | onsemi | TO-220-5 | async buck | ≤40 | 47/52/58 | 1.7/2.3/3 | 1.217/1.23/1.243 |  |  | 9/10 | 0 |
+| `LM2576D2T-15G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.235 |  |  | 9/10 | 0 |
+| `LM2576D2T-ADJR4G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.217/1.23/1.243 |  |  | 9/10 | 0 |
+| `LM2576D2TR4-012G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.235 |  |  | 9/10 | 0 |
+| `LM2576D2TR4-3.3G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.235 |  |  | 9/10 | 0 |
+| `LM2576D2TR4-5G` | onsemi | D2PAK-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.235 |  |  | 9/10 | 0 |
+| `LM2576T-005G` | onsemi | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.235 |  |  | 9/10 | 0 |
+| `LM2576T-ADJG` | onsemi | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.217/1.23/1.243 |  |  | 9/10 | 0 |
+| `LM2594DADJR2G` | onsemi | SOIC-8 | async buck | 4.5/–/40 | 135/150/165 | 0.7/1/1.6 | 1.193/1.23/1.267 |  |  | 9/10 | 0 |
+| `LM2595DSADJR4G` | onsemi | D2PAK-5 | async buck | 4.5/–/40 | 135/150/165 | 1.2/2.1/2.4 | 1.193/1.23/1.267 |  |  | 9/10 | 0 |
+| `LM2596DSADJR4G` | onsemi | D2PAK-5 | async buck | 4.5/–/40 | 135/150/165 | 4.2/5.6/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 0 |
+| `MC33067DWG` | onsemi | SOIC-16 wide | ? controller |  |  |  |  |  |  | 4/10 | 0 |
+| `MC33260DG` | onsemi | SOIC-8 | boost controller |  |  |  |  |  |  | 3/10 | 0 |
+| `MC33260PG` | onsemi | PDIP-8 | boost controller |  |  |  |  |  |  | 4/10 | 0 |
+| `MC33262DR2G` | onsemi | SOIC-8 | boost controller | 12/–/28 |  |  | 2.465/2.5/2.535 |  |  | 7/10 | 0 |
 | `MC34063ADR2G` | onsemi | SOIC-8 NB | async buck/boost/inverting | 3/–/40 | 24/33/42 |  | 1.225/1.25/1.275 |  | preferred C32078 | 8/10 | 0 |
+| `MC34067DWG` | onsemi | SOIC-16 wide | ? controller |  |  |  |  |  |  | 4/10 | 0 |
+| `MC34262DR2G` | onsemi | SOIC-8 | boost controller | 12/–/28 |  |  | 2.465/2.5/2.535 |  |  | 7/10 | 0 |
+| `NCL2801CDADR2G` | onsemi | SOIC-8 | boost controller |  |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `NCL2801CFADR2G` | onsemi | SOIC-8 | boost controller |  |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `NCL30000DR2G` | onsemi | SOIC-8 | ? controller |  |  |  | 2.46/2.5/2.54 |  |  | 5/10 | 0 |
+| `NCL30088BDR2G` | onsemi | SOIC-8 | sync buck-boost controller |  |  |  | 0.24/0.25/0.26 |  |  | 5/10 | 0 |
+| `NCL30088DDR2G` | onsemi | SOIC-8 | sync buck-boost controller |  |  |  | 0.19/0.2/0.21 |  |  | 5/10 | 0 |
+| `NCP1010ST65T3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.09/0.1/0.11 |  |  |  | 4/10 | 0 |
+| `NCP1011ST65T3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.225/0.25/0.275 |  |  |  | 4/10 | 0 |
+| `NCP1012ST65T3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.225/0.25/0.275 |  |  |  | 4/10 | 0 |
+| `NCP1013ST65T3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.315/0.35/0.385 |  |  |  | 4/10 | 0 |
+| `NCP1014ST65T3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.405/0.45/0.495 |  |  |  | 4/10 | 0 |
+| `NCP1027P065G` | onsemi | PDIP-7 | ? |  | 58.5/65/71.5 | 0.72/0.8/0.88 |  |  |  | 4/10 | 0 |
+| `NCP1027P100G` | onsemi | PDIP-7 | ? |  | 90/100/110 | 0.72/0.8/0.88 |  |  |  | 4/10 | 0 |
+| `NCP1034DR2G` | onsemi | SOIC-16 | sync buck controller | ≤100 | 170/200/230 |  | 1.25 | ≤200 |  | 9/10 | 0 |
+| `NCP1050ST100T3G` | onsemi | SOT-223 | ? |  | 93/103/113 | 0.093/0.1/0.107 |  |  |  | 5/10 | 0 |
+| `NCP1050ST136T3G` | onsemi | SOT-223 | ? |  | 126/140/154 | 0.093/0.1/0.107 |  |  |  | 5/10 | 0 |
+| `NCP1050ST44T3G` | onsemi | SOT-223 | ? |  | 41/45.5/50 | 0.093/0.1/0.107 |  |  |  | 5/10 | 0 |
+| `NCP1051ST100T3G` | onsemi | SOT-223 | ? |  | 93/103/113 | 0.186/0.2/0.214 |  |  |  | 5/10 | 0 |
+| `NCP1051ST136T3G` | onsemi | SOT-223 | ? |  | 126/140/154 | 0.186/0.2/0.214 |  |  |  | 5/10 | 0 |
+| `NCP1051ST44T3G` | onsemi | SOT-223 | ? |  | 41/45.5/50 | 0.186/0.2/0.214 |  |  |  | 5/10 | 0 |
+| `NCP1052ST100T3G` | onsemi | SOT-223 | ? |  | 93/103/113 | 0.279/0.3/0.321 |  |  |  | 5/10 | 0 |
+| `NCP1052ST136T3G` | onsemi | SOT-223 | ? |  | 126/140/154 | 0.279/0.3/0.321 |  |  |  | 5/10 | 0 |
+| `NCP1052ST44T3G` | onsemi | SOT-223 | ? |  | 41/45.5/50 | 0.279/0.3/0.321 |  |  |  | 5/10 | 0 |
+| `NCP1053ST100T3G` | onsemi | SOT-223 | ? |  | 93/103/113 | 0.372/0.4/0.428 |  |  |  | 5/10 | 0 |
+| `NCP1053ST136T3G` | onsemi | SOT-223 | ? |  | 126/140/154 | 0.372/0.4/0.428 |  |  |  | 5/10 | 0 |
+| `NCP1053ST44T3G` | onsemi | SOT-223 | ? |  | 41/45.5/50 | 0.372/0.4/0.428 |  |  |  | 5/10 | 0 |
+| `NCP1054ST100T3G` | onsemi | SOT-223 | ? |  | 93/103/113 | 0.493/0.53/0.567 |  |  |  | 5/10 | 0 |
+| `NCP1054ST136T3G` | onsemi | SOT-223 | ? |  | 126/140/154 | 0.493/0.53/0.567 |  |  |  | 5/10 | 0 |
+| `NCP1054ST44T3G` | onsemi | SOT-223 | ? |  | 41/45.5/50 | 0.493/0.53/0.567 |  |  |  | 5/10 | 0 |
+| `NCP1055ST100T3G` | onsemi | SOT-223 | ? |  | 93/103/113 | 0.632/0.68/0.728 |  |  |  | 5/10 | 0 |
+| `NCP1055ST136T3G` | onsemi | SOT-223 | ? |  | 126/140/154 | 0.632/0.68/0.728 |  |  |  | 5/10 | 0 |
+| `NCP1055ST44T3G` | onsemi | SOT-223 | ? |  | 41/45.5/50 | 0.632/0.68/0.728 |  |  |  | 5/10 | 0 |
+| `NCP1060AD060R2G` | onsemi | SOIC-10 | ? |  | 54/60/66 | 0.268/0.3/0.332 | 3.2/3.3/3.4 | 200 |  | 7/10 | 0 |
+| `NCP1060AD100R2G` | onsemi | SOIC-10 | ? |  | 90/100/110 | 0.268/0.3/0.332 | 3.2/3.3/3.4 | 200 |  | 7/10 | 0 |
+| `NCP1063AD060R2G` | onsemi | SOIC-16 | ? |  | 54/60/66 | 0.702/0.78/0.858 | 3.2/3.3/3.4 | 230 |  | 7/10 | 0 |
+| `NCP1071STBT3G` | onsemi | SOT-223 | ? |  | 90/100/110 | 0.382/0.425/0.467 |  |  |  | 4/10 | 0 |
+| `NCP1072STAT3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.254/0.282/0.31 |  |  |  | 4/10 | 0 |
+| `NCP1072STBT3G` | onsemi | SOT-223 | ? |  | 90/100/110 | 0.254/0.282/0.31 |  |  |  | 4/10 | 0 |
+| `NCP1075STAT3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.467/0.508/0.549 |  |  |  | 4/10 | 0 |
+| `NCP1075STBT3G` | onsemi | SOT-223 | ? |  | 90/100/110 | 0.467/0.508/0.549 |  |  |  | 4/10 | 0 |
+| `NCP1076STAT3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.689/0.765/0.841 |  |  |  | 4/10 | 0 |
+| `NCP1076STBT3G` | onsemi | SOT-223 | ? |  | 90/100/110 | 0.689/0.765/0.841 |  |  |  | 4/10 | 0 |
+| `NCP1077STAT3G` | onsemi | SOT-223 | ? |  | 59/65/71 | 0.846/0.94/1.034 |  |  |  | 4/10 | 0 |
+| `NCP1077STBT3G` | onsemi | SOT-223 | ? |  | 90/100/110 | 0.846/0.94/1.034 |  |  |  | 4/10 | 0 |
+| `NCP1081DEG` | onsemi | TSSOP-20 with pad | buck controller | 0/–/57 |  |  | 1.15/1.2/1.25 |  |  | 7/10 | 0 |
+| `NCP1200D100R2G` | onsemi | SOIC-8 | ? controller |  | 86/103/116 |  |  |  |  | 4/10 | 0 |
+| `NCP1200D40R2G` | onsemi | SOIC-8 | ? controller |  | 36/42/48 |  |  |  |  | 4/10 | 0 |
+| `NCP1200D60R2G` | onsemi | SOIC-8 | ? controller |  | 52/61/70 |  |  |  |  | 4/10 | 0 |
+| `NCP1203D100R2G` | onsemi | SOIC-8 | ? controller |  | 90/103/115 |  |  |  |  | 5/10 | 0 |
+| `NCP1203D40R2G` | onsemi | SOIC-8 | ? controller |  | 37/42/47 |  |  |  |  | 5/10 | 0 |
+| `NCP1203D60R2G` | onsemi | SOIC-8 | ? controller |  | 57/65/73 |  |  |  |  | 5/10 | 0 |
+| `NCP1216AD100R2G` | onsemi | SOIC-8 | ? controller |  | 86/100/120 |  |  |  |  | 4/10 | 0 |
+| `NCP1216AD65R2G` | onsemi | SOIC-8 | ? controller |  | 57/65/75 |  |  |  |  | 4/10 | 0 |
+| `NCP1216D100R2G` | onsemi | SOIC-8 | ? controller |  | 86/100/120 |  |  |  |  | 4/10 | 0 |
+| `NCP1216D65R2G` | onsemi | SOIC-8 | ? controller |  | 57/65/75 |  |  |  |  | 4/10 | 0 |
+| `NCP1217AD100R2G` | onsemi | SOIC-8 | ? controller |  | 90/100/110 |  |  |  |  | 5/10 | 0 |
+| `NCP1217AD133R2G` | onsemi | SOIC-8 | ? controller |  | 120/133/146 |  |  |  |  | 5/10 | 0 |
+| `NCP1217AD65R2G` | onsemi | SOIC-8 | ? controller |  | 58.5/65/71.5 |  |  |  |  | 5/10 | 0 |
+| `NCP1217D100R2G` | onsemi | SOIC-8 | ? controller |  | 90/100/110 |  |  |  |  | 5/10 | 0 |
+| `NCP1217D133R2G` | onsemi | SOIC-8 | ? controller |  | 120/133/146 |  |  |  |  | 5/10 | 0 |
+| `NCP1217D65R2G` | onsemi | SOIC-8 | ? controller |  | 58.5/65/71.5 |  |  |  |  | 5/10 | 0 |
+| `NCP1219BD100R2G` | onsemi | SOIC-7 | ? controller |  | 95/100/105 |  |  |  |  | 5/10 | 0 |
+| `NCP1219BD65R2G` | onsemi | SOIC-7 | ? controller |  | 61.75/65/68.25 |  |  |  |  | 5/10 | 0 |
+| `NCP1230D100R2G` | onsemi | SOIC-8 | ? controller |  | 93/100/107 |  |  |  |  | 4/10 | 0 |
+| `NCP1230D65R2G` | onsemi | SOIC-8 | ? controller |  | 60/65/70 |  |  |  |  | 4/10 | 0 |
+| `NCP1234BD100R2G` | onsemi | SOIC-7 | ? controller |  | 92/100/108 |  |  |  |  | 5/10 | 0 |
+| `NCP1234BD65R2G` | onsemi | SOIC-7 | ? controller |  | 60/65/70 |  |  |  |  | 5/10 | 0 |
+| `NCP1236BD100R2G` | onsemi | SOIC-7 | ? controller |  | 92/100/108 |  |  |  |  | 5/10 | 0 |
+| `NCP1236BD65R2G` | onsemi | SOIC-7 | ? controller |  | 60/65/70 |  |  |  |  | 5/10 | 0 |
+| `NCP1239BD65R2G` | onsemi | SOIC-7 | ? controller |  | 60/65/70 |  |  |  |  | 4/10 | 0 |
+| `NCP1246BD065R2G` | onsemi | SOIC-7 | ? controller |  | 58/65/72 |  |  |  |  | 5/10 | 0 |
+| `NCP1249BD65R2G` | onsemi | SOIC-9 | ? controller |  | 57/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1250BSN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP12510BSN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1251ASN100T1G` | onsemi | TSOP-6 | ? controller |  | 92/100/108 |  |  |  |  | 4/10 | 0 |
+| `NCP1251ASN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1251BSN100T1G` | onsemi | TSOP-6 | ? controller |  | 92/100/108 |  |  |  |  | 4/10 | 0 |
+| `NCP1251BSN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1251CSN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1251FSN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1252ADR2G` | onsemi | SOIC-8 | ? controller | 8/–/28 | 92/100/108 |  |  |  |  | 5/10 | 0 |
+| `NCP1252BDR2G` | onsemi | SOIC-8 | ? controller | 8/–/28 | 92/100/108 |  |  |  |  | 5/10 | 0 |
+| `NCP1252CDR2G` | onsemi | SOIC-8 | ? controller | 8/–/28 | 92/100/108 |  |  |  |  | 5/10 | 0 |
+| `NCP1252DDR2G` | onsemi | SOIC-8 | ? controller | 8/–/28 | 92/100/108 |  |  |  |  | 5/10 | 0 |
+| `NCP1252EDR2G` | onsemi | SOIC-8 | ? controller | 8/–/28 | 92/100/108 |  |  |  |  | 5/10 | 0 |
+| `NCP1253ASN100T1G` | onsemi | TSOP-6 | ? controller |  | 92/100/108 |  |  |  |  | 4/10 | 0 |
+| `NCP1253ASN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1253BSN100T1G` | onsemi | TSOP-6 | ? controller |  | 92/100/108 |  |  |  |  | 4/10 | 0 |
+| `NCP1253BSN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1255BD65R2G` | onsemi | SOIC-8 | ? controller |  | 61/65/71 |  |  |  |  | 4/10 | 0 |
+| `NCP1256BSN65T1G` | onsemi | TSOP-6 | ? controller |  | 61/65/70 |  |  |  |  | 4/10 | 0 |
+| `NCP12700BDNR2G` | onsemi | MSOP-10 | ? controller | 9/–/100 | 185/200/215 |  |  |  |  | 6/10 | 0 |
+| `NCP12700CDNR2G` | onsemi | MSOP-10 | ? controller | 9/–/100 | 185/200/215 |  |  |  |  | 6/10 | 0 |
+| `NCP1336BDR2G` | onsemi | SOIC-14 less pin 13 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `NCP1340B1DR2G` | onsemi | SOIC-8 | ? controller |  |  |  |  |  |  | 4/10 | 0 |
+| `NCP1341B1DR2G` | onsemi | SOIC-8 | ? controller |  |  |  |  |  |  | 4/10 | 0 |
+| `NCP1342AMDCDD1R2G` | onsemi | SOIC-9 | ? controller |  |  |  |  |  |  | 4/10 | 0 |
+| `NCP1380ADR2G` | onsemi | SOIC-8 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `NCP1380BDR2G` | onsemi | SOIC-8 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `NCP1380CDR2G` | onsemi | SOIC-8 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `NCP1380DDR2G` | onsemi | SOIC-8 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `NCP1392BDR2G` | onsemi | SOIC-8 | ? controller |  | 24.2/25/25.7 |  |  |  |  | 4/10 | 0 |
+| `NCP1392DDR2G` | onsemi | SOIC-8 | ? controller |  | 24.2/25/25.7 |  |  |  |  | 4/10 | 0 |
+| `NCP1397ADR2G` | onsemi | SOIC-16 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `NCP1397BDR2G` | onsemi | SOIC-16 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `NCP13992AADR2G` | onsemi | SOIC-16 less pins 2 and 13 | ? controller |  |  |  |  |  |  | 2/10 | 0 |
+| `NCP1399AADR2G` | onsemi | SOIC-16 less pins 2 and 13 | ? controller |  |  |  |  |  |  | 2/10 | 0 |
+| `NCP1400ASN30T1G` | onsemi | TSOP-5 | async boost |  | 144/180/216 |  |  |  |  | 6/10 | 0 |
+| `NCP1400ASN33T1G` | onsemi | TSOP-5 | async boost |  | 144/180/216 |  |  |  |  | 6/10 | 0 |
+| `NCP1400ASN50T1G` | onsemi | TSOP-5 | async boost |  | 144/180/216 |  |  |  |  | 6/10 | 0 |
+| `NCP1402SN30T1G` | onsemi | TSOP-5 | async boost |  |  |  |  |  |  | 5/10 | 0 |
+| `NCP1402SN33T1G` | onsemi | TSOP-5 | async boost |  |  |  |  |  |  | 5/10 | 0 |
+| `NCP1402SN50T1G` | onsemi | TSOP-5 | async boost |  |  |  |  |  |  | 5/10 | 0 |
+| `NCP1403SNT1G` | onsemi | TSOP-5 | async boost | 1.2/–/5.5 |  |  | 0.76/0.8/0.84 |  |  | 7/10 | 0 |
+| `NCP1406SNT1G` | onsemi | TSOP-5 | async boost | 1.4/–/5.5 |  | 0.8 | 1.178/1.19/1.202 |  |  | 8/10 | 0 |
+| `NCP1421DMR2G` | onsemi | Micro8 | sync boost | 1/–/5 |  | 1.5 | 1.192/1.2/1.208 |  |  | 8/10 | 0 |
+| `NCP1422MNR2G` | onsemi | DFN-10 | sync boost | 1/–/5 |  | 1.5 | 1.192/1.2/1.208 |  |  | 8/10 | 0 |
+| `NCP1423DMR2G` | onsemi | Micro10 | sync boost | ≥0.8 |  | 1.2 | 0.493/0.5/0.508 |  |  | 8/10 | 0 |
+| `NCP1521BSNT1G` | onsemi | TSOP-5 | sync buck | 2.7/–/5.5 | 1300/1500/1800 | 1.2 | 0.6 |  |  | 9/10 | 0 |
+| `NCP1529ASNT1G` | onsemi | TSOP-5 | sync buck | 2.7/–/5.5 | 1200/1700/2200 | 1.6 | 0.6 |  |  | 9/10 | 0 |
+| `NCP1532MUAATXG` | onsemi | UDFN10 | sync buck | 2.7/–/5.5 | 1800/2250/2700 | 1.2/1.6/– | 0.6 |  |  | 9/10 | 0 |
+| `NCP1568G03DBR2G` | onsemi | TSSOP-16 less pins 2 | ? controller | 10/16/27 | 430/532/650 |  |  |  |  | 5/10 | 0 |
+| `NCP1568G04DBR2G` | onsemi | TSSOP-16 less pins 2 | ? controller | 10/16/27 | 430/532/650 |  |  |  |  | 5/10 | 0 |
+| `NCP1568S02DBR2G` | onsemi | TSSOP-16 less pins 2 | ? controller | 10/16/27 | 430/532/650 |  |  |  |  | 5/10 | 0 |
+| `NCP1579DR2G` | onsemi | SOIC-8 | sync buck controller | 4.5/–/13.2 | 233/275/317 |  | 0.784/0.8/0.816 |  |  | 8/10 | 0 |
+| `NCP1580DR2G` | onsemi | SOIC-8 | sync buck controller | 4.5/–/13.2 | 288/350/412 |  | 0.788/0.8/0.812 | 50/100/150 |  | 8/10 | 0 |
+| `NCP1587ADR2G` | onsemi | SOIC-8 | sync buck controller | 4.5/–/13.2 | 180/200/220 |  | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
+| `NCP1587DR2G` | onsemi | SOIC-8 | sync buck controller | 4.5/–/13.2 | 250/275/300 |  | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
+| `NCP1589AMNTWG` | onsemi | DFN10 | sync buck controller | 4.5/–/13.2 | 270/300/330 |  | 0.7936/0.8/0.8064 |  |  | 8/10 | 0 |
+| `NCP1589BMNTWG` | onsemi | DFN10 | sync buck controller | 4.5/–/13.2 | 540/600/660 |  | 0.7936/0.8/0.8064 |  |  | 7/10 | 0 |
+| `NCP1593BMNTWG` | onsemi | DFN-10 3 x 3 mm | sync buck | 4/–/5.5 | 870/1000/1130 | 5.1 | 0.591/0.6/0.609 | 35 |  | 10/10 | 0 |
+| `NCP1597BMNTWG` | onsemi | DFN10 | sync buck | 4/–/5.5 | 870/1000/1130 | 2.7/3.9/4.3 | 0.788/0.8/0.812 | 50 |  | 9/10 | 0 |
+| `NCP1599MNTWG` | onsemi | DFN6 | sync buck | 3/–/5.5 | 870/1000/1130 | 3.83/4.18/4.54 | 0.788/0.8/0.812 | ≤50 |  | 9/10 | 0 |
+| `NCP1608BDR2G` | onsemi | SOIC-8 | boost controller |  |  |  | 2.475/2.5/2.525 |  |  | 6/10 | 0 |
+| `NCP1611ADR2G` | onsemi | SOIC-8 | boost controller | 9.5/–/35 |  |  | 2.42/2.5/2.54 | ≤200 |  | 8/10 | 0 |
+| `NCP1611BDR2G` | onsemi | SOIC-8 | boost controller | 9.5/–/35 |  |  | 2.42/2.5/2.54 | ≤200 |  | 8/10 | 0 |
+| `NCP1612ADR2G` | onsemi | SOIC-10 | boost controller | 9.5/–/35 |  |  | 2.42/2.5/2.54 | ≤200 |  | 8/10 | 0 |
+| `NCP1615C4DR2G` | onsemi | SOIC-16 less pin 15 | boost controller | 9.5/–/30 |  |  | 2.475/2.5/2.525 | ≤200 |  | 7/10 | 0 |
+| `NCP1623ADR2G` | onsemi | SOIC-8 | boost controller |  |  |  | 2.44/2.5/2.56 | 100/180/250 |  | 7/10 | 0 |
+| `NCP1623ASNT1G` | onsemi | TSOP-6 | boost controller |  |  |  | 2.44/2.5/2.56 | 100/180/250 |  | 7/10 | 0 |
+| `NCP1623CDR2G` | onsemi | SOIC-8 | boost controller |  |  |  | 2.44/2.5/2.56 | 100/180/250 |  | 7/10 | 0 |
+| `NCP1631DR2G` | onsemi | SOIC-16 | boost controller |  |  |  | 2.44/2.5/2.56 |  |  | 6/10 | 0 |
+| `NCP1632DR2G` | onsemi | SOIC-16 | boost controller |  |  |  | 2.44/2.5/2.56 |  |  | 6/10 | 0 |
+| `NCP1653ADR2G` | onsemi | SOIC-8 | boost controller |  | 60.3/67/73.7 |  | 1.3/1.8/2.2 |  |  | 7/10 | 0 |
+| `NCP1653DR2G` | onsemi | SOIC-8 | boost controller |  | 90/102/110 |  | 1.3/1.8/2.2 |  |  | 7/10 | 0 |
+| `NCP1654BD133R2G` | onsemi | SOIC-8 | boost controller |  | 120/133/146 |  | 2.425/2.5/2.575 |  |  | 7/10 | 0 |
+| `NCP1654BD200R2G` | onsemi | SOIC-8 | boost controller |  | 180/200/220 |  | 2.425/2.5/2.575 |  |  | 7/10 | 0 |
+| `NCP1654BD65R2G` | onsemi | SOIC-8 | boost controller |  | 58/65/72 |  | 2.425/2.5/2.575 |  |  | 7/10 | 0 |
+| `NCP1655ADR2G` | onsemi | SOIC-9 | boost |  |  |  | 2.44/2.5/2.56 |  |  | 6/10 | 0 |
+| `NCP1680AA` | onsemi | SOIC-16 | boost controller |  |  |  | 2.44/2.5/2.56 | 200/260/320 |  | 7/10 | 0 |
+| `NCP1680AB` | onsemi | SOIC-16 | boost controller |  |  |  | 2.44/2.5/2.56 | 200/260/320 |  | 7/10 | 0 |
+| `NCP1680AC` | onsemi | SOIC-16 | boost controller |  |  |  | 2.44/2.5/2.56 | 200/260/320 |  | 7/10 | 0 |
+| `NCP3063BDR2G` | onsemi | SOIC-8 | async boost/buck/inverting | ≤40 | 110/150/190 |  | 1.25 |  |  | 7/10 | 0 |
+| `NCP3063DR2G` | onsemi | SOIC-8 | async boost/buck/inverting | ≤40 | 110/150/190 |  | 1.25 |  |  | 7/10 | 0 |
+| `NCP3064BDR2G` | onsemi | SOIC-8 | async boost/buck/inverting | 3/–/40 | 110/150/190 |  | 1.25 |  |  | 7/10 | 0 |
+| `NCP3064DR2G` | onsemi | SOIC-8 | async boost/buck/inverting | 3/–/40 | 110/150/190 |  | 1.25 |  |  | 7/10 | 0 |
+| `NCP3066DR2G` | onsemi | SOIC-8 | async boost/buck/inverting | 3/–/40 | 110/150/190 |  | 0.235 |  |  | 7/10 | 0 |
+| `NCP3135MNTXG` | onsemi | QFN16 3x3 | sync buck | 2.9/–/5.5 | 990/1100/1210 | 6.9/7.2/8.1 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
 | `NCP3170ADR2G` | onsemi | SOIC-8 | sync buck | 4.5/–/18 | 450/500/550 | 4/–/6 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
 | `NCP3170BDR2G` | onsemi | SOIC-8 | sync buck | 4.5/–/18 | 900/1000/1100 | 4/–/6 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `NCP4060AMNTXG` | onsemi | QFN-19 6 x 6 mm | sync buck | 16/–/80 | 270/300/330 |  | 1.237/1.25/1.262 | 50 |  | 9/10 | 0 |
+| `NCP5007SNT1G` | onsemi | TSOP-5 | boost | 2.7/–/5.5 |  |  | 0.17/0.2/0.23 |  |  | 6/10 | 0 |
+| `NCP6324BMTAATBG` | onsemi | WDFN8 2x2 | sync buck | 2.5/–/5.5 | 2700/3000/3300 | 2.3/2.8/3.3 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `NCP6324CMTAATBG` | onsemi | WDFN8 2x2 | sync buck | 2.5/–/5.5 | 2700/3000/3300 | 2.3/2.8/3.3 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `NCP6334BMTAATBG` | onsemi | WDFN8 2x2 | sync buck | 2.3/–/5.5 | 2700/3000/3300 | 2.3/2.8/3.3 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `NCP6334CMTAATBG` | onsemi | WDFN8 2x2 | sync buck | 2.3/–/5.5 | 2700/3000/3300 | 2.3/2.8/3.3 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `NCP81239MNTXG` | onsemi | QFN-32 5 x 5 mm | sync buck-boost controller | 4.5/–/28 | 528/600/672 |  | 0.495/0.5/0.505 | 50 |  | 8/10 | 0 |
+| `NCV885201D1R2G` | onsemi | SOIC-8 | buck controller | 3.1/–/44 | 153/170/187 |  | 0.784/0.8/0.816 | 90/110/140 |  | 9/10 | 0 |
+| `NCV887100D1R2G` | onsemi | SOIC-8 | async boost/SEPIC controller | 3.2/–/40 | 153/170/187 |  | 1.176/1.2/1.224 | 90/115/140 |  | 9/10 | 0 |
+| `NCV887103D1R2G` | onsemi | SOIC-8 | async boost/SEPIC controller | 3.2/–/40 | 306/340/374 |  | 1.176/1.2/1.224 | 90/115/140 |  | 9/10 | 0 |
+| `NCV887104D1R2G` | onsemi | SOIC-8 | async boost/SEPIC controller | 3.2/–/40 | 306/340/374 |  | 1.176/1.2/1.224 | 90/115/140 |  | 9/10 | 0 |
+| `NCV887105D1R2G` | onsemi | SOIC-8 | async boost/SEPIC controller | 3.2/–/40 | 153/170/187 |  | 1.176/1.2/1.224 | 90/115/140 |  | 9/10 | 0 |
+| `NCV887302D1R2G` | onsemi | SOIC-8 | async boost controller | 3.2/–/40 | 360/400/440 |  | 0.194/0.2/0.206 | 90/115/140 |  | 9/10 | 0 |
+| `NCV890100MWTXG` | onsemi | DFN8 3x3 with wettable flank | async buck | 4.5/–/28 | 1800/2000/2200 | 1.4/1.55/1.7 | 0.786/0.8/0.814 | 45/–/70 |  | 10/10 | 0 |
+| `NCV890130MWTXG` | onsemi | DFN-8 3 x 3 mm | buck | 4.5/–/28 | 1800/2000/2200 | 1.4/1.55/1.7 | 0.786/0.8/0.814 | 45/–/70 |  | 10/10 | 0 |
+| `NCV890200PDR2G` | onsemi | SOIC-8 EP | async buck | 4.5/–/28 | 1800/2000/2200 | 2.2/2.45/2.7 | 0.786/0.8/0.814 | 45/–/70 |  | 10/10 | 0 |
+| `NCV890430MW33TXG` | onsemi | DFN8 3x3 with wettable flank | sync buck | 3.5/–/37 | 1800/2000/2200 | 1.5/1.7/1.9 |  | 45/–/70 |  | 9/10 | 0 |
+| `NCV890430MW50TXG` | onsemi | DFN8 3x3 with wettable flank | sync buck | 3.5/–/37 | 1800/2000/2200 | 1.5/1.7/1.9 |  | 45/–/70 |  | 9/10 | 0 |
+| `NCV891330PD33R2G` | onsemi | SOIC-8 with exposed pad | buck | 3.7/–/36 | 1800/2000/2200 | 3.9/4.4/4.9 |  | 45/–/70 |  | 9/10 | 0 |
+| `NCV891930MW00AR2G` | onsemi | QFNW-24 4 x 4 mm | sync buck controller | 4.5/–/37 | 1800/2000/2200 |  |  |  |  | 7/10 | 0 |
+| `UC2842BD1R2G` | onsemi | SOIC-8 | ? controller |  | 49/52/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2843BD1R2G` | onsemi | SOIC-8 | ? controller |  | 49/52/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2844BD1R2G` | onsemi | SOIC-8 | ? controller |  | 24.5/26/27.5 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2845BD1R2G` | onsemi | SOIC-8 | ? controller |  | 24.5/26/27.5 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC3842BD1R2G` | onsemi | SOIC-8 | ? controller |  | 49/52/55 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3843BD1R2G` | onsemi | SOIC-8 | ? controller |  | 49/52/55 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3844BD1R2G` | onsemi | SOIC-8 | ? controller |  | 24.5/26/27.5 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3845BD1R2G` | onsemi | SOIC-8 | ? controller |  | 24.5/26/27.5 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `FAN5333BSX` | onsemi | SOT-23-5 | async boost | 1.8/–/5.5 | 1200/1500/1800 | 1.1/1.5/– | 0.299/0.315/0.331 |  |  | 8/10 | 0 |
+| `FAN53540UCX` | onsemi | WLCSP-20 4x5 array | sync buck | 2.7/–/5.5 | 2100/2400/3000 | 5.8/7.5/8.8 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `FAN53541UCX` | onsemi | WLCSP-20 4x5 array | sync buck | 2.7/–/5.5 | 2100/2400/3000 | 5.8/7.5/8.8 | 0.787/0.8/0.813 |  |  | 9/10 | 0 |
+| `FAN5354MPX` | onsemi | DFN-12 | sync buck | 2.7/–/5.5 | 2700/3000/3300 | 3.75/4.55/5.5 | 0.792/0.8/0.808 | 45 |  | 10/10 | 0 |
+| `INN3670C-H606-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 2.139/2.3/2.461 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3672C-H601-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 0.418/0.45/0.482 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3673C-H601-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 0.511/0.55/0.589 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3674C-H601-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 0.697/0.75/0.803 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3675C-H601-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 0.883/0.95/1.017 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3676C-H601-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 1.162/1.25/1.338 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3677C-H601-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 1.255/1.35/1.445 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3678C-H606-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 1.581/1.7/1.819 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3679C-H606-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 1.767/1.9/2.033 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3692C-H606-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 0.416/0.45/0.483 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3694C-H606-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 0.693/0.75/0.806 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `INN3696C-H606-TL` | Power Integrations | InSOP-24D | sync ? |  |  | 1.156/1.25/1.344 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `LNK302DN-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.126/0.136/0.146 | 1.54/1.65/1.76 | 280/360/475 |  | 8/10 | 0 |
+| `LNK302GN-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.126/0.136/0.146 | 1.54/1.65/1.76 | 280/360/475 |  | 8/10 | 0 |
+| `LNK302PN` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.126/0.136/0.146 | 1.54/1.65/1.76 | 280/360/475 |  | 8/10 | 0 |
+| `LNK304DN-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.54/1.65/1.76 | 280/360/475 |  | 8/10 | 0 |
+| `LNK304GN-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.54/1.65/1.76 | 280/360/475 |  | 8/10 | 0 |
+| `LNK304PN` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.54/1.65/1.76 | 280/360/475 |  | 8/10 | 0 |
+| `LNK305DN-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.35/0.375/0.401 | 1.54/1.65/1.76 | 360/460/610 |  | 8/10 | 0 |
+| `LNK305GN-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.35/0.375/0.401 | 1.54/1.65/1.76 | 360/460/610 |  | 8/10 | 0 |
+| `LNK305PN` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.35/0.375/0.401 | 1.54/1.65/1.76 | 360/460/610 |  | 8/10 | 0 |
+| `LNK306DN-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.54/1.65/1.76 | 400/500/675 |  | 8/10 | 0 |
+| `LNK306GN-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.54/1.65/1.76 | 400/500/675 |  | 8/10 | 0 |
+| `LNK306PN` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.54/1.65/1.76 | 400/500/675 |  | 8/10 | 0 |
+| `LNK3202D-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.126/0.136/0.146 | 1.97/2/2.03 | 373/534/687 |  | 8/10 | 0 |
+| `LNK3202G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.126/0.136/0.146 | 1.97/2/2.03 | 373/534/687 |  | 8/10 | 0 |
+| `LNK3202P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.126/0.136/0.146 | 1.97/2/2.03 | 373/534/687 |  | 8/10 | 0 |
+| `LNK3204D-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/475/594 |  | 8/10 | 0 |
+| `LNK3204G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/475/594 |  | 8/10 | 0 |
+| `LNK3204P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/475/594 |  | 8/10 | 0 |
+| `LNK3205D-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.35/0.375/0.401 | 1.97/2/2.03 | 412/531/650 |  | 8/10 | 0 |
+| `LNK3205G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.35/0.375/0.401 | 1.97/2/2.03 | 412/531/650 |  | 8/10 | 0 |
+| `LNK3205P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.35/0.375/0.401 | 1.97/2/2.03 | 412/531/650 |  | 8/10 | 0 |
+| `LNK3206D-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.97/2/2.03 | 442/591/734 |  | 8/10 | 0 |
+| `LNK3206G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.97/2/2.03 | 442/591/734 |  | 8/10 | 0 |
+| `LNK3206P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.97/2/2.03 | 442/591/734 |  | 8/10 | 0 |
+| `LNK3207D-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.725/0.78/0.835 | 1.97/2/2.03 | 656/875/1094 |  | 8/10 | 0 |
+| `LNK3207G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.725/0.78/0.835 | 1.97/2/2.03 | 656/875/1094 |  | 8/10 | 0 |
+| `LNK3207P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.725/0.78/0.835 | 1.97/2/2.03 | 656/875/1094 |  | 8/10 | 0 |
+| `LNK3208D-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 0.97/1.04/1.11 | 1.97/2/2.03 | 435/580/725 |  | 8/10 | 0 |
+| `LNK3208G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.97/1.04/1.11 | 1.97/2/2.03 | 435/580/725 |  | 8/10 | 0 |
+| `LNK3208P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.97/1.04/1.11 | 1.97/2/2.03 | 435/580/725 |  | 8/10 | 0 |
+| `LNK3209D-TL` | Power Integrations | SO-8 | sync buck-boost |  | 62/66/70 | 1.2/1.3/1.4 | 1.97/2/2.03 | 442/591/734 |  | 8/10 | 0 |
+| `LNK3209G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 1.2/1.3/1.4 | 1.97/2/2.03 | 442/591/734 |  | 8/10 | 0 |
+| `LNK3209P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 1.2/1.3/1.4 | 1.97/2/2.03 | 442/591/734 |  | 8/10 | 0 |
+| `LNK3294G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/480/599 |  | 8/10 | 0 |
+| `LNK3294P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/480/599 |  | 8/10 | 0 |
+| `LNK3296G-TL` | Power Integrations | SMD-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.97/2/2.03 | 350/550/760 |  | 8/10 | 0 |
+| `LNK3296P` | Power Integrations | DIP-8 | sync buck-boost |  | 62/66/70 | 0.45/0.482/0.515 | 1.97/2/2.03 | 350/550/760 |  | 8/10 | 0 |
+| `LNK3604D-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/475/594 |  | 7/10 | 0 |
+| `LNK3604G-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/475/594 |  | 7/10 | 0 |
+| `LNK3604P` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.24/0.257/0.275 | 1.97/2/2.03 | 356/475/594 |  | 7/10 | 0 |
+| `LNK362DN-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.13/0.14/0.15 | 1.55/1.65/1.75 |  |  | 6/10 | 0 |
+| `LNK362GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.13/0.14/0.15 | 1.55/1.65/1.75 |  |  | 6/10 | 0 |
+| `LNK362PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.13/0.14/0.15 | 1.55/1.65/1.75 |  |  | 6/10 | 0 |
+| `LNK363DN-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.195/0.21/0.225 | 1.53/1.63/1.73 |  |  | 6/10 | 0 |
+| `LNK363GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.195/0.21/0.225 | 1.53/1.63/1.73 |  |  | 6/10 | 0 |
+| `LNK363PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.195/0.21/0.225 | 1.53/1.63/1.73 |  |  | 6/10 | 0 |
+| `LNK364DN-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.233/0.25/0.268 | 1.53/1.63/1.73 |  |  | 6/10 | 0 |
+| `LNK364GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.233/0.25/0.268 | 1.53/1.63/1.73 |  |  | 6/10 | 0 |
+| `LNK364PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.233/0.25/0.268 | 1.53/1.63/1.73 |  |  | 6/10 | 0 |
+| `LNK3694G-TL` | Power Integrations | SMD-8 | ? |  | 62/66/70 | 0.2405/0.26/0.2795 | 1.97/2/2.03 | 110/250/390 |  | 7/10 | 0 |
+| `LNK3694P` | Power Integrations | DIP-8 | ? |  | 62/66/70 | 0.2405/0.26/0.2795 | 1.97/2/2.03 | 110/250/390 |  | 7/10 | 0 |
+| `LNK3696G-TL` | Power Integrations | SMD-8 | ? |  | 62/66/70 | 0.446/0.482/0.518 | 1.97/2/2.03 | 200/345/490 |  | 7/10 | 0 |
+| `LNK3696P` | Power Integrations | DIP-8 | ? |  | 62/66/70 | 0.446/0.482/0.518 | 1.97/2/2.03 | 200/345/490 |  | 7/10 | 0 |
+| `LNK603DG-TL` | Power Integrations | SO-8 | ? |  | 59/66/73 | 0.186/0.2/0.214 | 1.855/1.88/1.905 | 700 |  | 7/10 | 0 |
+| `LNK604DG-TL` | Power Integrations | SO-8 | ? |  | 59/66/73 | 0.233/0.25/0.267 | 1.855/1.88/1.905 | 700 |  | 7/10 | 0 |
+| `LNK604PG` | Power Integrations | DIP-8 | ? |  | 59/66/73 | 0.233/0.25/0.267 | 1.815/1.84/1.865 | 700 |  | 7/10 | 0 |
+| `LNK605DG-TL` | Power Integrations | SO-8 | ? |  | 59/66/73 | 0.293/0.315/0.337 | 1.835/1.86/1.885 | 700 |  | 7/10 | 0 |
+| `LNK606DG-TL` | Power Integrations | SO-8 | ? |  | 59/66/73 | 0.382/0.41/0.438 | 1.775/1.8/1.825 | 700 |  | 7/10 | 0 |
+| `LNK606PG` | Power Integrations | DIP-8 | ? |  | 59/66/73 | 0.382/0.41/0.438 | 1.775/1.8/1.825 | 700 |  | 7/10 | 0 |
+| `LNK613DG-TL` | Power Integrations | SO-8 | ? |  | 58/65/72 | 0.186/0.2/0.214 | 1.975/2/2.025 | 700 |  | 7/10 | 0 |
+| `LNK614DG-TL` | Power Integrations | SO-8 | ? |  | 58/65/72 | 0.233/0.25/0.267 | 1.975/2/2.025 | 700 |  | 7/10 | 0 |
+| `LNK614PG` | Power Integrations | DIP-8 | ? |  | 58/65/72 | 0.233/0.25/0.267 | 1.935/1.96/1.985 | 700 |  | 7/10 | 0 |
+| `LNK615DG-TL` | Power Integrations | SO-8 | ? |  | 58/65/72 | 0.293/0.315/0.337 | 1.975/2/2.025 | 700 |  | 7/10 | 0 |
+| `LNK616DG-TL` | Power Integrations | SO-8 | ? |  | 58/65/72 | 0.382/0.41/0.438 | 1.935/1.96/1.985 | 700 |  | 7/10 | 0 |
+| `LNK616PG` | Power Integrations | DIP-8 | ? |  | 58/65/72 | 0.382/0.41/0.438 | 1.935/1.96/1.985 | 700 |  | 7/10 | 0 |
+| `LNK623DG-TL` | Power Integrations | SO-8 | ? |  | 93/100/106 | 0.196/0.21/0.225 | 1.855/1.88/1.905 | 700 |  | 7/10 | 0 |
+| `LNK623PG` | Power Integrations | DIP-8 | ? |  | 93/100/106 | 0.196/0.21/0.225 | 1.815/1.84/1.865 | 700 |  | 7/10 | 0 |
+| `LNK624DG-TL` | Power Integrations | SO-8 | ? |  | 93/100/106 | 0.233/0.25/0.268 | 1.855/1.88/1.905 | 700 |  | 7/10 | 0 |
+| `LNK624PG` | Power Integrations | DIP-8 | ? |  | 93/100/106 | 0.233/0.25/0.268 | 1.815/1.84/1.865 | 700 |  | 7/10 | 0 |
+| `LNK625DG-TL` | Power Integrations | SO-8 | ? |  | 93/100/106 | 0.307/0.33/0.353 | 1.835/1.86/1.885 | 700 |  | 7/10 | 0 |
+| `LNK625PG` | Power Integrations | DIP-8 | ? |  | 93/100/106 | 0.307/0.33/0.353 | 1.835/1.86/1.885 | 700 |  | 7/10 | 0 |
+| `LNK626DG-TL` | Power Integrations | SO-8 | ? |  | 93/100/106 | 0.419/0.45/0.482 | 1.775/1.8/1.825 | 700 |  | 7/10 | 0 |
+| `LNK626PG` | Power Integrations | DIP-8 | ? |  | 93/100/106 | 0.419/0.45/0.482 | 1.775/1.8/1.825 | 700 |  | 7/10 | 0 |
+| `LYT6063C-TL` | Power Integrations | InSOP-24D | ? |  |  | 0.511/0.55/0.589 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `LYT6065C-TL` | Power Integrations | InSOP-24D | ? |  |  | 0.883/0.95/1.017 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `LYT6067C-TL` | Power Integrations | InSOP-24D | ? |  |  | 1.348/1.45/1.552 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `LYT6073C-TL` | Power Integrations | InSOP-24D | ? |  |  | 0.511/0.55/0.589 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `LYT6075C-TL` | Power Integrations | InSOP-24D | ? |  |  | 0.883/0.95/1.017 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `LYT6077C-TL` | Power Integrations | InSOP-24D | ? |  |  | 1.348/1.45/1.552 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `LYT6078C-TL` | Power Integrations | InSOP-24D | ? |  |  | 1.581/1.7/1.819 | 1.25/1.265/1.28 |  |  | 6/10 | 0 |
+| `TNY274GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.233/0.25/0.273 |  |  |  | 5/10 | 0 |
+| `TNY274PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.233/0.25/0.267 |  |  |  | 5/10 | 0 |
+| `TNY275GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.256/0.275/0.3 |  |  |  | 5/10 | 0 |
+| `TNY275PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.256/0.275/0.294 |  |  |  | 5/10 | 0 |
+| `TNY276GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.326/0.35/0.382 |  |  |  | 5/10 | 0 |
+| `TNY276PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.326/0.35/0.374 |  |  |  | 5/10 | 0 |
+| `TNY277GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.419/0.45/0.491 |  |  |  | 5/10 | 0 |
+| `TNY277PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.419/0.45/0.481 |  |  |  | 5/10 | 0 |
+| `TNY278GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.512/0.55/0.6 |  |  |  | 5/10 | 0 |
+| `TNY278PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.512/0.55/0.588 |  |  |  | 5/10 | 0 |
+| `TNY279GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.605/0.65/0.709 |  |  |  | 5/10 | 0 |
+| `TNY279PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.605/0.65/0.695 |  |  |  | 5/10 | 0 |
+| `TNY280GN-TL` | Power Integrations | SMD-8 | ? |  | 124/132/140 | 0.698/0.75/0.818 |  |  |  | 5/10 | 0 |
+| `TNY280PN` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.698/0.75/0.802 |  |  |  | 5/10 | 0 |
+| `TNY284DG-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.233/0.25/0.267 |  |  |  | 5/10 | 0 |
+| `TNY284KG-TL` | Power Integrations | eSOP-12 | ? |  | 124/132/140 | 0.233/0.25/0.267 |  |  |  | 5/10 | 0 |
+| `TNY284PG` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.233/0.25/0.267 |  |  |  | 5/10 | 0 |
+| `TNY285DG-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.256/0.275/0.294 |  |  |  | 5/10 | 0 |
+| `TNY285KG-TL` | Power Integrations | eSOP-12 | ? |  | 124/132/140 | 0.256/0.275/0.294 |  |  |  | 5/10 | 0 |
+| `TNY285PG` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.256/0.275/0.294 |  |  |  | 5/10 | 0 |
+| `TNY286DG-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.326/0.35/0.374 |  |  |  | 5/10 | 0 |
+| `TNY286KG-TL` | Power Integrations | eSOP-12 | ? |  | 124/132/140 | 0.326/0.35/0.374 |  |  |  | 5/10 | 0 |
+| `TNY286PG` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.326/0.35/0.374 |  |  |  | 5/10 | 0 |
+| `TNY287DG-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.419/0.45/0.481 |  |  |  | 5/10 | 0 |
+| `TNY287KG-TL` | Power Integrations | eSOP-12 | ? |  | 124/132/140 | 0.419/0.45/0.481 |  |  |  | 5/10 | 0 |
+| `TNY287PG` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.419/0.45/0.481 |  |  |  | 5/10 | 0 |
+| `TNY288DG-TL` | Power Integrations | SO-8 | ? |  | 124/132/140 | 0.512/0.55/0.588 |  |  |  | 5/10 | 0 |
+| `TNY288KG-TL` | Power Integrations | eSOP-12 | ? |  | 124/132/140 | 0.512/0.55/0.588 |  |  |  | 5/10 | 0 |
+| `TNY288PG` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.512/0.55/0.588 |  |  |  | 5/10 | 0 |
+| `TNY289KG-TL` | Power Integrations | eSOP-12 | ? |  | 124/132/140 | 0.605/0.65/0.695 |  |  |  | 5/10 | 0 |
+| `TNY289PG` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.605/0.65/0.695 |  |  |  | 5/10 | 0 |
+| `TNY290KG-TL` | Power Integrations | eSOP-12 | ? |  | 124/132/140 | 0.698/0.75/0.802 |  |  |  | 5/10 | 0 |
+| `TNY290PG` | Power Integrations | DIP-8 | ? |  | 124/132/140 | 0.698/0.75/0.802 |  |  |  | 5/10 | 0 |
+| `TOP252GN-TL` | Power Integrations | SMD-8 | ? |  | 59.4/66/72.6 | 0.4/0.43/0.46 |  |  |  | 5/10 | 0 |
+| `TOP252PN` | Power Integrations | DIP-8 | ? |  | 59.4/66/72.6 | 0.4/0.43/0.46 |  |  |  | 5/10 | 0 |
+| `TOP253GN-TL` | Power Integrations | SMD-8 | ? |  | 59.4/66/72.6 | 0.697/0.75/0.803 |  |  |  | 5/10 | 0 |
+| `TOP253PN` | Power Integrations | DIP-8 | ? |  | 59.4/66/72.6 | 0.697/0.75/0.803 |  |  |  | 5/10 | 0 |
+| `TOP254GN-TL` | Power Integrations | SMD-8 | ? |  | 59.4/66/72.6 | 0.93/1/1.07 |  |  |  | 5/10 | 0 |
+| `TOP254PN` | Power Integrations | DIP-8 | ? |  | 59.4/66/72.6 | 0.93/1/1.07 |  |  |  | 5/10 | 0 |
+| `TOP255GN-TL` | Power Integrations | SMD-8 | ? |  | 59.4/66/72.6 | 1.069/1.15/1.231 |  |  |  | 5/10 | 0 |
+| `TOP255PN` | Power Integrations | DIP-8 | ? |  | 59.4/66/72.6 | 1.069/1.15/1.231 |  |  |  | 5/10 | 0 |
+| `TOP256GN-TL` | Power Integrations | SMD-8 | ? |  | 59.4/66/72.6 | 1.255/1.35/1.445 |  |  |  | 5/10 | 0 |
+| `TOP256PN` | Power Integrations | DIP-8 | ? |  | 59.4/66/72.6 | 1.255/1.35/1.445 |  |  |  | 5/10 | 0 |
+| `TOP257GN-TL` | Power Integrations | SMD-8 | ? |  | 59.4/66/72.6 | 1.395/1.5/1.605 |  |  |  | 5/10 | 0 |
+| `TOP257PN` | Power Integrations | DIP-8 | ? |  | 59.4/66/72.6 | 1.395/1.5/1.605 |  |  |  | 5/10 | 0 |
+| `TOP258GN-TL` | Power Integrations | SMD-8 | ? |  | 59.4/66/72.6 | 1.534/1.65/1.766 |  |  |  | 5/10 | 0 |
+| `TOP258PN` | Power Integrations | DIP-8 | ? |  | 59.4/66/72.6 | 1.534/1.65/1.766 |  |  |  | 5/10 | 0 |
+| `TOP264KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 1.209/1.3/1.391 |  |  |  | 5/10 | 0 |
+| `TOP265KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 1.581/1.7/1.819 |  |  |  | 5/10 | 0 |
+| `TOP266KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 2.371/2.55/2.728 |  |  |  | 5/10 | 0 |
+| `TOP267KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 2.8/3.01/3.222 |  |  |  | 5/10 | 0 |
+| `TOP268KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 3.023/3.25/3.478 |  |  |  | 5/10 | 0 |
+| `TOP269KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 3.236/3.48/3.723 |  |  |  | 5/10 | 0 |
+| `TOP270KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 3.906/4.2/4.494 |  |  |  | 5/10 | 0 |
+| `TOP271KG-TL` | Power Integrations | eSOP-12 | ? |  | 119/132/145 | 4.808/5.17/5.532 |  |  |  | 5/10 | 0 |
+| `PT4115EE89E` | PowTech | SOT89-5 | buck | 6/–/50 |  |  | 0.194/0.2/0.206 |  |  | 6/10 | 0 |
+| `ACT4088US-T` | Qorvo | SOT-23-6 | async buck | 4.5/–/28 | 1100/1400/1600 | 1.8 | 0.79/0.81/0.83 | 75 |  | 10/10 | 0 |
+| `R-78B5.0-1.0` | RECOM Power | SIP-3 module | buck | 6.5/–/32 | 280/330/380 |  |  |  |  | 6/10 | 0 |
+| `R-78B5.0-2.0` | RECOM Power | SIP-3 module | buck | 6.5/–/32 | 460 |  |  |  |  | 5/10 | 0 |
+| `R-78E5.0-0.5` | RECOM Power | SIP-3 module | buck | 7/–/28 | 570 |  |  |  |  | 5/10 | 0 |
+| `ICL7660ACBAZA` | Renesas | SOIC-8 | ? | 3/–/12 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660ACPAZ` | Renesas | PDIP-8 | ? | 3/–/12 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660AIBAZA` | Renesas | SOIC-8 | ? | 3/–/12 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660CBAZ` | Renesas | SOIC-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660CBAZA` | Renesas | SOIC-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660CPAZ` | Renesas | PDIP-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660SCBAZ` | Renesas | SOIC-8 | ? | 3/–/12 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660SCPAZ` | Renesas | PDIP-8 | ? | 3/–/12 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660SIBAZ` | Renesas | SOIC-8 | ? | 3/–/12 | 5 |  |  |  |  | 6/10 | 0 |
+| `ICL7660SIPAZ` | Renesas | PDIP-8 | ? | 3/–/12 | 5 |  |  |  |  | 6/10 | 0 |
+| `ISL6551IBZ` | Renesas | SOIC-28 wide | ? controller | 10.8/–/13.2 |  |  | 1.25/1.263/1.28 |  |  | 5/10 | 0 |
+| `ISL6721ABZ` | Renesas | SOIC-16 | ? controller | 9/–/18 | 289/318/347 |  | 2.44/2.515/2.59 | ≤110 |  | 8/10 | 0 |
+| `ISL6721AVZ` | Renesas | TSSOP-16 | ? controller | 9/–/18 | 289/318/347 |  | 2.44/2.515/2.59 | ≤110 |  | 8/10 | 0 |
+| `ISL6722AABZ` | Renesas | SOIC-16 | ? controller | 9/–/18 | 289/318/347 |  | 2.44/2.515/2.59 | ≤110 |  | 7/10 | 0 |
+| `ISL6722AAVZ` | Renesas | TSSOP-16 | ? controller | 9/–/18 | 289/318/347 |  | 2.44/2.515/2.59 | ≤110 |  | 8/10 | 0 |
+| `ISL6726AAZ` | Renesas | QSOP-20 | ? controller | 9/–/16 | 326/338/349 |  |  |  |  | 5/10 | 0 |
+| `ISL6729IBZ` | Renesas | SOIC-8 | ? controller | 4.75/–/5.25 |  |  |  |  |  | 4/10 | 0 |
+| `ISL6730AFUZ` | Renesas | MSOP-10 | boost controller | 15/–/20 | 114/125/136 |  | 2.48/2.5/2.52 |  |  | 7/10 | 0 |
+| `ISL6730BFUZ` | Renesas | MSOP-10 | boost controller | 15/–/20 | 57/64/71 |  | 2.48/2.5/2.52 |  |  | 7/10 | 0 |
+| `ISL6730CFUZ` | Renesas | MSOP-10 | boost controller | 15/–/20 | 114/125/136 |  | 2.48/2.5/2.52 |  |  | 7/10 | 0 |
+| `ISL6730DFUZ` | Renesas | MSOP-10 | boost controller | 15/–/20 | 57/64/71 |  | 2.48/2.5/2.52 |  |  | 7/10 | 0 |
+| `ISL6731AFBZ` | Renesas | SOIC-14 | boost controller | 12/–/20 | 111/125/138 |  | 2.48/2.5/2.52 |  |  | 7/10 | 0 |
+| `ISL6731BFBZ` | Renesas | SOIC-14 | boost controller | 12/–/20 | 56.5/64/70.7 |  | 2.48/2.5/2.52 |  |  | 7/10 | 0 |
+| `ISL6740AIVZA` | Renesas | TSSOP-16 | ? controller | 9/–/16 |  |  |  |  |  | 4/10 | 0 |
+| `ISL6740IVZ` | Renesas | TSSOP-16 | ? controller | 9/–/16 |  |  |  |  |  | 4/10 | 0 |
+| `ISL6741IVZ` | Renesas | TSSOP-16 | ? controller | 9/–/16 |  |  |  |  |  | 4/10 | 0 |
+| `ISL6742AAZA` | Renesas | QSOP-16 | sync ? controller | 9/–/16 |  |  | 0.59/0.6/0.612 |  |  | 6/10 | 0 |
+| `ISL6742BAAZA` | Renesas | QSOP-16 | sync ? controller | 9/–/16 |  |  | 0.59/0.6/0.612 |  |  | 6/10 | 0 |
+| `ISL6744AABZ` | Renesas | SOIC-8 | ? controller | 9/–/16 |  |  |  |  |  | 4/10 | 0 |
+| `ISL6744AAUZ` | Renesas | MSOP-8 | ? controller | 9/–/16 |  |  |  |  |  | 4/10 | 0 |
+| `ISL6745AAUZ` | Renesas | MSOP-10 | ? controller | 9/–/16 |  |  |  |  |  | 3/10 | 0 |
+| `ISL6752AAZA` | Renesas | QSOP-16 | sync ? controller | 9/–/16 |  |  |  |  |  | 4/10 | 0 |
+| `ISL6753AAZA` | Renesas | QSOP-16 | ? controller | 9/–/16 |  |  | 0.59/0.6/0.612 |  |  | 6/10 | 0 |
+| `ISL6754AAZA` | Renesas | QSOP-20 | sync ? controller | 9/–/16 |  |  | 0.59/0.6/0.612 |  |  | 6/10 | 0 |
+| `ISL8840AABZ` | Renesas | SOIC-8 | ? controller | 9/–/30 | 48/51/53 |  | 2.475/2.5/2.53 |  |  | 7/10 | 0 |
+| `ISL8840AAUZ` | Renesas | MSOP-8 | ? controller | 9/–/30 | 48/51/53 |  | 2.475/2.5/2.53 |  |  | 7/10 | 0 |
+| `ISL8842AABZ` | Renesas | SOIC-8 | ? controller | 9/–/30 | 48/51/53 |  | 2.475/2.5/2.53 |  |  | 7/10 | 0 |
+| `ISL8842AAUZ` | Renesas | MSOP-8 | ? controller | 9/–/30 | 48/51/53 |  | 2.475/2.5/2.53 |  |  | 7/10 | 0 |
+| `ISL8843AABZ` | Renesas | SOIC-8 | ? controller | 9/–/30 | 48/51/53 |  | 2.475/2.5/2.53 |  |  | 7/10 | 0 |
+| `ISL8843AAUZ` | Renesas | MSOP-8 | ? controller | 9/–/30 | 48/51/53 |  | 2.475/2.5/2.53 |  |  | 7/10 | 0 |
+| `ISL8844AABZ` | Renesas | SOIC-8 | ? controller | 9/–/30 |  |  | 2.475/2.5/2.53 |  |  | 6/10 | 0 |
+| `ISL8844AAUZ` | Renesas | MSOP-8 | ? controller | 9/–/30 |  |  | 2.475/2.5/2.53 |  |  | 6/10 | 0 |
+| `ISL8845AABZ` | Renesas | SOIC-8 | ? controller | 9/–/30 |  |  | 2.475/2.5/2.53 |  |  | 6/10 | 0 |
+| `ISL8845AAUZ` | Renesas | MSOP-8 | ? controller | 9/–/30 |  |  | 2.475/2.5/2.53 |  |  | 6/10 | 0 |
+| `RAA2230114GP3#JA0` | Renesas | TSOT23-5 | buck |  |  | 0.445/0.52/0.66 | 2.4/2.5/2.63 |  |  | 6/10 | 0 |
+| `RAA2230114GSP#AA0` | Renesas | SOIC-8 | buck |  |  | 0.445/0.52/0.66 | 2.4/2.5/2.63 |  |  | 6/10 | 0 |
+| `RAA2230114GSP#AA1` | Renesas | SOIC-8 | buck |  |  | 0.445/0.52/0.66 | 2.4/2.5/2.63 |  |  | 6/10 | 0 |
+| `RAA2230124GP3#JA0` | Renesas | TSOT23-5 | buck |  |  | 0.26/0.335/0.4 | 2.4/2.5/2.63 |  |  | 6/10 | 0 |
+| `RAA2230124GSP#AA0` | Renesas | SOIC-8 | buck |  |  | 0.26/0.335/0.4 | 2.4/2.5/2.63 |  |  | 6/10 | 0 |
+| `RAA2230214GSP#AA1` | Renesas | SOIC-8 | buck |  |  | 0.875/1.1/1.325 | 2.4/2.5/2.64 |  |  | 6/10 | 0 |
+| `RAA2231814GSP#HA0` | Renesas | SOIC-16 outline | ? | 10/–/18 | 42.5/49/55 |  |  |  |  | 6/10 | 0 |
+| `RAA2231824GSP#HA0` | Renesas | SOIC-16 outline | ? | 10/–/24 | 42.5/50/55 |  |  |  |  | 6/10 | 0 |
+| `iW1677-00` | Renesas | SOT23-6 | async ? controller |  |  |  | 1.518/1.533/1.548 |  |  | 5/10 | 0 |
+| `iW1700-00` | Renesas | SOT23-6 | async ? controller |  |  |  | 1.518/1.533/1.548 |  |  | 5/10 | 0 |
+| `iW1706-00` | Renesas | SOT-23-5 | async ? controller |  |  |  | 1.518/1.533/1.548 |  |  | 5/10 | 0 |
+| `EL7531IYZ-T7` | Renesas Electronics | MSOP-10 | sync buck | 2.5/–/5.5 | 1250/1400/1600 | 1.5 | 0.79/0.8/0.81 |  |  | 8/10 | 0 |
+| `ISL6236AIRZ` | Renesas Electronics | QFN-32 5 x 5 mm | sync buck controller | 5.5/–/25 | 400 |  | 0.693/0.7/0.707 |  |  | 7/10 | 0 |
+| `ISL6535IBZ` | Renesas Electronics | SOIC-14 | sync buck controller |  | 175/200/220 |  | 0.588/0.597/0.606 |  |  | 5/10 | 0 |
+| `ISL6540AIRZ` | Renesas Electronics | QFN-28 5 x 5 mm | sync buck controller | 3.3/–/20 |  |  | 0.585/0.591/0.597 |  |  | 7/10 | 0 |
+| `ISL6545CBZ` | Renesas Electronics | SOIC-8 | sync buck controller | 1/–/12 | 270/300/330 |  | 0.6 |  |  | 8/10 | 0 |
+| `ISL78268ARZ` | Renesas Electronics | QFN-24 4 x 4 mm | sync buck controller | 5/–/55 | 285/300/315 |  | 1.584/1.6/1.616 | 240/300/360 |  | 8/10 | 0 |
+| `ISL8002BIRZ` | Renesas Electronics | TDFN 2x2 | sync buck | 2.7/–/5.5 | 1700/2000/2300 | 2.7/3.2/3.7 | 0.595/0.6/0.605 | 90 |  | 10/10 | 0 |
+| `ISL80030FRZ-T` | Renesas Electronics | DFN-8 2 x 2 mm | sync buck | 2.7/–/5.5 | 850/1000/1150 | 3.6/4.5/5.4 | 0.594/0.6/0.606 | –/60/80 |  | 10/10 | 0 |
+| `ISL8009AIRZ-T` | Renesas Electronics | DFN8 2x3 | sync buck | 2.7/–/5.5 | 1350/1600/1750 | 1.8/2.1/2.6 | 0.784/0.8/0.816 | –/70/100 |  | 10/10 | 0 |
+| `ISL8011IRZ` | Renesas Electronics | DFN10 3x3 | sync buck | 2.7/–/5.5 | 1350/1600/1750 | 1.5/2.1/2.6 | 0.784/0.8/0.816 | ≤140 |  | 10/10 | 0 |
+| `ISL8012IRZ` | Renesas Electronics | DFN10 3x3 | sync buck | 2.7/–/5.5 | 840/1000/1160 | 2.65/3/3.5 | 0.784/0.8/0.816 | –/80/100 |  | 10/10 | 0 |
+| `ISL8013AIRZ` | Renesas Electronics | QFN 4x4 | sync buck | 2.8/–/5.5 | 800/1000/1200 | 4/4.8/5.9 | 0.79/0.8/0.81 | ≤140 |  | 10/10 | 0 |
+| `ISL8014AIRZ` | Renesas Electronics | QFN 4x4 | sync buck | 2.8/–/5.5 | 800/1000/1200 | 4.9/6/7.1 | 0.79/0.8/0.81 | ≤140 |  | 10/10 | 0 |
+| `ISL8016IRAJZ` | Renesas Electronics | QFN 3x4 | sync buck | 2.7/–/5.5 | 800/1000/1200 | 7.7/9.5/11.5 | 0.594/0.6/0.606 | ≤140 |  | 10/10 | 0 |
+| `ISL8018IRAJZ` | Renesas Electronics | QFN 3x4 | sync buck | 2.7/–/5.5 | 800/1000/1200 | 9.7/12.8/15.8 | 0.594/0.6/0.606 | ≤140 |  | 10/10 | 0 |
+| `ISL8022IRZ` | Renesas Electronics | DFN-12 4 x 3 mm | sync buck | 2.8/–/5.5 | 1800/2250/2700 | 2.7/3.2/3.6 | 0.59/0.6/0.61 | 65 |  | 9/10 | 0 |
+| `ISL8024IRTAJZ` | Renesas Electronics | QFN-16 3 x 3 mm | sync buck | 2.7/–/5.5 | 800/1000/1200 | 5.2/6.5/7.8 | 0.595/0.6/0.605 | ≤140 |  | 10/10 | 0 |
+| `ISL8088IRZ` | Renesas Electronics | DFN-10 3 x 3 mm | sync buck | 2.75/–/5.5 | 1800/2250/2700 | 0.95/1.2/1.6 | 0.59/0.6/0.61 | 100 |  | 10/10 | 0 |
+| `ISL8117AFRZ` | Renesas Electronics | QFN-16 4 x 4 mm | sync buck controller | 4.5/–/60 | 250/300/350 |  | 0.6 | 40 |  | 8/10 | 0 |
+| `ISL8126IRZ` | Renesas Electronics | QFN-32 5 x 5 mm | sync buck controller | 3/–/26.5 | 344/377/406 |  | 0.6 |  |  | 7/10 | 0 |
+| `ISL81601FRZ` | Renesas Electronics | QFN-32 5 x 5 mm | sync buck-boost controller | 4.5/–/60 | 420/450/485 |  | 0.8 | 100 |  | 8/10 | 0 |
+| `ISL81802FRTZ-T` | Renesas Electronics | QFN-32 5 x 5 mm | sync buck controller | 4.5/–/80 | 420/450/485 |  | 0.8 | 40/130/220 |  | 8/10 | 0 |
+| `ISL8201MIRZ` | Renesas Electronics | QFN-15 15 x 15 mm module | sync buck | 1/–/20 | 510/600/660 |  | 0.6 |  |  | 7/10 | 0 |
+| `ISL8203MIRZ` | Renesas Electronics | QFN-23 6.5 x 9 mm module | sync buck | 2.85/–/6 | 850/1100/1320 |  | 0.8 | ≤140 |  | 8/10 | 0 |
+| `ISL8205MIRZ` | Renesas Electronics | QFN-22 4.5 x 7.5 mm module | sync buck | 2.6/–/5.5 | 1600/1835/2070 | 7.5/9/11 | 0.594/0.6/0.606 | ≤115 |  | 9/10 | 0 |
+| `ISL85005FRZ` | Renesas Electronics | DFN-12 3 x 4 mm | sync buck | 4.5/–/18 | 400/500/600 | 6/7.8/9.5 | 0.792/0.8/0.808 | –/120/140 |  | 10/10 | 0 |
+| `ISL85009FRZ` | Renesas Electronics | TQFN 3.5x3.5 | sync buck | 3.8/–/18 | 540/600/660 | 12.5/15/16.5 | 0.5895/0.6/0.6105 | –/90/150 |  | 10/10 | 0 |
+| `ISL85014FRZ` | Renesas Electronics | TQFN 3.5x3.5 | sync buck | 3.8/–/18 | 540/600/660 | 17.5/20/21.5 | 0.5895/0.6/0.6105 | –/90/150 |  | 10/10 | 0 |
+| `ISL8502IRZ` | Renesas Electronics | QFN-24 4 x 4 mm | sync buck | 5.5/–/14 | 400/500/600 | 2.1/3.5/4.5 | 0.6 |  |  | 9/10 | 0 |
+| `ISL85033IRTZ` | Renesas Electronics | TQFN 4x4 | async buck | 4.5/–/28 | 420/500/580 | 4.1/5.1/6.1 | 0.792/0.8/0.808 | 150 |  | 10/10 | 0 |
+| `ISL85402IRZ` | Renesas Electronics | QFN 4x4 | buck/boost | 3.05/–/36 | 450/500/550 | 3/3.6/4.2 | 0.8 | –/130/225 |  | 10/10 | 0 |
+| `ISL85403FRZ` | Renesas Electronics | QFN 4x4 | buck/boost | 3.05/–/40 | 450/500/550 | 3/3.6/4.2 | 0.8 | –/130/225 |  | 10/10 | 0 |
+| `ISL85410FRZ` | Renesas Electronics | DFN 4x3 | sync buck | 3/–/40 | 430/500/570 | 1.3/1.5/1.7 | 0.59/0.599/0.606 | 90 |  | 10/10 | 0 |
+| `ISL85412FRTZ` | Renesas Electronics | TDFN 3x3 | sync buck | 3.5/–/40 | 600/700/784 | 0.36/0.4/0.44 | 0.589/0.599/0.606 | 90 |  | 10/10 | 0 |
+| `ISL85413FRTZ` | Renesas Electronics | TDFN 3x3 | sync buck | 3.5/–/40 | 600/700/784 | 0.54/0.6/0.66 | 0.589/0.599/0.606 | 90 |  | 10/10 | 0 |
+| `ISL85415FRZ` | Renesas Electronics | DFN 4x3 | sync buck | 3/–/36 | 440/500/560 | 0.8/0.9/1 | 0.594/0.6/0.606 | 90 |  | 10/10 | 0 |
+| `ISL85418FRZ` | Renesas Electronics | DFN 4x3 | sync buck | 3/–/40 | 430/500/570 | 1/1.2/1.4 | 0.59/0.599/0.606 | 90 |  | 10/10 | 0 |
+| `ISL8560IRZ` | Renesas Electronics | QFN-20 6 x 6 mm | buck | 9/24/60 | 725 | 3.2/4/4.8 | 1.194/1.21/1.222 | 150 |  | 10/10 | 0 |
+| `ISL9104IRUAZ-T` | Renesas Electronics | DFN-6 1.6 x 1.6 mm | sync buck | 2.7/–/6 | 3600/4300/4900 | 0.75/1/1.35 | 0.8 | 65 |  | 10/10 | 0 |
+| `ISL91107IRTAZ` | Renesas Electronics | TQFN 3x4 | sync buck-boost | 1.8/–/5.5 | 2250/2500/2750 | 3.8/4.1/4.8 | 0.788/0.8/0.812 | 80 |  | 10/10 | 0 |
+| `ISL91110IRAZ` | Renesas Electronics | TQFN 4x4 | sync buck-boost | 1.8/–/5.5 | 2100/2500/2900 | 4.9/5.4/5.9 | 0.783/0.8/0.813 | 80 |  | 10/10 | 0 |
+| `ISL91117IIAZ-T` | Renesas Electronics | WLCSP-20 4x5 array | sync boost | 1.8/–/4.8 | 2400/2600/2900 | 3.7/4.2/4.7 | 0.788/0.8/0.812 | 80 |  | 9/10 | 0 |
+| `ISL9111EHADJZ-T` | Renesas Electronics | SOT-23-6 | sync boost |  | 1000/1200/1400 | 0.8/1/1.2 | 0.784/0.8/0.816 |  |  | 8/10 | 0 |
+| `ISL91127IRAZ` | Renesas Electronics | QFN 4x4 | sync buck-boost | 1.8/–/5.5 | 2100/2500/2900 | 3.7/4.5/5 | 0.783/0.8/0.813 | 80 |  | 10/10 | 0 |
+| `ISL91128IINZ-T` | Renesas Electronics | WLCSP-20 1.74 x 2.15 mm | sync buck-boost | 1.8/–/5.5 | 2100/2500/2900 | 4/4.2/5.2 |  | 80 |  | 8/10 | 0 |
+| `ISL9113ERAZ` | Renesas Electronics | DFN 2x2 | sync boost | 0.8/–/4.7 | 1500/1800/2000 | 1.1/1.3/1.5 | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `ISL9120IIAZ` | Renesas Electronics | WLCSP 1.41x1.41 | sync buck-boost | 1.8/–/5.5 |  | 2 | 0.8 |  |  | 8/10 | 0 |
+| `ISL9122AIRNZ-T` | Renesas Electronics | DFN-8 2 x 3 mm | sync buck-boost | 1.8/–/5.5 | 2500 | 2.5 |  |  |  | 7/10 | 0 |
+| `ISL9444IRZ` | Renesas Electronics | QFN-40 5 x 5 mm | sync buck controller | 4.5/–/28 | 540/600/660 |  | 0.7 |  |  | 7/10 | 0 |
+| `ISL97516IUZ` | Renesas Electronics | MSOP | async boost | 2.3/–/5.5 | 1000/1250/1500 | 1.7/2/– | 1.272/1.294/1.309 |  |  | 8/10 | 0 |
+| `ISL97519AIUZ` | Renesas Electronics | MSOP | async boost | 2.3/–/5.5 | 1000/1250/1500 | 1.5/2/– | 1.228/1.24/1.252 |  |  | 8/10 | 0 |
+| `ISL97631IHTZ-T7` | Renesas Electronics | TSOT | boost | ≤5.5 | 800/1350/1800 | 0.28/0.35/– | 0.08/0.1/0.12 |  |  | 9/10 | 0 |
+| `ISL97634IRT14Z-T` | Renesas Electronics | TDFN 2x3 | boost | 2.4/–/5.5 | 1300/1450/1600 | 0.4/0.47/– | 0.09/0.095/0.1 |  |  | 9/10 | 0 |
+| `ISL97634IRT18Z-T` | Renesas Electronics | TDFN 2x3 | boost | 2.4/–/5.5 | 1300/1450/1600 | 0.4/0.47/– | 0.09/0.095/0.1 |  |  | 9/10 | 0 |
+| `ISL97634IRT26Z-T` | Renesas Electronics | TDFN 2x3 | boost | 2.4/–/5.5 | 1300/1450/1600 | 0.4/0.47/– | 0.09/0.095/0.1 |  |  | 9/10 | 0 |
+| `ISL97656IRTZ` | Renesas Electronics | TDFN 3x3 | async boost | 2.2/–/6 | 1000/1220/1500 | 3.8/4/5.1 | 1.22/1.24/1.26 |  |  | 9/10 | 0 |
+| `ISL97701IRZ` | Renesas Electronics | DFN-10 3 x 3 mm | boost | 2.3/–/5.5 | 900/1000/1100 | 1.2 | 1.13/1.15/1.17 | 60 |  | 9/10 | 0 |
+| `RAA2112304GP3#JA0` | Renesas Electronics | TSOT23-6 | sync buck | 4.5/–/24 | 500 |  | 0.75/0.765/0.78 | 60 |  | 9/10 | 0 |
+| `RAA211250GNP#HA0` | Renesas Electronics | QFN-20 3.5x4 | sync buck | 4.5/–/30 | 360/400/440 | 7/8.5/9.5 | 0.792/0.8/0.808 | 96 |  | 10/10 | 0 |
+| `RAA211250GSP#HA0` | Renesas Electronics | HTSSOP-16 | sync buck | 4.5/–/30 | 360/400/440 | 7/8.5/9.5 | 0.792/0.8/0.808 | 96 |  | 10/10 | 0 |
+| `RAA2113204GP3#JA0` | Renesas Electronics | TSOT23-6 | sync buck | 4.5/–/30 | 475 |  | 0.75/0.765/0.78 | 70 |  | 9/10 | 0 |
+| `RAA211412GP3#JA0` | Renesas Electronics | SOT-23-6 | async buck | 5.8/–/45 | 567/630/693 | –/1.36/2.3 | 0.776/0.8/0.824 | ≤125 |  | 10/10 | 0 |
+| `RAA211630GSP#HA0` | Renesas Electronics | TSSOP-16 with exposed pad | sync buck | 4.5/–/60 | 360/400/440 | 4.5/5/6 | 0.792/0.8/0.808 | 96 |  | 10/10 | 0 |
+| `RAA2116504GNP#HA0` | Renesas Electronics | QFN-28 4 x 5 mm | sync buck | 4.5/–/60 | 465/500/535 | 10/12/– | 0.8 | 45 |  | 10/10 | 0 |
+| `RAA2124224GNP#HA0` | Renesas Electronics | TDFN-22 3 x 6 mm | sync ? | 3/–/40 | 430/500/570 | 1.3/1.6/1.8 | 0.59/0.599/0.607 | 90 |  | 10/10 | 0 |
+| `RT6150B-33GQW` | Richtek | WDFN-10L 2.5x2.5 | sync buck-boost | 1.8/–/5.5 | 800/1000/1200 | ≥1.6 |  |  |  | 8/10 | 0 |
+| `RT6160AWSC` | Richtek | WL-CSP-15B 1.4x2.3 | sync buck-boost | 2.2/–/5.5 | 2200 | 4.5/5/5.5 |  | 20/–/60 |  | 9/10 | 0 |
+| `RT6200GE` | Richtek | SOT-23-6 | async buck | 4.5/–/36 | 1000/1200/1400 | 1.2 | 0.784/0.8/0.816 | 80 |  | 10/10 | 0 |
+| `RT6258BGQUF` | Richtek | UQFN-12HL 3x3 | sync buck | 4.5/–/23 | 420/500/580 | 9/10.4/11.8 |  | 40/50/80 |  | 9/10 | 0 |
+| `RT6365GSP` | Richtek | SOP-8 | async buck | 4/–/60 | 450/500/550 | 6.375/7.5/8.625 | 0.792/0.8/0.808 | ≤135 |  | 10/10 | 0 |
+| `RT7272BGSP` | Richtek | SOP-8 with exposed pad | sync buck | 4.5/–/36 | 450/500/550 | 2.7/3.5/4.2 | 0.788/0.8/0.812 | 100 |  | 10/10 | 0 |
+| `RT7275GQW` | Richtek | WDFN-10L 3x3 | sync buck | 4.5/–/18 | 700 | 3.5/4.5/5.7 | 0.757/0.765/0.773 | 60 |  | 10/10 | 0 |
+| `RT8070ZSP` | Richtek | SOP-8 with exposed pad | sync buck | 2.7/–/5.5 | 800/1000/1200 | 4.7/5.8/– | 0.784/0.8/0.816 | 90 |  | 10/10 | 0 |
+| `RT8075ZQW` | Richtek | WDFN-10L 3x3 | sync ? | 2.5/–/5.5 | 1000/1250/1500 | 1.2/1.5/2.1 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `RT8097AHGB` | Richtek | SOT-23-5 | sync buck | 2.7/–/6 | 800/1000/1200 | 2.2/3.1/3.9 | 0.593/0.6/0.607 |  |  | 9/10 | 0 |
+| `RT8272GSP` | Richtek | SOP-8 with exposed pad | async buck | 4.75/–/24 | 1200 | 4.1 | 0.902/0.92/0.938 | 90 |  | 10/10 | 0 |
+| `RT8458AGJ6` | Richtek | TSOT-23-6 | buck controller | 17/–/31 | 38/47/56 |  | 0.213/0.22/0.227 |  |  | 8/10 | 0 |
 | `RT6150AGQW` | Richtek Technology | WDFN-10L 3x3 | sync buck-boost | 1.8/–/5.5 | 800/1000/1200 | ≥1.6 | 0.495/0.5/0.505 |  | extended C147971 | 9/10 | 0 |
 | `RT6214BHGJ6F` | Richtek Technology | TSOT-23-6 | sync buck | 4.5/–/18 | 420/500/– | 4/4.5/– | 0.788/0.8/0.812 | 60 | extended C411868 | 10/10 | 0 |
 | `RT6253BHGJ6F` | Richtek Technology | TSOT-23-6 | sync buck | 4.5/–/17 | 580 | 3.2/4.2/5.2 | 0.758/0.765/0.772 | 60 | extended C2976605 | 10/10 | 0 |
@@ -84,23 +788,292 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `RT8259GJ6` | Richtek Technology | TSOT-23-6 | async buck | 4.5/–/24 | 1200/1400/1600 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C425775 | 10/10 | 0 |
 | `RT8289GSP` | Richtek Technology | SOP-8 exposed pad | async buck | 5.5/–/32 | 500 | 6.8 | 1.202/1.222/1.239 | 100 | extended C39202 | 10/10 | 0 |
 | `RT8299ZQW` | Richtek Technology | WDFN-10L 3x3 | sync buck | 3/–/24 | 425/500/575 | 5.5 | 0.788/0.8/0.812 | 100 | extended C3187672 | 10/10 | 0 |
+| `RT8480GS` | Richtek Technology | SOP-16 | boost/SEPIC controller | 6/–/36 | 300/380/460 |  | 0.17/0.19/0.21 |  |  | 8/10 | 0 |
+| `BD70522GUL-E2` | ROHM Semiconductor | VCSP50L1C 1.76 x 1.56 mm | sync buck | 2.5/3.6/5.5 |  | 1.225/1.75/2.275 |  |  |  | 6/10 | 0 |
+| `BD8303MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck-boost controller | 2.7/–/14 | 480/600/720 |  | 0.9875/1/1.0125 |  |  | 6/10 | 0 |
+| `BD8306MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck-boost | 1.8/–/5.5 | 900/1000/1100 | 2/3/– | 0.495/0.5/0.505 |  |  | 7/10 | 0 |
+| `BD83070GWL-E2` | ROHM Semiconductor | UCSP50L1C 1.2 x 1.6 mm | sync buck-boost | 2/3.6/5.5 | 1350/1500/1650 | ≥2 |  |  |  | 7/10 | 0 |
+| `BD8313HFN-TR` | ROHM Semiconductor | HSON-8 | sync buck | 3.5/–/14 | 900/1000/1100 |  | 0.99/1/1.01 |  |  | 6/10 | 0 |
+| `BD8960NV-E2` | ROHM Semiconductor | SON-8 5 x 6 mm | sync buck | 2.7/3.3/5.5 | 800/1000/1200 |  | 0.788/0.8/0.812 |  |  | 7/10 | 0 |
+| `BD8962MUV-E2` | ROHM Semiconductor | VQFN020V4040 | sync buck | 2.7/3.3/5.5 | 800/1000/1200 |  | 0.788/0.8/0.812 |  |  | 7/10 | 0 |
+| `BD9018KV-E2` | ROHM Semiconductor | LQFP-48 | sync ? controller | 3.9/12/30 | 270/300/330 |  | 0.792/0.8/0.808 |  |  | 6/10 | 0 |
+| `BD9035AEFV-CE2` | ROHM Semiconductor | HTSSOP-24 | sync buck-boost controller | 3.8/–/30 | 326/350/375 |  | 0.788/0.8/0.812 |  |  | 7/10 | 0 |
+| `BD90640HFP-CTR` | ROHM Semiconductor | HRP7 | async buck | 3.5/–/36 | 450/500/550 | 4/6.4/– | 0.784/0.8/0.816 | ≥250 |  | 9/10 | 0 |
+| `BD9106FVM-TR` | ROHM Semiconductor | MSOP8 | sync buck | 4/–/5.5 | 800/1000/1200 |  | 0.78/0.8/0.82 |  |  | 7/10 | 0 |
+| `BD9123MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/3.3/5.5 | 800/1000/1200 |  |  |  |  | 6/10 | 0 |
+| `BD9139MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/3.3/5.5 | 800/1000/1200 |  | 0.788/0.8/0.812 |  |  | 7/10 | 0 |
+| `BD9227F-E2` | ROHM Semiconductor | SOP-8 | buck | 6/–/20 | 800/1000/1200 | 1.6/2.6/4.2 | 0.99/1/1.01 | ≤210 |  | 9/10 | 0 |
+| `BD9306AFVM-TR` | ROHM Semiconductor | MSOP-8 | async boost controller | 4.2/12/18 | 165/220/275 |  | 1.23/1.25/1.27 |  |  | 6/10 | 0 |
+| `BD9325FJ-E2` | ROHM Semiconductor | SOP-J8 | buck | 4.75/12/18 | 300/380/460 | ≥2.5 | 0.886/0.9/0.914 |  |  | 7/10 | 0 |
+| `BD9329AEFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.2/12/18 | 300/380/460 | ≥3.5 | 0.886/0.9/0.914 |  |  | 8/10 | 0 |
+| `BD9611MUV-E2` | ROHM Semiconductor | VQFN020V4040 | sync buck controller | 10/–/56 | 93/100/107 |  | 0.792/0.8/0.808 |  |  | 6/10 | 0 |
+| `BD9615MUV-LBE2` | ROHM Semiconductor | VQFN16KV3030 | async boost controller | 3.5/12/60 | 450/500/550 |  | 0.788/0.8/0.812 |  |  | 7/10 | 0 |
+| `BD9703FP` | ROHM Semiconductor | TO-252-5 | async buck | 8/–/35 | 270/300/330 | ≥1.6 | 0.98/1/1.02 |  |  | 7/10 | 0 |
+| `BD9778F-E2` | ROHM Semiconductor | SOP8 | buck | 7/–/35 | 82/102/122 | 2/4/– | 0.98/1/1.02 |  |  | 7/10 | 0 |
+| `BD9845FV-E2` | ROHM Semiconductor | SSOP-14 | buck controller | 3.6/–/35 | 95/106/117 |  | 0.99/1/1.01 |  |  | 6/10 | 0 |
+| `BD9859EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | buck | 5/–/14 | 675/750/825 | 3.5/5.5/– | 0.99/1/1.01 |  |  | 7/10 | 0 |
+| `BD9870FPS-E2` | ROHM Semiconductor | TO-252-5 | buck | 8/–/35 | 810/900/990 | ≥1.6 | 0.99/1/1.01 |  |  | 7/10 | 0 |
+| `BD9A201FP4-LBZTL` | ROHM Semiconductor | TSOT-23-8 | sync buck | 2.7/–/5.5 | 800/1000/1200 | 6 | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
+| `BD9A300MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 800/1000/1200 | 6 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9A400MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 800/1000/1200 | 6.5 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9A600MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 800/1000/1200 | 9 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9B200MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 1000 | 4.5 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9B300MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 1000 | 5 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9B304QWZ-E2` | ROHM Semiconductor | UMMP008AZ020 | sync buck | 2.7/–/5.5 | 1000 | 5.5 | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
+| `BD9B305QUZ-E2` | ROHM Semiconductor | VMMP08LZ2020 | sync buck | 2.7/–/5.5 | 1000 | 4.5 | 0.591/0.6/0.609 |  |  | 8/10 | 0 |
+| `BD9B400MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 1000 | 7 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9B500MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 1000 | 7.4 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9B600MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 2.7/–/5.5 | 1000 | 8 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `BD9C301FJ-E2` | ROHM Semiconductor | SOP-J8 | sync buck | 4.5/–/18 | 450/500/550 | ≥3.5 | 0.792/0.8/0.808 |  |  | 7/10 | 0 |
+| `BD9C401EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/–/18 | 450/500/550 | ≥4.5 | 0.792/0.8/0.808 |  |  | 7/10 | 0 |
+| `BD9C501EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/–/18 | 450/500/550 | ≥5.5 | 0.792/0.8/0.808 |  |  | 7/10 | 0 |
+| `BD9C601EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/–/18 | 450/500/550 | ≥6.5 | 0.792/0.8/0.808 |  |  | 7/10 | 0 |
+| `BD9D300MUV-E2` | ROHM Semiconductor | VQFN016V3030 | sync buck | 4/–/17 | 1250 | 3.1/3.8/– | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
+| `BD9D320EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/12/18 | 700 | 5 | 0.753/0.765/0.777 |  |  | 7/10 | 0 |
 | `BD9D321EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/12/18 | 700 | 5 | 0.753/0.765/0.777 |  | extended C2070889 | 8/10 | 0 |
+| `BD9D322QWZ-E2` | ROHM Semiconductor | UMMP008Z2020 | sync buck | 4.5/12/18 | 700 | 5 | 0.753/0.765/0.777 |  |  | 8/10 | 0 |
+| `BD9D323QWZ-E2` | ROHM Semiconductor | UMMP008Z2020 | sync buck | 4.5/12/18 | 700 | 5 | 0.753/0.765/0.777 |  |  | 8/10 | 0 |
+| `BD9E100FJ-LB-E2` | ROHM Semiconductor | SOP-J8 | sync buck | 7/–/36 | 850/1000/1150 | 3 | 0.98/1/1.02 | 150 |  | 10/10 | 0 |
+| `BD9E101FJ-LBH2` | ROHM Semiconductor | SOP-J8 | sync buck | 7/–/36 | 484/570/656 | 3 | 0.98/1/1.02 | 150 |  | 10/10 | 0 |
+| `BD9E104FJ-E2` | ROHM Semiconductor | SOP-J8 | sync buck | 7/–/26 | 484/570/656 | 2.1/2.4/2.7 | 0.784/0.8/0.816 | 250 |  | 9/10 | 0 |
+| `BD9E105FP4-ZTL` | ROHM Semiconductor | SOT-23-6 | sync buck | 4.5/–/28 | 425/500/575 | 1.7/2.2/2.7 | 0.587/0.596/0.605 |  |  | 8/10 | 0 |
+| `BD9E200FP4-ZTL` | ROHM Semiconductor | TSOT23-6L | sync buck | 4.5/–/26 | 390/500/590 | 2.5/3.2/3.9 | 0.587/0.596/0.605 |  |  | 8/10 | 0 |
+| `BD9E201FP4-ZTL` | ROHM Semiconductor | TSOT23-6L | sync buck | 4.5/–/28 | 250/350/450 | 2.5/3.2/4.1 | 0.587/0.596/0.605 |  |  | 8/10 | 0 |
+| `BD9E202FP4-ZTL` | ROHM Semiconductor | TSOT23-6CJ | sync buck | 4.5/–/28 | 390/500/590 | 2.5/3.2/3.9 | 0.587/0.596/0.605 |  |  | 8/10 | 0 |
+| `BD9E300EFJ-LBE2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 7/–/36 | 850/1000/1150 | 5 | 0.98/1/1.02 | 150 |  | 10/10 | 0 |
+| `BD9E301EFJ-LB-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 7/–/36 | 484/570/656 | 5 | 0.98/1/1.02 | 150 |  | 10/10 | 0 |
+| `BD9E302EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 7/–/28 | 484/550/616 | 5.2 | 0.792/0.8/0.808 | 200 |  | 9/10 | 0 |
+| `BD9E303EFJ-LB-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 7/–/36 | 255/300/345 | 5.2 | 0.99/1/1.01 | 200 |  | 10/10 | 0 |
+| `BD9E304FP4-LBZTL` | ROHM Semiconductor | TSOT23-8L | sync buck | 4.5/–/36 | 255/300/345 | 4.5/5/5.5 | 0.591/0.6/0.609 |  |  | 9/10 | 0 |
+| `BD9F500QUZ-E2` | ROHM Semiconductor | VMMP16LZ3030 | sync buck | 4.5/–/36 | 600 | 8.25 | 0.594/0.6/0.606 | 48 |  | 9/10 | 0 |
+| `BD9F800MUX-ZE2` | ROHM Semiconductor | VQFN11X3535A | sync buck | 4.5/12/28 | 300 |  | 0.757/0.765/0.773 |  |  | 7/10 | 0 |
+| `BD9G101G-TR` | ROHM Semiconductor | SSOP6 | async buck | 6/–/42 | 1300/1500/1700 | 0.85/1.2/– | 0.739/0.75/0.761 | 100 |  | 8/10 | 0 |
+| `BD9G102G-LBTR` | ROHM Semiconductor | SSOP6 | async buck | 6/–/42 | 800/1000/1200 | 0.8/1.2/– | 0.735/0.75/0.765 | 80 |  | 9/10 | 0 |
+| `BD9G201EFJ-LB-E2` | ROHM Semiconductor | HTSOP-J8ES | async buck | 4.5/–/42 | 270/300/330 | 2/3/– | 0.788/0.8/0.812 | ≤200 |  | 9/10 | 0 |
 | `BD9G341AEFJ-E2` | ROHM Semiconductor | HTSOP-J8 | async buck | 12/–/76 | 180/200/220 | 3.5/6/– | 0.98/1/1.02 |  | extended C2981600 | 8/10 | 2 |
+| `BD9G401EFJ-ME2` | ROHM Semiconductor | HTSOP-J8ES | buck | 4.5/–/42 | 270/300/330 | 4/6/– | 0.784/0.8/0.816 | ≤200 |  | 9/10 | 0 |
+| `BD9G500EFJ-LAE2` | ROHM Semiconductor | HTSOP-J8 | async buck | 7/–/76 | 180/200/220 | 6.4/8/– | 0.99/1/1.01 | 350 |  | 9/10 | 0 |
+| `BD9P208MUF-CE2` | ROHM Semiconductor | VQFN24FV4040 | sync buck | 3.5/–/40 | 2000/2200/2400 |  | 0.788/0.802/0.816 | ≤50 |  | 8/10 | 0 |
+| `BD9S201NUX-CE2` | ROHM Semiconductor | VSON008X2020 | sync buck | 2.7/–/5.5 | 2000/2200/2400 | 2.3/2.85/3.4 | 0.788/0.8/0.812 | ≤80 |  | 9/10 | 0 |
+| `BD9S300MUF-CE2` | ROHM Semiconductor | VQFN16FV3030 | sync buck | 2.7/–/5.5 | 2000/2200/2400 | 3.6/5/6.6 | 0.788/0.8/0.812 | ≤95 |  | 9/10 | 0 |
+| `BD9S400MUF-CE2` | ROHM Semiconductor | VQFN16FV3030 | sync buck | 2.7/–/5.5 | 2000/2200/2400 | 4.6/6.4/8.2 | 0.788/0.8/0.812 | ≤95 |  | 9/10 | 0 |
+| `BD9V101MUF-LBE2` | ROHM Semiconductor | VQFN24FV4040 | sync buck | 16/–/60 | 1900/2100/2300 | 1.5/2.4/3.3 | 0.784/0.8/0.816 | –/9/20 |  | 10/10 | 0 |
+| `BM1P061FJ-E2` | ROHM Semiconductor | SOP-J8 | ? controller | 8.9/–/26 | 60/65/70 |  |  | 400 |  | 5/10 | 0 |
+| `BM1P062FJ-E2` | ROHM Semiconductor | SOP-J8 | ? controller | 8.9/–/26 | 60/65/70 |  |  | 400 |  | 5/10 | 0 |
+| `BM1P101FJ-E2` | ROHM Semiconductor | SOP-J8 | ? controller | 8.9/–/26 | 90/100/110 |  |  | 400 |  | 5/10 | 0 |
+| `BM1P102FJ-E2` | ROHM Semiconductor | SOP-J8 | ? controller | 8.9/–/26 | 90/100/110 |  |  | 400 |  | 5/10 | 0 |
+| `BM2P014` | ROHM Semiconductor | DIP7F | ? | 8.9/–/26 | 60/65/70 |  |  |  |  | 4/10 | 0 |
+| `BM2P034` | ROHM Semiconductor | DIP7F | ? | 8.9/–/26 | 60/65/70 |  |  |  |  | 4/10 | 0 |
+| `BM2P054` | ROHM Semiconductor | DIP7F | ? | 8.9/–/26 | 60/65/70 |  |  |  |  | 4/10 | 0 |
+| `BM2P094` | ROHM Semiconductor | DIP7F | ? | 8.9/–/26 | 60/65/70 |  |  |  |  | 4/10 | 0 |
+| `BM2P129TF-E2` | ROHM Semiconductor | SOP8 | buck | 8/–/12.98 | 94/100/106 | 0.395/0.45/0.505 | 11.88/12/12.12 | –/300/550 |  | 7/10 | 0 |
+| `BM2P135TF-E2` | ROHM Semiconductor | SOP8 | buck | 10.6/–/14.05 | 94/100/106 | 0.395/0.45/0.505 | 12.87/13/13.13 | –/300/550 |  | 7/10 | 0 |
+| `BM2P137TKF-E2` | ROHM Semiconductor | SOP8 | buck | 10.6/–/14.05 | 94/100/106 | 0.395/0.45/0.505 | 12.87/13/13.13 | –/300/550 |  | 7/10 | 0 |
+| `BM2P139TF-E2` | ROHM Semiconductor | SOP8 | buck | 10.6/–/14.05 | 94/100/106 | 0.395/0.45/0.505 | 12.87/13/13.13 | –/300/550 |  | 7/10 | 0 |
+| `BU33UV7NUX-E2` | ROHM Semiconductor | VSON010X3020 | sync boost | 0.6/–/4.5 | 720/800/880 | 1.3/1.55/1.8 |  |  |  | 7/10 | 0 |
+| `RY3420` | Rychip Semiconductor | SOT-23-5 | sync buck | 2.5/–/5.5 | 1200 | ≥3 | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `RY8310` | Rychip Semiconductor | SOT-23-6 | sync buck | 4.5/–/30 | 1400 | ≥2 | 0.78/0.8/0.82 | 90 |  | 10/10 | 0 |
+| `SSC1S311A` | Sanken Electric | SOIC8 less pin 3 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `SSC1S312A` | Sanken Electric | SOIC8 less pin 3 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `STR-V152` | Sanken Electric | SIP8L | ? |  |  |  |  |  |  | 2/10 | 0 |
+| `SGM6036-ADJYUDT6G/TR` | SG Micro | UTDFN-6 1.5 x 2 mm | sync buck | 1.8/–/5.5 | 1400 | 0.79/0.94/1.1 | 0.98/1/1.02 |  |  | 9/10 | 0 |
+| `SGM61022XTDE8G/TR` | SG Micro | TDFN-8 2 x 2 mm | sync buck | 2.3/–/5.5 | 2000 | 2.3/3.6/5.1 | 0.438/0.45/0.462 |  |  | 9/10 | 0 |
+| `SGM61410XN6G/TR` | SG Micro | SOT-23-6 | sync buck | 5/–/42 | 850/1200/1500 | 0.9/1.2/1.5 | 0.777/0.8/0.823 | 100 |  | 10/10 | 0 |
+| `SGM61430XPS8G/TR` | SG Micro | SOIC-8 with exposed pad | sync buck | 4.5/–/36 | 310/390/470 | 4.2/4.8/5.4 | 0.78/0.804/0.826 | 110 |  | 9/10 | 0 |
+| `SGM6603-ADJYN6G/TR` | SG Micro | SOT-23-6 | sync boost | 0.9/–/5.5 | 900/1200/1400 | 0.8/1/1.3 | 0.485/0.5/0.515 |  |  | 8/10 | 0 |
+| `SGM6623YN6G/TR` | SG Micro | SOT-23-6 | async boost | 0.8/–/12 | 480/600/720 | 3.65/4.4/5.25 | 1.177/1.205/1.231 |  |  | 9/10 | 0 |
 | `LN2220PAR` | Shanghai Natlinear Electronics | SOT-23-6L | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C2833712 | 7/10 | 0 |
+| `DP2701A` | Shenzhen Developer Microelectronics | SOP-7 | async ? | 5/–/21 |  |  | 1.232/1.249/1.268 |  |  | 5/10 | 0 |
+| `DK124` | Shenzhen Dongke Semiconductor | DIP-8 | async ? | 4.65/4.95/5.25 | 61/65/69 | 1.1/1.3/1.5 |  | 500 |  | 5/10 | 0 |
+| `FM3783AA` | Shenzhen Fine Made Electronics | SOP-7 | async ? |  |  |  | 3.95/4/4.05 |  |  | 5/10 | 0 |
+| `FM3783BA` | Shenzhen Fine Made Electronics | SOP-7 | async ? |  |  |  | 3.95/4/4.05 |  |  | 5/10 | 0 |
+| `TC3776B` | Shenzhen Fine Made Electronics | SOP-7 | async ? |  |  | 0.325/0.355/0.385 | 1.14/1.2/1.26 |  |  | 6/10 | 0 |
 | `SX1308` | Shenzhen Suosemi Technology | SOT23-6 / TSOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C78162 | 7/10 | 0 |
+| `SD8942` | Shouding Semiconductor | SOT-23-6 | sync buck | 4.5/–/16 | 600 | 3 | 0.588/0.6/0.612 | 60 |  | 8/10 | 0 |
+| `SDB628` | Shouding Semiconductor | SOT-23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  |  | 7/10 | 0 |
+| `SY8201ABC` | Silergy | SOT23-6 | sync buck | 4.5/–/27 | 500 | ≥1.5 | 0.588/0.6/0.612 | 50 |  | 10/10 | 0 |
+| `SCT12A0DHKR` | Silicon Content Technology | DFN-20 3.5 x 4.5 mm | sync boost | 2.7/–/14 | 500 | 10.5/12/13 | 1.17/1.202/1.22 | –/150/200 |  | 10/10 | 0 |
+| `SCT2400TVBR` | Silicon Content Technology | TSOT-23-6 | sync buck | 4.5/–/40 | 1600/2000/2400 | 0.7/0.9/1.1 | 0.79/0.81/0.83 | 80 |  | 10/10 | 0 |
+| `SCT2450STER` | Silicon Content Technology | SOP-8 with exposed pad | sync buck | 3.8/–/36 | 450/500/550 | 6.8/8/9.2 | 0.792/0.8/0.808 | 100 |  | 10/10 | 0 |
+| `SCT2A10STER` | Silicon Content Technology | SOP-8 with exposed pad | sync buck | 4.5/–/85 | 420/500/600 |  | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
+| `SI3404-A-GM` | Skyworks Solutions | QFN-20 | buck | 1.5/–/57 | 215/250/290 | 2.1/–/2.7 | 1.28/1.32/1.36 |  |  | 6/10 | 0 |
+| `SI3406-A-GM` | Skyworks Solutions | QFN-20 | sync ? | 2.7/–/57 | 215/250/290 | 2.1/–/2.7 | 1.28/1.32/1.36 |  |  | 6/10 | 0 |
+| `SI34061-A-GM` | Skyworks Solutions | QFN-24 | sync ? | 2.7/–/57 | 215/250/290 | 2.1/–/2.7 | 1.28/1.32/1.36 |  |  | 6/10 | 0 |
+| `SI34062-A-GM` | Skyworks Solutions | QFN-24 | sync ? | 2.7/–/57 | 215/250/290 | 2.1/–/2.7 | 1.28/1.32/1.36 |  |  | 6/10 | 0 |
+| `SI34071-A01-GM` | Skyworks Solutions | QFN-32 | sync ? controller | 1.6/–/57 | 215/250/290 |  | 1.32 |  |  | 5/10 | 0 |
+| `L3751` | STMicroelectronics | QFN-20 3.5 x 4.5 mm | sync buck controller | 6/–/75 | 380/400/420 |  | 0.792/0.8/0.808 | –/40/60 |  | 9/10 | 0 |
+| `L4981AD013TR` | STMicroelectronics | SO-20 | boost controller | ≤19.5 | 85/100/115 |  | 4.97/5.1/5.23 |  |  | 7/10 | 0 |
+| `L5973AD` | STMicroelectronics | SOIC-8 with exposed pad | async buck | 4/–/36 | 500 | 2/2.3/3.5 | 1.22/1.235/1.25 |  |  | 9/10 | 0 |
 | `L5973D013TR` | STMicroelectronics | HSOP8 exposed pad | async buck | 4/–/36 | 225/250/275 | 2.5/3/3.5 | 1.198/1.235/1.272 |  | extended C54619 | 9/10 | 0 |
+| `L6561D013TR` | STMicroelectronics | SOIC-8 | boost controller | 11/–/18 |  |  | 2.465/2.5/2.535 |  |  | 7/10 | 0 |
+| `L6562ADTR` | STMicroelectronics | SOIC-8 | boost controller | 10.5/–/22 |  |  | 2.465/2.5/2.535 |  |  | 7/10 | 0 |
+| `L6562DTR` | STMicroelectronics | SOIC-8 | boost controller | 10.3/–/22 |  |  | 2.465/2.5/2.535 |  |  | 7/10 | 0 |
+| `L6564DTR` | STMicroelectronics | SSOP-10 | boost controller | 10.3/–/22.5 |  |  | 2.475/2.5/2.525 |  |  | 7/10 | 0 |
+| `L6565D` | STMicroelectronics | SOIC-8 | ? controller | 10.3/–/18 |  |  | 2.465/2.5/2.535 |  |  | 7/10 | 0 |
+| `L6566BHTR` | STMicroelectronics | SO-16 narrow | ? controller | 10.6/–/23 | 95/100/105 |  |  |  |  | 6/10 | 0 |
+| `L6599ADTR` | STMicroelectronics | SO16 narrow | ? controller | 8.85/–/16 | 58.2/60/61.8 |  |  |  |  | 6/10 | 0 |
+| `L6599DTR` | STMicroelectronics | SO16 narrow | ? controller | 8.85/–/16 | 58.2/60/61.8 |  |  |  |  | 6/10 | 0 |
+| `L6920DBTR` | STMicroelectronics | MSOP-8 | sync boost | ≤5.5 |  | 0.7/0.8/0.9 | 1.18/1.23/1.27 |  |  | 7/10 | 0 |
 | `L6981NDR` | STMicroelectronics | SO-8 | sync buck | 3.5/–/38 | 360/400/440 | 1.55/1.8/– | 0.842/0.85/0.858 | 85 | extended C3192320 | 10/10 | 0 |
+| `L6983CQTR` | STMicroelectronics | QFN-16 3 x 3 mm | sync buck | 3.5/–/38 | 900/1000/1100 | 4.1/4.6/– | 0.845/0.85/0.855 | 75 |  | 9/10 | 0 |
+| `L7980ATR` | STMicroelectronics | SOP-8 with exposed pad | async buck | 4.5/–/28 | 225/250/275 | 2.5/3/3.5 | 0.593/0.6/0.607 |  |  | 8/10 | 0 |
 | `L7987TR` | STMicroelectronics | HTSSOP16 exposed pad | async buck | 4.5/–/61 | 233/250/267 | 3.4/4/4.6 | 0.788/0.8/0.812 | –/120/150 | extended C2832776 | 10/10 | 0 |
+| `LED6001TR` | STMicroelectronics | HTSSOP-16 | sync buck-boost controller | 5.5/–/36 | 180/200/220 |  | 0.288/0.3/0.308 | –/140/180 |  | 9/10 | 0 |
+| `SG3525AP` | STMicroelectronics | SO16 narrow | ? controller | 8/–/35 |  |  |  |  |  | 3/10 | 0 |
+| `ST1S06PUR` | STMicroelectronics | DFN-6 3 x 3 mm | sync buck | ≥2.7 | 1200/1500/1800 | 2.3 | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
 | `ST1S10PHR` | STMicroelectronics | PowerSO-8 with exposed pad | sync buck | 2.5/–/18 | 700/900/1100 | 5 | 0.776/0.8/0.824 |  | extended C11175 | 9/10 | 0 |
 | `ST1S14PHR` | STMicroelectronics | HSOP8 exposed pad | async buck | 5.5/–/48 | 600/850/1000 | 3.7/4.5/5.2 | 1.196/1.22/1.245 | 90 | extended C84130 | 10/10 | 0 |
+| `ST1S40IPHR` | STMicroelectronics | SOP-8 with exposed pad | sync buck | 4/–/18 | 700/850/1000 | 4/–/6 | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `STBB1-APUR` | STMicroelectronics | DFN-10 3 x 3 mm | sync buck-boost | 2/–/5.5 | 1300/1500/1750 | 1.6/2.3/2.6 | 0.49/0.5/0.51 |  |  | 9/10 | 0 |
+| `UC2843BD1013TR` | STMicroelectronics | SOIC-8 | ? controller |  | 49/52/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC3843BD1013TR` | STMicroelectronics | SOIC-8 | ? controller |  | 49/52/55 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `VIPER06HN` | STMicroelectronics | DIP-7 | ? | 11.5/–/23.5 | 103/115/127 | 0.32/0.35/0.38 | 3.2/3.3/3.4 | ≤450 |  | 10/10 | 0 |
+| `VIPER06HSTR` | STMicroelectronics | SSO-10 | ? | 11.5/–/23.5 | 103/115/127 | 0.32/0.35/0.38 | 3.2/3.3/3.4 | ≤450 |  | 10/10 | 0 |
+| `VIPER06LN` | STMicroelectronics | DIP-7 | ? | 11.5/–/23.5 | 54/60/66 | 0.32/0.35/0.38 | 3.2/3.3/3.4 | ≤450 |  | 10/10 | 0 |
+| `VIPER06LSTR` | STMicroelectronics | SSO-10 | ? | 11.5/–/23.5 | 54/60/66 | 0.32/0.35/0.38 | 3.2/3.3/3.4 | ≤450 |  | 10/10 | 0 |
+| `VIPER06XN` | STMicroelectronics | DIP-7 | ? | 11.5/–/23.5 | 27/30/33 | 0.32/0.35/0.38 | 3.2/3.3/3.4 | ≤450 |  | 10/10 | 0 |
+| `VIPER06XSTR` | STMicroelectronics | SSO-10 | ? | 11.5/–/23.5 | 27/30/33 | 0.32/0.35/0.38 | 3.2/3.3/3.4 | ≤450 |  | 10/10 | 0 |
+| `VIPER12ADIP-E` | STMicroelectronics | DIP-8 | ? | 9/–/38 | 54/60/66 | 0.32/0.4/0.48 |  | 700 |  | 7/10 | 0 |
+| `VIPER12AS-E` | STMicroelectronics | SO-8 | ? | 9/–/38 | 54/60/66 | 0.32/0.4/0.48 |  | 700 |  | 7/10 | 0 |
+| `VIPER16HDTR` | STMicroelectronics | SO-16 narrow | ? | 11.5/–/23.5 | 103/115/127 | 0.38/0.4/0.42 | 3.2/3.3/3.4 | 220/–/450 |  | 10/10 | 0 |
+| `VIPER16HN` | STMicroelectronics | DIP-7 | ? | 11.5/–/23.5 | 103/115/127 | 0.38/0.4/0.42 | 3.2/3.3/3.4 | 220/–/450 |  | 10/10 | 0 |
+| `VIPER16LDTR` | STMicroelectronics | SO-16 narrow | ? | 11.5/–/23.5 | 54/60/66 | 0.38/0.4/0.42 | 3.2/3.3/3.4 | 220/–/450 |  | 10/10 | 0 |
+| `VIPER16LN` | STMicroelectronics | DIP-7 | ? | 11.5/–/23.5 | 54/60/66 | 0.38/0.4/0.42 | 3.2/3.3/3.4 | 220/–/450 |  | 10/10 | 0 |
+| `VIPER26LN` | STMicroelectronics | DIP-7 | ? | 11.5/–/23.5 | 54/60/66 | 0.66/0.7/0.74 | 3.2/3.3/3.4 | ≤480 |  | 10/10 | 0 |
+| `VIPer22ADIP-E` | STMicroelectronics | DIP-8 | ? | 9/–/38 | 54/60/66 | 0.56/0.7/0.84 |  | 700 |  | 7/10 | 0 |
+| `VIPer22AS-E` | STMicroelectronics | SO-8 | ? | 9/–/38 | 54/60/66 | 0.56/0.7/0.84 |  | 700 |  | 7/10 | 0 |
+| `TD1583` | Techcode Semiconductor | SOP-8 | async buck | 3.6/–/28 | 320/380/440 | –/4/5 | 1.185/1.222/1.26 |  |  | 9/10 | 0 |
+| `TD6810T` | Techcode Semiconductor | TSOT-23-5 | sync buck | 2.5/–/5.5 | 1000/1500/2000 | 1.05/1.1/1.15 | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `LM20133MHX/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck | 2.95/–/5.5 | 360/410/460 | 4.7/5.2/5.7 | 0.788/0.8/0.812 | 100 |  | 10/10 | 0 |
+| `LM20136MHX/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck | 2.95/–/5.5 | 360/410/460 | 7.65/8.5/9.35 | 0.788/0.8/0.812 | 100 |  | 10/10 | 0 |
+| `LM20143MHX/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck | 2.95/–/5.5 | 1350/1500/1650 | 4.3/4.8/5.3 | 0.788/0.8/0.812 | 100 |  | 10/10 | 0 |
+| `LM20146MHX/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck | 2.95/–/5.5 | 675/750/825 | 7.35/8.5/9.35 | 0.788/0.8/0.81 | 100 |  | 10/10 | 0 |
+| `LM20242MH/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck | 4.5/–/36 | 675/750/825 | 3.1/3.7/4.65 | 0.788/0.8/0.812 |  |  | 9/10 | 0 |
+| `LM20333MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck | 4.5/–/36 | 160/200/240 | 4.3/5.2/6 | 0.788/0.8/0.812 |  |  | 9/10 | 0 |
+| `LM20343MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck | 4.5/–/36 | 675/750/825 | 4.3/5.2/6 | 0.788/0.8/0.812 |  |  | 9/10 | 0 |
+| `LM21212MHX-1/NOPB` | Texas Instruments | HTSSOP-20 | sync buck | 2.95/–/5.5 | 950/1000/1050 | 15/17/19 | 0.6 | 140 |  | 10/10 | 0 |
+| `LM21215MHX/NOPB` | Texas Instruments | HTSSOP-20 | sync buck | 2.95/–/5.5 | 475/500/525 | 16.5/20/23.5 | 0.6 | 140 |  | 10/10 | 0 |
+| `LM21305SQ/NOPB` | Texas Instruments | WQFN-28 | sync buck | 3/–/18 | 695/750/795 | 5.9/7/7.87 | 0.588/0.598/0.608 | 70 |  | 10/10 | 0 |
+| `LM22670MR-5.0/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 |  | 100 |  | 9/10 | 3 |
+| `LM22670MR-ADJ/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 | 1.266/1.285/1.304 | 100 |  | 10/10 | 3 |
+| `LM22670TJ-5.0/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 |  | 100 |  | 9/10 | 3 |
+| `LM22670TJ-ADJ/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 | 1.266/1.285/1.304 | 100 |  | 10/10 | 3 |
+| `LM22672MR-5.0/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 1.3/1.5/1.7 |  | 100 |  | 9/10 | 0 |
+| `LM22672MR-ADJ/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 1.3/1.5/1.7 | 1.266/1.285/1.304 | 100 |  | 10/10 | 0 |
+| `LM22674MR-5.0/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 0.56/0.7/0.84 |  | 100 |  | 9/10 | 0 |
+| `LM22674MR-ADJ/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 0.56/0.7/0.84 | 1.266/1.285/1.304 | 100 |  | 10/10 | 0 |
+| `LM22675MR-5.0/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 1.3/1.5/1.7 |  | 100 |  | 9/10 | 0 |
+| `LM22675MR-ADJ/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 1.3/1.5/1.7 | 1.266/1.285/1.304 | 100 |  | 10/10 | 0 |
+| `LM22676MR-5.0/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 |  | 100 |  | 9/10 | 3 |
+| `LM22676MR-ADJ/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 | 1.266/1.285/1.304 | 100 |  | 10/10 | 3 |
+| `LM22676TJ-5.0/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 |  | 100 |  | 9/10 | 3 |
+| `LM22676TJ-ADJ/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 3.4/4.2/5.3 | 1.266/1.285/1.304 | 100 |  | 10/10 | 3 |
+| `LM22677TJ-5.0/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 6/7.1/8.4 |  | 100 |  | 9/10 | 0 |
+| `LM22677TJ-ADJ/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 6/7.1/8.4 | 1.266/1.285/1.304 | 100 |  | 10/10 | 0 |
+| `LM22678TJ-5.0/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 6/7.1/8.4 |  | 100 |  | 9/10 | 0 |
+| `LM22678TJ-ADJ/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 6/7.1/8.4 | 1.266/1.285/1.304 | 100 |  | 10/10 | 0 |
+| `LM22679TJ-5.0/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 6/7.1/8.4 |  | 100 |  | 9/10 | 3 |
+| `LM22679TJ-ADJ/NOPB` | Texas Instruments | TO-263-7 thin | async buck | 4.5/–/42 | 400/500/600 | 6/7.1/8.4 | 1.266/1.285/1.304 | 100 |  | 10/10 | 3 |
+| `LM22680MR-ADJ/NOPB` | Texas Instruments | HSOIC-8 with pad | async buck | 4.5/–/42 | 400/500/600 | 2.32/2.8/3.4 | 1.266/1.285/1.304 | 100 |  | 10/10 | 0 |
+| `LM25007MM/NOPB` | Texas Instruments | VSSOP-8 | buck | 9/–/42 |  | 0.535/0.725/0.9 | 2.445/2.5/2.55 |  |  | 8/10 | 0 |
+| `LM25007SD/NOPB` | Texas Instruments | WSON-8 | buck | 9/–/42 |  | 0.535/0.725/0.9 | 2.445/2.5/2.55 |  |  | 8/10 | 0 |
+| `LM25010MH/NOPB` | Texas Instruments | HTSSOP-14 with pad | buck | 6/–/42 |  | 1/1.25/1.5 | 2.445/2.5/2.55 |  |  | 8/10 | 0 |
+| `LM25010SD/NOPB` | Texas Instruments | WSON-10 | buck | 6/–/42 |  | 1/1.25/1.5 | 2.445/2.5/2.55 |  |  | 8/10 | 0 |
+| `LM25011AMY/NOPB` | Texas Instruments | HVSSOP-10 with pad | buck | 6/–/42 |  |  | 2.46/2.51/2.56 | 90 |  | 8/10 | 0 |
+| `LM25011MY/NOPB` | Texas Instruments | HVSSOP-10 with pad | buck | 6/–/42 |  |  | 2.46/2.51/2.56 | 90 |  | 8/10 | 0 |
+| `LM25017MR/NOPB` | Texas Instruments | HSOIC-8 with pad | sync buck | 7.5/–/48 |  | 0.7/1.02/1.3 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM25017SD/NOPB` | Texas Instruments | WSON-8 | sync buck | 7.5/–/48 |  | 0.7/1.02/1.3 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM25019MR/NOPB` | Texas Instruments | HSOIC-8 with pad | sync buck | 7.5/–/48 |  | 0.15/0.27/0.37 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM25019SD/NOPB` | Texas Instruments | WSON-8 | sync buck | 7.5/–/48 |  | 0.15/0.27/0.37 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM25085MMX/NOPB` | Texas Instruments | VSSOP-8 | buck controller | 4.5/–/42 |  |  | 1.225/1.25/1.275 | 55/140/235 |  | 8/10 | 0 |
+| `LM25085MYX/NOPB` | Texas Instruments | VSSOP-8 with pad | buck controller | 4.5/–/42 |  |  | 1.225/1.25/1.275 | 55/140/235 |  | 8/10 | 0 |
+| `LM25085SDX/NOPB` | Texas Instruments | WSON-8 | buck controller | 4.5/–/42 |  |  | 1.225/1.25/1.275 | 55/140/235 |  | 8/10 | 0 |
+| `LM25088MHX-1/NOPB` | Texas Instruments | HTSSOP-16 with pad | buck controller | 4.5/–/42 | 180/200/220 |  | 1.187/1.205/1.223 | 55 |  | 9/10 | 0 |
+| `LM25088MHX-2/NOPB` | Texas Instruments | HTSSOP-16 with pad | buck controller | 4.5/–/42 | 180/200/220 |  | 1.187/1.205/1.223 | 55 |  | 9/10 | 0 |
+| `LM25116MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck controller | 6/–/42 | 180/200/220 |  | 1.195/1.215/1.231 | 100 |  | 9/10 | 0 |
+| `LM25117PMHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck controller | 4.5/–/42 | 180/200/220 |  | 0.788/0.8/0.812 | 100 |  | 9/10 | 0 |
+| `LM25117PSQX/NOPB` | Texas Instruments | WQFN-24 | sync buck controller | 4.5/–/42 | 180/200/220 |  | 0.788/0.8/0.812 | 100 |  | 9/10 | 0 |
+| `LM25118MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost controller | 3/–/42 | 178/200/224 |  | 1.212/1.23/1.248 | 70 |  | 9/10 | 0 |
+| `LM25119PSQX/NOPB` | Texas Instruments | WQFN-32 | sync buck controller | 4.5/–/42 | 180/200/220 |  | 0.788/0.8/0.812 | 100 |  | 9/10 | 0 |
+| `LM25141RGER` | Texas Instruments | VQFN-24 | sync buck controller | 3.8/–/42 | 2100/2200/2300 |  | 1.193/1.2/1.207 | –/45/66 |  | 9/10 | 0 |
+| `LM25145RGYR` | Texas Instruments | VQFN-20 | sync buck controller | 6/–/42 | 380/400/420 |  | 0.792/0.8/0.808 | –/40/60 |  | 9/10 | 0 |
+| `LM25148RGYR` | Texas Instruments | VQFN-24 | sync buck controller | 3.5/–/42 | 1980/2200/2420 |  | 0.795/0.8/0.808 | 50 |  | 9/10 | 0 |
+| `LM25149RGYR` | Texas Instruments | VQFN-24 | sync buck controller | 3.5/–/42 | 1980/2200/2420 |  | 0.795/0.8/0.808 | 50 |  | 9/10 | 0 |
+| `LM25180NGUR` | Texas Instruments | WSON-8 | ? | 4.5/–/42 |  | 1.23/1.5/1.73 | 1.191/1.21/1.224 | 140 |  | 9/10 | 0 |
+| `LM25183NGUR` | Texas Instruments | WSON-8 | ? | 4.5/–/42 |  | 2.2/2.5/2.65 | 1.194/1.21/1.22 | 140 |  | 9/10 | 0 |
+| `LM25184NGUR` | Texas Instruments | WSON-8 | ? | 4.5/–/42 |  | 3.6/4.1/4.4 | 1.194/1.21/1.22 | 140 |  | 9/10 | 0 |
+| `LM25574MT/NOPB` | Texas Instruments | TSSOP-16 | buck | 6/–/42 | 180/200/220 | 0.6/0.7/0.8 | 1.207/1.225/1.243 | 80 |  | 10/10 | 0 |
+| `LM25575MH/NOPB` | Texas Instruments | HTSSOP-16 with pad | buck | 6/–/42 | 180/200/220 | 1.8/2.1/2.5 | 1.207/1.225/1.243 | 80 |  | 10/10 | 0 |
+| `LM25576MH/NOPB` | Texas Instruments | HTSSOP-20 with pad | buck | 6/–/42 | 180/200/220 | –/4.2/5.1 | 1.207/1.225/1.243 | 80 |  | 10/10 | 0 |
+| `LM2574HVM-12/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574HVM-15/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574HVM-3.3/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574HVM-5.0/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574HVM-ADJ/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 | 1.193/1.23/1.273 |  |  | 9/10 | 1 |
+| `LM2574HVN-12/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574HVN-15/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574HVN-5.0/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574HVN-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤60 | 47/52/58 | 0.7/1/1.6 | 1.193/1.23/1.273 |  |  | 9/10 | 1 |
+| `LM2574M-12/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574M-3.3/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574M-5.0/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574M-ADJ/NOPB` | Texas Instruments | SOIC-14 wide | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 | 1.193/1.23/1.267 |  |  | 9/10 | 1 |
+| `LM2574N-12/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574N-3.3/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574N-5.0/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 |  |  |  | 8/10 | 1 |
+| `LM2574N-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | ≤40 | 47/52/58 | 0.7/1/1.6 | 1.193/1.23/1.267 |  |  | 9/10 | 1 |
+| `LM2575IN` | Texas Instruments | PDIP-16 | async buck | 4.75/–/40 | 47/52/58 | 1.7/2.8/3.6 | 1.193/1.23/1.267 |  |  | 9/10 | 0 |
+| `LM2576HVS-12/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576HVS-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576HVS-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576HVS-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.273 |  |  | 9/10 | 2 |
+| `LM2576HVT-12/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576HVT-15/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576HVT-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576HVT-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤60 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.273 |  |  | 9/10 | 2 |
 | `LM2576S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2576T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576T-15/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2577S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async boost | 3.5/–/40 | 48/52/56 | 3.7/4.3/5.3 | 1.214/1.23/1.246 |  |  | 9/10 | 0 |
+| `LM2577T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async boost | 3.5/–/40 | 48/52/56 | 3.7/4.3/5.3 | 1.214/1.23/1.246 |  |  | 9/10 | 0 |
+| `LM2585S-12/NOPB` | Texas Instruments | TO-263-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 |  |  |  | 8/10 | 0 |
+| `LM2585S-3.3/NOPB` | Texas Instruments | TO-263-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 |  |  |  | 8/10 | 0 |
+| `LM2585S-5.0/NOPB` | Texas Instruments | TO-263-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 |  |  |  | 8/10 | 0 |
+| `LM2585S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 | 1.208/1.23/1.252 |  |  | 9/10 | 0 |
+| `LM2585T-12/NOPB` | Texas Instruments | TO-220-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 |  |  |  | 8/10 | 0 |
+| `LM2585T-3.3/NOPB` | Texas Instruments | TO-220-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 |  |  |  | 8/10 | 0 |
+| `LM2585T-5.0/NOPB` | Texas Instruments | TO-220-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 |  |  |  | 8/10 | 0 |
+| `LM2585T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async boost | 4/–/40 | 85/100/115 | 3/4/7 | 1.208/1.23/1.252 |  |  | 9/10 | 0 |
+| `LM2594HVM-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594HVM-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594HVM-5.0/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594HVM-ADJ/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 | 1.193/1.23/1.267 |  |  | 9/10 | 1 |
+| `LM2594HVN-12/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594HVN-3.3/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594HVN-5.0/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594HVN-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/60 | 127/150/173 | 0.65/0.8/1.3 | 1.193/1.23/1.267 |  |  | 9/10 | 1 |
+| `LM2594M-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594M-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594M-5.0/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594M-ADJ/NOPB` | Texas Instruments | SOIC-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 | 1.193/1.23/1.267 |  |  | 9/10 | 1 |
+| `LM2594N-12/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594N-3.3/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594N-5.0/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 |  |  |  | 8/10 | 1 |
+| `LM2594N-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | 4.5/–/40 | 127/150/173 | 0.65/0.8/1.3 | 1.193/1.23/1.267 |  |  | 9/10 | 1 |
+| `LM2595S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 |  |  |  | 8/10 | 2 |
+| `LM2595S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 |  |  |  | 8/10 | 2 |
+| `LM2595S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 |  |  |  | 8/10 | 2 |
+| `LM2595S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2595T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 |  |  |  | 8/10 | 2 |
+| `LM2595T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 |  |  |  | 8/10 | 2 |
+| `LM2595T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 |  |  |  | 8/10 | 2 |
+| `LM2595T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 1.2/1.5/2.4 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2596S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
 | `LM2596S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
 | `LM2596S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
@@ -109,22 +1082,427 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM2596T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
 | `LM2596T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
 | `LM2596T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2623AMMX/NOPB` | Texas Instruments | VSSOP-8 | boost | 0.8/–/14 |  | ≥2.2 | 1.2028/1.24/1.2772 |  |  | 7/10 | 0 |
+| `LM2623MMX/NOPB` | Texas Instruments | VSSOP-8 | boost | 0.8/–/14 |  | ≥1.2 | 1.2028/1.24/1.2772 |  |  | 7/10 | 0 |
+| `LM26400YMH/NOPB` | Texas Instruments | HTSSOP-16 with pad | async buck | 3/–/20 | 390/520/650 | 2.5/3/4.5 | 0.585/0.6/0.617 | 40 |  | 10/10 | 0 |
+| `LM26420XMH/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck | 3/–/5.5 | 1850/2200/2650 | 2.4/3.3/– | 0.788/0.8/0.812 |  |  | 9/10 | 0 |
+| `LM26420XSQ/NOPB` | Texas Instruments | WQFN-16 | sync buck | 3/–/5.5 | 1850/2200/2650 | 2.4/3.3/– | 0.788/0.8/0.812 |  |  | 9/10 | 0 |
+| `LM26420YMH/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck | 3/–/5.5 | 400/550/700 | 2.4/3.3/– | 0.788/0.8/0.812 |  |  | 9/10 | 0 |
+| `LM26420YSQ/NOPB` | Texas Instruments | WQFN-16 | sync buck | 3/–/5.5 | 400/550/700 | 2.4/3.3/– | 0.788/0.8/0.812 |  |  | 9/10 | 0 |
+| `LM2651MTCX-3.3/NOPB` | Texas Instruments | TSSOP-16 | sync buck | 4/–/14 | 255/300/345 | 1.55/2/2.6 |  |  |  | 7/10 | 0 |
+| `LM2651MTCX-ADJ/NOPB` | Texas Instruments | TSSOP-16 | sync buck | 4/–/14 | 255/300/345 | 1.55/2/2.6 | 1.2/1.238/1.263 |  |  | 8/10 | 0 |
+| `LM2653MTCX-ADJ/NOPB` | Texas Instruments | TSSOP-16 | sync buck | 4/–/14 | 255/300/345 | 1.55/2/2.6 | 1.2/1.238/1.263 |  |  | 8/10 | 0 |
+| `LM2660MM/NOPB` | Texas Instruments | VSSOP-8 | ? | 1.5/–/5.5 | 20/40/– |  |  |  |  | 7/10 | 0 |
+| `LM2660MX/NOPB` | Texas Instruments | SOIC-8 | ? | 1.5/–/5.5 | 20/40/– |  |  |  |  | 7/10 | 0 |
+| `LM2662MX/NOPB` | Texas Instruments | SOIC-8 | ? | 1.5/–/5.5 | 27.5/75/– |  |  |  |  | 7/10 | 0 |
+| `LM2663MX/NOPB` | Texas Instruments | SOIC-8 | ? | 1.5/–/5.5 | 27.5/75/– |  |  |  |  | 7/10 | 0 |
+| `LM2664M6X/NOPB` | Texas Instruments | SOT-23-6 | ? | 1.8/–/5.5 | 40/80/– |  |  |  |  | 7/10 | 0 |
+| `LM2670S-12/NOPB` | Texas Instruments | TO-263-7 | async buck | 15/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2670S-3.3/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2670S-5.0/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2670S-ADJ/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2670SD-ADJ/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2670T-ADJ/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2671M-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 15/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2671M-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2671M-5.0/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2671M-ADJ/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 | 1.192/1.21/1.228 |  |  | 9/10 | 0 |
+| `LM2671N-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 | 1.192/1.21/1.228 |  |  | 9/10 | 0 |
+| `LM2672M-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 15/–/40 | 225/260/275 | 1.25/1.55/2.1 |  |  |  | 8/10 | 0 |
+| `LM2672M-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.25/1.55/2.1 |  |  |  | 8/10 | 0 |
+| `LM2672M-5.0/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.25/1.55/2.1 |  |  |  | 8/10 | 0 |
+| `LM2672M-ADJ/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.25/1.55/2.1 | 1.192/1.21/1.228 |  |  | 9/10 | 0 |
+| `LM2672N-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 1.25/1.55/2.1 | 1.192/1.21/1.228 |  |  | 9/10 | 0 |
+| `LM2673S-12/NOPB` | Texas Instruments | TO-263-7 | async buck | 15/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 0 |
+| `LM2673S-3.3/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 0 |
+| `LM2673S-5.0/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 0 |
+| `LM2673S-ADJ/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2673SD-ADJ/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2673T-ADJ/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2674LD-ADJ/NOPB` | Texas Instruments | WSON-16 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 | 1.192/1.21/1.228 |  |  | 8/10 | 0 |
+| `LM2674LDX-5.0/NOPB` | Texas Instruments | WSON-16 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 7/10 | 0 |
+| `LM2674M-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 15/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2674M-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2674M-5.0/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2674M-ADJ/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 | 1.192/1.21/1.228 |  |  | 9/10 | 0 |
+| `LM2674N-3.3/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2674N-5.0/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 |  |  |  | 8/10 | 0 |
+| `LM2674N-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 0.62/0.8/1.2 | 1.192/1.21/1.228 |  |  | 9/10 | 0 |
+| `LM2675LD-5.0/NOPB` | Texas Instruments | WSON-16 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 7/10 | 2 |
+| `LM2675LD-ADJ/NOPB` | Texas Instruments | WSON-16 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 | 1.174/1.21/1.246 |  |  | 8/10 | 2 |
 | `LM2675M-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 15/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
 | `LM2675M-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
 | `LM2675M-5.0/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
 | `LM2675M-ADJ/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 | 1.174/1.21/1.246 |  |  | 9/10 | 2 |
+| `LM2675N-12/NOPB` | Texas Instruments | PDIP-8 | async buck | 15/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
+| `LM2675N-3.3/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
+| `LM2675N-5.0/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
+| `LM2675N-ADJ/NOPB` | Texas Instruments | PDIP-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 | 1.174/1.21/1.246 |  |  | 9/10 | 2 |
+| `LM2676S-12/NOPB` | Texas Instruments | TO-263-7 | async buck | 15/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676S-3.3/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676S-5.0/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676S-ADJ/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2676SD-12/NOPB` | Texas Instruments | WSON-14 | async buck | 15/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676SD-3.3/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676SD-5.0/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676SD-ADJ/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2676T-12/NOPB` | Texas Instruments | TO-220-7 | async buck | 15/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676T-3.3/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676T-5.0/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 |  |  |  | 8/10 | 0 |
+| `LM2676T-ADJ/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 3.8/4.5/5.25 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2677S-12/NOPB` | Texas Instruments | TO-263-7 | async buck | 15/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 0 |
+| `LM2677S-3.3/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 0 |
+| `LM2677S-5.0/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 0 |
+| `LM2677S-ADJ/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2677SD-ADJ/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2677T-ADJ/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 | 1.186/1.21/1.234 |  |  | 9/10 | 0 |
+| `LM2678S-12/NOPB` | Texas Instruments | TO-263-7 | async buck | 15/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678S-3.3/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678S-5.0/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678S-ADJ/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 | 1.186/1.21/1.234 |  |  | 9/10 | 1 |
+| `LM2678SD-12/NOPB` | Texas Instruments | WSON-14 | async buck | 15/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678SD-3.3/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678SD-5.0/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678SD-ADJ/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 | 1.186/1.21/1.234 |  |  | 9/10 | 1 |
+| `LM2678T-12/NOPB` | Texas Instruments | TO-220-7 | async buck | 15/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678T-3.3/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678T-5.0/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 |  |  |  | 8/10 | 1 |
+| `LM2678T-ADJ/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 6.1/7/8.3 | 1.186/1.21/1.234 |  |  | 9/10 | 1 |
+| `LM2679S-12/NOPB` | Texas Instruments | TO-263-7 | async buck | 15/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679S-3.3/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679S-5.0/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679S-ADJ/NOPB` | Texas Instruments | TO-263-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 | 1.186/1.21/1.234 |  |  | 9/10 | 2 |
+| `LM2679SD-3.3/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679SD-5.0/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679SD-ADJ/NOPB` | Texas Instruments | WSON-14 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 | 1.186/1.21/1.234 |  |  | 9/10 | 2 |
+| `LM2679T-12/NOPB` | Texas Instruments | TO-220-7 | async buck | 15/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679T-3.3/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679T-5.0/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 |  |  |  | 8/10 | 2 |
+| `LM2679T-ADJ/NOPB` | Texas Instruments | TO-220-7 | async buck | 8/–/40 | 225/260/280 | 5.5/6.3/7.6 | 1.186/1.21/1.234 |  |  | 9/10 | 2 |
+| `LM2698MM-ADJ/NOPB` | Texas Instruments | VSSOP-8 | boost | 2.2/–/12 | 480/600/720 | 1.35/1.9/2.4 | 1.23/1.26/1.29 |  |  | 9/10 | 0 |
+| `LM2700MTX-ADJ/NOPB` | Texas Instruments | TSSOP-14 | boost | 2.2/–/12 | 480/600/720 | 2.55/3.6/4.3 | 1.2285/1.26/1.2915 |  |  | 9/10 | 0 |
+| `LM2703MFX-ADJ/NOPB` | Texas Instruments | SOT-23-5 | boost | 2.2/–/7 |  | 0.26/0.35/0.4 | 1.189/1.237/1.269 |  |  | 8/10 | 0 |
+| `LM2705MFX-ADJ/NOPB` | Texas Instruments | SOT-23-5 | boost | 2.2/–/7 |  | 0.1/0.15/0.18 | 1.189/1.237/1.269 |  |  | 8/10 | 0 |
+| `LM2727MTCX/NOPB` | Texas Instruments | TSSOP-14 | sync buck controller | 4.5/–/5.5 | 490/600/700 |  | 0.589/0.6/0.609 |  |  | 8/10 | 0 |
+| `LM27313XMFX/NOPB` | Texas Instruments | SOT-23-5 | boost/SEPIC | 2.7/–/14 | 1150/1600/1900 | 0.8/1.25/– | 1.205/1.23/1.255 |  |  | 9/10 | 0 |
+| `LM2731XMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 1000/1600/1850 | 1.4/2/– | 1.205/1.23/1.255 |  |  | 9/10 | 1 |
+| `LM2731YMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 400/600/800 | 1.4/2/– | 1.205/1.23/1.255 |  |  | 9/10 | 1 |
+| `LM2733XMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 1150/1600/1850 | 1/1.5/– | 1.205/1.23/1.255 |  |  | 9/10 | 0 |
+| `LM2733YMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 400/600/800 | 1/1.5/– | 1.205/1.23/1.255 |  |  | 9/10 | 0 |
+| `LM27341MY/NOPB` | Texas Instruments | HVSSOP-10 with pad | async buck | 3/–/20 | 1750/2000/2300 | 2/–/3.7 | 0.984/1/1.014 | 65 |  | 10/10 | 0 |
+| `LM27342MY/NOPB` | Texas Instruments | HVSSOP-10 with pad | async buck | 3/–/20 | 1750/2000/2300 | 2.5/–/4 | 0.984/1/1.014 | 65 |  | 10/10 | 0 |
+| `LM2734XMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 3/–/20 | 1200/1600/1900 | 1.2/1.7/2.5 | 0.784/0.8/0.816 | 13 |  | 10/10 | 1 |
+| `LM2734YMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 3/–/20 | 400/550/660 | 1.2/1.7/2.5 | 0.784/0.8/0.816 | 13 |  | 10/10 | 1 |
+| `LM2735XMF/NOPB` | Texas Instruments | SOT-23-5 | async boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/3/– | 1.23/1.255/1.28 |  |  | 9/10 | 1 |
+| `LM2735XMY/NOPB` | Texas Instruments | VSSOP-8 with pad | async boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/3/– | 1.22/1.255/1.29 |  |  | 9/10 | 1 |
+| `LM2735XSD/NOPB` | Texas Instruments | WSON-6 | async boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/3/– | 1.225/1.255/1.285 |  |  | 9/10 | 1 |
+| `LM2735YMF/NOPB` | Texas Instruments | SOT-23-5 | async boost/SEPIC | 2.7/–/5.5 | 360/520/680 | 2.1/3/– | 1.23/1.255/1.28 |  |  | 9/10 | 1 |
+| `LM2735YMY/NOPB` | Texas Instruments | VSSOP-8 with pad | async boost/SEPIC | 2.7/–/5.5 | 360/520/680 | 2.1/3/– | 1.22/1.255/1.29 |  |  | 9/10 | 1 |
+| `LM2735YSD/NOPB` | Texas Instruments | WSON-6 | async boost/SEPIC | 2.7/–/5.5 | 360/520/680 | 2.1/3/– | 1.225/1.255/1.285 |  |  | 9/10 | 1 |
+| `LM2736XMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 3/–/18 | 1200/1600/1900 | 1/1.5/2.3 | 1.225/1.25/1.275 | 13 |  | 10/10 | 0 |
+| `LM2736YMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 3/–/18 | 400/550/660 | 1/1.5/2.3 | 1.225/1.25/1.275 | 13 |  | 10/10 | 0 |
+| `LM2737MTCX/NOPB` | Texas Instruments | TSSOP-14 | sync buck controller | 4.5/–/5.5 | 490/600/700 |  | 0.589/0.6/0.609 |  |  | 8/10 | 0 |
+| `LM2738XMY/NOPB` | Texas Instruments | VSSOP-8 with pad | async buck | 3/–/20 | 1280/1600/1920 | 2/2.9/– | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `LM2738XSD/NOPB` | Texas Instruments | WSON-8 | async buck | 3/–/20 | 1280/1600/1920 | 2/2.9/– | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `LM2738YMY/NOPB` | Texas Instruments | VSSOP-8 with pad | async buck | 3/–/20 | 364/550/676 | 2/2.9/– | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `LM2738YSD/NOPB` | Texas Instruments | WSON-8 | async buck | 3/–/20 | 364/550/676 | 2/2.9/– | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
 | `LM27402MH/NOPB` | Texas Instruments | PWP0016A | sync buck controller | 3/–/20 | 400/500/600 |  | 0.594/0.6/0.606 |  | extended C1530069 | 8/10 | 6 |
+| `LM27403SQX/NOPB` | Texas Instruments | WQFN-24 | sync buck controller | 3/–/20 | 435/500/555 |  | 0.594/0.6/0.606 | 30 |  | 9/10 | 0 |
+| `LM2743MTCX/NOPB` | Texas Instruments | TSSOP-14 | sync buck controller | 3/–/6 | 475/600/725 |  | 0.588/0.6/0.612 |  |  | 8/10 | 0 |
+| `LM2745MTCX/NOPB` | Texas Instruments | TSSOP-14 | sync buck controller | 3/–/6 | 475/600/725 |  | 0.591/0.6/0.609 |  |  | 8/10 | 0 |
+| `LM2747MTCX/NOPB` | Texas Instruments | TSSOP-14 | sync buck controller | 3/–/6 | 475/600/725 |  | 0.594/0.6/0.606 |  |  | 8/10 | 0 |
+| `LM2748MTCX/NOPB` | Texas Instruments | TSSOP-14 | sync buck controller | 3/–/6 | 475/600/725 |  | 0.591/0.6/0.609 |  |  | 8/10 | 0 |
+| `LM2750SDX-5.0/NOPB` | Texas Instruments | WSON-10 | boost | 2.7/–/5.6 | 1000/1700/– |  |  |  |  | 7/10 | 0 |
+| `LM2750SDX-ADJ/NOPB` | Texas Instruments | WSON-10 | boost | 2.7/–/5.6 | 1000/1700/– |  | 1.17/1.232/1.294 |  |  | 8/10 | 0 |
+| `LM2770SD-1215/NOPB` | Texas Instruments | WSON-10 | buck | 2.7/–/5.5 | 475/700/925 |  |  |  |  | 7/10 | 0 |
+| `LM2775DSGR` | Texas Instruments | WSON-8 | boost | 2.7/–/5.5 | 1700/2000/2300 | 0.6 |  |  |  | 8/10 | 0 |
+| `LM27761DSGR` | Texas Instruments | WSON-8 | ? | 2.7/–/5.5 | 1700/2000/2300 |  | 1.202/1.22/1.238 |  |  | 8/10 | 0 |
+| `LM27762DSSR` | Texas Instruments | WSON-12 | ? | 2.7/–/5.5 | 1700/2000/2300 |  | 1.182/1.2/1.218 |  |  | 8/10 | 0 |
+| `LM2776DBVR` | Texas Instruments | SOT-23-6 | ? | 2.7/–/5.5 | 1700/2000/2300 | 0.4 |  |  |  | 8/10 | 0 |
+| `LM2830XMF/NOPB` | Texas Instruments | SOT-23-5 | async buck | 3/–/5.5 | 1200/1600/1950 | 1.2/1.75/– | 0.588/0.6/0.612 | 30 |  | 9/10 | 0 |
+| `LM2830ZMF/NOPB` | Texas Instruments | SOT-23-5 | async buck | 3/–/5.5 | 2250/3000/3750 | 1.2/1.75/– | 0.588/0.6/0.612 | 30 |  | 9/10 | 0 |
+| `LM2831XMF/NOPB` | Texas Instruments | SOT-23-5 | async buck | 3/–/5.5 | 1200/1600/1950 | 1.8/2.5/– | 0.588/0.6/0.612 | 30 |  | 9/10 | 0 |
+| `LM2831YMF/NOPB` | Texas Instruments | SOT-23-5 | async buck | 3/–/5.5 | 400/550/700 | 1.8/2.5/– | 0.588/0.6/0.612 | 30 |  | 9/10 | 0 |
+| `LM2831ZMF/NOPB` | Texas Instruments | SOT-23-5 | async buck | 3/–/5.5 | 2250/3000/3750 | 1.8/2.5/– | 0.588/0.6/0.612 | 30 |  | 9/10 | 0 |
+| `LM2832XMY/NOPB` | Texas Instruments | VSSOP-8 with pad | async buck | 3/–/5.5 | 1200/1600/1950 | 2.4/3.25/– | 0.584/0.6/0.616 | 30 |  | 9/10 | 0 |
+| `LM2832YMY/NOPB` | Texas Instruments | VSSOP-8 with pad | async buck | 3/–/5.5 | 400/550/700 | 2.4/3.25/– | 0.584/0.6/0.616 | 30 |  | 9/10 | 0 |
+| `LM2832ZMY/NOPB` | Texas Instruments | VSSOP-8 with pad | async buck | 3/–/5.5 | 2250/3000/3750 | 2.4/3.25/– | 0.584/0.6/0.616 | 30 |  | 9/10 | 0 |
+| `LM2833XMY/NOPB` | Texas Instruments | HVSSOP-10 with pad | async buck | 3/–/5.5 | 1100/1500/1950 | 3.4/4.4/– | 0.584/0.6/0.616 | 30 |  | 9/10 | 0 |
+| `LM2833ZMY/NOPB` | Texas Instruments | HVSSOP-10 with pad | async buck | 3/–/5.5 | 2250/3000/3750 | 3.4/4.4/– | 0.584/0.6/0.616 | 30 |  | 9/10 | 0 |
+| `LM2841XMK-ADJL/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 4.5/–/42 | 325/550/750 | –/0.525/0.9 | 0.747/0.765/0.782 | –/100/150 |  | 10/10 | 1 |
+| `LM2841YMK-ADJL/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 4.5/–/42 | 950/1250/1500 | –/0.525/0.9 | 0.747/0.765/0.782 | –/100/150 |  | 10/10 | 1 |
+| `LM2842XMK-ADJL/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 4.5/–/42 | 325/550/750 | –/1.15/1.7 | 0.747/0.765/0.782 | –/100/150 |  | 10/10 | 1 |
+| `LM2842YMK-ADJL/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 4.5/–/42 | 950/1250/1500 | –/1.15/1.7 | 0.747/0.765/0.782 | –/100/150 |  | 10/10 | 1 |
+| `LM2852XMXA-1.2/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 1050/1500/1825 | 2.75/4/4.95 |  |  |  | 8/10 | 0 |
+| `LM2852XMXA-1.8/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 1050/1500/1825 | 2.75/4/4.95 |  |  |  | 8/10 | 0 |
+| `LM2852XMXA-3.3/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 1050/1500/1825 | 2.75/4/4.95 |  |  |  | 8/10 | 0 |
+| `LM2852YMXA-1.2/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/500/625 | 2.25/3/3.65 |  |  |  | 8/10 | 0 |
+| `LM2852YMXA-1.8/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/500/625 | 2.25/3/3.65 |  |  |  | 8/10 | 0 |
+| `LM2852YMXA-3.3/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/500/625 | 2.25/3/3.65 |  |  |  | 8/10 | 0 |
+| `LM2853MH-1.2/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/550/725 | 3.6/5/– |  |  |  | 8/10 | 0 |
+| `LM2853MH-1.5/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/550/725 | 3.6/5/– |  |  |  | 8/10 | 0 |
+| `LM2853MH-1.8/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/550/725 | 3.6/5/– |  |  |  | 8/10 | 0 |
+| `LM2853MH-2.5/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/550/725 | 3.6/5/– |  |  |  | 8/10 | 0 |
+| `LM2853MH-3.3/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck | 1.5/–/5.5 | 325/550/725 | 3.6/5/– |  |  |  | 8/10 | 0 |
+| `LM2854MHX-1000/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck | 2.95/–/5.5 | 800/1050/1160 | 4.5/6/6.7 | 0.79/0.8/0.808 |  |  | 9/10 | 0 |
+| `LM2854MHX-500/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck | 2.95/–/5.5 | 400/525/580 | 4.5/6/6.7 | 0.79/0.8/0.808 |  |  | 9/10 | 0 |
+| `LM3100MH/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck | 4.5/–/36 |  | 1.9 | 0.784/0.8/0.816 | 200 |  | 8/10 | 0 |
+| `LM3102MH/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck | 4.5/–/42 |  | 2.7 | 0.784/0.8/0.816 | 150 |  | 9/10 | 0 |
+| `LM3150MHX/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck controller | 6/–/42 |  |  | 0.588/0.6/0.612 | 200 |  | 8/10 | 0 |
+| `LM3224MMX-ADJ/NOPB` | Texas Instruments | VSSOP-8 | boost | 2.7/–/7 | 450/615/750 | 1.9/2.45/2.8 | 1.2285/1.26/1.2915 |  |  | 8/10 | 0 |
+| `LM3402HVMM/NOPB` | Texas Instruments | VSSOP-8 | buck | 6/–/75 |  | 0.53/0.735/0.94 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3402HVMR/NOPB` | Texas Instruments | HSOIC-8 with pad | buck | 6/–/75 |  | 0.53/0.735/0.94 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3402MM/NOPB` | Texas Instruments | VSSOP-8 | buck | 6/–/42 |  | 0.53/0.735/0.94 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3402MR/NOPB` | Texas Instruments | HSOIC-8 with pad | buck | 6/–/42 |  | 0.53/0.735/0.94 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3404HVMA/NOPB` | Texas Instruments | SOIC-8 | buck | 6/–/75 |  | 1.2/1.5/1.8 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3404HVMR/NOPB` | Texas Instruments | HSOIC-8 with pad | buck | 6/–/75 |  | 1.2/1.5/1.8 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3404MA/NOPB` | Texas Instruments | SOIC-8 | buck | 6/–/42 |  | 1.2/1.5/1.8 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3404MR/NOPB` | Texas Instruments | HSOIC-8 with pad | buck | 6/–/42 |  | 1.2/1.5/1.8 | 0.194/0.2/0.206 |  |  | 8/10 | 0 |
+| `LM3405XMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | async buck | 3/–/15 | 1200/1600/1900 | 1.2/2/2.8 | 0.188/0.205/0.22 |  |  | 9/10 | 0 |
+| `LM3406HVMH/NOPB` | Texas Instruments | HTSSOP-14 with pad | buck | 6/–/75 |  | 1.7/2.1/2.7 | 0.1875/0.2/0.21 | 280 |  | 9/10 | 0 |
+| `LM3406MH/NOPB` | Texas Instruments | HTSSOP-14 with pad | buck | 6/–/42 |  | 1.7/2.1/2.7 | 0.1875/0.2/0.21 | 280 |  | 9/10 | 0 |
+| `LM3409HVMY/NOPB` | Texas Instruments | HVSSOP-10 with pad | buck controller | 6/–/75 |  |  | 1.189/1.243/1.297 | –/115/211 |  | 8/10 | 0 |
+| `LM3409MY/NOPB` | Texas Instruments | HVSSOP-10 with pad | buck controller | 6/–/42 |  |  | 1.189/1.243/1.297 | –/115/211 |  | 8/10 | 0 |
+| `LM3410XMF/NOPB` | Texas Instruments | SOT-23-5 | boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/2.8/– | 0.178/0.19/0.202 |  |  | 9/10 | 0 |
+| `LM3410XMY/NOPB` | Texas Instruments | HVSSOP-8 with pad | boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/2.8/– | 0.178/0.19/0.202 |  |  | 9/10 | 0 |
+| `LM3410XSD/NOPB` | Texas Instruments | WSON-6 | boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/2.8/– | 0.178/0.19/0.202 |  |  | 9/10 | 0 |
+| `LM3410YMF/NOPB` | Texas Instruments | SOT-23-5 | boost/SEPIC | 2.7/–/5.5 | 360/525/680 | 2.1/2.8/– | 0.178/0.19/0.202 |  |  | 9/10 | 0 |
+| `LM3410YMY/NOPB` | Texas Instruments | HVSSOP-8 with pad | boost/SEPIC | 2.7/–/5.5 | 360/525/680 | 2.1/2.8/– | 0.178/0.19/0.202 |  |  | 9/10 | 0 |
+| `LM3410YSD/NOPB` | Texas Instruments | WSON-6 | boost/SEPIC | 2.7/–/5.5 | 360/525/680 | 2.1/2.8/– | 0.178/0.19/0.202 |  |  | 9/10 | 0 |
+| `LM3414HVMR/NOPB` | Texas Instruments | HSOIC-8 with pad | buck | 4.5/–/65 | 420/500/580 |  | 1.23/1.255/1.28 | ≤400 |  | 9/10 | 0 |
+| `LM3414HVSD/NOPB` | Texas Instruments | WSON-8 | buck | 4.5/–/65 | 420/500/580 |  | 1.23/1.255/1.28 | ≤400 |  | 9/10 | 0 |
+| `LM3414MR/NOPB` | Texas Instruments | HSOIC-8 with pad | buck | 4.5/–/42 | 420/500/580 |  | 1.23/1.255/1.28 | ≤400 |  | 9/10 | 0 |
+| `LM3414SD/NOPB` | Texas Instruments | WSON-8 | buck | 4.5/–/42 | 420/500/580 |  | 1.23/1.255/1.28 | ≤400 |  | 9/10 | 0 |
+| `LM3421MHX/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck-boost controller | 4.5/–/75 |  |  | 1.21/1.235/1.26 |  |  | 7/10 | 0 |
+| `LM3423MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost controller | 4.5/–/75 |  |  | 1.21/1.235/1.26 |  |  | 7/10 | 0 |
+| `LM3424MH/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost controller | 4.5/–/75 | 525/597/669 |  | 1.21/1.235/1.26 | 140/240/340 |  | 8/10 | 0 |
+| `LM3429MH/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck-boost controller | 4.5/–/75 |  |  | 1.21/1.235/1.26 | 75/250/450 |  | 8/10 | 0 |
+| `LM3444MA/NOPB` | Texas Instruments | SOIC-8 | buck controller | 8/–/13 |  |  | 0.72/0.75/0.78 |  |  | 7/10 | 0 |
+| `LM3444MM/NOPB` | Texas Instruments | VSSOP-10 | buck controller | 8/–/13 |  |  | 0.72/0.75/0.78 |  |  | 7/10 | 0 |
+| `LM3445MMX/NOPB` | Texas Instruments | VSSOP-10 | buck controller | 8/–/12 |  |  | 0.72/0.75/0.78 |  |  | 7/10 | 0 |
+| `LM3445MX/NOPB` | Texas Instruments | SOIC-14 | buck controller | 8/–/12 |  |  | 0.72/0.75/0.78 |  |  | 7/10 | 0 |
+| `LM3447MTX/NOPB` | Texas Instruments | TSSOP-14 | ? controller | 7.5/14/17.5 | 66.2/69/71.9 |  | 0.95/1/1.05 |  |  | 8/10 | 0 |
+| `LM3477AMMX/NOPB` | Texas Instruments | VSSOP-8 | buck controller | 2.97/–/35 | 435/500/575 |  | 1.252/1.27/1.29 | 230/330/495 |  | 9/10 | 0 |
+| `LM3477MMX/NOPB` | Texas Instruments | VSSOP-8 | buck controller | 2.97/–/35 | 435/500/575 |  | 1.252/1.27/1.29 | 230/330/495 |  | 9/10 | 0 |
 | `LM3478MMX/NOPB` | Texas Instruments | DGK0008A | boost/SEPIC | 2.97/–/40 | 350/400/440 |  | 1.228/1.26/1.292 | 210/325/600 | extended C404045 | 9/10 | 4 |
+| `LM3481MMX/NOPB` | Texas Instruments | VSSOP-10 | boost/SEPIC controller | 2.97/–/48 | 406/475/550 |  | 1.256/1.275/1.294 | –/250/571 |  | 9/10 | 1 |
+| `LM3485MMX/NOPB` | Texas Instruments | VSSOP-8 | buck controller | 4.5/–/35 |  |  | 1.217/1.242/1.267 | 100 |  | 8/10 | 0 |
+| `LM3488MMX/NOPB` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | 2.97/–/40 | 360/400/430 |  | 1.24/1.26/1.28 | 230/325/550 |  | 9/10 | 0 |
+| `LM3489MMX/NOPB` | Texas Instruments | VSSOP-8 | buck controller | 4.5/–/35 |  |  | 1.214/1.239/1.264 | 100 |  | 8/10 | 0 |
+| `LM34910SDX/NOPB` | Texas Instruments | WSON-10 | buck | 8/–/36 |  | 1/1.25/1.5 | 2.44/2.5/2.55 | ≥200 |  | 8/10 | 0 |
+| `LM3492MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | boost | 4.5/–/65 |  | 3.3/3.9/4.5 |  | 145 |  | 7/10 | 0 |
+| `LM34936RHFR` | Texas Instruments | VQFN-28 | sync buck-boost controller | 4.2/–/30 | 175/200/225 |  | 0.788/0.8/0.812 |  |  | 8/10 | 0 |
+| `LM3670MF-ADJ/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 550/1000/1300 | 0.4/0.62/0.75 | 0.5 |  |  | 9/10 | 0 |
+| `LM3671MF-1.2/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/4.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-1.25/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/4.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-1.375/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/4.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-1.5/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-1.6/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-1.8/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-1.875/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-2.5/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671MF-2.8/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
 | `LM3671MF-3.3/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
 | `LM3671MF-ADJ/NOPB` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671TL-1.2/NOPB` | Texas Instruments | DSBGA-5 | sync buck | 2.7/–/4.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671TL-1.5/NOPB` | Texas Instruments | DSBGA-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671TL-1.8/NOPB` | Texas Instruments | DSBGA-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671TL-2.5/NOPB` | Texas Instruments | DSBGA-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671TL-2.8/NOPB` | Texas Instruments | DSBGA-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671TL-3.3/NOPB` | Texas Instruments | DSBGA-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM3671TL-ADJ/NOPB` | Texas Instruments | DSBGA-5 | sync buck | 2.7/–/5.5 | 1600/2000/2600 | 0.83/1.02/1.15 | 0.5 |  |  | 9/10 | 1 |
+| `LM43603PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck | 3.5/–/36 | 425/500/580 | 4.4/5.5/6.4 | 0.994/1.011/1.03 | –/125/165 |  | 10/10 | 0 |
+| `LM4510SDX/NOPB` | Texas Instruments | WSON-10 | sync boost | 2.7/–/5.5 | 850/1000/1200 | 1/1.2/1.8 | 1.24/1.265/1.29 |  |  | 9/10 | 0 |
+| `LM46002PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck | 3.5/–/60 | 410/500/590 | 3.6/4.5/5 | 0.994/1.011/1.03 | –/125/165 |  | 10/10 | 0 |
+| `LM5000-3MTC/NOPB` | Texas Instruments | TSSOP-16 | boost | 3.1/–/40 | 240/300/360 | 1.35/2/2.7 | 1.233/1.259/1.284 | 165 |  | 10/10 | 0 |
+| `LM5000-3MTCX/NOPB` | Texas Instruments | TSSOP-16 | boost | 3.1/–/40 | 240/300/360 | 1.35/2/2.7 | 1.233/1.259/1.284 | 165 |  | 10/10 | 0 |
+| `LM5000SD-3/NOPB` | Texas Instruments | WSON-16 | boost | 3.1/–/40 | 240/300/360 | 1.35/2/2.7 | 1.233/1.259/1.284 | 165 |  | 10/10 | 0 |
+| `LM5000SD-6/NOPB` | Texas Instruments | WSON-16 | boost | 3.1/–/40 | 485/600/715 | 1.35/2/2.7 | 1.233/1.259/1.284 | 165 |  | 10/10 | 0 |
+| `LM5001MA/NOPB` | Texas Instruments | SOIC-8 | boost/SEPIC | 3.1/–/75 | 225/260/295 | 0.8/1/1.2 | 1.241/1.26/1.279 | 35 |  | 10/10 | 0 |
+| `LM5001SD/NOPB` | Texas Instruments | WSON-8 | boost/SEPIC | 3.1/–/75 | 225/260/295 | 0.8/1/1.2 | 1.241/1.26/1.279 | 35 |  | 10/10 | 0 |
+| `LM5002MA/NOPB` | Texas Instruments | SOIC-8 | boost/SEPIC | 3.1/–/75 | 225/260/295 | 0.4/0.5/0.6 | 1.241/1.26/1.279 | 25 |  | 10/10 | 0 |
+| `LM5002MAX/NOPB` | Texas Instruments | SOIC-8 | boost/SEPIC | 3.1/–/75 | 225/260/295 | 0.4/0.5/0.6 | 1.241/1.26/1.279 | 25 |  | 10/10 | 0 |
+| `LM5002SD/NOPB` | Texas Instruments | WSON-8 | boost/SEPIC | 3.1/–/75 | 225/260/295 | 0.4/0.5/0.6 | 1.241/1.26/1.279 | 25 |  | 10/10 | 0 |
+| `LM5002SDX/NOPB` | Texas Instruments | WSON-8 | boost/SEPIC | 3.1/–/75 | 225/260/295 | 0.4/0.5/0.6 | 1.241/1.26/1.279 | 25 |  | 10/10 | 0 |
+| `LM5005MH/NOPB` | Texas Instruments | HTSSOP-20 with pad | buck | 7/–/75 | 180/200/220 | –/3.5/4.25 | 1.207/1.225/1.243 | 80 |  | 10/10 | 0 |
+| `LM5006MM/NOPB` | Texas Instruments | VSSOP-10 | sync buck | 6/–/75 |  | 0.7/1.175/1.5 | 2.4365/2.5/2.5625 | 200 |  | 9/10 | 0 |
+| `LM5007MM/NOPB` | Texas Instruments | VSSOP-8 | buck | 9/–/75 |  | 0.535/0.725/0.9 | 2.445/2.5/2.55 | 300 |  | 9/10 | 0 |
+| `LM5007SD/NOPB` | Texas Instruments | WSON-8 | buck | 9/–/75 |  | 0.535/0.725/0.9 | 2.445/2.5/2.55 | 300 |  | 9/10 | 0 |
+| `LM5008AMMX/NOPB` | Texas Instruments | VSSOP-8 | async buck | 6/–/95 | 223 | 0.41/0.51/0.61 | 2.445/2.5/2.55 | ≥400 |  | 10/10 | 0 |
+| `LM5008ASDX/NOPB` | Texas Instruments | WSON-8 | async buck | 6/–/95 | 223 | 0.41/0.51/0.61 | 2.445/2.5/2.55 | ≥400 |  | 10/10 | 0 |
+| `LM5009AMM/NOPB` | Texas Instruments | VSSOP-8 | buck | 6/–/95 |  | 0.24/0.3/0.36 | 2.445/2.5/2.55 | 400 |  | 9/10 | 0 |
+| `LM5009ASD/NOPB` | Texas Instruments | WSON-8 | buck | 6/–/95 |  | 0.24/0.3/0.36 | 2.445/2.5/2.55 | 400 |  | 9/10 | 0 |
+| `LM5010AMH/NOPB` | Texas Instruments | HTSSOP-14 with pad | buck | 6/–/75 |  | 1/1.25/1.5 | 2.445/2.5/2.55 |  |  | 8/10 | 0 |
+| `LM5010ASD/NOPB` | Texas Instruments | WSON-10 | buck | 6/–/75 |  | 1/1.25/1.5 | 2.445/2.5/2.55 |  |  | 8/10 | 0 |
+| `LM5012DDAR` | Texas Instruments | HSOIC-8 with pad | buck | 6/–/100 |  | 2.8/3.2/3.6 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5013DDAR` | Texas Instruments | HSOIC-8 with pad | buck | 6/–/100 |  | 3.7/4.2/5 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5015MH/NOPB` | Texas Instruments | HTSSOP-14 with pad | ? | 4.25/–/75 | 180/200/220 | 1/1.2/1.4 | 1.236/1.26/1.274 | 140 |  | 10/10 | 0 |
 | `LM5017MRX/NOPB` | Texas Instruments | HSOIC-8 with pad | sync buck | 7.5/–/100 |  | 0.7/1.02/1.3 | 1.2/1.225/1.25 | ≥100 |  | 9/10 | 2 |
 | `LM5017SD/NOPB` | Texas Instruments | WSON-8 | sync buck | 7.5/–/100 |  | 0.7/1.02/1.3 | 1.2/1.225/1.25 | ≥100 |  | 9/10 | 2 |
+| `LM5018MR/NOPB` | Texas Instruments | HSOIC-8 with pad | sync buck | 7.5/–/100 |  | 0.39/0.575/0.75 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM5018SD/NOPB` | Texas Instruments | WSON-8 | sync buck | 7.5/–/100 |  | 0.39/0.575/0.75 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM5019MR/NOPB` | Texas Instruments | HSOIC-8 with pad | sync buck | 7.5/–/100 |  | 0.15/0.24/0.3 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM5019SD/NOPB` | Texas Instruments | WSON-8 | sync buck | 7.5/–/100 |  | 0.15/0.24/0.3 | 1.2/1.225/1.25 | 100 |  | 9/10 | 0 |
+| `LM5020MMX-1/NOPB` | Texas Instruments | VSSOP-10 | boost/SEPIC controller | 13/–/90 | 175/200/225 |  | 1.225/1.25/1.275 |  |  | 7/10 | 1 |
+| `LM5020MMX-2/NOPB` | Texas Instruments | VSSOP-10 | boost/SEPIC controller | 13/–/90 | 87.5/100/112.5 |  | 1.225/1.25/1.275 |  |  | 7/10 | 1 |
+| `LM5020SDX-1/NOPB` | Texas Instruments | WSON-10 | boost/SEPIC controller | 13/–/90 | 175/200/225 |  | 1.225/1.25/1.275 |  |  | 7/10 | 1 |
+| `LM5020SDX-2/NOPB` | Texas Instruments | WSON-10 | boost/SEPIC controller | 13/–/90 | 87.5/100/112.5 |  | 1.225/1.25/1.275 |  |  | 7/10 | 1 |
+| `LM5021MMX-1/NOPB` | Texas Instruments | VSSOP-8 | ? controller | 8/–/30 | 135/150/165 |  |  |  |  | 6/10 | 0 |
+| `LM5021MMX-2/NOPB` | Texas Instruments | VSSOP-8 | ? controller | 8/–/30 |  |  |  |  |  | 5/10 | 0 |
+| `LM5022MMX/NOPB` | Texas Instruments | VSSOP-10 | boost/SEPIC controller | 6/–/60 | 525/600/675 |  | 1.225/1.25/1.275 |  |  | 8/10 | 2 |
+| `LM5023MMX-2/NOPB` | Texas Instruments | VSSOP-8 | ? controller | 8/–/14 |  |  |  |  |  | 5/10 | 0 |
+| `LM5025MTCX/NOPB` | Texas Instruments | TSSOP-16 | ? controller | 13/–/90 | 175/200/225 |  |  |  |  | 6/10 | 0 |
+| `LM5026MTX/NOPB` | Texas Instruments | TSSOP-16 | ? controller | 13/–/100 | 180/200/220 |  |  |  |  | 6/10 | 0 |
+| `LM5030MMX/NOPB` | Texas Instruments | VSSOP-10 | ? controller | 14/–/90 |  |  | 1.22/1.245/1.27 |  |  | 7/10 | 0 |
+| `LM5030SD/NOPB` | Texas Instruments | WSON-10 | ? controller | 14/–/90 |  |  | 1.22/1.245/1.27 |  |  | 7/10 | 0 |
+| `LM5032MTCX/NOPB` | Texas Instruments | TSSOP-16 | ? controller | 13/–/100 | 183/200/217 |  |  |  |  | 6/10 | 0 |
+| `LM5033MMX/NOPB` | Texas Instruments | VSSOP-10 | ? controller | 15/–/99 |  |  |  |  |  | 5/10 | 0 |
+| `LM5034MTCX/NOPB` | Texas Instruments | TSSOP-20 | ? controller | 13/–/100 | 183/200/217 |  |  |  |  | 6/10 | 0 |
+| `LM5035MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync ? controller | 13/–/105 | 180/200/220 |  |  |  |  | 6/10 | 0 |
+| `LM5039MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync ? controller | 13/–/105 | 180/200/220 |  |  |  |  | 5/10 | 0 |
+| `LM5041MTCX/NOPB` | Texas Instruments | TSSOP-16 | buck controller | 15/–/90 | 175/200/225 |  | 0.735/0.75/0.765 |  |  | 8/10 | 0 |
+| `LM5045MHX/NOPB` | Texas Instruments | HTSSOP-28 with pad | sync ? controller | 14/–/100 | 185/200/215 |  |  |  |  | 6/10 | 0 |
+| `LM5046MHX/NOPB` | Texas Instruments | HTSSOP-28 with pad | sync ? controller | 14/–/100 | 185/200/215 |  |  |  |  | 6/10 | 0 |
+| `LM5070MTC-50/NOPB` | Texas Instruments | TSSOP-16 | ? controller | 1.8/–/75 |  |  | 1.212/1.25/1.288 |  |  | 7/10 | 0 |
+| `LM5070MTC-80/NOPB` | Texas Instruments | TSSOP-16 | ? controller | 1.8/–/75 | 175/200/225 |  | 1.212/1.25/1.288 |  |  | 8/10 | 0 |
+| `LM5071MTX-50/NOPB` | Texas Instruments | TSSOP-16 | ? controller | 1.8/–/60 |  |  | 1.212/1.25/1.288 |  |  | 7/10 | 0 |
+| `LM5071MTX-80/NOPB` | Texas Instruments | TSSOP-16 | ? controller | 1.8/–/60 | 175/200/225 |  | 1.212/1.25/1.288 |  |  | 8/10 | 0 |
+| `LM5072MHX-80/NOPB` | Texas Instruments | HTSSOP-16 with pad | ? controller | 9/–/70 | 175/200/225 |  | 1.225/1.25/1.275 |  |  | 8/10 | 0 |
+| `LM5085MMX/NOPB` | Texas Instruments | VSSOP-8 | buck controller | 4.5/–/75 |  |  | 1.225/1.25/1.275 | 55/140/235 |  | 8/10 | 0 |
+| `LM5085MYX/NOPB` | Texas Instruments | VSSOP-8 with pad | buck controller | 4.5/–/75 |  |  | 1.225/1.25/1.275 | 55/140/235 |  | 8/10 | 0 |
+| `LM5085SDX/NOPB` | Texas Instruments | WSON-8 | buck controller | 4.5/–/75 |  |  | 1.225/1.25/1.275 | 55/140/235 |  | 8/10 | 0 |
+| `LM5088MHX-1/NOPB` | Texas Instruments | HTSSOP-16 with pad | buck controller | 4.5/–/75 | 180/200/220 |  | 1.187/1.205/1.223 | 55 |  | 9/10 | 0 |
+| `LM5088MHX-2/NOPB` | Texas Instruments | HTSSOP-16 with pad | buck controller | 4.5/–/75 | 180/200/220 |  | 1.187/1.205/1.223 | 55 |  | 9/10 | 0 |
+| `LM5116MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck controller | 6/–/100 | 180/200/220 |  | 1.195/1.215/1.231 | 100 |  | 9/10 | 1 |
+| `LM5117PMHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck controller | 5.5/–/65 | 180/200/220 |  | 0.788/0.8/0.812 | 100 |  | 9/10 | 0 |
+| `LM5117PSQX/NOPB` | Texas Instruments | WQFN-24 | sync buck controller | 5.5/–/65 | 180/200/220 |  | 0.788/0.8/0.812 | 100 |  | 9/10 | 0 |
+| `LM5118MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost controller | 3/–/75 | 178/200/224 |  | 1.212/1.23/1.248 | 70 |  | 9/10 | 0 |
+| `LM5119PSQX/NOPB` | Texas Instruments | WQFN-32 | sync buck controller | 5.5/–/65 | 180/200/220 |  | 0.788/0.8/0.812 | 100 |  | 9/10 | 0 |
+| `LM5121MHX/NOPB` | Texas Instruments | HTSSOP-20 with pad | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 |  | 9/10 | 0 |
 | `LM5122MHX/NOPB` | Texas Instruments | PWP0020A | sync boost controller | 4.5/–/65 | 400/450/500 |  | 1.188/1.2/1.212 | 150 | extended C77241 | 9/10 | 3 |
+| `LM5140QRWGRQ1` | Texas Instruments | VQFN-40 | sync buck controller | 3.8/–/65 | 2060/2200/2340 |  | 1.19/1.2/1.21 | 45 |  | 9/10 | 0 |
+| `LM5141RGER` | Texas Instruments | VQFN-24 | sync buck controller | 3.8/–/65 | 420/440/460 |  | 1.193/1.2/1.207 | –/45/66 |  | 9/10 | 0 |
+| `LM5143RHAR` | Texas Instruments | VQFN-40 | sync buck controller | 3.5/–/65 | 195/220/245 |  | 0.594/0.6/0.606 | –/38/80 |  | 9/10 | 0 |
+| `LM5145RGYR` | Texas Instruments | VQFN-20 | sync buck controller | 6/–/75 | 380/400/420 |  | 0.792/0.8/0.808 | –/40/60 |  | 9/10 | 1 |
 | `LM5146RGYR` | Texas Instruments | RGY0020B / RGY0020G | sync buck controller | 5.5/–/100 | 380/400/420 | 19 | 0.792/0.8/0.808 | –/40/60 | extended C3188679 | 10/10 | 1 |
+| `LM5148RGYR` | Texas Instruments | VQFN-24 | sync buck controller | 3.5/–/80 | 1980/2200/2420 |  | 0.795/0.8/0.808 | 50 |  | 9/10 | 0 |
+| `LM5149RGYR` | Texas Instruments | VQFN-24 | sync buck controller | 3.5/–/80 | 1980/2200/2420 |  | 0.795/0.8/0.808 | 50 |  | 9/10 | 0 |
+| `LM51551DSSR` | Texas Instruments | WSON-12 | boost/SEPIC controller | 2.97/–/45 | 1980/2200/2420 |  | 0.99/1/1.01 | 50 |  | 9/10 | 1 |
+| `LM5155DSSR` | Texas Instruments | WSON-12 | boost/SEPIC controller | 2.97/–/45 | 1980/2200/2420 |  | 0.99/1/1.01 | 50 |  | 9/10 | 1 |
+| `LM51561DSSR` | Texas Instruments | WSON-12 | boost/SEPIC controller | 2.97/–/60 | 1980/2200/2420 |  | 0.99/1/1.01 | 50 |  | 9/10 | 0 |
+| `LM5156DSSR` | Texas Instruments | WSON-12 | boost/SEPIC controller | 2.97/–/60 | 1980/2200/2420 |  | 0.99/1/1.01 | 50 |  | 9/10 | 0 |
+| `LM51571RTER` | Texas Instruments | WQFN-16 | async boost/SEPIC | 2.9/–/45 | 388/440/492 | 4.33/5/5.67 | 0.99/1/1.01 | 80 |  | 10/10 | 1 |
+| `LM5157RTER` | Texas Instruments | WQFN-16 | async boost/SEPIC | 2.9/–/45 | 388/440/492 | 6.5/7.5/8.5 | 0.99/1/1.01 | 80 |  | 10/10 | 1 |
+| `LM51581RTER` | Texas Instruments | WQFN-16 | boost/SEPIC | 3.2/–/60 | 388/440/492 | 1.63/1.875/2.12 | 0.99/1/1.01 | 80 |  | 10/10 | 0 |
+| `LM5158RTER` | Texas Instruments | WQFN-16 | boost/SEPIC | 3.2/–/60 | 388/440/492 | 3.26/3.75/4.24 | 0.99/1/1.01 | 80 |  | 10/10 | 0 |
+| `LM5160ADNTR` | Texas Instruments | WSON-12 | sync buck | 4.5/–/65 |  | 2.125/2.5/2.875 | 1.977/2/2.017 | ≥150 |  | 9/10 | 2 |
+| `LM5160DNTR` | Texas Instruments | WSON-12 | sync buck | 4.5/–/65 |  | 2.125/2.5/2.875 | 1.977/2/2.017 | ≥150 |  | 9/10 | 2 |
+| `LM5161PWPR` | Texas Instruments | HTSSOP-14 with pad | sync buck | 4.5/–/100 |  | 1.3/1.61/1.9 | 1.975/2/2.015 | 150 |  | 9/10 | 0 |
+| `LM5163DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 6/–/100 |  | 0.63/0.75/0.87 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
 | `LM5164DDAR` | Texas Instruments | DDA0008B | sync buck | 6/–/100 | ≤1000 | 1.25/1.5/1.75 | 1.181/1.2/1.218 | 50 |  | 10/10 | 2 |
+| `LM5165DRCR` | Texas Instruments | VSON-10 | sync buck | 3/–/65 |  | 0.22/0.24/0.264 | 1.205/1.223/1.241 | 180 |  | 9/10 | 0 |
+| `LM5165XDRCR` | Texas Instruments | VSON-10 | sync buck | 3/–/65 |  | 0.22/0.24/0.264 |  | 180 |  | 8/10 | 0 |
+| `LM5165YDRCR` | Texas Instruments | VSON-10 | sync buck | 3/–/65 |  | 0.22/0.24/0.264 |  | 180 |  | 8/10 | 0 |
+| `LM5166DRCR` | Texas Instruments | VSON-10 | sync buck | 3/–/65 |  | 1.125/1.25/1.375 | 1.208/1.223/1.238 | 180 |  | 9/10 | 0 |
+| `LM5166XDRCR` | Texas Instruments | VSON-10 | sync buck | 3/–/65 |  | 1.125/1.25/1.375 |  | 180 |  | 8/10 | 0 |
+| `LM5166YDRCR` | Texas Instruments | VSON-10 | sync buck | 3/–/65 |  | 1.125/1.25/1.375 |  | 180 |  | 8/10 | 0 |
+| `LM5168FDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 6/–/115 |  | 0.356/0.42/0.484 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5168FNGUR` | Texas Instruments | WSON-8 | sync buck | 6/–/115 |  | 0.356/0.42/0.484 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5168PDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 6/–/115 |  | 0.356/0.42/0.484 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5168PNGUR` | Texas Instruments | WSON-8 | sync buck | 6/–/115 |  | 0.356/0.42/0.484 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5169FDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 6/–/115 |  | 0.71/0.84/0.94 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5169FNGUR` | Texas Instruments | WSON-8 | sync buck | 6/–/115 |  | 0.71/0.84/0.94 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5169PDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 6/–/115 |  | 0.71/0.84/0.94 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5169PNGUR` | Texas Instruments | WSON-8 | sync buck | 6/–/115 |  | 0.71/0.84/0.94 | 1.181/1.2/1.218 | 50 |  | 9/10 | 0 |
+| `LM5170PHPR` | Texas Instruments | HTQFP-48 with pad | sync buck/boost controller | 6/–/85 | 90/100/110 |  |  |  |  | 7/10 | 0 |
+| `LM5175PWPR` | Texas Instruments | HTSSOP-28 with pad | sync buck-boost controller | 3.5/–/42 | 180/200/220 |  | 0.788/0.8/0.812 |  |  | 8/10 | 1 |
+| `LM5175RHFR` | Texas Instruments | VQFN-28 | sync buck-boost controller | 3.5/–/42 | 180/200/220 |  | 0.788/0.8/0.812 |  |  | 8/10 | 1 |
+| `LM5176PWPR` | Texas Instruments | HTSSOP-28 with pad | sync buck-boost controller | 4.2/–/55 | 175/200/225 |  | 0.788/0.8/0.812 |  |  | 8/10 | 0 |
+| `LM5176RHFR` | Texas Instruments | VQFN-28 | sync buck-boost controller | 4.2/–/55 | 175/200/225 |  | 0.788/0.8/0.812 |  |  | 8/10 | 0 |
+| `LM5177DCPR` | Texas Instruments | HTSSOP-38 with pad | sync buck-boost controller | 2.9/–/60 | 540/600/660 |  | 0.99/1/1.01 | 197 |  | 9/10 | 0 |
+| `LM5180NGUR` | Texas Instruments | WSON-8 | ? | 4.5/–/65 | 12/–/350 | 1.23/1.5/1.73 | 1.191/1.21/1.224 | 140 |  | 10/10 | 1 |
+| `LM5181NGUR` | Texas Instruments | WSON-8 | ? | 4.5/–/65 |  | 0.62/0.75/0.88 | 1.191/1.21/1.224 | 140 |  | 9/10 | 0 |
+| `LM5185QPWPRQ1` | Texas Instruments | HTSSOP-14 with pad | ? controller | 4.5/–/100 |  |  | 0.99/1/1.01 | 125 |  | 8/10 | 0 |
+| `LM5190RGYR` | Texas Instruments | VQFN-19 | sync buck controller | 5/–/80 | 2000/2200/2400 |  | 0.792/0.8/0.808 | –/26/50 |  | 9/10 | 0 |
+| `LM536003QDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1/1.35/1.65 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM536005QDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1/1.35/1.65 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM53600AQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1/1.35/1.65 | 0.985/1/1.015 | –/50/80.5 |  | 10/10 | 0 |
+| `LM53600LQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1/1.35/1.65 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM53600MQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1/1.35/1.65 | 0.985/1/1.015 | –/50/80.5 |  | 10/10 | 0 |
+| `LM53600NQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1/1.35/1.65 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM536013QDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1.5/1.83/2.1 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM536015QDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1.5/1.83/2.1 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM53601AQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1.5/1.83/2.1 | 0.985/1/1.015 | –/50/80.5 |  | 10/10 | 0 |
+| `LM53601LQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1.5/1.83/2.1 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM53601MQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1.5/1.83/2.1 | 0.985/1/1.015 | –/50/80.5 |  | 10/10 | 0 |
+| `LM53601NQDSXRQ1` | Texas Instruments | WSON-10 | sync buck | 3.8/–/36 | 1890/2100/2400 | 1.5/1.83/2.1 |  | –/50/80.5 |  | 9/10 | 0 |
+| `LM536253QRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 3.5/5/6.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM536255QRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 3.5/5/6.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM53625AQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 3.5/5/6.5 | 0.99/1/1.01 | –/65/84 |  | 10/10 | 0 |
+| `LM53625LQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 3.5/5/6.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM53625MQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 3.5/5/6.5 | 0.99/1/1.01 | –/65/84 |  | 10/10 | 0 |
+| `LM53625NQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 3.5/5/6.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM536353QRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 4.5/6/7.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM536355QRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 4.5/6/7.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM53635AQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 4.5/6/7.5 | 0.99/1/1.01 | –/65/84 |  | 10/10 | 0 |
+| `LM53635LQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 4.5/6/7.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM53635MQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 4.5/6/7.5 | 0.99/1/1.01 | –/65/84 |  | 10/10 | 0 |
+| `LM53635NQRNLRQ1` | Texas Instruments | VQFN-HR-22 | sync buck | 3.9/–/36 | 1850/2100/2350 | 4.5/6/7.5 |  | –/65/84 |  | 9/10 | 0 |
+| `LM5574MT/NOPB` | Texas Instruments | TSSOP-16 | buck | 6/–/75 | 180/200/220 | 0.6/0.7/0.8 | 1.207/1.225/1.243 | 80 |  | 10/10 | 0 |
+| `LM5575MH/NOPB` | Texas Instruments | HTSSOP-16 with pad | buck | 6/–/75 | 180/200/220 | 1.8/2.1/2.5 | 1.207/1.225/1.243 | 80 |  | 10/10 | 0 |
+| `LM5576MH/NOPB` | Texas Instruments | HTSSOP-20 with pad | buck | 6/–/75 | 180/200/220 | –/4.2/5.1 | 1.207/1.225/1.243 | 80 |  | 10/10 | 0 |
+| `LM60430ARPKR` | Texas Instruments | WQFN-HR-13 | sync buck | 3.8/–/36 | 340/400/460 | 3.85/4.5/5.05 | 0.985/1/1.015 | –/55/80 |  | 10/10 | 0 |
+| `LM60430DRPKR` | Texas Instruments | WQFN-HR-13 | sync buck | 3.8/–/36 | 850/1000/1150 | 3.85/4.5/5.05 | 0.985/1/1.015 | –/55/80 |  | 10/10 | 0 |
+| `LM60440ARPKR` | Texas Instruments | WQFN-HR-13 | sync buck | 3.8/–/36 | 340/400/460 | 4.7/5.5/6 | 0.985/1/1.015 | –/55/80 |  | 10/10 | 0 |
+| `LM60440DRPKR` | Texas Instruments | WQFN-HR-13 | sync buck | 3.8/–/36 | 850/1000/1150 | 4.7/5.5/6 | 0.985/1/1.015 | –/55/80 |  | 10/10 | 0 |
+| `LM61460AANRJRR` | Texas Instruments | VQFN-HR-14 | sync buck | 3/–/36 | 360/400/440 | 8.9/10.3/11.5 | 1 | –/55/70 |  | 10/10 | 1 |
+| `LM61480RPHR` | Texas Instruments | VQFN-HR-16 | sync buck | 3/–/36 | 1900/2200/2420 | 11.5/13.8/15.6 | 0.99/1/1.01 | –/62/81 |  | 10/10 | 0 |
+| `LM61495RPHR` | Texas Instruments | VQFN-HR-16 | sync buck | 3/–/36 | 1900/2200/2420 | 14/17.3/20 | 0.99/1/1.01 | –/62/81 |  | 10/10 | 0 |
+| `LM62440ALPQRJRRQ1` | Texas Instruments | VQFN-HR-14 | sync buck | 3/–/36 | 360/400/440 | 6/7/8.1 | 1 | –/55/70 |  | 10/10 | 0 |
+| `LM62440APPQRJRRQ1` | Texas Instruments | VQFN-HR-14 | sync buck | 3/–/36 | 1900/2100/2300 | 6/7/8.1 | 1 | –/55/70 |  | 10/10 | 0 |
+| `LM62440BLPQRJRRQ1` | Texas Instruments | VQFN-HR-14 | sync buck | 3/–/36 | 360/400/440 | 6/7/8.1 |  | –/55/70 |  | 9/10 | 0 |
+| `LM62440BPPQRJRRQ1` | Texas Instruments | VQFN-HR-14 | sync buck | 3/–/36 | 1900/2100/2300 | 6/7/8.1 |  | –/55/70 |  | 9/10 | 0 |
+| `LM62440CLPQRJRRQ1` | Texas Instruments | VQFN-HR-14 | sync buck | 3/–/36 | 360/400/440 | 6/7/8.1 |  | –/55/70 |  | 9/10 | 0 |
+| `LM62440CPPQRJRRQ1` | Texas Instruments | VQFN-HR-14 | sync buck | 3/–/36 | 1900/2100/2300 | 6/7/8.1 |  | –/55/70 |  | 9/10 | 0 |
+| `LM62460RPHR` | Texas Instruments | VQFN-HR-16 | sync buck | 3/–/36 | 1900/2200/2420 | 8/10.35/12.6 | 0.99/1/1.01 | –/62/81 |  | 10/10 | 0 |
+| `LM63635CAQDRRRQ1` | Texas Instruments | WSON-12 | sync buck | 3.5/–/36 | 1850/2100/2350 | 3.9/4.4/5.4 | 0.985/1/1.015 | –/50/75 |  | 10/10 | 0 |
+| `LM63635DQDRRRQ1` | Texas Instruments | WSON-12 | sync buck | 3.5/–/36 | 1850/2100/2350 | 3.9/4.4/5.4 | 0.985/1/1.015 | –/50/75 |  | 10/10 | 0 |
+| `LM63635DQPWPRQ1` | Texas Instruments | HTSSOP-16 with pad | sync buck | 3.5/–/32 | 1850/2100/2350 | 3.9/4.4/5.4 | 0.985/1/1.015 | –/50/75 |  | 10/10 | 0 |
+| `LM64440APPQRYFRQ1` | Texas Instruments | VQFN-22 | sync buck | 3/–/36 | 1900/2100/2300 | 6/7/8.1 | 1 | –/55/70 |  | 10/10 | 0 |
+| `LM64440BPPQRYFRQ1` | Texas Instruments | VQFN-22 | sync buck | 3/–/36 | 1900/2100/2300 | 6/7/8.1 |  | –/55/70 |  | 9/10 | 0 |
+| `LM64440CPPQRYFRQ1` | Texas Instruments | VQFN-22 | sync buck | 3/–/36 | 1900/2100/2300 | 6/7/8.1 |  | –/55/70 |  | 9/10 | 0 |
+| `LM64460APPQRYFRQ1` | Texas Instruments | VQFN-22 | sync buck | 3/–/36 | 1900/2100/2300 | 8.9/10.3/11.5 | 1 | –/55/70 |  | 10/10 | 0 |
+| `LM64460BPPQRYFRQ1` | Texas Instruments | VQFN-22 | sync buck | 3/–/36 | 1900/2100/2300 | 8.9/10.3/11.5 |  | –/55/70 |  | 9/10 | 0 |
+| `LM64460CPPQRYFRQ1` | Texas Instruments | VQFN-22 | sync buck | 3/–/36 | 1900/2100/2300 | 8.9/10.3/11.5 |  | –/55/70 |  | 9/10 | 0 |
+| `LM73605RNPR` | Texas Instruments | WQFN-30 | sync buck | 3.5/–/36 | 440/500/560 | 6/7.3/8.35 | 0.987/1.006/1.017 | –/60/82 |  | 10/10 | 0 |
+| `LM73606RNPR` | Texas Instruments | WQFN-30 | sync buck | 3.5/–/36 | 440/500/560 | 7.4/8.7/9.85 | 0.987/1.006/1.017 | –/60/82 |  | 10/10 | 0 |
+| `LM76002RNPR` | Texas Instruments | WQFN-30 | sync buck | 3.5/–/60 | 440/500/560 | 3.2/4.2/5.3 | 0.987/1.006/1.017 | –/65/95 |  | 10/10 | 0 |
+| `LM76003RNPR` | Texas Instruments | WQFN-30 | sync buck | 3.5/–/60 | 440/500/560 | 4.35/5.5/6.8 | 0.987/1.006/1.017 | –/65/95 |  | 10/10 | 0 |
+| `LMC7660IMX/NOPB` | Texas Instruments | SOIC-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `LMR10510XMF/NOPB` | Texas Instruments | SOT-23-5 | buck | 3/–/5.5 | 1200/1600/1950 | 1.2/1.75/– | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `LMR10510YMF/NOPB` | Texas Instruments | SOT-23-5 | buck | 3/–/5.5 | 2250/3000/3750 | 1.2/1.75/– | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `LMR10510YSDX/NOPB` | Texas Instruments | WSON-6 | buck | 3/–/5.5 | 2250/3000/3750 | 1.2/1.75/– | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `LMR10530XSDX/NOPB` | Texas Instruments | WSON-10 | buck | 3/–/5.5 | 1100/1500/1950 | 3.4/4.4/– | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `LMR10530YSDX/NOPB` | Texas Instruments | WSON-10 | buck | 3/–/5.5 | 2250/3000/3750 | 3.4/4.4/– | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `LMR12010XMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | buck | 3/–/20 | 1200/1600/1900 | 1.2/1.7/2.5 | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `LMR12010YMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | buck | 3/–/20 | 2200/3000/3600 | 1.2/1.7/2.5 | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `LMR14010ADDCR` | Texas Instruments | SOT-23-THIN-6 | buck | 4/–/40 | 550/700/850 | 1.5 | 0.74/0.765/0.79 | 95 |  | 10/10 | 0 |
+| `LMR14020SDDAR` | Texas Instruments | HSOIC-8 with pad | buck | 4/–/40 | 400/500/600 | 2.5/3.2/3.8 | 0.735/0.75/0.765 | 75 |  | 10/10 | 0 |
 | `LMR14030SDDAR` | Texas Instruments | DDA0008B | async buck | 4/–/40 | 400/500/600 | 4.4/5.5/6.6 | 0.735/0.75/0.765 | 75 | extended C182078 | 10/10 | 1 |
+| `LMR14050SDDAR` | Texas Instruments | HSOIC-8 with pad | buck | 4/–/40 | 400/500/600 | 6.2/7.9/9.7 | 0.735/0.75/0.765 | 75 |  | 10/10 | 0 |
+| `LMR14203XMK/NOPB` | Texas Instruments | SOT-23-THIN-6 | buck | 4.5/–/42 | 950/1250/1500 | 0.525 | 0.747/0.765/0.782 | 100 |  | 10/10 | 0 |
 | `LMR16006XDDCR` | Texas Instruments | SOT-23-THIN-6 | async buck | 4/–/60 | 595/700/805 | –/1.2/1.7 | 0.747/0.765/0.782 | 80 |  | 10/10 | 1 |
 | `LMR16006YDDCR` | Texas Instruments | SOT-23-THIN-6 | async buck | 4/–/60 | 1785/2100/2415 | –/1.2/1.7 | 0.747/0.765/0.782 | 80 |  | 10/10 | 1 |
+| `LMR23610ADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4/–/36 | 340/400/460 | 1.4/2/2.6 | 0.98/1/1.02 | –/60/90 |  | 10/10 | 0 |
+| `LMR23625CDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4/–/36 | 1785/2100/2415 | 3.6/4.8/6.2 | 0.98/1/1.02 | 60 |  | 10/10 | 3 |
+| `LMR23625CFDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4/–/36 | 1785/2100/2415 | 3.6/4.8/6.2 | 0.98/1/1.02 | 60 |  | 9/10 | 3 |
+| `LMR23625CFPDRRR` | Texas Instruments | WSON-12 | sync buck | 4/–/36 | 1785/2100/2415 | 4/5.5/6.6 | 0.98/1/1.02 | –/60/90 |  | 9/10 | 3 |
+| `LMR23630ADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4/–/36 | 340/400/460 | 3.8/5/6.2 | 0.98/1/1.02 | 60 |  | 10/10 | 3 |
+| `LMR23630AFDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4/–/36 | 340/400/460 | 3.8/5/6.2 | 0.98/1/1.02 | 60 |  | 9/10 | 3 |
+| `LMR23630APDRRR` | Texas Instruments | WSON-12 | sync buck | 4/–/36 | 340/400/460 | 4/5.5/6.6 | 0.98/1/1.02 | –/60/90 |  | 10/10 | 3 |
+| `LMR23630DRRR` | Texas Instruments | WSON-12 | sync buck | 4/–/36 | 340/400/460 | 4/5.5/6.6 | 0.98/1/1.02 | –/60/90 |  | 10/10 | 3 |
+| `LMR23630FDRRR` | Texas Instruments | WSON-12 | sync buck | 4/–/36 | 340/400/460 | 4/5.5/6.6 | 0.98/1/1.02 | –/60/90 |  | 9/10 | 3 |
+| `LMR24220TL/NOPB` | Texas Instruments | DSBGA-28 | sync buck | 4.5/–/42 |  | 2.156/2.8/3.4 | 0.784/0.8/0.816 | 150 |  | 9/10 | 0 |
 | `LMR33620ADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 3.8/–/36 | 340/400/460 | 2.9/3.5/4 | 0.985/1/1.015 | –/75/108 |  | 10/10 | 1 |
 | `LMR33620ARNXR` | Texas Instruments | VQFN-HR-12 | sync buck | 3.8/–/36 | 340/400/460 | 2.9/3.5/4 | 0.985/1/1.015 | –/68/80 |  | 10/10 | 1 |
 | `LMR33620BDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 3.8/–/36 | 1200/1400/1600 | 2.9/3.5/4 | 0.985/1/1.015 | –/75/108 |  | 10/10 | 1 |
@@ -132,75 +1510,455 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LMR33620CDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 3.8/–/36 | 1800/2100/2400 | 2.9/3.5/4 | 0.985/1/1.015 | –/75/108 |  | 10/10 | 1 |
 | `LMR33620CRNXR` | Texas Instruments | VQFN-HR-12 | sync buck | 3.8/–/36 | 1800/2100/2300 | 2.9/3.5/4 | 0.985/1/1.015 | –/68/80 |  | 10/10 | 1 |
 | `LMR33630ADDAR` | Texas Instruments | DDA0008B / DDA0008J | sync buck | 3.8/–/36 | 340/400/460 | 3.85/4.5/5.05 | 0.985/1/1.015 | –/75/108 | extended C841384 | 10/10 | 1 |
+| `LMR33640ADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 3.8/–/36 | 340/400/460 | 4.8/5.5/6.2 | 0.985/1/1.015 | –/75/108 |  | 10/10 | 0 |
+| `LMR33640DDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 3.8/–/36 | 860/1000/1140 | 4.8/5.5/6.2 | 0.985/1/1.015 | –/75/108 |  | 10/10 | 0 |
 | `LMR36006BRNXR` | Texas Instruments | VQFN-HR-12 | sync buck | 4.2/–/60 | 850/1000/1150 | 0.8/1/1.2 | 0.985/1/1.015 | –/55/83 |  | 10/10 | 1 |
 | `LMR36006CRNXR` | Texas Instruments | VQFN-HR-12 | sync buck | 4.2/–/60 | 1950/2100/2350 | 0.8/1/1.2 | 0.985/1/1.015 | –/55/83 |  | 10/10 | 1 |
 | `LMR36015ARNXR` | Texas Instruments | RNX0012 | sync buck | 4.2/–/60 | 340/400/460 | 2/2.4/2.8 | 0.985/1/1.015 | –/55/83 |  | 10/10 | 3 |
+| `LMR36015BRNXR` | Texas Instruments | VQFN-HR-12 | sync buck | 4.2/–/60 | 850/1000/1150 | 2/2.4/2.8 | 0.985/1/1.015 | –/55/83 |  | 10/10 | 1 |
+| `LMR36015FBRNXR` | Texas Instruments | VQFN-HR-12 | sync buck | 4.2/–/60 | 850/1000/1150 | 2/2.4/2.8 | 0.985/1/1.015 | –/55/83 |  | 9/10 | 1 |
+| `LMR36506R3RPER` | Texas Instruments | VQFN-HR-9 | sync buck | 3.6/–/65 | 340/400/460 | 0.87/1/1.11 |  | 40/57/80 |  | 9/10 | 0 |
+| `LMR36506R5RPER` | Texas Instruments | VQFN-HR-9 | sync buck | 3.6/–/65 | 340/400/460 | 0.87/1/1.11 |  | 40/57/80 |  | 9/10 | 0 |
+| `LMR36506RRPER` | Texas Instruments | VQFN-HR-9 | sync buck | 3.6/–/65 | 340/400/460 | 0.87/1/1.11 | 0.985/1/1.01 | 40/57/80 |  | 10/10 | 0 |
+| `LMR36520ADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/65 | 340/400/460 | 2.4/3/3.6 | 0.985/1/1.015 | 92 |  | 10/10 | 0 |
+| `LMR36520FADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/65 | 340/400/460 | 2.4/3/3.6 | 0.985/1/1.015 | 92 |  | 9/10 | 0 |
+| `LMR38010FDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/80 | 430/525/650 | 1.3/1.6/1.9 | 0.985/1/1.015 | –/80/131 |  | 9/10 | 0 |
+| `LMR38010FSDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/80 | 430/525/650 | 1.3/1.6/1.9 | 0.985/1/1.015 | –/80/131 |  | 9/10 | 0 |
+| `LMR38010SDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/80 | 430/525/650 | 1.3/1.6/1.9 | 0.985/1/1.015 | –/80/131 |  | 10/10 | 0 |
+| `LMR38020FDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/80 | 430/525/650 | 2.6/3.2/3.8 | 0.985/1/1.015 | –/80/131 |  | 9/10 | 0 |
+| `LMR38020FSDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/80 | 430/525/650 | 2.6/3.2/3.8 | 0.985/1/1.015 | –/80/131 |  | 9/10 | 0 |
+| `LMR38020SDDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.2/–/80 | 430/525/650 | 2.6/3.2/3.8 | 0.985/1/1.015 | –/80/131 |  | 10/10 | 0 |
+| `LMR43610MB3RPER` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/36 | 900/1000/1100 | 1.4/1.8/2.1 | 0.99/1/1.01 | –/65/75 |  | 10/10 | 0 |
+| `LMR43610R3RPER` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/36 | 900/1000/1100 | 1.4/1.8/2.1 | 0.99/1/1.01 | –/65/75 |  | 10/10 | 0 |
+| `LMR43620MB5RPER` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/36 | 900/1000/1100 | 2.8/3.4/3.9 | 0.99/1/1.01 | –/65/75 |  | 10/10 | 0 |
+| `LMR43620R5RPER` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/36 | 900/1000/1100 | 2.8/3.4/3.9 | 0.99/1/1.01 | –/65/75 |  | 10/10 | 0 |
+| `LMR50410XDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 600/700/800 | 1.25/1.6/1.9 | 0.99/1/1.01 | 60 |  | 10/10 | 1 |
+| `LMR50410XFDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 600/700/800 | 1.25/1.6/1.9 | 0.99/1/1.01 | 60 |  | 9/10 | 1 |
+| `LMR51420XDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 450/500/560 | 2.7/3.5/5.1 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR51420XFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 450/500/560 | 2.7/3.5/5.1 | 0.591/0.6/0.609 | 70 |  | 9/10 | 0 |
+| `LMR51420YDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 2.7/3.5/5.1 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR51420YFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 2.7/3.5/5.1 | 0.591/0.6/0.609 | 70 |  | 9/10 | 0 |
 | `LMR51430XDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 450/500/560 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
+| `LMR51430XFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 450/500/560 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 9/10 | 0 |
 | `LMR51430YDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 10/10 | 0 |
 | `LMR51430YFDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/36 | 950/1100/1250 | 3.67/4.76/6.68 | 0.591/0.6/0.609 | 70 |  | 9/10 | 0 |
+| `LMR51440SDRRR` | Texas Instruments | WSON-12 | sync buck | 4/–/36 | 450/500/550 | 5.5/6.5/7.5 | 0.792/0.8/0.808 | 75 |  | 10/10 | 0 |
+| `LMR51450FNDRRR` | Texas Instruments | WSON-12 | sync buck | 4/–/36 | 450/500/550 | 6.4/8/9.6 | 0.792/0.8/0.808 | 75 |  | 9/10 | 0 |
+| `LMR51450SDRRR` | Texas Instruments | WSON-12 | sync buck | 4/–/36 | 450/500/550 | 6.4/8/9.6 | 0.792/0.8/0.808 | 75 |  | 10/10 | 0 |
+| `LMR51606XDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/65 | 340/400/460 | 0.8/1.1/1.4 | 0.788/0.8/0.812 | 80 |  | 10/10 | 0 |
+| `LMR51606YDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/65 | 935/1100/1265 | 0.8/1.1/1.4 | 0.788/0.8/0.812 | 80 |  | 10/10 | 0 |
+| `LMR51610XDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/65 | 340/400/460 | 1.25/1.6/1.95 | 0.788/0.8/0.812 | 80 |  | 10/10 | 0 |
+| `LMR51610XFDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/65 | 340/400/460 | 1.25/1.6/1.95 | 0.788/0.8/0.812 | 80 |  | 10/10 | 0 |
+| `LMR51610YDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/65 | 935/1100/1265 | 1.25/1.6/1.95 | 0.788/0.8/0.812 | 80 |  | 10/10 | 0 |
 | `LMR54406DBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.85/1.1/1.3 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
 | `LMR54406FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.85/1.1/1.3 | 0.79/0.8/0.81 | 60 |  | 9/10 | 2 |
 | `LMR54410DBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 1.25/1.6/1.9 | 0.79/0.8/0.81 | 60 |  | 10/10 | 2 |
 | `LMR54410FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 1.25/1.6/1.9 | 0.79/0.8/0.81 | 60 |  | 9/10 | 2 |
+| `LMR61428XMM/NOPB` | Texas Instruments | VSSOP-8 | boost | 1.2/–/14 |  | 2.85 | 1.2028/1.24/1.2772 |  |  | 7/10 | 0 |
 | `LMR62014XMF/NOPB` | Texas Instruments | SOT-23-5 | async boost | 2.7/–/14 | 1000/1600/1850 | 1.8/2/– | 1.205/1.23/1.255 |  |  | 9/10 | 1 |
+| `LMR62421XMF/NOPB` | Texas Instruments | SOT-23-5 | boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/3/– | 1.23/1.255/1.28 |  |  | 9/10 | 0 |
+| `LMR62421XSD/NOPB` | Texas Instruments | WSON-6 | boost/SEPIC | 2.7/–/5.5 | 1200/1600/2000 | 2.1/3/– | 1.225/1.255/1.285 |  |  | 9/10 | 0 |
+| `LMR64010XMF/NOPB` | Texas Instruments | SOT-23-5 | boost | 2.7/–/14 | 1150/1600/1850 | 1/1.5/– | 1.205/1.23/1.255 |  |  | 9/10 | 0 |
+| `LMR70503TM/NOPB` | Texas Instruments | DSBGA-8 | sync buck-boost | 2.8/–/5.5 | 400/500/– | 0.27/0.32/0.37 |  | 70 |  | 8/10 | 0 |
+| `LMZ10501SILR` | Texas Instruments | MicroSiP-8 | sync buck | 2.7/–/5.5 | 1750/2000/2250 | 1.025/1.35/– |  | 50 |  | 9/10 | 0 |
+| `LMZ12003TZX-ADJ/NOPB` | Texas Instruments | TO-PMOD-7 | sync buck | 4.5/–/20 |  | 3.2/4.2/5.25 | 0.773/0.793/0.813 | 150 |  | 9/10 | 0 |
+| `LMZ14203HTZX/NOPB` | Texas Instruments | TO-PMOD-7 | sync buck | 6/–/42 |  | 3.2/4.7/5.5 | 0.782/0.803/0.822 | 150 |  | 9/10 | 0 |
+| `LMZ14203TZX-ADJ/NOPB` | Texas Instruments | TO-PMOD-7 | sync buck | 6/–/42 |  | 3.2/4.2/5.25 | 0.784/0.804/0.825 | 150 |  | 9/10 | 0 |
+| `LMZ20502SILR` | Texas Instruments | MicroSiP-8 | sync buck | 2.7/–/5.5 | 2500/3000/3200 | 2.1/2.7/– | 0.594/0.6/0.606 | 50 |  | 10/10 | 0 |
+| `LMZ21700SILR` | Texas Instruments | MicroSiP-8 | sync buck | 3/–/17 |  | 1.2/1.5/1.9 | 0.7869/0.803/0.8191 |  |  | 8/10 | 0 |
+| `LMZ21701SILR` | Texas Instruments | MicroSiP-8 | sync buck | 3/–/17 |  | 1.4/1.8/2.2 | 0.7869/0.803/0.8191 |  |  | 8/10 | 0 |
+| `LMZ22005TZX/NOPB` | Texas Instruments | TO-PMOD-7 | sync buck | 6/–/20 | 711/812/914 | ≥5.4 | 0.776/0.796/0.816 |  |  | 9/10 | 0 |
+| `LMZ30606RKGR` | Texas Instruments | B1QFN-39 | buck | 2.95/–/6 | 400/500/600 | 9 | 0.799 |  |  | 7/10 | 0 |
+| `LMZ31506RUQR` | Texas Instruments | B1QFN-47 | buck | 4.5/–/14.5 | 200/250/300 | 11 | 0.6 |  |  | 7/10 | 0 |
+| `LMZ31704RVQR` | Texas Instruments | B3QFN-42 | buck | 4.5/–/17 | 400/500/600 | 9 | 0.6 |  |  | 7/10 | 0 |
+| `LMZ34002RKGR` | Texas Instruments | B1QFN-41 | inverting | 4.5/–/40 | 700/800/900 | 3 | 0.798 |  |  | 7/10 | 0 |
+| `LMZ35003RKGR` | Texas Instruments | B1QFN-41 | buck | 7/–/50 | 300/400/500 | 5.1 | 0.798 |  |  | 7/10 | 0 |
+| `LMZM23601SILR` | Texas Instruments | MicroSiP-10 | sync buck | 4/–/36 | 890/1000/1090 | 1.45/1.81/2.2 | 0.985/1/1.015 | –/50/80 |  | 10/10 | 0 |
+| `LMZM23601V3SILR` | Texas Instruments | MicroSiP-10 | sync buck | 4/–/36 | 675/750/825 | 1.45/1.81/2.2 |  | –/50/80 |  | 9/10 | 0 |
+| `LMZM23601V5SILR` | Texas Instruments | MicroSiP-10 | sync buck | 4/–/36 | 675/750/825 | 1.45/1.81/2.2 |  | –/50/80 |  | 9/10 | 0 |
+| `LMZM33606RLXR` | Texas Instruments | B3QFN-41 | sync buck | 3.5/–/36 | 440/500/560 | 9 | 0.987/1.006/1.017 |  |  | 8/10 | 0 |
+| `MC33063ADR` | Texas Instruments | SOIC-8 | async boost/buck/inverting | 3/–/40 | 24/33/42 |  | 1.225/1.25/1.275 |  |  | 7/10 | 0 |
+| `MC34063ADR` | Texas Instruments | SOIC-8 | async boost/buck/inverting | 3/–/40 | 24/33/42 |  | 1.225/1.25/1.275 |  |  | 7/10 | 0 |
+| `REG71050DDCR` | Texas Instruments | SOT-23-THIN-6 | ? | 2.7/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG71050DRVR` | Texas Instruments | WSON-6 | ? | 2.7/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG71055DDCR` | Texas Instruments | SOT-23-THIN-6 | ? | 3/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG710NA-2.5/250` | Texas Instruments | SOT-23-6 | ? | 1.8/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG710NA-2.7/250` | Texas Instruments | SOT-23-6 | ? | 1.8/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG710NA-3.3/3K` | Texas Instruments | SOT-23-6 | ? | 1.8/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG710NA-3/3K` | Texas Instruments | SOT-23-6 | ? | 1.8/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG710NA-5/3K` | Texas Instruments | SOT-23-6 | ? | 2.7/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG711EA-2.5/2K5` | Texas Instruments | VSSOP-8 | ? | 1.8/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG711EA-3.3/250` | Texas Instruments | VSSOP-8 | ? | 1.8/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG711EA-3/2K5` | Texas Instruments | VSSOP-8 | ? | 1.8/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `REG711EA-5/2K5` | Texas Instruments | VSSOP-8 | ? | 2.7/–/5.5 | 1000 |  |  |  |  | 6/10 | 0 |
+| `SN6501DBVR` | Texas Instruments | SOT-23-5 | ? | 3/–/5.5 | 300/410/620 |  |  |  |  | 5/10 | 0 |
+| `SN6505ADBVR` | Texas Instruments | SOT-23-6 | ? | 2.25/–/5.5 | 138/160/203 | 1.42/1.75/2.15 |  |  |  | 6/10 | 0 |
+| `SN6505BDBVR` | Texas Instruments | SOT-23-6 | ? | 2.25/–/5.5 | 363/424/517 | 1.42/1.75/2.15 |  |  |  | 6/10 | 0 |
+| `TL494CDR` | Texas Instruments | SOIC-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL494CNSR` | Texas Instruments | SOP-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL494CPWR` | Texas Instruments | TSSOP-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL494IDR` | Texas Instruments | SOIC-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL497ACDR` | Texas Instruments | SOIC-14 | boost/buck/inverting | 4.5/–/12 |  |  | 1.08/1.2/1.32 |  |  | 6/10 | 0 |
+| `TL497ACPWR` | Texas Instruments | TSSOP-14 | boost/buck/inverting | 4.5/–/12 |  |  | 1.08/1.2/1.32 |  |  | 6/10 | 0 |
+| `TL497AIDR` | Texas Instruments | SOIC-14 | boost/buck/inverting | 4.5/–/12 |  |  | 1.14/1.2/1.26 |  |  | 6/10 | 0 |
+| `TL594CDR` | Texas Instruments | SOIC-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL594CNSR` | Texas Instruments | SOP-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL594CPWR` | Texas Instruments | TSSOP-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL594IDR` | Texas Instruments | SOIC-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL594INSR` | Texas Instruments | SOP-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL594IPWR` | Texas Instruments | TSSOP-16 | ? controller | 7/–/40 |  |  |  |  |  | 5/10 | 0 |
+| `TL7660CDGKR` | Texas Instruments | VSSOP-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `TL7660CDR` | Texas Instruments | SOIC-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `TL7660CP` | Texas Instruments | PDIP-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `TL7660IDGKR` | Texas Instruments | VSSOP-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `TL7660IDR` | Texas Instruments | SOIC-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `TL7660IP` | Texas Instruments | PDIP-8 | ? | 3/–/10 | 5 |  |  |  |  | 6/10 | 0 |
+| `TLV61046ADBVR` | Texas Instruments | SOT-23-6 | boost | 1.8/–/5.5 | 850/1050/1250 | 0.68/0.98/1.25 | 0.775/0.795/0.815 | –/150/250 |  | 10/10 | 0 |
+| `TLV61048DBVR` | Texas Instruments | SOT-23-6 | boost | 2.65/–/5.5 | 430/550/630 | 2.9/3.7/4.5 | 0.78/0.8/0.82 |  |  | 9/10 | 0 |
+| `TLV61070ADBVR` | Texas Instruments | SOT-23-6 | sync boost | 0.5/–/5.5 | 1000 | 1.8/2.45/– | 0.485/0.5/0.515 | 40/96/130 |  | 10/10 | 1 |
+| `TLV61070ADDCR` | Texas Instruments | SOT-23-THIN-6 | sync boost | 0.5/–/5.5 | 1000 | 1.8/2.45/– | 0.485/0.5/0.515 | 40/96/130 |  | 9/10 | 1 |
+| `TLV61220DBVR` | Texas Instruments | SOT-23-6 | sync boost | 0.7/–/5.5 |  | 0.22/0.4/– | 0.483/0.5/0.513 |  |  | 8/10 | 0 |
+| `TLV61225DCKR` | Texas Instruments | SC70-6 | sync boost | 0.7/–/3.3 |  | 0.16/0.4/– |  |  |  | 7/10 | 0 |
+| `TLV62080DSGR` | Texas Instruments | WSON-8 | sync buck | 2.5/–/6 | 2000 | 1.6/2.8/4 | 0.438/0.45/0.462 |  |  | 9/10 | 1 |
+| `TLV62084ADSGR` | Texas Instruments | WSON-8 | sync buck | 2.7/–/6 | 2000 | 2.3/2.8/4 | 0.438/0.45/0.462 |  |  | 9/10 | 1 |
+| `TLV62084DSGR` | Texas Instruments | WSON-8 | sync buck | 2.7/–/6 | 2000 | 2.3/2.8/4 | 0.438/0.45/0.462 |  |  | 9/10 | 1 |
+| `TLV62090RGTR` | Texas Instruments | VQFN-16 | sync buck | 2.5/–/5.5 | 1400 | 3.7/4.6/5.5 | 0.8 |  |  | 9/10 | 0 |
+| `TLV62130ARGTR` | Texas Instruments | VQFN-16 | sync buck | 3/–/17 | 2500 | 3.6/4.2/– | 0.78/0.8/0.82 | 80 |  | 10/10 | 0 |
+| `TLV62130RGTR` | Texas Instruments | VQFN-16 | sync buck | 3/–/17 | 2500 | 3.6/4.2/– | 0.78/0.8/0.82 | 80 |  | 10/10 | 0 |
+| `TLV62150ARGTR` | Texas Instruments | VQFN-16 | sync buck | 4/–/17 | 2500 | 1.4/1.7/– | 0.78/0.8/0.82 | 80 |  | 10/10 | 0 |
+| `TLV62150RGTR` | Texas Instruments | VQFN-16 | sync buck | 4/–/17 | 2500 | 1.4/1.7/– | 0.78/0.8/0.82 | 80 |  | 10/10 | 0 |
 | `TLV62565DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1500 | 1.5/1.7/– | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62566DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.7/–/5.5 | 1500 | 1.5/1.7/– | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TLV62568DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 1500 | ≥1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TLV62568DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | ≥1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62568PDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 2.5/–/5.5 | 1500 | ≥1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62568PDRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | ≥1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TLV62569DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/5.5 | 1500 | ≥3 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
 | `TLV62569DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | ≥2.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62569PDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 2.5/–/5.5 | 1500 | ≥3 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62569PDRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | ≥2.5 | 0.588/0.6/0.612 |  |  | 9/10 | 1 |
+| `TLV62585DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | 4/4.6/– | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `TLV62585PDRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 1500 | 4/4.6/– | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
+| `TLV62595DMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.5/–/5.5 | 2200 | 4.8/5.6/– | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS23730RMTR` | Texas Instruments | VQFN-45 with two pads | ? controller | 0/–/60 | 223/248/273 |  | 1.723/1.75/1.777 |  |  | 8/10 | 0 |
+| `TPS23731RMTR` | Texas Instruments | VQFN-45 with two pads | ? controller | 0/–/60 | 223/248/273 |  | 1.723/1.75/1.777 |  |  | 8/10 | 0 |
+| `TPS23734RMTR` | Texas Instruments | VQFN-45 with two pads | ? controller | 0/–/60 | 223/248/273 |  | 1.723/1.75/1.777 |  |  | 8/10 | 0 |
+| `TPS23750PWP` | Texas Instruments | HTSSOP-20 with pad | buck controller | 0/–/67 | 90/100/110 |  | 1.47/1.5/1.53 |  |  | 8/10 | 0 |
+| `TPS23751PWPR` | Texas Instruments | HTSSOP-16 with pad | ? controller | 0/–/57 | 226/251/276 |  |  |  |  | 6/10 | 0 |
+| `TPS23752PWPR` | Texas Instruments | HTSSOP-20 with pad | ? controller | 0/–/57 | 226/251/276 |  |  |  |  | 6/10 | 0 |
+| `TPS23753APWR` | Texas Instruments | TSSOP-14 | ? controller | 0/–/57 | 223/248/273 |  |  |  |  | 6/10 | 0 |
+| `TPS23754PWPR` | Texas Instruments | HTSSOP-20 with pad | ? controller | 0/–/57 | 227/253/278 |  |  |  |  | 6/10 | 0 |
+| `TPS23755RJJR` | Texas Instruments | VSON-23 | ? | 0/–/57 | 223/248/273 |  | 1.723/1.75/1.777 |  |  | 8/10 | 0 |
+| `TPS23756PWPR` | Texas Instruments | HTSSOP-20 with pad | ? controller | 0/–/57 | 227/253/278 |  |  |  |  | 6/10 | 0 |
+| `TPS23757PWR` | Texas Instruments | TSSOP-20 | ? controller | 0/–/57 | 227/253/278 |  |  |  |  | 6/10 | 0 |
+| `TPS23758RJJR` | Texas Instruments | VSON-23 | ? | 0/–/57 | 223/248/273 |  | 1.723/1.75/1.777 |  |  | 8/10 | 0 |
+| `TPS23770PWP` | Texas Instruments | HTSSOP-20 with pad | buck controller | 0/–/67 | 90/100/110 |  | 1.47/1.5/1.53 |  |  | 8/10 | 0 |
+| `TPS40007DGQR` | Texas Instruments | HVSSOP-10 | sync buck controller | 2.25/–/5.5 | 250/300/350 |  | 0.69/0.7/0.711 | –/100/150 |  | 7/10 | 0 |
+| `TPS40009DGQR` | Texas Instruments | HVSSOP-10 | sync buck controller | 2.25/–/5.5 | 500/600/700 |  | 0.69/0.7/0.711 | –/100/150 |  | 7/10 | 0 |
+| `TPS40055PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck controller | 8/–/40 | 470/520/570 |  | 0.693/0.7/0.715 | –/100/150 |  | 9/10 | 0 |
+| `TPS40057PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck controller | 8/–/40 | 470/520/570 |  | 0.693/0.7/0.715 | –/100/150 |  | 9/10 | 0 |
+| `TPS40077PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck controller | 4.5/–/28 | 450/500/550 |  | 0.69/0.7/0.715 | ≤150 |  | 8/10 | 0 |
+| `TPS40170RGYR` | Texas Instruments | VQFN-20 | sync buck controller | 4.5/–/60 | 270/300/330 |  | 0.591/0.6/0.609 | –/75/100 |  | 9/10 | 0 |
+| `TPS40192DRCR` | Texas Instruments | VSON-10 | sync buck controller | 4.5/–/18 | 500/600/700 |  | 0.585/0.591/0.594 | ≤110 |  | 9/10 | 0 |
+| `TPS40193DRCR` | Texas Instruments | VSON-10 | sync buck controller | 4.5/–/18 | 240/300/360 |  | 0.585/0.591/0.594 | ≤110 |  | 9/10 | 0 |
+| `TPS40200DR` | Texas Instruments | SOIC-8 | async buck controller | 4.5/–/52 | 255/300/345 |  | 0.679/0.696/0.71 | –/200/400 |  | 9/10 | 1 |
+| `TPS40200DRBR` | Texas Instruments | VSON-8 | async buck controller | 4.5/–/52 | 255/300/345 |  | 0.679/0.696/0.71 | –/200/400 |  | 9/10 | 1 |
 | `TPS40210DGQR` | Texas Instruments | DGQ0010D | async boost/SEPIC controller | 4.5/–/52 | 260/300/340 |  | 0.686/0.7/0.714 | –/275/400 | extended C14728 | 9/10 | 4 |
+| `TPS40303DRCR` | Texas Instruments | VSON-10 | sync buck controller | 3/–/20 | 270/300/330 |  | 0.594/0.6/0.606 | ≤70 |  | 9/10 | 1 |
+| `TPS40304DRCR` | Texas Instruments | VSON-10 | sync buck controller | 3/–/20 | 540/600/660 |  | 0.594/0.6/0.606 | ≤70 |  | 9/10 | 1 |
+| `TPS40305DRCR` | Texas Instruments | VSON-10 | sync buck controller | 3/–/20 | 1020/1200/1380 |  | 0.594/0.6/0.606 | ≤70 |  | 9/10 | 1 |
+| `TPS40345DRCR` | Texas Instruments | VSON-10 | sync buck controller | 3/–/20 | 540/600/660 |  | 0.592/0.6/0.608 | ≤70 |  | 9/10 | 0 |
+| `TPS40400RHLR` | Texas Instruments | VQFN-24 | sync buck controller | 3/–/20 | 480/600/720 |  | 0.594/0.6/0.606 |  |  | 8/10 | 0 |
+| `TPS43060RTER` | Texas Instruments | WQFN-16 with pad | sync boost controller | 4.5/–/38 | 450/500/550 |  | 1.195/1.22/1.244 | 100 |  | 9/10 | 0 |
+| `TPS43061RTER` | Texas Instruments | WQFN-16 with pad | sync boost controller | 4.5/–/38 | 450/500/550 |  | 1.195/1.22/1.244 | 100 |  | 9/10 | 0 |
+| `TPS51116RGER` | Texas Instruments | VQFN-24 | sync buck controller | 3/–/28 | 400 |  | 0.738/0.75/0.762 | 100 |  | 8/10 | 0 |
+| `TPS51117PWR` | Texas Instruments | TSSOP-14 | sync buck controller | 1.8/–/28 |  |  | 0.75 | 80/110/140 |  | 6/10 | 0 |
+| `TPS51125ARGER` | Texas Instruments | VQFN-24 | sync buck controller | 5.5/–/28 |  |  | 1.95/1.98/2.01 | 80 |  | 6/10 | 0 |
+| `TPS51216RUKR` | Texas Instruments | WQFN-20 | sync buck controller | 3/–/28 | 300 |  |  | 60 |  | 7/10 | 0 |
+| `TPS51217DSCR` | Texas Instruments | WSON-10 | sync buck controller | 3/–/28 | 312/340/368 |  | 0.6 | 86 |  | 7/10 | 0 |
+| `TPS51218DSCR` | Texas Instruments | WSON-10 | sync buck controller | 3/–/28 | 266/290/314 |  | 0.7 | 79 |  | 7/10 | 0 |
+| `TPS51225BRUKR` | Texas Instruments | WQFN-20 | sync buck controller | 5.5/–/24 | 240/300/360 |  | 1.98/2/2.02 |  |  | 7/10 | 0 |
+| `TPS51225CRUKR` | Texas Instruments | WQFN-20 | sync buck controller | 5.5/–/24 | 240/300/360 |  | 1.98/2/2.02 |  |  | 7/10 | 0 |
+| `TPS51225RUKR` | Texas Instruments | WQFN-20 | sync buck controller | 5.5/–/24 | 240/300/360 |  | 1.98/2/2.02 |  |  | 7/10 | 0 |
+| `TPS51363RVER` | Texas Instruments | VQFN-CLIP-28 | sync buck | 3/–/22 | 400 | 10.5/12/13.5 | 2 |  |  | 8/10 | 0 |
+| `TPS51386RJNR` | Texas Instruments | VQFN-HR-12 | sync buck | 4.5/–/24 | 600 | 9.5/11/12.5 | 0.591/0.6/0.609 | –/65/75 |  | 10/10 | 0 |
+| `TPS51396ARJER` | Texas Instruments | VQFN-HR-20 | sync buck | 4.5/–/24 | 600 | 8.1/9.8/12 | 0.592/0.6/0.611 | 60 |  | 10/10 | 0 |
+| `TPS51916RUKR` | Texas Instruments | WQFN-20 | sync buck controller | 3/–/28 | 300 |  |  | 60 |  | 7/10 | 0 |
+| `TPS53015DGSR` | Texas Instruments | VSSOP-10 | sync buck controller | 4.5/–/28 | 500 |  | 0.7653/0.773/0.7807 |  |  | 8/10 | 0 |
+| `TPS53126PWR` | Texas Instruments | TSSOP-24 | sync buck controller | 4.5/–/24 | 350 |  | 0.755/0.765/0.775 |  |  | 8/10 | 0 |
+| `TPS53126RGER` | Texas Instruments | VQFN-24 | sync buck controller | 4.5/–/24 | 350 |  | 0.755/0.765/0.775 |  |  | 8/10 | 0 |
+| `TPS53219ARGTR` | Texas Instruments | VQFN-16 | sync buck controller | 3/–/28 | 450/500/550 |  | 0.594/0.6/0.606 | 35 |  | 8/10 | 0 |
+| `TPS53311RGTR` | Texas Instruments | VQFN-16 | sync buck | 2.9/–/6 | 990/1100/1210 | 4.2/4.5/4.8 | 0.6 |  |  | 9/10 | 0 |
+| `TPS53313RGER` | Texas Instruments | VQFN-24 | sync buck | 4.5/–/16 | 1000 | 6 | 0.6 | ≤90 |  | 9/10 | 0 |
+| `TPS53318DQPR` | Texas Instruments | LSON-CLIP-22 | sync buck | 1.5/–/22 | 450/500/550 | 4.4/5.4/6.3 | 0.594/0.6/0.606 | 35 |  | 10/10 | 0 |
+| `TPS53319DQPR` | Texas Instruments | LSON-CLIP-22 | sync buck | 1.5/–/22 | 450/500/550 | 4.4/5.4/6.3 | 0.594/0.6/0.606 | 35 |  | 10/10 | 0 |
 | `TPS53353DQPR` | Texas Instruments | LSON-CLIP-22 | sync buck | 1.5/–/15 | 450/500/550 |  | 0.594/0.6/0.606 | 35 |  | 9/10 | 1 |
+| `TPS53355DQPR` | Texas Instruments | LSON-CLIP-22 | sync buck | 1.5/–/15 | 450/500/550 |  | 0.594/0.6/0.606 | 35 |  | 9/10 | 0 |
+| `TPS53515RVER` | Texas Instruments | VQFN-CLIP-28 | sync buck | 1.5/–/18 | 600 | 10.1/12/13.9 | 0.597/0.6/0.603 | 60 |  | 9/10 | 0 |
+| `TPS54060ADGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 3.5/–/60 | 450/581/720 | 0.6/0.94/– | 0.784/0.8/0.816 | 130 |  | 10/10 | 0 |
+| `TPS54060ADRCR` | Texas Instruments | VSON-10 | buck | 3.5/–/60 | 450/581/720 | 0.6/0.94/– | 0.784/0.8/0.816 | 130 |  | 10/10 | 0 |
+| `TPS5410DR` | Texas Instruments | SOIC-8 | buck | 5.5/–/36 | 400/500/600 | 1.2/1.55/1.9 | 1.196/1.221/1.245 | –/150/200 |  | 10/10 | 0 |
+| `TPS54160ADGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 3.5/–/60 | 450/581/720 | 1.8/2.7/– | 0.784/0.8/0.816 | 130 |  | 10/10 | 0 |
+| `TPS54160ADRCR` | Texas Instruments | VSON-10 | buck | 3.5/–/60 | 450/581/720 | 1.8/2.7/– | 0.784/0.8/0.816 | 130 |  | 10/10 | 0 |
+| `TPS54160DGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 3.5/–/60 | 450/581/720 | 1.8/2.7/– | 0.784/0.8/0.816 | 130 |  | 10/10 | 0 |
 | `TPS54202DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 390/500/630 | 2.5/3.2/3.9 | 0.581/0.596/0.611 | 110 | extended C191884 | 10/10 | 1 |
+| `TPS54202HDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/28 | 390/500/630 | 2.5/3.2/3.9 | 0.581/0.596/0.611 | 110 |  | 10/10 | 0 |
+| `TPS5420DR` | Texas Instruments | SOIC-8 | buck | 5.5/–/36 | 400/500/600 | 3/4/5 | 1.196/1.221/1.245 | –/150/200 |  | 10/10 | 0 |
+| `TPS54226PWPR` | Texas Instruments | HTSSOP-14 with pad | sync buck | 4.5/–/18 | 700 | 2.5/3.1/4.5 | 0.757/0.765/0.773 |  |  | 9/10 | 0 |
+| `TPS54226RGTR` | Texas Instruments | VQFN-16 | sync buck | 4.5/–/18 | 700 | 2.5/3.1/4.5 | 0.757/0.765/0.773 |  |  | 9/10 | 0 |
+| `TPS54228DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/18 | 700 | 2.5/3.3/4.7 | 0.749/0.765/0.781 |  |  | 8/10 | 0 |
+| `TPS54231DR` | Texas Instruments | SOIC-8 | async buck | 3.5/–/28 | 400/570/740 | 2.3/3.5/5.3 | 0.772/0.8/0.828 | –/105/130 |  | 10/10 | 1 |
+| `TPS54232DR` | Texas Instruments | SOIC-8 | async buck | 3.5/–/28 | 800/1000/1200 | 2.3/4.9/– | 0.772/0.8/0.828 | –/110/135 |  | 10/10 | 0 |
+| `TPS54260DGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 3.5/–/60 | 450/581/720 | 3.5/6.1/– | 0.784/0.8/0.816 | 135 |  | 10/10 | 0 |
+| `TPS54260DRCR` | Texas Instruments | VSON-10 | buck | 3.5/–/60 | 450/581/720 | 3.5/6.1/– | 0.784/0.8/0.816 | 135 |  | 10/10 | 0 |
 | `TPS54302DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/28 | 290/400/510 | 4/5/6 | 0.581/0.596/0.611 | 110 | extended C311983 | 10/10 | 1 |
+| `TPS54308DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/28 | 255/350/445 | 4/5/5.9 | 0.581/0.596/0.611 | 110 |  | 10/10 | 0 |
 | `TPS5430DDAR` | Texas Instruments | DDA0008B | async buck | 5.5/–/36 | 400/500/600 | 4/5/6 | 1.196/1.221/1.245 | –/150/200 | basic C9864 | 10/10 | 1 |
+| `TPS54319RTER` | Texas Instruments | WQFN-16 | sync buck | 2.95/–/6 | 400/500/600 | 4.2/6.6/– | 0.802/0.827/0.852 | 65 |  | 10/10 | 0 |
+| `TPS54320RHLR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 4.2/6.2/– | 0.792/0.8/0.808 | –/97/135 |  | 10/10 | 0 |
+| `TPS54327DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/18 | 700 | 3.5/4.2/5.7 | 0.749/0.765/0.781 |  |  | 9/10 | 0 |
+| `TPS54327DRCR` | Texas Instruments | VSON-10 | sync buck | 4.5/–/18 | 700 | 3.5/4.2/5.7 | 0.749/0.765/0.781 |  |  | 9/10 | 0 |
+| `TPS54329DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/18 | 650 | 3.5/4.2/5.7 | 0.749/0.765/0.781 |  |  | 9/10 | 0 |
 | `TPS54331DR` | Texas Instruments | D0008A | async buck | 3.5/–/28 | 456/570/684 | 3.5/5.8/– | 0.772/0.8/0.828 | –/105/130 | preferred C9865 | 10/10 | 1 |
+| `TPS54332DDAR` | Texas Instruments | HSOIC-8 with pad | async buck | 3.5/–/28 | 800/1000/1200 | 4.2/6.5/– | 0.772/0.8/0.828 | –/110/135 |  | 10/10 | 1 |
+| `TPS54335ADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/28 | 384/480/576 | 4/4.9/6.5 | 0.788/0.8/0.812 | –/94/145 |  | 10/10 | 0 |
+| `TPS54336ADDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/28 | 272/340/408 | 4/4.9/6.5 | 0.788/0.8/0.812 | –/94/145 |  | 10/10 | 0 |
+| `TPS54340DDAR` | Texas Instruments | HSOIC-8 with pad | buck | 4.5/–/42 | 450/500/550 | 4.5/5.5/6.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 0 |
+| `TPS54350PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck | 4.5/–/20 | 400/500/600 | 3.3/4.5/6.5 | 0.882/0.891/0.899 | 180 |  | 10/10 | 0 |
 | `TPS54360BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 4.5/5.5/6.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 3 |
+| `TPS543620RPYR` | Texas Instruments | VQFN-HR-14 | sync buck | 4/–/18 | 450/500/550 | 8.6/9/9.6 | 0.4975/0.5/0.5025 | –/30/37 |  | 10/10 | 0 |
+| `TPS54383PWPR` | Texas Instruments | HTSSOP-14 with pad | async buck | 4.5/–/28 | 255/310/375 | 3.6/4.5/5.6 | 0.786/0.8/0.812 | –/100/200 |  | 10/10 | 0 |
+| `TPS54386PWPR` | Texas Instruments | HTSSOP-14 with pad | async buck | 4.5/–/28 | 510/630/750 | 3.6/4.5/5.6 | 0.786/0.8/0.812 | –/100/200 |  | 10/10 | 0 |
+| `TPS54394PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck | 4.5/–/18 | 700 | 3.5/4.7/6.5 | 0.758/0.765/0.773 |  |  | 9/10 | 0 |
+| `TPS54394RSAR` | Texas Instruments | VQFN-16 | sync buck | 4.5/–/18 | 700 | 3.5/4.7/6.5 | 0.758/0.765/0.773 |  |  | 9/10 | 0 |
+| `TPS54418RTER` | Texas Instruments | WQFN-16 | sync buck | 2.95/–/6 | 400/500/600 | 5/6.4/– | 0.795/0.803/0.811 | 60 |  | 10/10 | 0 |
+| `TPS54427DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/18 | 650 | 4.6/5.3/6.8 | 0.757/0.765/0.773 |  |  | 9/10 | 0 |
+| `TPS54427DRCR` | Texas Instruments | VSON-10 | sync buck | 4.5/–/18 | 650 | 4.6/5.3/6.8 | 0.757/0.765/0.773 |  |  | 9/10 | 0 |
+| `TPS54478RTER` | Texas Instruments | WQFN-16 | sync buck | 2.95/–/6 | 400/500/600 | 5.2/6.5/8.2 | 0.594/0.6/0.606 | 100 |  | 10/10 | 0 |
 | `TPS5450DDAR` | Texas Instruments | HSOIC-8 with pad | async buck | 5.5/–/36 | 400/500/600 | 6/7.5/9 | 1.196/1.221/1.245 | –/150/200 |  | 10/10 | 0 |
+| `TPS54531DDAR` | Texas Instruments | HSOIC-8 with pad | async buck | 3.5/–/28 | 456/570/684 | 6.3/10.5/– | 0.772/0.8/0.828 | –/105/130 |  | 10/10 | 1 |
+| `TPS54540DDAR` | Texas Instruments | HSOIC-8 with pad | buck | 4.5/–/42 | 450/500/550 | 6.3/7.5/8.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 0 |
 | `TPS54560BDDAR` | Texas Instruments | DDA0008B | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.9/9.5 | 0.792/0.8/0.808 | 135 | extended C1850354 | 10/10 | 1 |
 | `TPS54561DPRR` | Texas Instruments | WSON-10 | async buck | 4.5/–/60 | 450/500/550 | 6.3/7.5/8.8 | 0.792/0.8/0.808 | 135 |  | 10/10 | 2 |
 | `TPS54620RGYR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
 | `TPS54620RHLR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/– | 0.792/0.8/0.808 | –/94/135 |  | 10/10 | 1 |
+| `TPS54622RHLR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 8/11/14 | 0.594/0.6/0.606 | –/94/145 |  | 10/10 | 0 |
+| `TPS54627DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/18 | 650 | 6.7/7.3/8.9 | 0.757/0.765/0.773 |  |  | 9/10 | 0 |
+| `TPS546D24ARVFR` | Texas Instruments | LQFN-CLIP-40 | sync buck | 2.95/12/16 | 500/550/600 | 52 | 0.4 |  |  | 9/10 | 0 |
+| `TPS54821RHLR` | Texas Instruments | VQFN-14 | sync buck | 4.5/–/17 | 400/480/560 | 10.5/14.5/17 | 0.594/0.6/0.606 | –/94/145 |  | 10/10 | 0 |
+| `TPS548A28RWWR` | Texas Instruments | VQFN-HR-21 | sync buck | 4/–/16 | 540/620/700 |  | 0.597/0.6/0.603 | –/70/85 |  | 9/10 | 0 |
+| `TPS54J060RPGR` | Texas Instruments | VQFN-HR-14 | sync buck | 4/–/16 | 935/1100/1265 | 5.1/6/6.9 | 0.891/0.9/0.909 | –/70/95 |  | 10/10 | 0 |
+| `TPS55010RTER` | Texas Instruments | WQFN-16 | sync buck | 2.95/–/6 | 400/500/600 | 2/2.75/– | 0.804/0.829/0.854 | 130 |  | 9/10 | 0 |
+| `TPS55160QPWPRQ1` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost | 3.6/14/36 | 2000 | 2/3.5/4.5 | 0.784/0.8/0.816 | –/55/65 |  | 9/10 | 0 |
+| `TPS55162QPWPRQ1` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost | 3.6/14/36 | 2000 | 2/3.5/4.5 | 0.784/0.8/0.816 | –/55/65 |  | 9/10 | 0 |
+| `TPS55165QPWPRQ1` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost | 2/14/36 | 2000 | 2/3.5/4.5 |  | –/55/65 |  | 9/10 | 0 |
+| `TPS55288RPMR` | Texas Instruments | VQFN-HR-26 | sync buck-boost | 2.7/–/36 | 180/200/220 | 14/16.5/19 | 1.117/1.129/1.141 | –/90/130 |  | 10/10 | 0 |
+| `TPS55289RYQR` | Texas Instruments | VQFN-HR-21 | sync buck-boost | 3/–/30 | 180/200/220 | 6.7/8/– | 1.117/1.129/1.141 | –/90/130 |  | 10/10 | 0 |
+| `TPS55330RTER` | Texas Instruments | WQFN-16 | boost/SEPIC | 2.9/–/16 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 |  | 10/10 | 0 |
 | `TPS55340PWPR` | Texas Instruments | PWP0014K | async boost/SEPIC | 2.9/–/32 | 460/577/740 | 5.25/6.6/7.75 | 1.204/1.229/1.254 | 77 | extended C43862 | 10/10 | 4 |
 | `TPS560200DBVR` | Texas Instruments | SOT-23-5 | sync buck | 4.5/–/17 | 600 | 0.55/0.65/0.775 | 0.789/0.8/0.811 |  |  | 9/10 | 1 |
 | `TPS560430X3FDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 |  | 60 |  | 8/10 | 5 |
 | `TPS560430XDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 | 0.985/1/1.015 | 60 |  | 10/10 | 5 |
+| `TPS560430XFDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 935/1100/1265 | 0.8/1.1/1.4 | 0.985/1/1.015 | 60 |  | 9/10 | 5 |
+| `TPS560430YDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 1785/2100/2415 | 0.8/1.1/1.4 | 0.985/1/1.015 | 60 |  | 10/10 | 5 |
+| `TPS560430YFDBVR` | Texas Instruments | SOT-23-6 | sync buck | 4/–/36 | 1785/2100/2415 | 0.8/1.1/1.4 | 0.985/1/1.015 | 60 |  | 9/10 | 5 |
+| `TPS561201DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 580 | 1.2/1.6/2 | 0.749/0.768/0.787 |  |  | 9/10 | 1 |
+| `TPS561208DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 580 | 1.2/1.6/2 | 0.749/0.768/0.787 |  |  | 9/10 | 1 |
+| `TPS56121DQPR` | Texas Instruments | LSON-CLIP-22 | sync buck | 4.5/–/14 | 450/500/550 | 27/34/39 | 0.594/0.6/0.606 | ≤100 |  | 10/10 | 0 |
+| `TPS562200DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 650 | 2.5/3.2/4.3 | 0.758/0.765/0.772 |  |  | 8/10 | 1 |
 | `TPS562201DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 580 | 2.4/3.2/4 | 0.749/0.768/0.787 |  | extended C90061 | 9/10 | 1 |
+| `TPS562202DRLR` | Texas Instruments | SOT-563-6 | sync buck | 4.3/–/17 | 580 | 2.24/3.1/4 | 0.788/0.804/0.82 |  |  | 9/10 | 0 |
+| `TPS562209DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 650 | 2.5/3.2/4.3 | 0.758/0.765/0.772 |  |  | 9/10 | 0 |
 | `TPS563200DDCR` | Texas Instruments | DDC0006A | sync buck | 4.5/–/17 | 650 | 3.5/4.2/5.3 | 0.758/0.765/0.772 |  | extended C97253 | 9/10 | 1 |
 | `TPS563201DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 580 | 3.3/4.2/5.1 | 0.749/0.768/0.787 |  |  | 9/10 | 1 |
+| `TPS563202DRLR` | Texas Instruments | SOT-563-6 | sync buck | 4.3/–/17 | 580 | 3.3/4.4/5.6 | 0.79/0.806/0.822 |  |  | 9/10 | 0 |
+| `TPS563208DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 580 | 3.3/4.2/5.1 | 0.749/0.768/0.787 |  |  | 9/10 | 1 |
+| `TPS563209DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 650 | 3.5/4.2/5.3 | 0.758/0.765/0.772 |  |  | 9/10 | 0 |
+| `TPS563231DRLR` | Texas Instruments | SOT-563-6 | sync buck | 4.5/–/17 | 600 | 3/3.9/4.8 | 0.588/0.6/0.612 | 80 |  | 10/10 | 0 |
+| `TPS563240DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 1400 | 5.5/6.3/7.1 | 0.588/0.6/0.612 | 50 |  | 10/10 | 0 |
+| `TPS563252DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/17 | 1200 | 3.1/4.1/5 | 0.591/0.6/0.609 | 60 |  | 10/10 | 0 |
+| `TPS563257DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/17 | 1200 | 3.1/4.1/5 | 0.591/0.6/0.609 | 60 |  | 10/10 | 0 |
+| `TPS563300DRLR` | Texas Instruments | SOT-5X3-8 | sync buck | 3.8/–/28 | 450/500/550 | 4.2/5/5.8 | 0.784/0.8/0.816 | 70 |  | 10/10 | 0 |
 | `TPS56339DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/24 | 420/500/600 | 3.9/4.7/5.4 | 0.782/0.802/0.822 | 55 |  | 10/10 | 1 |
+| `TPS564201DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 560 | 4.2/6/7.7 | 0.745/0.76/0.775 |  |  | 9/10 | 1 |
 | `TPS564242DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/16 | 1200 | 4.5/6/7.5 | 0.591/0.6/0.609 | 50 |  | 10/10 | 1 |
 | `TPS564247DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/16 | 1200 | 4.5/6/7.5 | 0.591/0.6/0.609 | 50 |  | 10/10 | 1 |
+| `TPS564252DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/17 | 600 | 4.1/5.5/6.7 | 0.591/0.6/0.609 | 60 |  | 10/10 | 1 |
+| `TPS564255DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/17 | 600 | 4.1/5.5/6.7 | 0.591/0.6/0.609 | 60 |  | 10/10 | 1 |
+| `TPS564257DRLR` | Texas Instruments | SOT-563-6 | sync buck | 3/–/17 | 600 | 4.1/5.5/6.7 | 0.591/0.6/0.609 | 60 |  | 10/10 | 1 |
+| `TPS565201DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 500 | 5.3/6.7/8 | 0.753/0.76/0.767 |  |  | 9/10 | 1 |
+| `TPS565208DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4.5/–/17 | 500 | 5.3/6.7/8 | 0.753/0.76/0.767 |  |  | 9/10 | 1 |
+| `TPS56528DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/18 | 650 | 5.5/6.2/7.8 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
 | `TPS566231PRQFR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/18 | 600 | 6.1/7.4/8.9 | 0.591/0.6/0.609 | –/50/90 |  | 10/10 | 3 |
 | `TPS566231RQFR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/18 | 600 | 6.1/7.4/8.9 | 0.591/0.6/0.609 | –/50/90 |  | 10/10 | 3 |
 | `TPS566238PRQFR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/18 | 600 | 6.1/7.4/8.9 | 0.591/0.6/0.609 | –/50/90 |  | 10/10 | 3 |
+| `TPS566238RQFR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/18 | 600 | 6.1/7.4/8.9 | 0.591/0.6/0.609 | –/50/90 |  | 10/10 | 3 |
+| `TPS56628DDAR` | Texas Instruments | HSOIC-8 with pad | sync buck | 4.5/–/18 | 650 | 6.6/7.3/8.9 | 0.757/0.765/0.773 |  |  | 8/10 | 0 |
+| `TPS56637RPAR` | Texas Instruments | VQFN-HR-10 | sync buck | 4.5/–/28 | 500 | 6.3/7.5/8.6 | 0.591/0.6/0.609 | 50 |  | 9/10 | 1 |
+| `TPS568215RNNR` | Texas Instruments | VQFN-HR-18 | sync buck | 4.5/–/17 |  | 8/9.4/10.8 | 0.594/0.6/0.606 | 54 |  | 9/10 | 0 |
+| `TPS568230RJER` | Texas Instruments | VQFN-HR-20 | sync buck | 4.5/–/18 | 600 | 8.1/9.8/12 | 0.592/0.6/0.611 | 60 |  | 10/10 | 0 |
+| `TPS56C215RNNR` | Texas Instruments | VQFN-HR-18 | sync buck | 3.8/–/17 |  | 11.73/13.8/15.87 | 0.594/0.6/0.606 | 60 |  | 9/10 | 0 |
+| `TPS56C230RJER` | Texas Instruments | VQFN-20 | sync buck | 4.5/–/18 | 500 | 13/15/17.5 | 0.591/0.6/0.609 | 60 |  | 10/10 | 1 |
+| `TPS60110PWPR` | Texas Instruments | HTSSOP-20 with pad | ? | 2.7/–/5.4 | 200/300/400 |  |  |  |  | 6/10 | 0 |
+| `TPS60150DRVR` | Texas Instruments | WSON-6 | boost | 2.7/–/5.5 | 1500 |  |  |  |  | 7/10 | 0 |
+| `TPS60240DGKR` | Texas Instruments | VSSOP-8 | ? | 1.8/–/5.5 | 100/160/300 |  |  |  |  | 6/10 | 0 |
+| `TPS60241DGKR` | Texas Instruments | VSSOP-8 | ? | 2.7/–/5.5 | 100/160/300 |  |  |  |  | 6/10 | 0 |
+| `TPS60242DGKT` | Texas Instruments | VSSOP-8 | ? | 1.8/–/5.5 | 100/160/300 |  |  |  |  | 6/10 | 0 |
+| `TPS60243DGKR` | Texas Instruments | VSSOP-8 | ? | 1.8/–/5.5 | 100/160/300 |  |  |  |  | 6/10 | 0 |
+| `TPS60400DBVR` | Texas Instruments | SOT-23-5 | ? | 1.8/–/5.25 | 30/–/350 |  |  |  |  | 7/10 | 0 |
+| `TPS60401DBVR` | Texas Instruments | SOT-23-5 | ? | 1.8/–/5.25 | 13/20/28 |  |  |  |  | 7/10 | 0 |
+| `TPS60402DBVR` | Texas Instruments | SOT-23-5 | ? | 1.8/–/5.25 | 30/50/70 |  |  |  |  | 7/10 | 0 |
+| `TPS60403DBVR` | Texas Instruments | SOT-23-5 | ? | 1.8/–/5.25 | 150/250/300 |  |  |  |  | 7/10 | 0 |
+| `TPS61010DGSR` | Texas Instruments | VSSOP-10 | sync boost | 0.8/–/3.3 | 420/500/780 |  | 0.48/0.5/0.52 |  |  | 8/10 | 0 |
+| `TPS61015DGSR` | Texas Instruments | VSSOP-10 | sync boost | 0.8/–/3 | 420/500/780 | 1/1.06/– |  |  |  | 8/10 | 0 |
+| `TPS61016DGSR` | Texas Instruments | VSSOP-10 | sync boost | 0.8/–/3.3 | 420/500/780 | 1.07/1.13/– |  |  |  | 8/10 | 0 |
+| `TPS61020DRCR` | Texas Instruments | VSON-10 | sync boost | 0.9/–/6.5 | 480/600/720 | 1.2/1.5/1.8 | 0.49/0.5/0.51 |  |  | 9/10 | 0 |
 | `TPS61021ADSGR` | Texas Instruments | DSG0008A | sync boost | 0.5/–/4.4 | 2000 | 3/4.3/– | 0.775/0.795/0.815 |  | extended C193037 | 9/10 | 2 |
 | `TPS61022RWUR` | Texas Instruments | RWU0007A | sync boost | 0.5/–/5.5 | 1000 | 6.5/8/10 | 0.585/0.6/0.615 |  | extended C915088 | 9/10 | 1 |
 | `TPS61023DRLR` | Texas Instruments | DRL0006A | sync boost | 0.5/–/5.5 | 1000 | 2.7/3.7/– | 0.58/0.595/0.61 | 40/96/130 | extended C919459 | 10/10 | 1 |
+| `TPS61025DRCR` | Texas Instruments | VSON-10 | sync boost | 0.9/–/6.5 | 480/600/720 | 1.2/1.5/1.8 |  |  |  | 8/10 | 0 |
+| `TPS61026DRCR` | Texas Instruments | VSON-10 | sync boost | 0.9/–/5.5 | 480/600/720 | 1.5/1.8/2.1 |  |  |  | 8/10 | 0 |
+| `TPS61027DRCR` | Texas Instruments | VSON-10 | sync boost | 0.9/–/6.5 | 480/600/720 | 1.2/1.5/1.8 |  |  |  | 8/10 | 0 |
+| `TPS61028DRCR` | Texas Instruments | VSON-10 | sync boost | 0.9/–/6.5 | 480/600/720 | 0.8 | 0.49/0.5/0.51 |  |  | 9/10 | 0 |
+| `TPS61029DRCR` | Texas Instruments | VSON-10 | sync boost | 0.9/–/5.5 | 480/600/720 | 1.5/1.8/2.1 | 0.49/0.5/0.51 |  |  | 9/10 | 0 |
 | `TPS61030PWPR` | Texas Instruments | HTSSOP-16 with pad | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 | 0.49/0.5/0.51 |  |  | 9/10 | 1 |
 | `TPS61030RSAR` | Texas Instruments | VQFN-16 | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 | 0.49/0.5/0.51 |  |  | 9/10 | 1 |
 | `TPS61031PWPR` | Texas Instruments | HTSSOP-16 with pad | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 |  |  |  | 8/10 | 1 |
 | `TPS61031RSAR` | Texas Instruments | VQFN-16 | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 |  |  |  | 8/10 | 1 |
 | `TPS61032PWPR` | Texas Instruments | HTSSOP-16 with pad | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 |  |  |  | 8/10 | 1 |
+| `TPS61032RSAR` | Texas Instruments | VQFN-16 | sync boost | 1.8/–/5.5 | 500/600/700 | 3.6/4/4.5 |  |  |  | 8/10 | 1 |
+| `TPS610333DRLR` | Texas Instruments | SOT-5X3-8 | sync boost | 1.8/–/5.5 | 2000/2400/2800 | 1.55/1.85/2.25 | 0.591/0.6/0.609 | 20/48/65 |  | 10/10 | 0 |
+| `TPS61033DRLR` | Texas Instruments | SOT-5X3-8 | sync boost | 1.8/–/5.5 | 2000/2400/2800 | 4.7/5.5/6.1 | 0.591/0.6/0.609 | 20/48/65 |  | 10/10 | 0 |
 | `TPS61040DBVR` | Texas Instruments | DBV0005A | async boost | 1.8/–/6 | ≤1000 | 0.35/0.4/0.45 | 1.208/1.233/1.258 |  | preferred C7722 | 9/10 | 3 |
+| `TPS61041DBVR` | Texas Instruments | SOT-23-5 | async boost | 1.8/–/6 | ≤1000 | 0.215/0.25/0.285 | 1.208/1.233/1.258 |  |  | 9/10 | 0 |
+| `TPS61045DRBR` | Texas Instruments | VSON-8 | async boost | 1.8/–/6 | ≤1000 | 0.3/0.375/0.45 | 1.208/1.233/1.258 |  |  | 9/10 | 0 |
+| `TPS61070DDCR` | Texas Instruments | SOT-23-THIN-6 | sync boost | 0.9/–/5.5 | 960/1200/1440 | 0.5/0.6/0.7 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS61071DDCR` | Texas Instruments | SOT-23-THIN-6 | sync boost | 0.9/–/5.5 | 960/1200/1440 | 0.5/0.6/0.7 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS61072DDCR` | Texas Instruments | SOT-23-THIN-6 | sync boost | 0.9/–/5.5 | 480/600/720 | 0.5/0.6/0.7 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS61073DDCR` | Texas Instruments | SOT-23-THIN-6 | sync boost | 2.3/–/5.5 | 960/1200/1440 | 0.5/0.6/0.7 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS61085DGKR` | Texas Instruments | DGK0008A | async boost | 2.3/–/6 | 900/1200/1500 | 2/2.6/3.2 | 1.23/1.238/1.246 | 88 | extended C113659 | 10/10 | 2 |
+| `TPS61087DRCR` | Texas Instruments | VSON-10 | async boost | 2.5/–/6 | 900/1200/1500 | 3.2/4/4.8 | 1.23/1.238/1.246 |  |  | 9/10 | 0 |
+| `TPS61087DSCR` | Texas Instruments | WSON-10 | async boost | 2.5/–/6 | 900/1200/1500 | 3.2/4/4.8 | 1.23/1.238/1.246 |  |  | 9/10 | 0 |
 | `TPS61088RHLR` | Texas Instruments | RHL0020A | sync boost | 2.7/–/12 | 500 | 11.9 | 1.204 | –/90/160 | extended C87357 | 10/10 | 1 |
 | `TPS61089RNRR` | Texas Instruments | RNR0011A | sync boost | 2.7/–/12 | 500 | 7.3/8.1/8.9 | 1.188/1.212/1.236 | –/90/180 | extended C165129 | 10/10 | 2 |
+| `TPS61090RSAR` | Texas Instruments | VQFN-16 | sync boost | 1.8/–/5.5 | 500/600/700 | 2/2.2/2.5 | 0.49/0.5/0.51 |  |  | 9/10 | 0 |
+| `TPS61093DSKR` | Texas Instruments | WSON-10 | boost | 1.6/–/6 | 1000/1200/1400 | 0.9/1.1/1.5 | 0.49/0.5/0.51 | 65 |  | 10/10 | 0 |
+| `TPS61096ADSSR` | Texas Instruments | WSON-12 | boost | 1.8/–/5.5 |  | 0.35/0.5/0.6 | 0.98/1/1.02 |  |  | 8/10 | 0 |
+| `TPS61097A-33DBVR` | Texas Instruments | SOT-23-5 | sync boost | 0.9/–/5.5 |  | 0.2/0.4/0.475 |  |  |  | 7/10 | 0 |
+| `TPS610981DSER` | Texas Instruments | WSON-6 | sync boost | 0.7/–/4.5 |  | 0.35/0.5/0.65 |  |  |  | 7/10 | 0 |
+| `TPS610982DSER` | Texas Instruments | WSON-6 | sync boost | 0.7/–/4.5 |  | 0.35/0.5/0.65 |  |  |  | 7/10 | 0 |
+| `TPS610985DSER` | Texas Instruments | WSON-6 | sync boost | 0.7/–/4.5 |  | 0.35/0.5/0.65 |  |  |  | 7/10 | 0 |
+| `TPS610992YFFR` | Texas Instruments | DSBGA-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
+| `TPS610993YFFR` | Texas Instruments | DSBGA-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
+| `TPS610994YFFR` | Texas Instruments | DSBGA-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
 | `TPS610995DRVR` | Texas Instruments | WSON-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
+| `TPS610995YFFR` | Texas Instruments | DSBGA-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
+| `TPS610996YFFR` | Texas Instruments | DSBGA-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
+| `TPS610997YFFR` | Texas Instruments | DSBGA-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 |  |  |  | 7/10 | 1 |
 | `TPS61099DRVR` | Texas Instruments | WSON-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 | 0.98/1/1.02 |  |  | 8/10 | 1 |
+| `TPS61099YFFR` | Texas Instruments | DSBGA-6 | sync boost | 0.7/–/5.5 |  | 0.8/1/1.25 | 0.98/1/1.02 |  |  | 8/10 | 1 |
+| `TPS61130PWR` | Texas Instruments | TSSOP-16 | sync SEPIC | 1.8/–/6.5 | 400/500/600 | 1.1/1.3/1.6 | 0.485/0.5/0.515 |  |  | 9/10 | 0 |
+| `TPS61130RSAR` | Texas Instruments | VQFN-16 | sync SEPIC | 1.8/–/6.5 | 400/500/600 | 1.1/1.3/1.6 | 0.485/0.5/0.515 |  |  | 9/10 | 0 |
+| `TPS61160DRVR` | Texas Instruments | WSON-6 | async boost | 2.7/–/18 | 500/600/700 | 0.56/0.7/0.84 | 0.196/0.2/0.204 | 40 |  | 10/10 | 0 |
+| `TPS61161DRVR` | Texas Instruments | WSON-6 | async boost | 2.7/–/18 | 500/600/700 | 0.56/0.7/0.84 | 0.196/0.2/0.204 | 40 |  | 10/10 | 0 |
+| `TPS61165DBVR` | Texas Instruments | SOT-23-6 | async boost | 3/–/18 | 1000/1200/1500 | 0.96/1.2/1.44 | 0.196/0.2/0.204 | 40 |  | 10/10 | 0 |
+| `TPS61165DRVR` | Texas Instruments | WSON-6 | async boost | 3/–/18 | 1000/1200/1500 | 0.96/1.2/1.44 | 0.196/0.2/0.204 | 40 |  | 10/10 | 0 |
 | `TPS61169DCKR` | Texas Instruments | SC70-5 | async boost | 2.7/–/5.5 | 750/1200/1500 | 1.2/1.8/2.4 | 0.188/0.204/0.22 |  |  | 9/10 | 1 |
 | `TPS61170DRVR` | Texas Instruments | DRV0006A | async boost/SEPIC | 3/–/18 | 1000/1200/1500 | 0.96/1.2/1.44 | 1.204/1.229/1.254 | 40 | extended C15163 | 10/10 | 2 |
+| `TPS61175PWPR` | Texas Instruments | HTSSOP-14 with pad | async boost | 2.9/–/18 | 1000/1200/1400 | 3/3.8/5 | 1.204/1.229/1.254 | 60 |  | 10/10 | 0 |
 | `TPS61178RNWR` | Texas Instruments | RNW0013A | sync boost | 2.7/–/20 | 400/500/600 | 6.4/8/9.4 | 1.18/1.198/1.21 | –/105/135 | extended C127918 | 10/10 | 2 |
 | `TPS61200DRCR` | Texas Instruments | VSON-10 | sync boost | 0.3/–/5.5 | 1250/–/1650 | 1.2/1.35/1.5 | 0.495/0.5/0.505 |  |  | 9/10 | 0 |
+| `TPS61201DRCR` | Texas Instruments | VSON-10 | sync boost | 0.3/–/5.5 | 1250/–/1650 | 1.2/1.35/1.5 |  |  |  | 8/10 | 0 |
+| `TPS61202DRCR` | Texas Instruments | VSON-10 | sync boost | 0.3/–/5.5 | 1250/–/1650 | 1.2/1.35/1.5 |  |  |  | 8/10 | 0 |
+| `TPS61202DSCR` | Texas Instruments | WSON-10 | sync boost | 0.3/–/5.5 | 1250/–/1650 | 1.2/1.35/1.5 |  |  |  | 8/10 | 0 |
 | `TPS61220DCKR` | Texas Instruments | SC70-6 | sync boost | 0.7/–/5.5 |  | 0.2/0.4/– | 0.483/0.5/0.513 |  |  | 8/10 | 1 |
 | `TPS61221DCKR` | Texas Instruments | SC70-6 | sync boost | 0.7/–/5.5 |  | 0.2/0.4/– |  |  |  | 7/10 | 1 |
 | `TPS61222DCKR` | Texas Instruments | SC70-6 | sync boost | 0.7/–/5.5 |  | 0.2/0.4/– |  |  |  | 7/10 | 1 |
 | `TPS61230ARNSR` | Texas Instruments | RNS0007A | sync boost | 2.5/–/4.5 | 805/1150/1495 | 4.8/6.3/7.8 | 1.171/1.195/1.219 | ≤180 | extended C376005 | 10/10 | 1 |
+| `TPS61230DRCR` | Texas Instruments | VSON-10 with pad | sync boost | 2.3/–/5.5 | 2000 | 4/5/6 | 0.985/1/1.015 |  |  | 9/10 | 0 |
+| `TPS61232DRCR` | Texas Instruments | VSON-10 with pad | sync boost | 2.3/–/5.5 | 2000 | 4/5/6 |  |  |  | 8/10 | 0 |
+| `TPS61235PRWLR` | Texas Instruments | VQFN-9 | sync boost | ≥2.3 | 750/1000/1250 | 6.5/8/9.5 |  |  |  | 8/10 | 0 |
+| `TPS61236PRWLR` | Texas Instruments | VQFN-9 | sync boost | ≥2.3 | 750/1000/1250 | 6.5/8/9.5 | 1.219/1.244/1.269 |  |  | 9/10 | 0 |
+| `TPS61240DRVR` | Texas Instruments | WSON-6 | sync boost | 2.3/–/5.5 | 3500 | 0.5/0.6/– |  |  |  | 8/10 | 0 |
+| `TPS61241YFFR` | Texas Instruments | DSBGA-6 | sync boost | 2.3/–/5.5 | 3500 | 0.6/0.7/– |  |  |  | 8/10 | 0 |
+| `TPS61253AYFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.3/–/5.5 | 3800 | 3.4/4/4.6 |  |  |  | 8/10 | 0 |
+| `TPS61253EYFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.5/–/5.5 | 3800 | 3.9/4.5/5.1 |  |  |  | 8/10 | 0 |
+| `TPS61253FYFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.3/–/5.5 | 3800 | 3.9/4.5/5.1 |  |  |  | 8/10 | 0 |
+| `TPS61253YFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.65/–/4.85 | 3500 | 3.3/3.62/3.9 |  |  |  | 8/10 | 0 |
+| `TPS61254YFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.5/–/4.35 | 3500 | 1.9/2.15/2.4 |  |  |  | 8/10 | 0 |
+| `TPS61256YFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.5/–/4.85 | 3500 | 1.9/2.15/2.4 |  |  |  | 8/10 | 0 |
+| `TPS61258YFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.65/–/4.35 | 3500 | 3.3/3.62/3.9 |  |  |  | 8/10 | 0 |
+| `TPS61259YFFR` | Texas Instruments | DSBGA-9 | sync boost | 2.65/–/4.85 | 3500 | 3.3/3.62/3.9 |  |  |  | 8/10 | 0 |
+| `TPS61288RQQR` | Texas Instruments | VQFN-HR-11 | sync boost | 2/–/18 | 440/500/600 | 12/15/17.1 | 0.588/0.6/0.612 | –/60/110 |  | 10/10 | 0 |
+| `TPS61291DRVR` | Texas Instruments | WSON-6 | sync boost | 0.9/–/5 |  | 0.7/1/1.3 |  |  |  | 7/10 | 0 |
+| `TPS612993YBHR` | Texas Instruments | DSBGA-6 | sync boost | 0.5/–/5.5 | 3000 | 0.038/0.05/0.062 |  |  |  | 8/10 | 0 |
+| `TPS612994YBHR` | Texas Instruments | DSBGA-6 | sync boost | 0.5/–/5.5 | 3000 | 0.08/0.1/0.12 |  |  |  | 8/10 | 0 |
+| `TPS612996YBHR` | Texas Instruments | DSBGA-6 | sync boost | 0.5/–/5.5 | 3000 | 0.4/0.5/0.6 |  |  |  | 8/10 | 0 |
+| `TPS612997YBHR` | Texas Instruments | DSBGA-6 | sync boost | 0.5/–/5.5 | 3000 | 1.5/1.9/2.3 |  |  |  | 8/10 | 0 |
+| `TPS61299ADRLR` | Texas Instruments | SOT-563-6 | sync boost | 0.5/–/5.5 | 3000 | 0.96/1.2/1.44 |  |  |  | 8/10 | 0 |
+| `TPS61299DRLR` | Texas Instruments | SOT-563-6 | sync boost | 0.5/–/5.5 | 3000 | 0.96/1.2/1.44 |  |  |  | 8/10 | 0 |
+| `TPS61299YBHR` | Texas Instruments | DSBGA-6 | sync boost | 0.5/–/5.5 | 3000 | 0.96/1.2/1.44 |  |  |  | 8/10 | 0 |
 | `TPS613221ADBVR` | Texas Instruments | SOT-23-5 | sync boost | 0.9/–/5.5 |  | 0.75/1.2/1.6 |  |  |  | 7/10 | 1 |
 | `TPS613222ADBVR` | Texas Instruments | SOT-23-5 | sync boost | 0.9/–/5.5 |  | 1.1/1.8/2.5 |  |  |  | 7/10 | 1 |
+| `TPS613223ADBVR` | Texas Instruments | SOT-23-5 | sync boost | 0.9/–/5.5 |  | 0.42/0.75/1.2 |  |  |  | 7/10 | 1 |
+| `TPS613226ADBVR` | Texas Instruments | SOT-23-5 | sync boost | 0.9/–/5.5 |  | 0.75/1.2/1.6 |  |  |  | 7/10 | 1 |
+| `TPS61322DBZR` | Texas Instruments | SOT-23-3 | sync boost | 0.9/–/5.5 |  | 0.5/0.75/1.2 |  |  |  | 7/10 | 1 |
+| `TPS61372YKBR` | Texas Instruments | DSBGA-16 | sync boost | 2.5/–/5.5 | 1500 | 3.4/3.8/4.3 | 0.585/0.594/0.603 | –/75/95 |  | 10/10 | 0 |
+| `TPS61378QWRTERQ1` | Texas Instruments | WQFN-16 | sync boost | 2.3/–/14 | 2050/2200/2400 | 4/4.8/5.55 | 0.788/0.8/0.812 | 70 |  | 10/10 | 0 |
+| `TPS61391RTER` | Texas Instruments | WQFN-16 | boost | 2.5/–/5.5 | 600/700/800 | 0.8/1/1.2 | 1.182/1.2/1.218 |  |  | 9/10 | 0 |
+| `TPS62050DGSR` | Texas Instruments | VSSOP-10 | sync buck | 2.7/–/10 | 600/850/1000 | 1/1.2/1.4 | 0.5 | 100 |  | 10/10 | 0 |
+| `TPS62051DGSR` | Texas Instruments | VSSOP-10 | sync buck | 2.7/–/10 | 600/850/1000 | 1/1.2/1.4 | 0.5 | 100 |  | 10/10 | 0 |
+| `TPS62052DGSR` | Texas Instruments | VSSOP-10 | sync buck | 2.7/–/10 | 600/850/1000 | 1/1.2/1.4 |  | 100 |  | 9/10 | 0 |
+| `TPS62054DGSR` | Texas Instruments | VSSOP-10 | sync buck | 2.7/–/10 | 600/850/1000 | 1/1.2/1.4 |  | 100 |  | 9/10 | 0 |
+| `TPS62056DGSR` | Texas Instruments | VSSOP-10 | sync buck | 2.7/–/10 | 600/850/1000 | 1/1.2/1.4 |  | 100 |  | 9/10 | 0 |
+| `TPS62065DSGR` | Texas Instruments | WSON-8 | sync buck | 2.9/–/6 | 2600/3000/3400 | 2.3/2.75/3.3 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62067DSGR` | Texas Instruments | WSON-8 | sync buck | 2.9/–/6 | 2600/3000/3400 | 2.3/2.75/3.3 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62080ADSGR` | Texas Instruments | WSON-8 | sync buck | 2.3/–/6 | 2000 | 1.6/2.8/4 | 0.438/0.45/0.462 |  |  | 9/10 | 1 |
+| `TPS62080DSGR` | Texas Instruments | WSON-8 | sync buck | 2.3/–/6 | 2000 | 1.6/2.8/4 | 0.438/0.45/0.462 |  |  | 9/10 | 1 |
+| `TPS62081DSGR` | Texas Instruments | WSON-8 | sync buck | 2.3/–/6 | 2000 | 1.6/2.8/4 |  |  |  | 8/10 | 1 |
+| `TPS62082DSGR` | Texas Instruments | WSON-8 | sync buck | 2.3/–/6 | 2000 | 1.6/2.8/4 |  |  |  | 8/10 | 1 |
+| `TPS62085RLTR` | Texas Instruments | VSON-7 | sync buck | 2.5/–/6 | 2400 | 3.7/4.6/5.5 | 0.792/0.8/0.808 |  |  | 9/10 | 1 |
+| `TPS62086RLTR` | Texas Instruments | VSON-7 | sync buck | 2.5/–/6 | 2400 | 3.7/4.6/5.5 |  |  |  | 8/10 | 1 |
+| `TPS62087RLTR` | Texas Instruments | VSON-7 | sync buck | 2.5/–/6 | 2400 | 3.7/4.6/5.5 |  |  |  | 8/10 | 1 |
+| `TPS6208812YFPR` | Texas Instruments | DSBGA-6 | sync buck | 2.4/–/5.5 | 4000 | 3.6/4.3/5 |  |  |  | 8/10 | 0 |
+| `TPS6208818YFPR` | Texas Instruments | DSBGA-6 | sync buck | 2.4/–/5.5 | 4000 | 3.6/4.3/5 |  |  |  | 8/10 | 0 |
+| `TPS6208833YFPR` | Texas Instruments | DSBGA-6 | sync buck | 2.4/–/5.5 | 4000 | 3.6/4.3/5 |  |  |  | 8/10 | 0 |
+| `TPS62088AYFPR` | Texas Instruments | DSBGA-6 | sync buck | 2.4/–/5.5 | 4000 | 3.6/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62088YFPR` | Texas Instruments | DSBGA-6 | sync buck | 2.4/–/5.5 | 4000 | 3.6/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62088YWCR` | Texas Instruments | PowerWCSP-6 | sync buck | 2.4/–/5.5 | 4000 | 3.6/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62089AYFPR` | Texas Instruments | DSBGA-6 | sync buck | 2.4/–/5.5 | 4000 | 2.7/3.3/3.9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62095RGTR` | Texas Instruments | VQFN-16 | sync buck | 2.5/–/5.5 | 1400 | 4.7/5.5/6.7 | 0.8 |  |  | 9/10 | 0 |
+| `TPS6209718RWKR` | Texas Instruments | VQFN-11 | sync buck | 2.5/–/6 | 2000 | 3.1/3.6/4.2 |  |  |  | 8/10 | 0 |
+| `TPS6209733RWKR` | Texas Instruments | VQFN-11 | sync buck | 2.5/–/6 | 2000 | 3.1/3.6/4.2 |  |  |  | 8/10 | 0 |
+| `TPS62097RWKR` | Texas Instruments | VQFN-11 | sync buck | 2.5/–/6 | 2000 | 3.1/3.6/4.2 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `TPS62110RSAR` | Texas Instruments | VQFN-16 | sync buck | 3.1/–/17 | 900/1000/1100 | 2.1/2.4/2.6 | 1.153 | ≥100 |  | 10/10 | 0 |
+| `TPS62111RSAR` | Texas Instruments | VQFN-16 | sync buck | 3.1/–/17 | 900/1000/1100 | 2.1/2.4/2.6 |  | ≥100 |  | 9/10 | 0 |
+| `TPS62112RSAR` | Texas Instruments | VQFN-16 | sync buck | 3.1/–/17 | 900/1000/1100 | 2.1/2.4/2.6 |  | ≥100 |  | 9/10 | 0 |
+| `TPS62125DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 1000 | 0.6/0.75/0.9 | 0.808 | 500 |  | 10/10 | 0 |
 | `TPS62130RGTR` | Texas Instruments | RGT0016C | sync buck | 3/–/17 | 2500 | 3.6/4.2/4.9 | 0.7856/0.8/0.8144 | 80 | extended C43590 | 10/10 | 1 |
+| `TPS62135RGXR` | Texas Instruments | VQFN-11 | sync buck | 3/–/17 | 2500 | 4.8/5.6/6.5 | 0.7 |  |  | 9/10 | 0 |
+| `TPS62136RGXR` | Texas Instruments | VQFN-11 | sync buck | 3/–/17 | 1000 | 4.8/5.6/6.5 | 0.7 |  |  | 9/10 | 0 |
+| `TPS62147RGXR` | Texas Instruments | VQFN-11 | sync buck | 3/–/17 | 2500 | 2.8/3.5/4.2 | 0.7 | 50 |  | 10/10 | 1 |
 | `TPS62148RGXR` | Texas Instruments | VQFN-11 | sync buck | 3/–/17 | 2500 | 2.8/3.5/4.2 | 0.7 | 50 |  | 10/10 | 1 |
+| `TPS62150ARGTR` | Texas Instruments | VQFN-16 | sync buck | 3/–/17 | 2500 | 1.4/1.7/2.2 | 0.7856/0.8/0.8144 | 80 |  | 10/10 | 1 |
+| `TPS62150RGTR` | Texas Instruments | VQFN-16 | sync buck | 3/–/17 | 2500 | 1.4/1.7/2.2 | 0.7856/0.8/0.8144 | 80 |  | 10/10 | 1 |
+| `TPS62151RGTR` | Texas Instruments | VQFN-16 | sync buck | 3/–/17 | 2500 | 1.4/1.7/2.2 |  | 80 |  | 9/10 | 1 |
+| `TPS62152RGTR` | Texas Instruments | VQFN-16 | sync buck | 3/–/17 | 2500 | 1.4/1.7/2.2 |  | 80 |  | 9/10 | 1 |
+| `TPS62153RGTR` | Texas Instruments | VQFN-16 | sync buck | 3/–/17 | 2500 | 1.4/1.7/2.2 |  | 80 |  | 9/10 | 1 |
 | `TPS62160DGKR` | Texas Instruments | DGK0008A | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 | 0.776/0.8/0.824 | 80 | extended C60726 | 10/10 | 1 |
+| `TPS62160DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 | 0.8 | 80 |  | 10/10 | 1 |
+| `TPS62161DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 |  | 80 |  | 9/10 | 1 |
+| `TPS62162DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 |  | 80 |  | 9/10 | 1 |
+| `TPS62163DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 |  | 80 |  | 9/10 | 1 |
+| `TPS62170DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 0.85/1.05/1.35 | 0.8 | 80 |  | 10/10 | 1 |
+| `TPS62171DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 0.85/1.05/1.35 |  | 80 |  | 9/10 | 1 |
+| `TPS62172DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 0.85/1.05/1.35 |  | 80 |  | 9/10 | 1 |
+| `TPS62173DSGR` | Texas Instruments | WSON-8 | sync buck | 3/–/17 | 2250 | 0.85/1.05/1.35 |  | 80 |  | 9/10 | 1 |
 | `TPS62175DQCR` | Texas Instruments | WSON-10 | sync buck | 4.75/–/28 | 1000 | 0.8/1/1.2 | 0.8 |  |  | 9/10 | 1 |
+| `TPS62177DQCR` | Texas Instruments | WSON-10 | sync buck | 4.75/–/28 | 1000 | 0.8/1/1.2 |  |  |  | 8/10 | 1 |
+| `TPS62180YZFR` | Texas Instruments | DSBGA-24 | sync buck | 4/–/15 |  | 4/4.7/5.5 | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
+| `TPS62182YZFR` | Texas Instruments | DSBGA-24 | sync buck | 4/–/15 |  | 4/4.7/5.5 |  |  |  | 7/10 | 0 |
+| `TPS62184YZFR` | Texas Instruments | DSBGA-24 | sync buck | 4/–/17 |  | 3.5/4.2/5 | 0.792/0.8/0.808 |  |  | 8/10 | 0 |
 | `TPS62200DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
 | `TPS62201DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
 | `TPS62202DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
@@ -209,33 +1967,506 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS62205DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
 | `TPS62207DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
 | `TPS62208DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
+| `TPS62230DRYR` | Texas Instruments | USON-6 | sync buck | 2.05/–/6 | 3000 | 0.69/0.85/1.05 |  | 135 |  | 9/10 | 0 |
+| `TPS62231DRYR` | Texas Instruments | USON-6 | sync buck | 2.05/–/6 | 3000 | 0.69/0.85/1.05 |  | 135 |  | 9/10 | 0 |
+| `TPS62232DRYR` | Texas Instruments | USON-6 | sync buck | 2.05/–/6 | 3000 | 0.69/0.85/1.05 |  | 135 |  | 9/10 | 0 |
+| `TPS62233DRYR` | Texas Instruments | USON-6 | sync buck | 2.05/–/6 | 3000 | 0.69/0.85/1.05 |  | 135 |  | 9/10 | 0 |
+| `TPS62237DRYR` | Texas Instruments | USON-6 | sync buck | 2.05/–/6 | 2000 | 0.69/0.85/1.05 |  | 135 |  | 9/10 | 0 |
+| `TPS62239DRYR` | Texas Instruments | USON-6 | sync buck | 2.05/–/6 | 3000 | 0.69/0.85/1.05 |  | 135 |  | 9/10 | 0 |
+| `TPS62240DDCR` | Texas Instruments | SOT-23-5 thin | sync buck | 2/–/6 | 2000/2250/2500 | 0.56/0.7/0.84 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62240DRVR` | Texas Instruments | WSON-6 | sync buck | 2/–/6 | 2000/2250/2500 | 0.56/0.7/0.84 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62242DRVR` | Texas Instruments | WSON-6 | sync buck | 2/–/6 | 2000/2250/2500 | 0.56/0.7/0.84 |  |  |  | 8/10 | 0 |
+| `TPS62243DRVR` | Texas Instruments | WSON-6 | sync buck | 2/–/6 | 2000/2250/2500 | 0.56/0.7/0.84 |  |  |  | 8/10 | 0 |
+| `TPS62260DRVR` | Texas Instruments | WSON-6 | sync buck | 2/–/6 | 2000/2250/2500 | 0.8/1/1.2 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62261DRVR` | Texas Instruments | WSON-6 | sync buck | 2/–/6 | 2000/2250/2500 | 0.8/1/1.2 |  |  |  | 8/10 | 0 |
+| `TPS62262DDCR` | Texas Instruments | SOT-23-5 thin | sync buck | 2/–/6 | 2000/2250/2500 | 0.8/1/1.2 |  |  |  | 8/10 | 0 |
+| `TPS62262DRVR` | Texas Instruments | WSON-6 | sync buck | 2/–/6 | 2000/2250/2500 | 0.8/1/1.2 |  |  |  | 8/10 | 0 |
+| `TPS62263DRVR` | Texas Instruments | WSON-6 | sync buck | 2/–/6 | 2000/2250/2500 | 0.8/1/1.2 |  |  |  | 8/10 | 0 |
+| `TPS62290DRVR` | Texas Instruments | WSON-6 | sync buck | 2.3/–/6 | 2000/2250/2500 | 1.19/1.4/1.68 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62291DRVR` | Texas Instruments | WSON-6 | sync buck | 2.3/–/6 | 2000/2250/2500 | 1.19/1.4/1.68 |  |  |  | 8/10 | 0 |
+| `TPS62293DRVR` | Texas Instruments | WSON-6 | sync buck | 2.3/–/6 | 2000/2250/2500 | 1.19/1.4/1.68 |  |  |  | 8/10 | 0 |
+| `TPS62400DRCR` | Texas Instruments | VSON-10 | sync buck | 2.5/–/6 | 2000/2250/2500 | 0.85/1/1.15 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62401DRCR` | Texas Instruments | VSON-10 | sync buck | 2.5/–/6 | 2000/2250/2500 | 0.85/1/1.15 |  |  |  | 8/10 | 0 |
+| `TPS62402DRCR` | Texas Instruments | VSON-10 | sync buck | 2.5/–/6 | 2000/2250/2500 | 0.85/1/1.15 |  |  |  | 8/10 | 0 |
+| `TPS62403DRCR` | Texas Instruments | VSON-10 | sync buck | 2.5/–/6 | 2000/2250/2500 | 0.85/1/1.15 |  |  |  | 8/10 | 0 |
+| `TPS62404DRCR` | Texas Instruments | VSON-10 | sync buck | 2.5/–/6 | 2000/2250/2500 | 0.85/1/1.15 |  |  |  | 8/10 | 0 |
+| `TPS62410DRCR` | Texas Instruments | VSON-10 | sync buck | 2.5/–/6 | 2000/2250/2500 | 1/1.2/1.38 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62420DRCR` | Texas Instruments | VSON-10 | sync buck | 2.5/–/6 | 2000/2250/2500 | 1.19/1.4/1.61 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62510DRCR` | Texas Instruments | VSON-10 | sync buck | 1.8/–/3.8 | 1300/1500/1700 | 1.75/2/2.25 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62560DRVR` | Texas Instruments | WSON-6 | sync buck | 2.5/–/5.5 | 2250 | 0.8/1/1.2 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62561DDCR` | Texas Instruments | SOT-23-5 thin | sync buck | 2.5/–/5.5 | 2250 | 0.8/1/1.2 | 0.6 |  |  | 9/10 | 0 |
+| `TPS62562DRVR` | Texas Instruments | WSON-6 | sync buck | 2.5/–/5.5 | 2250 | 0.8/1/1.2 |  |  |  | 8/10 | 0 |
+| `TPS62740DSSR` | Texas Instruments | WSON-12 | sync buck | 2.2/–/5.5 |  | 0.48/0.6/0.72 |  | 225 |  | 8/10 | 0 |
+| `TPS62742DSSR` | Texas Instruments | WSON-12 | sync buck | 2.2/–/5.5 |  | 0.59/0.65/0.74 |  | 225 |  | 8/10 | 0 |
+| `TPS627431YFPR` | Texas Instruments | DSBGA-8 | sync buck | 2.15/–/5.5 | 1200 | 0.59/0.65/0.8 |  | 225 |  | 9/10 | 1 |
+| `TPS62743YFPR` | Texas Instruments | DSBGA-8 | sync buck | 2.15/–/5.5 | 1200 | 0.48/0.6/0.72 |  | 225 |  | 9/10 | 1 |
+| `TPS62810RWYR` | Texas Instruments | VQFN-HR-9 | sync buck | 2.75/–/6 | 2025/2250/2475 | 4.8/5.6/6.55 | 0.6 | –/50/75 |  | 10/10 | 0 |
+| `TPS62811RWYR` | Texas Instruments | VQFN-HR-9 | sync buck | 2.75/–/6 | 2025/2250/2475 | 2/2.6/3.25 | 0.6 | –/50/75 |  | 10/10 | 0 |
+| `TPS62812RWYR` | Texas Instruments | VQFN-HR-9 | sync buck | 2.75/–/6 | 2025/2250/2475 | 2.8/3.4/4.2 | 0.6 | –/50/75 |  | 10/10 | 0 |
+| `TPS62813RWYR` | Texas Instruments | VQFN-HR-9 | sync buck | 2.75/–/6 | 2025/2250/2475 | 3.9/4.5/5.25 | 0.6 | –/50/75 |  | 10/10 | 0 |
 | `TPS62821DLCR` | Texas Instruments | VQFN-8 | sync buck | 2.4/–/5.5 | 2200 | 1.7/2.1/2.4 | 0.594/0.6/0.606 |  |  | 9/10 | 1 |
+| `TPS62822DLCR` | Texas Instruments | VQFN-8 | sync buck | 2.4/–/5.5 | 2200 | 2.7/3.3/3.7 | 0.594/0.6/0.606 |  |  | 9/10 | 1 |
 | `TPS62823DLCR` | Texas Instruments | VQFN-8 | sync buck | 2.4/–/5.5 | 2200 | 3.7/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 1 |
+| `TPS62824ADMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.4/–/5.5 | 2200 | 1.7/2.1/2.4 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS6282518DMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.4/–/5.5 | 2200 | 2.74/3.3/3.9 |  |  |  | 8/10 | 0 |
+| `TPS6282533DMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.4/–/5.5 | 2200 | 2.74/3.3/3.9 |  |  |  | 8/10 | 0 |
+| `TPS62825ADMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.4/–/5.5 | 2200 | 2.74/3.3/3.9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62825DMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.4/–/5.5 | 2200 | 2.74/3.3/3.9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62826ADMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.4/–/5.5 | 2200 | 3.7/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62826DMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.4/–/5.5 | 2200 | 3.7/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62827ADMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.5/–/5.5 | 2200 | 4.8/5.6/6.4 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPS62827DMQR` | Texas Instruments | VSON-HR-6 | sync buck | 2.5/–/5.5 | 2200 | 4.8/5.6/6.4 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
 | `TPS62840DLCR` | Texas Instruments | VQFN-8 | sync buck | 1.8/–/6.5 | 1800 | 1/1.2/1.4 |  |  |  | 8/10 | 1 |
+| `TPS62840YBGR` | Texas Instruments | DSBGA-6 | sync buck | 1.8/–/6.5 | 1800 | 1/1.2/1.4 |  |  |  | 8/10 | 1 |
+| `TPS62841DGRR` | Texas Instruments | HVSSOP-8 with pad | sync buck | 1.8/–/6.5 | 1800 | 1/1.2/1.4 |  |  |  | 8/10 | 1 |
+| `TPS62841DLCR` | Texas Instruments | VQFN-8 | sync buck | 1.8/–/6.5 | 1800 | 1/1.2/1.4 |  |  |  | 8/10 | 1 |
+| `TPS62841YBGR` | Texas Instruments | DSBGA-6 | sync buck | 1.8/–/6.5 | 1800 | 1/1.2/1.4 |  |  |  | 8/10 | 1 |
+| `TPS62842DGRR` | Texas Instruments | HVSSOP-8 with pad | sync buck | 1.8/–/6.5 | 1800 | 1/1.2/1.4 |  |  |  | 8/10 | 1 |
+| `TPS62849DLCR` | Texas Instruments | VQFN-8 | sync buck | 1.8/–/6.5 | 1800 | 1/1.2/1.4 |  |  |  | 8/10 | 1 |
+| `TPS628640AYCGR` | Texas Instruments | DSBGA-15 | sync buck | 2.4/–/5.5 | 2400 | 5/5.5/6 |  |  |  | 8/10 | 0 |
+| `TPS628640BYCGR` | Texas Instruments | DSBGA-15 | sync buck | 2.4/–/5.5 | 2400 | 5/5.5/6 |  |  |  | 8/10 | 0 |
+| `TPS628660AYCGR` | Texas Instruments | DSBGA-15 | sync buck | 2.4/–/5.5 | 2400 | 7/7.7/8.5 |  |  |  | 8/10 | 0 |
+| `TPS628660BYCGR` | Texas Instruments | DSBGA-15 | sync buck | 2.4/–/5.5 | 2400 | 7/7.7/8.5 |  |  |  | 8/10 | 0 |
+| `TPS62870Z0WRXSR` | Texas Instruments | VQFN-FCRLF-16 | sync buck | 2.7/–/6 | 2025/2250/2475 | 9/12/14 |  |  |  | 8/10 | 0 |
+| `TPS62871Z0WRXSR` | Texas Instruments | VQFN-FCRLF-16 | sync buck | 2.7/–/6 | 2025/2250/2475 | 12/16/18 |  |  |  | 8/10 | 0 |
+| `TPS62872Z0WRXSR` | Texas Instruments | VQFN-FCRLF-16 | sync buck | 2.7/–/6 | 2025/2250/2475 | 15/20/22 |  |  |  | 8/10 | 0 |
+| `TPS62873Z0WRXSR` | Texas Instruments | VQFN-FCRLF-16 | sync buck | 2.7/–/6 | 2025/2250/2475 | 18/24/26 |  |  |  | 8/10 | 0 |
+| `TPS62901RPJR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/17 | 2500 | 1.5/1.8/2.3 | 0.6 | 50 |  | 10/10 | 0 |
+| `TPS62903RPJR` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/17 | 2500 | 4/4.6/5.5 | 0.6 | 50 |  | 10/10 | 0 |
+| `TPS62912RPUR` | Texas Instruments | VQFN-HR-10 | sync buck | 3/–/17 | 1980/2200/2420 | 2.9/3.5/4 | 0.792/0.8/0.812 | –/35/70 |  | 10/10 | 2 |
+| `TPS62913RPUR` | Texas Instruments | VQFN-HR-10 | sync buck | 3/–/17 | 1980/2200/2420 | 3.7/4.3/5.1 | 0.792/0.8/0.812 | –/35/70 |  | 10/10 | 2 |
+| `TPS629203DRLR` | Texas Instruments | SOT-5X3-8 | sync buck | 3/–/17 | 2500 | 0.8/1.1/1.4 | 0.6 | 40 |  | 10/10 | 0 |
+| `TPS629210DRLR` | Texas Instruments | SOT-5X3-8 | sync buck | 3/–/17 | 2500 | 1.5/1.8/2.1 | 0.6 | 40 |  | 10/10 | 0 |
 | `TPS62932DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 2.8/3.4/4 | 0.784/0.8/0.816 | 70 | extended C3032935 | 10/10 | 1 |
 | `TPS62933DRLR` | Texas Instruments | DRL0008A | sync buck | 3.8/–/30 | 450/500/550 | 4.2/5/5.8 | 0.784/0.8/0.816 | 70 | extended C3200405 | 10/10 | 2 |
+| `TPS62993QRYTRQ1` | Texas Instruments | VQFN-HR-9 | sync buck | 3/–/10 | 2500 | 4/4.4/5 | 0.6 | 30 |  | 10/10 | 0 |
+| `TPS62A01ADRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 1.3/1.8/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A01APDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 2.5/–/5.5 | 2400 | 1.3/1.8/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A01DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 1.3/1.8/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A01PDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 2.5/–/5.5 | 2400 | 1.3/1.8/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
 | `TPS62A02ADRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A02APDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
 | `TPS62A02DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A02NADRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A02NDRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A02PDDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
+| `TPS62A06ADRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2200 | 8.2/10/– | 0.591/0.6/0.609 |  |  | 9/10 | 0 |
+| `TPS62A06DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2200 | 8.2/10/– | 0.591/0.6/0.609 |  |  | 9/10 | 0 |
 | `TPS63000DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63001DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 |  |  |  | 8/10 | 1 |
+| `TPS63002DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 |  |  |  | 8/10 | 1 |
+| `TPS63010YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2/–/5.5 | 2200/2400/2600 | 2/2.2/2.4 | 0.489/0.5/0.507 |  |  | 9/10 | 0 |
+| `TPS63011YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2/–/5.5 | 2200/2400/2600 | 2/2.2/2.4 |  |  |  | 8/10 | 0 |
+| `TPS63012YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2/–/5.5 | 2200/2400/2600 | 2/2.2/2.4 |  |  |  | 8/10 | 0 |
 | `TPS63020DSJR` | Texas Instruments | DSJ | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 3.5/4/4.5 | 0.495/0.5/0.505 | 83 | extended C15483 | 10/10 | 2 |
+| `TPS630241YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2.3/–/5.5 | 2500 | 2.12/3/3.54 |  |  |  | 8/10 | 0 |
+| `TPS630242YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2.3/–/5.5 | 2500 | 2.12/3/3.54 |  |  |  | 8/10 | 0 |
+| `TPS63024YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2.3/–/5.5 | 2500 | 2.12/3/3.54 | 0.8 |  |  | 9/10 | 0 |
+| `TPS630250RNCR` | Texas Instruments | VQFN-HR-14 | sync buck-boost | 2.3/–/5.5 | 2500 | 3.5/4.5/5 | 0.8 |  |  | 9/10 | 0 |
+| `TPS630250YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2.3/–/5.5 | 2500 | 3.5/4.5/5 | 0.8 |  |  | 9/10 | 0 |
+| `TPS630251YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2.3/–/5.5 | 2500 | 3.5/4.5/5 |  |  |  | 8/10 | 0 |
+| `TPS630252YFFR` | Texas Instruments | DSBGA-20 | sync buck-boost | 2.3/–/5.5 | 2500 | 3.5/4.5/5 |  |  |  | 8/10 | 0 |
 | `TPS63030DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63031DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 |  |  |  | 8/10 | 1 |
+| `TPS63036YFGR` | Texas Instruments | DSBGA-8 | sync buck-boost | 1.8/–/5.5 | 1800/2000/2200 | 1 | 0.495/0.5/0.505 |  |  | 9/10 | 0 |
+| `TPS63050RMWR` | Texas Instruments | VQFN-HR-12 | sync buck-boost | 2.5/–/5.5 | 2500 | 0.55/–/1.4 | 0.8 |  |  | 9/10 | 0 |
+| `TPS63050YFFR` | Texas Instruments | DSBGA-12 | sync buck-boost | 2.5/–/5.5 | 2500 | 0.55/–/1.4 | 0.8 |  |  | 9/10 | 0 |
+| `TPS63051RMWR` | Texas Instruments | VQFN-HR-12 | sync buck-boost | 2.5/–/5.5 | 2500 | 0.55/–/1.4 |  |  |  | 8/10 | 0 |
+| `TPS63051YFFR` | Texas Instruments | DSBGA-12 | sync buck-boost | 2.5/–/5.5 | 2500 | 0.55/–/1.4 |  |  |  | 8/10 | 0 |
 | `TPS63060DSCR` | Texas Instruments | DSC | sync buck-boost | 2.5/–/12 | 2200/2400/2600 | 2/2.25/2.5 | 0.495/0.5/0.505 | –/42/83 | extended C48567 | 10/10 | 2 |
 | `TPS63070RNMR` | Texas Instruments | RNM0015A | sync buck-boost | 2/–/16 | 2100/2400/2700 | 3.05/3.6/4.15 | 0.792/0.8/0.808 | 125 | extended C109322 | 10/10 | 1 |
 | `TPS631000DRLR` | Texas Instruments | SOT-5X3-8 | sync buck-boost | 1.6/–/5.5 | 1800/2000/2200 | 2.6/3/3.35 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS63700DRCR` | Texas Instruments | VSON-10 | async buck-boost | 2.7/–/5.5 | 1250/1380/1500 | 0.86/1/1.14 | 1.2/1.213/1.225 |  |  | 9/10 | 0 |
+| `TPS63710DRRR` | Texas Instruments | WSON-12 | inverting | 3.1/–/14 | 1400/1500/1600 | 1.4/2.1/3 | -0.7 | 130 |  | 10/10 | 0 |
 | `TPS63802DLAR` | Texas Instruments | DLA0010A | sync buck-boost | 1.3/–/5.5 | 2100 | 4/5/5.75 | 0.495/0.5/0.505 | 50 | extended C2845237 | 10/10 | 1 |
+| `TPS63805YFFR` | Texas Instruments | DSBGA-15 | sync buck-boost | 1.3/–/5.5 | 1400 | 4/5/5.75 | 0.5 |  |  | 9/10 | 0 |
+| `TPS63806YFFR` | Texas Instruments | DSBGA-15 | sync buck-boost | 1.3/–/5.5 | 1400 | 4.4/5.5/6.25 | 0.5 |  |  | 9/10 | 0 |
+| `TPS63807YFFR` | Texas Instruments | DSBGA-15 | sync buck-boost | 1.3/–/5.5 | 1400 | 4/5/5.75 | 0.5 |  |  | 9/10 | 0 |
+| `TPS63810YFFR` | Texas Instruments | DSBGA-15 | sync buck-boost | 2.2/–/5.5 | 2000 | 5.2/–/6.5 |  |  |  | 8/10 | 0 |
+| `TPS63811YFFR` | Texas Instruments | DSBGA-15 | sync buck-boost | 2.2/–/5.5 | 2000 | 5.2/–/6.5 |  |  |  | 8/10 | 0 |
+| `TPS63900DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 |  | 1.33/1.45/1.6 |  |  |  | 7/10 | 1 |
+| `TPS650531RGER` | Texas Instruments | VQFN-24 | sync buck | 2.5/–/6 | 2025/2250/2475 | 1.19/1.4/1.65 | 0.6 |  |  | 9/10 | 0 |
+| `TPS650532RGER` | Texas Instruments | VQFN-24 | sync buck | 2.5/–/6 | 2025/2250/2475 | 1.19/1.4/1.65 | 0.6 |  |  | 9/10 | 0 |
+| `TPS65053RGER` | Texas Instruments | VQFN-24 | sync buck | 2.5/–/6 | 2025/2250/2475 | 1.19/1.4/1.65 | 0.6 |  |  | 9/10 | 0 |
+| `TPS65130RGER` | Texas Instruments | VQFN-24 | boost/inverting | 2.7/–/5.5 | 1250/1380/1500 | 0.7/0.8/0.9 | 1.189/1.213/1.237 |  |  | 9/10 | 0 |
+| `TPS65131RGER` | Texas Instruments | VQFN-24 | boost/inverting | 2.7/–/5.5 | 1250/1380/1500 | 1.8/1.95/2.2 | 1.189/1.213/1.237 |  |  | 9/10 | 0 |
+| `TPS65133DPDR` | Texas Instruments | WSON-12 | sync buck-boost | 2.9/–/5 | 1200/1700/2200 | 0.8/1.1/– |  |  |  | 7/10 | 0 |
+| `TPS65135RTER` | Texas Instruments | WQFN-16 | ? | 2.5/–/5.5 |  | 0.9/1.2/1.6 | 1.2276/1.24/1.2524 |  |  | 8/10 | 0 |
+| `TPS65150PWPR` | Texas Instruments | HTSSOP-24 | boost | 1.8/–/6 | 1020/1200/1380 | 2/2.5/3.4 | 1.136/1.146/1.154 |  |  | 9/10 | 0 |
+| `TPS65150RGER` | Texas Instruments | VQFN-24 | boost | 1.8/–/6 | 1020/1200/1380 | 2/2.5/3.4 | 1.136/1.146/1.154 |  |  | 9/10 | 0 |
+| `TPS65251RHAR` | Texas Instruments | VQFN-40 | sync buck | 4.5/–/18 |  | 1.2/–/5.5 | 0.784/0.8/0.816 | –/80/120 |  | 8/10 | 0 |
+| `TPS65261-1RHBR` | Texas Instruments | VQFN-32 | sync buck | 4.5/–/18 | 560/600/640 | 4.33/5.1/6.02 | 0.594/0.6/0.606 | –/80/100 |  | 10/10 | 0 |
+| `TPS65261RHBR` | Texas Instruments | VQFN-32 | sync buck | 4.5/–/18 | 560/600/640 | 4.33/5.1/6.02 | 0.594/0.6/0.606 | –/80/100 |  | 10/10 | 0 |
+| `TPS65262RHBR` | Texas Instruments | VQFN-32 | sync buck | 4.5/–/18 | 570/600/630 | 4.4/5.1/6.06 | 0.594/0.6/0.606 | –/80/100 |  | 10/10 | 0 |
+| `TPS65263RHBR` | Texas Instruments | VQFN-32 | sync buck | 4.5/–/18 | 550/600/650 | 4.5/5.5/6.5 | 0.594/0.6/0.606 | –/80/100 |  | 10/10 | 0 |
+| `TPS65265RHBR` | Texas Instruments | VQFN-32 | sync buck | 4.5/–/17 | 580/610/640 | 6/8/9.6 | 0.592/0.6/0.608 | –/75/120 |  | 10/10 | 0 |
+| `TPS65270PWPR` | Texas Instruments | HTSSOP-24 with pad | sync buck | 4.5/–/18 | 425/500/575 | 3.2 | 0.784/0.8/0.816 | –/80/120 |  | 10/10 | 0 |
+| `TPS65270RGER` | Texas Instruments | VQFN-24 | sync buck | 4.5/–/18 | 425/500/575 | 3.2 | 0.784/0.8/0.816 | –/80/120 |  | 10/10 | 0 |
+| `TPS65281-1RGVR` | Texas Instruments | VQFN-16 | sync buck | 4.5/–/18 | 510 | 4 | 0.784/0.8/0.816 |  |  | 8/10 | 0 |
+| `TPS65281RGVR` | Texas Instruments | VQFN-16 | sync buck | 4.5/–/18 | 510 | 4 | 0.784/0.8/0.816 |  |  | 8/10 | 0 |
+| `TPS82084SILR` | Texas Instruments | MicroSiP-8 | sync buck | 2.5/–/6 | 2400 | 3.6 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
+| `TPS82085SILR` | Texas Instruments | MicroSiP-8 | sync buck | 2.5/–/6 | 2400 | 3.7/4.6/5.5 | 0.792/0.8/0.808 |  |  | 9/10 | 0 |
 | `TPS82130SILR` | Texas Instruments | MicroSiP-8 | sync buck | 3/–/17 | 2000 | 3.6/4.2/4.9 | 0.785/0.8/0.815 | 80 |  | 10/10 | 1 |
+| `TPS82140SILR` | Texas Instruments | MicroSiP-8 | sync buck | 3/–/17 | 2000 | 3/3.5/4 | 0.785/0.8/0.815 | 80 |  | 9/10 | 0 |
+| `TPS82150SILR` | Texas Instruments | MicroSiP-8 | sync buck | 3/–/17 | 2000 | 1.7/2.2/2.7 | 0.785/0.8/0.815 | 80 |  | 9/10 | 0 |
+| `TPS82671SIPR` | Texas Instruments | uSIP-8 | buck | 2.3/–/4.8 | 4900/5450/6000 | 1.1 |  |  |  | 8/10 | 0 |
+| `TPS82672SIPR` | Texas Instruments | uSIP-8 | buck | 2.3/–/4.8 | 4900/5450/6000 | 1.1 |  |  |  | 8/10 | 0 |
+| `TPS82673SIPR` | Texas Instruments | uSIP-8 | buck | 2.3/–/4.8 | 4900/5450/6000 | 1.1 |  |  |  | 8/10 | 0 |
+| `TPS82675SIPR` | Texas Instruments | uSIP-8 | buck | 2.3/–/4.8 | 4900/5450/6000 | 1.1 |  |  |  | 8/10 | 0 |
+| `TPS82676SIPR` | Texas Instruments | uSIP-8 | buck | 2.3/–/4.8 | 4900/5450/6000 | 1.1 |  |  |  | 8/10 | 0 |
+| `TPS82740ASIPR` | Texas Instruments | MicroSiP-9 | buck | 2.2/–/5.5 | ≤1700 | 0.43 |  |  |  | 8/10 | 0 |
+| `TPS82740BSIPR` | Texas Instruments | MicroSiP-9 | buck | 2.2/–/5.5 | ≤1700 | 0.43 |  |  |  | 8/10 | 0 |
+| `TPS92200D1DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4/–/30 | 800/1000/1200 | 2.9/3.3/4 | 0.096/0.099/0.102 | –/75/100 |  | 10/10 | 0 |
+| `TPS92200D2DDCR` | Texas Instruments | SOT-23-THIN-6 | sync buck | 4/–/30 | 800/1000/1200 | 2.9/3.3/4 | 0.096/0.099/0.102 | –/75/100 |  | 10/10 | 0 |
+| `TPS922052DMTR` | Texas Instruments | VSON-14 | sync buck-boost | 4.5/–/63 |  | 2.6/3/3.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS922052DRRR` | Texas Instruments | WSON-12 | sync buck-boost | 4.5/–/63 |  | 2.6/3/3.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS922052DYYR` | Texas Instruments | SOT-23-THIN-14 | sync buck-boost | 4.5/–/63 |  | 2.6/3/3.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS922054DMTR` | Texas Instruments | VSON-14 | sync buck-boost | 4.5/–/63 |  | 5.2/6/7 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS922054DRRR` | Texas Instruments | WSON-12 | sync buck-boost | 4.5/–/63 |  | 5.2/6/7 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS92210DR` | Texas Instruments | SOIC-8 | ? controller | 9/–/20 |  | 2.85/3/3.15 |  |  |  | 6/10 | 0 |
+| `TPS92314ADR/NOPB` | Texas Instruments | SOIC-8 | buck controller | 13/–/35 |  |  | 0.14 | 311/500/900 |  | 8/10 | 0 |
+| `TPS92314DR/NOPB` | Texas Instruments | SOIC-8 | buck controller | 13/–/35 |  |  | 0.14 | 311/500/900 |  | 8/10 | 0 |
+| `TPS923610DRLR` | Texas Instruments | SOT-563-6 | sync boost | 2.5/–/5.5 | 1100 | 1.6/1.8/2.1 | 0.195/0.2/0.206 |  |  | 9/10 | 0 |
+| `TPS923611DRLR` | Texas Instruments | SOT-563-6 | sync boost | 2.5/–/5.5 | 1100 | 1.6/1.8/2.1 | 0.195/0.2/0.206 |  |  | 9/10 | 0 |
+| `TPS923611LSDRLR` | Texas Instruments | SOT-563-6 | sync boost | 2.5/–/5.5 | 400 | 1.6/1.8/2.1 | 0.195/0.2/0.206 |  |  | 9/10 | 0 |
+| `TPS923612DRVR` | Texas Instruments | WSON-6 | sync boost | 2.5/–/5.5 | 1100 | 1.95/2.25/2.6 | 0.198/0.203/0.207 |  |  | 9/10 | 0 |
+| `TPS923612LSDRVR` | Texas Instruments | WSON-6 | sync boost | 2.5/–/5.5 | 400 | 1.95/2.25/2.6 | 0.198/0.203/0.207 |  |  | 9/10 | 0 |
+| `TPS923652DMTR` | Texas Instruments | VSON-14 | sync buck-boost | 4.5/–/63 |  | 2.6/3/3.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS923652DRRR` | Texas Instruments | WSON-12 | sync buck-boost | 4.5/–/63 |  | 2.6/3/3.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS923652DYYR` | Texas Instruments | SOT-23-THIN-14 | sync buck-boost | 4.5/–/63 |  | 2.6/3/3.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS923654DMTR` | Texas Instruments | VSON-14 | sync buck-boost | 4.5/–/63 |  | 5.8/6.5/7.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS923654DRRR` | Texas Instruments | WSON-12 | sync buck-boost | 4.5/–/63 |  | 5.8/6.5/7.6 | 0.194/0.2/0.206 | 100 |  | 9/10 | 0 |
+| `TPS92512DGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 4.5/–/42 | 447/557/648 | 6 | 0.285/0.3/0.309 | 140 |  | 10/10 | 0 |
+| `TPS92512HVDGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 4.5/–/60 | 447/557/648 | 6 | 0.285/0.3/0.309 | 140 |  | 10/10 | 0 |
+| `TPS92515DGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 5.5/–/42 |  |  | 0.224/0.24/0.251 | 75/195/275 |  | 8/10 | 0 |
+| `TPS92515HVDGQR` | Texas Instruments | HVSSOP-10 with pad | buck | 5.5/–/65 |  |  | 0.224/0.24/0.251 | 75/195/275 |  | 8/10 | 0 |
+| `TPS92518HVPWPR` | Texas Instruments | HTSSOP-24 with pad | buck controller | 6.5/–/65 |  |  | 0.245/0.255/0.265 | 165/200/235 |  | 8/10 | 0 |
+| `TPS92518PWPR` | Texas Instruments | HTSSOP-24 with pad | buck controller | 6.5/–/42 |  |  | 0.245/0.255/0.265 | 165/200/235 |  | 8/10 | 0 |
+| `TPS92561DGNR` | Texas Instruments | HVSSOP-8 with pad | boost controller | 6.5/–/42 |  |  |  |  |  | 6/10 | 0 |
+| `TPS92640PWPR/NOPB` | Texas Instruments | HTSSOP-14 with pad | sync buck controller | 7/–/85 |  |  |  | 235 |  | 7/10 | 0 |
+| `TPS92641PWPR/NOPB` | Texas Instruments | HTSSOP-16 with pad | sync buck controller | 7/–/85 |  |  |  | 235 |  | 7/10 | 0 |
+| `TPS92660PWPR/NOPB` | Texas Instruments | HTSSOP-20 with pad | buck controller | 8.6/–/80 |  |  | 0.196/0.202/0.209 | 80/120/180 |  | 8/10 | 0 |
+| `TPS92690PWPR/NOPB` | Texas Instruments | HTSSOP-16 with pad | boost/SEPIC controller | 4.5/12/75 | 312/350/389 |  |  | –/200/300 |  | 8/10 | 0 |
+| `TPS92691PWPR` | Texas Instruments | HTSSOP-16 with pad | sync buck-boost controller | 6.5/14/65 | 327/390/448 |  | 2.27/2.42/2.55 |  |  | 8/10 | 0 |
+| `TPS92692PWPR` | Texas Instruments | HTSSOP-20 with pad | sync buck-boost controller | 6.5/14/65 | 341/390/439 |  |  |  |  | 6/10 | 0 |
+| `TPSM265R1SILR` | Texas Instruments | uSiP-10 | buck | 3/–/65 |  | 0.13 | 1.205/1.223/1.241 |  |  | 7/10 | 0 |
+| `TPSM265R1V3SILR` | Texas Instruments | uSiP-10 | buck | 3/–/65 |  | 0.13 |  |  |  | 6/10 | 0 |
+| `TPSM265R1V5SILR` | Texas Instruments | uSiP-10 | buck | 3/–/65 |  | 0.13 |  |  |  | 6/10 | 0 |
+| `TPSM33615FRDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3/–/36 | 1000 | 2.58/3/3.42 | 1 |  |  | 9/10 | 0 |
+| `TPSM33615RDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3/–/36 | 2000/2200/2300 | 2.58/3/3.42 | 1 |  |  | 9/10 | 0 |
+| `TPSM33625FRDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3/–/36 | 1000 | 4.2/4.9/5.5 | 1 |  |  | 9/10 | 0 |
+| `TPSM33625RDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3/–/36 | 2000/2200/2300 | 4.2/4.9/5.5 | 1 |  |  | 9/10 | 0 |
+| `TPSM365R3FRDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3.6/–/65 | 930/1000/1050 | 0.42/0.5/0.575 | 0.985/1/1.01 | 40/57/86 |  | 10/10 | 0 |
+| `TPSM365R3RDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3.6/–/65 | 930/1000/1050 | 0.42/0.5/0.575 | 0.985/1/1.01 | 40/57/86 |  | 10/10 | 0 |
+| `TPSM365R6FRDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3.6/–/65 | 930/1000/1050 | 0.87/1/1.11 | 0.985/1/1.01 | 40/57/86 |  | 10/10 | 0 |
+| `TPSM365R6RDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3.6/–/65 | 930/1000/1050 | 0.87/1/1.11 | 0.985/1/1.01 | 40/57/86 |  | 10/10 | 0 |
+| `TPSM365R6V3RDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3.6/–/65 | 1000 | 0.87/1/1.11 |  | 40/57/86 |  | 9/10 | 0 |
+| `TPSM365R6V5RDNR` | Texas Instruments | QFN-FCMOD-11 | buck | 3.6/–/65 | 1000 | 0.87/1/1.11 |  | 40/57/86 |  | 9/10 | 0 |
+| `TPSM53603RDAR` | Texas Instruments | B3QFN-15 | buck | 3.8/–/36 | 1400 | 4.5 | 0.985/1/1.015 |  |  | 9/10 | 0 |
+| `TPSM53604RDAR` | Texas Instruments | B3QFN-15 | buck | 3.8/–/36 | 1400 | 5.5 | 0.985/1/1.015 |  |  | 9/10 | 0 |
+| `TPSM63603RDHR` | Texas Instruments | B0QFN-30 | buck | 3/–/36 | 1980/2200/2420 | 5.6/6.2/6.8 | 1 | –/55/70 |  | 10/10 | 0 |
+| `TPSM63603SRDHR` | Texas Instruments | B0QFN-30 | buck | 3/–/36 | 1980/2200/2420 | 5.6/6.2/6.8 | 1 | –/55/70 |  | 10/10 | 0 |
+| `TPSM63603V3RDHR` | Texas Instruments | B0QFN-30 | buck | 3/–/36 | 1980/2200/2420 | 5.6/6.2/6.8 |  | –/55/70 |  | 9/10 | 0 |
+| `TPSM63603V5RDHR` | Texas Instruments | B0QFN-30 | buck | 3/–/36 | 1980/2200/2420 | 5.6/6.2/6.8 |  | –/55/70 |  | 9/10 | 0 |
+| `TPSM63604RDLR` | Texas Instruments | B3QFN-20 | buck | 3/–/36 | 1980/2200/2420 | 6/7/8.1 | 1 | –/55/70 |  | 10/10 | 0 |
+| `TPSM63606RDLR` | Texas Instruments | B3QFN-20 | buck | 3/–/36 | 1980/2200/2420 | 8.3/9.3/10.3 | 1 | –/55/70 |  | 10/10 | 0 |
+| `TPSM63606SRDLR` | Texas Instruments | B3QFN-20 | buck | 3/–/36 | 1980/2200/2420 | 8.3/9.3/10.3 | 1 | –/55/70 |  | 10/10 | 0 |
+| `TPSM63610RDFR` | Texas Instruments | B3QFN-22 | buck | 3/–/36 | 630/700/770 | 11.5/13.8/15.7 | 0.985/1/1.015 | –/62/81 |  | 10/10 | 0 |
+| `TPSM64404RCHR` | Texas Instruments | QFN-28 | buck | 3/–/36 | 360/400/450 | 4.76 | 0.788/0.8/0.812 | –/40/62 |  | 10/10 | 0 |
+| `TPSM64406RCHR` | Texas Instruments | QFN-28 | buck | 3/–/36 | 360/400/450 | 4.6/5.5/6.8 | 0.788/0.8/0.812 | –/40/62 |  | 10/10 | 0 |
+| `TPSM82480MOPR` | Texas Instruments | QFM-24 | buck | 2.4/–/5.5 | 2200 | 4.2/5/5.8 | 0.6 | 70 |  | 10/10 | 0 |
+| `TPSM82810PVCAR` | Texas Instruments | QFN-FCMOD-13 | buck | 2.75/–/6 | 2025/2250/2475 | 4.8/5.6/6.55 | 0.594/0.6/0.606 | –/50/75 |  | 10/10 | 0 |
+| `TPSM82810SILR` | Texas Instruments | uSiP-14 | buck | 2.75/–/6 | 2025/2250/2475 | 4.8/5.6/6.55 | 0.594/0.6/0.606 | –/50/75 |  | 10/10 | 0 |
+| `TPSM82810SSILR` | Texas Instruments | uSiP-14 | buck | 2.75/–/6 | 2025/2250/2475 | 4.8/5.6/6.55 | 0.594/0.6/0.606 | –/50/75 |  | 10/10 | 0 |
+| `TPSM82813PVCAR` | Texas Instruments | QFN-FCMOD-13 | buck | 2.75/–/6 | 2025/2250/2475 | 3.9/4.5/5.25 | 0.594/0.6/0.606 | –/50/75 |  | 10/10 | 0 |
+| `TPSM82813SILR` | Texas Instruments | uSiP-14 | buck | 2.75/–/6 | 2025/2250/2475 | 3.9/4.5/5.25 | 0.594/0.6/0.606 | –/50/75 |  | 10/10 | 0 |
+| `TPSM82813SSILR` | Texas Instruments | uSiP-14 | buck | 2.75/–/6 | 2025/2250/2475 | 3.9/4.5/5.25 | 0.594/0.6/0.606 | –/50/75 |  | 10/10 | 0 |
+| `TPSM82816PVCAR` | Texas Instruments | QFN-FCMOD-13 | buck | 2.7/–/6 | 2080/2250/2400 | 7.3/9.2/10.4 | 0.6 | –/45/67 |  | 10/10 | 0 |
+| `TPSM82816SIER` | Texas Instruments | uSiP-14 | buck | 2.7/–/6 | 2080/2250/2400 | 7.3/9.2/10.4 | 0.6 | –/45/67 |  | 10/10 | 0 |
+| `TPSM828212SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 1.75/2.2/2.75 |  |  |  | 8/10 | 0 |
+| `TPSM828214SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 1.75/2.2/2.75 |  |  |  | 8/10 | 0 |
+| `TPSM82821ASILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 1.7/2.1/2.4 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82821SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 1.75/2.2/2.75 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM828221SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 2.7/3.3/3.9 |  |  |  | 8/10 | 0 |
+| `TPSM828222SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 2.7/3.3/3.9 |  |  |  | 8/10 | 0 |
+| `TPSM828224SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 2.7/3.3/3.9 |  |  |  | 8/10 | 0 |
+| `TPSM82822ASILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 2.7/3.3/3.9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82822SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 2.7/3.3/3.9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82823ASILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 3.7/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82823SILR` | Texas Instruments | MicroSiP-10 | sync buck | 2.4/–/5.5 | 4000 | 3.7/4.3/5 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82864AA0HRDMR` | Texas Instruments | B0QFN-23 | buck | 2.4/–/5.5 | 2400 | 5/5.5/6 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82864AA0SRDJR` | Texas Instruments | B0QFN-23 | buck | 2.4/–/5.5 | 2400 | 5/5.5/6 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82866AA0HRDMR` | Texas Instruments | B0QFN-23 | buck | 2.4/–/5.5 | 2400 | 7/7.9/9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82866AA0PRCFR` | Texas Instruments | QFN-FCMOD-15 | buck | 2.4/–/5.5 | 2400 | 7/7.9/9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82866AA0SRDJR` | Texas Instruments | B0QFN-23 | buck | 2.4/–/5.5 | 2400 | 7/7.9/9 | 0.594/0.6/0.606 |  |  | 9/10 | 0 |
+| `TPSM82903SISR` | Texas Instruments | MicroSiP-11 | buck | 3/–/17 | 2500 | 4.1/4.9/5.8 | 0.6 | 50 |  | 10/10 | 0 |
+| `TPSM82912RDUR` | Texas Instruments | B0QFN-28 | buck | 3/–/17 | 1980/2200/2420 | 2.9/3.5/4 | 0.792/0.8/0.808 | –/35/70 |  | 10/10 | 0 |
+| `TPSM82913RDUR` | Texas Instruments | B0QFN-28 | buck | 3/–/17 | 1980/2200/2420 | 3.7/4.3/5.1 | 0.792/0.8/0.808 | –/35/70 |  | 10/10 | 0 |
+| `TPSM83100SIUR` | Texas Instruments | uSIP-8 | sync buck-boost | 1.6/–/5.5 | 1800/2000/2200 | 2.6/3/3.35 | 0.495/0.5/0.505 |  |  | 9/10 | 0 |
+| `TPSM83101LSIUR` | Texas Instruments | uSIP-8 | sync buck-boost | 1.6/–/5.5 | 1800/2000/2200 | 2.6/3/3.35 | 0.495/0.5/0.505 |  |  | 9/10 | 0 |
+| `TPSM83101SIUR` | Texas Instruments | uSIP-8 | sync buck-boost | 1.6/–/5.5 | 1800/2000/2200 | 2.6/3/3.35 | 0.495/0.5/0.505 |  |  | 9/10 | 0 |
+| `TPSM84203EAB` | Texas Instruments | TO-220 footprint | buck | 4.5/–/28 | 290/400/510 | 3.1 |  |  |  | 7/10 | 0 |
+| `TPSM84205EAB` | Texas Instruments | TO-220 footprint | buck | 7/–/28 | 290/400/510 | 3.1 |  |  |  | 7/10 | 0 |
+| `TPSM84209RKHR` | Texas Instruments | QFN-9 | buck | 4.5/–/28 | 578/750/923 | 4.8 | 0.581/0.596/0.611 |  |  | 8/10 | 0 |
+| `TPSM84212EAB` | Texas Instruments | TO-220 footprint | buck | 14.5/–/28 | 290/400/510 | 3.1 |  |  |  | 7/10 | 0 |
+| `TPSM843620SITR` | Texas Instruments | uSiP-15 | buck | 4/–/18 | 900/1000/1100 | 8.6/9/9.6 | 0.495/0.5/0.505 | –/30/37 |  | 10/10 | 0 |
+| `TPSM84424MOLR` | Texas Instruments | QFM-24 | buck | 4.5/–/17 | 400/450/500 | 11 | 0.595/0.6/0.605 | ≤140 |  | 9/10 | 0 |
+| `TPSM846C23MOLR` | Texas Instruments | QFM-59 | buck | 4.5/12/15 | 850/1000/1150 | 42 | 0.5 | –/50/100 |  | 10/10 | 0 |
+| `TPSM84824MOLR` | Texas Instruments | QFM-24 | buck | 4.5/–/17 | 400/450/500 | 11 | 0.595/0.6/0.605 | ≤140 |  | 9/10 | 0 |
+| `TPSM861252RDXR` | Texas Instruments | QFN-FCMOD-7 | buck | 3/–/17 | 1400 | 1.5/2.3/3.1 | 0.591/0.6/0.609 | 60 |  | 10/10 | 0 |
+| `TPSM861253RDXR` | Texas Instruments | QFN-FCMOD-7 | buck | 3/–/17 | 1400 | 1.5/2.3/2.9 |  | 60 |  | 9/10 | 0 |
+| `TPSM861257RDXR` | Texas Instruments | QFN-FCMOD-7 | buck | 3/–/17 | 1400 | 1.5/2.3/3.1 | 0.591/0.6/0.609 | 60 |  | 10/10 | 0 |
+| `UC2842D` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2842D8` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2843D` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2843D8TR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2844D8TR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2844DTR` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2844N` | Texas Instruments | PDIP-8 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2845D` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2845D8TR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UC2855BDW` | Texas Instruments | SOIC-20 wide | boost controller |  | 170/200/230 |  | 2.9/–/3.1 |  |  | 5/10 | 0 |
+| `UC2872DWTR` | Texas Instruments | SOIC-16 wide | buck controller | 4.5/–/24 | 57/68/78 |  | 1.445/1.475/1.505 |  |  | 5/10 | 0 |
+| `UC3823ADWTR` | Texas Instruments | SOIC-16 wide | ? controller |  | 375/400/425 |  |  |  |  | 5/10 | 0 |
+| `UC3823BDWTR` | Texas Instruments | SOIC-16 wide | ? controller |  | 375/400/425 |  |  |  |  | 5/10 | 0 |
+| `UC3825ADWTR` | Texas Instruments | SOIC-16 wide | ? controller |  |  |  |  |  |  | 4/10 | 0 |
+| `UC3842D` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3842D8` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3843D8TR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3843DTR` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 47/52/57 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3844D` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3844D8` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3844N` | Texas Instruments | PDIP-8 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3845D` | Texas Instruments | SOIC-14 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3845D8TR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | 12/–/28 | 23.5/26/28.5 |  | 2.42/2.5/2.58 |  |  | 7/10 | 0 |
+| `UC3846DWTR` | Texas Instruments | SOIC-16 wide | ? controller |  |  |  |  |  |  | 4/10 | 0 |
+| `UC3854DW` | Texas Instruments | SOIC-16 wide | boost controller | 10/–/20 | 46/55/62 |  |  |  |  | 7/10 | 0 |
+| `UC3855ADW` | Texas Instruments | SOIC-20 wide | boost controller |  | 170/200/230 |  | 2.9/–/3.1 |  |  | 5/10 | 0 |
+| `UC3872DWTR` | Texas Instruments | SOIC-16 wide | buck controller | 4.5/–/24 | 57/68/78 |  | 1.445/1.475/1.505 |  |  | 5/10 | 0 |
+| `UCC25600DR` | Texas Instruments | SOIC-8 | ? controller | 11.5/–/18 |  |  |  |  |  | 4/10 | 0 |
+| `UCC256402ADDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | 13/15/26 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC256403ADDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | 13/15/26 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC256404ADDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | 13/15/26 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC256610DDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | –/15/18.5 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC256612DDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | –/15/18.5 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC256613DDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | –/15/18.5 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC256614DDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | –/15/18.5 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC256617DDBR` | Texas Instruments | SOIC-16 less pins 2 and 13 | ? controller | –/15/18.5 |  |  |  | 250 |  | 5/10 | 0 |
+| `UCC25710DWR` | Texas Instruments | SOIC-20 wide | ? controller | 11/–/18 |  |  |  |  |  | 6/10 | 0 |
+| `UCC25800AQDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | ? | 9/–/34 | 1128/1200/1272 | 0.9/1/1.1 |  |  |  | 6/10 | 0 |
+| `UCC25800BQDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | ? | 9/–/34 | 1128/1200/1272 | 4.25/5/5.75 |  |  |  | 6/10 | 0 |
+| `UCC2800DTR` | Texas Instruments | SOIC-8 | ? | ≤11 | 40/46/52 |  | 2.44/2.5/2.56 |  |  | 7/10 | 0 |
+| `UCC28019ADR` | Texas Instruments | SOIC-8 | boost controller |  | 61.7/65/68.3 |  | 4.9/5/5.1 |  |  | 6/10 | 0 |
+| `UCC2801DTR` | Texas Instruments | SOIC-8 | ? | ≤11 |  |  | 2.44/2.5/2.56 |  |  | 6/10 | 0 |
+| `UCC2802DTR` | Texas Instruments | SOIC-8 | ? | ≤11 | 40/46/52 |  | 2.44/2.5/2.56 |  |  | 7/10 | 0 |
+| `UCC2803DTR` | Texas Instruments | SOIC-8 | ? | ≤11 | 26/31/36 |  | 1.95/2/2.05 |  |  | 7/10 | 0 |
+| `UCC2804DTR` | Texas Instruments | SOIC-8 | ? | ≤11 |  |  | 2.44/2.5/2.56 |  |  | 6/10 | 0 |
+| `UCC28056ADBVR` | Texas Instruments | SOT-23-6 | boost controller |  |  |  | 2.45/2.5/2.55 |  |  | 5/10 | 0 |
+| `UCC28056BDBVR` | Texas Instruments | SOT-23-6 | boost controller |  |  |  | 2.45/2.5/2.55 |  |  | 5/10 | 0 |
+| `UCC28056CDBVR` | Texas Instruments | SOT-23-6 | boost controller |  |  |  | 2.45/2.5/2.55 |  |  | 5/10 | 0 |
+| `UCC2805DTR` | Texas Instruments | SOIC-8 | ? | ≤11 |  |  | 1.95/2/2.05 |  |  | 6/10 | 0 |
+| `UCC28060DR` | Texas Instruments | SOIC-16 | boost controller | 14/–/21 |  |  | 5.82/6/6.18 |  |  | 7/10 | 0 |
+| `UCC28061DR` | Texas Instruments | SOIC-16 | boost controller | 14/–/21 |  |  | 5.82/6/6.18 |  |  | 7/10 | 0 |
+| `UCC28063ADR` | Texas Instruments | SOIC-16 | boost controller | 14/–/21 |  |  | 5.82/6/6.18 |  |  | 7/10 | 0 |
+| `UCC28064ADR` | Texas Instruments | SOIC-16 | ? controller | 14/–/21 |  |  | 5.85/6/6.15 |  |  | 6/10 | 0 |
+| `UCC28065DR` | Texas Instruments | SOIC-16 | ? controller | 14/–/21 |  |  | 5.85/6/6.15 |  |  | 6/10 | 0 |
+| `UCC28070DWR` | Texas Instruments | SOIC-20 wide | ? controller |  | 95/100/105 |  | 2.97/3/3.03 |  |  | 6/10 | 0 |
+| `UCC28070PWR` | Texas Instruments | TSSOP-20 | ? controller |  | 95/100/105 |  | 2.97/3/3.03 |  |  | 6/10 | 0 |
+| `UCC28083PW` | Texas Instruments | TSSOP-8 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `UCC28085PW` | Texas Instruments | TSSOP-8 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `UCC28086PW` | Texas Instruments | TSSOP-8 | ? controller |  |  |  |  |  |  | 3/10 | 0 |
+| `UCC28089DR` | Texas Instruments | SOIC-8 | ? | 8.5/–/14 |  |  |  |  |  | 4/10 | 0 |
+| `UCC2808ADTR-1` | Texas Instruments | SOIC-8 | ? controller | 13/–/14 |  |  | 1.95/2/2.05 |  |  | 7/10 | 0 |
+| `UCC2808ADTR-2` | Texas Instruments | SOIC-8 | ? controller | 5/–/14 |  |  | 1.95/2/2.05 |  |  | 7/10 | 0 |
+| `UCC2808APWTR-2` | Texas Instruments | TSSOP-8 | ? controller | 5/–/14 |  |  | 1.95/2/2.05 |  |  | 7/10 | 0 |
+| `UCC2809DTR-1` | Texas Instruments | SOIC-8 | ? controller |  | 90/100/110 |  |  |  |  | 3/10 | 0 |
+| `UCC2809PW-2` | Texas Instruments | TSSOP-8 | ? controller |  | 90/100/110 |  |  |  |  | 3/10 | 0 |
+| `UCC2810DW` | Texas Instruments | SOIC-16 wide | ? controller |  |  |  | 2.44/2.5/2.56 | 130 |  | 5/10 | 0 |
+| `UCC2813DTR-0` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 40/46/52 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813DTR-1` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 20/23/26 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813DTR-2` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 40/46/52 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813DTR-3` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 26/31/36 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC2813DTR-4` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 20/23/26 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813DTR-5` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 13/15.5/18 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC2813PW-2` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 40/46/52 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813PWTR-0` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 40/46/52 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813PWTR-1` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 20/23/26 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813PWTR-3` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 26/31/36 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC2813PWTR-4` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 20/23/26 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC2813PWTR-5` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 13/15.5/18 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC28180DR` | Texas Instruments | SOIC-8 | boost controller |  | 61.75/65/68.25 |  | 4.93/5/5.07 |  |  | 6/10 | 0 |
+| `UCC2818APW` | Texas Instruments | TSSOP-16 | boost controller | –/12/18 | 85/100/115 |  | 7.369/7.5/7.631 |  |  | 7/10 | 0 |
+| `UCC28220DR` | Texas Instruments | SOIC-16 | ? controller | 8.4/–/14.5 | 450/500/550 |  |  |  |  | 5/10 | 0 |
+| `UCC28220PW` | Texas Instruments | TSSOP-16 | ? controller | 8.4/–/14.5 | 450/500/550 |  |  |  |  | 5/10 | 0 |
+| `UCC28250PWR` | Texas Instruments | TSSOP-20 | sync ? controller | 4.7/12/17 | 185/200/215 |  |  |  |  | 6/10 | 0 |
+| `UCC28251PWR` | Texas Instruments | TSSOP-20 | sync ? controller | 4.7/12/17 | 90/98/106 |  |  |  |  | 6/10 | 0 |
+| `UCC28600DR` | Texas Instruments | SOIC-8 | ? controller | ≤21 |  |  |  |  |  | 5/10 | 0 |
+| `UCC28610DR` | Texas Instruments | SOIC-8 | ? controller | 9/–/20 |  | 2.85/3/3.15 |  |  |  | 5/10 | 0 |
+| `UCC28630D` | Texas Instruments | SOIC-8 without lead 7 | ? controller |  |  |  | 7.425/7.5/7.575 | 550/600/650 |  | 6/10 | 0 |
+| `UCC28631D` | Texas Instruments | SOIC-8 without lead 7 | ? controller |  |  |  | 7.425/7.5/7.575 | 550/600/650 |  | 6/10 | 0 |
+| `UCC28632D` | Texas Instruments | SOIC-8 without lead 7 | ? controller |  |  |  | 7.425/7.5/7.575 | 550/600/650 |  | 6/10 | 0 |
+| `UCC28633D` | Texas Instruments | SOIC-8 without lead 7 | ? controller |  |  |  | 7.425/7.5/7.575 | 550/600/650 |  | 6/10 | 0 |
+| `UCC28634D` | Texas Instruments | SOIC-8 without lead 7 | ? controller |  |  |  | 7.425/7.5/7.575 | 550/600/650 |  | 6/10 | 0 |
+| `UCC28700DBVR` | Texas Instruments | SOT-23-6 | ? controller | 9/–/35 | 120/130/140 |  | 4.01/4.05/4.09 |  |  | 8/10 | 2 |
+| `UCC28701DBVR` | Texas Instruments | SOT-23-6 | ? controller | 9/–/35 | 120/130/140 |  | 4.01/4.05/4.09 |  |  | 8/10 | 2 |
+| `UCC28702DBVR` | Texas Instruments | SOT-23-6 | ? controller | 9/–/35 | 120/130/140 |  | 4.01/4.05/4.09 |  |  | 8/10 | 2 |
+| `UCC28703DBVR` | Texas Instruments | SOT-23-6 | ? controller | 9/–/35 | 120/130/140 |  | 4.01/4.05/4.09 |  |  | 8/10 | 2 |
+| `UCC28704DBVR-1` | Texas Instruments | SOT-23-6 | ? controller | 8.5/–/35 |  |  | 4.02/4.06/4.1 |  |  | 7/10 | 0 |
+| `UCC28710DR` | Texas Instruments | SOIC-8 without lead 7 | ? controller | 9/–/35 |  |  | 4.01/4.05/4.09 |  |  | 7/10 | 0 |
+| `UCC28711DR` | Texas Instruments | SOIC-8 without lead 7 | ? controller | 9/–/35 |  |  | 4.01/4.05/4.09 |  |  | 7/10 | 0 |
+| `UCC28712DR` | Texas Instruments | SOIC-8 without lead 7 | ? controller | 9/–/35 |  |  | 4.01/4.05/4.09 |  |  | 7/10 | 0 |
+| `UCC28713DR` | Texas Instruments | SOIC-8 without lead 7 | ? controller | 9/–/35 |  |  | 4.01/4.05/4.09 |  |  | 7/10 | 0 |
+| `UCC28720DR` | Texas Instruments | SOIC-8 without lead 7 | async ? controller | 9/–/35 |  |  | 4.01/4.05/4.09 |  |  | 7/10 | 0 |
+| `UCC28722DBVR` | Texas Instruments | SOT-23-6 | async ? controller | 9/–/35 |  |  | 3.99/4.05/4.11 |  |  | 7/10 | 0 |
+| `UCC28730DR` | Texas Instruments | SOIC-8 without lead 7 | ? controller | 9/–/35 |  |  | 4/4.04/4.08 |  |  | 7/10 | 0 |
+| `UCC28740DR` | Texas Instruments | SOIC-7 | ? controller | 9/–/35 | 91/100/106 |  |  |  |  | 7/10 | 1 |
+| `UCC28742DBVR` | Texas Instruments | SOT-23-6 | ? controller | 9/–/35 |  |  |  |  |  | 5/10 | 0 |
+| `UCC28780DR` | Texas Instruments | SOIC-16 | ? controller | 12/–/34 |  |  |  | 70/90/115 |  | 6/10 | 0 |
+| `UCC28780RTER` | Texas Instruments | WQFN-16 | ? controller | 12/–/34 |  |  |  | 70/90/115 |  | 6/10 | 0 |
+| `UCC28810DR` | Texas Instruments | SOIC-8 | buck/boost controller | ≤18 |  |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28811DR` | Texas Instruments | SOIC-8 | buck/boost controller | ≤18 |  |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28881DR` | Texas Instruments | SOIC-8 without lead 7 | sync buck-boost |  |  | 0.33/0.44/0.57 | 0.96/1.03/1.105 | 170/270/300 |  | 7/10 | 0 |
+| `UCC28910DR` | Texas Instruments | SOIC-7 | ? | 7/–/26 | 105/115/125 | 0.582/0.6/0.618 | 4.01/4.05/4.09 | 390 |  | 10/10 | 0 |
+| `UCC28911DR` | Texas Instruments | SOIC-7 | ? | 7/–/26 | 105/115/125 | 0.68/0.7/0.72 | 4.01/4.05/4.09 | 420 |  | 10/10 | 0 |
+| `UCC2891DR` | Texas Instruments | SOIC-16 | ? controller | 8.5/12/16 | 237/250/263 |  |  |  |  | 6/10 | 0 |
+| `UCC2891PW` | Texas Instruments | TSSOP-16 | ? controller | 8.5/12/16 | 237/250/263 |  |  |  |  | 6/10 | 0 |
+| `UCC2892PW` | Texas Instruments | TSSOP-16 | ? controller | 8.5/12/16 | 237/250/263 |  |  |  |  | 6/10 | 0 |
+| `UCC2893DR` | Texas Instruments | SOIC-16 | ? controller | 8.5/12/16 | 237/250/263 |  |  |  |  | 6/10 | 0 |
+| `UCC2893PWR` | Texas Instruments | TSSOP-16 | ? controller | 8.5/12/16 | 237/250/263 |  |  |  |  | 6/10 | 0 |
+| `UCC2894PW` | Texas Instruments | TSSOP-16 | ? controller | 8.5/12/16 | 237/250/263 |  |  |  |  | 6/10 | 0 |
+| `UCC28950PWR` | Texas Instruments | TSSOP-24 | sync ? controller | 8/12/17 | 92/100/108 |  |  |  |  | 7/10 | 0 |
+| `UCC28951PWR` | Texas Instruments | TSSOP-24 | sync ? controller | 8/12/17 | 92/100/108 |  |  |  |  | 7/10 | 0 |
+| `UCC2895DWTR` | Texas Instruments | SOIC-20 wide | ? controller | 10/–/16.5 |  |  |  |  |  | 6/10 | 0 |
+| `UCC2895PWTR` | Texas Instruments | TSSOP-20 | ? controller | 10/–/16.5 |  |  |  |  |  | 6/10 | 0 |
+| `UCC2897APWR` | Texas Instruments | TSSOP-20 | ? controller | 8.5/12/16 | 237/250/265 |  |  |  |  | 6/10 | 0 |
+| `UCC28C40DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C40DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C41DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C41DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C42DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C42DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C43DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C43DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C44DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C44DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C45DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C45DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC28C50DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28C51DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `UCC28C52DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28C53DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28C54DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `UCC28C55DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `UCC28C56HDR` | Texas Instruments | SOIC-8 | ? controller | ≤28 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28C56LDR` | Texas Instruments | SOIC-8 | ? controller | ≤28 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28C57HDR` | Texas Instruments | SOIC-8 | ? controller | ≤28 |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `UCC28C57LDR` | Texas Instruments | SOIC-8 | ? controller | ≤28 |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `UCC28C58DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 7/10 | 0 |
+| `UCC28C59DR` | Texas Instruments | SOIC-8 | ? controller | ≤28 |  |  | 2.45/2.5/2.55 |  |  | 6/10 | 0 |
+| `UCC3808ADTR-1` | Texas Instruments | SOIC-8 | ? controller | 13/–/14 |  |  | 1.95/2/2.05 |  |  | 7/10 | 0 |
+| `UCC3808ADTR-2` | Texas Instruments | SOIC-8 | ? controller | 5/–/14 |  |  | 1.95/2/2.05 |  |  | 7/10 | 0 |
+| `UCC3808APWTR-2` | Texas Instruments | TSSOP-8 | ? controller | 5/–/14 |  |  | 1.95/2/2.05 |  |  | 7/10 | 0 |
+| `UCC3810DW` | Texas Instruments | SOIC-16 wide | ? controller |  |  |  | 2.44/2.5/2.56 | 130 |  | 5/10 | 0 |
+| `UCC3813DTR-0` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 40/46/52 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC3813DTR-1` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 20/23/26 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC3813DTR-2` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 40/46/52 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC3813DTR-3` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 26/31/36 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC3813DTR-4` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 20/23/26 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC3813DTR-5` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤11 | 13/15.5/18 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC3813PWTR-0` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 40/46/52 |  | 2.42/2.5/2.56 |  |  | 7/10 | 2 |
+| `UCC3813PWTR-3` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 26/31/36 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC3813PWTR-5` | Texas Instruments | TSSOP-8 | boost/SEPIC controller | ≤11 | 13/15.5/18 |  | 1.92/2/2.05 |  |  | 7/10 | 2 |
+| `UCC3817AD` | Texas Instruments | SOIC-16 | boost controller | –/12/18 | 85/100/115 |  | 7.387/7.5/7.613 |  |  | 7/10 | 0 |
+| `UCC3818AD` | Texas Instruments | SOIC-16 | boost controller | –/12/18 | 85/100/115 |  | 7.387/7.5/7.613 |  |  | 7/10 | 0 |
+| `UCC3895DWTR` | Texas Instruments | SOIC-20 wide | ? controller | 10/–/16.5 |  |  |  |  |  | 6/10 | 0 |
+| `UCC3895PWTR` | Texas Instruments | TSSOP-20 | ? controller | 10/–/16.5 |  |  |  |  |  | 6/10 | 0 |
+| `UCC38C40DGK` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C40DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C41DGK` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C41DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C42DGK` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C42DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C43DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C43DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 50.5/53/55 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C44DGKR` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C44DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C45DGK` | Texas Instruments | VSSOP-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `UCC38C45DR` | Texas Instruments | SOIC-8 | boost/SEPIC controller | ≤18 | 25.25/26.5/27.5 |  | 2.45/2.5/2.55 |  |  | 8/10 | 2 |
+| `TMI7003C` | Toll Microelectronic | QFN3X3-20 | sync ? | 2.5/–/5.5 | 1500 | ≥1.5 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
 | `TMI3253S` | TOLL Microelectronic | SOT23-6 | sync buck | 4.5/–/18 | 450/600/750 | 3.7/4/4.5 | 0.588/0.6/0.612 | 80 | extended C478943 | 10/10 | 0 |
+| `XC9121D091MR-G` | Torex Semiconductor | SOT-23-5 | async boost | 1.8/–/6 | 85/100/115 |  | 0.882/0.9/0.918 |  |  | 6/10 | 0 |
+| `XC9140A331MR-G` | Torex Semiconductor | SOT-23-5 | sync boost | ≤5.5 |  |  |  |  |  | 4/10 | 0 |
+| `XC9142D50CMR-G` | Torex Semiconductor | SOT-23-5 | sync boost | ≤6 | 1020/1200/1380 | 1.07/1.3/2.3 |  |  |  | 8/10 | 0 |
+| `XC9148G50DER-G` | Torex Semiconductor | DFN-6 | sync boost | ≤6 | 2400/3000/3600 | 1.59/2.42/3.1 |  |  |  | 7/10 | 0 |
+| `XC9236A18CMR-G` | Torex Semiconductor | SOT-23-5 | sync buck | 2/–/6 | 1020/1200/1380 | 0.9/1.05/1.35 |  |  |  | 6/10 | 0 |
+| `XC9258B18CMR-G` | Torex Semiconductor | SOT-23-5 | sync buck | 2.5/–/5.5 | 1200 | 1.3/1.5/2.5 |  |  |  | 8/10 | 0 |
+| `XC9265C331MR-G` | Torex Semiconductor | SOT-23-5 | sync buck | 2/–/6 |  |  |  |  |  | 4/10 | 0 |
+| `XCL101C501BR-G` | Torex Semiconductor | CL-2025 module 2.5 x 2.0 mm | sync boost | ≤5.5 |  |  |  |  |  | 4/10 | 0 |
+| `XCL206F083CR-G` | Torex Semiconductor | CL-2025-02 module 2.5 x 2.0  | sync buck | 1.8/–/6 | 2550/3000/3450 | 0.9/1.05/1.35 | 0.784/0.8/0.816 |  |  | 7/10 | 0 |
+| `TSR 1-2450` | Traco Power | SIP-3 module | buck | 6.5/–/36 | 400/–/500 | 2.5 |  |  |  | 6/10 | 0 |
+| `TSR 1-4850WI` | Traco Power | SIP-3 module | buck | 9/–/72 | 150/–/250 |  |  |  |  | 6/10 | 0 |
+| `TSR 2-2450` | Traco Power | SIP-3 module | buck | 6.5/–/36 | 410 |  |  |  |  | 5/10 | 0 |
+| `U6215A` | UNI-Semiconductor | SOP-7 | async ? | 5/–/21 |  |  | 1.97/2/2.03 |  |  | 4/10 | 0 |
+| `SiC401ACD-T1-GE3` | Vishay | PowerPAK MLP32-55G | sync buck | 3/–/17 | 300 | 12.75/15/17.25 | 0.594/0.6/0.606 | 80 |  | 9/10 | 0 |
+| `SiC431AED-T1-GE3` | Vishay | PowerPAK MLP44-24L | sync buck | 4.5/–/24 |  | 32 | 0.594/0.6/0.606 | –/50/65 |  | 9/10 | 0 |
+| `SiC431BED-T1-GE3` | Vishay | PowerPAK MLP44-24L | sync buck | 4.5/–/24 |  | 32 | 0.594/0.6/0.606 | –/50/65 |  | 9/10 | 0 |
+| `SiC431CED-T1-GE3` | Vishay | PowerPAK MLP44-24L | sync buck | 3/–/24 |  | 32 | 0.594/0.6/0.606 | –/50/65 |  | 9/10 | 0 |
+| `SiC431DED-T1-GE3` | Vishay | PowerPAK MLP44-24L | sync buck | 3/–/24 |  | 32 | 0.594/0.6/0.606 | –/50/65 |  | 9/10 | 0 |
+| `SiC437AED-T1-GE3` | Vishay | PowerPAK MLP44-24L | sync buck | 4.5/–/28 |  |  | 0.594/0.6/0.606 | –/50/65 |  | 8/10 | 0 |
+| `SiC437BED-T1-GE3` | Vishay | PowerPAK MLP44-24L | sync buck | 4.5/–/28 |  |  | 0.594/0.6/0.606 | –/50/65 |  | 8/10 | 0 |
+| `SiC450ED-T1-GE3` | Vishay | PowerPAK MLP34-57 | sync buck | 4.5/–/20 | 540/600/660 |  |  | 50 |  | 8/10 | 0 |
+| `SiC461ED-T1-GE3` | Vishay | PowerPAK MLP55-27L | sync buck | 4.5/–/60 |  | 10.4/13/15.6 | 0.792/0.8/0.808 | –/90/110 |  | 9/10 | 0 |
+| `SiC463ED-T1-GE3` | Vishay | PowerPAK MLP55-27L | sync buck | 4.5/–/60 |  | 4.8/6/7.2 | 0.792/0.8/0.808 | –/90/110 |  | 9/10 | 0 |
+| `SiC464ED-T1-GE3` | Vishay | PowerPAK MLP55-27L | sync buck | 4.5/–/60 |  | 3.2/4/4.8 | 0.792/0.8/0.808 | –/90/110 |  | 9/10 | 0 |
+| `SiC466ED-T1-GE3` | Vishay | PowerPAK MLP55-27L | sync buck | 4.5/–/60 |  |  | 0.792/0.8/0.808 | –/45/100 |  | 8/10 | 0 |
+| `SiC477ED-T1-GE3` | Vishay | PowerPAK MLP55-27L | sync buck | 4.5/–/55 |  |  | 0.792/0.8/0.808 | –/45/100 |  | 8/10 | 0 |
 | `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 9/10 | 1 |
+| `171010502` | Wuerth Elektronik | LGA-6EP 3.2 x 2.5 mm | sync buck | 2.5/–/5.5 | 3600/4000/4400 | 1.5/2.3/3 | 0.784/0.8/0.816 |  |  | 9/10 | 0 |
+| `171050601` | Wuerth Elektronik | TO-263-7EP module | sync buck | 6/–/36 | 711/812/914 | ≥5.4 | 0.776/0.796/0.816 |  |  | 9/10 | 0 |
+| `173010535` | Wuerth Elektronik | SIP-3 module | buck | 8/–/36 | 520 | 2.5/3.2/3.8 |  |  |  | 6/10 | 0 |
+| `173950536` | Wuerth Elektronik | SIP-3 module | buck | 6.5/–/36 | 550/710/850 | 1.5 |  |  |  | 6/10 | 0 |
+| `PN8016SSC-R1B` | Wuxi Chipown Micro-electronics | SOP-7 | sync buck-boost |  |  | 0.49/0.54/0.59 | 2.45/2.5/2.55 |  |  | 5/10 | 0 |
+| `PN8034NSC-T1` | Wuxi Chipown Micro-electronics | DIP-7 | sync buck-boost |  |  | 0.49/0.59/0.69 | 12.3 |  |  | 5/10 | 0 |
+| `PN8034SSC-R1B` | Wuxi Chipown Micro-electronics | SOP-7 | sync buck-boost |  |  | 0.49/0.59/0.69 | 12.3 |  |  | 5/10 | 0 |
+| `PN8370NEC-T1H` | Wuxi Chipown Micro-electronics | DIP-8 | ? | 8/–/30 |  |  | 2.475/2.5/2.525 |  |  | 6/10 | 0 |
+| `PN8370SSC-R1H` | Wuxi Chipown Micro-electronics | SOP-7 | ? | 8/–/30 |  |  | 2.475/2.5/2.525 |  |  | 6/10 | 0 |
+| `TX4138` | XDS | SO-8 with exposed pad | async buck | 4.5/–/60 | 160/200/240 |  | 0.785/0.805/0.825 | 100 |  | 8/10 | 0 |
+| `TX4139` | XDS | ESOIC8 | async buck | 4.5/–/75 | 160/200/240 | 1.2/1.35/1.5 | 0.785/0.805/0.825 | 100 |  | 9/10 | 0 |
+| `XL4005E1` | XLSEMI | TO-263-5L | async buck | 5/–/32 | 240/300/360 | 8 | 0.776/0.8/0.824 |  |  | 9/10 | 0 |
 | `XL4015E1` | XLSEMI | TO263-5L | async buck | 8/–/36 | 144/180/216 | 7 | 1.225/1.25/1.275 |  |  | 9/10 | 0 |
+| `XL4016E1` | XLSEMI | TO-220-5L | async buck | 8/–/36 | 144/180/216 | 14 | 1.225/1.25/1.275 |  |  | 9/10 | 0 |
+| `XL6001E1` | XLSEMI | SOP-8 | async boost | 3.6/–/24 | 320/400/480 | 2 | 0.209/0.22/0.231 |  |  | 9/10 | 0 |
+| `XL6007E1` | XLSEMI | SOP-8 | async boost/SEPIC/inverting | 3.6/–/24 | 320/400/480 | 2 | 1.213/1.25/1.287 |  |  | 9/10 | 0 |
+| `XL6008E1` | XLSEMI | TO-252-5L | async boost/SEPIC/inverting | 3.6/–/32 | 320/400/480 | 3 | 1.213/1.25/1.287 |  |  | 9/10 | 0 |
+| `XL6019E1` | XLSEMI | TO-263-5L | async boost/SEPIC/inverting | 5/–/40 | 144/180/253 | 5 | 1.213/1.25/1.287 |  |  | 9/10 | 0 |
+| `XL7005A` | XLSemi | SOP8-EP | async buck | 5/–/80 | 120/150/180 | 0.5 | 1.225/1.25/1.275 |  |  | 9/10 | 0 |
+| `XL7015E1` | XLSEMI | TO-252-5L | async buck | 5/–/80 | 120/150/180 | 1 | 1.225/1.25/1.275 |  |  | 9/10 | 0 |
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
 
-### Regulators (643)
+### Regulators (1482)
 
 | MPN | Maker | Package | VIN V | VOUT V | IOUT A | dropout mV | at A | IQ µA | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `S-1167B30-M5T1U` | ABLIC | SOT-23-5 | 2/–/6.5 | 2.97/3/3.03 | ≥0.15 | –/150/230 | 0.1 | –/9/16 |  |  | 11/16 | 0 |
+| `S-1167B33-M5T1U` | ABLIC | SOT-23-5 | 2/–/6.5 | 3.267/3.3/3.333 | ≥0.15 | –/140/210 | 0.1 | –/9/16 |  |  | 10/16 | 0 |
+| `S-1167B50-M5T1U` | ABLIC | SOT-23-5 | 2/–/6.5 | 4.95/5/5.05 | ≥0.15 | –/140/210 | 0.1 | –/9/16 |  |  | 12/16 | 0 |
+| `S-1170B30UC-OTPTFU` | ABLIC | SOT-89-5 | 2/–/6.5 | 2.97/3/3.03 | ≥0.8 | –/120/180 | 0.3 | –/80/160 |  |  | 12/16 | 0 |
+| `S-1170B33UC-OTSTFU` | ABLIC | SOT-89-5 | 2/–/6.5 | 3.267/3.3/3.333 | ≥0.8 | –/120/180 | 0.3 | –/80/160 |  |  | 10/16 | 0 |
+| `S-1170B50UC-OUJTFU` | ABLIC | SOT-89-5 | 2/–/6.5 | 4.95/5/5.05 | ≥0.8 | –/120/180 | 0.3 | –/80/160 |  |  | 12/16 | 0 |
+| `S-1206B30-M3T1U` | ABLIC | SOT-23-3 | 1.7/–/6.5 | 2.97/3/3.03 | ≥0.25 | –/150/230 | 0.1 | –/1/1.5 |  |  | 11/16 | 0 |
+| `S-1206B33-M3T1U` | ABLIC | SOT-23-3 | 1.7/–/6.5 | 3.267/3.3/3.333 | ≥0.25 | –/150/230 | 0.1 | –/1/1.5 |  |  | 9/16 | 0 |
+| `S-1206B50-M3T1U` | ABLIC | SOT-23-3 | 1.7/–/6.5 | 4.95/5/5.05 | ≥0.25 | –/150/230 | 0.1 | –/1/1.5 |  |  | 11/16 | 0 |
+| `S-1313A18-M5T1U3` | ABLIC | SOT-23-5 | 1.5/–/5.5 | 1.782/1.8/1.818 | ≥0.2 | –/270/580 | 0.1 | –/0.9/1.35 |  |  | 9/16 | 0 |
+| `S-1313A25-M5T1U3` | ABLIC | SOT-23-5 | 1.5/–/5.5 | 2.475/2.5/2.525 | ≥0.2 | –/180/380 | 0.1 | –/0.9/1.35 |  |  | 11/16 | 0 |
+| `S-1313A33-M5T1U3` | ABLIC | SOT-23-5 | 1.5/–/5.5 | 3.267/3.3/3.333 | ≥0.2 | –/160/320 | 0.1 | –/0.9/1.35 |  |  | 9/16 | 0 |
+| `S-1333A18-M5T1U3` | ABLIC | SOT-23-5 | 1.5/–/5.5 | 1.782/1.8/1.818 | ≥0.3 | –/220/430 | 0.1 | –/25/38 |  |  | 10/16 | 0 |
+| `S-1333A25-M5T1U3` | ABLIC | SOT-23-5 | 1.5/–/5.5 | 2.475/2.5/2.525 | ≥0.3 | –/160/310 | 0.1 | –/25/38 |  |  | 12/16 | 0 |
+| `S-1333A33-M5T1U3` | ABLIC | SOT-23-5 | 1.5/–/5.5 | 3.267/3.3/3.333 | ≥0.3 | –/130/270 | 0.1 | –/25/38 |  |  | 10/16 | 0 |
+| `S-812C33AUA-C2NT2U` | ABLIC | SOT-89-3 | ≤16 | 3.234/3.3/3.366 | ≥0.05 | –/230/410 | 0.01 | –/1/1.8 |  |  | 8/16 | 0 |
+| `S-812C33BMC-C4NT2U` | ABLIC | SOT-23-5 | ≤16 | 3.234/3.3/3.366 | ≥0.05 | –/230/410 | 0.01 | –/1/1.8 |  |  | 8/16 | 0 |
+| `S-812C50AUA-C3ET2U` | ABLIC | SOT-89-3 | ≤16 | 4.9/5/5.1 | ≥0.075 | –/120/250 | 0.01 | –/1.2/2.1 |  |  | 9/16 | 0 |
+| `S-812C50BMC-C5ET2U` | ABLIC | SOT-23-5 | ≤16 | 4.9/5/5.1 | ≥0.075 | –/120/250 | 0.01 | –/1.2/2.1 |  |  | 9/16 | 0 |
 | `AMS1117` | Advanced Monolithic Systems | SOT-223 |  | ≥1.25 | ≤1 | –/1100/1300 | 0.8 |  | 90 |  | 8/16 | 0 |
 | `AMS1117-1.5` | Advanced Monolithic Systems | SOT-223 |  | 1.455/1.5/1.545 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 11/16 | 0 |
 | `AMS1117-1.8` | Advanced Monolithic Systems | SOT-223 |  | 1.746/1.8/1.854 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 11/16 | 0 |
@@ -243,7 +2474,30 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AMS1117-2.85` | Advanced Monolithic Systems | SOT-223 |  | 2.7645/2.85/2.9355 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 11/16 | 0 |
 | `AMS1117-3.3` | Advanced Monolithic Systems | SOT-223 |  | 3.201/3.3/3.399 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 11/16 | 0 |
 | `AMS1117-5.0` | Advanced Monolithic Systems | SOT-223 |  | 4.85/5/5.15 | ≤1 | –/1100/1300 | 0.8 | –/5000/11000 | 90 |  | 11/16 | 0 |
+| `ADP150AUJZ-1.8-R7` | Analog Devices | SOT-23-5 | 2.2/–/5.5 | 1.755/1.8/1.827 | ≥0.15 | –/105/160 | 0.15 | –/10/22 | 170 |  | 16/16 | 0 |
+| `ADP150AUJZ-2.5-R7` | Analog Devices | SOT-23-5 | 2.2/–/5.5 | 2.4375/2.5/2.5375 | ≥0.15 | –/105/160 | 0.15 | –/10/22 | 170 |  | 16/16 | 0 |
+| `ADP150AUJZ-2.8-R7` | Analog Devices | SOT-23-5 | 2.2/–/5.5 | 2.73/2.8/2.842 | ≥0.15 | –/105/160 | 0.15 | –/10/22 | 170 |  | 16/16 | 0 |
+| `ADP150AUJZ-3.0-R7` | Analog Devices | SOT-23-5 | 2.2/–/5.5 | 2.925/3/3.045 | ≥0.15 | –/105/160 | 0.15 | –/10/22 | 170 |  | 16/16 | 0 |
+| `ADP150AUJZ-3.3-R7` | Analog Devices | SOT-23-5 | 2.2/–/5.5 | 3.2175/3.3/3.3495 | ≥0.15 | –/105/160 | 0.15 | –/10/22 | 170 |  | 16/16 | 0 |
+| `ADP7118ACPZN-3.3-R7` | Analog Devices | DFN-6 | 2.7/–/20 | 3.2406/3.3/3.3594 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 72.1 |  | 15/16 | 0 |
+| `ADP7118ACPZN-5.0-R7` | Analog Devices | DFN-6 | 2.7/–/20 | 4.91/5/5.09 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 72.1 |  | 15/16 | 0 |
+| `ADP7118ACPZN-R7` | Analog Devices | DFN-6 | 2.7/–/20 | ≥1.2 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 72.1 |  | 13/16 | 0 |
+| `ADP7118ARDZ-3.3-R7` | Analog Devices | SO-8 | 2.7/–/20 | 3.2406/3.3/3.3594 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 52.7 |  | 15/16 | 0 |
+| `ADP7118ARDZ-5.0-R7` | Analog Devices | SO-8 | 2.7/–/20 | 4.91/5/5.09 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 52.7 |  | 15/16 | 0 |
+| `ADP7118ARDZ-R7` | Analog Devices | SO-8 | 2.7/–/20 | ≥1.2 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 52.7 |  | 13/16 | 0 |
+| `ADP7118AUJZ-1.8-R7` | Analog Devices | SOT-23-5 | 2.7/–/20 | 1.7676/1.8/1.8324 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 170 |  | 15/16 | 0 |
+| `ADP7118AUJZ-2.5-R7` | Analog Devices | SOT-23-5 | 2.7/–/20 | 2.455/2.5/2.545 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 170 |  | 15/16 | 0 |
+| `ADP7118AUJZ-3.3-R7` | Analog Devices | SOT-23-5 | 2.7/–/20 | 3.2406/3.3/3.3594 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 170 |  | 15/16 | 0 |
+| `ADP7118AUJZ-5.0-R7` | Analog Devices | SOT-23-5 | 2.7/–/20 | 4.91/5/5.09 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 170 |  | 15/16 | 0 |
+| `ADP7118AUJZ-R7` | Analog Devices | SOT-23-5 | 2.7/–/20 | ≥1.2 | ≤0.2 | –/200/420 | 0.2 | –/50/140 | 170 |  | 13/16 | 0 |
 | `LT3045EDD#PBF` | Analog Devices | DFN-10 3x3 | 2/–/20 | 0/–/15 | ≤0.5 | –/260/450 | 0.5 | 2200 | 34 |  | 15/16 | 0 |
+| `LT3094EDD#PBF` | Analog Devices | DFN-12 3x3 | 2.3/–/20 | 0/–/19.5 | ≤0.5 | –/235/410 | 0.5 | 2350 | 34 |  | 15/16 | 0 |
+| `LT3094EMSE#PBF` | Analog Devices | MSOP-12 with pad | 2.3/–/20 | 0/–/19.5 | ≤0.5 | –/235/410 | 0.5 | 2350 | 33 |  | 15/16 | 0 |
+| `LT3094HDD#PBF` | Analog Devices | DFN-12 3x3 | 2.3/–/20 | 0/–/19.5 | ≤0.5 | –/235/410 | 0.5 | 2350 | 34 |  | 15/16 | 0 |
+| `LT3094HMSE#PBF` | Analog Devices | MSOP-12 with pad | 2.3/–/20 | 0/–/19.5 | ≤0.5 | –/235/410 | 0.5 | 2350 | 33 |  | 15/16 | 0 |
+| `LT3094IDD#PBF` | Analog Devices | DFN-12 3x3 | 2.3/–/20 | 0/–/19.5 | ≤0.5 | –/235/410 | 0.5 | 2350 | 34 |  | 15/16 | 0 |
+| `LT3094IMSE#PBF` | Analog Devices | MSOP-12 with pad | 2.3/–/20 | 0/–/19.5 | ≤0.5 | –/235/410 | 0.5 | 2350 | 33 |  | 15/16 | 0 |
+| `LT3094MPDD#PBF` | Analog Devices | DFN-12 3x3 | 2.3/–/20 | 0/–/19.5 | ≤0.5 | –/235/410 | 0.5 | 2350 | 34 |  | 15/16 | 0 |
 | `LT1761ES5-1.2#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 1.15/1.2/1.24 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 15/16 | 0 |
 | `LT1761ES5-1.5#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 1.436/1.5/1.555 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 15/16 | 0 |
 | `LT1761ES5-1.8#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 1.725/1.8/1.86 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 15/16 | 0 |
@@ -255,6 +2509,11 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LT1761ES5-5#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 4.85/5/5.12 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 15/16 | 0 |
 | `LT1761ES5-BYP#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 1.22/–/20 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 15/16 | 0 |
 | `LT1761ES5-SD#PBF` | Analog Devices | TSOT-23-5 | 2.3/–/20 | 1.22/–/20 | ≤0.1 | –/300/450 | 0.1 | –/20/45 | 250 |  | 15/16 | 0 |
+| `LT1962EMS8#TRPBF` | Analog Devices | MSOP-8 | 2.3/–/20 | 1.22/–/20 | ≤0.3 | –/270/430 | 0.3 | –/30/75 | 125 |  | 14/16 | 0 |
+| `LT1962EMS8-1.8#TRPBF` | Analog Devices | MSOP-8 | 2.8/–/20 | 1.755/1.8/1.845 | ≤0.3 | –/270/430 | 0.3 | –/30/75 | 125 |  | 16/16 | 0 |
+| `LT1962EMS8-2.5#TRPBF` | Analog Devices | MSOP-8 | 3.5/–/20 | 2.435/2.5/2.565 | ≤0.3 | –/270/430 | 0.3 | –/30/75 | 125 |  | 16/16 | 0 |
+| `LT1962EMS8-3.3#TRPBF` | Analog Devices | MSOP-8 | 4.3/–/20 | 3.22/3.3/3.38 | ≤0.3 | –/270/430 | 0.3 | –/30/75 | 125 |  | 16/16 | 0 |
+| `LT1962EMS8-5#TRPBF` | Analog Devices | MSOP-8 | 6/–/20 | 4.875/5/5.125 | ≤0.3 | –/270/430 | 0.3 | –/30/75 | 125 |  | 16/16 | 0 |
 | `LT1964ES5-5#PBF` | Analog Devices | SOT-23-5 | 6/–/20 | 4.85/5/5.15 | ≤0.2 | –/340/490 | 0.2 | –/30/70 | 125/–/250 |  | 15/16 | 0 |
 | `LT1964ES5-BYP#PBF` | Analog Devices | SOT-23-5 | 2.8/–/20 | 1.22/–/20 | ≤0.2 | –/340/490 | 0.2 | –/30/70 | 125/–/250 |  | 15/16 | 0 |
 | `LT1964ES5-SD#PBF` | Analog Devices | SOT-23-5 | 2.8/–/20 | 1.22/–/20 | ≤0.2 | –/340/490 | 0.2 | –/30/70 | 125/–/250 |  | 15/16 | 0 |
@@ -322,12 +2581,53 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AP2210N-3.6TRG1` | Diodes Incorporated | SOT-23-3 | 2.5/–/13.2 | 3.564/3.6/3.636 | ≥0.3 | –/250/400 | 0.3 | –/100/150 | 200 |  | 14/16 | 0 |
 | `AP2210N-4.0TRG1` | Diodes Incorporated | SOT-23-3 | 2.5/–/13.2 | 3.96/4/4.04 | ≥0.3 | –/250/400 | 0.3 | –/100/150 | 200 |  | 14/16 | 0 |
 | `AP2210N-5.0TRG1` | Diodes Incorporated | SOT-23-3 | 2.5/–/13.2 | 4.95/5/5.05 | ≥0.3 | –/250/400 | 0.3 | –/100/150 | 200 |  | 14/16 | 0 |
+| `AP7335-18WG-7` | Diodes Incorporated | SOT-25 | 2/–/6 | 1.764/1.8/1.836 | ≤0.3 | –/170/300 | 0.3 | –/35/80 | 187 |  | 14/16 | 0 |
+| `AP7335-28WG-7` | Diodes Incorporated | SOT-25 | 2/–/6 | 2.744/2.8/2.856 | ≤0.3 | –/150/200 | 0.3 | –/35/80 | 187 |  | 12/16 | 0 |
+| `AP7335-33WG-7` | Diodes Incorporated | SOT-25 | 2/–/6 | 3.234/3.3/3.366 | ≤0.3 | –/150/200 | 0.3 | –/35/80 | 187 |  | 14/16 | 0 |
+| `AP7335-WG-7` | Diodes Incorporated | SOT-25 | 2/–/6 | 0.8/–/5 | ≤0.3 | –/170/300 | 0.3 | –/35/80 | 187 |  | 11/16 | 0 |
+| `AP7343-12W5-7` | Diodes Incorporated | SOT-25 | 1.7/–/5.25 | 1.18/1.2/1.22 | ≥0.3 | –/460/720 | 0.3 | –/35/60 | 179 |  | 10/16 | 0 |
+| `AP7343-18W5-7` | Diodes Incorporated | SOT-25 | 1.7/–/5.25 | 1.78/1.8/1.82 | ≥0.3 | –/300/410 | 0.3 | –/35/60 | 179 |  | 13/16 | 0 |
+| `AP7343-28W5-7` | Diodes Incorporated | SOT-25 | 1.7/–/5.25 | 2.772/2.8/2.828 | ≥0.3 | –/250/320 | 0.3 | –/35/60 | 179 |  | 13/16 | 0 |
+| `AP7343-33W5-7` | Diodes Incorporated | SOT-25 | 1.7/–/5.25 | 3.267/3.3/3.333 | ≥0.3 | –/220/310 | 0.3 | –/35/60 | 179 |  | 13/16 | 0 |
+| `AP7343D-18W5-7` | Diodes Incorporated | SOT-25 | 1.7/–/5.25 | 1.78/1.8/1.82 | ≥0.3 | –/300/410 | 0.3 | –/35/60 | 179 |  | 13/16 | 0 |
+| `AP7343D-28W5-7` | Diodes Incorporated | SOT-25 | 1.7/–/5.25 | 2.772/2.8/2.828 | ≥0.3 | –/250/320 | 0.3 | –/35/60 | 179 |  | 13/16 | 0 |
+| `AP7343D-33W5-7` | Diodes Incorporated | SOT-25 | 1.7/–/5.25 | 3.267/3.3/3.333 | ≥0.3 | –/220/310 | 0.3 | –/35/60 | 179 |  | 13/16 | 0 |
 | `AP7361C-12E-13` | Diodes Incorporated | SOT-223 | 2.2/–/6 | 1.185/1.2/1.215 | ≥1 | 710 | 1 | –/60/80 | 110 |  | 15/16 | 0 |
+| `AP7361C-12FGE-7` | Diodes Incorporated | DFN-8 | 2.2/–/6 | 1.185/1.2/1.215 | ≥1 | 710 | 1 | –/60/80 | 70 |  | 15/16 | 0 |
 | `AP7361C-15E-13` | Diodes Incorporated | SOT-223 | 2.2/–/6 | 1.485/1.5/1.515 | ≥1 | 570 | 1 | –/60/80 | 110 |  | 15/16 | 0 |
+| `AP7361C-15FGE-7` | Diodes Incorporated | DFN-8 | 2.2/–/6 | 1.485/1.5/1.515 | ≥1 | 570 | 1 | –/60/80 | 70 |  | 15/16 | 0 |
 | `AP7361C-18E-13` | Diodes Incorporated | SOT-223 | 2.2/–/6 | 1.782/1.8/1.818 | ≥1 | 570 | 1 | –/60/80 | 110 |  | 15/16 | 0 |
+| `AP7361C-18FGE-7` | Diodes Incorporated | DFN-8 | 2.2/–/6 | 1.782/1.8/1.818 | ≥1 | 570 | 1 | –/60/80 | 70 |  | 15/16 | 0 |
+| `AP7361C-18Y5-13` | Diodes Incorporated | SOT-89-5 | 2.2/–/6 | 1.782/1.8/1.818 | ≥1 | 570 | 1 | –/60/80 | 150 |  | 15/16 | 0 |
 | `AP7361C-25E-13` | Diodes Incorporated | SOT-223 | 2.2/–/6 | 2.475/2.5/2.525 | ≥1 | 440 | 1 | –/60/80 | 110 |  | 15/16 | 0 |
+| `AP7361C-25FGE-7` | Diodes Incorporated | DFN-8 | 2.2/–/6 | 2.475/2.5/2.525 | ≥1 | 440 | 1 | –/60/80 | 70 |  | 15/16 | 0 |
 | `AP7361C-28E-13` | Diodes Incorporated | SOT-223 | 2.2/–/6 | 2.772/2.8/2.828 | ≥1 | 340 | 1 | –/60/80 | 110 |  | 15/16 | 0 |
+| `AP7361C-28FGE-7` | Diodes Incorporated | DFN-8 | 2.2/–/6 | 2.772/2.8/2.828 | ≥1 | 340 | 1 | –/60/80 | 70 |  | 15/16 | 0 |
 | `AP7361C-33E-13` | Diodes Incorporated | SOT-223 | 2.2/–/6 | 3.267/3.3/3.333 | ≥1 | 340 | 1 | –/60/80 | 110 |  | 15/16 | 0 |
+| `AP7361C-33FGE-7` | Diodes Incorporated | DFN-8 | 2.2/–/6 | 3.267/3.3/3.333 | ≥1 | 340 | 1 | –/60/80 | 70 |  | 15/16 | 0 |
+| `AP7361C-33Y5-13` | Diodes Incorporated | SOT-89-5 | 2.2/–/6 | 3.267/3.3/3.333 | ≥1 | 340 | 1 | –/60/80 | 150 |  | 15/16 | 0 |
+| `AP7361C-FGE-7` | Diodes Incorporated | DFN-8 | 2.2/–/6 | 0.8/–/5 | ≥1 |  |  | –/60/80 | 70 |  | 11/16 | 0 |
+| `AP7361C-Y5-13` | Diodes Incorporated | SOT-89-5 | 2.2/–/6 | 0.8/–/5 | ≥1 |  |  | –/60/80 | 150 |  | 11/16 | 0 |
+| `AP7366-12W5-7` | Diodes Incorporated | SOT-23-5 | 2.2/–/6 | 1.185/1.2/1.215 | 0/–/0.6 | –/800/1000 | 0.6 | –/60/80 | 169 |  | 13/16 | 0 |
+| `AP7366-18W5-7` | Diodes Incorporated | SOT-23-5 | 2.2/–/6 | 1.782/1.8/1.818 | 0/–/0.6 | –/320/420 | 0.6 | –/60/80 | 169 |  | 13/16 | 0 |
+| `AP7366-25W5-7` | Diodes Incorporated | SOT-23-5 | 2.2/–/6 | 2.475/2.5/2.525 | 0/–/0.6 | –/250/380 | 0.6 | –/60/80 | 169 |  | 13/16 | 0 |
+| `AP7366-28W5-7` | Diodes Incorporated | SOT-23-5 | 2.2/–/6 | 2.772/2.8/2.828 | 0/–/0.6 | –/230/350 | 0.6 | –/60/80 | 169 |  | 13/16 | 0 |
+| `AP7366-33W5-7` | Diodes Incorporated | SOT-23-5 | 2.2/–/6 | 3.267/3.3/3.333 | 0/–/0.6 | –/210/320 | 0.6 | –/60/80 | 169 |  | 13/16 | 0 |
+| `AP7370-18SA-7` | Diodes Incorporated | SOT-23 | 3.2/–/18 | 1.764/1.8/1.836 | ≤0.15 |  |  | –/1.5/2.5 | 205 |  | 9/16 | 0 |
+| `AP7370-33SA-7` | Diodes Incorporated | SOT-23 | 3.2/–/18 | 3.267/3.3/3.333 | ≤0.3 | –/500/600 | 0.1 | –/1.5/2.5 | 205 |  | 13/16 | 0 |
+| `AP7370-33W5-7` | Diodes Incorporated | SOT-25 | 3.2/–/18 | 3.267/3.3/3.333 | ≤0.3 | –/500/600 | 0.1 | –/1.5/2.5 | 155 |  | 13/16 | 0 |
+| `AP7370-33Y-13` | Diodes Incorporated | SOT-89 | 3.2/–/18 | 3.267/3.3/3.333 | ≤0.3 | –/500/600 | 0.1 | –/1.5/2.5 | 126 |  | 13/16 | 0 |
+| `AP7370-50SA-7` | Diodes Incorporated | SOT-23 | 3.2/–/18 | 4.95/5/5.05 | ≤0.3 | –/450/550 | 0.1 | –/1.5/2.5 | 205 |  | 12/16 | 0 |
+| `AP7370-50W5-7` | Diodes Incorporated | SOT-25 | 3.2/–/18 | 4.95/5/5.05 | ≤0.3 | –/450/550 | 0.1 | –/1.5/2.5 | 155 |  | 12/16 | 0 |
+| `AP7370-50Y-13` | Diodes Incorporated | SOT-89 | 3.2/–/18 | 4.95/5/5.05 | ≤0.3 | –/450/550 | 0.1 | –/1.5/2.5 | 126 |  | 12/16 | 0 |
+| `AP7375-18SA-7` | Diodes Incorporated | SOT-23 | 3/–/45 | 1.764/1.8/1.836 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 164 |  | 13/16 | 0 |
+| `AP7375-18W5-7` | Diodes Incorporated | SOT-23-5 | 3/–/45 | 1.764/1.8/1.836 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 153 |  | 13/16 | 0 |
+| `AP7375-30SA-7` | Diodes Incorporated | SOT-23 | 3/–/45 | 2.94/3/3.06 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 164 |  | 13/16 | 0 |
+| `AP7375-30W5-7` | Diodes Incorporated | SOT-23-5 | 3/–/45 | 2.94/3/3.06 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 153 |  | 13/16 | 0 |
+| `AP7375-33SA-7` | Diodes Incorporated | SOT-23 | 3/–/45 | 3.234/3.3/3.366 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 164 |  | 14/16 | 0 |
+| `AP7375-33W5-7` | Diodes Incorporated | SOT-23-5 | 3/–/45 | 3.234/3.3/3.366 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 153 |  | 14/16 | 0 |
+| `AP7375-50SA-7` | Diodes Incorporated | SOT-23 | 3/–/45 | 4.9/5/5.1 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 164 |  | 14/16 | 0 |
+| `AP7375-50W5-7` | Diodes Incorporated | SOT-23-5 | 3/–/45 | 4.9/5/5.1 | 0.3/0.35/– | –/350/360 | 0.1 | –/2.1/5 | 153 |  | 14/16 | 0 |
 | `AZ1117CD-1.2TRG1` | Diodes Incorporated | TO-252-2 | ≤15 | 1.152/1.2/1.228 | ≤0.8 | –/1300/1400 | 0.8 | –/4000/6000 | 70 |  | 13/16 | 0 |
 | `AZ1117CD-1.5TRG1` | Diodes Incorporated | TO-252-2 | ≤15 | 1.47/1.5/1.53 | ≤0.8 | –/1300/1400 | 0.8 | –/4000/6000 | 70 |  | 13/16 | 0 |
 | `AZ1117CD-1.8TRG1` | Diodes Incorporated | TO-252-2 | ≤15 | 1.764/1.8/1.836 | ≤0.8 | –/1300/1400 | 0.8 | –/4000/6000 | 70 |  | 13/16 | 0 |
@@ -356,8 +2656,28 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `AZ1117EH-3.3TRG1` | Diodes Incorporated | SOT-223 | ≤13 | 3.234/3.3/3.366 | ≥1 | –/1100/1300 | 1 | –/3500/6000 | 65 |  | 14/16 | 0 |
 | `AZ1117EH-5.0TRG1` | Diodes Incorporated | SOT-223 | ≤13 | 4.9/5/5.1 | ≥1 | –/1100/1300 | 1 | –/3500/6000 | 65 |  | 14/16 | 0 |
 | `AZ1117EH-ADJTRG1` | Diodes Incorporated | SOT-223 | ≤13 | ≥1.25 | ≥1 | –/1100/1300 | 1 |  | 65 |  | 11/16 | 0 |
+| `HE9073A18M5R` | Heermicr | SOT-23-5 | 2/–/7 | 1.782/1.8/1.818 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 220 |  | 14/16 | 0 |
+| `HE9073A18MR` | Heermicr | SOT-23-3 | 2/–/7 | 1.782/1.8/1.818 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 250 |  | 14/16 | 0 |
+| `HE9073A28MR` | Heermicr | SOT-23-3 | 2/–/7 | 2.772/2.8/2.828 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 250 |  | 14/16 | 0 |
+| `HE9073A30M5R` | Heermicr | SOT-23-5 | 2/–/7 | 2.97/3/3.03 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 220 |  | 14/16 | 0 |
+| `HE9073A30MR` | Heermicr | SOT-23-3 | 2/–/7 | 2.97/3/3.03 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 250 |  | 14/16 | 0 |
+| `HE9073A33M5R` | Heermicr | SOT-23-5 | 2/–/7 | 3.267/3.3/3.333 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 220 |  | 14/16 | 0 |
+| `HE9073A33MR` | Heermicr | SOT-23-3 | 2/–/7 | 3.267/3.3/3.333 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 250 |  | 14/16 | 0 |
+| `HE9073A50MR` | Heermicr | SOT-23-3 | 2/–/7 | 4.95/5/5.05 | 0.5 | –/200/250 | 0.2 | –/0.3/0.7 | 250 |  | 14/16 | 0 |
 | `HT7533-1` | Holtek Semiconductor | SOT-89 | ≤30 | 3.201/3.3/3.399 | 0.07/0.1/– | –/25/55 | 0.001 | –/2.5/4 | ≤200 |  | 8/16 | 0 |
 | `HT7550-1` | Holtek Semiconductor | SOT-89 | ≤30 | 4.85/5/5.15 | 0.1/0.15/– | –/25/55 | 0.001 | –/2.5/4 | ≤200 |  | 8/16 | 0 |
+| `TLE42754D` | Infineon Technologies | DPAK-5 | 5.5/–/42 | 4.9/5/5.1 | ≤0.45 | –/250/500 | 0.3 | –/150/200 | 27 |  | 16/16 | 0 |
+| `TLE42754E` | Infineon Technologies | HTSSOP-14 | 5.5/–/42 | 4.9/5/5.1 | ≤0.45 | –/250/500 | 0.3 | –/150/200 | 43 |  | 16/16 | 0 |
+| `TLE42754G` | Infineon Technologies | TO-263-5 | 5.5/–/42 | 4.9/5/5.1 | ≤0.45 | –/250/500 | 0.3 | –/150/200 | 22 |  | 16/16 | 0 |
+| `LP3993-33B3F` | LowPowerSemi | SOT-23-3 | ≤24 | 3.234/3.3/3.366 | 0.2 | 300 | 0.1 | 5 |  |  | 9/16 | 0 |
+| `LP3993-33X3F` | LowPowerSemi | SOT-89 | ≤24 | 3.234/3.3/3.366 | 0.2 | 300 | 0.1 | 5 |  |  | 9/16 | 0 |
+| `LP3993-50B3F` | LowPowerSemi | SOT-23-3 | ≤24 | 4.9/5/5.1 | 0.2 |  |  | 5 |  |  | 8/16 | 0 |
+| `LP3993-50X3F` | LowPowerSemi | SOT-89 | ≤24 | 4.9/5/5.1 | 0.2 |  |  | 5 |  |  | 8/16 | 0 |
+| `SPX1117M3-L-1-8/TR` | MaxLinear | SOT-223 | ≤10 | 1.764/1.8/1.836 | ≤0.8 | –/1100/1300 | 0.8 | –/5000/10000 |  |  | 13/16 | 0 |
+| `SPX1117M3-L-2-5/TR` | MaxLinear | SOT-223 | ≤10 | 2.45/2.5/2.55 | ≤0.8 | –/1100/1300 | 0.8 | –/5000/10000 |  |  | 13/16 | 0 |
+| `SPX1117M3-L-3-3/TR` | MaxLinear | SOT-223 | ≤10 | 3.234/3.3/3.366 | ≤0.8 | –/1100/1300 | 0.8 | –/5000/10000 |  |  | 13/16 | 0 |
+| `SPX1117M3-L-5-0/TR` | MaxLinear | SOT-223 | ≤12 | 4.9/5/5.1 | ≤0.8 | –/1100/1300 | 0.8 | –/5000/10000 |  |  | 13/16 | 0 |
+| `SPX1117M3-L/TR` | MaxLinear | SOT-223 |  | 1.25/–/15 | ≤0.8 | –/1100/1300 | 0.8 |  |  |  | 10/16 | 0 |
 | `SPX3819M5-L-1-8/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 1.764/1.8/1.836 | ≤0.5 |  |  | –/90/190 | 191 |  | 10/16 | 0 |
 | `SPX3819M5-L-2-5/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 2.45/2.5/2.55 | ≤0.5 | –/340/700 | 0.5 | –/90/190 | 191 |  | 12/16 | 0 |
 | `SPX3819M5-L-3-0/TR` | MaxLinear | SOT-23-5 | 2.5/–/16 | 2.94/3/3.06 | ≤0.5 | –/340/700 | 0.5 | –/90/190 | 191 |  | 12/16 | 0 |
@@ -420,6 +2740,15 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MCP1703AT-5002E/CB` | Microchip Technology | SOT-23A | 2.7/–/16 | 4.9/5/5.1 | ≥0.25 | –/330/650 | 0.25 | –/2/5 | 336 |  | 15/16 | 0 |
 | `MCP1703AT-5002E/DB` | Microchip Technology | SOT-223 | 2.7/–/16 | 4.9/5/5.1 | ≥0.25 | –/330/650 | 0.25 | –/2/5 | 62 |  | 15/16 | 0 |
 | `MCP1703AT-5002E/MB` | Microchip Technology | SOT-89 | 2.7/–/16 | 4.9/5/5.1 | ≥0.25 | –/330/650 | 0.25 | –/2/5 | 180 |  | 15/16 | 0 |
+| `MCP1755ST-1802E/DB` | Microchip Technology | SOT-223 | 3.6/–/16 | 1.764/1.8/1.836 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 62 |  | 15/16 | 0 |
+| `MCP1755ST-3302E/DB` | Microchip Technology | SOT-223 | 3.6/–/16 | 3.234/3.3/3.366 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 62 |  | 15/16 | 0 |
+| `MCP1755ST-5002E/DB` | Microchip Technology | SOT-223 | 3.6/–/16 | 4.9/5/5.1 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 62 |  | 16/16 | 0 |
+| `MCP1755T-1802E/DC` | Microchip Technology | SOT-223-5 | 3.6/–/16 | 1.764/1.8/1.836 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 62 |  | 15/16 | 0 |
+| `MCP1755T-1802E/OT` | Microchip Technology | SOT-23-5 | 3.6/–/16 | 1.764/1.8/1.836 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 256 |  | 15/16 | 0 |
+| `MCP1755T-3302E/DC` | Microchip Technology | SOT-223-5 | 3.6/–/16 | 3.234/3.3/3.366 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 62 |  | 15/16 | 0 |
+| `MCP1755T-3302E/OT` | Microchip Technology | SOT-23-5 | 3.6/–/16 | 3.234/3.3/3.366 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 256 |  | 15/16 | 0 |
+| `MCP1755T-5002E/DC` | Microchip Technology | SOT-223-5 | 3.6/–/16 | 4.9/5/5.1 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 62 |  | 16/16 | 0 |
+| `MCP1755T-5002E/OT` | Microchip Technology | SOT-23-5 | 3.6/–/16 | 4.9/5/5.1 | ≥0.3 | –/300/500 | 0.3 | –/68/100 | 256 |  | 16/16 | 0 |
 | `MCP1824-0802E/DC` | Microchip Technology | SOT-223-5 | 2.1/–/6 | 0.78/0.8/0.82 | ≥0.3 | –/200/320 | 0.3 | –/120/220 | 62 |  | 13/16 | 0 |
 | `MCP1824-1202E/DC` | Microchip Technology | SOT-223-5 | 2.1/–/6 | 1.17/1.2/1.23 | ≥0.3 | –/200/320 | 0.3 | –/120/220 | 62 |  | 12/16 | 0 |
 | `MCP1824-1802E/DC` | Microchip Technology | SOT-223-5 | 2.1/–/6 | 1.755/1.8/1.845 | ≥0.3 | –/200/320 | 0.3 | –/120/220 | 62 |  | 12/16 | 0 |
@@ -460,6 +2789,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MIC5504-2.5YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 2.425/2.5/2.575 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 13/16 | 0 |
 | `MIC5504-2.8YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 2.716/2.8/2.884 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 13/16 | 0 |
 | `MIC5504-3.3YM5-TR` | Microchip Technology | SOT-23-5 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≤0.3 | –/160/380 | 0.3 | –/38/55 | 253 |  | 13/16 | 0 |
+| `MIC5528-1.2YMX-TR` | Microchip Technology | DFN-6 | 2.5/–/5.5 | 1.164/1.2/1.236 | ≤0.5 | –/260/500 | 0.5 | –/38/55 | 173 |  | 14/16 | 0 |
+| `MIC5528-1.8YMX-T5` | Microchip Technology | DFN-6 | 2.5/–/5.5 | 1.746/1.8/1.854 | ≤0.5 | –/260/500 | 0.5 | –/38/55 | 173 |  | 14/16 | 0 |
+| `MIC5528-2.8YMX-TR` | Microchip Technology | DFN-6 | 2.5/–/5.5 | 2.716/2.8/2.884 | ≤0.5 | –/260/500 | 0.5 | –/38/55 | 173 |  | 14/16 | 0 |
+| `MIC5528-3.0YMX-T5` | Microchip Technology | DFN-6 | 2.5/–/5.5 | 2.91/3/3.09 | ≤0.5 | –/260/500 | 0.5 | –/38/55 | 173 |  | 14/16 | 0 |
+| `MIC5528-3.3YMT-TR` | Microchip Technology | DFN-6 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≤0.5 | –/260/500 | 0.5 | –/38/55 |  |  | 13/16 | 0 |
+| `MIC5528-3.3YMX-TR` | Microchip Technology | DFN-6 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≤0.5 | –/260/500 | 0.5 | –/38/55 | 173 |  | 14/16 | 0 |
 | `MIC5205-2.5YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 2.45/2.5/2.55 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 14/16 | 0 |
 | `MIC5205-2.8YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 2.744/2.8/2.856 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 14/16 | 0 |
 | `MIC5205-3.0YM5` | Microchip Technology | SOT-23-5 | 2.5/–/16 | 2.94/3/3.06 | ≤0.15 | –/165/350 | 0.15 | –/80/150 | 220 |  | 14/16 | 0 |
@@ -477,9 +2812,128 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MIC5225-3.0YM5` | Microchip Technology | SOT-23-5 | 2.3/–/16 | 2.94/3/3.06 | ≤0.15 | –/310/450 | 0.15 | –/29/50 | 235 |  | 14/16 | 0 |
 | `MIC5225-3.3YM5` | Microchip Technology | SOT-23-5 | 2.3/–/16 | 3.234/3.3/3.366 | ≤0.15 | –/310/450 | 0.15 | –/29/50 | 235 |  | 14/16 | 0 |
 | `MIC5225-5.0YM5` | Microchip Technology | SOT-23-5 | 2.3/–/16 | 4.9/5/5.1 | ≤0.15 | –/310/450 | 0.15 | –/29/50 | 235 |  | 14/16 | 0 |
+| `MIC5235-1.8YM5` | Microchip Technology | SOT-23-5 | 2.3/–/24 | 1.764/1.8/1.836 | ≤0.15 | –/310/500 | 0.15 | –/18/35 | 235 |  | 14/16 | 0 |
+| `MIC5235-2.5YM5` | Microchip Technology | SOT-23-5 | 2.3/–/24 | 2.45/2.5/2.55 | ≤0.15 | –/310/500 | 0.15 | –/18/35 | 235 |  | 14/16 | 0 |
+| `MIC5235-3.0YM5` | Microchip Technology | SOT-23-5 | 2.3/–/24 | 2.94/3/3.06 | ≤0.15 | –/310/500 | 0.15 | –/18/35 | 235 |  | 14/16 | 0 |
+| `MIC5235-3.3YM5` | Microchip Technology | SOT-23-5 | 2.3/–/24 | 3.234/3.3/3.366 | ≤0.15 | –/310/500 | 0.15 | –/18/35 | 235 |  | 14/16 | 0 |
+| `MIC5235-5.0YM5` | Microchip Technology | SOT-23-5 | 2.3/–/24 | 4.9/5/5.1 | ≤0.15 | –/310/500 | 0.15 | –/18/35 | 235 |  | 14/16 | 0 |
+| `MIC5365-1.2YC5` | Microchip Technology | SC-70-5 | 2.5/–/5.5 | 1.164/1.2/1.236 | ≥0.15 |  |  | –/29/39 | 256.5 |  | 11/16 | 0 |
+| `MIC5365-1.8YC5` | Microchip Technology | SC-70-5 | 2.5/–/5.5 | 1.746/1.8/1.854 | ≥0.15 |  |  | –/29/39 | 256.5 |  | 11/16 | 0 |
+| `MIC5365-1.8YD5` | Microchip Technology | TSOT-23-5 | 2.5/–/5.5 | 1.746/1.8/1.854 | ≥0.15 |  |  | –/29/39 | 253 |  | 11/16 | 0 |
+| `MIC5365-2.5YC5` | Microchip Technology | SC-70-5 | 2.5/–/5.5 | 2.425/2.5/2.575 | ≥0.15 | –/180/380 | 0.15 | –/29/39 | 256.5 |  | 13/16 | 0 |
+| `MIC5365-2.8YC5` | Microchip Technology | SC-70-5 | 2.5/–/5.5 | 2.716/2.8/2.884 | ≥0.15 | –/155/310 | 0.15 | –/29/39 | 256.5 |  | 13/16 | 0 |
+| `MIC5365-3.0YC5` | Microchip Technology | SC-70-5 | 2.5/–/5.5 | 2.91/3/3.09 | ≥0.15 | –/155/310 | 0.15 | –/29/39 | 256.5 |  | 13/16 | 0 |
+| `MIC5365-3.3YC5` | Microchip Technology | SC-70-5 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≥0.15 | –/155/310 | 0.15 | –/29/39 | 256.5 |  | 14/16 | 0 |
+| `MIC5365-3.3YD5` | Microchip Technology | TSOT-23-5 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≥0.15 | –/155/310 | 0.15 | –/29/39 | 253 |  | 14/16 | 0 |
+| `MIC5366-3.3YC5` | Microchip Technology | SC-70-5 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≥0.15 | –/155/310 | 0.15 | –/29/39 | 256.5 |  | 14/16 | 0 |
+| `ME6206A18M3G` | Microne | SOT-23-3 | ≤6 | 1.764/1.8/1.836 | 0.12 | 360 | 0.05 | 7 |  |  | 10/16 | 0 |
+| `ME6206A18XG` | Microne | SOT-23 | ≤6 | 1.764/1.8/1.836 | 0.12 | 360 | 0.05 | 7 |  |  | 10/16 | 0 |
+| `ME6206A30M3G` | Microne | SOT-23-3 | ≤6 | 2.94/3/3.06 | 0.3 | 380 | 0.2 | 8 |  |  | 10/16 | 0 |
+| `ME6206A30XG` | Microne | SOT-23 | ≤6 | 2.94/3/3.06 | 0.3 | 380 | 0.2 | 8 |  |  | 10/16 | 0 |
+| `ME6206A33M3G` | Microne | SOT-23-3 | ≤6 | 3.234/3.3/3.366 | 0.3 | 380 | 0.2 | 9 |  |  | 10/16 | 0 |
+| `ME6206A33XG` | Microne | SOT-23 | ≤6 | 3.234/3.3/3.366 | 0.3 | 380 | 0.2 | 9 |  |  | 10/16 | 0 |
+| `ME6212C18M5G` | Microne | SOT-23-5 | 2/–/6 | 1.764/1.8/1.836 | 0.25 | 400 | 0.2 | 50 |  |  | 10/16 | 0 |
+| `ME6212C28M5G` | Microne | SOT-23-5 | 2/–/6 | 2.744/2.8/2.856 | 0.35 | 220 | 0.2 | 60 |  |  | 10/16 | 0 |
+| `ME6212C30M5G` | Microne | SOT-23-5 | 2/–/6 | 2.94/3/3.06 | 0.35 | 210 | 0.2 | 60 |  |  | 10/16 | 0 |
+| `ME6212C33M5G` | Microne | SOT-23-5 | 2/–/6 | 3.234/3.3/3.366 | 0.35 | 260 | 0.2 | 50 |  |  | 10/16 | 0 |
+| `ME6217C18M5G` | Microne | SOT-23-5 | 2/–/6.5 | 1.782/1.8/1.818 | 0.8 | –/200/260 | 0.3 | –/100/130 |  |  | 10/16 | 0 |
+| `ME6217C33M5G` | Microne | SOT-23-5 | 2/–/6.5 | 3.267/3.3/3.333 | 0.8 | –/100/180 | 0.3 | –/100/130 |  |  | 10/16 | 0 |
+| `ME6217C50M5G` | Microne | SOT-23-5 | 2/–/6.5 | 4.95/5/5.05 | 0.8 | –/100/180 | 0.3 | –/100/130 |  |  | 11/16 | 0 |
+| `ME6208A30M3G` | Nanjing Micro One Electronics | SOT-23-3 | ≤18 | 2.97/3/3.03 | ≥0.15 | 1000 | 0.2 | –/3/5 | 230 |  | 9/16 | 0 |
+| `ME6208A30PG` | Nanjing Micro One Electronics | SOT-89-3 | ≤18 | 2.97/3/3.03 | ≥0.15 | 1000 | 0.2 | –/3/5 | 100 |  | 9/16 | 0 |
+| `ME6208A33M3G` | Nanjing Micro One Electronics | SOT-23-3 | ≤18 | 3.267/3.3/3.333 | ≥0.15 | 1000 | 0.2 | –/3/5 | 230 |  | 9/16 | 0 |
+| `ME6208A36M3G` | Nanjing Micro One Electronics | SOT-23-3 | ≤18 | 3.528/3.6/3.672 | ≥0.15 | 1000 | 0.2 | –/3/5 | 230 |  | 9/16 | 0 |
+| `ME6208A40PG` | Nanjing Micro One Electronics | SOT-89-3 | ≤18 | 3.92/4/4.08 | ≥0.15 | 1000 | 0.2 | –/3/5 | 100 |  | 9/16 | 0 |
+| `ME6208A44M3G` | Nanjing Micro One Electronics | SOT-23-3 | ≤18 | 4.312/4.4/4.488 | ≥0.15 | 1000 | 0.2 | –/3/5 | 230 |  | 9/16 | 0 |
+| `ME6208A50M3G` | Nanjing Micro One Electronics | SOT-23-3 | ≤18 | 4.95/5/5.05 | ≥0.15 | 1000 | 0.2 | –/3/5 | 230 |  | 9/16 | 0 |
 | `ME6211C25M5G-N` | Nanjing Micro One Electronics | SOT23-5 | 2/–/6 | 2.45/2.5/2.55 | ≤0.4 | 220 | 0.2 | 40 |  |  | 10/16 | 0 |
 | `ME6211C30M5G-N` | Nanjing Micro One Electronics | SOT23-5 | 2/–/6 | 2.94/3/3.06 | ≤0.5 | 210 | 0.2 | 60 |  |  | 10/16 | 0 |
 | `ME6211C33M5G-N` | Nanjing Micro One Electronics | SOT23-5 | 2/–/6 | 3.234/3.3/3.366 | ≤0.5 | 260 | 0.2 | 60 |  |  | 10/16 | 0 |
+| `LM2931AZ-5.0RAG` | onsemi | TO-92 | 6/–/26 | 4.75/–/5.25 | ≤0.1 | –/160/600 | 0.1 |  | 178 |  | 14/16 | 0 |
+| `LM2931DT-5.0G` | onsemi | TO-252 | 6/–/26 | 4.5/–/5.5 | ≤0.1 | –/160/600 | 0.1 |  | 92 |  | 14/16 | 0 |
+| `LM2931Z-5.0RAG` | onsemi | TO-92 | 6/–/26 | 4.5/–/5.5 | ≤0.1 | –/160/600 | 0.1 |  | 178 |  | 14/16 | 0 |
+| `LM317BD2TR4G` | onsemi | TO-263-3 |  | 1.2/–/37 | 1.5/2.2/– |  |  |  | 70 |  | 7/16 | 0 |
+| `LM317BTG` | onsemi | TO-220-3 |  | 1.2/–/37 | 1.5/2.2/– |  |  |  | 65 |  | 7/16 | 0 |
+| `LM317D2TR4G` | onsemi | TO-263-3 |  | 1.2/–/37 | 1.5/2.2/– |  |  |  | 70 |  | 7/16 | 0 |
+| `LM317LBDR2G` | onsemi | SOIC-8 |  | 1.2/–/37 | 0.1/0.2/– |  |  |  | 180 |  | 7/16 | 0 |
+| `LM317LBZRAG` | onsemi | TO-92 |  | 1.2/–/37 | 0.1/0.2/– |  |  |  | 160 |  | 7/16 | 0 |
+| `LM317LDR2G` | onsemi | SOIC-8 |  | 1.2/–/37 | 0.1/0.2/– |  |  |  | 180 |  | 7/16 | 0 |
+| `LM317LZRAG` | onsemi | TO-92 |  | 1.2/–/37 | 0.1/0.2/– |  |  |  | 160 |  | 7/16 | 0 |
+| `LM317MABDTRKG` | onsemi | TO-252 |  | 1.2/–/37 | 0.5/0.9/– |  |  |  | 92 |  | 7/16 | 0 |
+| `LM317MBDTRKG` | onsemi | TO-252 |  | 1.2/–/37 | 0.5/0.9/– |  |  |  | 92 |  | 7/16 | 0 |
+| `LM317MBSTT3G` | onsemi | SOT-223 |  | 1.2/–/37 | 0.5/0.9/– |  |  |  | 245 |  | 7/16 | 0 |
+| `LM317MDTRKG` | onsemi | TO-252 |  | 1.2/–/37 | 0.5/0.9/– |  |  |  | 92 |  | 7/16 | 0 |
+| `LM317MSTT3G` | onsemi | SOT-223 |  | 1.2/–/37 | 0.5/0.9/– |  |  |  | 245 |  | 7/16 | 0 |
+| `LM317MTG` | onsemi | TO-220-3 |  | 1.2/–/37 | 0.5/0.9/– |  |  |  | 70 |  | 7/16 | 0 |
+| `LM317TG` | onsemi | TO-220-3 |  | 1.2/–/37 | 1.5/2.2/– |  |  |  | 65 |  | 7/16 | 0 |
+| `LM337BD2TR4G` | onsemi | TO-263-3 |  | 1.2/–/37 | –/1.5/2.2 |  |  |  | 70 |  | 8/16 | 0 |
+| `LM337BTG` | onsemi | TO-220-3 |  | 1.2/–/37 | –/1.5/2.2 |  |  |  | 65 |  | 8/16 | 0 |
+| `LM337D2TR4G` | onsemi | TO-263-3 |  | 1.2/–/37 | –/1.5/2.2 |  |  |  | 70 |  | 8/16 | 0 |
+| `LM337TG` | onsemi | TO-220-3 |  | 1.2/–/37 | –/1.5/2.2 |  |  |  | 65 |  | 8/16 | 0 |
+| `LP2950ACZ-3.3RAG` | onsemi | TO-92 | 4.3/–/30 | 3.254/–/3.346 | ≤0.1 | –/350/450 | 0.1 | –/93/120 | 160 |  | 12/16 | 0 |
+| `LP2950ACZ-5.0RAG` | onsemi | TO-92 | 6/–/30 | 4.925/–/5.075 | ≤0.1 | –/350/450 | 0.1 | –/93/120 | 160 |  | 12/16 | 0 |
+| `LP2950CDT-3.3RKG` | onsemi | TO-252 | 4.3/–/30 | 3.221/–/3.379 | ≤0.1 | –/350/450 | 0.1 | –/93/120 | 92 |  | 12/16 | 0 |
+| `LP2950CDT-5.0RKG` | onsemi | TO-252 | 6/–/30 | 4.88/–/5.12 | ≤0.1 | –/350/450 | 0.1 | –/93/120 | 92 |  | 12/16 | 0 |
+| `LP2950CZ-3.3RAG` | onsemi | TO-92 | 4.3/–/30 | 3.221/–/3.379 | ≤0.1 | –/350/450 | 0.1 | –/93/120 | 160 |  | 12/16 | 0 |
+| `LP2950CZ-5.0RAG` | onsemi | TO-92 | 6/–/30 | 4.88/–/5.12 | ≤0.1 | –/350/450 | 0.1 | –/93/120 | 160 |  | 12/16 | 0 |
+| `MC33269DTRK-3.3G` | onsemi | TO-252 |  | 3.23/3.3/3.37 | 0/–/0.8 | –/1100/1350 | 0.8 | –/5500/8000 | 92 |  | 14/16 | 0 |
+| `MC33269DTRK-5.0G` | onsemi | TO-252 |  | 4.9/5/5.1 | 0/–/0.8 | –/1100/1350 | 0.8 | ≤20000 | 92 |  | 14/16 | 0 |
+| `MC33269DTRKG` | onsemi | TO-252 |  | ≥1.25 | 0/–/0.8 | –/1100/1350 | 0.8 |  | 92 |  | 11/16 | 0 |
+| `MC33269ST-3.3T3G` | onsemi | SOT-223 |  | 3.23/3.3/3.37 | 0/–/0.8 | –/1100/1350 | 0.8 | –/5500/8000 | 156 |  | 14/16 | 0 |
+| `MC33275D-3.0R2G` | onsemi | SO-8 | ≤12 | 2.94/–/3.06 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 160 |  | 14/16 | 0 |
+| `MC33275D-3.3R2G` | onsemi | SO-8 | ≤12 | 3.234/–/3.366 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 160 |  | 14/16 | 0 |
+| `MC33275D-5.0R2G` | onsemi | SO-8 | ≤12 | 4.9/–/5.1 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 160 |  | 14/16 | 0 |
+| `MC33275DT-2.5RKG` | onsemi | TO-252 | ≤12 | 2.45/–/2.55 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 92 |  | 14/16 | 0 |
+| `MC33275DT-3.3RKG` | onsemi | TO-252 | ≤12 | 3.234/–/3.366 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 92 |  | 14/16 | 0 |
+| `MC33275DT-5.0RKG` | onsemi | TO-252 | ≤12 | 4.9/–/5.1 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 92 |  | 14/16 | 0 |
+| `MC33275ST-3.3T3G` | onsemi | SOT-223 | ≤12 | 3.234/–/3.366 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 245 |  | 14/16 | 0 |
+| `MC33275ST-5.0T3G` | onsemi | SOT-223 | ≤12 | 4.9/–/5.1 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 245 |  | 14/16 | 0 |
+| `MC33375D-2.5G` | onsemi | SOIC-8 | ≤12 | 2.475/2.5/2.525 | ≥0.3 | –/260/500 | 0.3 | –/125/200 | 160 |  | 13/16 | 0 |
+| `MC33375ST-1.8T3G` | onsemi | SOT-223 | ≤12 | 1.782/1.8/1.818 | ≥0.3 | –/260/500 | 0.3 | –/125/200 | 245 |  | 13/16 | 0 |
+| `MC33375ST-3.3T3G` | onsemi | SOT-223 | ≤12 | 3.267/3.3/3.333 | ≥0.3 | –/260/500 | 0.3 | –/125/200 | 245 |  | 13/16 | 0 |
+| `MC7805CD2TR4G` | onsemi | TO-263-3 | 7/–/20 | 4.75/5/5.25 | ≤1 | 2000 | 1 | –/3200/6500 | 70 |  | 13/16 | 0 |
+| `MC7805CDTRKG` | onsemi | DPAK | 7/–/20 | 4.75/5/5.25 | ≤1 | 2000 | 1 | –/3200/6500 | 92 |  | 13/16 | 0 |
+| `MC7805CTG` | onsemi | TO-220-3 | 7/–/20 | 4.75/5/5.25 | ≤1 | 2000 | 1 | –/3200/6500 | 65 |  | 13/16 | 0 |
+| `MC7808CTG` | onsemi | TO-220-3 | 10.5/–/23 | 7.6/8/8.4 | ≤1 | 2000 | 1 | –/3300/8000 | 65 |  | 12/16 | 0 |
+| `MC7809CTG` | onsemi | TO-220-3 | 11.5/–/24 | 8.55/9/9.45 | ≤1 | 2000 | 1 | –/3400/8000 | 65 |  | 12/16 | 0 |
+| `MC7812CD2TR4G` | onsemi | TO-263-3 | 14.5/–/27 | 11.4/12/12.6 | ≤1 | 2000 | 1 | –/3400/6500 | 70 |  | 12/16 | 0 |
+| `MC7812CDTRKG` | onsemi | DPAK | 14.5/–/27 | 11.4/12/12.6 | ≤1 | 2000 | 1 | –/3400/6500 | 92 |  | 12/16 | 0 |
+| `MC7812CTG` | onsemi | TO-220-3 | 14.5/–/27 | 11.4/12/12.6 | ≤1 | 2000 | 1 | –/3400/6500 | 65 |  | 12/16 | 0 |
+| `MC7815CTG` | onsemi | TO-220-3 | 17.5/–/30 | 14.25/15/15.75 | ≤1 | 2000 | 1 | –/3500/6500 | 65 |  | 12/16 | 0 |
+| `MC78L05ABDR2G` | onsemi | SOIC-8 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/3800/6000 |  |  | 10/16 | 0 |
+| `MC78L05ABPRAG` | onsemi | TO-92 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/3800/6000 | 200 |  | 11/16 | 0 |
+| `MC78L05ACHT1G` | onsemi | SOT-89 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/3800/6000 | 55 |  | 11/16 | 0 |
+| `MC78L05ACPRAG` | onsemi | TO-92 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/3800/6000 | 200 |  | 11/16 | 0 |
+| `MC78L12ABDR2G` | onsemi | SOIC-8 | 14.5/–/27 | 11.4/–/12.6 | ≤0.1 | 1700 | 0.04 | –/4200/6500 |  |  | 10/16 | 0 |
+| `MC78L12ABPG` | onsemi | TO-92 | 14.5/–/27 | 11.4/–/12.6 | ≤0.1 | 1700 | 0.04 | –/4200/6500 | 200 |  | 11/16 | 0 |
+| `MC78M05CDTRKG` | onsemi | DPAK | 7/–/20 | 4.75/–/5.25 | ≤0.5 | 2000 | 0.35 | –/3200/6000 | 92 |  | 13/16 | 0 |
+| `MC78M05CTG` | onsemi | TO-220-3 | 7/–/20 | 4.75/–/5.25 | ≤0.5 | 2000 | 0.35 | –/3200/6000 | 70 |  | 13/16 | 0 |
+| `MC78M08CDTRKG` | onsemi | DPAK | 10.5/–/23 | 7.6/–/8.4 | ≤0.5 | 2000 | 0.35 | –/3200/6000 | 92 |  | 13/16 | 0 |
+| `MC78M09CDTRKG` | onsemi | DPAK | 11.5/–/23 | 8.55/–/9.45 | ≤0.5 | 2000 | 0.35 | –/3200/6000 | 92 |  | 13/16 | 0 |
+| `MC78M12CDTRKG` | onsemi | DPAK | 14.5/–/27 | 11.4/–/12.6 | ≤0.5 | 2000 | 0.35 | –/3200/6000 | 92 |  | 13/16 | 0 |
+| `MC78M12CTG` | onsemi | TO-220-3 | 14.5/–/27 | 11.4/–/12.6 | ≤0.5 | 2000 | 0.35 | –/3200/6000 | 70 |  | 13/16 | 0 |
+| `MC78M15CDTRKG` | onsemi | DPAK | 17.5/–/30 | 14.25/–/15.75 | ≤0.5 | 2000 | 0.35 | –/3200/6000 | 92 |  | 13/16 | 0 |
+| `MC78M18CDTRKG` | onsemi | DPAK | 21/–/33 | 17.1/–/18.9 | ≤0.5 | 2000 | 0.35 | –/3200/6500 | 92 |  | 13/16 | 0 |
+| `MC7905BTG` | onsemi | TO-220-3 | 7/–/20 | 4.75/–/5.25 | ≤1 | 1300 | 1 | –/4300/8000 | 65 |  | 10/16 | 0 |
+| `MC7905CTG` | onsemi | TO-220-3 | 7/–/20 | 4.75/–/5.25 | ≤1 | 1300 | 1 | –/4300/8000 | 65 |  | 10/16 | 0 |
+| `MC7912BD2TR4G` | onsemi | TO-263-3 | 14.5/–/27 | 11.4/–/12.6 | ≤1 | 1300 | 1 | –/4400/8000 | 70 |  | 10/16 | 0 |
+| `MC7912BTG` | onsemi | TO-220-3 | 14.5/–/27 | 11.4/–/12.6 | ≤1 | 1300 | 1 | –/4400/8000 | 65 |  | 10/16 | 0 |
+| `MC7912CTG` | onsemi | TO-220-3 | 14.5/–/27 | 11.4/–/12.6 | ≤1 | 1300 | 1 | –/4400/8000 | 65 |  | 10/16 | 0 |
+| `MC7915BTG` | onsemi | TO-220-3 | 17.5/–/30 | 14.25/–/15.75 | ≤1 | 1300 | 1 | –/4400/8000 | 65 |  | 10/16 | 0 |
+| `MC7915CD2TR4G` | onsemi | TO-263-3 | 17.5/–/30 | 14.25/–/15.75 | ≤1 | 1300 | 1 | –/4400/8000 | 70 |  | 10/16 | 0 |
+| `MC7915CTG` | onsemi | TO-220-3 | 17.5/–/30 | 14.25/–/15.75 | ≤1 | 1300 | 1 | –/4400/8000 | 65 |  | 10/16 | 0 |
+| `MC79M05BDTRKG` | onsemi | DPAK | 7/–/25 | 4.75/–/5.25 | ≤0.5 | 1100 | 0.5 | –/4300/8000 | 92 |  | 10/16 | 0 |
+| `MC79M05CDTRKG` | onsemi | DPAK | 7/–/25 | 4.75/–/5.25 | ≤0.5 | 1100 | 0.5 | –/4300/8000 | 92 |  | 10/16 | 0 |
+| `MC79M08CDTRKG` | onsemi | DPAK | 10.5/–/25 | 7.6/8/8.4 | ≤0.5 | 1100 | 0.5 | ≤8000 | 92 |  | 10/16 | 0 |
+| `MC79M12BDTRKG` | onsemi | DPAK | 14.5/–/30 | 11.4/–/12.6 | ≤0.5 | 1100 | 0.5 | –/4400/8000 | 92 |  | 10/16 | 0 |
+| `MC79M12CDTRKG` | onsemi | DPAK | 14.5/–/30 | 11.4/–/12.6 | ≤0.5 | 1100 | 0.5 | –/4400/8000 | 92 |  | 10/16 | 0 |
+| `MC79M15CDTRKG` | onsemi | DPAK | 17.5/–/30 | 14.25/–/15.75 | ≤0.5 | 1100 | 0.5 | –/4400/8000 | 92 |  | 10/16 | 0 |
+| `NCP110AMX080TBG` | onsemi | XDFN-4 | 1.1/–/5.5 | 0.77/0.8/0.83 | ≤0.2 |  |  | –/20/25 | 208 |  | 13/16 | 0 |
+| `NCP110AMX100TBG` | onsemi | XDFN-4 | 1.1/–/5.5 | 0.97/1/1.03 | ≤0.2 |  |  | –/20/25 | 208 |  | 13/16 | 0 |
+| `NCP110AMX105TBG` | onsemi | XDFN-4 | 1.1/–/5.5 | 1.02/1.05/1.08 | ≤0.2 | –/70/130 | 0.1 | –/20/25 | 208 |  | 15/16 | 0 |
+| `NCP110AMX120TBG` | onsemi | XDFN-4 | 1.1/–/5.5 | 1.17/1.2/1.23 | ≤0.2 | –/110/190 | 0.2 | –/20/25 | 208 |  | 16/16 | 0 |
+| `NCP110AMX180TBG` | onsemi | XDFN-4 | 1.1/–/5.5 | 1.764/1.8/1.836 | ≤0.2 | –/65/120 | 0.2 | –/20/25 | 208 |  | 14/16 | 0 |
+| `NCP110AMX280TBG` | onsemi | XDFN-4 | 1.1/–/5.5 | 2.744/2.8/2.856 | ≤0.2 | –/45/100 | 0.2 | –/20/25 | 208 |  | 14/16 | 0 |
 | `NCP1117DT12RKG` | onsemi | DPAK | ≤20 | 11.88/12/12.12 | ≤1 | –/1070/1200 | 0.8 | –/6000/10000 | 67 |  | 13/16 | 0 |
 | `NCP1117DT15RKG` | onsemi | DPAK | ≤20 | 1.485/1.5/1.515 | ≤1 | –/1070/1200 | 0.8 | –/3600/10000 | 67 |  | 13/16 | 0 |
 | `NCP1117DT18RKG` | onsemi | DPAK | ≤20 | 1.782/1.8/1.818 | ≤1 | –/1070/1200 | 0.8 | –/4200/10000 | 67 |  | 13/16 | 0 |
@@ -500,11 +2954,35 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCP1117ST33T3G` | onsemi | SOT-223 | ≤20 | 3.267/3.3/3.333 | ≤1 | –/1070/1200 | 0.8 | –/6000/10000 | 160 |  | 13/16 | 0 |
 | `NCP1117ST50T3G` | onsemi | SOT-223 | ≤20 | 4.95/5/5.05 | ≤1 | –/1070/1200 | 0.8 | –/6000/10000 | 160 |  | 13/16 | 0 |
 | `NCP1117STAT3G` | onsemi | SOT-223 | ≤20 | ≥1.25 | ≤1 | –/1070/1200 | 0.8 |  | 160 |  | 10/16 | 0 |
+| `NCP114AMX120TCG` | onsemi | UDFN-4 | 1.7/–/5.5 | 1.16/1.2/1.24 | ≤0.3 |  |  | –/50/95 | 170 |  | 12/16 | 0 |
+| `NCP114AMX150TCG` | onsemi | UDFN-4 | 1.7/–/5.5 | 1.46/1.5/1.54 | ≤0.3 | –/365/460 | 0.3 | –/50/95 | 170 |  | 13/16 | 0 |
+| `NCP114AMX180TCG` | onsemi | UDFN-4 | 1.7/–/5.5 | 1.76/1.8/1.84 | ≤0.3 |  |  | –/50/95 | 170 |  | 12/16 | 0 |
+| `NCP114AMX250TCG` | onsemi | UDFN-4 | 1.7/–/5.5 | 2.45/2.5/2.55 | ≤0.3 |  |  | –/50/95 | 170 |  | 12/16 | 0 |
+| `NCP114AMX280TCG` | onsemi | UDFN-4 | 1.7/–/5.5 | 2.744/2.8/2.856 | ≤0.3 | –/155/230 | 0.3 | –/50/95 | 170 |  | 15/16 | 0 |
+| `NCP114AMX330TCG` | onsemi | UDFN-4 | 1.7/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/135/200 | 0.3 | –/50/95 | 170 |  | 13/16 | 0 |
 | `NCP114ASN150T1G` | onsemi | TSOP-5 | 1.7/–/5.5 | 1.46/1.5/1.54 | ≤0.3 | –/380/485 | 0.3 | –/50/95 | 236 |  | 13/16 | 0 |
 | `NCP114ASN280T1G` | onsemi | TSOP-5 | 1.7/–/5.5 | 2.744/2.8/2.856 | ≤0.3 | –/170/255 | 0.3 | –/50/95 | 236 |  | 13/16 | 0 |
 | `NCP114ASN300T1G` | onsemi | TSOP-5 | 1.7/–/5.5 | 2.94/3/3.06 | ≤0.3 | –/160/245 | 0.3 | –/50/95 | 236 |  | 13/16 | 0 |
 | `NCP114ASN330T1G` | onsemi | TSOP-5 | 1.7/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/150/225 | 0.3 | –/50/95 | 236 |  | 13/16 | 0 |
 | `NCP114BSN330T1G` | onsemi | TSOP-5 | 1.7/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/150/225 | 0.3 | –/50/95 | 236 |  | 13/16 | 0 |
+| `NCP115AMX120TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 1.16/1.2/1.24 | ≤0.3 |  |  | –/50/95 | 208 |  | 12/16 | 0 |
+| `NCP115AMX250TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 2.45/2.5/2.55 | ≤0.3 |  |  | –/50/95 | 208 |  | 12/16 | 0 |
+| `NCP115AMX330TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/215/260 | 0.3 | –/50/95 | 208 |  | 13/16 | 0 |
+| `NCP115ASN180T1G` | onsemi | SOT-23-5 | 1.7/–/5.5 | 1.76/1.8/1.84 | ≤0.3 | –/445/580 | 0.3 | –/50/95 | 162 |  | 14/16 | 0 |
+| `NCP115ASN250T2G` | onsemi | SOT-23-5 | 1.7/–/5.5 | 2.45/2.5/2.55 | ≤0.3 |  |  | –/50/95 | 162 |  | 12/16 | 0 |
+| `NCP115ASN280T2G` | onsemi | SOT-23-5 | 1.7/–/5.5 | 2.744/2.8/2.856 | ≤0.3 | –/270/340 | 0.3 | –/50/95 | 162 |  | 14/16 | 0 |
+| `NCP115ASN330T2G` | onsemi | SOT-23-5 | 1.7/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/235/280 | 0.3 | –/50/95 | 162 |  | 14/16 | 0 |
+| `NCP133AMX090TCG` | onsemi | XDFN-6 1.2x1.2 | ≤5.5 | 0.8865/0.9/0.9135 | ≥0.5 | –/140/250 | 0.5 | –/80/110 | 110 |  | 13/16 | 0 |
+| `NCP133AMX120TCG` | onsemi | XDFN-6 1.2x1.2 | ≤5.5 | 1.182/1.2/1.218 | ≥0.5 | –/140/250 | 0.5 | –/80/110 | 110 |  | 13/16 | 0 |
+| `NCP133AMXADJTCG` | onsemi | XDFN-6 1.2x1.2 | ≤5.5 | 0.8/–/3.6 | ≥0.5 | –/140/250 | 0.5 | –/80/110 | 110 |  | 13/16 | 0 |
+| `NCP160AMX180TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 1.764/1.8/1.836 | ≤0.25 | –/180/250 | 0.25 | –/18/23 | 198.1 |  | 16/16 | 0 |
+| `NCP160AMX250TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.45/2.5/2.55 | ≤0.25 | –/110/175 | 0.25 | –/18/23 | 198.1 |  | 14/16 | 0 |
+| `NCP160AMX280TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.744/2.8/2.856 | ≤0.25 | –/95/160 | 0.25 | –/18/23 | 198.1 |  | 14/16 | 0 |
+| `NCP160AMX285TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.793/2.85/2.907 | ≤0.25 | –/95/160 | 0.25 | –/18/23 | 198.1 |  | 14/16 | 0 |
+| `NCP160AMX300TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.94/3/3.06 | ≤0.25 | –/90/155 | 0.25 | –/18/23 | 198.1 |  | 14/16 | 0 |
+| `NCP160AMX330TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 3.234/3.3/3.366 | ≤0.25 | –/80/145 | 0.25 | –/18/23 | 198.1 |  | 16/16 | 0 |
+| `NCP160AMX500TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 4.9/5/5.1 | ≤0.25 | –/75/105 | 0.25 | –/18/23 | 198.1 |  | 14/16 | 0 |
+| `NCP160BMX280TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.744/2.8/2.856 | ≤0.25 | –/95/160 | 0.25 | –/18/23 | 198.1 |  | 14/16 | 0 |
 | `NCP161ASN180T1G` | onsemi | SOT-23-5 | 1.9/–/5.5 | 1.764/1.8/1.836 | ≤0.45 | –/365/480 | 0.45 | –/18/23 | 218 |  | 15/16 | 0 |
 | `NCP161ASN280T1G` | onsemi | SOT-23-5 | 1.9/–/5.5 | 2.744/2.8/2.856 | ≤0.45 | –/260/345 | 0.45 | –/18/23 | 218 |  | 14/16 | 0 |
 | `NCP161ASN300T1G` | onsemi | SOT-23-5 | 1.9/–/5.5 | 2.94/3/3.06 | ≤0.45 | –/240/330 | 0.45 | –/18/23 | 218 |  | 14/16 | 0 |
@@ -516,6 +2994,118 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCP164ASN180T1G` | onsemi | TSOP-5 | 1.6/–/5.5 | 1.764/1.8/1.836 | ≤0.3 | –/155/255 | 0.3 | –/30/40 | 158 |  | 13/16 | 0 |
 | `NCP164ASN280T1G` | onsemi | TSOP-5 | 1.6/–/5.5 | 2.744/2.8/2.856 | ≤0.3 | –/115/185 | 0.3 | –/30/40 | 158 |  | 13/16 | 0 |
 | `NCP164ASN330T1G` | onsemi | TSOP-5 | 1.6/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/110/170 | 0.3 | –/30/40 | 158 |  | 13/16 | 0 |
+| `NCP167AMX180TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 1.764/1.8/1.836 | ≤0.7 | –/315/450 | 0.7 | –/9.7/18 | 198 |  | 15/16 | 0 |
+| `NCP167AMX280TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.744/2.8/2.856 | ≤0.7 |  |  | –/9.7/18 | 198 |  | 13/16 | 0 |
+| `NCP167AMX285TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.793/2.85/2.907 | ≤0.7 |  |  | –/9.7/18 | 198 |  | 15/16 | 0 |
+| `NCP167AMX300TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 2.94/3/3.06 | ≤0.7 |  |  | –/9.7/18 | 198 |  | 13/16 | 0 |
+| `NCP167AMX330TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 3.234/3.3/3.366 | ≤0.7 | –/190/290 | 0.7 | –/9.7/18 | 198 |  | 15/16 | 0 |
+| `NCP167AMX350TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 3.43/3.5/3.57 | ≤0.7 |  |  | –/9.7/18 | 198 |  | 13/16 | 0 |
+| `NCP167BMX330TBG` | onsemi | XDFN-4 | 1.9/–/5.5 | 3.234/3.3/3.366 | ≤0.7 | –/190/290 | 0.7 | –/9.7/18 | 198 |  | 15/16 | 0 |
+| `NCP170AMX120TCG` | onsemi | XDFN-4 | 2.2/–/5.5 | 1.176/–/1.224 | ≤0.15 |  |  | –/0.5/0.9 | 250 |  | 12/16 | 0 |
+| `NCP170AMX150TCG` | onsemi | XDFN-4 | 2.2/–/5.5 | 1.47/–/1.53 | ≤0.15 |  |  | –/0.5/0.9 | 250 |  | 9/16 | 0 |
+| `NCP170AMX180TCG` | onsemi | XDFN-4 | 2.2/–/5.5 | 1.764/–/1.836 | ≤0.15 | –/350/480 | 0.15 | –/0.5/0.9 | 250 |  | 13/16 | 0 |
+| `NCP170AMX250TCG` | onsemi | XDFN-4 | 2.2/–/5.5 | 2.45/–/2.55 | ≤0.15 | –/240/330 | 0.15 | –/0.5/0.9 | 250 |  | 13/16 | 0 |
+| `NCP170AMX280TCG` | onsemi | XDFN-4 | 2.2/–/5.5 | 2.744/–/2.856 | ≤0.15 | –/210/300 | 0.15 | –/0.5/0.9 | 250 |  | 11/16 | 0 |
+| `NCP170AMX300TCG` | onsemi | XDFN-4 | 2.2/–/5.5 | 2.94/–/3.06 | ≤0.15 | –/190/260 | 0.15 | –/0.5/0.9 | 250 |  | 13/16 | 0 |
+| `NCP170AMX330TCG` | onsemi | XDFN-4 | 2.2/–/5.5 | 3.234/–/3.366 | ≤0.15 | –/180/250 | 0.15 | –/0.5/0.9 | 250 |  | 11/16 | 0 |
+| `NCP171AMX080075TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 0.776/0.8/0.824 | ≤0.08 |  |  | –/55/95 | 170 |  | 11/16 | 0 |
+| `NCP171AMX120100TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 1.164/1.2/1.236 | ≤0.08 |  |  | –/55/95 | 170 |  | 10/16 | 0 |
+| `NCP171AMX180175TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 1.746/1.8/1.854 | ≤0.08 | –/81/110 | 0.08 | –/55/95 | 170 |  | 13/16 | 0 |
+| `NCP171AMX250245TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 2.425/2.5/2.575 | ≤0.08 | –/51/80 | 0.08 | –/55/95 | 170 |  | 11/16 | 0 |
+| `NCP171AMX280275TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 2.716/2.8/2.884 | ≤0.08 | –/47/75 | 0.08 | –/55/95 | 170 |  | 13/16 | 0 |
+| `NCP171AMX330310TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 3.201/3.3/3.399 | ≤0.08 | –/41/55 | 0.08 | –/55/95 | 170 |  | 12/16 | 0 |
+| `NCP171AMX330325TCG` | onsemi | XDFN-4 | 1.7/–/5.5 | 3.201/3.3/3.399 | ≤0.08 | –/41/55 | 0.08 | –/55/95 | 170 |  | 11/16 | 0 |
+| `NCP176AMX100TCG` | onsemi | DFN-6 | 1.4/–/5.5 | 0.945/1/1.05 | ≤0.5 |  |  | –/60/90 | 123 |  | 11/16 | 0 |
+| `NCP176AMX120TCG` | onsemi | DFN-6 | 1.4/–/5.5 | 1.145/1.2/1.25 | ≤0.5 |  |  | –/60/90 | 123 |  | 11/16 | 0 |
+| `NCP176AMX180TCG` | onsemi | DFN-6 | 1.4/–/5.5 | 1.773/1.8/1.827 | ≤0.5 | –/200/275 | 0.5 | –/60/90 | 123 |  | 15/16 | 0 |
+| `NCP176AMX300TCG` | onsemi | DFN-6 | 1.4/–/5.5 | 2.955/3/3.045 | ≤0.5 | –/110/165 | 0.5 | –/60/90 | 123 |  | 12/16 | 0 |
+| `NCP176AMX330TCG` | onsemi | DFN-6 | 1.4/–/5.5 | 3.2505/3.3/3.3495 | ≤0.5 | –/110/165 | 0.5 | –/60/90 | 123 |  | 14/16 | 0 |
+| `NCP177AMX070TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 0.6825/0.7/0.7105 | ≤0.5 |  |  | –/60/90 | 223 |  | 11/16 | 0 |
+| `NCP177AMX090TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 0.8775/0.9/0.9135 | ≤0.5 |  |  | –/60/90 | 223 |  | 11/16 | 0 |
+| `NCP177AMX100TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 0.975/1/1.015 | ≤0.5 |  |  | –/60/90 | 223 |  | 11/16 | 0 |
+| `NCP177AMX110TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 1.0725/1.1/1.1165 | ≤0.5 |  |  | –/60/90 | 223 |  | 11/16 | 0 |
+| `NCP177AMX120TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 1.17/1.2/1.218 | ≤0.5 |  |  | –/60/90 | 223 |  | 11/16 | 0 |
+| `NCP177AMX125TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 1.2188/1.25/1.2687 | ≤0.5 |  |  | –/60/90 | 223 |  | 11/16 | 0 |
+| `NCP177AMX150TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 1.4625/1.5/1.5225 | ≤0.5 | –/295/380 | 0.5 | –/60/90 | 223 |  | 12/16 | 0 |
+| `NCP177AMX180TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 1.764/1.8/1.818 | ≤0.5 | –/200/285 | 0.5 | –/60/90 | 223 |  | 15/16 | 0 |
+| `NCP177AMX330TCG` | onsemi | XDFN-4 | 1.6/–/5.5 | 3.234/3.3/3.333 | ≤0.5 | –/110/175 | 0.5 | –/60/90 | 223 |  | 14/16 | 0 |
+| `NCP186AMX120TAG` | onsemi | DFN-8 | 1.8/–/5.5 | 1.176/1.2/1.212 | ≤1 | –/405/585 | 1 | –/90/140 | 111 |  | 13/16 | 0 |
+| `NCP186AMX180TAG` | onsemi | DFN-8 | 1.8/–/5.5 | 1.764/1.8/1.818 | ≤1 | –/175/285 | 1 | –/90/140 | 111 |  | 16/16 | 0 |
+| `NCP186AMX250TAG` | onsemi | DFN-8 | 1.8/–/5.5 | 2.45/2.5/2.525 | ≤1 | –/120/190 | 1 | –/90/140 | 111 |  | 13/16 | 0 |
+| `NCP186AMX280TAG` | onsemi | DFN-8 | 1.8/–/5.5 | 2.744/2.8/2.828 | ≤1 | –/110/170 | 1 | –/90/140 | 111 |  | 13/16 | 0 |
+| `NCP186AMX330TAG` | onsemi | DFN-8 | 1.8/–/5.5 | 3.234/3.3/3.333 | ≤1 | –/95/145 | 1 | –/90/140 | 111 |  | 15/16 | 0 |
+| `NCP187AMT120TAG` | onsemi | WDFN-6 | 1.5/–/5.5 | 1.165/1.2/1.235 | ≤1.2 | –/325/495 | 1.2 | –/30/45 | 51 |  | 12/16 | 0 |
+| `NCP187AMT300TAG` | onsemi | WDFN-6 | 1.5/–/5.5 | 2.94/3/3.06 | ≤1.2 |  |  | –/30/45 | 51 |  | 11/16 | 0 |
+| `NCP187AMT330TAG` | onsemi | WDFN-6 | 1.5/–/5.5 | 3.234/3.3/3.366 | ≤1.2 | –/150/220 | 1.2 | –/30/45 | 51 |  | 12/16 | 0 |
+| `NCP187AMTADJTAG` | onsemi | WDFN-6 | 1.5/–/5.5 | ≥0.8 | ≤1.2 |  |  | –/30/45 | 51 |  | 11/16 | 0 |
+| `NCP187AMTW080TAG` | onsemi | WDFN-6 | 1.5/–/5.5 | 0.765/0.8/0.835 | ≤1.2 |  |  | –/30/45 | 51 |  | 11/16 | 0 |
+| `NCP187AMTWADJTAG` | onsemi | WDFN-6 | 1.5/–/5.5 | ≥0.8 | ≤1.2 |  |  | –/30/45 | 51 |  | 11/16 | 0 |
+| `NCP189CMTW120TAG` | onsemi | WDFN-6 | 1.6/–/5.5 | 1.188/1.2/1.212 | ≤0.5 |  |  | –/35/55 | 60 |  | 11/16 | 0 |
+| `NCP189CMTW180TAG` | onsemi | WDFN-6 | 1.6/–/5.5 | 1.782/1.8/1.818 | ≤0.5 | –/93/152 | 0.5 | –/35/55 | 60 |  | 12/16 | 0 |
+| `NCP189CMTW330TAG` | onsemi | WDFN-6 | 1.6/–/5.5 | 3.267/3.3/3.333 | ≤0.5 | –/65/108 | 0.5 | –/35/55 | 60 |  | 12/16 | 0 |
+| `NCP189CMTWADJTAG` | onsemi | WDFN-6 | 1.6/–/5.5 | 0.6/–/5 | ≤0.5 |  |  | –/35/55 | 60 |  | 11/16 | 0 |
+| `NCP3335ADM330R2G` | onsemi | VSSOP-8 | 2.6/–/12 | 3.27/3.3/3.33 | ≥0.5 | ≤340 | 0.5 | ≤190 | 264 |  | 13/16 | 0 |
+| `NCP3335ADMADJR2G` | onsemi | VSSOP-8 | 2.6/–/12 | 1.25/–/10 | ≥0.5 | ≤340 | 0.5 | ≤190 | 264 |  | 13/16 | 0 |
+| `NCP3335AMN330R2G` | onsemi | DFN-10 3x3 | 2.6/–/12 | 3.27/3.3/3.33 | ≥0.5 | ≤340 | 0.5 | ≤190 | 215 |  | 13/16 | 0 |
+| `NCP4624DSN33T1G` | onsemi | SOT-23-5 | 2.5/–/9.8 | 3.2406/3.3/3.3594 | ≥0.15 | –/610/1050 | 0.15 | –/2/3.7 | 238 |  | 12/16 | 0 |
+| `NCP4624DSN50T1G` | onsemi | SOT-23-5 | 2.5/–/11 | 4.91/5/5.09 | ≥0.15 | –/390/760 | 0.15 | –/2/3.7 | 238 |  | 9/16 | 0 |
+| `NCP4640H033T1G` | onsemi | SOT-89-5 | 4/–/36 | 3.234/3.3/3.366 | ≥0.05 |  |  | –/9/20 | 111 |  | 9/16 | 0 |
+| `NCP4640H120T1G` | onsemi | SOT-89-5 | 4/–/36 | 11.76/12/12.24 | ≥0.05 | –/200/350 | 0.02 | –/9/20 | 111 |  | 10/16 | 0 |
+| `NCP4688DSN12T1G` | onsemi | SOT-23-5 | 2/–/5.25 | 1.17/1.2/1.23 | ≥0.15 | –/390/800 | 0.15 | –/75/100 | 238 |  | 13/16 | 0 |
+| `NCP4688DSN25T1G` | onsemi | SOT-23-5 | 2/–/5.25 | 2.4625/2.5/2.5375 | ≥0.15 | –/220/310 | 0.15 | –/75/100 | 238 |  | 13/16 | 0 |
+| `NCP4688DSN33T1G` | onsemi | SOT-23-5 | 2/–/5.25 | 3.2505/3.3/3.3495 | ≥0.15 | –/200/280 | 0.15 | –/75/100 | 238 |  | 11/16 | 0 |
+| `NCP5500DADJR2G` | onsemi | SO-8 | 2.5/–/16 | 1.25/–/5 | ≤0.5 | –/230/700 | 0.5 |  | 80 |  | 11/16 | 0 |
+| `NCP5500DT15RKG` | onsemi | TO-252-5 | 2.5/–/16 | 1.427/1.5/1.574 | ≤0.5 | ≤1073 | 0.5 |  | 60 |  | 12/16 | 0 |
+| `NCP5500DTADJRKG` | onsemi | TO-252-5 | 2.5/–/16 | 1.25/–/5 | ≤0.5 | –/230/700 | 0.5 |  | 60 |  | 11/16 | 0 |
+| `NCP5501DT33RKG` | onsemi | TO-252 | 2.5/–/16 | 3.138/3.3/3.462 | ≤0.5 | –/230/700 | 0.5 |  | 60 |  | 13/16 | 0 |
+| `NCP5501DT50RKG` | onsemi | TO-252 | 2.5/–/16 | 4.755/5/5.245 | ≤0.5 | –/230/700 | 0.5 |  | 60 |  | 13/16 | 0 |
+| `NCP551SN18T1G` | onsemi | SOT-23-5 | ≤12 | 1.728/1.8/1.872 | ≥0.15 | –/130/220 | 0.01 | –/4/8 | 250 |  | 11/16 | 0 |
+| `NCP551SN25T1G` | onsemi | SOT-23-5 | ≤12 | 2.4/2.5/2.6 | ≥0.15 | –/130/220 | 0.01 | –/4/8 | 250 |  | 11/16 | 0 |
+| `NCP551SN28T1G` | onsemi | SOT-23-5 | ≤12 | 2.716/2.8/2.884 | ≥0.15 | –/40/150 | 0.01 | –/4/8 | 250 |  | 12/16 | 0 |
+| `NCP551SN33T1G` | onsemi | SOT-23-5 | ≤12 | 3.201/3.3/3.399 | ≥0.15 | –/40/150 | 0.01 | –/4/8 | 250 |  | 12/16 | 0 |
+| `NCP551SN50T1G` | onsemi | SOT-23-5 | ≤12 | 4.85/5/5.15 | ≥0.15 | –/40/150 | 0.01 | –/4/8 | 250 |  | 11/16 | 0 |
+| `NCP565D2T33R4G` | onsemi | TO-263-3 | 2.5/–/9 | 3.234/3.3/3.366 | ≥1.5 | –/900/1300 | 1.5 |  | 83 |  | 13/16 | 0 |
+| `NCP565ST12T3G` | onsemi | SOT-223 | 2.5/–/9 | 1.176/1.2/1.224 | ≥1.5 | –/900/1300 | 1.5 |  | 107 |  | 13/16 | 0 |
+| `NCP571MN12TBG` | onsemi | DFN-6 2x2.2 | ≤12 | 1.152/1.2/1.248 | ≥0.15 | –/350/450 | 0.01 | –/4/8 | 190 |  | 11/16 | 0 |
+| `NCP59151DS33R4G` | onsemi | TO-263-5 | 2.24/–/13.5 | 3.2175/3.3/3.3825 | ≤1.5 | –/300/500 | 1.5 |  | 52 |  | 12/16 | 0 |
+| `NCP59152DSADJR4G` | onsemi | TO-263-5 | 2.24/–/13.5 | ≥1.24 | ≤1.5 | –/300/500 | 1.5 |  | 52 |  | 10/16 | 0 |
+| `NCP59748MN1ADJTBG` | onsemi | DFN-10 3x3 | 0.8/–/5.5 | 0.8/–/3.6 | ≤1.5 | –/60/165 | 1.5 | –/1000/2000 | 41.5 |  | 14/16 | 0 |
+| `NCP600SN330T1G` | onsemi | SOT-23-5 | 1.75/–/6 | 3.234/–/3.366 | ≤0.15 | –/75/125 | 0.15 | –/145/180 | 215 |  | 11/16 | 0 |
+| `NCP600SNADJT1G` | onsemi | SOT-23-5 | 1.75/–/6 | 1.25/–/5 | ≤0.15 | –/175/250 | 0.15 | –/100/135 | 215 |  | 13/16 | 0 |
+| `NCP699SN18T1G` | onsemi | SOT-23-5 | 2.1/–/6 | 1.746/1.8/1.854 | ≤0.15 | –/570/620 | 0.15 | –/40/90 | 250 |  | 12/16 | 0 |
+| `NCP699SN29T1G` | onsemi | SOT-23-5 | 2.1/–/6 | 2.813/2.9/2.987 | ≤0.15 | –/350/420 | 0.15 | –/40/90 | 250 |  | 12/16 | 0 |
+| `NCP699SN30T1G` | onsemi | SOT-23-5 | 2.1/–/6 | 2.91/3/3.09 | ≤0.15 | –/340/400 | 0.15 | –/40/90 | 250 |  | 12/16 | 0 |
+| `NCP699SN33T1G` | onsemi | SOT-23-5 | 2.1/–/6 | 3.201/3.3/3.399 | ≤0.15 | –/320/360 | 0.15 | –/40/90 | 250 |  | 12/16 | 0 |
+| `NCP699SN34T1G` | onsemi | SOT-23-5 | 2.1/–/6 | 3.298/3.4/3.502 | ≤0.15 | –/300/360 | 0.15 | –/40/90 | 250 |  | 12/16 | 0 |
+| `NCP699SN50T1G` | onsemi | SOT-23-5 | 2.1/–/6 | 4.85/5/5.15 | ≤0.15 | –/240/300 | 0.15 | –/40/90 | 250 |  | 12/16 | 0 |
+| `NCP700BMT28TBG` | onsemi | WDFN-6 | 2.5/–/5.5 | 2.73/2.8/2.87 | ≤0.2 | –/120/205 | 0.2 | –/70/110 | 185 |  | 14/16 | 0 |
+| `NCP700BMT33TBG` | onsemi | WDFN-6 | 2.5/–/5.5 | 3.2175/3.3/3.3825 | ≤0.2 | –/110/185 | 0.2 | –/70/110 | 185 |  | 13/16 | 0 |
+| `NCP700BSN30T1G` | onsemi | SOT-23-5 | 2.5/–/5.5 | 2.925/3/3.075 | ≤0.2 | –/115/190 | 0.2 | –/70/110 | 204 |  | 13/16 | 0 |
+| `NCP700BSN33T1G` | onsemi | SOT-23-5 | 2.5/–/5.5 | 3.2175/3.3/3.3825 | ≤0.2 | –/110/185 | 0.2 | –/70/110 | 204 |  | 13/16 | 0 |
+| `NCP702MX30TCG` | onsemi | DFN-6 | 2/–/5.5 | 2.94/3/3.06 | ≤0.2 |  |  | –/10/16 | 149 |  | 13/16 | 0 |
+| `NCP702SN30T1G` | onsemi | SOT-23-5 | 2/–/5.5 | 2.94/3/3.06 | ≤0.2 |  |  | –/10/16 | 224 |  | 13/16 | 0 |
+| `NCP702SN33T1G` | onsemi | SOT-23-5 | 2/–/5.5 | 3.234/3.3/3.366 | ≤0.2 |  |  | –/10/16 | 224 |  | 14/16 | 0 |
+| `NCP703SN18T1G` | onsemi | SOT-23-5 | 2/–/5.5 | 1.764/1.8/1.836 | ≤0.3 |  |  | –/12/20 | 241 |  | 13/16 | 0 |
+| `NCP703SN28T1G` | onsemi | SOT-23-5 | 2/–/5.5 | 2.744/2.8/2.856 | ≤0.3 |  |  | –/12/20 | 241 |  | 13/16 | 0 |
+| `NCP703SN30T1G` | onsemi | SOT-23-5 | 2/–/5.5 | 2.94/3/3.06 | ≤0.3 |  |  | –/12/20 | 241 |  | 13/16 | 0 |
+| `NCP703SN33T1G` | onsemi | SOT-23-5 | 2/–/5.5 | 3.234/3.3/3.366 | ≤0.3 |  |  | –/12/20 | 241 |  | 14/16 | 0 |
+| `NCP705MT18TCG` | onsemi | WDFN-6 2x2 | 2.5/–/5.5 | 1.764/1.8/1.836 | ≤0.5 | –/230/350 | 0.5 | –/13/25 | 116.5 |  | 15/16 | 0 |
+| `NCP705MT33TCG` | onsemi | WDFN-6 2x2 | 2.5/–/5.5 | 3.234/3.3/3.366 | ≤0.5 | –/230/350 | 0.5 | –/13/25 | 116.5 |  | 16/16 | 0 |
+| `NCP705MTADJTCG` | onsemi | WDFN-6 2x2 | 2.5/–/5.5 | 0.8/–/5.5 | ≤0.5 | –/230/350 | 0.5 | –/13/25 | 116.5 |  | 15/16 | 0 |
+| `NCP706MX300TAG` | onsemi | XDFN-8 1.6x1.2 | 2.4/–/5.5 | 2.97/3/3.03 | ≤1 | –/155/230 | 1 | –/170/230 | 160 |  | 15/16 | 0 |
+| `NCP708MU330TAG` | onsemi | DFN-6 | 2.4/–/5.5 | 3.25/3.3/3.35 | ≤1 | –/220/330 | 1 | –/180/230 | 55 |  | 15/16 | 0 |
+| `NCP711ASN300T1G` | onsemi | SOT-23-5 | 2.7/–/18 | 2.97/3/3.06 | ≤0.1 | –/215/355 | 0.1 | –/1.3/2.5 | 178 |  | 10/16 | 0 |
+| `NCP711ASN330T1G` | onsemi | SOT-23-5 | 2.7/–/18 | 3.267/3.3/3.366 | ≤0.1 | –/215/355 | 0.1 | –/1.3/2.5 | 178 |  | 10/16 | 0 |
+| `NCP711ASN500T1G` | onsemi | SOT-23-5 | 2.7/–/18 | 4.95/5/5.1 | ≤0.1 | –/215/355 | 0.1 | –/1.3/2.5 | 178 |  | 10/16 | 0 |
+| `NCP711ASNADJT1G` | onsemi | SOT-23-5 | 2.7/–/18 | 1.2/–/17 | ≤0.1 | –/215/355 | 0.1 | –/1.3/2.5 | 178 |  | 10/16 | 0 |
+| `NCP715SN18T1G` | onsemi | SOT-23-5 | 2.8/–/24 | 1.764/1.8/1.836 | ≤0.05 |  |  | –/3.2/4.2 | 250 |  | 10/16 | 0 |
+| `NCP715SN25T1G` | onsemi | SOT-23-5 | 3.5/–/24 | 2.45/2.5/2.55 | ≤0.05 | –/260/450 | 0.05 | –/3.2/4.2 | 250 |  | 13/16 | 0 |
+| `NCP715SN33T1G` | onsemi | SOT-23-5 | 4.3/–/24 | 3.234/3.3/3.366 | ≤0.05 | –/230/350 | 0.05 | –/3.2/4.2 | 250 |  | 13/16 | 0 |
+| `NCP715SN50T1G` | onsemi | SOT-23-5 | 6/–/24 | 4.9/5/5.1 | ≤0.05 | –/230/350 | 0.05 | –/3.2/4.2 | 250 |  | 13/16 | 0 |
+| `NCP715SQ18T2G` | onsemi | SC-70-5 | 2.8/–/24 | 1.764/1.8/1.836 | ≤0.05 |  |  | –/3.2/4.2 | 390 |  | 10/16 | 0 |
+| `NCP715SQ25T2G` | onsemi | SC-70-5 | 3.5/–/24 | 2.45/2.5/2.55 | ≤0.05 | –/260/450 | 0.05 | –/3.2/4.2 | 390 |  | 13/16 | 0 |
+| `NCP715SQ33T2G` | onsemi | SC-70-5 | 4.3/–/24 | 3.234/3.3/3.366 | ≤0.05 | –/230/350 | 0.05 | –/3.2/4.2 | 390 |  | 13/16 | 0 |
+| `NCP715SQ50T2G` | onsemi | SC-70-5 | 6/–/24 | 4.9/5/5.1 | ≤0.05 | –/230/350 | 0.05 | –/3.2/4.2 | 390 |  | 13/16 | 0 |
 | `NCP718ASN250T1G` | onsemi | TSOT-23-5 | 2.5/–/24 | 2.45/2.5/2.55 | ≤0.3 | –/320/490 | 0.3 | –/4/8 | 235 |  | 13/16 | 0 |
 | `NCP718ASN300T1G` | onsemi | TSOT-23-5 | 2.5/–/24 | 2.94/3/3.06 | ≤0.3 | –/295/465 | 0.3 | –/4/8 | 235 |  | 13/16 | 0 |
 | `NCP718ASN330T1G` | onsemi | TSOT-23-5 | 2.5/–/24 | 3.234/3.3/3.366 | ≤0.3 | –/275/440 | 0.3 | –/4/8 | 235 |  | 13/16 | 0 |
@@ -528,6 +3118,42 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCP730ASN500T1G` | onsemi | TSOP-5 | 2.7/–/38 | 4.95/5/5.1 | ≤0.15 | –/290/480 | 0.15 | –/1.3/2.5 | 142 |  | 15/16 | 0 |
 | `NCP730BMT330TBG` | onsemi | WDFN-6 2x2 | 2.7/–/38 | 3.267/3.3/3.366 | ≤0.15 | –/290/480 | 0.15 | –/1.8/3 | 61 |  | 15/16 | 0 |
 | `NCP730BMT500TBG` | onsemi | WDFN-6 2x2 | 2.7/–/38 | 4.95/5/5.1 | ≤0.15 | –/290/480 | 0.15 | –/1.8/3 | 61 |  | 15/16 | 0 |
+| `NCP731ADN330R2G` | onsemi | MSOP-8 with pad | 2.7/–/38 | 3.2505/3.3/3.3495 | 0.0001/–/0.15 | –/230/480 | 0.15 | –/48/100 | 44 |  | 14/16 | 0 |
+| `NCP731ADN500R2G` | onsemi | MSOP-8 with pad | 2.7/–/38 | 4.925/5/5.075 | 0.0001/–/0.15 | –/230/480 | 0.15 | –/48/100 | 44 |  | 14/16 | 0 |
+| `NCP731ADNADJR2G` | onsemi | MSOP-8 with pad | 2.7/–/38 | 1.2/–/35 | 0.0001/–/0.15 | –/230/480 | 0.15 | –/48/100 | 44 |  | 14/16 | 0 |
+| `NCP781BMN033TAG` | onsemi | DFN-6 3.3x3.3 | 6/–/150 | 3.201/3.3/3.399 | ≥0.1 | –/4000/6500 | 0.1 | –/27/57 | 125 |  | 14/16 | 0 |
+| `NCP781BMN050TAG` | onsemi | DFN-6 3.3x3.3 | 6/–/150 | 4.85/5/5.15 | ≥0.1 | –/4000/7000 | 0.1 | –/27/57 | 125 |  | 14/16 | 0 |
+| `NCP781BMN150TAG` | onsemi | DFN-6 3.3x3.3 | 6/–/150 | 14.55/15/15.45 | ≥0.1 | –/4700/9500 | 0.1 | –/27/57 | 125 |  | 14/16 | 0 |
+| `NCP785AH120T1G` | onsemi | SOT-89 | 55/–/450 | 11.4/12/12.6 | ≤0.01 |  |  | –/17/22 | 79 |  | 10/16 | 0 |
+| `NCP785AH150T1G` | onsemi | SOT-89 | 60/–/450 | 14.25/15/15.75 | ≤0.01 |  |  | –/18/22 | 79 |  | 10/16 | 0 |
+| `NCP785AH33T1G` | onsemi | SOT-89 | 25/–/450 | 3.135/3.3/3.465 | ≤0.01 |  |  | –/7.5/14 | 79 |  | 11/16 | 0 |
+| `NCP785AH50T1G` | onsemi | SOT-89 | 50/–/450 | 4.75/5/5.25 | ≤0.01 |  |  | –/16/21 | 79 |  | 11/16 | 0 |
+| `NCV2931ADT5.0RKG` | onsemi | TO-252 | 6/–/26 | 4.75/–/5.25 | ≤0.1 | –/160/600 | 0.1 |  | 92 |  | 14/16 | 0 |
+| `NCV2931AST-5T3G` | onsemi | SOT-223 | 6/–/26 | 4.75/–/5.25 | ≤0.1 | –/160/600 | 0.1 |  | 242 |  | 14/16 | 0 |
+| `NCV33269DTRK-12G` | onsemi | TO-252 |  | 11.76/12/12.24 | 0/–/0.8 | –/1100/1350 | 0.8 | ≤20000 | 92 |  | 14/16 | 0 |
+| `NCV33275ST-5.0T3G` | onsemi | SOT-223 | ≤12 | 4.9/–/5.1 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 245 |  | 14/16 | 0 |
+| `NCV33275ST3.3T3G` | onsemi | SOT-223 | ≤12 | 3.234/–/3.366 | ≤0.3 | –/260/500 | 0.3 | –/125/200 | 245 |  | 14/16 | 0 |
+| `NCV33375D-5.0R2G` | onsemi | SOIC-8 | ≤12 | 4.95/5/5.05 | ≥0.3 | –/260/500 | 0.3 | –/125/200 | 160 |  | 13/16 | 0 |
+| `NCV4264D50R2G` | onsemi | SOIC-8 | 4.5/–/45 | 4.9/5/5.1 | ≤0.1 | –/275/500 | 0.1 | –/100/400 | ≤162 |  | 15/16 | 0 |
+| `NCV4264ST33T3G` | onsemi | SOT-223 | 4.5/–/45 | 3.234/3.3/3.366 | ≤0.1 | ≤1266 | 0.1 | –/100/400 | ≤99 |  | 14/16 | 0 |
+| `NCV4264ST50T3G` | onsemi | SOT-223 | 4.5/–/45 | 4.9/5/5.1 | ≤0.1 | –/275/500 | 0.1 | –/100/400 | ≤99 |  | 15/16 | 0 |
+| `NCV4274ADT50RKG` | onsemi | TO-252 | 5.5/–/40 | 4.9/5/5.1 | ≤0.4 | –/250/500 | 0.25 | –/190/250 | ≤70 |  | 15/16 | 0 |
+| `NCV4274AST33T3G` | onsemi | SOT-223 | 4.5/–/40 | 3.23/3.3/3.37 | ≤0.4 | ≤1270 | 0.25 | –/145/250 | 169.7 |  | 14/16 | 0 |
+| `NCV551SN18T1G` | onsemi | SOT-23-5 | ≤12 | 1.728/1.8/1.872 | ≥0.15 | –/130/220 | 0.01 | –/4/8 | 250 |  | 11/16 | 0 |
+| `NCV551SN25T1G` | onsemi | SOT-23-5 | ≤12 | 2.4/2.5/2.6 | ≥0.15 | –/130/220 | 0.01 | –/4/8 | 250 |  | 11/16 | 0 |
+| `NCV551SN28T1G` | onsemi | SOT-23-5 | ≤12 | 2.716/2.8/2.884 | ≥0.15 | –/40/150 | 0.01 | –/4/8 | 250 |  | 12/16 | 0 |
+| `NCV551SN33T1G` | onsemi | SOT-23-5 | ≤12 | 3.201/3.3/3.399 | ≥0.15 | –/40/150 | 0.01 | –/4/8 | 250 |  | 12/16 | 0 |
+| `NCV551SN50T1G` | onsemi | SOT-23-5 | ≤12 | 4.85/5/5.15 | ≥0.15 | –/40/150 | 0.01 | –/4/8 | 250 |  | 11/16 | 0 |
+| `NCV565D2T12R4G` | onsemi | TO-263-3 | 2.5/–/9 | 1.176/1.2/1.224 | ≥1.5 | –/900/1300 | 1.5 |  | 83 |  | 13/16 | 0 |
+| `NCV5662DSADJR4G` | onsemi | TO-263-5 | 2/–/9 | ≥0.9 | ≥2 | –/1000/1300 | 2 |  | 45 |  | 11/16 | 0 |
+| `NCV571MN12TBG` | onsemi | DFN-6 2x2.2 | ≤12 | 1.152/1.2/1.248 | ≥0.15 | –/350/450 | 0.01 | –/4/8 | 190 |  | 11/16 | 0 |
+| `NCV8163ASN180T1G` | onsemi | SOT-23-5 | 2.2/–/5.5 | 1.764/1.8/1.836 | ≤0.25 | –/205/280 | 0.25 | –/12/20 | 218 |  | 15/16 | 0 |
+| `NCV8163ASN280T1G` | onsemi | SOT-23-5 | 2.2/–/5.5 | 2.744/2.8/2.856 | ≤0.25 | –/120/190 | 0.25 | –/12/20 | 218 |  | 14/16 | 0 |
+| `NCV8163ASN300T1G` | onsemi | SOT-23-5 | 2.2/–/5.5 | 2.94/3/3.06 | ≤0.25 | –/115/185 | 0.25 | –/12/20 | 218 |  | 14/16 | 0 |
+| `NCV8163ASN330T1G` | onsemi | SOT-23-5 | 2.2/–/5.5 | 3.234/3.3/3.366 | ≤0.25 | –/105/175 | 0.25 | –/12/20 | 218 |  | 15/16 | 0 |
+| `NCV8163ASN500T1G` | onsemi | SOT-23-5 | 2.2/–/5.5 | 4.9/5/5.1 | ≤0.25 |  |  | –/12/20 | 218 |  | 14/16 | 0 |
+| `NCV8664DT50RKG` | onsemi | TO-252 | 4.5/–/45 | 4.9/5/5.1 | ≤0.15 | –/315/600 | 0.15 | –/21/29 | ≤101 |  | 15/16 | 0 |
+| `NCV8664ST50T3G` | onsemi | SOT-223 | 4.5/–/45 | 4.9/5/5.1 | ≤0.15 | –/315/600 | 0.15 | –/21/29 | ≤99 |  | 15/16 | 0 |
 | `RT9013-18GB` | Richtek Technology | SOT-23-5 | 2.2/–/5.5 | 1.764/1.8/1.836 | ≤0.4 | –/160/320 | 0.4 | –/25/50 | 250 |  | 12/16 | 0 |
 | `RT9013-25GB` | Richtek Technology | SOT-23-5 | 2.2/–/5.5 | 2.45/2.5/2.55 | ≤0.5 | –/250/400 | 0.5 | –/25/50 | 250 |  | 13/16 | 0 |
 | `RT9013-33GB` | Richtek Technology | SOT-23-5 | 2.2/–/5.5 | 3.234/3.3/3.366 | ≤0.5 | –/250/400 | 0.5 | –/25/50 | 250 |  | 13/16 | 0 |
@@ -541,6 +3167,56 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `RT9193-28GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.744/2.8/2.856 | ≤0.3 |  |  | –/90/130 | 250 |  | 12/16 | 0 |
 | `RT9193-30GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.94/3/3.06 | ≤0.3 | –/220/300 | 0.3 | –/90/130 | 250 |  | 14/16 | 0 |
 | `RT9193-33GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/220/300 | 0.3 | –/90/130 | 250 |  | 14/16 | 0 |
+| `BA00BC0WFP-E2` | ROHM Semiconductor | TO-252-5 | 3/–/16 | 1.5/–/12 | ≥1 | –/300/500 | 0.5 | –/500/900 | 96.2 |  | 10/16 | 0 |
+| `BA33BC0FP-E2` | ROHM Semiconductor | TO-252-3 | ≤16 | 3.234/3.3/3.366 | ≥1 | –/300/500 | 0.2 |  | 104.2 |  | 9/16 | 0 |
+| `BA33BC0WFP-E2` | ROHM Semiconductor | TO-252-5 | ≤16 | 3.234/3.3/3.366 | ≥1 | –/300/500 | 0.2 |  | 96.2 |  | 9/16 | 0 |
+| `BA50BC0FP-E2` | ROHM Semiconductor | TO-252-3 | ≤16 | 4.9/5/5.1 | ≥1 | –/300/500 | 0.2 |  | 104.2 |  | 10/16 | 0 |
+| `BA50BC0WFP-E2` | ROHM Semiconductor | TO-252-5 | ≤16 | 4.9/5/5.1 | ≥1 | –/300/500 | 0.2 |  | 96.2 |  | 10/16 | 0 |
+| `BD00GA3WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 1.5/–/13 | ≥0.3 | –/450/900 | 0.3 | –/600/900 | 59.2 |  | 11/16 | 0 |
+| `BD00GA5WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 1.5/–/13 | ≥0.5 | –/600/900 | 0.5 | –/600/900 | 59.2 |  | 11/16 | 0 |
+| `BD00GC0WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 1.5/–/13 | ≥1 | –/600/920 | 1 | –/600/900 | 59.2 |  | 11/16 | 0 |
+| `BD33GA3WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 3.267/3.3/3.333 | ≥0.3 | –/450/900 | 0.3 | –/600/900 | 59.2 |  | 12/16 | 0 |
+| `BD33GA5WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 3.267/3.3/3.333 | ≥0.5 | –/600/900 | 0.5 | –/600/900 | 59.2 |  | 12/16 | 0 |
+| `BD33GC0WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 3.267/3.3/3.333 | ≥1 | –/600/920 | 1 | –/600/900 | 59.2 |  | 12/16 | 0 |
+| `BD433M2FP3-CE2` | ROHM Semiconductor | SOT-223-4 | 4.3/–/42 | 3.23/3.3/3.37 | ≥0.2 | –/200/450 | 0.1 | –/40/90 | 83.3 |  | 16/16 | 0 |
+| `BD433M2WFP3-CE2` | ROHM Semiconductor | SOT-223-4 | 4.3/–/42 | 3.23/3.3/3.37 | ≥0.2 | –/200/450 | 0.1 | –/40/90 | 83.3 |  | 16/16 | 0 |
+| `BD433U2WEFJ-CE2` | ROHM Semiconductor | SO-8 with exposed pad | 4.3/–/42 | 3.23/3.3/3.37 | ≥0.2 | –/200/450 | 0.1 | –/40/90 | 43.1 |  | 16/16 | 0 |
+| `BD450M2FP3-CE2` | ROHM Semiconductor | SOT-223-4 | 5.8/–/42 | 4.9/5/5.1 | ≥0.2 | –/160/350 | 0.1 | –/40/90 | 83.3 |  | 16/16 | 0 |
+| `BD450M2WFP3-CE2` | ROHM Semiconductor | SOT-223-4 | 5.8/–/42 | 4.9/5/5.1 | ≥0.2 | –/160/350 | 0.1 | –/40/90 | 83.3 |  | 16/16 | 0 |
+| `BD450U2WEFJ-CE2` | ROHM Semiconductor | SO-8 with exposed pad | 5.8/–/42 | 4.9/5/5.1 | ≥0.2 | –/160/350 | 0.1 | –/40/90 | 43.1 |  | 16/16 | 0 |
+| `BD50GA3WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 4.95/5/5.05 | ≥0.3 | –/450/900 | 0.3 | –/600/900 | 59.2 |  | 13/16 | 0 |
+| `BD50GA5WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 4.95/5/5.05 | ≥0.5 | –/600/900 | 0.5 | –/600/900 | 59.2 |  | 13/16 | 0 |
+| `BD50GC0WEFJ-E2` | ROHM Semiconductor | SO-8 with exposed pad | 4.5/–/14 | 4.95/5/5.05 | ≥1 | –/600/920 | 1 | –/600/900 | 59.2 |  | 13/16 | 0 |
+| `BU18SD5WG-TL` | ROHM Semiconductor | SOT-23-5 | 1.7/–/6 | 1.764/1.8/1.836 | ≤0.5 | –/150/290 | 0.1 | –/33/80 | 185.2 |  | 13/16 | 0 |
+| `BU18TA2WNVX-TR` | ROHM Semiconductor | XSON-4 1.2x1.6 | 2.5/–/5.5 | 1.775/1.8/1.825 | ≥0.2 |  |  | –/40/95 |  |  | 12/16 | 0 |
+| `BU25TA2WNVX-TR` | ROHM Semiconductor | XSON-4 1.2x1.6 | 2.5/–/5.5 | 2.475/2.5/2.525 | ≥0.2 | –/400/800 | 0.2 | –/40/95 |  |  | 14/16 | 0 |
+| `BU33SD5WG-TR` | ROHM Semiconductor | SOT-23-5 | 1.7/–/6 | 3.234/3.3/3.366 | ≤0.5 | –/85/150 | 0.1 | –/33/80 | 185.2 |  | 13/16 | 0 |
+| `BU33TA2WNVX-TR` | ROHM Semiconductor | XSON-4 1.2x1.6 | 2.5/–/5.5 | 3.267/3.3/3.333 | ≥0.2 | –/300/600 | 0.2 | –/40/95 |  |  | 14/16 | 0 |
+| `RS3236-1.2YF5` | Runic Technology | SOT-23-5 | 1.7/–/7.5 | 1.17/1.2/1.23 | ≥0.5 |  |  | –/15/20 | 268 |  | 11/16 | 0 |
+| `RS3236-1.8YF5` | Runic Technology | SOT-23-5 | 1.7/–/7.5 | 1.755/1.8/1.845 | ≥0.5 |  |  | –/15/20 | 268 |  | 11/16 | 0 |
+| `RS3236-2.5YF5` | Runic Technology | SOT-23-5 | 1.7/–/7.5 | 2.4375/2.5/2.5625 | ≥0.5 |  |  | –/15/20 | 268 |  | 11/16 | 0 |
+| `RS3236-3.3YC5` | Runic Technology | SC-70-5 | 1.7/–/7.5 | 3.2175/3.3/3.3825 | ≥0.5 | –/450/550 | 0.3 | –/15/20 | 185.6 |  | 12/16 | 0 |
+| `RS3236-3.3YF5` | Runic Technology | SOT-23-5 | 1.7/–/7.5 | 3.2175/3.3/3.3825 | ≥0.5 | –/450/550 | 0.3 | –/15/20 | 268 |  | 12/16 | 0 |
+| `SE5218ALG-LF` | Seaward Electronics | SOT-23-5 | 2.8/–/5.5 | 3.234/3.3/3.366 | ≤0.5 | 600 | 0.4 | 65 | 230 |  | 15/16 | 0 |
+| `SE5218BLG-LF` | Seaward Electronics | SOT-23-5 | 2.8/–/5.5 | 2.744/2.8/2.856 | ≤0.5 | 600 | 0.4 | 65 | 230 |  | 15/16 | 0 |
+| `SE5218CLG-LF` | Seaward Electronics | SOT-23-5 | 2.8/–/5.5 | 2.45/2.5/2.55 | ≤0.5 | 600 | 0.4 | 65 | 230 |  | 15/16 | 0 |
+| `SE5218DLG-LF` | Seaward Electronics | SOT-23-5 | 2.8/–/5.5 | 1.764/1.8/1.836 | ≤0.5 | 600 | 0.4 | 65 | 230 |  | 15/16 | 0 |
+| `SE5218FLG-LF` | Seaward Electronics | SOT-23-5 | 2.8/–/5.5 | 2.94/3/3.06 | ≤0.5 | 600 | 0.4 | 65 | 230 |  | 15/16 | 0 |
+| `SGM2036-0.8YN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 0.78/0.8/0.82 | ≥0.3 | –/940/1200 | 0.3 | –/20/26 | 285 |  | 11/16 | 0 |
+| `SGM2036-1.2YN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 1.17/1.2/1.23 | ≥0.3 | –/590/800 | 0.3 | –/20/26 | 285 |  | 11/16 | 0 |
+| `SGM2036-1.8YC5G/TR` | SG Micro | SC-70-5 | 1.6/–/5.5 | 1.755/1.8/1.845 | ≥0.3 | –/320/420 | 0.3 | –/20/26 | 330 |  | 13/16 | 0 |
+| `SGM2036-1.8YN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 1.755/1.8/1.845 | ≥0.3 | –/320/420 | 0.3 | –/20/26 | 285 |  | 13/16 | 0 |
+| `SGM2036-2.5YN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 2.4375/2.5/2.5625 | ≥0.3 | –/215/280 | 0.3 | –/20/26 | 285 |  | 11/16 | 0 |
+| `SGM2036-2.8YN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 2.73/2.8/2.87 | ≥0.3 | –/215/280 | 0.3 | –/20/26 | 285 |  | 11/16 | 0 |
+| `SGM2036-3.3YC5G/TR` | SG Micro | SC-70-5 | 1.6/–/5.5 | 3.2175/3.3/3.3825 | ≥0.3 | –/190/250 | 0.3 | –/20/26 | 330 |  | 13/16 | 0 |
+| `SGM2036-3.3YN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 3.2175/3.3/3.3825 | ≥0.3 | –/190/250 | 0.3 | –/20/26 | 285 |  | 13/16 | 0 |
+| `SGM2036-5.0YN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 4.875/5/5.125 | ≥0.3 | –/165/210 | 0.3 | –/20/26 | 285 |  | 11/16 | 0 |
+| `SGM2036-ADJYN5G/TR` | SG Micro | SOT-23-5 | 1.6/–/5.5 | 0.8/–/5 | ≥0.3 |  |  | –/20/26 | 285 |  | 9/16 | 0 |
+| `SGM2007-1.8XN5/TR` | SGMICRO | SOT-23-5 | 2.5/–/5.5 | 1.746/1.8/1.854 | ≥0.3 |  |  | –/77/145 | 250 |  | 10/16 | 0 |
+| `SGM2007-2.5XN5/TR` | SGMICRO | SOT-23-5 | 2.5/–/5.5 | 2.425/2.5/2.575 | ≥0.3 | –/300/380 | 0.3 | –/77/145 | 250 |  | 11/16 | 0 |
+| `SGM2007-2.8XN5/TR` | SGMICRO | SOT-23-5 | 2.5/–/5.5 | 2.716/2.8/2.884 | ≥0.3 | –/300/380 | 0.3 | –/77/145 | 250 |  | 13/16 | 0 |
+| `SGM2007-3.0XN5/TR` | SGMICRO | SOT-23-5 | 2.5/–/5.5 | 2.91/3/3.09 | ≥0.3 | –/300/380 | 0.3 | –/77/145 | 250 |  | 11/16 | 0 |
+| `SGM2007-3.3XN5/TR` | SGMICRO | SOT-23-5 | 2.5/–/5.5 | 3.201/3.3/3.399 | ≥0.3 | –/300/380 | 0.3 | –/77/145 | 250 |  | 13/16 | 0 |
 | `L7805CD2T-TR` | STMicroelectronics | D2PAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
 | `L7805CDT-TR` | STMicroelectronics | DPAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 100 |  | 10/16 | 0 |
 | `L7805CV` | STMicroelectronics | TO-220 | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
@@ -613,6 +3289,20 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `L79L12ACD13TR` | STMicroelectronics | SO-8 | 14.5/–/27 | 11.4/–/12.6 | ≤0.1 | 1700 | 0.04 | ≤6500 | ≤55 |  | 10/16 | 0 |
 | `L79L12ACUTR` | STMicroelectronics | SOT-89 | 14.5/–/27 | 11.4/–/12.6 | ≤0.1 | 1700 | 0.04 | ≤6500 | ≤115 |  | 10/16 | 0 |
 | `L79L12ACZ-TR` | STMicroelectronics | TO-92 | 14.5/–/27 | 11.4/–/12.6 | ≤0.1 | 1700 | 0.04 | ≤6500 | ≤200 |  | 10/16 | 0 |
+| `LD1086DT18TR` | STMicroelectronics | TO-252 | 3.4/–/30 | 1.764/1.8/1.836 | 0/–/1.5 | –/1300/1500 | 1.5 | –/5000/10000 | 100 |  | 12/16 | 0 |
+| `LD1086DT25TR` | STMicroelectronics | TO-252 | 4.1/–/30 | 2.45/2.5/2.55 | 0/–/1.5 | –/1300/1500 | 1.5 | –/5000/10000 | 100 |  | 12/16 | 0 |
+| `LD1086DT33TR` | STMicroelectronics | TO-252 | 4.9/–/30 | 3.234/3.3/3.366 | 0/–/1.5 | –/1300/1500 | 1.5 | –/5000/10000 | 100 |  | 12/16 | 0 |
+| `LD1086DT50TR` | STMicroelectronics | TO-252 | 6.6/–/30 | 4.9/5/5.1 | 0/–/1.5 | –/1300/1500 | 1.5 | –/5000/10000 | 100 |  | 12/16 | 0 |
+| `LD1086DTTR` | STMicroelectronics | TO-252 | 2.85/–/30 | ≥1.25 | 0.01/–/1.5 | –/1300/1500 | 1.5 |  | 100 |  | 9/16 | 0 |
+| `LD1117ADT-TR` | STMicroelectronics | TO-252 | 2.75/–/10 | ≥1.25 | ≥1 | –/1150/1300 | 1 |  | 100 |  | 9/16 | 0 |
+| `LD1117ADT12TR` | STMicroelectronics | TO-252 | 2.75/–/10 | 1.152/1.2/1.248 | ≥1 | –/1150/1300 | 1 | –/5000/10000 | 100 |  | 12/16 | 0 |
+| `LD1117ADT18TR` | STMicroelectronics | TO-252 | 3.3/–/10 | 1.728/–/1.872 | ≥1 | –/1150/1300 | 1 | –/5000/10000 | 100 |  | 12/16 | 0 |
+| `LD1117ADT33TR` | STMicroelectronics | TO-252 | 4.75/–/10 | 3.168/–/3.432 | ≥1 | –/1150/1300 | 1 | –/5000/10000 | 100 |  | 12/16 | 0 |
+| `LD1117AS12TR` | STMicroelectronics | SOT-223 | 2.75/–/10 | 1.152/1.2/1.248 | ≥1 | –/1150/1300 | 1 | –/5000/10000 | 110 |  | 12/16 | 0 |
+| `LD1117AS18TR` | STMicroelectronics | SOT-223 | 3.3/–/10 | 1.728/–/1.872 | ≥1 | –/1150/1300 | 1 | –/5000/10000 | 110 |  | 12/16 | 0 |
+| `LD1117AS33TR` | STMicroelectronics | SOT-223 | 4.75/–/10 | 3.168/–/3.432 | ≥1 | –/1150/1300 | 1 | –/5000/10000 | 110 |  | 12/16 | 0 |
+| `LD1117ASTR` | STMicroelectronics | SOT-223 | 2.75/–/10 | ≥1.25 | ≥1 | –/1150/1300 | 1 |  | 110 |  | 9/16 | 0 |
+| `LD1117AV33` | STMicroelectronics | TO-220-3 | 4.75/–/10 | 3.168/–/3.432 | ≥1 | –/1150/1300 | 1 | –/5000/10000 | 50 |  | 12/16 | 0 |
 | `LD1117DT18CTR` | STMicroelectronics | DPAK | ≤15 | 1.73/–/1.87 | ≥0.8 | –/1100/1300 | 0.8 | –/5000/10000 | 100 |  | 13/16 | 0 |
 | `LD1117DT18TR` | STMicroelectronics | DPAK | ≤15 | 1.76/–/1.84 | ≥0.8 | –/1100/1200 | 0.8 | –/5000/10000 | 100 |  | 13/16 | 0 |
 | `LD1117DT25CTR` | STMicroelectronics | DPAK | ≤15 | 2.4/–/2.6 | ≥0.8 | –/1100/1300 | 0.8 | –/5000/10000 | 100 |  | 13/16 | 0 |
@@ -636,12 +3326,32 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LD1117V33C` | STMicroelectronics | TO-220 | ≤15 | 3.16/–/3.44 | ≥0.8 | –/1100/1300 | 0.8 | –/5000/10000 | 50 |  | 13/16 | 0 |
 | `LD1117V50` | STMicroelectronics | TO-220 | ≤15 | 4.9/–/5.1 | ≥0.8 | –/1100/1200 | 0.8 | –/5000/10000 | 50 |  | 13/16 | 0 |
 | `LD1117V50C` | STMicroelectronics | TO-220 | ≤15 | 4.8/–/5.2 | ≥0.8 | –/1100/1300 | 0.8 | –/5000/10000 | 50 |  | 13/16 | 0 |
+| `LD39015M12R` | STMicroelectronics | SOT-23-5 | 1.5/–/5.5 | 1.17/1.2/1.23 | ≤0.15 |  |  | –/18/50 | 255 |  | 14/16 | 0 |
+| `LD39015M18R` | STMicroelectronics | SOT-23-5 | 1.5/–/5.5 | 1.746/1.8/1.854 | ≤0.15 | –/80/100 | 0.1 | –/18/50 | 255 |  | 15/16 | 0 |
+| `LD39015M25R` | STMicroelectronics | SOT-23-5 | 1.5/–/5.5 | 2.425/2.5/2.575 | ≤0.15 | –/80/100 | 0.1 | –/18/50 | 255 |  | 15/16 | 0 |
+| `LD39015M33R` | STMicroelectronics | SOT-23-5 | 1.5/–/5.5 | 3.201/3.3/3.399 | ≤0.15 | –/80/100 | 0.1 | –/18/50 | 255 |  | 15/16 | 0 |
 | `LD39100PU12R` | STMicroelectronics | DFN6 | 1.5/–/5.5 | 1.17/1.2/1.23 | ≤1 |  |  | –/20/50 | 55 |  | 12/16 | 0 |
 | `LD39100PU18R` | STMicroelectronics | DFN6 | 1.5/–/5.5 | 1.746/1.8/1.854 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 13/16 | 0 |
 | `LD39100PU25R` | STMicroelectronics | DFN6 | 1.5/–/5.5 | 2.425/2.5/2.575 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 13/16 | 0 |
 | `LD39100PU30R` | STMicroelectronics | DFN6 | 1.5/–/5.5 | 2.91/3/3.09 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 13/16 | 0 |
 | `LD39100PU33R` | STMicroelectronics | DFN6 | 1.5/–/5.5 | 3.201/3.3/3.399 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 13/16 | 0 |
 | `LD39100PUR` | STMicroelectronics | DFN6 | 1.5/–/5.5 | ≥0.8 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 11/16 | 0 |
+| `LD3985G25R` | STMicroelectronics | TSOT-23-5 | 2.5/–/6 | 2.425/2.5/2.575 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 255 |  | 16/16 | 0 |
+| `LD3985G33R` | STMicroelectronics | TSOT-23-5 | 2.5/–/6 | 3.201/3.3/3.399 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 255 |  | 16/16 | 0 |
+| `LD3985M18R` | STMicroelectronics | SOT-23-5 | 2.5/–/6 | 1.725/1.8/1.875 | ≤0.15 |  |  | –/85/150 | 255 |  | 14/16 | 0 |
+| `LD3985M25R` | STMicroelectronics | SOT-23-5 | 2.5/–/6 | 2.425/2.5/2.575 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 255 |  | 16/16 | 0 |
+| `LD3985M30R` | STMicroelectronics | SOT-23-5 | 2.5/–/6 | 2.91/3/3.09 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 255 |  | 16/16 | 0 |
+| `LD3985M33R` | STMicroelectronics | SOT-23-5 | 2.5/–/6 | 3.201/3.3/3.399 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 255 |  | 16/16 | 0 |
+| `LD3985M47R` | STMicroelectronics | SOT-23-5 | 2.5/–/6 | 4.559/4.7/4.841 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 255 |  | 16/16 | 0 |
+| `LDK130M08R` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 0.784/0.8/0.816 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M10R` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 0.98/1/1.02 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M12R` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 1.176/1.2/1.224 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M15R` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 1.47/1.5/1.53 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M18R` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 1.764/1.8/1.836 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M25R` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 2.45/2.5/2.55 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M28RY` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 2.744/2.8/2.856 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M33R` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
+| `LDK130M33RY` | STMicroelectronics | SOT23-5L | 1.9/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/200/400 | 0.3 | –/30/60 | 160 |  | 14/16 | 0 |
 | `LDL1117S15R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 1.455/1.5/1.545 | ≤1.2 |  |  | –/250/500 | 120 |  | 12/16 | 0 |
 | `LDL1117S18R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 1.746/1.8/1.854 | ≤1.2 |  |  | –/250/500 | 120 |  | 12/16 | 0 |
 | `LDL1117S25R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 2.425/2.5/2.575 | ≤1.2 |  |  | –/250/500 | 120 |  | 12/16 | 0 |
@@ -649,6 +3359,28 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LDL1117S33R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 3.201/3.3/3.399 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 13/16 | 0 |
 | `LDL1117S50R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 4.85/5/5.15 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 13/16 | 0 |
 | `LM337SP` | STMicroelectronics | TO-220 |  | ≥1.25 | ≤1.5 |  |  |  | ≤70 |  | 6/16 | 0 |
+| `STLQ015M12R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 1.176/1.2/1.224 | ≥0.15 |  |  | –/1/1.7 | 255 |  | 12/16 | 0 |
+| `STLQ015M15R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 1.47/1.5/1.53 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `STLQ015M18R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 1.764/1.8/1.836 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `STLQ015M21R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 2.058/2.1/2.142 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `STLQ015M25R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 2.45/2.5/2.55 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `STLQ015M28R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 2.744/2.8/2.856 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `STLQ015M30R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 2.94/3/3.06 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `STLQ015M31R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 3.038/3.1/3.162 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `STLQ015M33R` | STMicroelectronics | SOT-23-5 | 1.55/–/5.5 | 3.234/3.3/3.366 | ≥0.15 | –/112/300 | 0.15 | –/1/1.7 | 255 |  | 13/16 | 0 |
+| `LM1084ISX-3.3/NOPB` | Texas Instruments | TO-263-3 | 4.8/–/15 | 3.235/3.3/3.365 | ≤5 | –/1300/1500 | 5 | –/5000/10000 | 40.4 |  | 13/16 | 0 |
+| `LM1084ISX-5.0/NOPB` | Texas Instruments | TO-263-3 | 6.5/–/20 | 4.9/5/5.1 | ≤5 | –/1300/1500 | 5 | –/5000/10000 | 40.4 |  | 13/16 | 0 |
+| `LM1084ISX-ADJ/NOPB` | Texas Instruments | TO-263-3 |  | ≥1.25 | ≤5 | –/1300/1500 | 5 |  | 40.4 |  | 9/16 | 0 |
+| `LM1084IT-3.3/NOPB` | Texas Instruments | TO-220-3 | 4.8/–/15 | 3.235/3.3/3.365 | ≤5 | –/1300/1500 | 5 | –/5000/10000 | 22.7 |  | 13/16 | 0 |
+| `LM1084IT-5.0/NOPB` | Texas Instruments | TO-220-3 | 6.5/–/20 | 4.9/5/5.1 | ≤5 | –/1300/1500 | 5 | –/5000/10000 | 22.7 |  | 13/16 | 0 |
+| `LM1084IT-ADJ/NOPB` | Texas Instruments | TO-220-3 |  | ≥1.25 | ≤5 | –/1300/1500 | 5 |  | 22.7 |  | 9/16 | 0 |
+| `LM1085ISX-3.3/NOPB` | Texas Instruments | TO-263-3 | 4.8/–/15 | 3.235/3.3/3.365 | ≤3 | –/1300/1500 | 3 | –/5000/10000 | 40.6 |  | 13/16 | 0 |
+| `LM1085ISX-5.0/NOPB` | Texas Instruments | TO-263-3 | 6.5/–/20 | 4.9/5/5.1 | ≤3 | –/1300/1500 | 3 | –/5000/10000 | 40.6 |  | 13/16 | 0 |
+| `LM1085ISX-ADJ/NOPB` | Texas Instruments | TO-263-3 |  | ≥1.25 | ≤3 | –/1300/1500 | 3 |  | 40.6 |  | 9/16 | 0 |
+| `LM1085IT-12/NOPB` | Texas Instruments | TO-220-3 | 13.5/–/25 | 11.76/12/12.24 | ≤3 | –/1300/1500 | 3 | –/5000/10000 | 22.8 |  | 13/16 | 0 |
+| `LM1085IT-3.3/NOPB` | Texas Instruments | TO-220-3 | 4.8/–/15 | 3.235/3.3/3.365 | ≤3 | –/1300/1500 | 3 | –/5000/10000 | 22.8 |  | 13/16 | 0 |
+| `LM1085IT-5.0/NOPB` | Texas Instruments | TO-220-3 | 6.5/–/20 | 4.9/5/5.1 | ≤3 | –/1300/1500 | 3 | –/5000/10000 | 22.8 |  | 13/16 | 0 |
+| `LM1085IT-ADJ/NOPB` | Texas Instruments | TO-220-3 |  | ≥1.25 | ≤3 | –/1300/1500 | 3 |  | 22.8 |  | 9/16 | 0 |
 | `LM1117DTX-1.8/NOPB` | Texas Instruments | TO-252-3 | ≤15 | 1.746/1.8/1.854 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 45.1 |  | 14/16 | 1 |
 | `LM1117DTX-2.5/NOPB` | Texas Instruments | TO-252-3 | ≤15 | 2.45/2.5/2.55 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 45.1 |  | 14/16 | 1 |
 | `LM1117DTX-3.3/NOPB` | Texas Instruments | TO-252-3 | ≤15 | 3.235/3.3/3.365 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 45.1 |  | 14/16 | 1 |
@@ -706,6 +3438,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM317KTTR` | Texas Instruments | TO-263-3 |  | 1.25/–/37 | 0.01/–/1.5 |  |  |  | 41 |  | 6/16 | 1 |
 | `LM341T-15/NOPB` | Texas Instruments | TO-220-3 | ≤35 | 14.25/15/15.75 | ≤0.5 |  |  | –/4000/10000 | 22.6 |  | 9/16 | 0 |
 | `LM341T-5.0/NOPB` | Texas Instruments | TO-220-3 | ≤35 | 4.75/5/5.25 | ≤0.5 |  |  | –/4000/10000 | 22.6 |  | 9/16 | 0 |
+| `LM3480IM3X-12/NOPB` | Texas Instruments | SOT-23-3 | 0/–/30 | 11.52/12/12.48 | ≤0.1 | –/900/1100 | 0.1 | –/2000/4000 | 269.6 |  | 12/16 | 0 |
+| `LM3480IM3X-15/NOPB` | Texas Instruments | SOT-23-3 | 0/–/30 | 14.4/15/15.6 | ≤0.1 | –/900/1100 | 0.1 | –/2000/4000 | 269.6 |  | 12/16 | 0 |
+| `LM3480IM3X-3.3/NOPB` | Texas Instruments | SOT-23-3 | 0/–/30 | 3.17/3.3/3.43 | ≤0.1 | –/900/1100 | 0.1 | –/2000/4000 | 269.6 |  | 12/16 | 0 |
+| `LM3480IM3X-5.0/NOPB` | Texas Instruments | SOT-23-3 | 0/–/30 | 4.8/5/5.2 | ≤0.1 | –/900/1100 | 0.1 | –/2000/4000 | 269.6 |  | 12/16 | 0 |
+| `LM350AT/NOPB` | Texas Instruments | TO-220-3 |  | 1.2/–/33 | ≤3 |  |  |  | 50 |  | 7/16 | 0 |
+| `LM350T/NOPB` | Texas Instruments | TO-220-3 |  | 1.2/–/33 | ≤3 |  |  |  | 50 |  | 7/16 | 0 |
 | `LM7805CT/NOPB` | Texas Instruments | TO-220-3 | 7.5/–/20 | 4.75/–/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 23.9 |  | 11/16 | 0 |
 | `LM7805MPX/NOPB` | Texas Instruments | SOT-223-4 | 7.5/–/20 | 4.75/–/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 62.1 |  | 11/16 | 0 |
 | `LM7805SX/NOPB` | Texas Instruments | TO-263-3 | 7.5/–/20 | 4.75/–/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 44.8 |  | 11/16 | 0 |
@@ -714,13 +3452,81 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM7815CT/NOPB` | Texas Instruments | TO-220-3 | 17.5/–/30 | 14.25/–/15.75 | ≤1.5 | 2000 | 1 | ≤8000 | 23.9 |  | 11/16 | 0 |
 | `LM78M05CDTX/NOPB` | Texas Instruments | TO-252-3 | ≤35 | 4.75/5/5.25 | ≤0.5 |  |  | –/4000/10000 | 38 |  | 9/16 | 0 |
 | `LM78M05CT/NOPB` | Texas Instruments | TO-220-3 | ≤35 | 4.75/5/5.25 | ≤0.5 |  |  | –/4000/10000 | 22.6 |  | 9/16 | 0 |
+| `LP2950ACZ-3.0/NOPB` | Texas Instruments | TO-92 | ≤30 | 2.958/3/3.042 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 157.4 |  | 14/16 | 0 |
+| `LP2950ACZ-3.3/NOPB` | Texas Instruments | TO-92 | ≤30 | 3.254/3.3/3.346 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 157.4 |  | 14/16 | 0 |
+| `LP2950ACZ-5.0/NOPB` | Texas Instruments | TO-92 | ≤30 | 4.925/5/5.075 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 157.4 |  | 14/16 | 0 |
+| `LP2950CDTX-3.0/NOPB` | Texas Instruments | TO-252-3 | ≤30 | 2.928/3/3.072 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 51.3 |  | 14/16 | 0 |
+| `LP2950CDTX-3.3/NOPB` | Texas Instruments | TO-252-3 | ≤30 | 3.221/3.3/3.379 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 51.3 |  | 14/16 | 0 |
+| `LP2950CDTX-5.0/NOPB` | Texas Instruments | TO-252-3 | ≤30 | 4.88/5/5.12 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 51.3 |  | 14/16 | 0 |
+| `LP2950CZ-3.0/NOPB` | Texas Instruments | TO-92 | ≤30 | 2.928/3/3.072 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 157.4 |  | 14/16 | 0 |
+| `LP2950CZ-3.3/NOPB` | Texas Instruments | TO-92 | ≤30 | 3.221/3.3/3.379 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 157.4 |  | 14/16 | 0 |
+| `LP2950CZ-5.0/NOPB` | Texas Instruments | TO-92 | ≤30 | 4.88/5/5.12 | ≤0.1 | –/380/450 | 0.1 | –/75/120 | 157.4 |  | 14/16 | 0 |
+| `LP2980AIM5X-2.5/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.475/2.5/2.525 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980AIM5X-3.0/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.97/3/3.03 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980AIM5X-3.3/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980AIM5X-4.7/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 4.653/4.7/4.747 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980AIM5X-5.0/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 4.95/5/5.05 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980IM5X-2.5/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.475/2.5/2.525 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980IM5X-3.0/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.97/3/3.03 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980IM5X-3.3/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2980IM5X-5.0/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 4.95/5/5.05 | 0/–/0.05 | –/120/145 | 0.05 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981-28DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.772/2.8/2.828 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981-30DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.97/3/3.03 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981-33DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981-50DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 4.95/5/5.05 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981A-28DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.772/2.8/2.828 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981A-30DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.97/3/3.03 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981A-33DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
+| `LP2981A-50DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 4.95/5/5.05 | 0/–/0.1 | –/160/175 | 0.1 | –/69/95 | 178.6 |  | 15/16 | 0 |
 | `LP2985-18DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 1.782/1.8/1.818 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
 | `LP2985-25DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.475/2.5/2.525 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
 | `LP2985-30DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 2.97/3/3.03 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
 | `LP2985-33DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
 | `LP2985-50DBVR` | Texas Instruments | SOT-23-5 | 2.5/–/16 | 4.95/5/5.05 | 0/–/0.15 | –/180/254 | 0.15 | –/69/123 | 178.6 |  | 14/16 | 1 |
+| `LP2996AMRX/NOPB` | Texas Instruments | HSOIC-8 with pad | 0/–/5.5 | 0.677/–/1.359 | ≤1.5 |  |  | –/320/500 | 56.5 |  | 6/16 | 0 |
+| `LP2998MAX/NOPB` | Texas Instruments | SOIC-8 | 0/–/5.5 | 0.677/–/1.359 | ≤1.5 |  |  | –/320/500 | 151 |  | 6/16 | 0 |
+| `LP2998MRX/NOPB` | Texas Instruments | HSOIC-8 with pad | 0/–/5.5 | 0.677/–/1.359 | ≤1.5 |  |  | –/320/500 | 43 |  | 6/16 | 0 |
+| `LP38501TSX-ADJ/NOPB` | Texas Instruments | TO-263-5 | 2.7/–/5.5 | 0.6/–/5 | 0/–/3 | –/420/550 | 3 | –/2000/4000 | 41.8 |  | 13/16 | 0 |
+| `LP38503TSX-ADJ/NOPB` | Texas Instruments | TO-263-5 | 2.7/–/5.5 | 0.6/–/5 | 0/–/3 | –/420/550 | 3 | –/2000/4000 | 41.8 |  | 13/16 | 0 |
+| `LP38691DT-1.8/NOPB` | Texas Instruments | TO-252-3 | 2.7/–/10 | 1.728/1.8/1.872 | ≤0.5 |  |  | –/55/100 | 50.5 |  | 12/16 | 0 |
+| `LP38691DT-2.5/NOPB` | Texas Instruments | TO-252-3 | 2.7/–/10 | 2.4/2.5/2.6 | ≤0.5 | –/430/725 | 0.5 | –/55/100 | 50.5 |  | 14/16 | 0 |
+| `LP38691DT-3.3/NOPB` | Texas Instruments | TO-252-3 | 2.7/–/10 | 3.168/3.3/3.432 | ≤0.5 | –/330/550 | 0.5 | –/55/100 | 50.5 |  | 15/16 | 0 |
+| `LP38691DT-5.0/NOPB` | Texas Instruments | TO-252-3 | 2.7/–/10 | 4.8/5/5.2 | ≤0.5 | –/250/450 | 0.5 | –/55/100 | 50.5 |  | 14/16 | 0 |
+| `LP38693MP-1.8/NOPB` | Texas Instruments | SOT-223 | 2.7/–/10 | 1.728/1.8/1.872 | ≤0.5 |  |  | –/55/100 | 68.5 |  | 12/16 | 0 |
+| `LP38693MP-2.5/NOPB` | Texas Instruments | SOT-223 | 2.7/–/10 | 2.4/2.5/2.6 | ≤0.5 | –/430/725 | 0.5 | –/55/100 | 68.5 |  | 14/16 | 0 |
+| `LP38693MP-3.3/NOPB` | Texas Instruments | SOT-223 | 2.7/–/10 | 3.168/3.3/3.432 | ≤0.5 | –/330/550 | 0.5 | –/55/100 | 68.5 |  | 15/16 | 0 |
+| `LP38693MP-5.0/NOPB` | Texas Instruments | SOT-223 | 2.7/–/10 | 4.8/5/5.2 | ≤0.5 | –/250/450 | 0.5 | –/55/100 | 68.5 |  | 14/16 | 0 |
+| `LP38693SD-1.8/NOPB` | Texas Instruments | WSON-6 | 2.7/–/10 | 1.728/1.8/1.872 | ≤0.5 |  |  | –/55/100 | 50.6 |  | 12/16 | 0 |
+| `LP38693SD-2.5/NOPB` | Texas Instruments | WSON-6 | 2.7/–/10 | 2.4/2.5/2.6 | ≤0.5 | –/430/725 | 0.5 | –/55/100 | 50.6 |  | 14/16 | 0 |
+| `LP38693SD-3.3/NOPB` | Texas Instruments | WSON-6 | 2.7/–/10 | 3.168/3.3/3.432 | ≤0.5 | –/330/550 | 0.5 | –/55/100 | 50.6 |  | 15/16 | 0 |
+| `LP38693SD-5.0/NOPB` | Texas Instruments | WSON-6 | 2.7/–/10 | 4.8/5/5.2 | ≤0.5 | –/250/450 | 0.5 | –/55/100 | 50.6 |  | 14/16 | 0 |
+| `LP3878MRX-ADJ/NOPB` | Texas Instruments | HSOIC-8 with pad | 2.5/–/16 | 1/–/5.5 | ≤0.8 | –/475/600 | 0.8 | –/180/200 | 42.5 |  | 13/16 | 0 |
+| `LP3878SDX-ADJ/NOPB` | Texas Instruments | WSON-8 | 2.5/–/16 | 1/–/5.5 | ≤0.8 | –/475/600 | 0.8 | –/180/200 | 38.1 |  | 13/16 | 0 |
+| `LP3883ES-1.5/NOPB` | Texas Instruments | TO-263-5 | ≤5.5 | 1.478/1.5/1.522 | ≤3 | –/210/270 | 3 | –/3000/7000 | 40 |  | 13/16 | 0 |
+| `LP3883ESX-1.2/NOPB` | Texas Instruments | TO-263-5 | ≤5.5 | 1.198/1.216/1.234 | ≤3 | –/210/270 | 3 | –/3000/7000 | 40 |  | 13/16 | 0 |
+| `LP3985IM5X-2.5/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/6 | 2.425/2.5/2.575 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 220 |  | 16/16 | 0 |
+| `LP3985IM5X-2.8/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/6 | 2.716/2.8/2.884 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 220 |  | 16/16 | 0 |
+| `LP3985IM5X-285/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/6 | 2.7645/2.85/2.9355 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 220 |  | 16/16 | 0 |
+| `LP3985IM5X-3.0/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/6 | 2.91/3/3.09 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 220 |  | 16/16 | 0 |
+| `LP3985IM5X-3.3/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/6 | 3.201/3.3/3.399 | ≤0.15 | –/60/100 | 0.15 | –/85/150 | 220 |  | 16/16 | 0 |
+| `LP3985IM5X-4.7/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/6 | 4.559/4.7/4.841 | ≤0.15 | –/60/100 | 0.15 | –/100/165 | 220 |  | 16/16 | 0 |
+| `LP3985IM5X-5.0/NOPB` | Texas Instruments | SOT-23-5 | 2.5/–/6 | 4.85/5/5.15 | ≤0.15 | –/60/100 | 0.15 | –/100/165 | 220 |  | 16/16 | 0 |
+| `LP3990MF-1.2/NOPB` | Texas Instruments | SOT-23-5 | 2/–/6 | 1.152/1.2/1.248 | ≤0.15 |  |  | –/43/80 | 165.2 |  | 13/16 | 0 |
+| `LP3990MF-1.8/NOPB` | Texas Instruments | SOT-23-5 | 2/–/6 | 1.728/1.8/1.872 | ≤0.15 |  |  | –/43/80 | 165.2 |  | 13/16 | 0 |
+| `LP3990MF-2.5/NOPB` | Texas Instruments | SOT-23-5 | 2/–/6 | 2.4/2.5/2.6 | ≤0.15 | –/120/200 | 0.15 | –/43/80 | 165.2 |  | 14/16 | 0 |
+| `LP3990MF-2.8/NOPB` | Texas Instruments | SOT-23-5 | 2/–/6 | 2.688/2.8/2.912 | ≤0.15 | –/120/200 | 0.15 | –/43/80 | 165.2 |  | 14/16 | 0 |
+| `LP3990MF-3.3/NOPB` | Texas Instruments | SOT-23-5 | 2/–/6 | 3.168/3.3/3.432 | ≤0.15 | –/120/200 | 0.15 | –/43/80 | 165.2 |  | 14/16 | 0 |
+| `LP5900SDX-1.8/NOPB` | Texas Instruments | WSON-6 | 2.5/–/5.5 | 1.764/1.8/1.836 | 0/–/0.15 | –/80/150 | 0.15 | –/25/50 | 79.8 |  | 14/16 | 0 |
+| `LP5900SDX-2.5/NOPB` | Texas Instruments | WSON-6 | 2.5/–/5.5 | 2.45/2.5/2.55 | 0/–/0.15 | –/80/150 | 0.15 | –/25/50 | 79.8 |  | 14/16 | 0 |
+| `LP5900SDX-2.7/NOPB` | Texas Instruments | WSON-6 | 2.5/–/5.5 | 2.646/2.7/2.754 | 0/–/0.15 | –/80/150 | 0.15 | –/25/50 | 79.8 |  | 14/16 | 0 |
+| `LP5900SDX-2.8/NOPB` | Texas Instruments | WSON-6 | 2.5/–/5.5 | 2.744/2.8/2.856 | 0/–/0.15 | –/80/150 | 0.15 | –/25/50 | 79.8 |  | 14/16 | 0 |
+| `LP5900SDX-3.0/NOPB` | Texas Instruments | WSON-6 | 2.5/–/5.5 | 2.94/3/3.06 | 0/–/0.15 | –/80/150 | 0.15 | –/25/50 | 79.8 |  | 14/16 | 0 |
+| `LP5900SDX-3.3/NOPB` | Texas Instruments | WSON-6 | 2.5/–/5.5 | 3.234/3.3/3.366 | 0/–/0.15 | –/80/150 | 0.15 | –/25/50 | 79.8 |  | 14/16 | 0 |
+| `LP5907MFX-1.2/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 1.164/1.2/1.236 | ≤0.25 |  |  | –/12/25 | 193.4 |  | 14/16 | 0 |
 | `LP5907MFX-1.8/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 1.764/1.8/1.836 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 1 |
 | `LP5907MFX-2.5/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 2.45/2.5/2.55 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 1 |
+| `LP5907MFX-2.8/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 2.744/2.8/2.856 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 0 |
+| `LP5907MFX-3.0/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 2.94/3/3.06 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 0 |
 | `LP5907MFX-3.3/NOPB` | Texas Instruments | SOT-23-5 | 2.2/–/5.5 | 3.234/3.3/3.366 | ≤0.25 | ≤250 | 0.25 | –/12/25 | 193.4 |  | 16/16 | 1 |
 | `LP5912-1.8DRVR` | Texas Instruments | WSON-6 | 1.6/–/6.5 | 1.746/1.8/1.854 | 0/–/0.5 | –/170/250 | 0.5 | –/30/55 | 71.2 |  | 16/16 | 1 |
 | `LP5912-2.5DRVR` | Texas Instruments | WSON-6 | 1.6/–/6.5 | 2.425/2.5/2.575 | 0/–/0.5 | –/170/250 | 0.5 | –/30/55 | 71.2 |  | 15/16 | 1 |
@@ -743,16 +3549,27 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `REG1117FA-1.8KTTT` | Texas Instruments | TO-263-3 | 3.8/–/10 | 1.764/1.8/1.836 | ≤1 | –/1200/1550 | 1 | –/4000/10000 | 65 |  | 14/16 | 0 |
 | `REG1117FA-2.5/500` | Texas Instruments | TO-263-3 | 4.5/–/10 | 2.45/2.5/2.55 | ≤1 | –/1200/1550 | 1 | –/4000/10000 | 65 |  | 14/16 | 0 |
 | `REG1117FA-5.0/500` | Texas Instruments | TO-263-3 | 7/–/10 | 4.9/5/5.1 | ≤1 | –/1200/1550 | 1 | –/4000/10000 | 65 |  | 14/16 | 0 |
+| `TL1963A-18DCQR` | Texas Instruments | SOT-223-6 | 2.4/–/20 | 1.773/1.8/1.827 | 0/–/1.5 | –/340/450 | 1.5 | ≤1200 | 50.5 |  | 13/16 | 0 |
+| `TL1963A-33DCQR` | Texas Instruments | SOT-223-6 | 2.4/–/20 | 3.25/3.3/3.35 | 0/–/1.5 | –/340/450 | 1.5 | ≤1200 | 50.5 |  | 14/16 | 0 |
+| `TL1963A-33KTTR` | Texas Instruments | TO-263-5 | 2.4/–/20 | 3.25/3.3/3.35 | 0/–/1.5 | –/340/450 | 1.5 | ≤1200 | 32.9 |  | 14/16 | 0 |
+| `TL1963ADCQR` | Texas Instruments | SOT-223-6 | 2.4/–/20 | 1.21/–/20 | 0/–/1.5 | –/340/450 | 1.5 | ≤1200 | 50.5 |  | 13/16 | 0 |
+| `TL1963AKTTR` | Texas Instruments | TO-263-5 | 2.4/–/20 | 1.21/–/20 | 0/–/1.5 | –/340/450 | 1.5 | ≤1200 | 32.9 |  | 13/16 | 0 |
 | `TLV1117LV12DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 1.16/1.2/1.24 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 1 |
 | `TLV1117LV18DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 1.764/1.8/1.836 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 1 |
 | `TLV1117LV25DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 2.4625/2.5/2.5375 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 0 |
 | `TLV1117LV28DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 2.758/2.8/2.842 | 0/–/1 | –/570/800 | 1 | –/50/100 | 62.9 |  | 14/16 | 0 |
 | `TLV1117LV33DCYR` | Texas Instruments | SOT-223-4 | 2/–/5.5 | 3.2505/3.3/3.3495 | 0/–/1 | –/455/700 | 1 | –/50/100 | 62.9 |  | 14/16 | 1 |
+| `TLV70012DCKR` | Texas Instruments | SC-70-5 | 2/–/5.5 | 1.176/1.2/1.224 | 0/–/0.2 |  |  | –/31/55 | 307.6 |  | 13/16 | 0 |
 | `TLV70012DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 1.176/1.2/1.224 | 0/–/0.2 |  |  | –/31/55 | 235.9 |  | 13/16 | 0 |
+| `TLV70018DCKR` | Texas Instruments | SC-70-5 | 2/–/5.5 | 1.764/1.8/1.836 | 0/–/0.2 |  |  | –/31/55 | 307.6 |  | 13/16 | 1 |
 | `TLV70018DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 1.764/1.8/1.836 | 0/–/0.2 |  |  | –/31/55 | 235.9 |  | 13/16 | 1 |
+| `TLV70025DCKR` | Texas Instruments | SC-70-5 | 2/–/5.5 | 2.45/2.5/2.55 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 307.6 |  | 15/16 | 1 |
 | `TLV70025DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 2.45/2.5/2.55 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 1 |
+| `TLV70028DCKR` | Texas Instruments | SC-70-5 | 2/–/5.5 | 2.744/2.8/2.856 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 307.6 |  | 15/16 | 0 |
 | `TLV70028DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 2.744/2.8/2.856 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 0 |
+| `TLV70030DCKR` | Texas Instruments | SC-70-5 | 2/–/5.5 | 2.94/3/3.06 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 307.6 |  | 15/16 | 0 |
 | `TLV70030DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 2.94/3/3.06 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 0 |
+| `TLV70033DCKR` | Texas Instruments | SC-70-5 | 2/–/5.5 | 3.234/3.3/3.366 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 307.6 |  | 15/16 | 1 |
 | `TLV70033DDCR` | Texas Instruments | SOT-23-THIN-5 | 2/–/5.5 | 3.234/3.3/3.366 | 0/–/0.2 | –/175/250 | 0.2 | –/31/55 | 235.9 |  | 15/16 | 1 |
 | `TLV70212DBVR` | Texas Instruments | SOT-23-5 | 2/–/5.5 | 1.176/1.2/1.224 | 0/–/0.3 | –/260/375 | 0.3 | –/35/55 | 249.2 |  | 15/16 | 1 |
 | `TLV70218DBVR` | Texas Instruments | SOT-23-5 | 2/–/5.5 | 1.764/1.8/1.836 | 0/–/0.3 | –/260/375 | 0.3 | –/35/55 | 249.2 |  | 15/16 | 1 |
@@ -760,10 +3577,27 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TLV70228DBVR` | Texas Instruments | SOT-23-5 | 2/–/5.5 | 2.744/2.8/2.856 | 0/–/0.3 | –/260/375 | 0.3 | –/35/55 | 249.2 |  | 15/16 | 1 |
 | `TLV70230DBVR` | Texas Instruments | SOT-23-5 | 2/–/5.5 | 2.94/3/3.06 | 0/–/0.3 | –/260/375 | 0.3 | –/35/55 | 249.2 |  | 15/16 | 1 |
 | `TLV70233DBVR` | Texas Instruments | SOT-23-5 | 2/–/5.5 | 3.234/3.3/3.366 | 0/–/0.3 | –/260/375 | 0.3 | –/35/55 | 249.2 |  | 15/16 | 1 |
+| `TLV70233PDBVR` | Texas Instruments | SOT-23-5 | 2/–/5.5 | 3.234/3.3/3.366 | 0/–/0.3 | –/260/375 | 0.3 | –/35/55 | 249.2 |  | 15/16 | 0 |
+| `TLV70712PDQNR` | Texas Instruments | X2SON-4 | 2/–/5.5 | 1.182/1.2/1.218 | 0/–/0.2 |  |  | –/25/50 | 208.1 |  | 13/16 | 0 |
+| `TLV70718PDQNR` | Texas Instruments | X2SON-4 | 2/–/5.5 | 1.773/1.8/1.827 | 0/–/0.2 |  |  | –/25/50 | 208.1 |  | 12/16 | 0 |
+| `TLV70725PDQNR` | Texas Instruments | X2SON-4 | 2/–/5.5 | 2.4625/2.5/2.5375 | 0/–/0.2 | –/250/300 | 0.15 | –/25/50 | 208.1 |  | 14/16 | 0 |
+| `TLV70733PDQNR` | Texas Instruments | X2SON-4 | 2/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.2 | –/220/270 | 0.15 | –/25/50 | 208.1 |  | 14/16 | 0 |
+| `TLV71312PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.182/1.2/1.218 | 0/–/0.15 | –/600/1020 | 0.15 | –/50/75 | 249 |  | 14/16 | 0 |
+| `TLV71318PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.773/1.8/1.827 | 0/–/0.15 | –/350/695 | 0.15 | –/50/75 | 249 |  | 15/16 | 0 |
+| `TLV71325PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.4625/2.5/2.5375 | 0/–/0.15 | –/246/565 | 0.15 | –/50/75 | 249 |  | 15/16 | 0 |
+| `TLV71328PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.758/2.8/2.842 | 0/–/0.15 | –/246/565 | 0.15 | –/50/75 | 249 |  | 15/16 | 0 |
+| `TLV71333PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.15 | –/230/540 | 0.15 | –/50/75 | 249 |  | 15/16 | 0 |
+| `TLV73311PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.0846/1.1/1.1154 | 0/–/0.3 | ≤460 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 0 |
 | `TLV73312PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.1832/1.2/1.2168 | 0/–/0.3 | ≤450 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
 | `TLV73318PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.7748/1.8/1.8252 | 0/–/0.3 | ≤300 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
 | `TLV73325PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.465/2.5/2.535 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 1 |
+| `TLV73328PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.7608/2.8/2.8392 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 13/16 | 0 |
 | `TLV73333PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.2538/3.3/3.3462 | 0/–/0.3 | –/125/270 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
+| `TLV74112PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.182/1.2/1.218 | 0/–/0.15 | –/600/1020 | 0.15 | –/50/75 | 249 |  | 13/16 | 0 |
+| `TLV74118PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.773/1.8/1.827 | 0/–/0.15 | –/350/695 | 0.15 | –/50/75 | 249 |  | 15/16 | 0 |
+| `TLV74125PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.4625/2.5/2.5375 | 0/–/0.15 | –/246/565 | 0.15 | –/50/75 | 249 |  | 13/16 | 0 |
+| `TLV74128PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.758/2.8/2.842 | 0/–/0.15 | –/246/565 | 0.15 | –/50/75 | 249 |  | 13/16 | 0 |
+| `TLV74133PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.15 | –/230/540 | 0.15 | –/50/75 | 249 |  | 14/16 | 0 |
 | `TLV74312PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.1832/1.2/1.2168 | 0/–/0.3 | ≤450 | 0.3 | –/34/60 | 228.4 |  | 15/16 | 1 |
 | `TLV74315PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.479/1.5/1.521 | 0/–/0.3 | ≤400 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
 | `TLV74318PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.7748/1.8/1.8252 | 0/–/0.3 | ≤300 | 0.3 | –/34/60 | 228.4 |  | 15/16 | 1 |
@@ -772,9 +3606,16 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TLV74330PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.958/3/3.042 | 0/–/0.3 | ≤290 | 0.3 | –/34/60 | 228.4 |  | 14/16 | 1 |
 | `TLV74333PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.2538/3.3/3.3462 | 0/–/0.3 | –/125/270 | 0.3 | –/34/60 | 228.4 |  | 15/16 | 1 |
 | `TLV75512PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.182/1.2/1.218 | 0/–/0.5 | –/500/665 | 0.5 | 14/25/40 | 231.1 |  | 13/16 | 1 |
+| `TLV75512PDQNR` | Texas Instruments | X2SON-4 | 1.45/–/5.5 | 1.182/1.2/1.218 | 0/–/0.5 | –/500/665 | 0.5 | 14/25/40 | 168.4 |  | 13/16 | 1 |
+| `TLV75512PDRVR` | Texas Instruments | WSON-6 | 1.45/–/5.5 | 1.182/1.2/1.218 | 0/–/0.5 | –/500/665 | 0.5 | 14/25/40 | 100.2 |  | 13/16 | 1 |
 | `TLV75518PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.773/1.8/1.827 | 0/–/0.5 | –/325/400 | 0.5 | 14/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75518PDQNR` | Texas Instruments | X2SON-4 | 1.45/–/5.5 | 1.773/1.8/1.827 | 0/–/0.5 | –/325/400 | 0.5 | 14/25/40 | 168.4 |  | 14/16 | 1 |
+| `TLV75518PDRVR` | Texas Instruments | WSON-6 | 1.45/–/5.5 | 1.773/1.8/1.827 | 0/–/0.5 | –/325/400 | 0.5 | 14/25/40 | 100.2 |  | 14/16 | 1 |
 | `TLV75525PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.4625/2.5/2.5375 | 0/–/0.5 | –/250/325 | 0.5 | 14/25/40 | 231.1 |  | 14/16 | 1 |
+| `TLV75525PDRVR` | Texas Instruments | WSON-6 | 1.45/–/5.5 | 2.4625/2.5/2.5375 | 0/–/0.5 | –/250/325 | 0.5 | 14/25/40 | 100.2 |  | 14/16 | 1 |
 | `TLV75533PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.5 | –/150/238 | 0.5 | 14/25/40 | 231.1 |  | 15/16 | 1 |
+| `TLV75533PDQNR` | Texas Instruments | X2SON-4 | 1.45/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.5 | –/150/238 | 0.5 | 14/25/40 | 168.4 |  | 15/16 | 1 |
+| `TLV75533PDRVR` | Texas Instruments | WSON-6 | 1.45/–/5.5 | 3.2505/3.3/3.3495 | 0/–/0.5 | –/150/238 | 0.5 | 14/25/40 | 100.2 |  | 15/16 | 1 |
 | `TLV75712PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.182/1.2/1.218 | 0/–/1 | –/1000/1100 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
 | `TLV75715PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.4775/1.5/1.5225 | 0/–/1 | –/700/850 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
 | `TLV75718PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 1.773/1.8/1.827 | 0/–/1 | –/650/800 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
@@ -782,23 +3623,141 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TLV75728PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.758/2.8/2.842 | 0/–/1 | –/500/650 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
 | `TLV75730PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 2.955/3/3.045 | 0/–/1 | –/500/650 | 1 | –/25/40 | 231.1 |  | 14/16 | 1 |
 | `TLV75733PDBVR` | Texas Instruments | SOT-23-5 | 1.45/–/5.5 | 3.2505/3.3/3.3495 | 0/–/1 | –/300/475 | 1 | –/25/40 | 231.1 |  | 15/16 | 1 |
+| `TLV75801PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 0.55/–/5.5 | 0/–/0.5 | –/95/130 | 0.5 | 10/25/31 | 176.9 |  | 13/16 | 0 |
+| `TLV75801PDRVR` | Texas Instruments | WSON-6 | 1.5/–/6 | 0.55/–/5.5 | 0/–/0.5 | –/95/130 | 0.5 | 10/25/31 | 80.3 |  | 13/16 | 0 |
+| `TLV76112DCYR` | Texas Instruments | SOT-223-4 | 2.5/–/18 | 1.179/1.2/1.221 | 0/–/1 |  |  | –/65/100 | 95.4 |  | 14/16 | 0 |
+| `TLV76118DCYR` | Texas Instruments | SOT-223-4 | 2.5/–/18 | 1.7685/1.8/1.8315 | 0/–/1 |  |  | –/65/100 | 95.4 |  | 14/16 | 0 |
+| `TLV76125DCYR` | Texas Instruments | SOT-223-4 | 2.5/–/18 | 2.4562/2.5/2.5438 | 0/–/1 | –/900/1600 | 1 | –/65/100 | 95.4 |  | 16/16 | 0 |
+| `TLV76133DCYR` | Texas Instruments | SOT-223-4 | 2.5/–/18 | 3.2422/3.3/3.3577 | 0/–/1 | –/900/1600 | 1 | –/65/100 | 95.4 |  | 16/16 | 0 |
+| `TLV76133KVUR` | Texas Instruments | TO-252-3 | 2.5/–/18 | 3.2422/3.3/3.3577 | 0/–/1 | –/900/1600 | 1 | –/65/100 | 67.2 |  | 16/16 | 0 |
+| `TLV76150DCYR` | Texas Instruments | SOT-223-4 | 2.5/–/18 | 4.9125/5/5.0875 | 0/–/1 | –/900/1600 | 1 | –/65/100 | 95.4 |  | 16/16 | 0 |
+| `TLV76150KVUR` | Texas Instruments | TO-252-3 | 2.5/–/18 | 4.9125/5/5.0875 | 0/–/1 | –/900/1600 | 1 | –/65/100 | 67.2 |  | 16/16 | 0 |
+| `TLV761C0DCYR` | Texas Instruments | SOT-223-4 | 2.5/–/18 | 11.82/12/12.18 | 0/–/1 | –/900/1600 | 1 | –/65/100 | 95.4 |  | 16/16 | 0 |
 | `TLV76701DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 0.8/–/14.6 | 0/–/1 | –/900/1400 | 1 | –/50/80 | 77.7 |  | 13/16 | 2 |
 | `TLV76708DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 0.792/0.8/0.808 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76718DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 1.782/1.8/1.818 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76728DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 2.772/2.8/2.828 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76733DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 3.267/3.3/3.333 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
 | `TLV76750DRVR` | Texas Instruments | WSON-6 | 2.5/–/16 | 4.95/5/5.05 | 0/–/1 | –/900/1400 | 1 | –/60/95 | 77.7 |  | 15/16 | 2 |
+| `TPS51100DGQR` | Texas Instruments | HVSSOP-10 | ≤3.6 | 0.75/–/1.25 | ≤3 |  |  | 250/500/1000 | 60.3 |  | 7/16 | 0 |
+| `TPS51200DRCR` | Texas Instruments | VSON-10 | 1.1/–/3.5 | 0.5/–/1.8 | -2/–/2 |  |  | –/700/1000 | 84.6 |  | 7/16 | 0 |
+| `TPS51206DSQR` | Texas Instruments | WSON-10 | ≤3.5 | 0.6/–/0.9 | ≤2 |  |  | 170 | 70.3 |  | 7/16 | 0 |
 | `TPS70912DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 1.176/1.2/1.224 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 14/16 | 0 |
 | `TPS70918DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 1.764/1.8/1.836 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 14/16 | 0 |
 | `TPS70925DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 2.45/2.5/2.55 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 14/16 | 0 |
 | `TPS70930DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 2.94/3/3.06 | ≤0.15 |  |  | –/1.3/2.05 | 212.1 |  | 14/16 | 0 |
 | `TPS70933DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 3.267/3.3/3.333 | ≤0.15 | –/960/1400 | 0.15 | –/1.3/2.05 | 212.1 |  | 16/16 | 1 |
 | `TPS70950DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/30 | 4.95/5/5.05 | ≤0.15 | –/690/1200 | 0.15 | –/1.4/2.25 | 212.1 |  | 16/16 | 0 |
+| `TPS71701DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 0.9/–/6.2 | 0/–/0.15 | –/170/300 | 0.15 | –/45/80 | 279.2 |  | 16/16 | 0 |
+| `TPS71712DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 1.164/1.2/1.236 | 0/–/0.15 |  |  | –/45/80 | 279.2 |  | 14/16 | 0 |
+| `TPS71715DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 1.455/1.5/1.545 | 0/–/0.15 |  |  | –/45/80 | 279.2 |  | 14/16 | 0 |
+| `TPS71718DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 1.746/1.8/1.854 | 0/–/0.15 |  |  | –/45/80 | 279.2 |  | 14/16 | 0 |
+| `TPS71725DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 2.425/2.5/2.575 | 0/–/0.15 |  |  | –/45/80 | 279.2 |  | 14/16 | 0 |
+| `TPS71728DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 2.716/2.8/2.884 | 0/–/0.15 | –/170/300 | 0.15 | –/45/80 | 279.2 |  | 16/16 | 0 |
+| `TPS71730DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 2.91/3/3.09 | 0/–/0.15 | –/170/300 | 0.15 | –/45/80 | 279.2 |  | 16/16 | 0 |
+| `TPS71733DCKR` | Texas Instruments | SC70-5 | 2.5/–/6.5 | 3.201/3.3/3.399 | 0/–/0.15 | –/170/300 | 0.15 | –/45/80 | 279.2 |  | 16/16 | 0 |
+| `TPS72301DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 1.186/–/10 | 0/–/0.2 | –/140/245 | 0.2 | –/30/55 | 153.7 |  | 14/16 | 0 |
+| `TPS72325DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 2.46/2.5/2.54 | 0/–/0.2 | –/140/245 | 0.2 | –/30/55 | 153.7 |  | 16/16 | 0 |
+| `TPS73001DBVR` | Texas Instruments | SOT-23-6 | 2.7/–/5.5 | ≤5 | 0/–/0.2 | –/120/210 | 0.2 | –/250/1000 | 171.7 |  | 13/16 | 0 |
+| `TPS73018DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 1.764/1.8/1.836 | 0/–/0.2 |  |  | –/250/1000 | 182.3 |  | 12/16 | 0 |
+| `TPS73025DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 2.45/2.5/2.55 | 0/–/0.2 |  |  | –/250/1000 | 182.3 |  | 12/16 | 0 |
+| `TPS730285DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 2.793/2.85/2.907 | 0/–/0.2 | –/120/210 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS73028DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 2.744/2.8/2.856 | 0/–/0.2 | –/120/210 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS73030DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 2.94/3/3.06 | 0/–/0.2 | –/120/210 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS73033DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 3.234/3.3/3.366 | 0/–/0.2 | –/120/210 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS73047DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 4.606/4.7/4.794 | 0/–/0.2 | –/120/210 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS73101DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 1.2/–/5.5 | 0/–/0.15 | –/30/100 | 0.15 | –/400/630 | 185.2 |  | 12/16 | 0 |
+| `TPS73115DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 1.485/1.5/1.515 | 0/–/0.15 |  |  | –/400/630 | 185.2 |  | 12/16 | 0 |
+| `TPS73118DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 1.782/1.8/1.818 | 0/–/0.15 | –/30/100 | 0.15 | –/400/630 | 185.2 |  | 14/16 | 0 |
+| `TPS73125DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 2.475/2.5/2.525 | 0/–/0.15 | –/30/100 | 0.15 | –/400/630 | 185.2 |  | 14/16 | 0 |
+| `TPS73130DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 2.97/3/3.03 | 0/–/0.15 | –/30/100 | 0.15 | –/400/630 | 185.2 |  | 14/16 | 0 |
+| `TPS73133DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 3.267/3.3/3.333 | 0/–/0.15 | –/30/100 | 0.15 | –/400/630 | 185.2 |  | 14/16 | 0 |
+| `TPS73150DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 4.95/5/5.05 | 0/–/0.15 | –/30/100 | 0.15 | –/580/700 | 185.2 |  | 14/16 | 0 |
+| `TPS73501DRBR` | Texas Instruments | VSON-8 | 2.7/–/6.5 | 1.208/–/6 | 0/–/0.5 | –/280/500 | 0.5 | –/45/65 | 52.2 |  | 14/16 | 0 |
+| `TPS73501DRVR` | Texas Instruments | WSON-6 | 2.7/–/6.5 | 1.208/–/6 | 0/–/0.5 | –/280/500 | 0.5 | –/45/65 | 65.1 |  | 14/16 | 0 |
+| `TPS73512DRBR` | Texas Instruments | VSON-8 | 2.7/–/6.5 | 1.164/1.2/1.236 | 0/–/0.5 |  |  | –/45/65 | 52.2 |  | 14/16 | 0 |
+| `TPS73515DRBR` | Texas Instruments | VSON-8 | 2.7/–/6.5 | 1.455/1.5/1.545 | 0/–/0.5 |  |  | –/45/65 | 52.2 |  | 14/16 | 0 |
+| `TPS73525DRBR` | Texas Instruments | VSON-8 | 2.7/–/6.5 | 2.45/2.5/2.55 | 0/–/0.5 |  |  | –/45/65 | 52.2 |  | 14/16 | 0 |
+| `TPS73533DRBR` | Texas Instruments | VSON-8 | 2.7/–/6.5 | 3.234/3.3/3.366 | 0/–/0.5 | –/280/500 | 0.5 | –/45/65 | 52.2 |  | 16/16 | 0 |
+| `TPS73533DRVR` | Texas Instruments | WSON-6 | 2.7/–/6.5 | 3.234/3.3/3.366 | 0/–/0.5 | –/280/500 | 0.5 | –/45/65 | 65.1 |  | 16/16 | 0 |
+| `TPS73601DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 1.2/–/5.5 | 0/–/0.4 | –/75/200 | 0.4 | –/400/630 | 185.2 |  | 12/16 | 0 |
+| `TPS73601DCQR` | Texas Instruments | SOT-223-6 | 1.7/–/5.5 | 1.2/–/5.5 | 0/–/0.4 | –/75/200 | 0.4 | –/400/630 | 76 |  | 12/16 | 0 |
+| `TPS73601DRBR` | Texas Instruments | VSON-8 | 1.7/–/5.5 | 1.2/–/5.5 | 0/–/0.4 | –/75/200 | 0.4 | –/400/630 | 49.4 |  | 12/16 | 0 |
+| `TPS73615DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 1.485/1.5/1.515 | 0/–/0.4 |  |  | –/400/630 | 185.2 |  | 12/16 | 0 |
+| `TPS73618DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 1.782/1.8/1.818 | 0/–/0.4 | –/75/200 | 0.4 | –/400/630 | 185.2 |  | 14/16 | 0 |
+| `TPS73625DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 2.475/2.5/2.525 | 0/–/0.4 | –/75/200 | 0.4 | –/400/630 | 185.2 |  | 14/16 | 0 |
+| `TPS73633DBVR` | Texas Instruments | SOT-23-5 | 1.7/–/5.5 | 3.267/3.3/3.333 | 0/–/0.4 | –/75/200 | 0.4 | –/400/630 | 185.2 |  | 14/16 | 0 |
+| `TPS73633DCQR` | Texas Instruments | SOT-223-6 | 1.7/–/5.5 | 3.267/3.3/3.333 | 0/–/0.4 | –/75/200 | 0.4 | –/400/630 | 76 |  | 14/16 | 0 |
+| `TPS73701DCQR` | Texas Instruments | SOT-223-6 | 2.2/–/5.5 | 1.2/–/5.5 | 0/–/1 | –/122/250 | 1 | 400 | 76 |  | 13/16 | 0 |
+| `TPS73701DRBR` | Texas Instruments | VSON-8 | 2.2/–/5.5 | 1.2/–/5.5 | 0/–/1 | –/122/250 | 1 | 400 | 49.4 |  | 13/16 | 0 |
+| `TPS73701DRVR` | Texas Instruments | WSON-6 | 2.2/–/5.5 | 1.2/–/5.5 | 0/–/1 | –/122/250 | 1 | 400 | 67.3 |  | 13/16 | 0 |
+| `TPS73718DCQR` | Texas Instruments | SOT-223-6 | 2.2/–/5.5 | 1.773/1.8/1.827 | 0/–/1 |  |  | 400 | 76 |  | 13/16 | 0 |
+| `TPS73718DRBR` | Texas Instruments | VSON-8 | 2.2/–/5.5 | 1.773/1.8/1.827 | 0/–/1 |  |  | 400 | 49.4 |  | 13/16 | 0 |
+| `TPS73725DCQR` | Texas Instruments | SOT-223-6 | 2.2/–/5.5 | 2.4625/2.5/2.5375 | 0/–/1 | –/122/250 | 1 | 400 | 76 |  | 15/16 | 0 |
+| `TPS73733DCQR` | Texas Instruments | SOT-223-6 | 2.2/–/5.5 | 3.2505/3.3/3.3495 | 0/–/1 | –/122/250 | 1 | 400 | 76 |  | 15/16 | 0 |
+| `TPS73733DRVR` | Texas Instruments | WSON-6 | 2.2/–/5.5 | 3.2505/3.3/3.3495 | 0/–/1 | –/122/250 | 1 | 400 | 67.3 |  | 15/16 | 0 |
 | `TPS74401RGRR` | Texas Instruments | VQFN-20 | 1.1/–/5.5 | 0.8/–/3.6 | 0/–/3 | –/120/200 | 3 | –/2000/4000 | 39.1 |  | 13/16 | 1 |
 | `TPS74401RGWR` | Texas Instruments | VQFN-20 | 1.1/–/5.5 | 0.8/–/3.6 | 0/–/3 | –/120/200 | 3 | –/2000/4000 | 34.7 |  | 13/16 | 1 |
 | `TPS74501PDRVR` | Texas Instruments | WSON-6 | 1.5/–/6 | 0.55/–/5.5 | 0/–/0.5 | –/95/130 | 0.5 | 10/25/31 | 80.3 |  | 14/16 | 1 |
 | `TPS74801DRCR` | Texas Instruments | VSON-10 | 0.8/–/5.5 | 0.8/–/3.3 | 0/–/1.5 | –/50/165 | 1.5 | –/1000/2000 | 47.2 |  | 13/16 | 1 |
 | `TPS74801RGWR` | Texas Instruments | VQFN-20 | 0.8/–/5.5 | 0.8/–/3.3 | 0/–/1.5 | –/50/165 | 1.5 | –/1000/2000 | 34.7 |  | 13/16 | 1 |
+| `TPS74901DRCR` | Texas Instruments | VSON-10 | ≤5.5 | 0.8/–/3.6 | 0/–/3 | –/120/280 | 3 | –/1000/2000 | 47.2 |  | 14/16 | 0 |
+| `TPS74901RGWR` | Texas Instruments | VQFN-20 | ≤5.5 | 0.8/–/3.6 | 0/–/3 | –/120/280 | 3 | –/1000/2000 | 34.7 |  | 14/16 | 0 |
+| `TPS76301DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 1.2/–/6.5 | 0/–/0.15 | –/180/198 | 0.15 | –/65/125 | 178.6 |  | 13/16 | 0 |
+| `TPS76318DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 1.764/1.8/1.836 | 0/–/0.15 | –/180/198 | 0.15 | –/65/125 | 178.6 |  | 14/16 | 0 |
+| `TPS76325DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 2.45/2.5/2.55 | 0/–/0.15 | –/180/198 | 0.15 | –/65/125 | 178.6 |  | 14/16 | 0 |
+| `TPS76328DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 2.744/2.8/2.856 | 0/–/0.15 | –/180/198 | 0.15 | –/65/125 | 178.6 |  | 14/16 | 0 |
+| `TPS76330DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 2.94/3/3.06 | 0/–/0.15 | –/180/198 | 0.15 | –/65/125 | 178.6 |  | 14/16 | 0 |
+| `TPS76333DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 3.234/3.3/3.366 | 0/–/0.15 | –/180/198 | 0.15 | –/65/125 | 178.6 |  | 14/16 | 0 |
+| `TPS76350DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/10 | 4.9/5/5.1 | 0/–/0.15 | –/180/198 | 0.15 | –/65/125 | 178.6 |  | 14/16 | 0 |
+| `TPS78218DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.2/–/5.5 | 1.746/1.8/1.854 | 0/–/0.15 |  |  | –/0.42/1.3 | 193 |  | 11/16 | 0 |
+| `TPS78218DRVR` | Texas Instruments | WSON-6 | 2.2/–/5.5 | 1.746/1.8/1.854 | 0/–/0.15 |  |  | –/0.42/1.3 | 65.9 |  | 11/16 | 0 |
+| `TPS78225DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.2/–/5.5 | 2.425/2.5/2.575 | 0/–/0.15 | –/130/250 | 0.15 | –/0.42/1.3 | 193 |  | 13/16 | 0 |
+| `TPS78227DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.2/–/5.5 | 2.619/2.7/2.781 | 0/–/0.15 | –/130/250 | 0.15 | –/0.42/1.3 | 193 |  | 13/16 | 0 |
+| `TPS78228DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.2/–/5.5 | 2.716/2.8/2.884 | 0/–/0.15 | –/130/250 | 0.15 | –/0.42/1.3 | 193 |  | 13/16 | 0 |
+| `TPS78230DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.2/–/5.5 | 2.91/3/3.09 | 0/–/0.15 | –/130/250 | 0.15 | –/0.42/1.3 | 193 |  | 13/16 | 0 |
+| `TPS78230DRVR` | Texas Instruments | WSON-6 | 2.2/–/5.5 | 2.91/3/3.09 | 0/–/0.15 | –/130/250 | 0.15 | –/0.42/1.3 | 65.9 |  | 13/16 | 0 |
+| `TPS78233DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.2/–/5.5 | 3.201/3.3/3.399 | 0/–/0.15 | –/130/250 | 0.15 | –/0.42/1.3 | 193 |  | 13/16 | 0 |
+| `TPS78401DBVR` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 1.2/–/5.5 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 170.8 |  | 15/16 | 0 |
+| `TPS78401QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 1.2/–/5.5 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 170.8 |  | 14/16 | 0 |
+| `TPS78401QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 1.2/–/5.5 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 61.8 |  | 14/16 | 0 |
+| `TPS78412QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 1.1796/1.2/1.2204 | 0/–/0.3 | ≤300 | 0.3 | 15/25/30 | 170.8 |  | 15/16 | 0 |
+| `TPS78412QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 1.1796/1.2/1.2204 | 0/–/0.3 | ≤320 | 0.3 | 15/25/30 | 61.8 |  | 15/16 | 0 |
+| `TPS78415QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 1.4745/1.5/1.5255 | 0/–/0.3 | ≤175 | 0.3 | 15/25/30 | 170.8 |  | 15/16 | 0 |
+| `TPS78415QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 1.4745/1.5/1.5255 | 0/–/0.3 | ≤175 | 0.3 | 15/25/30 | 61.8 |  | 15/16 | 0 |
+| `TPS78418QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 1.7694/1.8/1.8306 | 0/–/0.3 | ≤140 | 0.3 | 15/25/30 | 170.8 |  | 16/16 | 0 |
+| `TPS78418QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 1.7694/1.8/1.8306 | 0/–/0.3 | ≤140 | 0.3 | 15/25/30 | 61.8 |  | 16/16 | 0 |
+| `TPS78425QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 2.4575/2.5/2.5425 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 170.8 |  | 15/16 | 0 |
+| `TPS78425QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 2.4575/2.5/2.5425 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 61.8 |  | 15/16 | 0 |
+| `TPS78428QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 2.7524/2.8/2.8476 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 170.8 |  | 15/16 | 0 |
+| `TPS78430QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 2.949/3/3.051 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 170.8 |  | 15/16 | 0 |
+| `TPS78430QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 2.949/3/3.051 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 61.8 |  | 15/16 | 0 |
+| `TPS78433QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 3.2439/3.3/3.3561 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 170.8 |  | 16/16 | 0 |
+| `TPS78433QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 3.2439/3.3/3.3561 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 61.8 |  | 16/16 | 0 |
+| `TPS78450QDBVRQ1` | Texas Instruments | SOT-23-5 | 1.65/–/6 | 4.915/5/5.085 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 170.8 |  | 16/16 | 0 |
+| `TPS78450QWDRBRQ1` | Texas Instruments | VSON-8 | 1.65/–/6 | 4.915/5/5.085 | 0/–/0.3 | ≤115 | 0.3 | 15/25/30 | 61.8 |  | 16/16 | 0 |
+| `TPS78601DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/5.5 | 1.2/–/5.5 | 0/–/1.5 |  |  | –/260/385 | 54.2 |  | 10/16 | 0 |
+| `TPS78601DRBR` | Texas Instruments | VSON-8 | 2.7/–/5.5 | 1.2/–/5.5 | 0/–/1.5 |  |  | –/260/385 | 41.1 |  | 10/16 | 0 |
+| `TPS78618DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/5.5 | 1.764/1.8/1.836 | 0/–/1.5 |  |  | –/260/385 | 54.2 |  | 10/16 | 0 |
+| `TPS78625DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/5.5 | 2.45/2.5/2.55 | 0/–/1.5 |  |  | –/260/385 | 54.2 |  | 10/16 | 0 |
+| `TPS78628DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/5.5 | 2.744/2.8/2.856 | 0/–/1.5 | –/410/580 | 1.5 | –/260/385 | 54.2 |  | 11/16 | 0 |
+| `TPS78630DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/5.5 | 2.94/3/3.06 | 0/–/1.5 | –/390/550 | 1.5 | –/260/385 | 54.2 |  | 12/16 | 0 |
+| `TPS78633DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/5.5 | 3.234/3.3/3.366 | 0/–/1.5 | –/340/510 | 1.5 | –/260/385 | 54.2 |  | 11/16 | 0 |
+| `TPS79301DBVR` | Texas Instruments | SOT-23-6 | 2.7/–/5.5 | 1.22/–/5.5 | 0/–/0.2 |  |  | –/250/1000 | 171.7 |  | 11/16 | 0 |
+| `TPS79318DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 1.764/1.8/1.836 | 0/–/0.2 |  |  | –/250/1000 | 182.3 |  | 12/16 | 0 |
+| `TPS79325DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 2.45/2.5/2.55 | 0/–/0.2 |  |  | –/250/1000 | 182.3 |  | 12/16 | 0 |
+| `TPS79328DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 2.744/2.8/2.856 | 0/–/0.2 | –/120/200 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS79330DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 2.94/3/3.06 | 0/–/0.2 | –/112/200 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS79333DBVR` | Texas Instruments | SOT-23-5 | 2.7/–/5.5 | 3.234/3.3/3.366 | 0/–/0.2 | –/112/180 | 0.2 | –/250/1000 | 182.3 |  | 14/16 | 0 |
+| `TPS79601DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/6 | 1.225/–/5.5 | 0/–/1 |  |  | –/700/1100 | 71.1 |  | 11/16 | 0 |
+| `TPS79601DRBR` | Texas Instruments | VSON-8 | 2.7/–/6 | 1.225/–/5.5 | 0/–/1 |  |  | –/700/1100 | 54.7 |  | 11/16 | 0 |
+| `TPS79618DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/6 | 1.764/1.8/1.836 | 0/–/1 |  |  | –/700/1100 | 71.1 |  | 12/16 | 0 |
+| `TPS79625DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/6 | 2.45/2.5/2.55 | 0/–/1 |  |  | –/700/1100 | 71.1 |  | 12/16 | 0 |
+| `TPS79628DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/6 | 2.744/2.8/2.856 | 0/–/1 | –/270/365 | 1 | –/700/1100 | 71.1 |  | 13/16 | 0 |
+| `TPS79630DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/6 | 2.94/3/3.06 | 0/–/1 | –/250/345 | 1 | –/700/1100 | 71.1 |  | 13/16 | 0 |
+| `TPS79633DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/6 | 3.234/3.3/3.366 | 0/–/1 | –/220/325 | 1 | –/700/1100 | 71.1 |  | 14/16 | 0 |
+| `TPS79650DCQR` | Texas Instruments | SOT-223-6 | 2.7/–/6 | 4.85/5/5.15 | 0/–/1 | –/220/300 | 1 | –/700/1100 | 71.1 |  | 13/16 | 0 |
+| `TPS79650DRBR` | Texas Instruments | VSON-8 | 2.7/–/6 | 4.85/5/5.15 | 0/–/1 | –/220/300 | 1 | –/700/1100 | 54.7 |  | 13/16 | 0 |
 | `TPS79901DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.7/–/6.5 | ≥1.193 | 0.0005/–/0.2 | –/100/175 | 0.2 | –/40/60 | 225.3 |  | 12/16 | 1 |
 | `TPS79901DRVR` | Texas Instruments | WSON-6 | 2.7/–/6.5 | ≥1.193 | 0.0005/–/0.2 | –/100/175 | 0.2 | –/40/60 | 74.2 |  | 12/16 | 1 |
 | `TPS79912DDCR` | Texas Instruments | SOT-23-THIN-5 | 2.7/–/6.5 | 1.176/1.2/1.224 | 0.0005/–/0.2 |  |  | –/40/60 | 225.3 |  | 13/16 | 1 |
@@ -831,20 +3790,41 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS7A0230PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 2.955/3/3.045 | 0/–/0.2 | ≤360 | 0.2 | –/0.025/0.046 | 181.9 |  | 13/16 | 1 |
 | `TPS7A0233PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 3.2505/3.3/3.3495 | 0/–/0.2 | ≤310 | 0.2 | –/0.025/0.046 | 181.9 |  | 13/16 | 1 |
 | `TPS7A0236PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 3.546/3.6/3.654 | 0/–/0.2 | ≤310 | 0.2 | –/0.025/0.046 | 181.9 |  | 13/16 | 1 |
+| `TPS7A0309PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 0.88/0.9/0.92 | 0/–/0.2 | ≤1100 | 0.2 | –/0.2/0.3 | 181.9 |  | 12/16 | 0 |
+| `TPS7A0318PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 1.773/1.8/1.827 | 0/–/0.2 | ≤450 | 0.2 | –/0.2/0.3 | 181.9 |  | 13/16 | 0 |
+| `TPS7A0325PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 2.4625/2.5/2.5375 | 0/–/0.2 | ≤360 | 0.2 | –/0.2/0.3 | 181.9 |  | 12/16 | 0 |
+| `TPS7A0330PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 2.955/3/3.045 | 0/–/0.2 | ≤360 | 0.2 | –/0.2/0.3 | 181.9 |  | 12/16 | 0 |
+| `TPS7A0333PDBVR` | Texas Instruments | SOT-23-5 | 1.5/–/6 | 3.2505/3.3/3.3495 | 0/–/0.2 | ≤310 | 0.2 | –/0.2/0.3 | 181.9 |  | 12/16 | 0 |
 | `TPS7A0508PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 0.77/0.8/0.83 | 0/–/0.2 | ≤1004 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
 | `TPS7A0510PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 0.97/1/1.03 | 0/–/0.2 | ≤837 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
 | `TPS7A0512PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.164/1.2/1.236 | 0/–/0.2 | ≤679 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
 | `TPS7A0515PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.455/1.5/1.545 | 0/–/0.2 | ≤525 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
 | `TPS7A0518PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 1.746/1.8/1.854 | 0/–/0.2 | ≤382 | 0.2 | 0.6/1/3 | 185.6 |  | 15/16 | 1 |
+| `TPS7A0518PDBZR` | Texas Instruments | SOT-23-3 | 1.4/–/5.5 | 1.746/1.8/1.854 | 0/–/0.2 | ≤392 | 0.2 | 0.6/1/3 | 267.3 |  | 14/16 | 0 |
 | `TPS7A0525PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.425/2.5/2.575 | 0/–/0.2 | ≤308 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
 | `TPS7A0530PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 2.91/3/3.09 | 0/–/0.2 | ≤308 | 0.2 | 0.6/1/3 | 185.6 |  | 14/16 | 1 |
 | `TPS7A0533PDBVR` | Texas Instruments | SOT-23-5 | 1.4/–/5.5 | 3.201/3.3/3.399 | 0/–/0.2 | ≤235 | 0.2 | 0.6/1/3 | 185.6 |  | 15/16 | 1 |
+| `TPS7A0533PDBZR` | Texas Instruments | SOT-23-3 | 1.4/–/5.5 | 3.201/3.3/3.399 | 0/–/0.2 | ≤245 | 0.2 | 0.6/1/3 | 267.3 |  | 14/16 | 0 |
+| `TPS7A1601DGNR` | Texas Instruments | HVSSOP-8 with pad | 3/–/60 | 1.169/–/18.5 | ≤0.1 | –/265/500 | 0.1 | –/5/15 | 66.2 |  | 13/16 | 0 |
+| `TPS7A1601DRBR` | Texas Instruments | VSON-8 | 3/–/60 | 1.169/–/18.5 | ≤0.1 | –/265/500 | 0.1 | –/5/15 | 44.5 |  | 13/16 | 0 |
+| `TPS7A1633DGNR` | Texas Instruments | HVSSOP-8 with pad | 3/–/60 | 3.234/3.3/3.366 | ≤0.1 | –/265/500 | 0.1 | –/5/15 | 66.2 |  | 13/16 | 0 |
+| `TPS7A1633DRBR` | Texas Instruments | VSON-8 | 3/–/60 | 3.234/3.3/3.366 | ≤0.1 | –/265/500 | 0.1 | –/5/15 | 44.5 |  | 13/16 | 0 |
+| `TPS7A1650DGNR` | Texas Instruments | HVSSOP-8 with pad | 3/–/60 | 4.9/5/5.1 | ≤0.1 | –/265/500 | 0.1 | –/5/15 | 66.2 |  | 13/16 | 0 |
+| `TPS7A1650DRBR` | Texas Instruments | VSON-8 | 3/–/60 | 4.9/5/5.1 | ≤0.1 | –/265/500 | 0.1 | –/5/15 | 44.5 |  | 13/16 | 0 |
+| `TPS7A20185PDQNR` | Texas Instruments | X2SON-4 | 1.6/–/6 | 1.8223/1.85/1.8778 | 0/–/0.3 | ≤200 | 0.3 | –/6.5/15 | 166.1 |  | 15/16 | 0 |
 | `TPS7A2018PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 1.76/1.8/1.84 | 0/–/0.3 | ≤205 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
 | `TPS7A2025PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.46/2.5/2.54 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
 | `TPS7A2028PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.758/2.8/2.842 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
 | `TPS7A2030PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 2.955/3/3.045 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
 | `TPS7A2033PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 3.2505/3.3/3.3495 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2033PDQNR` | Texas Instruments | X2SON-4 | 1.6/–/6 | 3.2505/3.3/3.3495 | 0/–/0.3 | ≤140 | 0.3 | –/6.5/15 | 166.1 |  | 15/16 | 0 |
 | `TPS7A2050PDBVR` | Texas Instruments | SOT-23-5 | 1.6/–/6 | 4.925/5/5.075 | 0/–/0.3 | ≤145 | 0.3 | –/6.5/15 | 187.1 |  | 15/16 | 1 |
+| `TPS7A2401DBVR` | Texas Instruments | SOT-23-5 | 2.4/–/18 | ≥1.24 | 0/–/0.2 | –/160/250 | 0.2 | –/2/4.5 | 167.8 |  | 13/16 | 0 |
+| `TPS7A2418DBVR` | Texas Instruments | SOT-23-5 | 2.4/–/18 | 1.7775/1.8/1.8225 | 0/–/0.2 | –/160/250 | 0.2 | –/2/4.5 | 167.8 |  | 15/16 | 0 |
+| `TPS7A2425DBVR` | Texas Instruments | SOT-23-5 | 2.4/–/18 | 2.4688/2.5/2.5312 | 0/–/0.2 | –/160/250 | 0.2 | –/2/4.5 | 167.8 |  | 15/16 | 0 |
+| `TPS7A2430DBVR` | Texas Instruments | SOT-23-5 | 2.4/–/18 | 2.9625/3/3.0375 | 0/–/0.2 | –/160/250 | 0.2 | –/2/4.5 | 167.8 |  | 15/16 | 0 |
+| `TPS7A2433DBVR` | Texas Instruments | SOT-23-5 | 2.4/–/18 | 3.2588/3.3/3.3412 | 0/–/0.2 | –/160/250 | 0.2 | –/2/4.5 | 167.8 |  | 15/16 | 0 |
+| `TPS7A2450DBVR` | Texas Instruments | SOT-23-5 | 2.4/–/18 | 4.9375/5/5.0625 | 0/–/0.2 | –/160/250 | 0.2 | –/2/4.5 | 167.8 |  | 15/16 | 0 |
 | `TPS7A2601DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | ≥1.24 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 13/16 | 1 |
 | `TPS7A2618DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 1.782/1.8/1.818 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
 | `TPS7A2625DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 2.475/2.5/2.525 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
@@ -852,10 +3832,44 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS7A2650DRVR` | Texas Instruments | WSON-6 | 2.4/–/18 | 4.95/5/5.05 | 0/–/0.5 | –/355/590 | 0.5 | –/2/4.5 | 73.3 |  | 15/16 | 0 |
 | `TPS7A3001DGNR` | Texas Instruments | HVSSOP-8-EP | 3/–/35 | 1.176/–/33 | 0/–/0.2 | –/325/600 | 0.2 | –/55/100 | 63.4 |  | 12/16 | 0 |
 | `TPS7A3001DRBR` | Texas Instruments | VSON-8 | 3/–/35 | 1.176/–/33 | 0/–/0.2 | –/325/600 | 0.2 | –/55/100 | 47.7 |  | 12/16 | 0 |
+| `TPS7A3301RGWR` | Texas Instruments | VQFN-20 | 3/–/35 | 1.175/–/33.2 | 0/–/1 | –/325/800 | 1 | –/210/350 | 33.7 |  | 13/16 | 0 |
+| `TPS7A4501DCQR` | Texas Instruments | SOT-223-6 | 2.5/–/20 | 1.21/–/20 | ≤1.5 | –/300/450 | 1.5 | –/1000/1500 | 50.5 |  | 13/16 | 0 |
+| `TPS7A4518DCQR` | Texas Instruments | SOT-223-6 | 2.8/–/20 | 1.737/1.8/1.854 | ≤1.5 | –/300/450 | 1.5 | –/1000/1500 | 50.5 |  | 15/16 | 0 |
+| `TPS7A4525DCQR` | Texas Instruments | SOT-223-6 | 3.5/–/20 | 2.412/2.5/2.575 | ≤1.5 | –/300/450 | 1.5 | –/1000/1500 | 50.5 |  | 15/16 | 0 |
+| `TPS7A4533DCQR` | Texas Instruments | SOT-223-6 | 4.3/–/20 | 3.2/3.3/3.4 | ≤1.5 | –/300/450 | 1.5 | –/1000/1500 | 50.5 |  | 15/16 | 0 |
 | `TPS7A4700RGWR` | Texas Instruments | VQFN-20 | 3/–/35 | 1.4/–/20.5 | 0/–/1 | –/307/450 | 1 | –/580/1000 | 32.5 |  | 12/16 | 1 |
 | `TPS7A4701RGWR` | Texas Instruments | VQFN-20 | 3/–/35 | 1.4/–/34 | 0/–/1 | –/307/450 | 1 | –/580/1000 | 32.5 |  | 12/16 | 1 |
 | `TPS7A4901DGNR` | Texas Instruments | HVSSOP-8-EP | 3/–/35 | 1.185/–/33 | 0/–/0.15 | –/333/600 | 0.15 | –/49/100 | 63.4 |  | 13/16 | 1 |
 | `TPS7A4901DRBR` | Texas Instruments | VSON-8 | 3/–/35 | 1.185/–/33 | 0/–/0.15 | –/333/600 | 0.15 | –/49/100 | 47.7 |  | 13/16 | 1 |
+| `TPS7A7001DDAR` | Texas Instruments | HSOIC-8 with pad | 1.425/–/6.5 | 0.5/–/5 | 0/–/2 | ≤380 | 2 | ≤3000 | 46.4 |  | 11/16 | 0 |
+| `TPS7A7100RGTR` | Texas Instruments | VQFN-16 | 1.425/–/6.5 | 0.9/–/5 | 0/–/1 | ≤140 | 1 | ≤4000 | 44.6 |  | 12/16 | 0 |
+| `TPS7A7100RGWR` | Texas Instruments | VQFN-20 | 1.425/–/6.5 | 0.9/–/5 | 0/–/1 | ≤140 | 1 | ≤4000 | 35.7 |  | 12/16 | 0 |
+| `TPS7A7200RGTR` | Texas Instruments | VQFN-16 | 1.425/–/6.5 | 0.9/–/5 | 0/–/2 | ≤180 | 2 | ≤4000 | 44.6 |  | 11/16 | 0 |
+| `TPS7A7200RGWR` | Texas Instruments | VQFN-20 | 1.425/–/6.5 | 0.9/–/5 | 0/–/2 | ≤180 | 2 | ≤4000 | 35.7 |  | 11/16 | 0 |
+| `TPS7A8101DRBR` | Texas Instruments | VSON-8 | 2.2/–/6.5 | 0.8/–/6 | 0/–/1 | ≤500 | 1 | –/60/100 | 47.8 |  | 15/16 | 0 |
+| `TPS7A9101DSKR` | Texas Instruments | WSON-10 | 1.4/–/6.5 | 0.8/–/5.2 | 0/–/1 | ≤200 | 1 | –/2100/3500 | 62.5 |  | 13/16 | 0 |
+| `TPS7B6925QDBVRQ1` | Texas Instruments | SOT-23-5 | 4/–/40 | 2.425/2.5/2.575 | 0/–/0.15 | ≤1575 | 0.1 | –/15/25 | 210.4 |  | 14/16 | 0 |
+| `TPS7B6925QDCYRQ1` | Texas Instruments | SOT-223-4 | 4/–/40 | 2.425/2.5/2.575 | 0/–/0.15 | ≤1575 | 0.1 | –/15/25 | 64.2 |  | 14/16 | 0 |
+| `TPS7B6933QDBVRQ1` | Texas Instruments | SOT-23-5 | 4/–/40 | 3.201/3.3/3.399 | 0/–/0.15 | ≤800 | 0.1 | –/15/25 | 210.4 |  | 14/16 | 0 |
+| `TPS7B6933QDCYRQ1` | Texas Instruments | SOT-223-4 | 4/–/40 | 3.201/3.3/3.399 | 0/–/0.15 | ≤800 | 0.1 | –/15/25 | 64.2 |  | 14/16 | 0 |
+| `TPS7B6950QDBVRQ1` | Texas Instruments | SOT-23-5 | 5.5/–/40 | 4.85/5/5.15 | 0/–/0.15 | –/450/800 | 0.1 | –/15/25 | 210.4 |  | 15/16 | 0 |
+| `TPS7B6950QDCYRQ1` | Texas Instruments | SOT-223-4 | 5.5/–/40 | 4.85/5/5.15 | 0/–/0.15 | –/450/800 | 0.1 | –/15/25 | 64.2 |  | 15/16 | 0 |
+| `TPS7B8125QDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | 3/–/40 | 2.4625/2.5/2.5375 | 0/–/0.15 |  |  | –/1.9/3.5 | 63.9 |  | 13/16 | 0 |
+| `TPS7B8133QDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | 3/–/40 | 3.2505/3.3/3.3495 | 0/–/0.15 | ≤650 | 0.15 | –/1.9/3.5 | 63.9 |  | 15/16 | 0 |
+| `TPS7B8133QDRVRQ1` | Texas Instruments | WSON-6 | 3/–/40 | 3.2505/3.3/3.3495 | 0/–/0.15 | –/345/675 | 0.15 | –/1.9/3.5 | 72.8 |  | 16/16 | 0 |
+| `TPS7B8150QDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | 3/–/40 | 4.925/5/5.075 | 0/–/0.15 | –/270/540 | 0.15 | –/1.9/3.5 | 63.9 |  | 16/16 | 0 |
+| `TPS7B8150QDRVRQ1` | Texas Instruments | WSON-6 | 3/–/40 | 4.925/5/5.075 | 0/–/0.15 | –/325/585 | 0.15 | –/1.9/3.5 | 72.8 |  | 16/16 | 0 |
+| `TPS7B8225QDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | 3/–/40 | 2.45/2.5/2.55 | 0/–/0.3 |  |  | –/1.9/5 | 63.9 |  | 13/16 | 0 |
+| `TPS7B8233QDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | 3/–/40 | 3.234/3.3/3.366 | 0/–/0.3 | ≤1250 | 0.3 | –/1.9/5 | 63.9 |  | 14/16 | 0 |
+| `TPS7B8233QDRVRQ1` | Texas Instruments | WSON-6 | 3/–/40 | 3.2505/3.3/3.3495 | 0/–/0.3 | –/730/1350 | 0.3 | –/1.9/3.5 | 72.8 |  | 15/16 | 0 |
+| `TPS7B8250QDGNRQ1` | Texas Instruments | HVSSOP-8 with pad | 3/–/40 | 4.925/5/5.075 | 0/–/0.3 | ≤1000 | 0.3 | –/1.9/5 | 63.9 |  | 15/16 | 0 |
+| `TPS7B8250QDRVRQ1` | Texas Instruments | WSON-6 | 3/–/40 | 4.925/5/5.075 | 0/–/0.3 | –/630/1170 | 0.3 | –/1.9/3.5 | 72.8 |  | 15/16 | 0 |
+| `TPS7B8401QWDRBRQ1` | Texas Instruments | VSON-8 | 3/–/40 | 1.2/–/18 | 0/–/0.15 | –/175/245 | 0.15 | –/18/26 | 50.8 |  | 11/16 | 0 |
+| `TPS7B8433QDCYRQ1` | Texas Instruments | SOT-223-4 | 3/–/40 | 3.267/3.3/3.333 | 0/–/0.15 | –/160/230 | 0.15 | –/18/26 | 85.5 |  | 13/16 | 0 |
+| `TPS7B8433QWDRBRQ1` | Texas Instruments | VSON-8 | 3/–/40 | 3.2752/3.3/3.3247 | 0/–/0.15 | –/155/225 | 0.15 | –/18/26 | 50.8 |  | 13/16 | 0 |
+| `TPS7B8450QDCYRQ1` | Texas Instruments | SOT-223-4 | 3/–/40 | 4.95/5/5.05 | 0/–/0.15 | –/160/230 | 0.15 | –/18/26 | 85.5 |  | 14/16 | 0 |
+| `TPS7B8450QWDRBRQ1` | Texas Instruments | VSON-8 | 3/–/40 | 4.9625/5/5.0375 | 0/–/0.15 | –/155/225 | 0.15 | –/18/26 | 50.8 |  | 14/16 | 0 |
+| `TPS7B8480QWDRBRQ1` | Texas Instruments | VSON-8 | 3/–/40 | 7.94/8/8.06 | 0/–/0.15 | –/155/225 | 0.15 | –/18/26 | 50.8 |  | 13/16 | 0 |
 | `UA78L05ACPK` | Texas Instruments | SOT-89 | 7/–/20 | 4.85/–/5.15 | ≤0.1 | 1700 | 0.04 | –/3530/3950 | 54.7 |  | 10/16 | 1 |
 | `UA78L12ACPK` | Texas Instruments | SOT-89 | 14.5/–/27 | 11.65/–/12.35 | ≤0.1 | 1700 | 0.04 | –/3840/4350 | 54.7 |  | 10/16 | 0 |
 | `UA78M05CDCYR` | Texas Instruments | SOT-223-4 | 7/–/30 | 4.75/–/5.25 | ≤0.5 | 2000 | 0.35 | 3500/4500/6000 | 77.7 |  | 11/16 | 1 |
@@ -878,7 +3892,44 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XC6220B301MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 2.97/3/3.03 | ≥1 | ≤655 | 1 | –/8/18 | 166.67 |  | 12/16 | 0 |
 | `XC6220B331MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 3.267/3.3/3.333 | ≥1 | ≤655 | 1 | –/8/18 | 166.67 |  | 12/16 | 0 |
 | `XC6220B501MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 4.95/5/5.05 | ≥1 | ≤655 | 1 | –/8/18 | 166.67 |  | 13/16 | 0 |
+| `XC6221A132MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 1.27/1.3/1.33 | 0.2/0.25/– | –/230/410 | 0.1 | –/25/50 |  |  | 10/16 | 0 |
+| `XC6221A182MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 1.77/1.8/1.83 | 0.2/0.25/– | –/125/210 | 0.1 | –/25/50 |  |  | 12/16 | 0 |
+| `XC6221A302MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 2.94/3/3.06 | 0.2/0.25/– | –/80/140 | 0.1 | –/25/50 |  |  | 12/16 | 0 |
+| `XC6221A332MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 3.234/3.3/3.366 | 0.2/0.25/– | –/80/140 | 0.1 | –/25/50 |  |  | 10/16 | 0 |
+| `XC6221B132MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 1.27/1.3/1.33 | 0.2/0.25/– | –/230/410 | 0.1 | –/25/50 |  |  | 10/16 | 0 |
+| `XC6221B182MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 1.77/1.8/1.83 | 0.2/0.25/– | –/125/210 | 0.1 | –/25/50 |  |  | 12/16 | 0 |
+| `XC6221B302MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 2.94/3/3.06 | 0.2/0.25/– | –/80/140 | 0.1 | –/25/50 |  |  | 12/16 | 0 |
+| `XC6221B332MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 3.234/3.3/3.366 | 0.2/0.25/– | –/80/140 | 0.1 | –/25/50 |  |  | 10/16 | 0 |
+| `XC6222B121MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 1.18/1.2/1.22 | ≥0.7 | –/420/570 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B151MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 1.48/1.5/1.52 | ≥0.7 | –/280/410 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B181MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 1.78/1.8/1.82 | ≥0.7 | –/220/350 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B251MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 2.475/2.5/2.525 | ≥0.7 | –/160/260 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B281MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 2.772/2.8/2.828 | ≥0.7 | –/160/260 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B301MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 2.97/3/3.03 | ≥0.7 | –/120/200 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B331MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 3.267/3.3/3.333 | ≥0.7 | –/120/200 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B421MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 4.158/4.2/4.242 | ≥0.7 | –/120/200 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6222B501MR-G` | Torex Semiconductor | SOT-25 | 1.7/–/6 | 4.95/5/5.05 | ≥0.7 | –/120/200 | 0.3 | –/100/220 |  |  | 10/16 | 0 |
+| `XC6901D121MR-G` | Torex Semiconductor | SOT-25 | 2.4/–/14.5 | 1.17/1.2/1.23 | ≥0.2 | –/500/1200 | 0.02 | –/100/200 | 166.67 |  | 12/16 | 0 |
+| `XC6901D251MR-G` | Torex Semiconductor | SOT-25 | 2.4/–/14.5 | 2.4625/2.5/2.5375 | ≥0.2 | –/129/174 | 0.02 | –/100/200 | 166.67 |  | 12/16 | 0 |
+| `XC6901D301MR-G` | Torex Semiconductor | SOT-25 | 2.4/–/14.5 | 2.955/3/3.045 | ≥0.2 | –/110/151 | 0.02 | –/100/200 | 166.67 |  | 12/16 | 0 |
+| `XC6901D331MR-G` | Torex Semiconductor | SOT-25 | 2.4/–/14.5 | 3.2505/3.3/3.3495 | ≥0.2 | –/102/142 | 0.02 | –/100/200 | 166.67 |  | 14/16 | 0 |
+| `XC6901D501MR-G` | Torex Semiconductor | SOT-25 | 2.4/–/14.5 | 4.925/5/5.075 | ≥0.2 | –/78/114 | 0.02 | –/100/200 | 166.67 |  | 14/16 | 0 |
+| `XC6901DC01MR-G` | Torex Semiconductor | SOT-25 | 2.4/–/14.5 | 11.82/12/12.18 | ≥0.2 | –/50/87 | 0.02 | –/100/200 | 166.67 |  | 14/16 | 0 |
+| `TCR2EF12,LM(CT` | Toshiba | SOT-25 | 1.5/–/5.5 | 1.182/1.2/1.218 | ≤0.2 | –/380/570 | 0.15 | –/35/60 |  |  | 10/16 | 0 |
+| `TCR2EF18,LM(CT` | Toshiba | SOT-25 | 1.5/–/5.5 | 1.782/1.8/1.818 | ≤0.2 | –/230/310 | 0.15 | –/35/60 |  |  | 9/16 | 0 |
+| `TCR2EF25,LM(CT` | Toshiba | SOT-25 | 1.5/–/5.5 | 2.475/2.5/2.525 | ≤0.2 | –/180/230 | 0.15 | –/35/60 |  |  | 10/16 | 0 |
+| `TCR2EF30,LM(CT` | Toshiba | SOT-25 | 1.5/–/5.5 | 2.97/3/3.03 | ≤0.2 | –/150/200 | 0.15 | –/35/60 |  |  | 10/16 | 0 |
+| `TCR2EF33,LM(CT` | Toshiba | SOT-25 | 1.5/–/5.5 | 3.267/3.3/3.333 | ≤0.2 | –/150/200 | 0.15 | –/35/60 |  |  | 8/16 | 0 |
 | `78L05G-AB3-R` | Unisonic Technologies | SOT-89 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/2000/5500 |  |  | 8/16 | 0 |
+| `LD1117AG-12-AA3-A-R` | Unisonic Technologies | SOT-223 | 2.7/–/8 | 1.176/1.2/1.224 | ≤1 | –/1200/1300 | 1 | –/5000/10000 | 165 |  | 12/16 | 0 |
+| `LD1117AG-18-AA3-A-R` | Unisonic Technologies | SOT-223 | 3.3/–/8 | 1.764/1.8/1.836 | ≤1 | –/1200/1300 | 1 | –/5000/10000 | 165 |  | 12/16 | 0 |
+| `LD1117AG-33-AA3-A-R` | Unisonic Technologies | SOT-223 | 4.75/–/10 | 3.234/3.3/3.366 | ≤1 | –/1200/1300 | 1 | –/5000/10000 | 165 |  | 12/16 | 0 |
+| `LD1117AG-50-AA3-A-R` | Unisonic Technologies | SOT-223 | 6.5/–/15 | 4.9/5/5.1 | ≤1 | –/1200/1300 | 1 | –/5000/10000 | 165 |  | 12/16 | 0 |
+| `LD1117AG-AD-AA3-A-R` | Unisonic Technologies | SOT-223 |  | ≥1.25 | ≤1 | –/1200/1300 | 1 |  | 165 |  | 8/16 | 0 |
+| `LM317AG-AA3-R` | Unisonic Technologies | SOT-223 |  | 1.2/–/37 | 1.5/2.2/– |  |  |  | 140 |  | 4/16 | 0 |
+| `LM317AG-TN3-R` | Unisonic Technologies | TO-252 |  | 1.2/–/37 | 1.5/2.2/– |  |  |  | 103 |  | 4/16 | 0 |
+| `WL9003S5-18` | WPMtek | SOT-23-5 | 2/–/6 | 1.764/1.8/1.836 | ≥0.3 |  |  | –/35/50 | 250 |  | 11/16 | 0 |
+| `WL9003S5-33` | WPMtek | SOT-23-5 | 2/–/6 | 3.234/3.3/3.366 | ≥0.3 | –/210/300 | 0.3 | –/35/50 | 250 |  | 13/16 | 0 |
 
 ### Inductors (2311)
 
@@ -9031,11 +12082,14 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MM1W91` | Zhuhai Hongjiacheng | SOD-123 | 86/91/96 | 2.8 | ≤250 |  | ≤1 |  |  | ≤1 |  | 9/17 | 0 |
 | `MM1W9V1` | Zhuhai Hongjiacheng | SOD-123 | 8.6/9.1/9.59 | 28 | ≤5 |  | ≤10 |  |  | ≤1 |  | 9/17 | 0 |
 
-### Chargers (44)
+### Chargers (144)
 
 | MPN | Maker | Package | VIN V | VREG V | ICHG,max A | I·RPROG V | Iterm/I | Rds mΩ | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `LTC4054ES5-4.2#TRPBF` | Analog Devices | TSOT-23-5 | 4.25/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 80/–/150 |  | 15/17 | 0 |
+| `CN3163` | Consonance Electronic | SOP-8 with exposed pad | 4.4/–/6 | 4.158/4.2/4.242 | ≤1 | 1188 | 0.0797/0.0996/0.12 |  |  |  | 12/17 | 0 |
+| `LP4060B5F` | Low Power Semiconductor | SOT-23-5 | 3.9/5/6 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.1 | 400 | 200 |  | 14/17 | 0 |
+| `MCP73812T-420I/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.2 | 0.5 | 1000 |  | 400 | 230 |  | 11/17 | 0 |
 | `MCP73831T-2ACI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 76 |  | 16/17 | 0 |
 | `MCP73831T-2ACI/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 230 |  | 16/17 | 0 |
 | `MCP73831T-2ATI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.15/0.2/0.25 | 350 | 76 |  | 16/17 | 0 |
@@ -9066,24 +12120,131 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MCP73871T-2AAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
 | `MCP73871T-2CAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
 | `MCP73871T-2CCI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
+| `LN2054Y42AMR` | Natlinear | SOT-23-5L | 4.25/–/6.5 | 4.158/4.2/4.242 | ≤0.5 | 1000 | 0.085/0.1/0.115 |  |  |  | 13/17 | 0 |
 | `BL4054B-42TPRN` | Shanghai Belling | SOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 250 |  | 15/17 | 0 |
 | `BL4054B-42TPTRN` | Shanghai Belling | TSOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 220 |  | 15/17 | 0 |
 | `BQ21040DBVR` | Texas Instruments | SOT-23-6 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤0.8 | 490/540/590 | 0.09/0.1/0.11 | –/650/1100 | 130.8 |  | 16/17 | 0 |
+| `BQ21080YBGR` | Texas Instruments | DSBGA-8 | 3/–/5.5 | 3.5/–/4.65 | 0.005/–/0.8 |  |  | –/325/460 | 65 |  | 14/17 | 0 |
 | `BQ24040DSQR` | Texas Instruments | WSON-10 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤1 | 510/540/570 | 0.09/0.1/0.11 | –/650/1000 | 63.5 |  | 16/17 | 0 |
 | `BQ24045DSQR` | Texas Instruments | WSON-10 | 4.45/–/6.45 | 4.3/4.35/4.4 | ≤1 | 510/560/585 | 0.09/0.1/0.11 | –/650/1000 | 63.5 |  | 16/17 | 0 |
+| `BQ24060DRCR` | Texas Instruments | VSON-10 | 4.35/–/16.5 | 4.2 | ≤1 | 771.75/837.5/905.25 | 0.1 |  | 46.87 |  | 15/17 | 0 |
+| `BQ24061DRCR` | Texas Instruments | VSON-10 | 4.35/–/16.5 | 4.2 | ≤1 | 771.75/837.5/905.25 | 0.1 |  | 46.87 |  | 15/17 | 0 |
+| `BQ24064DRCR` | Texas Instruments | VSON-10 | 4.35/–/16.5 | 4.2 | ≤1 | 771.75/837.5/905.25 | 0.1 |  | 46.87 |  | 15/17 | 0 |
+| `BQ24072RGTR` | Texas Instruments | VQFN-16 | 4.35/–/6.6 | 4.16/4.2/4.23 | ≤1.5 | 797/890/975 | 0.09/0.1/0.11 | –/350/575 | 44.5 |  | 16/17 | 0 |
 | `BQ24073RGTR` | Texas Instruments | VQFN-16 | 4.35/–/6.6 | 4.16/4.2/4.23 | ≤1.5 | 797/890/975 | 0.09/0.1/0.11 | –/350/575 | 44.5 |  | 16/17 | 0 |
 | `BQ24074RGTR` | Texas Instruments | VQFN-16 | 4.35/–/10.5 | 4.16/4.2/4.23 | ≤1.5 | 797/890/975 | 0.09/0.1/0.11 | –/350/575 | 44.5 |  | 16/17 | 0 |
 | `BQ24075RGTR` | Texas Instruments | VQFN-16 | 4.35/–/6.6 | 4.16/4.2/4.23 | ≤1.5 | 797/890/975 | 0.09/0.1/0.11 | –/350/575 | 44.5 |  | 16/17 | 0 |
+| `BQ24080DRCR` | Texas Instruments | VSON-10 | 4.5/–/6.5 | 4.2 | ≤1 | 756.1/805/855.3 | 0.1 | –/350/500 | 49.4 |  | 14/17 | 0 |
+| `BQ24081DRCR` | Texas Instruments | VSON-10 | 4.5/–/6.5 | 4.2 | ≤1 | 756.1/805/855.3 | 0.1 | –/350/500 | 49.4 |  | 14/17 | 0 |
+| `BQ24090DGQR` | Texas Instruments | HVSSOP-10 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤1 | 510/540/565 | 0.09/0.1/0.11 | –/650/1040 | 71.2 |  | 16/17 | 0 |
+| `BQ24091DGQR` | Texas Instruments | HVSSOP-10 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤1 | 510/540/565 | 0.09/0.1/0.11 | –/650/1040 | 71.2 |  | 16/17 | 0 |
+| `BQ24092DGQR` | Texas Instruments | HVSSOP-10 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤1 | 510/540/565 | 0.09/0.1/0.11 | –/650/1040 | 71.2 |  | 16/17 | 0 |
+| `BQ24093DGQR` | Texas Instruments | HVSSOP-10 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤1 | 510/540/565 | 0.09/0.1/0.11 | –/650/1040 | 71.2 |  | 16/17 | 0 |
+| `BQ24095DGQR` | Texas Instruments | HVSSOP-10 | 4.45/–/6.45 | 4.3/4.35/4.4 | ≤1 | 510/560/585 | 0.09/0.1/0.11 | –/650/1040 | 71.2 |  | 16/17 | 0 |
+| `BQ24100RHLR` | Texas Instruments | VQFN-20 | 4.35/–/16 | 4.2 | ≤2 |  |  |  | 39.2 |  | 10/17 | 0 |
+| `BQ24103ARHLR` | Texas Instruments | VQFN-20 | 4.35/–/16 | 4.2 | ≤2 |  |  |  | 39.2 |  | 10/17 | 0 |
+| `BQ24105RHLR` | Texas Instruments | VQFN-20 | 4.35/–/16 | 2.1/–/15.5 | ≤2 |  |  |  | 39.2 |  | 10/17 | 0 |
+| `BQ24133RGYR` | Texas Instruments | VQFN-24 | 4.5/–/17 | 4.2 | 0.6/–/2.5 |  | 0.1 |  | 35.7 |  | 14/17 | 0 |
+| `BQ24170RGYR` | Texas Instruments | VQFN-24 | 4.5/–/17 | 4.2 | 0.6/–/4 |  | 0.1 |  | 35.7 |  | 14/17 | 0 |
+| `BQ24172RGYR` | Texas Instruments | VQFN-24 | 4.5/–/17 | ≤13.5 | 0.6/–/4 |  | 0.1 |  | 35.7 |  | 12/17 | 0 |
+| `BQ24190RGER` | Texas Instruments | VQFN-24 | 3.9/–/17 | 3.504/–/4.4 | ≤4.5 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24192IRGER` | Texas Instruments | VQFN-24 | 3.9/–/17 | 3.504/–/4.4 | ≤4.5 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24192RGER` | Texas Instruments | VQFN-24 | 3.9/–/17 | 3.504/–/4.4 | ≤4.5 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24193RGER` | Texas Instruments | VQFN-24 | 3.9/–/17 | 3.504/–/4.4 | ≤4.5 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24195LRGER` | Texas Instruments | VQFN-24 | 3.9/–/17 | 3.504/–/4.4 | ≤2.5 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24195RGER` | Texas Instruments | VQFN-24 | 3.9/–/17 | 3.504/–/4.4 | ≤4.5 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24196RGER` | Texas Instruments | VQFN-24 | 3.9/–/17 | 3.504/–/4.4 | ≤2.5 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24210DQCR` | Texas Instruments | WSON-10 | 3.5/–/18 | 4.16/4.2/4.23 | ≤0.8 | 373/390/407 | 0.08/0.1/0.12 | –/500/800 | 60.7 |  | 16/17 | 0 |
+| `BQ24230RGTR` | Texas Instruments | VQFN-16 | 4.35/–/6.4 | 4.16/4.2/4.23 | ≤0.5 | 797/870/975 | 0.09/0.1/0.11 | ≤600 | 44.5 |  | 16/17 | 0 |
+| `BQ24232RGTR` | Texas Instruments | VQFN-16 | 4.35/–/10.2 | 4.16/4.2/4.23 | ≤0.5 | 797/870/975 | 0.09/0.1/0.11 | ≤600 | 44.5 |  | 16/17 | 0 |
+| `BQ24250RGER` | Texas Instruments | VQFN-24 | 4.35/–/10.5 | 4.2 | ≤2 | 232.5/250/267.5 | 0.1 |  | 32.9 |  | 15/17 | 0 |
+| `BQ24253RGER` | Texas Instruments | VQFN-24 | 4.35/–/10.5 | 4.2 | ≤2 | 232.5/250/267.5 | 0.1 |  | 32.9 |  | 15/17 | 0 |
+| `BQ24295RGER` | Texas Instruments | VQFN-24 | 3.9/–/6.2 | 3.504/–/4.4 | ≤3 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24296RGER` | Texas Instruments | VQFN-24 | 3.9/–/6.2 | 3.504/–/4.4 | ≤3 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24297RGER` | Texas Instruments | VQFN-24 | 3.9/–/6.2 | 3.504/–/4.4 | ≤3 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24298RTWR` | Texas Instruments | WQFN-24 | 3.9/–/6.2 | 3.504/–/4.4 | ≤3 |  |  |  | 32.2 |  | 12/17 | 0 |
+| `BQ24610RGER` | Texas Instruments | VQFN-24 | 5/–/28 | 2.1/–/26 | ≤10 |  |  |  | 43 |  | 9/17 | 0 |
+| `BQ24616RGER` | Texas Instruments | VQFN-24 | 5/–/28 | 2.1/–/26 | ≤10 |  |  |  | 43 |  | 9/17 | 0 |
+| `BQ24617RGER` | Texas Instruments | VQFN-24 | 5/–/24 | 2.1/–/22 | ≤10 |  |  |  | 43 |  | 9/17 | 0 |
+| `BQ24618RGER` | Texas Instruments | VQFN-24 | 4.7/–/28 | 2.1/–/26 | ≤10 |  |  |  | 43 |  | 9/17 | 0 |
+| `BQ24630RGER` | Texas Instruments | VQFN-24 | 5/–/28 | 1.8/–/26 | ≤10 |  |  |  | 43 |  | 9/17 | 0 |
+| `BQ24640RVAR` | Texas Instruments | VQFN-16 | 5/–/28 |  | ≤10 |  |  |  | 43.8 |  | 8/17 | 0 |
+| `BQ24650RVAR` | Texas Instruments | VQFN-16 | 5/–/28 | 2.1/–/26 | ≤10 | 0.04 | 0.1 |  | 43.8 |  | 12/17 | 0 |
+| `BQ24707ARGRR` | Texas Instruments | VQFN-20 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 46.8 |  | 9/17 | 0 |
+| `BQ24707RGRR` | Texas Instruments | VQFN-20 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 46.8 |  | 9/17 | 0 |
+| `BQ24715RGRR` | Texas Instruments | VQFN-20 | 6/–/24 | 4.096/–/14.5 |  |  |  |  | 34.6 |  | 7/17 | 0 |
+| `BQ24725ARGRR` | Texas Instruments | VQFN-20 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 46.8 |  | 9/17 | 0 |
+| `BQ24735RGRR` | Texas Instruments | VQFN-20 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 46.8 |  | 9/17 | 0 |
+| `BQ24770RUYR` | Texas Instruments | WQFN-28 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 33.3 |  | 8/17 | 0 |
+| `BQ24773RUYR` | Texas Instruments | WQFN-28 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 33.3 |  | 8/17 | 0 |
+| `BQ24780SRUYR` | Texas Instruments | WQFN-28 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 33.3 |  | 9/17 | 0 |
+| `BQ24800RUYR` | Texas Instruments | WQFN-28 | 4.5/–/24 | 1.024/–/19.2 |  |  |  |  | 33.3 |  | 9/17 | 0 |
+| `BQ25060DQCR` | Texas Instruments | WSON-10 | 4.4/–/10.2 | 4.179/4.2/4.221 | 0.1/–/1 | 900/1000/1100 | 0.075/0.105/0.135 | –/667/1200 | 58.7 |  | 15/17 | 0 |
+| `BQ25100AYFPR` | Texas Instruments | DSBGA-6 | 4.45/–/6.45 | 4.26/4.3/4.33 | ≤0.25 | 129/135/145 | 0.09/0.1/0.11 | –/1100/2000 | 132.9 |  | 16/17 | 0 |
+| `BQ25100HYFPR` | Texas Instruments | DSBGA-6 | 4.45/–/6.45 | 4.31/4.35/4.38 | ≤0.25 | 129/135/145 | 0.09/0.1/0.11 | –/1100/2000 | 132.9 |  | 16/17 | 0 |
+| `BQ25100YFPR` | Texas Instruments | DSBGA-6 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤0.25 | 129/135/145 | 0.09/0.1/0.11 | –/1100/2000 | 132.9 |  | 16/17 | 0 |
+| `BQ25101HYFPR` | Texas Instruments | DSBGA-6 | 4.45/–/6.45 | 4.31/4.35/4.38 | ≤0.25 | 129/135/145 | 0.09/0.1/0.11 | –/1100/2000 | 132.9 |  | 16/17 | 0 |
+| `BQ25101YFPR` | Texas Instruments | DSBGA-6 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤0.25 | 129/135/145 | 0.09/0.1/0.11 | –/1100/2000 | 132.9 |  | 16/17 | 0 |
+| `BQ25170DSGR` | Texas Instruments | WSON-8 | 3/–/6.6 | 3.5/–/4.4 | ≤0.8 | 270/300/330 | 0.1 | –/845/1450 | 75.2 |  | 16/17 | 0 |
+| `BQ25171QWDRCRQ1` | Texas Instruments | VSON-10 | 3/–/18 | 3.5/–/8.4 | 0.01/–/0.8 | 270/300/330 | 0.1 | –/845/1350 | 60.3 |  | 16/17 | 0 |
+| `BQ25172DSGR` | Texas Instruments | WSON-8 | 3/–/18 |  | ≤0.8 | 270/300/330 |  | –/845/1450 | 75.2 |  | 11/17 | 0 |
+| `BQ25173DSGR` | Texas Instruments | WSON-8 | 3/–/18 | 0/–/10.5 | ≤0.8 | 270/300/330 |  | –/845/1450 | 75.2 |  | 12/17 | 0 |
+| `BQ25180YBGR` | Texas Instruments | DSBGA-8 | 3/–/5.5 | 4.18/4.2/4.22 | ≤1 |  | 0.1 | –/325/560 | 65 |  | 15/17 | 0 |
 | `BQ25185DLHR` | Texas Instruments | WSON-10 | 3.6/–/18 | 4.18/4.2/4.22 | ≤1 | 285/300/315 | 0.1 | –/445/610 | 68.3 |  | 16/17 | 0 |
+| `BQ25186DLHR` | Texas Instruments | WSON-10 | 3.6/–/18 | 4.18/4.2/4.22 | ≤1 |  | 0.1 | –/445/610 | 68.3 |  | 15/17 | 0 |
+| `BQ25300RTER` | Texas Instruments | WQFN-16 | 4.1/–/17 | 3.582/3.6/3.618 | ≤3 | 36000/40000/44000 |  |  | 45.8 |  | 12/17 | 0 |
+| `BQ25302RTER` | Texas Instruments | WQFN-16 | 4.1/–/6.2 | 4.178/4.2/4.218 | ≤2 | 36000/40000/44000 |  |  | 45.8 |  | 12/17 | 0 |
+| `BQ25303JRTER` | Texas Instruments | WQFN-16 | 4.1/–/17 | 4.179/4.2/4.221 | ≤3 | 40000 |  |  | 45.8 |  | 12/17 | 0 |
+| `BQ25306RTER` | Texas Instruments | WQFN-16 | 4.1/–/17 | 3.4/–/9 | ≤3 | 36000/40000/44000 |  |  | 45.8 |  | 10/17 | 0 |
+| `BQ25504RGTR` | Texas Instruments | VQFN-16 | 0.13/–/3 | 2.5/–/5.25 |  |  |  |  | 48.5 |  | 8/17 | 0 |
+| `BQ25505RGRR` | Texas Instruments | VQFN-20 | 0.1/–/5.1 | 2.2/–/5.5 |  |  |  |  | 34.6 |  | 8/17 | 0 |
+| `BQ25570RGRR` | Texas Instruments | VQFN-20 | 0.1/–/5.1 | 2.2/–/5.5 |  |  |  |  | 34.6 |  | 8/17 | 0 |
+| `BQ25601RTWR` | Texas Instruments | WQFN-24 | 3.9/–/13.5 | 3.856/–/4.624 | ≤3 |  |  |  | 35.6 |  | 12/17 | 0 |
+| `BQ25606RGER` | Texas Instruments | VQFN-24 | 3.9/–/13.5 | 4.187/4.208/4.229 | ≤3 | 639/677/715 | 0.03/–/0.07 |  | 31.9 |  | 15/17 | 0 |
+| `BQ25611DRTWR` | Texas Instruments | WQFN-24 | 4/–/13.5 | 3.49/–/4.51 | 0/–/3 |  |  |  | 35.6 |  | 10/17 | 0 |
+| `BQ25616JRTWR` | Texas Instruments | WQFN-24 | 4/–/13.5 | 4.1832/4.2/4.2168 | ≤3 | 639/677/715 | 0.05 |  | 31.9 |  | 14/17 | 0 |
+| `BQ25616RTWR` | Texas Instruments | WQFN-24 | 4/–/13.5 | 4.1832/4.2/4.2168 | ≤3 | 639/677/715 | 0.05 |  | 31.9 |  | 14/17 | 0 |
+| `BQ25618YFFR` | Texas Instruments | DSBGA-30 | 4/–/13.5 | 3.5/–/4.52 | 0/–/1.5 |  |  |  | 58.8 |  | 10/17 | 0 |
+| `BQ25619RTWR` | Texas Instruments | WQFN-24 | 4/–/13.5 | 3.5/–/4.52 | 0/–/1.5 |  |  |  | 35.6 |  | 10/17 | 0 |
+| `BQ25620RYKR` | Texas Instruments | WQFN-HR-18 | 3.9/–/18 | 3.5/–/4.8 | ≤3.5 |  |  |  | 60.1 |  | 11/17 | 0 |
+| `BQ25622RYKR` | Texas Instruments | WQFN-HR-18 | 3.9/–/18 | 3.5/–/4.8 | ≤3.5 |  |  |  | 60.1 |  | 11/17 | 0 |
+| `BQ25628ERYKR` | Texas Instruments | WQFN-HR-18 | 3.9/–/18 | 3.5/–/4.8 | ≤2 |  |  |  | 60.1 |  | 11/17 | 0 |
+| `BQ25672RQMR` | Texas Instruments | VQFN-HR-29 | 3.6/–/24 | 3/–/18.8 | 0.05/–/3 |  |  |  | 44.2 |  | 11/17 | 0 |
+| `BQ25710RSNR` | Texas Instruments | WQFN-32 | 3.5/–/26 | 1.024/–/19.2 |  |  |  |  | 37.2 |  | 6/17 | 0 |
+| `BQ25713RSNR` | Texas Instruments | WQFN-32 | 3.5/–/26 | 1.024/–/19.2 |  |  |  |  | 37.2 |  | 7/17 | 0 |
+| `BQ25720RSNR` | Texas Instruments | WQFN-32 | 3.5/–/26 | 1.024/–/19.2 |  |  |  |  | 37.2 |  | 6/17 | 0 |
+| `BQ25730RSNR` | Texas Instruments | WQFN-32 | 3.5/–/26 | 1.024/–/23 |  |  |  |  | 37.2 |  | 6/17 | 0 |
+| `BQ25756RRVR` | Texas Instruments | VQFN-36 | 4.2/–/70 |  | 0.4/–/20 |  |  |  | 29.4 |  | 8/17 | 0 |
+| `BQ25798RQMR` | Texas Instruments | VQFN-HR-29 | 3.6/–/24 | 3/–/18.8 | 0.05/–/5 |  |  |  | 44.2 |  | 11/17 | 0 |
+| `BQ25883RGER` | Texas Instruments | VQFN-24 | 3.9/–/6.2 | 6.8/–/9.2 | ≤2.2 |  |  |  | 32.4 |  | 11/17 | 0 |
+| `BQ25886RGER` | Texas Instruments | VQFN-24 | 4.3/–/6.2 | 8.358/8.4/8.442 | 0.03/–/2.2 |  | 0.1 |  | 32.4 |  | 12/17 | 0 |
+| `BQ25887RGER` | Texas Instruments | VQFN-24 | 3.9/–/6.2 | 3.4/–/4.6 | ≤2.2 |  |  |  | 32.4 |  | 12/17 | 0 |
+| `BQ25890HRTWR` | Texas Instruments | WQFN-24 | 3.9/–/14 | 3.84/–/4.608 | ≤5 |  |  |  | 31.8 |  | 12/17 | 0 |
+| `BQ25890RTWR` | Texas Instruments | WQFN-24 | 3.9/–/14 | 3.84/–/4.608 | ≤5 |  |  |  | 31.8 |  | 12/17 | 0 |
+| `BQ25892RTWR` | Texas Instruments | WQFN-24 | 3.9/–/14 | 3.84/–/4.608 | ≤5 |  |  |  | 31.8 |  | 12/17 | 0 |
+| `BQ25895RTWR` | Texas Instruments | WQFN-24 | 3.9/–/14 | 3.84/–/4.608 | ≤5 |  |  |  | 31.8 |  | 12/17 | 0 |
+| `BQ25896RTWR` | Texas Instruments | WQFN-24 | 3.9/–/14 | 3.84/–/4.608 | ≤3 |  |  |  | 31.8 |  | 12/17 | 0 |
+| `BQ25898DYFFR` | Texas Instruments | DSBGA-42 | 3.9/–/14 | 3.84/–/4.608 | ≤4 |  |  |  | 53.5 |  | 12/17 | 0 |
+| `BQ25898YFFR` | Texas Instruments | DSBGA-42 | 3.9/–/14 | 3.84/–/4.608 | ≤4 |  |  |  | 53.5 |  | 12/17 | 0 |
 | `TP4054-42-SOT25-R` | Top Power ASIC | SOT-23-5 | 4/5/9 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.08/0.1/0.12 | 650 | 150 |  | 15/17 | 0 |
 | `TP4056-42-ESOP8` | Top Power ASIC | ESOP-8 with thermal pad | 4/5/8 | 4.158/4.2/4.242 | 0.85/1/1.15 | 1100 | 0.12/0.13/0.14 | 650 | 125 |  | 15/17 | 0 |
 | `TP4057-42-SOT26-R` | Top Power ASIC | SOT-23-6 | 4/5/9 | 4.158/4.2/4.242 | 0.48/0.5/0.52 | 1000 | 0.08/0.1/0.12 | 650 | 150 |  | 15/17 | 0 |
 | `TP4056` | UMW | ESOP-8 with thermal pad | 4/–/6.5 | 4.17/4.2/4.263 | 0.93/1/1.07 | 1200 | 0.085/0.1/0.115 |  |  |  | 13/17 | 0 |
 
-### Gate drivers (155)
+### Gate drivers (333)
 
 | MPN | Maker | Package | ch | VDD V | UVLO V | source A | sink A | tPLH ns | tr ns | at nF | HS V | isolation kV | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ADUM4135BRWZ-RL` | Analog Devices | SOIC-16W | 1 | 12.25/–/30 | –/11.67/12.25 | 13 | 14 | 40/55/70 | 11/16/22.9 | 2 |  | ≥5 |  | 16/17 | 0 |
+| `ADUM4135WBRWZ-RL` | Analog Devices | SOIC-16W | 1 | 12.25/–/30 | –/11.67/12.25 | 13 | 14 | 40/55/70 | 11/16/22.9 | 2 |  | ≥5 |  | 16/17 | 0 |
+| `ACPL-330J-500E` | Broadcom | SOIC-16W | 1 | 15/–/30 | 10.5/11.6/12.5 | 0.3/0.75/– | 0.3/0.75/– | 100/180/250 | 50 | 5 |  | ≥5 |  | 15/17 | 0 |
+| `ACPL-331J-500E` | Broadcom | SOIC-16W | 1 | 15/–/30 | 10.5/11.6/12.5 | 0.3/0.75/– | 0.3/0.75/– | 100/180/250 | 50 | 5 |  | ≥5 |  | 15/17 | 0 |
+| `ACPL-333J-500E` | Broadcom | SOIC-16W | 1 | 15/–/30 | 10.5/11.6/12.5 | 0.5/1.5/– | 0.5/1.5/– | 100/180/250 | 50 | 10 |  | ≥5 |  | 15/17 | 0 |
+| `ACPL-P314-500E` | Broadcom | SOIC-6W | 1 | 10/–/30 |  | 0.4/0.5/– | 0.4/0.5/– | 100/200/700 | 50 | 3 |  | ≥3.75 |  | 15/17 | 0 |
+| `ACPL-W314-500E` | Broadcom | SOIC-6W | 1 | 10/–/30 |  | 0.4/0.5/– | 0.4/0.5/– | 100/200/700 | 50 | 3 |  | ≥5 |  | 15/17 | 0 |
+| `HCNW3120-500E` | Broadcom | SMD-8 | 1 | 15/–/30 | 11/12.3/13.5 | 0.5/1.5/– | 0.5/2/– | 100/300/500 | 100 | 10 |  | ≥5 |  | 17/17 | 0 |
+| `HCPL-3120-500E` | Broadcom | SMD-8 | 1 | 15/–/30 | 11/12.3/13.5 | 0.5/1.5/– | 0.5/2/– | 100/300/500 | 100 | 10 |  | ≥3.75 |  | 17/17 | 0 |
+| `HCPL-316J-500E` | Broadcom | SOIC-16W | 1 | 15/–/30 | 11.6/12.3/13.5 | 0.5/1.5/– | 0.5/2.3/– | 100/300/500 | 100 | 10 |  | ≥5 |  | 15/17 | 0 |
 | `DGD0211CWT-7` | Diodes Incorporated | SOT-23-5 thin | 1 | 4.5/–/18 |  | 1.9 | 1.8 | –/35/50 | –/15/25 | 1 |  |  |  | 12/17 | 0 |
 | `DGD0227S8-13` | Diodes Incorporated | SOIC-8 | 2 | 4.5/–/18 |  | 4 | 4 | –/40/100 | –/20/40 | 1 |  |  |  | 14/17 | 0 |
 | `DGD2005S8-13` | Diodes Incorporated | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.29/– | 0.27/0.6/– | –/100/300 | –/90/220 | 1 | -5/–/200 |  |  | 16/17 | 0 |
@@ -9096,6 +12257,15 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `DGD2184MS8-13` | Diodes Incorporated | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 1.4/1.9/– | 1.7/2.3/– | –/585/900 | –/40/60 | 1 | -5/–/600 |  |  | 15/17 | 0 |
 | `DGD2190MS8-13` | Diodes Incorporated | SOIC-8 | 2 | 10/–/20 | 7.6/8.4/9.8 | 3.5/4.5/– | 3.5/4.5/– | –/140/200 | –/25/50 | 1 | -5/–/600 |  |  | 14/17 | 0 |
 | `DGD2304S8-13` | Diodes Incorporated | SOIC-8 | 2 | 10/–/20 | 7.7/8.7/9.7 | 0.06/0.29/– | 0.13/0.6/– | –/95/210 | –/70/120 | 1 | -5/–/600 |  |  | 16/17 | 0 |
+| `EG2104` | EG Micro | SOIC-8 | 2 | 2.8/12/20 |  | 1.8/2/– | 2/2.5/– | –/280/400 | –/120/200 | 10 | ≤600 |  |  | 11/17 | 0 |
+| `EG2132` | EG Micro | SOIC-8 | 2 | 9/–/20 | 7.1 | 0.7/1/– | 1/1.5/– | –/410/610 | –/180/300 | 10 | ≤300 |  |  | 13/17 | 0 |
+| `EG2133` | EG Micro | TSSOP-20 | 6 | 4.5/12/20 |  | 1.2 | 1.4 | –/300/400 | –/25/200 | 1 | ≤300 |  |  | 13/17 | 0 |
+| `EG2134` | EG Micro | TSSOP-20 | 6 | 4.5/12/20 |  | 1.2 | 1.4 | –/300/400 | –/25/200 | 1 | ≤300 |  |  | 13/17 | 0 |
+| `EG2183D` | EG Micro | SOIC-8 | 2 | 8/15/20 | 5.8/6.8/7.8 | 1.8/2/– | 2/2.5/– | –/700/850 | –/120/200 | 10 | ≤600 |  |  | 13/17 | 0 |
+| `EG3112` | EG Micro | SOIC-8 | 2 | 2.8/12/20 |  | 1.8/2/– | 2/2.5/– | –/280/400 | –/120/200 | 10 | ≤600 |  |  | 11/17 | 0 |
+| `EG3113` | EG Micro | SOIC-8 | 2 | 2.8/12/20 |  | 1.8/2/– | 2/2.5/– | –/280/400 | –/120/200 | 10 | ≤600 |  |  | 11/17 | 0 |
+| `FD6288Q` | Fortior Technology | QFN-24 | 6 | 5/–/20 | 4.2/4.6/5 | 1.1/1.5/1.9 | 1.3/1.8/2.3 | –/300/450 | –/12/25 | 1 | -4/–/250 |  |  | 16/17 | 0 |
+| `FD6288T` | Fortior Technology | TSSOP-20 | 6 | 5/–/20 | 4.2/4.6/5 | 1.1/1.5/1.9 | 1.3/1.8/2.3 | –/300/450 | –/12/25 | 1 | -4/–/250 |  |  | 16/17 | 0 |
 | `1EDI20I12AF` | Infineon Technologies | SOIC-8 | 1 | 13/–/35 | –/12/12.7 | 2/4/– | 2/3.5/– | 270/300/330 | –/10/20 | 1 |  | ≤1.2 |  | 14/17 | 0 |
 | `1EDI20N12AF` | Infineon Technologies | SOIC-8 | 1 | 13/–/35 | –/9.1/10 | 2/4/– | 2/3.5/– | 95/120/142 | –/10/20 | 1 |  | ≤1.2 |  | 14/17 | 0 |
 | `1EDI60I12AF` | Infineon Technologies | SOIC-8 | 1 | 13/–/35 | –/12/12.7 | 6/10/– | 6/9.4/– | 270/300/330 | –/10/20 | 1 |  | ≤1.2 |  | 14/17 | 0 |
@@ -9104,23 +12274,90 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `1EDN7550BXTSA1` | Infineon Technologies | SOT-23-6 | 1 | 4.5/–/20 | 3.9/4.2/4.5 | 4 | 8 | 38/45/55 | –/6.5/15 | 1.8 |  |  |  | 17/17 | 0 |
 | `1EDN8550BXTSA1` | Infineon Technologies | SOT-23-6 | 1 | 4.5/–/20 | 7.4/8/8.6 | 4 | 8 | 38/45/55 | –/6.5/15 | 1.8 |  |  |  | 17/17 | 0 |
 | `1EDN9550BXTSA1` | Infineon Technologies | SOT-23-6 | 1 | 4.5/–/20 | 14.4/14.9/15.4 | 4 | 8 | 38/45/55 | –/6.5/15 | 1.8 |  |  |  | 17/17 | 0 |
+| `2EDB8259FXUMA1` | Infineon Technologies | SOIC-16 | 2 | 8.5/–/20 | –/8/8.5 | 5 | 9 | 33/38/47 | –/7.5/14 | 1.8 |  | ≥3 |  | 17/17 | 0 |
+| `2EDF7275FXUMA2` | Infineon Technologies | SOIC-16 | 2 | 4.5/–/20 | 4/4.2/4.4 | 4 | 8 | 31/37/44 | 6.5 | 1.8 |  | ≥1.5 |  | 17/17 | 0 |
+| `2EDF7275KXUMA2` | Infineon Technologies | LGA-13 | 2 | 4.5/–/20 | 4/4.2/4.4 | 4 | 8 | 31/37/44 | 6.5 | 1.8 |  | ≥1.5 |  | 17/17 | 0 |
+| `2EDF8275FXUMA1` | Infineon Technologies | SOIC-16 | 2 | ≤20 | 7.6/8/8.4 | 4 | 8 | 31/37/44 | 6.5 | 1.8 |  | ≥1.5 |  | 17/17 | 0 |
+| `2EDF9275FXUMA1` | Infineon Technologies | SOIC-16 | 2 | ≤20 | 13/13.7/14.2 | 4 | 8 | 31/37/44 | 6.5 | 1.8 |  | ≥1.5 |  | 17/17 | 0 |
 | `2EDN7523F` | Infineon Technologies | SOIC-8 | 2 | 4.5/–/20 | 3.9/4.2/4.5 | 5 | 5 | 15/19/23 | –/5.3/10 | 1.8 |  |  |  | 17/17 | 0 |
 | `2EDN7524F` | Infineon Technologies | SOIC-8 | 2 | 4.5/–/20 | 3.9/4.2/4.5 | 5 | 5 | 15/17/23 | –/5.3/10 | 1.8 |  |  |  | 17/17 | 0 |
+| `2EDN7534BXTSA1` | Infineon Technologies | SOT-23-6 | 2 | 4.5/–/20 | –/4.2/4.5 | 5 | 5 | 15/19/25 | –/8.6/15 | 1.8 |  |  |  | 17/17 | 0 |
+| `2EDN7534FXTMA1` | Infineon Technologies | SOIC-8 | 2 | 4.5/–/20 | –/4.2/4.5 | 5 | 5 | 15/19/25 | –/8.6/15 | 1.8 |  |  |  | 17/17 | 0 |
 | `2EDN8523F` | Infineon Technologies | SOIC-8 | 2 | 4.5/–/20 | 7.4/8/8.6 | 5 | 5 | 15/19/23 | –/5.3/10 | 1.8 |  |  |  | 17/17 | 0 |
 | `2EDN8524F` | Infineon Technologies | SOIC-8 | 2 | 4.5/–/20 | 7.4/8/8.6 | 5 | 5 | 15/17/23 | –/5.3/10 | 1.8 |  |  |  | 17/17 | 0 |
+| `2EDN8534FXTMA1` | Infineon Technologies | SOIC-8 | 2 | ≤20 | –/8/8.6 | 5 | 5 | 15/19/25 | –/8.6/15 | 1.8 |  |  |  | 17/17 | 0 |
+| `2EDR7259XXUMA1` | Infineon Technologies | SOIC-14W | 2 | 4.5/–/21 | –/4.2/4.4 | 5 | 9 | 33/38/47 | –/7.5/14 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `2EDR8259HXUMA1` | Infineon Technologies | SOIC-16W | 2 | 8.5/–/21 | –/8/8.5 | 5 | 9 | 33/38/47 | –/7.5/14 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `2EDR9259XXUMA1` | Infineon Technologies | SOIC-14W | 2 | 15.6/–/21 | –/14.9/15.5 | 5 | 9 | 33/38/47 | –/7.5/14 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `2EDS8265HXUMA2` | Infineon Technologies | SOIC-16W | 2 | ≤20 | 7.6/8/8.4 | 4 | 8 | 31/37/44 | 6.5 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `2EDS9265HXUMA1` | Infineon Technologies | SOIC-16W | 2 | ≤20 | 13/13.7/14.2 | 4 | 8 | 31/37/44 | 6.5 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `IR1161LTRPBF` | Infineon Technologies | SOT-23-5 | 1 | 4.75/–/18 | 4.25/4.5/4.75 | 1 | 2.5 | –/60/90 | 20 | 1 |  |  |  | 15/17 | 0 |
+| `IR2101STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.21/– | 0.27/0.36/– | –/160/220 | –/100/170 | 1 | -5/–/600 |  |  | 14/17 | 0 |
+| `IR2103STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.21/– | 0.27/0.36/– | –/680/820 | –/100/170 | 1 | -5/–/600 |  |  | 14/17 | 0 |
 | `IR2104STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.21/– | 0.27/0.36/– | –/680/820 | –/100/170 | 1 | -5/–/600 |  |  | 14/17 | 0 |
+| `IR2106STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.12/0.2/– | 0.25/0.35/– | –/220/300 | –/150/220 | 1 | -5/–/600 |  |  | 16/17 | 0 |
 | `IR2110SPbF` | Infineon Technologies | SOIC-16 wide | 2 | 10/–/20 | 7.4/8.5/9.6 | 2/2.5/– | 2/2.5/– | –/120/150 | –/25/35 | 1 | -4/–/500 |  |  | 14/17 | 0 |
+| `IR21271SPBF` | Infineon Technologies | SOIC-8 | 1 | 10/–/20 |  | 0.2/0.25/– | 0.42/0.5/– | –/200/250 | –/80/130 | 1 | -5/–/600 |  |  | 12/17 | 0 |
+| `IR2127SPBF` | Infineon Technologies | SOIC-8 | 1 | 10/–/20 |  | 0.2/0.25/– | 0.42/0.5/– | –/200/250 | –/80/130 | 1 | -5/–/600 |  |  | 12/17 | 0 |
+| `IR2128SPBF` | Infineon Technologies | SOIC-8 | 1 | 10/–/20 |  | 0.2/0.25/– | 0.42/0.5/– | –/200/250 | –/80/130 | 1 | -5/–/600 |  |  | 12/17 | 0 |
+| `IR21362STRPBF` | Infineon Technologies | SOIC-28W | 6 | 11.5/–/20 | 9.6/10.4/11.2 | 0.12/0.2/– | 0.25/0.35/– | 300/425/550 | –/125/190 | 1 | ≤600 |  |  | 16/17 | 0 |
+| `IR21363STRPBF` | Infineon Technologies | SOIC-28W | 6 | 12/–/20 | 10.6/11.1/11.6 | 0.12/0.2/– | 0.25/0.35/– | 300/425/550 | –/125/190 | 1 | ≤600 |  |  | 16/17 | 0 |
+| `IR21368STRPBF` | Infineon Technologies | SOIC-28W | 6 | 10/–/20 | 8/8.9/9.8 | 0.12/0.2/– | 0.25/0.35/– | 300/425/550 | –/125/190 | 1 | ≤600 |  |  | 16/17 | 0 |
+| `IR2136STRPBF` | Infineon Technologies | SOIC-28W | 6 | 10/–/20 | 8/8.9/9.8 | 0.12/0.2/– | 0.25/0.35/– | 300/425/550 | –/125/190 | 1 | ≤600 |  |  | 16/17 | 0 |
+| `IR21531STRPBF` | Infineon Technologies | SOIC-8 | 2 | ≥10 | 8.1/9/9.9 |  |  |  | –/80/150 | 1 | -3/–/600 |  |  | 11/17 | 0 |
+| `IR2156STRPBF` | Infineon Technologies | SOIC-14 | 2 |  | 10.5/11.5/12.5 |  |  |  | –/110/150 | 1 | -1/–/600 |  |  | 10/17 | 0 |
+| `IRS2003STRPbF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.29/– | 0.27/0.6/– | –/680/820 | –/70/170 | 1 | -5/–/200 |  |  | 16/17 | 0 |
+| `IRS2007STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.2/0.29/– | 0.42/0.6/– | –/160/220 | –/70/170 | 1 | -8/–/200 |  |  | 16/17 | 0 |
 | `IRS2011STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8.3/9/9.7 | 1 | 1 | –/60/80 | –/25/40 | 1 | -5/–/200 |  |  | 15/17 | 0 |
 | `IRS2101STRPbF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.29/– | 0.27/0.6/– | –/160/220 | –/70/170 | 1 | -5/–/600 |  |  | 16/17 | 0 |
 | `IRS2103STRPbF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.29/– | 0.27/0.6/– | –/680/820 | –/70/170 | 1 | -5/–/600 |  |  | 16/17 | 0 |
 | `IRS2104STRPbF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.13/0.29/– | 0.27/0.6/– | –/680/820 | –/70/170 | 1 | -5/–/600 |  |  | 16/17 | 0 |
+| `IRS21091STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.12/0.29/– | 0.25/0.6/– | –/750/950 | –/100/220 | 1 | -5/–/600 |  |  | 16/17 | 0 |
+| `IRS21531DSTRPBF` | Infineon Technologies | SOIC-8 | 2 |  | 10/11/12 | 0.18 | 0.26 |  | –/120/220 | 1 | -3/–/600 |  |  | 12/17 | 0 |
+| `IRS2153DSTRPBF` | Infineon Technologies | SOIC-8 | 2 |  | 10/11/12 | 0.18 | 0.26 |  | –/120/220 | 1 | -3/–/600 |  |  | 12/17 | 0 |
 | `IRS21844STRPbF` | Infineon Technologies | SOIC-14 | 2 | 10/–/20 | 8/8.9/9.8 | 1.4/1.9/– | 1.8/2.3/– | –/680/900 | –/40/60 | 1 | -8/–/600 |  |  | 15/17 | 0 |
 | `IRS2184STRPbF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 1.4/1.9/– | 1.8/2.3/– | –/680/900 | –/40/60 | 1 | -8/–/600 |  |  | 15/17 | 0 |
 | `IRS21864STRPBF` | Infineon Technologies | SOIC-14 | 2 | 10/–/20 | 8/8.9/9.8 | 2/4/– | 2/4/– | –/170/250 | –/22/38 | 1 | -5/–/600 |  |  | 15/17 | 0 |
 | `IRS2186STRPBF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 2/4/– | 2/4/– | –/170/250 | –/22/38 | 1 | -5/–/600 |  |  | 15/17 | 0 |
 | `IRS2304STRPbF` | Infineon Technologies | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.06/0.29/– | 0.13/0.6/– | 90/150/210 | –/70/120 | 1 | -5/–/600 |  |  | 16/17 | 0 |
+| `LTV-155E` | Lite-On | SOIC-5 | 1 | 10/–/30 | 7.8 | ≥0.8 | ≥0.8 | 50/120/200 | 35 | 3 |  | ≥3.75 |  | 15/17 | 0 |
+| `MCP1415RT-E/OT` | Microchip Technology | SOT-23-5 | 1 | 4.5/–/18 |  | 1.5 | 1.5 | –/48/55 | –/20/25 | 1 |  |  |  | 14/17 | 0 |
+| `MCP1415T-E/OT` | Microchip Technology | SOT-23-5 | 1 | 4.5/–/18 |  | 1.5 | 1.5 | –/48/55 | –/20/25 | 1 |  |  |  | 14/17 | 0 |
+| `MCP1416RT-E/OT` | Microchip Technology | SOT-23-5 | 1 | 4.5/–/18 |  | 1.5 | 1.5 | –/41/50 | –/20/25 | 1 |  |  |  | 14/17 | 0 |
+| `MCP1416T-E/OT` | Microchip Technology | SOT-23-5 | 1 | 4.5/–/18 |  | 1.5 | 1.5 | –/41/50 | –/20/25 | 1 |  |  |  | 14/17 | 0 |
+| `MCP14A0304-E/MS` | Microchip Technology | MSOP-8 | 2 | 4.5/–/18 |  | 3 | 3 | –/17/23 | –/12/17 | 1.8 |  |  |  | 14/17 | 0 |
+| `MCP14A0454-E/MS` | Microchip Technology | MSOP-8 | 2 | 4.5/–/18 |  | 4.5 | 4.5 | –/16/23 | –/12/17 | 1.8 |  |  |  | 14/17 | 0 |
+| `MIC4416YM4-TR` | Microchip Technology | SOT-143-4 | 1 | 4.5/–/18 |  | 1.2 | 1.2 | –/33/60 | –/14/40 | 1 |  |  |  | 15/17 | 0 |
+| `MIC4417YM4-TR` | Microchip Technology | SOT-143-4 | 1 | 4.5/–/18 |  | 1.2 | 1.2 | –/23/40 | –/14/40 | 1 |  |  |  | 15/17 | 0 |
+| `MIC4426YM` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/23/50 | –/18/30 | 1 |  |  |  | 15/17 | 0 |
+| `MIC4427YM` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/17/30 | –/18/30 | 1 |  |  |  | 15/17 | 0 |
+| `MIC4428YM` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/17/30 | –/18/30 | 1 |  |  |  | 15/17 | 0 |
+| `TC4420EOA` | Microchip Technology | SOIC-8 | 1 | 4.5/–/18 |  | 6 | 6 | –/55/75 | –/25/35 | 2.5 |  |  |  | 14/17 | 0 |
+| `TC4423AVOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 4.5 | 4.5 | –/41/48 | –/12/21 | 1.8 |  |  |  | 14/17 | 0 |
+| `TC4424AVOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 4.5 | 4.5 | –/40/48 | –/12/21 | 1.8 |  |  |  | 14/17 | 0 |
+| `TC4425AVOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 4.5 | 4.5 | –/40/48 | –/12/21 | 1.8 |  |  |  | 14/17 | 0 |
+| `TC4426AEOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/30/35 | –/25/35 | 1 |  |  |  | 14/17 | 0 |
+| `TC4426EOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/40/50 | –/19/30 | 1 |  |  |  | 14/17 | 0 |
+| `TC4427AEOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/30/35 | –/25/35 | 1 |  |  |  | 14/17 | 0 |
+| `TC4427EOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/20/30 | –/19/30 | 1 |  |  |  | 14/17 | 0 |
+| `TC4428AEOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/30/35 | –/25/35 | 1 |  |  |  | 14/17 | 0 |
+| `TC4428EOA` | Microchip Technology | SOIC-8 | 2 | 4.5/–/18 |  | 1.5 | 1.5 | –/20/30 | –/19/30 | 1 |  |  |  | 14/17 | 0 |
+| `TC4429EOA` | Microchip Technology | SOIC-8 | 1 | 4.5/–/18 |  | 6 | 6 | –/55/75 | –/25/35 | 2.5 |  |  |  | 14/17 | 0 |
+| `TEA1761T/N2` | NXP Semiconductors | SO8 | 1 |  | 8.35/8.6/8.85 | 0.2/0.25/0.3 | 2.2/2.7/– | 125 |  |  |  |  |  | 6/17 | 0 |
+| `TEA1791T/N1` | NXP Semiconductors | SO8 | 1 | ≥8.8 | 8.2/8.5/8.8 | 0.2/0.25/0.3 | 2.2/2.7/– | 125 |  |  |  |  |  | 9/17 | 0 |
+| `TEA1795T/N1` | NXP Semiconductors | SO8 | 2 | ≥8.8 | 8.2/8.5/8.8 | 0.34/0.4/0.46 | 2.2/2.7/– | 100 |  |  |  |  |  | 10/17 | 0 |
+| `TEA1892TS/1` | NXP Semiconductors | TSOP6 | 1 | ≥8.8 | 8.2/8.5/8.8 | 0.35/0.4/0.45 | 2.2/2.7/– | 50/75/100 |  |  |  |  |  | 9/17 | 0 |
+| `TEA1993TS/1` | NXP Semiconductors | TSOP6 | 1 | ≥3.9 | 3.55/3.7/3.9 | 0.5 | 0.65 | 65 |  |  |  |  |  | 11/17 | 0 |
+| `TEA1995T/1` | NXP Semiconductors | SO8 | 2 | ≥4.75 | 4.35/4.55/4.75 | 1 | 1 | 80 |  |  |  |  |  | 11/17 | 0 |
+| `FAN3111CSX` | onsemi | SOT-23-5 | 1 | 4.5/–/18 |  | 1.4 | 1.4 | –/15/30 | –/9/18 | 0.47 |  |  |  | 12/17 | 0 |
+| `FAN3111ESX` | onsemi | SOT-23-5 | 1 | 4.5/–/18 |  | 1.4 | 1.4 | –/15/30 | –/9/18 | 0.47 |  |  |  | 12/17 | 0 |
+| `FAN6240M6X` | onsemi | SOT-23-6 | 1 | 2.8/–/20 | 3.1/3.4/3.7 |  |  | 20 | 10 | 3.3 |  |  |  | 11/17 | 0 |
 | `FAN7382MX` | onsemi | SOIC-8 | 2 | 10/–/20 | 8.2/9.2/10 | 0.25/0.35/– | 0.5/0.65/– | 100/170/300 | 20/60/140 | 1 | ≤600 |  |  | 16/17 | 0 |
 | `FAN7390MX` | onsemi | SOIC-8 | 2 | 10/–/22 | 8/8.8/9.8 | 3.5/4.5/– | 3.5/4.5/– | –/140/220 | –/25/50 | 1 | ≤600 |  |  | 14/17 | 0 |
+| `NCP4306AAAZZZADR2G` | onsemi | SOIC-8 | 1 | ≤35 | 3.7/4/4.2 | 2 | 7 | –/30/60 | –/60/100 | 10 |  |  |  | 17/17 | 0 |
+| `NCP4306ABHZZZADR2G` | onsemi | SOIC-8 | 1 | ≤35 | 3.7/4/4.2 | 2 | 7 | –/30/60 | –/60/100 | 10 |  |  |  | 17/17 | 0 |
+| `NCP4306DADZZDASNT1G` | onsemi | TSOP-6 | 1 | ≤35 | 3.7/4/4.2 | 2 | 7 | –/30/60 | –/60/100 | 10 |  |  |  | 17/17 | 0 |
+| `NCP4306DAHZZAASNT1G` | onsemi | TSOP-6 | 1 | ≤35 | 3.7/4/4.2 | 2 | 7 | –/30/60 | –/60/100 | 10 |  |  |  | 17/17 | 0 |
 | `NCP5104DR2G` | onsemi | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.25 | 0.5 | –/620/800 | –/85/160 | 1 | -1/–/600 |  |  | 16/17 | 0 |
 | `NCP5106ADR2G` | onsemi | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.9 | 0.25 | 0.5 | –/100/170 | –/85/160 | 1 | -1/–/600 |  |  | 16/17 | 0 |
 | `NCP5106BDR2G` | onsemi | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.9 | 0.25 | 0.5 | –/100/170 | –/85/160 | 1 | -1/–/600 |  |  | 16/17 | 0 |
@@ -9135,6 +12372,80 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCP5304DR2G` | onsemi | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.9 | 0.25 | 0.5 | –/100/170 | –/85/160 | 1 | -1/–/600 |  |  | 16/17 | 0 |
 | `NCP81074ADR2G` | onsemi | SOIC-8 | 1 | 4.5/–/20 | 3.7/3.9/4.1 | 10 | 10 | –/15/27 | –/4/7 | 1.8 |  |  |  | 17/17 | 0 |
 | `NCP81074BDR2G` | onsemi | SOIC-8 | 1 | 4.5/–/20 | 3.7/3.9/4.1 | 10 | 10 | –/15/27 | –/4/7 | 1.8 |  |  |  | 17/17 | 0 |
+| `EL7104CSZ` | Renesas Electronics | SOIC-8 | 1 | 4.5/–/16 |  | 4 | 4 | –/18/25 | –/10/20 | 2 |  |  |  | 14/17 | 0 |
+| `EL7202CSZ` | Renesas Electronics | SOIC-8 | 2 | 4.5/–/15 |  | 2 | 2 | –/18/25 | –/10/20 | 1 |  |  |  | 14/17 | 0 |
+| `EL7212CSZ` | Renesas Electronics | SOIC-8 | 2 | 4.5/–/15 |  | 2 | 2 | –/20/25 | –/10/20 | 1 |  |  |  | 14/17 | 0 |
+| `EL7222CSZ` | Renesas Electronics | SOIC-8 | 2 | 4.5/–/15 |  | 2 | 2 | –/18/25 | –/10/20 | 1 |  |  |  | 14/17 | 0 |
+| `HIP2100IBZ` | Renesas Electronics | SOIC-8 | 2 | 9/–/14 | 7/7.3/7.8 | 2 | 2 | –/20/35 | 10 | 1 | -1/–/100 |  |  | 16/17 | 0 |
+| `HIP2101IBZ` | Renesas Electronics | SOIC-8 | 2 | 9/–/14 | 7/7.3/7.8 | 2 | 2 | –/25/43 | 10 | 1 | -1/–/100 |  |  | 16/17 | 0 |
+| `HIP2103FRTAAZ` | Renesas Electronics | TDFN-8-EP | 2 | 4.5/–/14 | 4.54 | 1 | 2 | 7/21/32 | 7/20.5/35 | 1 | ≤40 |  |  | 16/17 | 0 |
+| `HIP2104FRAANZ` | Renesas Electronics | DFN-12-EP | 2 | 11.4/12/12.6 | 4.54 | 1 | 2 | 7/21/32 | 7/20.5/35 | 1 | ≤40 |  |  | 16/17 | 0 |
+| `HIP2120FRTAZ` | Renesas Electronics | TDFN-10-EP | 2 | 8/–/14 | 6.8/7.3/7.8 | 2 | 2 |  | 10 | 1 | -1/–/100 |  |  | 15/17 | 0 |
+| `HIP2121FRTAZ` | Renesas Electronics | TDFN-10-EP | 2 | 8/–/14 | 6.8/7.3/7.8 | 2 | 2 |  | 10 | 1 | -1/–/100 |  |  | 15/17 | 0 |
+| `HIP2210FRTZ` | Renesas Electronics | TDFN-10-EP | 2 | 6/–/18 | 5.3/5.6/5.9 | 3 | 4 |  | 20 | 1 | ≤100 |  |  | 16/17 | 0 |
+| `HIP2211FBZ` | Renesas Electronics | SOIC-8 | 2 | 6/–/18 | 5.3/5.6/5.9 | 3 | 4 | –/15/30 | 20 | 1 | ≤100 |  |  | 17/17 | 0 |
+| `HIP2211FR8Z` | Renesas Electronics | DFN-8-EP | 2 | 6/–/18 | 5.3/5.6/5.9 | 3 | 4 | –/15/30 | 20 | 1 | ≤100 |  |  | 17/17 | 0 |
+| `HIP2211FRTZ` | Renesas Electronics | TDFN-10-EP | 2 | 6/–/18 | 5.3/5.6/5.9 | 3 | 4 | –/15/30 | 20 | 1 | ≤100 |  |  | 17/17 | 0 |
+| `HIP4081AIBZ` | Renesas Electronics | SOIC-20W | 4 | 9.5/–/15 | 8.1/8.8/9.4 | 1.7/2.6/3.8 | 1.7/2.4/3.3 | –/45/70 | –/10/25 | 1 | ≤80 |  |  | 17/17 | 0 |
+| `HIP4082IBZ` | Renesas Electronics | SOIC-16 | 4 | 8.5/–/15 | 6.8/7.6/8.25 | 1.1/1.4/2.5 | 1/1.3/2.3 | –/40/85 | –/9/20 | 1 | ≤80 |  |  | 17/17 | 0 |
+| `HIP4086AABZ` | Renesas Electronics | SOIC-24W | 6 | 7/–/15 | 6.2/7.1/8 | 0.3/0.5/0.7 |  | –/45/82 | –/20/40 | 1 | 0/–/80 |  |  | 15/17 | 0 |
+| `HIP4086ABZ` | Renesas Electronics | SOIC-24W | 6 | 7/–/15 | 6.2/7.1/8 | 0.3/0.5/0.7 |  | –/45/82 | –/20/40 | 1 | 0/–/80 |  |  | 15/17 | 0 |
+| `ISL2101AABZ` | Renesas Electronics | SOIC-8 | 2 | 9/–/14 | 6.8/7.3/7.8 | 2 | 2 | –/39/50 | 10 | 1 | -1/–/100 |  |  | 16/17 | 0 |
+| `ISL2110ABZ` | Renesas Electronics | SOIC-8 | 2 | 8/–/14 | 6.1/6.6/7.1 | 3 | 4 | –/39/50 | 9 | 1 | -1/–/100 |  |  | 16/17 | 0 |
+| `ISL2111ABZ` | Renesas Electronics | SOIC-8 | 2 | 8/–/14 | 6.1/6.6/7.1 | 3 | 4 | –/39/50 | 9 | 1 | -1/–/100 |  |  | 16/17 | 0 |
+| `ISL2111BR4Z` | Renesas Electronics | DFN-8-EP | 2 | 8/–/14 | 6.1/6.6/7.1 | 3 | 4 | –/39/50 | 9 | 1 | -1/–/100 |  |  | 16/17 | 0 |
+| `BD2310G-TR` | ROHM Semiconductor | SOT-23-5 | 1 | 4.5/12/18 | 3.1/3.8/4.5 | 4 | 4 | –/15/30 | –/10/20 | 1 |  |  |  | 14/17 | 0 |
+| `BD2320EFJ-LAE2` | ROHM Semiconductor | SOIC-8EP | 2 | 7.5/–/14.5 | 4.6/6/7.4 | 3.5 | 4.5 | 10/27/50 | 8 | 1 | -7/–/95 |  |  | 16/17 | 0 |
+| `BM60212FV-CE2` | ROHM Semiconductor | SSOP-20W | 2 | 10/15/24 | 9/9.5/10 | 3/4.5/– | 3/3.9/– | 35/55/75 | 50 | 10 | ≤1200 |  |  | 15/17 | 0 |
+| `BM60213FV-CE2` | ROHM Semiconductor | SSOP-20W | 2 | 10/15/24 | 9/9.5/10 | 3/4.5/– | 3/3.9/– | 35/55/75 | 50 | 10 | ≤1200 |  |  | 15/17 | 0 |
+| `BM6101FV-CE2` | ROHM Semiconductor | SSOP-20W | 1 | 14/–/24 | 11.5/12.5/13.5 | 3/4.5/– | 3/4.5/– | 180/265/350 | –/50/100 | 10 |  | ≥2.5 |  | 15/17 | 0 |
+| `BM6104FV-CE2` | ROHM Semiconductor | SSOP-20W | 1 | 10/–/24 | 8.95/9.55/10.15 | 3/4.5/– | 3/4.5/– | 90/115/150 | 50 | 10 |  | ≥2.5 |  | 15/17 | 0 |
+| `BM61M41RFV-CE2` | ROHM Semiconductor | SSOP-10W | 1 | 9/–/24 | 7.4/7.8/8.2 | ≥4 | ≥4 | 45/55/65 | 15 | 2 |  | ≥3.75 |  | 15/17 | 0 |
+| `BM61S40RFV-CE2` | ROHM Semiconductor | SSOP-10W | 1 | 16/–/20 | 14.6/15/15.4 | ≥4 | ≥4 | 45/55/65 | 15 | 2 |  | ≥3.75 |  | 15/17 | 0 |
+| `BM61S41RFV-CE2` | ROHM Semiconductor | SSOP-10W | 1 | 16/–/24 | 14.6/15/15.4 | ≥4 | ≥4 | 45/55/65 | 15 | 2 |  | ≥3.75 |  | 15/17 | 0 |
+| `BS2101F-E2` | ROHM Semiconductor | SOIC-8 | 2 | 10/–/18 | 8/8.9/9.8 | ≥0.06 | ≥0.13 | 120/220/320 | 60/200/300 | 1 | ≤600 |  |  | 16/17 | 0 |
+| `BS2103F-E2` | ROHM Semiconductor | SOIC-8 | 2 | 10/–/18 | 8/8.9/9.8 | ≥0.06 | ≥0.13 | 120/220/320 | 60/200/300 | 1 | ≤600 |  |  | 16/17 | 0 |
+| `BS2114F-E2` | ROHM Semiconductor | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.8 | 0.5 | 0.5 | 150/250/370 | –/30/70 | 1 | ≤600 |  |  | 16/17 | 0 |
+| `SiLM8263AAHB-DG` | Sillumin Semiconductor | LGA-13 | 2 | 6/–/30 | 5.1/5.5/5.9 | 10 | 10 | –/80/130 | 15 | 1 |  | ≥2.5 |  | 17/17 | 0 |
+| `SiLM8263BAHB-DG` | Sillumin Semiconductor | LGA-13 | 2 | 9.1/–/30 | 8/8.5/9 | 10 | 10 | –/80/130 | 15 | 1 |  | ≥2.5 |  | 17/17 | 0 |
+| `SiLM8264BAHB-DG` | Sillumin Semiconductor | LGA-13 | 2 | 9.1/–/30 | 8/8.5/9 | 10 | 10 | –/80/130 | 15 | 1 |  | ≥2.5 |  | 17/17 | 0 |
+| `SiLM8265AAHB-DG` | Sillumin Semiconductor | LGA-13 | 2 | 6/–/30 | 5.1/5.5/5.9 | 10 | 10 | –/80/130 | 15 | 1 |  | ≥2.5 |  | 17/17 | 0 |
+| `SiLM8265BAHB-DG` | Sillumin Semiconductor | LGA-13 | 2 | 9.1/–/30 | 8/8.5/9 | 10 | 10 | –/80/130 | 15 | 1 |  | ≥2.5 |  | 17/17 | 0 |
+| `Si8233AB-D-IS1` | Skyworks Solutions | SOIC-16 | 2 | 6.5/–/24 | 5.2/5.8/6.3 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥2.5 |  | 17/17 | 0 |
+| `Si8233BB-D-IS1` | Skyworks Solutions | SOIC-16 | 2 | 6.5/–/24 | 7.5/8.6/9.4 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥2.5 |  | 17/17 | 0 |
+| `Si8233BD-D-IS` | Skyworks Solutions | SOIC-16W | 2 | 6.5/–/24 | 7.5/8.6/9.4 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥5 |  | 17/17 | 0 |
+| `Si8234BB-D-IS1` | Skyworks Solutions | SOIC-16 | 2 | 6.5/–/24 | 7.5/8.6/9.4 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥2.5 |  | 17/17 | 0 |
+| `Si8234BD-D-IS` | Skyworks Solutions | SOIC-16W | 2 | 6.5/–/24 | 7.5/8.6/9.4 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥5 |  | 17/17 | 0 |
+| `Si8235AB-D-IS1` | Skyworks Solutions | SOIC-16 | 2 | 6.5/–/24 | 5.2/5.8/6.3 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥2.5 |  | 17/17 | 0 |
+| `Si8235BB-D-IS1` | Skyworks Solutions | SOIC-16 | 2 | 6.5/–/24 | 7.5/8.6/9.4 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥2.5 |  | 17/17 | 0 |
+| `Si8235BD-D-IS` | Skyworks Solutions | SOIC-16W | 2 | 6.5/–/24 | 7.5/8.6/9.4 | 2 | 4 | –/30/45 | ≤12 | 0.2 |  | ≥5 |  | 17/17 | 0 |
+| `Si8271AB-IS` | Skyworks Solutions | SOIC-8 | 1 | 4.2/–/30 | 4.9/5.5/6.3 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8271BB-IS` | Skyworks Solutions | SOIC-8 | 1 | 4.2/–/30 | 7.2/8.3/9.5 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8271DB-IS` | Skyworks Solutions | SOIC-8 | 1 | 4.2/–/30 | 11/12.2/13.5 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8271GB-IS` | Skyworks Solutions | SOIC-8 | 1 | 4.2/–/30 | 2.7/3.5/4 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8273AB-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 4.9/5.5/6.3 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8273BB-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 7.2/8.3/9.5 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8273DB-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 11/12.2/13.5 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8274AB1-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 4.9/5.5/6.3 | 1.8 | 4 | 30/45/75 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8274BB1-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 7.2/8.3/9.5 | 1.8 | 4 | 30/45/75 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8274GB1-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 2.7/3.5/4 | 1.8 | 4 | 30/45/75 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8275AB-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 4.9/5.5/6.3 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8275BB-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 7.2/8.3/9.5 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8275DB-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 11/12.2/13.5 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `Si8275GB-IS1` | Skyworks Solutions | SOIC-16 | 2 | 4.2/–/30 | 2.7/3.5/4 | 1.8 | 4 | 20/30/60 | 4/10.5/16 | 0.2 |  | ≥2.5 |  | 16/17 | 0 |
+| `L6387ED` | STMicroelectronics | SOIC-8 | 2 | ≤17 | 5.5/6/6.5 | 0.3/0.4/– | 0.45/0.65/– | 110 | 50 | 1 | -3/–/580 |  |  | 15/17 | 0 |
+| `L6388ED013TR` | STMicroelectronics | SOIC-8 | 2 | ≤17 | 9.1/9.6/10.1 | 0.3/0.4/– | 0.5/0.65/– | –/225/300 | –/70/100 | 1 | -3/–/580 |  |  | 15/17 | 0 |
+| `L6389ED` | STMicroelectronics | SOIC-8 | 2 | ≤17 | 9.1/9.6/10.1 | 0.3/0.4/– | 0.5/0.65/– | –/225/300 | –/70/100 | 1 | -3/–/580 |  |  | 15/17 | 0 |
+| `L6574D013TR` | STMicroelectronics | SO-16 | 2 |  | 9.5/10.2/10.9 | 0.17/0.25/– | 0.3/0.45/– |  | –/80/120 | 1 | -3/–/580 |  |  | 10/17 | 0 |
+| `SRK2001TR` | STMicroelectronics | SSOP-10 | 2 | 4.5/–/32 | 4.25/4.5/4.75 | 0.35 | 4 | 100 | 140 | 4.7 |  |  |  | 14/17 | 0 |
+| `STGAP2SCMTR` | STMicroelectronics | SOIC-8 | 1 | 9.6/–/26 | 8.6/9.1/9.6 | 4 | 4 | 50/75/90 | 30 | 4.7 |  | ≥2.828 |  | 17/17 | 0 |
+| `STGAP2SICSCTR` | STMicroelectronics | SOIC-8W | 1 | ≤26 | 14.6/15.5/16.4 | 4 | 4 | 50/75/90 | 30 | 4.7 |  | ≥3.535 |  | 17/17 | 0 |
+| `STGAP2SICSTR` | STMicroelectronics | SOIC-8W | 1 | ≤26 | 14.6/15.5/16.4 | 4 | 4 | 50/75/90 | 30 | 4.7 |  | ≥3.535 |  | 17/17 | 0 |
+| `STGAP2SMTR` | STMicroelectronics | SOIC-8 | 1 | 9.6/–/26 | 8.6/9.1/9.6 | 4 | 4 | 50/75/90 | 30 | 4.7 |  | ≥2.828 |  | 17/17 | 0 |
+| `DRV8300DPWR` | Texas Instruments | TSSOP-20 | 6 | 5/–/20 | 4.45/4.6/4.7 | 0.4/0.75/1.2 | 0.85/1.5/2.1 | 70/125/180 | 10/24/50 | 1 | -2/–/85 |  |  | 17/17 | 0 |
+| `DRV8300DRGER` | Texas Instruments | VQFN-24 | 6 | 5/–/20 | 4.45/4.6/4.7 | 0.4/0.75/1.2 | 0.85/1.5/2.1 | 70/125/180 | 10/24/50 | 1 | -2/–/85 |  |  | 17/17 | 0 |
+| `DRV8300NPWR` | Texas Instruments | TSSOP-20 | 6 | 5/–/20 | 4.45/4.6/4.7 | 0.4/0.75/1.2 | 0.85/1.5/2.1 | 70/125/180 | 10/24/50 | 1 | -2/–/85 |  |  | 17/17 | 0 |
+| `DRV8300NRGER` | Texas Instruments | VQFN-24 | 6 | 5/–/20 | 4.45/4.6/4.7 | 0.4/0.75/1.2 | 0.85/1.5/2.1 | 70/125/180 | 10/24/50 | 1 | -2/–/85 |  |  | 17/17 | 0 |
 | `LM2005DR` | Texas Instruments | SOIC-8 | 2 | 9/12/18 | –/8.15/8.75 | 0.5 | 0.8 | 115 | 28 | 1 | -1/–/93 |  |  | 17/17 | 1 |
 | `LM2005DSGR` | Texas Instruments | WSON-8 | 2 | 9/12/18 | –/8.15/8.75 | 0.5 | 0.8 | 115 | 28 | 1 | -1/–/93 |  |  | 17/17 | 1 |
 | `LM2101DR` | Texas Instruments | SOIC-8 | 2 | 9/12/18 | –/8.15/8.75 | 0.5 | 0.8 | 115 | 28 | 1 | -1/–/93 |  |  | 17/17 | 1 |
@@ -9171,6 +12482,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM5113QDPRRQ1` | Texas Instruments | WSON-10 | 2 | 4.5/–/5.5 | 3.2/3.8/4.5 | 1.2 | 5 | –/28/45 | 7 | 1 | -5/–/90 |  |  | 17/17 | 1 |
 | `LM5114AMF/NOPB` | Texas Instruments | SOT-23-6 | 1 | 4/–/12.6 | 3.25/3.6/4 | 1.3 | 7.6 | 5/12/30 | 8 | 1 |  |  |  | 17/17 | 1 |
 | `LM5114BMF/NOPB` | Texas Instruments | SOT-23-6 | 1 | 4/–/12.6 | 3.25/3.6/4 | 1.3 | 7.6 | 6/12/25 | 8 | 1 |  |  |  | 17/17 | 1 |
+| `LMG1020YFFR` | Texas Instruments | DSBGA-6 | 1 | 4.75/5/5.4 | 4.06/4.19/4.33 | 7 | 5 | 1.5/2.5/4.1 | 0.375 | 0.1 |  |  |  | 17/17 | 0 |
 | `LMG1205YFXR` | Texas Instruments | DSBGA-12 | 2 | 4.5/–/5.5 | 3.2/3.8/4.5 | 1.2 | 5 | –/35/50 | 7 | 1 | -5/–/90 |  |  | 17/17 | 0 |
 | `UCC21222DR` | Texas Instruments | SOIC-16 | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | ≥3 |  | 17/17 | 1 |
 | `UCC21330ADR` | Texas Instruments | SOIC-16 | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | ≥3 |  | 17/17 | 0 |
@@ -9188,6 +12500,13 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `UCC21542DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
 | `UCC23513BDWYR` | Texas Instruments | SOIC-6 wide | 1 | 10/–/33 | 7.8/8.5/9.2 | 3/4.5/– | 3.5/5.3/– | –/70/105 | ≤28 | 1 |  | ≥5.7 |  | 16/17 | 1 |
 | `UCC23513DWYR` | Texas Instruments | SOIC-6 wide | 1 | 14/–/33 | 11/12.5/13.5 | 3/4.5/– | 3.5/5.3/– | –/70/105 | ≤28 | 1 |  | ≥5.7 |  | 16/17 | 1 |
+| `UCC24610DR` | Texas Instruments | SOIC-8 | 1 | 4.5/–/5.5 | 4.15/4.4/4.65 |  |  | –/44/70 | –/14/30 | 3.3 |  |  |  | 13/17 | 0 |
+| `UCC24610DRBR` | Texas Instruments | VSON-8 | 1 | 4.5/–/5.5 | 4.15/4.4/4.65 |  |  | –/44/70 | –/14/30 | 3.3 |  |  |  | 13/17 | 0 |
+| `UCC24612-1DBVR` | Texas Instruments | SOT-23-5 | 1 | 4/–/28 | 4.15/4.5/4.87 | 1 | 4 | 40/80/120 | 10/32/65 | 6.8 |  |  |  | 15/17 | 0 |
+| `UCC24612-2DBVR` | Texas Instruments | SOT-23-5 | 1 | 4/–/28 | 4.15/4.5/4.87 | 1 | 4 | 120/170/225 | 10/32/65 | 6.8 |  |  |  | 15/17 | 0 |
+| `UCC24624DR` | Texas Instruments | SOIC-8 | 2 | 4.25/–/26 | 4.1/4.5/4.8 | 0.9/1.5/2.4 | 2.6/4/6.7 | 110/155/225 | 13/23/40 | 6.8 |  |  |  | 15/17 | 0 |
+| `UCC24630DBVR` | Texas Instruments | SOT-23-6 | 1 | 3.75/–/28 | 3.9/4/4.3 |  |  | –/80/160 | –/27/54 | 3.3 |  |  |  | 14/17 | 0 |
+| `UCC24636DBVR` | Texas Instruments | SOT-23-6 | 1 | 3.75/–/28 | 3.9/4/4.3 |  |  | –/80/160 | –/27/54 | 3.3 |  |  |  | 14/17 | 0 |
 | `UCC27200ADDAR` | Texas Instruments | HSOIC-8 with pad | 2 | 8/12/17 | 6.2/7.1/7.8 | 3 | 3 | –/22/50 | 8 | 1 | -1/–/105 |  |  | 17/17 | 1 |
 | `UCC27200ADR` | Texas Instruments | SOIC-8 | 2 | 8/12/17 | 6.2/7.1/7.8 | 3 | 3 | –/22/50 | 8 | 1 | -1/–/105 |  |  | 17/17 | 1 |
 | `UCC27200ADRMR` | Texas Instruments | VSON-8 | 2 | 8/12/17 | 6.2/7.1/7.8 | 3 | 3 | –/22/50 | 8 | 1 | -1/–/105 |  |  | 17/17 | 1 |
@@ -9207,6 +12526,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `UCC27321DR` | Texas Instruments | SOIC-8 | 1 | 4.5/–/15 |  | 9 | 9 | –/35/70 | –/20/70 | 10 |  |  |  | 13/17 | 1 |
 | `UCC27322DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/15 |  | 9 | 9 | –/25/70 | –/20/70 | 10 |  |  |  | 13/17 | 1 |
 | `UCC27322DR` | Texas Instruments | SOIC-8 | 1 | 4.5/–/15 |  | 9 | 9 | –/25/70 | –/20/70 | 10 |  |  |  | 13/17 | 1 |
+| `UCC27324DR` | Texas Instruments | SOIC-8 | 2 | 4.5/–/15 |  | 4 | 4 | –/25/40 | –/20/40 | 1.8 |  |  |  | 14/17 | 0 |
 | `UCC27423DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4/–/15 |  | 4 | 4 | –/35/50 | –/20/40 | 1.8 |  |  |  | 14/17 | 1 |
 | `UCC27423DR` | Texas Instruments | SOIC-8 | 2 | 4/–/15 |  | 4 | 4 | –/35/50 | –/20/40 | 1.8 |  |  |  | 14/17 | 1 |
 | `UCC27424DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4/–/15 |  | 4 | 4 | –/25/40 | –/20/40 | 1.8 |  |  |  | 14/17 | 1 |
@@ -9227,6 +12547,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `UCC27710DR` | Texas Instruments | SOIC-8 | 2 | 10/–/17 | 8/8.9/9.8 | 0.5 | 1 | 100/140/190 | –/35/75 | 1 | -11/–/600 |  |  | 16/17 | 1 |
 | `UCC27712DR` | Texas Instruments | SOIC-8 | 2 | 10/–/17 | 8/8.9/9.8 | 1.8 | 2.8 | –/100/160 | –/16/50 | 1 | -11/–/600 |  |  | 16/17 | 1 |
 | `UCC27714DR` | Texas Instruments | SOIC-14 | 2 | 10/–/17 | 8.4/9.1/9.8 | 4 | 4 | –/90/125 | –/15/30 | 1 | -8/–/600 |  |  | 17/17 | 1 |
+| `UCC27734DR` | Texas Instruments | SOIC-8 | 2 | 10/–/21 | 8.3/9/9.7 | 3.5 | 4 | –/32/49 | 7 | 1 | ≤600 |  |  | 17/17 | 0 |
+| `UCC27735DR` | Texas Instruments | SOIC-14 | 2 | 10/–/21 | 8.3/9/9.7 | 3.5 | 4 | –/32/49 | 7 | 1 | ≤600 |  |  | 17/17 | 0 |
+| `UCC37324DR` | Texas Instruments | SOIC-8 | 2 | 4.5/–/15 |  | 4 | 4 | –/25/40 | –/20/40 | 1.8 |  |  |  | 14/17 | 0 |
+| `UCC44273DBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/12/18 | 3.7/4.2/4.65 | 4 | 4 | 4/13/23 | –/8/12 | 1.8 |  |  |  | 16/17 | 0 |
 | `UCC5304DWVR` | Texas Instruments | SOIC-8 wide | 1 | 6/–/18 | 5/5.5/5.9 | 4 | 6 | –/28/40 | –/5/16 | 1.8 |  | ≥5 |  | 17/17 | 0 |
 | `UCC5310MCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 1.1/2.2/– | –/60/75 | –/12/28 | 1 |  | ≥3 |  | 16/17 | 1 |
 | `UCC5310MCDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 1.1/2.2/– | –/60/75 | –/12/28 | 1 |  | ≥5 |  | 16/17 | 1 |
@@ -9239,42 +12563,207 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `UCC5390ECDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | ≥3 |  | 16/17 | 1 |
 | `UCC5390ECDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | ≥5 |  | 16/17 | 1 |
 | `UCC5390SCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | ≥3 |  | 16/17 | 1 |
+| `TLP152(TPL,E` | Toshiba | SOIC-5 | 1 | 10/–/30 | 7.8/8.7/9.7 | 1/2.2/– | 1/2.4/– | 50/95/170 | 18 | 10 |  | ≥3.75 |  | 15/17 | 0 |
+| `TLP350(TP1,F)` | Toshiba | SMD-8 | 1 | 15/–/30 | 11/12.5/13.5 | 1/2.5/– | 1/2.5/– | 50/150/500 | 15 | 10 |  | ≥3.75 |  | 15/17 | 0 |
+| `TLP352(TP1,F)` | Toshiba | SMD-8 | 1 | 15/–/30 | 11/12.5/13.5 | ≥2 | ≥2 | 50/130/200 | 15 | 10 |  | ≥3.75 |  | 15/17 | 0 |
+| `TLP5214A(TP,E` | Toshiba | SOIC-16W | 1 | 15/–/30 | 10.5/11.6/13.5 | 1.2/4/– | 1.2/3.5/– | 50/85/150 | 32 | 25 |  | ≥5 |  | 15/17 | 0 |
+| `TLP5754(TP,E` | Toshiba | SOIC-6W | 1 | 15/–/30 | 12.1/12.7/13.5 | ≥3 | ≥3 | 50/–/150 | 15 | 25 |  | ≥5 |  | 15/17 | 0 |
 
-### Load switchs (106)
+### Load switchs (371)
 
 | MPN | Maker | Package | ch | VIN V | IOUT A | Rds mΩ | at V | limit A | IQ µA | ISD µA | tr µs | Rdis Ω | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `LTC4412ES6#TRPBF` | Analog Devices | TSOT-23-6 | 1 | 2.5/–/28 |  |  |  |  | –/11/19 | –/7/13 |  |  | 230 |  | 8/15 | 0 |
+| `LTC4412HS6#TRPBF` | Analog Devices | TSOT-23-6 | 1 | 2.5/–/28 |  |  |  |  | –/11/19 | –/7/13 |  |  | 230 |  | 8/15 | 0 |
+| `LTC4412IS6#TRPBF` | Analog Devices | TSOT-23-6 | 1 | 2.5/–/28 |  |  |  |  | –/11/19 | –/7/13 |  |  | 230 |  | 8/15 | 0 |
+| `LTC4412MPS6#TRPBF` | Analog Devices | TSOT-23-6 | 1 | 2.5/–/28 |  |  |  |  | –/11/19 | –/7/13 |  |  | 230 |  | 8/15 | 0 |
+| `MAX40200AUK+` | Analog Devices | SOT-23-5 | 1 | 1.5/–/5.5 | ≤1 | –/194/350 | 3.3 |  | –/7/18 | –/0.7/2.5 |  |  | 255.9 |  | 11/15 | 0 |
+| `MAX40203AUK+` | Analog Devices | SOT-23-5 | 1 | 1.2/–/5.5 | ≤1 | –/200/400 | 3.6 |  | –/0.3/0.5 | –/0.13/0.6 |  |  | 255.9 |  | 11/15 | 0 |
 | `AP2161MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 12/15 | 0 |
 | `AP2161SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 12/15 | 0 |
 | `AP2161WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 12/15 | 0 |
 | `AP2171MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 12/15 | 0 |
 | `AP2171SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 12/15 | 0 |
 | `AP2171WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 12/15 | 0 |
+| `AP2181FMG-7` | Diodes Incorporated | DFN-6 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/90/110 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 70 |  | 13/15 | 0 |
+| `AP2181MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1.5 | –/95/115 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 13/15 | 0 |
+| `AP2181SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/95/115 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 13/15 | 0 |
+| `AP2181WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/95/115 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 13/15 | 0 |
+| `AP2191FMG-7` | Diodes Incorporated | DFN-6 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/90/110 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 70 |  | 13/15 | 0 |
+| `AP2191MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1.5 | –/95/115 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 13/15 | 0 |
+| `AP2191SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/95/115 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 13/15 | 0 |
+| `AP2191WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/95/115 | 5 | 1.6/2.1/2.6 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 13/15 | 0 |
+| `AP22615AWU-7` | Diodes Incorporated | TSOT-23-6 | 1 | 3/–/5.5 | 0/–/3 | 40 | 5 | 3.1/3.6/4.2 | 300 | –/0.1/10 | 1000/1900/3500 | 100 | 80 |  | 13/15 | 0 |
+| `AP22615BWU-7` | Diodes Incorporated | TSOT-23-6 | 1 | 3/–/5.5 | 0/–/3 | 40 | 5 | 3.1/3.6/4.2 | 300 | –/0.1/10 | 1000/1900/3500 | 100 | 80 |  | 13/15 | 0 |
+| `AP22652AFDZ-7` | Diodes Incorporated | W-DFN2020-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 95 |  | 15/15 | 0 |
+| `AP22652AW6-7` | Diodes Incorporated | SOT-23-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 120 |  | 15/15 | 0 |
+| `AP22652FDZ-7` | Diodes Incorporated | W-DFN2020-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 95 |  | 15/15 | 0 |
+| `AP22652W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 120 |  | 15/15 | 0 |
+| `AP22653AFDZ-7` | Diodes Incorporated | W-DFN2020-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 95 |  | 15/15 | 0 |
+| `AP22653AW6-7` | Diodes Incorporated | SOT-23-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 120 |  | 15/15 | 0 |
+| `AP22653FDZ-7` | Diodes Incorporated | W-DFN2020-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 95 |  | 15/15 | 0 |
+| `AP22653W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 3/–/5.5 | 0/–/2.1 | –/65/90 | 5 | 1.196/1.286/1.376 | –/140/160 | –/0.1/1 | –/500/1500 | 600 | 120 |  | 15/15 | 0 |
+| `AP22802AW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | 50 | 5 | 2.2/2.7/3.2 | 50 | –/0.1/1 | 1000/2100/3500 | 90 | 180 |  | 14/15 | 0 |
+| `AP22802BW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | 50 | 5 | 2.2/2.7/3.2 | 50 | –/0.1/1 | 1000/2100/3500 | 90 | 180 |  | 14/15 | 0 |
 | `AP22811AM8-13` | Diodes Incorporated | MSOP-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 165 |  | 13/15 | 0 |
 | `AP22811AW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 123 |  | 13/15 | 0 |
 | `AP22811BM8-13` | Diodes Incorporated | MSOP-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 165 |  | 13/15 | 0 |
 | `AP22811BW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 123 |  | 13/15 | 0 |
+| `AP22815AWT-7` | Diodes Incorporated | TSOT-23-5 | 1 | 3/–/5.5 | 0/–/3 | –/40/50 | 5 | 3.1/3.6/4.2 | 300 | –/0.1/10 | 1000/1900/3500 | 100 | 85 |  | 13/15 | 0 |
+| `AP22815BWT-7` | Diodes Incorporated | TSOT-23-5 | 1 | 3/–/5.5 | 0/–/3 | –/40/50 | 5 | 3.1/3.6/4.2 | 300 | –/0.1/10 | 1000/1900/3500 | 100 | 85 |  | 13/15 | 0 |
 | `AP22913CN4-7` | Diodes Incorporated | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/54/70 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 136 |  | 12/15 | 0 |
 | `AP22913W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 1.4/–/5.5 | ≤2 | –/84/100 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 165 |  | 12/15 | 0 |
 | `AP22966DC8-7` | Diodes Incorporated | DFN-14 | 2 | 0.8/–/5.5 | ≤6 | –/17/24 | 5 |  | –/60/110 | ≤2 | 1720 | –/220/300 | 47 |  | 12/15 | 0 |
 | `AP22980FCF10-7` | Diodes Incorporated | QFN-10 | 1 | 0.285/–/5.5 | ≤6 | 5.1 | 5 |  | 60 | ≤3.5 | 350 | 40/50/60 | 55 |  | 13/15 | 0 |
+| `AP2552AW6-7` | Diodes Incorporated | SOT-23-6 | 1 | 2.7/–/5.5 | 0/–/2.1 | –/70/95 | 5 | 1.18/1.251/1.326 | –/100/140 | –/0.1/1 | –/1100/1500 | 600 | 160 |  | 14/15 | 0 |
+| `AP2552W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 2.7/–/5.5 | 0/–/2.1 | –/70/95 | 5 | 1.18/1.251/1.326 | –/100/140 | –/0.1/1 | –/1100/1500 | 600 | 160 |  | 14/15 | 0 |
+| `AP2553AW6-7` | Diodes Incorporated | SOT-23-6 | 1 | 2.7/–/5.5 | 0/–/2.1 | –/70/95 | 5 | 1.18/1.251/1.326 | –/100/140 | –/0.1/1 | –/1100/1500 | 600 | 160 |  | 14/15 | 0 |
+| `AP2553FDC-7` | Diodes Incorporated | DFN-6 | 1 | 2.7/–/5.5 | 0/–/2.1 | –/80/105 | 5 | 1.18/1.251/1.326 | –/100/140 | –/0.1/1 | –/1100/1500 | 600 | 120 |  | 14/15 | 0 |
+| `AP2553W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 2.7/–/5.5 | 0/–/2.1 | –/70/95 | 5 | 1.18/1.251/1.326 | –/100/140 | –/0.1/1 | –/1100/1500 | 600 | 160 |  | 14/15 | 0 |
+| `MIC2026-1YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/90/140 | 5 | 0.65/1/1.25 | –/100/160 | –/0.75/5 | 500/1150/4900 |  | 160 |  | 12/15 | 0 |
+| `MIC2026-2YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/90/140 | 5 | 0.65/1/1.25 | –/100/160 | –/9.5/20 | 500/1150/4900 |  | 160 |  | 12/15 | 0 |
+| `MIC2026A-1YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/100/140 | 5 | –/1/1.25 | –/100/160 | –/0.75/5 | 500/1500/4900 |  | 160 |  | 12/15 | 0 |
+| `MIC2026A-2YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/100/140 | 5 | –/1/1.25 | –/100/160 | –/0.75/20 | 500/1500/4900 |  | 160 |  | 12/15 | 0 |
+| `MIC2076-1YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/90/140 | 5 | 0.65/1/1.25 | –/100/160 | –/0.75/5 | 500/1150/4900 |  | 160 |  | 12/15 | 0 |
+| `MIC2076-2YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/90/140 | 5 | 0.65/1/1.25 | –/100/160 | –/9.5/20 | 500/1150/4900 |  | 160 |  | 12/15 | 0 |
+| `MIC2076A-1YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/100/140 | 5 | –/1/1.25 | –/100/160 | –/0.75/5 | 500/1500/4900 |  | 160 |  | 12/15 | 0 |
+| `MIC2076A-2YM` | Microchip Technology | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/100/140 | 5 | –/1/1.25 | –/100/160 | –/0.75/20 | 500/1500/4900 |  | 160 |  | 12/15 | 0 |
+| `FPF1048BUCX` | onsemi | WLCSP-6 | 1 | 1.5/–/5.5 | ≤3 | –/23/30 | 4.5 |  | ≤11 | ≤1 | 2700 |  | ≤110 |  | 12/15 | 0 |
+| `FPF2286UCX` | onsemi | WLCSP-6 | 1 | 2.8/–/23 | 0/–/4 | –/25/35 | 5 |  | 85 |  | 1000 |  | 121.7 |  | 8/15 | 0 |
+| `FPF2595UCX` | onsemi | WLCSP-12 | 1 | 2.5/–/5.5 | ≤3.9 | –/35/50 | 5 | 0.9/1/1.1 | –/65/100 | –/1/2 | 770 |  | 84.1 |  | 13/15 | 0 |
+| `FPF2895UCX` | onsemi | WLCSP-24 | 1 | 4/–/22 | ≤5 | –/27/39 | 5 | 2.7/3/3.3 | –/270/330 | –/75/100 | 1000 |  | ≤60 |  | 13/15 | 0 |
+| `NCP330MUTBG` | onsemi | UDFN-4 | 1 | 1.8/–/5.5 | ≤3 | 26 | 5 |  | –/100/200 |  | 500/2000/4000 |  | 170 |  | 11/15 | 0 |
+| `NCP333FCT2G` | onsemi | WLCSP-4 | 1 | 1.2/–/5.5 | ≤1.5 | –/55/74 | 3.3 |  | ≤1 | ≤1 | 95 | –/70/110 | 150 |  | 12/15 | 0 |
+| `NCP334FCT2G` | onsemi | WLCSP-4 | 1 | 1.2/–/5.5 | ≤2 | –/47/52 | 3.3 |  | ≤1 | ≤1 | 71 |  | 100 |  | 11/15 | 0 |
+| `NCP335FCT2G` | onsemi | WLCSP-4 | 1 | 1.2/–/5.5 | ≤2 | –/47/52 | 3.3 |  | ≤1 | ≤1 | 71 | –/65/110 | 100 |  | 12/15 | 0 |
+| `NCP339BFCT2G` | onsemi | WLCSP-6 | 1 | 1.2/–/5.5 | ≤3 | 19 | 4.5 |  | –/1/1.5 | –/0.35/0.6 | 400/1500/2300 | –/70/90 | 100 |  | 13/15 | 0 |
+| `NCP360MUTBG` | onsemi | UDFN-6 | 1 | 1.2/–/20 | ≤0.6 | –/210/400 | 5 |  | –/24/35 |  |  |  | 260 |  | 9/15 | 0 |
+| `NCP360SNAET1G` | onsemi | SOT-23-5 | 1 | 1.2/–/20 | ≤0.6 | –/210/400 | 5 |  | –/24/35 |  |  |  | 305 |  | 9/15 | 0 |
+| `NCP360SNT1G` | onsemi | SOT-23-5 | 1 | 1.2/–/20 | ≤0.6 | –/210/400 | 5 |  | –/24/35 |  |  |  | 305 |  | 9/15 | 0 |
+| `NCP361MUTBG` | onsemi | UDFN-6 | 1 | 1.2/–/20 | ≤0.6 | –/300/400 | 5 | 0.55/0.75/0.95 | –/20/35 |  |  |  | 240 |  | 10/15 | 0 |
+| `NCP361SNT1G` | onsemi | SOT-23-5 | 1 | 1.2/–/20 | ≤0.6 | –/300/400 | 5 | 0.55/0.75/0.95 | –/20/35 |  |  |  | 305 |  | 10/15 | 0 |
+| `NCP380HMU20AATBG` | onsemi | DFN-6 | 1 | 2.5/–/5.5 | ≤2.1 | –/55/75 | 5 | 2/2.25/2.5 | ≤90 | –/1/2.1 | 300/1000/1500 |  | 120 |  | 13/15 | 0 |
+| `NCP380HMUAJAATBG` | onsemi | DFN-6 | 1 | 2.5/–/5.5 | ≤2.1 | –/55/75 | 5 | 1.02/1.2/1.38 | ≤90 | –/1/2.1 | 300/1000/1500 |  | 120 |  | 13/15 | 0 |
+| `NCP380HSN10AAT1G` | onsemi | SOT-23-5 | 1 | 2.5/–/5.5 | ≤1 | –/70/95 | 5 | 1/1.15/1.3 | ≤80 | –/1/2.1 | 300/1000/1500 |  | 305 |  | 13/15 | 0 |
+| `NCP380HSNAJAAT1G` | onsemi | SOT-23-6 | 1 | 2.5/–/5.5 | ≤1 | –/70/95 | 5 | 1.02/1.2/1.38 | ≤90 | –/1/2.1 | 300/1000/1500 |  | 280 |  | 13/15 | 0 |
+| `NCP380LSN05AAT1G` | onsemi | SOT-23-5 | 1 | 2.5/–/5.5 | ≤1 | –/70/95 | 5 | 0.5/0.58/0.65 | ≤70 | –/1/2.1 | 300/1000/1500 |  | 305 |  | 13/15 | 0 |
+| `NCP380LSN10AAT1G` | onsemi | SOT-23-5 | 1 | 2.5/–/5.5 | ≤1 | –/70/95 | 5 | 1/1.15/1.3 | ≤80 | –/1/2.1 | 300/1000/1500 |  | 305 |  | 13/15 | 0 |
+| `NCP380LSNAJAAT1G` | onsemi | SOT-23-6 | 1 | 2.5/–/5.5 | ≤1 | –/70/95 | 5 | 1.02/1.2/1.38 | ≤90 | –/1/2.1 | 300/1000/1500 |  | 280 |  | 13/15 | 0 |
+| `NCP382HD05AAR2G` | onsemi | SOIC-8 | 2 | 2.5/–/5.5 | ≤0.5 | –/80/110 | 5 | 0.5/0.6/0.7 | ≤95 | –/2/3 | 300/1000/1500 |  | 210 |  | 12/15 | 0 |
+| `NCP382HD10AAR2G` | onsemi | SOIC-8 | 2 | 2.5/–/5.5 | ≤1 | –/80/110 | 5 | 1/1.2/1.4 | ≤115 | –/2/3 | 300/1000/1500 |  | 210 |  | 12/15 | 0 |
+| `NCP382HD15AAR2G` | onsemi | SOIC-8 | 2 | 2.5/–/5.5 | ≤1.5 | –/80/110 | 5 | 1.5/1.75/2 | ≤115 | –/2/3 | 300/1000/1500 |  | 210 |  | 12/15 | 0 |
+| `NCP383LMUAJAATXG` | onsemi | UDFN-10 | 2 | 2.7/–/5.5 | ≤2.5 | –/45/70 | 5 | 0.9/1/1.1 | ≤99 | ≤1 | 1500/2500/4000 |  | 85 |  | 12/15 | 0 |
+| `NCP451AFCT2G` | onsemi | WLCSP-6 | 1 | 0.75/–/5.5 | ≤3 | –/12/20 | 5 |  | –/8/15 | –/0.9/2 | 800 | –/1000/1700 | 100 |  | 13/15 | 0 |
+| `NCP451FCT2G` | onsemi | WLCSP-6 | 1 | 0.75/–/5.5 | ≤3 | –/12/20 | 5 |  | –/8/15 | –/0.9/2 | 800 |  | 100 |  | 12/15 | 0 |
+| `NCP45520IMNTWG-H` | onsemi | DFN-8 | 1 | 0.5/–/13.5 | ≤7.8 | –/10.1/13.9 | 5 |  | –/280/400 | –/0.65/2 |  | 86/115/144 | 72.7 |  | 12/15 | 0 |
+| `NCP45520IMNTWG-L` | onsemi | DFN-8 | 1 | 0.5/–/13.5 | ≤7.8 | –/10.1/13.9 | 5 |  | –/280/400 | –/0.65/2 |  | 86/115/144 | 72.7 |  | 12/15 | 0 |
+| `NCP45521IMNTWG-H` | onsemi | DFN-8 | 1 | 0.5/–/13.5 | ≤7.8 | –/10.1/13.9 | 5 |  | –/280/400 | –/0.65/2 |  | 86/115/144 | 72.7 |  | 12/15 | 0 |
+| `NCP45521IMNTWG-L` | onsemi | DFN-8 | 1 | 0.5/–/13.5 | ≤7.8 | –/10.1/13.9 | 5 |  | –/280/400 | –/0.65/2 |  | 86/115/144 | 72.7 |  | 12/15 | 0 |
+| `NCP45560IMNTWG-H` | onsemi | DFN-12 | 1 | 0.5/–/13.5 | ≤17 | –/4.3/5.3 | 5 |  | –/280/400 | –/0.65/2 |  | 86/115/144 | 49.7 |  | 12/15 | 0 |
+| `NCP45560IMNTWG-L` | onsemi | DFN-12 | 1 | 0.5/–/13.5 | ≤17 | –/4.3/5.3 | 5 |  | –/280/400 | –/0.65/2 |  | 86/115/144 | 49.7 |  | 12/15 | 0 |
+| `NCP456RFCCT2G` | onsemi | WLCSP-6 | 1 | 0.75/–/5.5 | ≤2 | –/24/33 | 3.3 |  | –/1.5/6 | –/0.01/0.3 | –/100/300 |  | 100 |  | 10/15 | 0 |
+| `NIS5132MN1TXG` | onsemi | DFN-10 | 1 | 9/–/18 | ≤3.6 | 35/44/55 | 12 | 4.6 | –/1800/2500 | 1000 | 500/900/1800 |  | 95 |  | 12/15 | 0 |
+| `NIS5132MN2TXG` | onsemi | DFN-10 | 1 | 9/–/18 | ≤3.6 | 35/44/55 | 12 | 4.6 | –/1800/2500 | 1000 | 500/900/1800 |  | 95 |  | 12/15 | 0 |
+| `NIS5132MN3TXG` | onsemi | DFN-10 | 1 | 9/–/18 | ≤3.6 | 35/44/55 | 12 | 4.6 | –/1800/2500 | 1000 | 500/900/1800 |  | 95 |  | 12/15 | 0 |
+| `NIS5135MN1TXG` | onsemi | DFN-10 | 1 | ≤18 | ≤3.6 | 54/68/82 | 5 | 3.5 | –/1500/2000 | 1000 | 700/1400/2400 |  | 95 |  | 12/15 | 0 |
+| `NIS5135MN2TXG` | onsemi | DFN-10 | 1 | ≤18 | ≤3.6 | 54/68/82 | 5 | 3.5 | –/1500/2000 | 1000 | 700/1400/2400 |  | 95 |  | 12/15 | 0 |
+| `NIS5232MN1TXG` | onsemi | DFN-10 | 1 | 9/–/18 | ≤4.2 | 35/44/55 | 12 | 4.6 | –/1800/2500 | 1000 | 500/900/1800 |  | 95 |  | 12/15 | 0 |
+| `NIS5420MT1TXG` | onsemi | DFN-10 | 1 | 8/–/18 | ≤4.6 | 30/39/50 | 12 | 4.2 | ≤450 | ≤150 | 2000 |  | 90 |  | 13/15 | 0 |
+| `NIS5420MT3TXG` | onsemi | DFN-10 | 1 | 8/–/18 | ≤4.6 | 30/39/50 | 12 | 4.2 | ≤450 | ≤150 | 2000 |  | 90 |  | 13/15 | 0 |
+| `NIS5420MT5TXG` | onsemi | DFN-10 | 1 | 8/–/18 | ≤4.6 | 30/39/50 | 12 | 4.2 | ≤450 | ≤150 | 2000 |  | 90 |  | 13/15 | 0 |
+| `NIS5420MT6TXG` | onsemi | DFN-10 | 1 | 8/–/18 | ≤4.6 | 30/39/50 | 12 | 4.2 | ≤450 | ≤150 | 2000 |  | 90 |  | 13/15 | 0 |
+| `RT9701GB` | Richtek Technology | SOT-23-5 | 1 | 2.2/–/6 | 1.1 | –/87/100 | 5 | 1.1/1.5/2 | –/23/45 | –/0.1/1 | 400 |  | 250 |  | 13/15 | 0 |
+| `RT9701GBL` | Richtek Technology | SOT-23-5 | 1 | 2.2/–/6 | 1.1 | –/85/100 | 5 | 1.1/1.5/2 | –/23/45 |  | 400 |  | 250 |  | 12/15 | 0 |
+| `RT9742AGJ5F` | Richtek Technology | SOT-23-5 | 1 | 2.7/–/6 | ≤3 | 55 | 5 | 3/3.3/3.6 | –/30/40 | –/0.1/1 | 1500 | 100 | 126.5 |  | 15/15 | 0 |
+| `RT9742CGJ5` | Richtek Technology | SOT-23-5 | 1 | 2.7/–/6 | ≤2 | 70 | 5 | 2/2.2/2.4 | –/30/40 | –/0.1/1 | 1500 | 100 | 203 |  | 15/15 | 0 |
+| `RT9742CGJ5F` | Richtek Technology | SOT-23-5 | 1 | 2.7/–/6 | ≤2 | 55 | 5 | 2/2.2/2.4 | –/30/40 | –/0.1/1 | 1500 | 100 | 126.5 |  | 15/15 | 0 |
+| `RT9742EGJ5` | Richtek Technology | SOT-23-5 | 1 | 2.7/–/6 | ≤1.5 | 70 | 5 | 1.5/1.65/1.8 | –/30/40 | –/0.1/1 | 1500 | 100 | 203 |  | 15/15 | 0 |
+| `RT9742GGJ5` | Richtek Technology | SOT-23-5 | 1 | 2.7/–/6 | ≤1 | 70 | 5 | 1/1.1/1.2 | –/30/40 | –/0.1/1 | 1500 | 100 | 203 |  | 15/15 | 0 |
+| `RT9742HGJ5` | Richtek Technology | SOT-23-5 | 1 | 2.7/–/6 | ≤1 | 70 | 5 | 1/1.1/1.2 | –/30/40 | –/0.1/1 | 1500 | 100 | 203 |  | 15/15 | 0 |
+| `RT9742LNGV` | Richtek Technology | SOT-23 | 1 | 2.7/–/6 | ≤1 | 70 | 5 | 1/1.1/1.2 | –/30/40 | –/0.1/1 | 1500 |  | 243.3 |  | 12/15 | 0 |
+| `RT9742SNGV` | Richtek Technology | SOT-23 | 1 | 2.7/–/6 | ≤0.5 | 70 | 5 | 0.6/0.7/0.8 | –/30/40 | –/0.1/1 | 1500 |  | 243.3 |  | 12/15 | 0 |
+| `STMPS2141MTR` | STMicroelectronics | SOIC-8 | 1 | 2.7/5/5.5 | 0/–/0.5 | –/110/125 | 5 | 0.6/0.8/1 | –/40/60 | –/6/12 | 50/–/2000 |  | 160 |  | 14/15 | 0 |
+| `STMPS2141STR` | STMicroelectronics | SOT-23-5 | 1 | 2.7/5/5.5 | 0/–/0.5 | –/90/110 | 5 | 0.6/0.8/1 | –/40/60 | –/6/12 | 50/–/2000 |  | 191 |  | 14/15 | 0 |
+| `STMPS2141TTR` | STMicroelectronics | MSOP-8 | 1 | 2.7/5/5.5 | 0/–/0.5 | –/110/125 | 5 | 0.6/0.8/1 | –/40/60 | –/6/12 | 50/–/2000 |  | 220 |  | 14/15 | 0 |
+| `STMPS2151MTR` | STMicroelectronics | SOIC-8 | 1 | 2.7/5/5.5 | 0/–/0.5 | –/110/125 | 5 | 0.6/0.8/1 | –/40/60 | –/6/12 | 50/–/2000 |  | 160 |  | 14/15 | 0 |
+| `STMPS2151STR` | STMicroelectronics | SOT-23-5 | 1 | 2.7/5/5.5 | 0/–/0.5 | –/90/110 | 5 | 0.6/0.8/1 | –/40/60 | –/6/12 | 50/–/2000 |  | 191 |  | 14/15 | 0 |
+| `STMPS2151TTR` | STMicroelectronics | MSOP-8 | 1 | 2.7/5/5.5 | 0/–/0.5 | –/110/125 | 5 | 0.6/0.8/1 | –/40/60 | –/6/12 | 50/–/2000 |  | 220 |  | 14/15 | 0 |
+| `STMPS2161MTR` | STMicroelectronics | SOIC-8 | 1 | 2.7/5/5.5 | 0/–/1 | –/110/125 | 5 | 1.1/1.5/1.9 | –/40/60 | –/6/12 | 50/–/2000 |  | 160 |  | 14/15 | 0 |
+| `STMPS2161STR` | STMicroelectronics | SOT-23-5 | 1 | 2.7/5/5.5 | 0/–/1 | –/90/110 | 5 | 1.1/1.5/1.9 | –/40/60 | –/6/12 | 50/–/2000 |  | 191 |  | 14/15 | 0 |
+| `STMPS2161TTR` | STMicroelectronics | MSOP-8 | 1 | 2.7/5/5.5 | 0/–/1 | –/110/125 | 5 | 1.1/1.5/1.9 | –/40/60 | –/6/12 | 50/–/2000 |  | 220 |  | 14/15 | 0 |
+| `STMPS2171MTR` | STMicroelectronics | SOIC-8 | 1 | 2.7/5/5.5 | 0/–/1 | –/110/125 | 5 | 1.1/1.5/1.9 | –/40/60 | –/6/12 | 50/–/2000 |  | 160 |  | 14/15 | 0 |
+| `STMPS2171STR` | STMicroelectronics | SOT-23-5 | 1 | 2.7/5/5.5 | 0/–/1 | –/90/110 | 5 | 1.1/1.5/1.9 | –/40/60 | –/6/12 | 50/–/2000 |  | 191 |  | 14/15 | 0 |
+| `STMPS2171TTR` | STMicroelectronics | MSOP-8 | 1 | 2.7/5/5.5 | 0/–/1 | –/110/125 | 5 | 1.1/1.5/1.9 | –/40/60 | –/6/12 | 50/–/2000 |  | 220 |  | 14/15 | 0 |
+| `LM3526MX-H/NOPB` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/100/140 | 5 | 0.5/1.2/1.9 | –/115/200 | –/0.2/1 | 100 |  | 150 |  | 13/15 | 0 |
+| `LM3526MX-L/NOPB` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≥0.5 | –/100/140 | 5 | 0.5/1.2/1.9 | –/115/200 | –/0.2/1 | 100 |  | 150 |  | 13/15 | 0 |
 | `LM66100DCKR` | Texas Instruments | SC70-6 | 1 | 1.5/–/5.5 | ≤1.5 | –/79/95 | 5 |  | –/0.15/0.3 | –/0.12/0.3 |  |  | 192 |  | 11/15 | 1 |
 | `LM66200DRLR` | Texas Instruments | SOT-563-8 | 2 | 1.6/–/5.5 | ≤2.5 | –/37/46 | 5 |  | 1.32 | 0.1 | 1700 |  | 111.5 |  | 11/15 | 1 |
+| `LM73100RPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.4 | 12 |  | –/426/509 | –/4.6/8.2 | 350 |  | 41.7 |  | 12/15 | 0 |
 | `LM74700QDBVRQ1` | Texas Instruments | SOT-23-6 | 1 | 4/–/60 |  |  |  |  | –/80/130 | –/0.9/1.5 |  |  | 189.8 |  | 8/15 | 0 |
 | `LM74700QDDFRQ1` | Texas Instruments | SOT-23-8 thin | 1 | 4/–/60 |  |  |  |  | –/80/130 | –/0.9/1.5 |  |  | 133.8 |  | 8/15 | 0 |
+| `TPD3S014DBVR` | Texas Instruments | SOT-23-6 | 1 | 4.5/–/5.5 | ≤0.5 | –/97/110 | 5 | 0.65/0.85/1.05 | –/66/94 | –/0.02/10 | 400/640/900 | 300/456/800 | 185.8 |  | 13/15 | 0 |
+| `TPD3S044DBVR` | Texas Instruments | SOT-23-6 | 1 | 4.5/–/5.5 | ≤1.5 | –/74/91 | 5 | 1.6/2.15/2.7 | –/66/94 | –/0.02/10 | 400/640/900 | 300/456/800 | 185.8 |  | 13/15 | 0 |
+| `TPS16630PWPR` | Texas Instruments | HTSSOP-20 with pad | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 32.2 |  | 12/15 | 0 |
+| `TPS16630RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS16632RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS16637PWPR` | Texas Instruments | HTSSOP-20 with pad | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 32.2 |  | 12/15 | 0 |
+| `TPS16637RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS1H100AQPWPRQ1` | Texas Instruments | HTSSOP-14 with pad | 1 | 5/–/40 | 0/–/4 | –/80/100 | 13.5 | 7/–/13 | ≤5000 | ≤0.5 |  |  | 41 |  | 10/15 | 0 |
+| `TPS1H100BQPWPRQ1` | Texas Instruments | HTSSOP-14 with pad | 1 | 5/–/40 | 0/–/4 | –/80/100 | 13.5 | 7/–/13 | ≤5000 | ≤0.5 |  |  | 41 |  | 10/15 | 0 |
 | `TPS2000CDGKR` | Texas Instruments | VSSOP-8 | 1 | 4.5/–/5.5 | ≤2 | –/72/84 | 5 | 2.35/2.9/3.4 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 205.5 |  | 14/15 | 0 |
 | `TPS2000CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤2 | –/72/84 | 5 | 2.35/2.9/3.4 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 67.1 |  | 14/15 | 0 |
+| `TPS2000EDBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤2 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 184.6 |  | 14/15 | 0 |
+| `TPS2000EDGKR` | Texas Instruments | VSSOP-8 | 1 | 2.7/–/5.5 | ≤2 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 169.6 |  | 14/15 | 0 |
+| `TPS2000EDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤2 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 51.7 |  | 14/15 | 0 |
 | `TPS2001CDGKR` | Texas Instruments | VSSOP-8 | 1 | 4.5/–/5.5 | ≤2 | –/72/84 | 5 | 2.35/2.9/3.4 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 205.5 |  | 14/15 | 0 |
 | `TPS2001CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤2 | –/72/84 | 5 | 2.35/2.9/3.4 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 67.1 |  | 14/15 | 0 |
+| `TPS2001EDBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤2 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 184.6 |  | 14/15 | 0 |
+| `TPS2001EDGKR` | Texas Instruments | VSSOP-8 | 1 | 2.7/–/5.5 | ≤2 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 169.6 |  | 14/15 | 0 |
+| `TPS2001EDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤2 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 51.7 |  | 14/15 | 0 |
+| `TPS2002CDRCR` | Texas Instruments | VSON-10 | 2 | 4.5/–/5.5 | ≤2 | –/70/84 | 5 | 2.55/3.15/3.77 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 45.4 |  | 14/15 | 0 |
+| `TPS2003CDRCR` | Texas Instruments | VSON-10 | 2 | 4.5/–/5.5 | ≤2 | –/70/84 | 5 | 2.55/3.15/3.77 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 45.4 |  | 14/15 | 0 |
+| `TPS2020DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/0.2 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2021DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/0.6 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2022DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2023DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2024DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2030DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/0.2 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2031DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/0.6 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2032DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2033DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1.5 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2034DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/33/36 | 5 |  | –/58/75 | –/0.3/1 | 6100 |  | 172 |  | 12/15 | 0 |
+| `TPS2041BDBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/0.5 | –/95/140 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 11/15 | 0 |
+| `TPS2041BDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
+| `TPS2041BDR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
 | `TPS2041CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤0.5 | –/97/110 | 5 | 0.67/0.85/1.01 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 224.9 |  | 14/15 | 0 |
+| `TPS2042BDGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
+| `TPS2042BDR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
+| `TPS2042BDRBR` | Texas Instruments | VSON-8 | 2 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 | –/1.55/2 | –/50/70 | –/0.5/1 | –/600/1500 |  | 47.5 |  | 14/15 | 0 |
+| `TPS2043BDR` | Texas Instruments | SOIC-16 | 3 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/65/90 | –/0.5/2 | –/600/1500 |  | 81.6 |  | 13/15 | 0 |
+| `TPS2044BDR` | Texas Instruments | SOIC-16 | 4 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/75/110 | –/0.5/2 | –/600/1500 |  | 81.6 |  | 13/15 | 0 |
+| `TPS2051BDBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/0.5 | –/95/140 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 12/15 | 0 |
+| `TPS2051BDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
+| `TPS2051BDR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
 | `TPS2051CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤0.5 | –/97/110 | 5 | 0.67/0.85/1.01 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 224.9 |  | 14/15 | 1 |
+| `TPS2052BDGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
+| `TPS2052BDR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
+| `TPS2052BDRBR` | Texas Instruments | VSON-8 | 2 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 | –/1.55/2 | –/50/70 | –/0.5/1 | –/600/1500 |  | 47.5 |  | 14/15 | 0 |
+| `TPS2052CDGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/–/5.5 | ≤0.5 | –/70/84 | 5 | 0.75/1/1.25 | –/100/120 | –/0.01/1 |  | 400/470/600 | 57.2 |  | 12/15 | 0 |
+| `TPS2053BDR` | Texas Instruments | SOIC-16 | 3 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/65/90 | –/0.5/2 | –/600/1500 |  | 81.6 |  | 13/15 | 0 |
+| `TPS2054BDR` | Texas Instruments | SOIC-16 | 4 | 2.7/–/5.5 | 0/–/0.5 | –/70/135 | 5 |  | –/75/110 | –/0.5/2 | –/600/1500 |  | 81.6 |  | 13/15 | 0 |
+| `TPS2060CDGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/–/5.5 | ≤1.5 | –/70/84 | 5 | 1.83/2.29/2.75 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 57.2 |  | 14/15 | 0 |
 | `TPS2061CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1 | –/96/110 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 224.9 |  | 14/15 | 0 |
 | `TPS2061CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1 | –/86/100 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 72.1 |  | 14/15 | 0 |
 | `TPS2061DBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1 | –/95/140 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 12/15 | 0 |
 | `TPS2061DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
 | `TPS2061DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
+| `TPS2062CDGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/–/5.5 | ≤1 | –/70/84 | 5 | 1.28/1.61/1.94 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 57.2 |  | 14/15 | 0 |
+| `TPS2062CDR` | Texas Instruments | SOIC-8 | 2 | 4.5/–/5.5 | ≤1 | –/90/108 | 5 | 1.28/1.61/1.94 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 129.9 |  | 13/15 | 0 |
+| `TPS2062CDRBR-2` | Texas Instruments | VSON-8 | 2 | 4.5/–/5.5 | ≤1 | –/73/87 | 5 | 1.28/1.61/1.94 | –/100/120 | –/0.01/1 | 580/820/1150 |  | 50.8 |  | 12/15 | 0 |
 | `TPS2062DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
 | `TPS2062DR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
+| `TPS2064CDGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/–/5.5 | ≤1.5 | –/70/84 | 5 | 1.83/2.29/2.75 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 57.2 |  | 14/15 | 0 |
+| `TPS2064CDGNR-2` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/–/5.5 | ≤1.5 | –/70/84 | 5 | 1.83/2.29/2.75 | –/100/120 | –/0.01/1 | 580/820/1150 |  | 57.2 |  | 13/15 | 0 |
 | `TPS2065CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1 | –/96/110 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 224.9 |  | 14/15 | 1 |
 | `TPS2065CDBVR-2` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1 | –/96/110 | 5 | 1.18/1.53/1.88 | –/60/70 | –/0.01/1 | 400/550/700 |  | 224.9 |  | 13/15 | 0 |
 | `TPS2065CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1 | –/86/100 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 72.1 |  | 14/15 | 1 |
@@ -9282,19 +12771,31 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS2065DBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1 | –/95/140 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 12/15 | 0 |
 | `TPS2065DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
 | `TPS2065DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
+| `TPS2066CDGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/–/5.5 | ≤1 | –/70/84 | 5 | 1.28/1.61/1.94 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 57.2 |  | 14/15 | 0 |
+| `TPS2066CDGNR-2` | Texas Instruments | HVSSOP-8 with pad | 2 | 4.5/–/5.5 | ≤1 | –/70/84 | 5 | 1.28/1.61/1.94 | –/100/120 | –/0.01/1 | 580/820/1150 |  | 57.2 |  | 13/15 | 0 |
+| `TPS2066CDR` | Texas Instruments | SOIC-8 | 2 | 4.5/–/5.5 | ≤1 | –/90/108 | 5 | 1.28/1.61/1.94 | –/100/120 | –/0.01/1 | 580/820/1150 | 400/470/600 | 129.9 |  | 13/15 | 0 |
 | `TPS2066DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
 | `TPS2066DR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
 | `TPS2068CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1.5 | –/69/84 | 5 | 1.7/2.15/2.5 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 67.1 |  | 14/15 | 0 |
+| `TPS2068EDBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1.5 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 184.6 |  | 14/15 | 0 |
+| `TPS2068EDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1.5 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 51.7 |  | 14/15 | 0 |
 | `TPS2069CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1.5 | –/76/91 | 5 | 1.7/2.15/2.5 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 220.4 |  | 14/15 | 0 |
 | `TPS2069CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1.5 | –/69/84 | 5 | 1.7/2.15/2.5 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 67.1 |  | 14/15 | 0 |
 | `TPS2069CDGNR-2` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1.5 | –/69/84 | 5 | 1.71/2.23/2.75 | –/60/70 | –/0.01/1 | 500/700/1000 |  | 67.1 |  | 13/15 | 0 |
+| `TPS2069EDBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1.5 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 184.6 |  | 14/15 | 0 |
+| `TPS2069EDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1.5 | –/70/105 | 5 |  | –/93/118 | –/0.5/1 | –/600/1500 | 400/500/810 | 51.7 |  | 14/15 | 0 |
+| `TPS2112APWR` | Texas Instruments | TSSOP-8 | 2 | 2.8/–/5.5 | ≤0.9 | –/120/140 | 5 | 0.51/0.63/0.8 | –/55/90 | –/0.5/2 | 500/1000/1500 |  | 256 |  | 14/15 | 0 |
+| `TPS2113ADRBR` | Texas Instruments | VSON-8 | 2 | 2.8/–/5.5 | ≤2.5 | –/84/110 | 5 | 0.95/1.25/1.56 | –/55/90 | –/0.5/2 | 1000/1800/3000 |  | 40 |  | 14/15 | 0 |
+| `TPS2113APWR` | Texas Instruments | TSSOP-8 | 2 | 2.8/–/5.5 | ≤1.5 | –/84/110 | 5 | 0.95/1.25/1.56 | –/55/90 | –/0.5/2 | 1000/1800/3000 |  | 256 |  | 14/15 | 0 |
 | `TPS2114APWR` | Texas Instruments | TSSOP-8 | 2 | 2.8/–/5.5 | ≤0.9 | –/120/140 | 5 | 0.51/0.63/0.8 | –/55/90 | –/0.5/2 | 500/1000/1500 |  | 256 |  | 14/15 | 0 |
 | `TPS2115ADRBR` | Texas Instruments | VSON-8 | 2 | 2.8/–/5.5 | ≤2.5 | –/84/110 | 5 | 0.95/1.25/1.56 | –/55/90 | –/0.5/2 | 1000/1800/3000 |  | 40 |  | 14/15 | 0 |
 | `TPS2115APWR` | Texas Instruments | TSSOP-8 | 2 | 2.8/–/5.5 | ≤1.5 | –/84/110 | 5 | 0.95/1.25/1.56 | –/55/90 | –/0.5/2 | 1000/1800/3000 |  | 256 |  | 14/15 | 0 |
 | `TPS2116DRLR` | Texas Instruments | SOT-563-8 | 2 | 1.6/–/5.5 | ≤2.5 | –/37/46 | 5 |  | 1.32 | 0.1 | 1700 |  | 111.5 |  | 11/15 | 1 |
+| `TPS2117DRLR` | Texas Instruments | SOT-563-8 | 2 | 1.6/–/5.5 | ≤4 | –/18.5/25 | 5 |  | 1.32 | 0.1 |  |  | 111.7 |  | 10/15 | 0 |
 | `TPS2121RUXR` | Texas Instruments | VQFN-HR-12 | 2 | 2.8/–/22 | ≤4.5 | –/56/70 | 5 | 4/4.5/5 | –/300/400 |  |  |  | 72.2 |  | 11/15 | 1 |
 | `TPS22810DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.7/–/18 | ≤2 | –/79/86 | 12 |  | –/62/80 | –/0.5/2.3 | 460 | –/265/350 | 182 |  | 13/15 | 1 |
 | `TPS22810DRVR` | Texas Instruments | WSON-6 | 1 | 2.7/–/18 | ≤3 | –/79/86 | 12 |  | –/62/80 | –/0.5/2.3 | 460 | –/265/350 | 74.6 |  | 13/15 | 1 |
+| `TPS22860DBVR` | Texas Instruments | SOT-23-6 | 1 | 0/–/5.5 | ≤0.2 | –/920/1150 | 3.3 |  | –/0.01/0.1 | –/0.01/0.1 |  |  | 235.2 |  | 9/15 | 0 |
 | `TPS22910AYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 1 |  | 189.1 |  | 12/15 | 0 |
 | `TPS22912CYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 912 |  | 189.1 |  | 12/15 | 0 |
 | `TPS22913BYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 82 | –/153/200 | 189.1 |  | 13/15 | 1 |
@@ -9309,29 +12810,74 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS22917LDBVR` | Texas Instruments | SOT-23-6 | 1 | 1/–/5.5 | ≤2 | –/80/100 | 5 |  | –/0.5/1 | –/0.175/0.3 | 55 | 150 | 183 |  | 13/15 | 0 |
 | `TPS22918DBVR` | Texas Instruments | SOT-23-6 | 1 | 1/–/5.5 | ≤2 | –/52/59 | 5 |  | –/8.7/16 | –/0.5/4.5 | 2540 | 24 | 183.2 |  | 13/15 | 1 |
 | `TPS22919DCKR` | Texas Instruments | SC70-6 | 1 | 1.6/–/5.5 | ≤1.5 | –/89/125 | 5 | 3 | –/8/15 | –/0.002/0.02 | 1280 | 24 | 210.7 |  | 13/15 | 1 |
+| `TPS22925BNYPHR` | Texas Instruments | DSBGA-6 | 1 | 0.65/–/3.6 | ≤3 | –/9.2/13 | 3.6 |  | –/29/71 | –/0.5/5 | 97 |  | 110.9 |  | 12/15 | 0 |
+| `TPS22925BYPHR` | Texas Instruments | DSBGA-6 | 1 | 0.65/–/3.6 | ≤3 | –/9.2/13 | 3.6 |  | –/29/71 | –/0.5/5 | 97 | –/150/205 | 110.9 |  | 13/15 | 0 |
+| `TPS22925CNYPHR` | Texas Instruments | DSBGA-6 | 1 | 0.65/–/3.6 | ≤3 | –/9.2/13 | 3.6 |  | –/29/71 | –/0.5/5 | 810 |  | 110.9 |  | 12/15 | 0 |
+| `TPS22925CYPHR` | Texas Instruments | DSBGA-6 | 1 | 0.65/–/3.6 | ≤3 | –/9.2/13 | 3.6 |  | –/29/71 | –/0.5/5 | 810 | –/150/205 | 110.9 |  | 13/15 | 0 |
 | `TPS22929DDBVR` | Texas Instruments | SOT-23-6 | 1 | 1.4/–/5.5 | ≤2 | –/115/150 | 5 |  | –/2.2/10 | –/0.8/10 | 3660 | –/150/200 | 216 |  | 11/15 | 1 |
+| `TPS22941DCKR` | Texas Instruments | SC70-5 | 1 | 1.62/–/5.5 | ≤0.04 | –/400/500 | 5.5 | 0.04/0.065/0.08 | –/40/80 | ≤1 | 10 |  | 294 |  | 12/15 | 0 |
+| `TPS22942DCKR` | Texas Instruments | SC70-5 | 1 | 1.62/–/5.5 | ≤0.1 | –/400/500 | 5.5 | 0.1/0.15/0.2 | –/40/80 | ≤1 | 10 |  | 294 |  | 12/15 | 0 |
+| `TPS22943DCKR` | Texas Instruments | SC70-5 | 1 | 1.62/–/5.5 | ≤0.04 | –/400/500 | 5.5 | 0.04/0.065/0.08 | –/40/80 | ≤1 | 10 |  | 294 |  | 12/15 | 0 |
+| `TPS22944DCKR` | Texas Instruments | SC70-5 | 1 | 1.62/–/5.5 | ≤0.1 | –/400/500 | 5.5 | 0.1/0.15/0.2 | –/40/80 | ≤1 | 10 |  | 294 |  | 12/15 | 0 |
+| `TPS22945DCKR` | Texas Instruments | SC70-5 | 1 | 1.62/–/5.5 | ≤0.1 | –/400/500 | 5.5 | 0.1/0.15/0.2 | –/40/80 | ≤1 | 10 |  | 294 |  | 12/15 | 0 |
 | `TPS22948DCKR` | Texas Instruments | SC70-6 | 1 | 2.5/–/5.5 | ≤0.13 | –/300/350 | 5 | 0.13/0.24/0.35 | –/50/85 | –/0.3/5 | 600 |  | 213.5 |  | 10/15 | 1 |
+| `TPS22950CDDCR` | Texas Instruments | SOT-23-THIN-6 | 1 | 1.8/–/5.5 | ≤3.2 | –/34/41 | 5 | 1.54/2/2.46 | –/44/60 | –/0.2/0.4 | 600 | –/100/160 | 104.8 |  | 14/15 | 0 |
+| `TPS22950LYBHR` | Texas Instruments | DSBGA-6 | 1 | 1.8/–/5.5 | ≤2.7 | –/34/41 | 5 | 1.54/2/2.46 | –/44/60 | –/0.2/0.4 | 600 | –/100/160 | 135.8 |  | 13/15 | 0 |
+| `TPS22950YBHR` | Texas Instruments | DSBGA-6 | 1 | 1.8/–/5.5 | ≤2.7 | –/34/41 | 5 | 1.54/2/2.46 | –/44/60 | –/0.2/0.4 | 600 | –/100/160 | 135.8 |  | 14/15 | 0 |
 | `TPS22953DQCR` | Texas Instruments | WSON-10 | 1 | 0.7/–/5.7 | ≤5 | –/14/20 | 5 |  | –/34/45 | –/5/7 | 1492 |  | 65.2 |  | 13/15 | 1 |
 | `TPS22953DSQR` | Texas Instruments | WSON-10 | 1 | 0.7/–/5.7 | ≤5 | –/14/20 | 5 |  | –/34/45 | –/5/7 | 1492 |  | 63.5 |  | 13/15 | 1 |
 | `TPS22954DQCR` | Texas Instruments | WSON-10 | 1 | 0.7/–/5.7 | ≤5 | –/14/20 | 5 |  | –/34/45 | –/5/7 | 1492 | –/15/28 | 65.2 |  | 13/15 | 0 |
 | `TPS22954DSQR` | Texas Instruments | WSON-10 | 1 | 0.7/–/5.7 | ≤5 | –/14/20 | 5 |  | –/34/45 | –/5/7 | 1492 | –/15/28 | 63.5 |  | 13/15 | 0 |
+| `TPS22958DGKR` | Texas Instruments | VSSOP-8 | 1 | 0.6/–/5.5 | ≤4 | –/14/18 | 5 |  | –/54/60 | –/0.5/1 | 769 | –/135/160 | 185.7 |  | 12/15 | 0 |
+| `TPS22958DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 0.6/–/5.5 | ≤6 | –/14/18 | 5 |  | –/54/60 | –/0.5/1 | 769 | –/135/160 | 67 |  | 12/15 | 0 |
+| `TPS22958NDGKR` | Texas Instruments | VSSOP-8 | 1 | 0.6/–/5.5 | ≤4 | –/14/18 | 5 |  | –/54/60 | –/0.5/1 | 769 |  | 185.7 |  | 11/15 | 0 |
+| `TPS22958NDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 0.6/–/5.5 | ≤6 | –/14/18 | 5 |  | –/54/60 | –/0.5/1 | 769 |  | 67 |  | 11/15 | 0 |
+| `TPS22963CYZPR` | Texas Instruments | DSBGA-6 | 1 | 1/–/5.5 | ≤3 | –/13.3/21 | 5 |  | –/66.5/96 | –/0.76/2 | 890 |  | 132 |  | 12/15 | 0 |
+| `TPS22964CYZPR` | Texas Instruments | DSBGA-6 | 1 | 1/–/5.5 | ≤3 | –/13.3/21 | 5 |  | –/66.5/96 | –/0.76/2 | 890 | –/273/325 | 132 |  | 13/15 | 0 |
 | `TPS22965DSGR` | Texas Instruments | WSON-8 | 1 | 0.8/–/5.7 | ≤6 | –/16/21 | 5 |  | –/50/75 | ≤2 | 1985 | –/225/300 | 72.3 |  | 13/15 | 1 |
 | `TPS22965NDSGR` | Texas Instruments | WSON-8 | 1 | 0.8/–/5.7 | ≤6 | –/16/21 | 5 |  | –/50/75 | ≤2 | 1985 |  | 72.3 |  | 12/15 | 1 |
+| `TPS22965NTDSGRQ1` | Texas Instruments | WSON-8 | 1 | 0.8/–/5.5 | ≤4 | –/16/23 | 5 |  | –/50/75 | ≤2 | 1985 |  | 72.3 |  | 11/15 | 1 |
+| `TPS22965TDSGRQ1` | Texas Instruments | WSON-8 | 1 | 0.8/–/5.5 | ≤4 | –/16/23 | 5 |  | –/50/75 | ≤2 | 1985 | –/225/300 | 72.3 |  | 12/15 | 0 |
 | `TPS22966DPUR` | Texas Instruments | WSON-14 | 2 | 0.8/–/5.5 | ≤6 | –/16/19 | 5 |  | –/80/120 | ≤2 | 1720 | –/220/300 | 52.3 |  | 13/15 | 1 |
+| `TPS22968DPUR` | Texas Instruments | WSON-14 | 2 | 0.8/–/5.5 | ≤4 | –/27/36 | 5 |  | –/55/70 | –/1/2 | 1387 | –/270/320 | 62.5 |  | 12/15 | 0 |
+| `TPS22968NDPUR` | Texas Instruments | WSON-14 | 2 | 0.8/–/5.5 | ≤4 | –/27/36 | 5 |  | –/55/70 | –/1/2 | 1387 |  | 62.5 |  | 11/15 | 0 |
+| `TPS22971YZPR` | Texas Instruments | DSBGA-8 | 1 | 0.65/–/3.6 | ≤3 | –/6.7/10 | 3.6 |  | –/30/65 | –/1/7.5 | 150 | 150 | 130 |  | 13/15 | 0 |
 | `TPS22975DSGR` | Texas Instruments | WSON-8 | 1 | 0.6/–/5.7 | ≤6 | –/16/19 | 5 |  | –/37/45 | ≤2.3 | 1750 | –/230/300 | 74.8 |  | 13/15 | 0 |
 | `TPS22975NDSGR` | Texas Instruments | WSON-8 | 1 | 0.6/–/5.7 | ≤6 | –/16/19 | 5 |  | –/37/45 | ≤2.3 | 1750 |  | 74.8 |  | 12/15 | 1 |
 | `TPS22976ADPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/14/18 | 5 |  | –/85/106 | –/1.37/2.3 | 263 | –/230/280 | 50.8 |  | 12/15 | 0 |
 | `TPS22976DPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/16/18 | 5 |  | –/37/49 | –/1.37/2.3 | 1770 | –/230/280 | 50.8 |  | 11/15 | 1 |
 | `TPS22976NDPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/14/18 | 5 |  | –/37/48 | –/1.37/2.3 | 1770 |  | 50.8 |  | 11/15 | 1 |
+| `TPS22990DMLR` | Texas Instruments | WSON-10 | 1 | 0.6/–/5.5 | ≤10 | –/3.9/4.8 | 5 |  | –/63/76 | –/5.5/7 | 31 | –/218/253 | 51.4 |  | 12/15 | 0 |
+| `TPS22990NDMLR` | Texas Instruments | WSON-10 | 1 | 0.6/–/5.5 | ≤10 | –/3.9/4.8 | 5 |  | –/63/76 | –/5.5/7 | 31 |  | 51.4 |  | 11/15 | 0 |
+| `TPS22992RXPR` | Texas Instruments | WQFN-HR-8 | 1 | 0.1/–/5.5 | ≤6 | 8.7 | 5 | 11 | 10 | 0.1 | 1430 | 25 | 110 |  | 12/15 | 0 |
+| `TPS22992SRXNR` | Texas Instruments | WQFN-HR-8 | 1 | 1/–/5.5 | ≤6 | 8.7 | 5 | 11 | 30 | 0.1 | 1430 | 25 | 119.4 |  | 12/15 | 0 |
+| `TPS22995RZFR` | Texas Instruments | WQFN-6 | 1 | 0.4/–/5.5 | ≤3.8 | 18 | 5 |  | 10 | 0.1 | 2020 | 100 | 143.5 |  | 11/15 | 0 |
+| `TPS22995RZGR` | Texas Instruments | WQFN-HR-6 | 1 | 0.4/–/5.5 | ≤3.8 | 18 | 5 |  | 10 | 0.1 | 2020 | 100 | 141.6 |  | 11/15 | 0 |
 | `TPS25200DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | ≤2.6 | –/60/70 | 5 | 2.773/2.952/3.127 | –/143/200 | –/0.8/5 | –/2050/3200 | –/480/625 | 66.5 |  | 14/15 | 1 |
+| `TPS25221DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.5/–/5.5 | 0/–/2 | –/70/80 |  | 2.585/2.72/2.85 | –/75/90 | –/0.02/0.5 | –/550/950 |  | 193.2 |  | 12/15 | 0 |
+| `TPS25221DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/5.5 | 0/–/2 | –/70/92 |  | 2.585/2.72/2.85 | –/75/90 | –/0.02/0.5 | –/550/950 |  | 83 |  | 12/15 | 0 |
+| `TPS2550DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.5/–/6.5 | 0/–/1.1 | –/94/100 |  | 1.6/1.7/1.8 | ≤150 | –/0.1/1 | –/1000/1500 |  | 160 |  | 12/15 | 0 |
+| `TPS2550DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | 0/–/1.1 | –/100/115 |  | 1.6/1.7/1.8 | ≤150 | –/0.1/1 | –/1000/1500 |  | 75 |  | 12/15 | 0 |
+| `TPS2551DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.5/–/6.5 | 0/–/1.1 | –/94/100 |  | 1.6/1.7/1.8 | ≤150 | –/0.1/1 | –/1000/1500 |  | 160 |  | 12/15 | 0 |
+| `TPS2551DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | 0/–/1.1 | –/100/115 |  | 1.6/1.7/1.8 | ≤150 | –/0.1/1 | –/1000/1500 |  | 75 |  | 12/15 | 0 |
 | `TPS2552DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/85/95 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 182.6 |  | 13/15 | 0 |
 | `TPS2552DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/100/115 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 72 |  | 13/15 | 0 |
 | `TPS2553DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/85/95 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 182.6 |  | 13/15 | 1 |
 | `TPS2553DBVR-1` | Texas Instruments | SOT-23-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/85/95 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 182.6 |  | 13/15 | 0 |
 | `TPS2553DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/100/115 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 72 |  | 13/15 | 1 |
 | `TPS2553DRVR-1` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/100/115 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 72 |  | 13/15 | 0 |
+| `TPS2556DRBR` | Texas Instruments | VSON-8 | 1 | 2.5/–/6.5 | 0/–/5 | –/22/25 |  | 4.13/4.45/4.695 | –/95/120 | –/0.1/2 | 2000/3000/4000 |  | 41.5 |  | 13/15 | 0 |
+| `TPS2557DRBR` | Texas Instruments | VSON-8 | 1 | 2.5/–/6.5 | 0/–/5 | –/22/25 |  | 4.13/4.45/4.695 | –/95/120 | –/0.1/2 | 2000/3000/4000 |  | 41.5 |  | 13/15 | 0 |
 | `TPS2560DRCR` | Texas Instruments | VSON-10 | 2 | 2.5/–/6.5 | 0/–/2.5 | –/44/50 |  | 2.59/2.8/3.005 | –/100/125 | –/0.1/2 | 2000/3000/4000 |  | 47.8 |  | 12/15 | 0 |
 | `TPS2561DRCR` | Texas Instruments | VSON-10 | 2 | 2.5/–/6.5 | 0/–/2.5 | –/44/50 |  | 2.59/2.8/3.005 | –/100/125 | –/0.1/2 | 2000/3000/4000 |  | 47.8 |  | 12/15 | 0 |
+| `TPS25820DSSR` | Texas Instruments | WSON-12 | 1 | 4.5/–/5.5 | ≤1.5 | –/64/70 |  | 1.6/1.72/1.84 | –/310/355 | ≤1 | 500/800/1200 | 400/500/600 | 57.7 |  | 14/15 | 0 |
+| `TPS25821DSSR` | Texas Instruments | WSON-12 | 1 | 4.5/–/5.5 | ≤1.5 | –/64/70 |  | 1.6/1.72/1.84 | –/310/355 | ≤1 | 500/800/1200 | 400/500/600 | 57.7 |  | 14/15 | 0 |
+| `TPS25940ARVCR` | Texas Instruments | WQFN-20 | 1 | 2.7/–/18 | 5.2 | 34/42/49 | 12 | 4.78/5.2/5.62 | 140/199/260 | 6/15/20 | 250/370/500 |  | 38.1 |  | 13/15 | 0 |
+| `TPS25940LRVCR` | Texas Instruments | WQFN-20 | 1 | 2.7/–/18 | 5.2 | 34/42/49 | 12 | 4.78/5.2/5.62 | 140/199/260 | 6/15/20 | 250/370/500 |  | 38.1 |  | 13/15 | 0 |
+| `TPS259460ARPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.3 | 12 | 5.4/6.068/6.6 | –/428/610 | –/4.4/28.7 | 350 |  | 41.7 |  | 12/15 | 0 |
+| `TPS259460LRPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.3 | 12 | 5.4/6.068/6.6 | –/428/610 | –/4.4/28.7 | 350 |  | 41.7 |  | 12/15 | 0 |
+| `TPS259461ARPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.3 | 12 | 5.4/6.068/6.6 | –/428/610 | –/4.4/28.7 | 350 |  | 41.7 |  | 12/15 | 0 |
+| `TPS259461LRPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.3 | 12 | 5.4/6.068/6.6 | –/428/610 | –/4.4/28.7 | 350 |  | 41.7 |  | 12/15 | 0 |
 | `TPS259470ARPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.2 | 12 | 5.4/6.068/6.6 | –/428/610 | –/4.4/28.7 | 350 |  | 41.7 |  | 13/15 | 0 |
 | `TPS259470LRPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.2 | 12 | 5.4/6.068/6.6 | –/428/610 | –/4.4/28.7 | 350 |  | 41.7 |  | 13/15 | 0 |
 | `TPS259472ARPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/23 | ≤5.5 | 28.2 | 12 | 5.4/6.068/6.6 | –/426/610 | –/4.4/28.7 | 350 |  | 41.7 |  | 13/15 | 0 |
@@ -9350,11 +12896,79 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS259570DSGR` | Texas Instruments | WSON-8 | 1 | 2.7/–/18 | ≤4 | –/34/37 | 4 | 3.87/4.17/4.42 | –/175/250 | –/0.45/2 | 248 |  | 65.6 |  | 13/15 | 1 |
 | `TPS259571DSGR` | Texas Instruments | WSON-8 | 1 | 2.7/–/18 | ≤4 | –/34/37 | 4 | 3.87/4.17/4.42 | –/175/250 | –/0.45/2 | 248 |  | 65.6 |  | 13/15 | 1 |
 | `TPS259573DSGR` | Texas Instruments | WSON-8 | 1 | 2.7/–/18 | ≤4 | –/34/37 | 4 | 3.87/4.17/4.42 | –/175/250 | –/45/65 | 248 |  | 65.6 |  | 13/15 | 1 |
+| `TPS25961DRVR` | Texas Instruments | WSON-6 | 1 | 2.7/–/19 | ≤2 | –/106/177 | 12 | 1.189/1.45/1.711 | –/130/165 | –/0.6/1.5 | 1830 |  | 74.1 |  | 12/15 | 0 |
+| `TPS259620DDAR` | Texas Instruments | HSOIC-8 with pad | 1 | 2.7/–/19 | ≤2 | –/89/92.6 | 12 | 1.83/2.004/2.147 | –/206/266 | –/0.4/1.132 | 128.4 |  | 52.7 |  | 12/15 | 0 |
+| `TPS259621DDAR` | Texas Instruments | HSOIC-8 with pad | 1 | 2.7/–/19 | ≤2 | –/89/92.6 | 12 | 1.83/2.004/2.147 | –/206/266 | –/0.4/1.132 | 128.4 |  | 52.7 |  | 12/15 | 0 |
+| `TPS259630DDAR` | Texas Instruments | HSOIC-8 with pad | 1 | 2.7/–/19 | ≤2 | –/89/92.6 | 12 | 1.83/2.004/2.147 | –/193/259 | –/0.4/1.132 | 128.4 |  | 52.7 |  | 12/15 | 0 |
+| `TPS259631DDAR` | Texas Instruments | HSOIC-8 with pad | 1 | 2.7/–/19 | ≤2 | –/89/92.6 | 12 | 1.83/2.004/2.147 | –/193/259 | –/0.4/1.132 | 128.4 |  | 52.7 |  | 12/15 | 0 |
+| `TPS259813ARPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/16 | ≤10 | 5.81 | 12 | 9.8/10.76/11.73 | –/417/610 | –/3/25 | 490 | 455/488/530 | 49.7 |  | 14/15 | 0 |
+| `TPS259813LRPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/16 | ≤10 | 5.81 | 12 | 9.8/10.76/11.73 | –/417/610 | –/3/25 | 490 | 455/488/530 | 49.7 |  | 14/15 | 0 |
+| `TPS259814ARPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/16 | ≤10 | 5.81 | 12 | 9.8/10.76/11.73 | –/417/610 | –/3/25 | 490 | 455/488/530 | 49.7 |  | 14/15 | 0 |
+| `TPS259814LRPWR` | Texas Instruments | VQFN-HR-10 | 1 | 2.7/–/16 | ≤10 | 5.81 | 12 | 9.8/10.76/11.73 | –/417/610 | –/3/25 | 490 | 455/488/530 | 49.7 |  | 14/15 | 0 |
+| `TPS259822LNRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 3.3 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259822ONRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 3.3 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259823LNRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 5 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259823ONRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 5 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259824LNRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 12 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259824ONRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 12 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259827LNRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 12 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259827ONRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/24 | ≤15 | –/2.7/3.2 | 12 | 13.56/14.71/15.66 | –/800/1200 | –/3.67/20 | 1350 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259830LNRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/26 | ≤18 | –/2.7/3.2 | 12 | 7.1/8.13/8.96 | –/800/1000 | –/3.7/15 | 2097 |  | 34.6 |  | 12/15 | 0 |
+| `TPS259830ONRGER` | Texas Instruments | VQFN-24 with two pads | 1 | 2.7/–/26 | ≤18 | –/2.7/3.2 | 12 | 7.1/8.13/8.96 | –/800/1000 | –/3.7/15 | 2097 |  | 34.6 |  | 12/15 | 0 |
+| `TPS26600PWPR` | Texas Instruments | HTSSOP-16 with pad | 1 | 4.2/–/60 | 2.23 | 140/150/160 | 24 | 1.425/1.5/1.575 | 190/300/390 | 11/20/33 | 1600 |  | 38.6 |  | 13/15 | 0 |
+| `TPS26600RHFR` | Texas Instruments | VQFN-24 | 1 | 4.2/–/60 | 2.23 | 140/150/160 | 24 | 1.425/1.5/1.575 | 190/300/390 | 11/20/33 | 1600 |  | 30.2 |  | 13/15 | 0 |
+| `TPS26601RHFR` | Texas Instruments | VQFN-24 | 1 | 4.2/–/60 | 2.23 | 140/150/160 | 24 | 1.425/1.5/1.575 | 190/300/390 | 11/20/33 | 1600 |  | 30.2 |  | 13/15 | 0 |
+| `TPS26602PWPR` | Texas Instruments | HTSSOP-16 with pad | 1 | 4.2/–/60 | 2.23 | 140/150/160 | 24 | 1.425/1.5/1.575 | 190/300/390 | 11/20/33 | 1600 |  | 38.6 |  | 13/15 | 0 |
+| `TPS26602RHFR` | Texas Instruments | VQFN-24 | 1 | 4.2/–/60 | 2.23 | 140/150/160 | 24 | 1.425/1.5/1.575 | 190/300/390 | 11/20/33 | 1600 |  | 30.2 |  | 13/15 | 0 |
+| `TPS26630RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS26631PWPR` | Texas Instruments | HTSSOP-20 with pad | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 32.2 |  | 12/15 | 0 |
+| `TPS26631RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS26632RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS26633PWPR` | Texas Instruments | HTSSOP-20 with pad | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 32.2 |  | 12/15 | 0 |
+| `TPS26633RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS26635RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS26636PWPR` | Texas Instruments | HTSSOP-20 with pad | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 32.2 |  | 12/15 | 0 |
+| `TPS26637PWPR` | Texas Instruments | HTSSOP-20 with pad | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 32.2 |  | 12/15 | 0 |
+| `TPS26637RGER` | Texas Instruments | VQFN-24 | 1 | 4.5/–/60 | 6 | 26/30.44/34.5 | 24 | 5.58/6/6.42 | –/1380/1700 | –/21/60 | 350/495/700 |  | 31.4 |  | 12/15 | 0 |
+| `TPS27081ADDCR` | Texas Instruments | SOT-23-THIN-6 | 1 | 1/–/8 | ≤3 | –/32/55 | 4.5 |  |  | –/0.15/0.75 | 1.44 |  | 105 |  | 10/15 | 0 |
+| `SiP32408DNP-T1-GE4` | Vishay | TDFN-4 | 1 | 1.1/–/5.5 | ≤3.5 | –/44/50 | 5 |  | –/105/180 | ≤1 | 1200/2500/3800 |  | 170 |  | 13/15 | 0 |
+| `SiP32409DNP-T1-GE4` | Vishay | TDFN-4 | 1 | 1.1/–/5.5 | ≤3.5 | –/44/50 | 5 |  | –/105/180 | ≤1 | 1200/2500/3800 | –/217/280 | 170 |  | 14/15 | 0 |
+| `SiP32431DNP3-T1GE4` | Vishay | TDFN-4 | 1 | 1.5/–/5.5 | ≤1.4 | –/105/230 | 5 |  | –/5e-05/1 | ≤1 | –/140/180 |  | 170 |  | 12/15 | 0 |
+| `SiP32431DR3-T1GE3` | Vishay | SC-70-6 | 1 | 1.5/–/5.5 | ≤1.2 | –/147/230 | 5 |  | –/5e-05/1 | ≤1 | –/140/180 |  | 220 |  | 12/15 | 0 |
+| `SiP32508DT-T1-GE3` | Vishay | TSOT-23-6 | 1 | 1.1/–/5.5 | ≤3 | –/46/52 | 5 |  | –/105/180 | ≤1 | 1200/2500/3800 |  | 150 |  | 13/15 | 0 |
+| `SiP32509DT-T1-GE3` | Vishay | TSOT-23-6 | 1 | 1.1/–/5.5 | ≤3 | –/46/52 | 5 |  | –/105/180 | ≤1 | 1200/2500/3800 | –/217/280 | 150 |  | 14/15 | 0 |
+| `SiP32510DT-T1-GE3` | Vishay | TSOT-23-6 | 1 | 1.2/–/5.5 | ≤3 | –/46/52 | 5 |  | –/105/180 | ≤1 | 1300/1600/2200 | –/217/280 | 150 |  | 14/15 | 0 |
+| `CH213B` | WCH | SOT-23-5 | 2 | 2.2/–/5.5 | –/0.5/0.9 | 120/160/240 | 5 | 1.05/1.3/1.6 | –/3.6/10 | –/2.7/10 |  |  | 220 |  | 11/15 | 0 |
+| `CH213K` | WCH | SOT-23-3 | 1 | 2.2/–/5.5 | –/0.5/0.9 | 120/160/240 | 5 | 1.05/1.3/1.6 | –/3.6/10 | –/2.7/10 |  |  | 220 |  | 11/15 | 0 |
+| `CH213L` | WCH | DFN-6 with pad | 1 | 2.2/–/5.5 | –/0.5/0.9 | 120/160/240 | 5 | 1.05/1.3/1.6 | –/3.6/10 | –/2.7/10 |  |  | 140 |  | 11/15 | 0 |
+| `CH217A` | WCH | SOT-23-6 | 1 | 2.7/–/5.5 | ≤2.7 | 40/70/110 | 5 | 1.7/2/2.4 | 30/75/180 | –/0.1/3 |  |  | 220 |  | 9/15 | 0 |
+| `CH217K` | WCH | SOT-23-6 | 1 | 2.7/–/5.5 | ≤2.7 | 40/70/110 | 5 | 1.7/2/2.4 | 30/75/180 | –/0.1/3 |  |  | 220 |  | 9/15 | 0 |
+| `CH217S` | WCH | SOT-23-6 | 1 | 2.7/–/5.5 | ≤2.7 | 40/70/110 | 5 | 1.7/2/2.4 | 30/75/180 | –/0.1/3 |  |  | 220 |  | 9/15 | 0 |
 
-### References (292)
+### References (331)
 
 | MPN | Maker | Package | VREF V | tol % | TC ppm/K | dev mV | IK min mA | IK max mA | Z Ω | VK max V | VIN V | IQ µA | IOUT mA | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `LTC6655BHLS8-2.5#PBF` | Analog Devices | LCC-8 | 2.5 | ≤0.025 | –/1/2 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHLS8-4.096#PBF` | Analog Devices | LCC-8 | 4.096 | ≤0.025 | –/1/2 |  |  |  |  |  | 4.596/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHLS8-5#PBF` | Analog Devices | LCC-8 | 5 | ≤0.025 | –/1/2 |  |  |  |  |  | 5.5/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHMS8-1.25#PBF` | Analog Devices | MSOP-8 | 1.25 | ≤0.025 | –/1/2 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHMS8-2.048#PBF` | Analog Devices | MSOP-8 | 2.048 | ≤0.025 | –/1/2 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHMS8-2.5#PBF` | Analog Devices | MSOP-8 | 2.5 | ≤0.025 | –/1/2 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHMS8-3#PBF` | Analog Devices | MSOP-8 | 3 | ≤0.025 | –/1/2 |  |  |  |  |  | 3.5/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHMS8-3.3#PBF` | Analog Devices | MSOP-8 | 3.3 | ≤0.025 | –/1/2 |  |  |  |  |  | 3.8/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHMS8-4.096#PBF` | Analog Devices | MSOP-8 | 4.096 | ≤0.025 | –/1/2 |  |  |  |  |  | 4.596/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655BHMS8-5#PBF` | Analog Devices | MSOP-8 | 5 | ≤0.025 | –/1/2 |  |  |  |  |  | 5.5/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHLS8-2.5#PBF` | Analog Devices | LCC-8 | 2.5 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHLS8-4.096#PBF` | Analog Devices | LCC-8 | 4.096 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 4.596/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHLS8-5#PBF` | Analog Devices | LCC-8 | 5 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 5.5/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHMS8-1.25#PBF` | Analog Devices | MSOP-8 | 1.25 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHMS8-2.048#PBF` | Analog Devices | MSOP-8 | 2.048 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHMS8-2.5#PBF` | Analog Devices | MSOP-8 | 2.5 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 3/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHMS8-3#PBF` | Analog Devices | MSOP-8 | 3 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 3.5/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHMS8-3.3#PBF` | Analog Devices | MSOP-8 | 3.3 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 3.8/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHMS8-4.096#PBF` | Analog Devices | MSOP-8 | 4.096 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 4.596/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
+| `LTC6655CHMS8-5#PBF` | Analog Devices | MSOP-8 | 5 | ≤0.05 | –/2.5/5 |  |  |  |  |  | 5.5/–/13.2 | –/5000/7000 | ≤5 |  | 4/6 | 0 |
 | `LM4040B25FTA` | Diodes Incorporated | SOT-23-3 | 2.5 | ≤0.2 | –/15/100 |  | –/0.045/0.06 | ≤15 | –/0.3/0.8 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040B30FTA` | Diodes Incorporated | SOT-23-3 | 3 | ≤0.2 | –/15/100 |  | –/0.047/0.062 | ≤15 | –/0.4/0.9 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040B33FTA` | Diodes Incorporated | SOT-23-3 | 3.3 | ≤0.2 | –/15/100 |  | –/0.047/0.062 | ≤15 | –/0.4/0.9 |  |  |  |  |  | 5/6 | 0 |
@@ -9377,6 +12991,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TLV431BFTA` | Diodes Incorporated | SOT-23-3 | 1.234/1.24/1.246 | ≤0.484 |  | –/11/31 | –/0.055/0.08 | ≤15 | –/0.25/0.4 | ≤18 |  |  |  |  | 4/6 | 0 |
 | `TLV431BH6TA` | Diodes Incorporated | SOT-363 | 1.234/1.24/1.246 | ≤0.484 |  | –/11/31 | –/0.055/0.08 | ≤15 | –/0.25/0.4 | ≤18 |  |  |  |  | 4/6 | 0 |
 | `TLV431TFTA` | Diodes Incorporated | SOT-23-3 | 1.2375/1.24/1.2425 | ≤0.202 |  | –/11/31 | –/0.055/0.08 | ≤15 | –/0.25/0.4 | ≤18 |  |  |  |  | 4/6 | 0 |
+| `NCP51460SN33T1G` | onsemi | SOT-23 | 3.267/3.3/3.333 | ≤1 | 18 |  |  |  |  |  | 4.2/–/28 | –/140/200 | ≤20 |  | 4/6 | 0 |
 | `TL431ACDR2G` | onsemi | SOIC-8 | 2.47/2.495/2.52 | ≤1.002 |  | –/3/17 | –/0.5/1 | ≤100 | –/0.22/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `TL431AIDR2G` | onsemi | SOIC-8 | 2.47/2.495/2.52 | ≤1.002 |  | –/7/30 | –/0.5/1 | ≤100 | –/0.22/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `TL431AILPRAG` | onsemi | TO-92 | 2.47/2.495/2.52 | ≤1.002 |  | –/7/30 | –/0.5/1 | ≤100 | –/0.22/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
@@ -9388,6 +13003,16 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TL431BVLPRAG` | onsemi | TO-92 | 2.485/2.495/2.505 | ≤0.401 |  | –/3/17 | –/0.5/1 | ≤100 | –/0.14/0.3 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `TL431IDR2G` | onsemi | SOIC-8 | 2.44/2.495/2.55 | ≤2.204 |  | –/7/30 | –/0.5/1 | ≤100 | –/0.22/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `TL431ILPRAG` | onsemi | TO-92 | 2.44/2.495/2.55 | ≤2.204 |  | –/7/30 | –/0.5/1 | ≤100 | –/0.22/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
+| `ISL21080CIH315Z-TK` | Renesas | SOT-23 | 1.5 | ≤0.5 | ≤50 |  |  |  |  |  | 2.7/–/5.5 | –/0.31/1.5 | ≤7 |  | 3/6 | 0 |
+| `ISL21080CIH320Z-TK` | Renesas | SOT-23 | 2.048 | ≤0.3 | ≤50 |  |  |  |  |  | 2.7/–/5.5 | –/0.31/1.5 | ≤7 |  | 3/6 | 0 |
+| `ISL21080CIH325Z-TK` | Renesas | SOT-23 | 2.5 | ≤0.3 | ≤50 |  |  |  |  |  | 2.7/–/5.5 | –/0.31/1.5 | ≤7 |  | 3/6 | 0 |
+| `ISL21080CIH330Z-TK` | Renesas | SOT-23 | 3 | ≤0.2 | ≤50 |  |  |  |  |  | 3.2/–/5.5 | –/0.31/1.5 | ≤7 |  | 3/6 | 0 |
+| `ISL21080CIH333Z-TK` | Renesas | SOT-23 | 3.3 | ≤0.2 | ≤50 |  |  |  |  |  | 3.5/–/5.5 | –/0.31/1.5 | ≤10 |  | 3/6 | 0 |
+| `ISL21080CIH341Z-TK` | Renesas | SOT-23 | 4.096 | ≤0.2 | ≤50 |  |  |  |  |  | 4.5/–/8 | –/0.5/1.5 | ≤10 |  | 3/6 | 0 |
+| `ISL21080CIH350Z-TK` | Renesas | SOT-23 | 5 | ≤0.2 | ≤50 |  |  |  |  |  | 5.5/–/8 | –/0.5/1.5 | ≤10 |  | 3/6 | 0 |
+| `ISL21080DIH309Z-TK` | Renesas | SOT-23 | 0.9 | ≤0.7 | ≤50 |  |  |  |  |  | 2/–/5.5 | –/0.35/1.5 | ≤10 |  | 3/6 | 0 |
+| `ISL21080DIH310Z-TK` | Renesas | SOT-23 | 1.024 | ≤0.7 | ≤50 |  |  |  |  |  | 2.7/–/5.5 | –/0.31/1.5 | ≤7 |  | 3/6 | 0 |
+| `ISL21080DIH312Z-TK` | Renesas | SOT-23 | 1.25 | ≤0.6 | ≤50 |  |  |  |  |  | 2.7/–/5.5 | –/0.31/1.5 | ≤7 |  | 3/6 | 0 |
 | `ATL431AIDBZR` | Texas Instruments | SOT-23-3 | 2.475/2.5/2.525 | ≤1 |  | –/5/15 | –/0.02/0.035 | ≤100 | –/0.05/0.3 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `ATL431AQDBZR` | Texas Instruments | SOT-23-3 | 2.475/2.5/2.525 | ≤1 |  | –/6/34 | –/0.02/0.035 | ≤100 | –/0.05/0.3 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `ATL431BIDBZR` | Texas Instruments | SOT-23-3 | 2.487/2.5/2.512 | ≤0.52 |  | –/5/15 | –/0.02/0.035 | ≤100 | –/0.05/0.3 | ≤36 |  |  |  |  | 5/6 | 0 |
@@ -9473,6 +13098,14 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM4040D50IDCKR` | Texas Instruments | SC70-5 | 5 | ≤1 | –/20/150 |  | –/0.065/0.089 | ≤15 | –/0.5/1.5 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040D50QDBZR` | Texas Instruments | SOT-23-3 | 5 | ≤1 | –/20/150 |  | –/0.065/0.089 | ≤15 | –/0.5/1.1 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040D82IDBZR` | Texas Instruments | SOT-23-3 | 8.192 | ≤1.001 | –/20/150 |  | –/0.067/0.111 | ≤15 | –/0.6/1.9 |  |  |  |  |  | 5/6 | 0 |
+| `LM4041AIM3-1.2/NOPB` | Texas Instruments | SOT-23-3 | 1.225 | ≤0.1 | –/15/100 |  | –/0.045/0.06 | ≤12 | –/0.5/1.5 |  |  |  |  |  | 4/6 | 0 |
+| `LM4041BIM3-1.2/NOPB` | Texas Instruments | SOT-23-3 | 1.225 | ≤0.2 | –/15/100 |  | –/0.045/0.06 | ≤12 | –/0.5/1.5 |  |  |  |  |  | 4/6 | 0 |
+| `LM4041CIM3-1.2/NOPB` | Texas Instruments | SOT-23-3 | 1.225 | ≤0.5 | –/15/100 |  | –/0.045/0.06 | ≤12 | –/0.5/1.5 |  |  |  |  |  | 4/6 | 0 |
+| `LM4041DIM3-1.2/NOPB` | Texas Instruments | SOT-23-3 | 1.225 | ≤1 | –/15/150 |  | ≤0.065 | ≤12 | ≤2 |  |  |  |  |  | 4/6 | 0 |
+| `LM4041EIM3-1.2/NOPB` | Texas Instruments | SOT-23-3 | 1.225 | ≤2 | –/15/150 |  | ≤0.065 | ≤12 | ≤2 |  |  |  |  |  | 4/6 | 0 |
+| `REF102AU` | Texas Instruments | SOIC-8 | 9.99/10/10.01 | ≤0.1 | ≤10 |  |  |  |  |  | 11.4/–/36 | ≤1400 | ≤10 |  | 3/6 | 0 |
+| `REF102BU` | Texas Instruments | SOIC-8 | 9.995/10/10.005 | ≤0.05 | ≤5 |  |  |  |  |  | 11.4/–/36 | ≤1400 | ≤10 |  | 3/6 | 0 |
+| `REF102CU` | Texas Instruments | SOIC-8 | 9.9975/10/10.0025 | ≤0.025 | ≤2.5 |  |  |  |  |  | 11.4/–/36 | ≤1400 | ≤10 |  | 3/6 | 0 |
 | `REF2025AIDDCR` | Texas Instruments | SOT-23-5 thin | 2.5 | ≤0.05 | –/3/8 |  |  |  |  |  | 2.52/–/5.5 | –/360/430 | ≤20 |  | 4/6 | 0 |
 | `REF2030AIDDCR` | Texas Instruments | SOT-23-5 thin | 3 | ≤0.05 | –/3/8 |  |  |  |  |  | 3.02/–/5.5 | –/360/430 | ≤20 |  | 4/6 | 0 |
 | `REF2033AIDDCR` | Texas Instruments | SOT-23-5 thin | 3.3 | ≤0.05 | –/3/8 |  |  |  |  |  | 3.32/–/5.5 | –/360/430 | ≤20 |  | 4/6 | 0 |
@@ -10001,6 +13634,394 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `2SK209-GR` | Toshiba | SC-59 | N | ≤50 | 0.2/–/1.5 | 2.6/–/6.5 | 0.004/0.015/– |  | 13 | 3 |  | ≤1 |  | 9/15 | 0 |
 | `2SK508G-K51-AE3-R` | UTC | SOT-23-3 | N | ≤15 | 0.6/1.4/3.5 | 10/–/20 | 0.014/0.026/– |  | 4.8 | 1.6 |  | ≤1 |  | 9/15 | 0 |
 | `2SK508G-K53-AE3-R` | UTC | SOT-23-3 | N | ≤15 | 0.6/1.4/3.5 | 25/–/50 | 0.014/0.026/– |  | 4.8 | 1.6 |  | ≤1 |  | 10/15 | 0 |
+
+### Supervisors (344)
+
+| MPN | Maker | Package | falls below V | at 25 C V | hysteresis mV | time-out ms | valid from V | supply V | I A | max A | dip µs | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `TPV803L-3STR` | 3PEAK | SOT-23 | 4.5/4.63/4.75 |  | 9.26 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV803M-3STR` | 3PEAK | SOT-23 | 4.25/4.38/4.5 |  | 8.76 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV803R-3STR` | 3PEAK | SOT-23 | 2.55/2.63/2.7 |  | 5.26 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV803S-3STR` | 3PEAK | SOT-23 | 2.85/2.93/3 |  | 5.86 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV803T-3STR` | 3PEAK | SOT-23 | 3/3.08/3.15 |  | 6.16 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809L-3STR` | 3PEAK | SOT-23 | 4.5/4.63/4.75 |  | 9.26 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809M-3STR` | 3PEAK | SOT-23 | 4.25/4.38/4.5 |  | 8.76 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809R-3STR` | 3PEAK | SOT-23 | 2.55/2.63/2.7 |  | 5.26 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809S-3STR` | 3PEAK | SOT-23 | 2.85/2.93/3 |  | 5.86 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809T-3STR` | 3PEAK | SOT-23 | 3/3.08/3.15 |  | 6.16 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809V-3STR` | 3PEAK | SOT-23 | 1.51/1.58/1.63 |  | 3.16 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809W-3STR` | 3PEAK | SOT-23 | 1.62/1.67/1.71 |  | 3.34 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809Y-3STR` | 3PEAK | SOT-23 | 2.12/2.19/2.25 |  | 4.38 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV809Z-3STR` | 3PEAK | SOT-23 | 2.25/2.32/2.38 |  | 4.64 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV811L-5TR` | 3PEAK | SOT-23-5 | 4.5/4.63/4.75 |  | 9.26 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV811M-5TR` | 3PEAK | SOT-23-5 | 4.25/4.38/4.5 |  | 8.76 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV811R-5TR` | 3PEAK | SOT-23-5 | 2.55/2.63/2.7 |  | 5.26 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV811S-5TR` | 3PEAK | SOT-23-5 | 2.85/2.93/3 |  | 5.86 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `TPV811T-5TR` | 3PEAK | SOT-23-5 | 3/3.08/3.15 |  | 6.16 | 140/200/280 | ≥1 | 1/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `CN803R` | Consonance | SOT23-3 | 2.56/2.63/2.7 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN803S` | Consonance | SOT23-3 | 2.86/2.93/3 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN809J` | Consonance | SOT23-3 | 3.89/4/4.11 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN809L` | Consonance | SOT23-3 | 4.51/4.63/4.75 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN809M` | Consonance | SOT23-3 | 4.25/4.38/4.5 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN809R` | Consonance | SOT23-3 | 2.56/2.63/2.7 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN809S` | Consonance | SOT23-3 | 2.86/2.93/3 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN809T` | Consonance | SOT23-3 | 3/3.08/3.15 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN810L` | Consonance | SOT23-3 | 4.51/4.63/4.75 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN810M` | Consonance | SOT23-3 | 4.25/4.38/4.5 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN810R` | Consonance | SOT23-3 | 2.56/2.63/2.7 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN810S` | Consonance | SOT23-3 | 2.86/2.93/3 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `CN810T` | Consonance | SOT23-3 | 3/3.08/3.15 |  |  | 140/240/400 | ≥1.15 | 1.15/–/5.5 | –/3.2e-06/6e-06 | –/4e-06/7.5e-06 | 10 |  | 13/15 | 0 |
+| `APX803-23SAG-7` | Diodes Incorporated | SOT-23 |  | 2.21/2.25/2.3 | 40 | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803-26SAG-7` | Diodes Incorporated | SOT-23 |  | 2.59/2.63/2.66 | 40 | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803-29SAG-7` | Diodes Incorporated | SOT-23 |  | 2.89/2.93/2.96 | 40 | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803-31SAG-7` | Diodes Incorporated | SOT-23 |  | 3.04/3.08/3.13 | 40 | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803-40SAG-7` | Diodes Incorporated | SOT-23 |  | 3.94/4/4.06 | 40 | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803-44SAG-7` | Diodes Incorporated | SOT-23 |  | 4.31/4.38/4.45 | 40 | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803-46SAG-7` | Diodes Incorporated | SOT-23 |  | 4.56/4.63/4.7 | 40 | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803D-29SAG-7` | Diodes Incorporated | SOT-23 |  | 2.89/2.93/2.96 | 40 | 1/–/3.3 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 13/15 | 0 |
+| `APX803S-23SA-7` | Diodes Incorporated | SOT-23 |  | 2.21/2.25/2.3 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-26SA-7` | Diodes Incorporated | SOT-23 |  | 2.59/2.63/2.67 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-29SA-7` | Diodes Incorporated | SOT-23 |  | 2.89/2.93/2.97 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-29SR-7` | Diodes Incorporated | SOT-23 |  | 2.89/2.93/2.97 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-31SA-7` | Diodes Incorporated | SOT-23 |  | 3.04/3.08/3.13 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-31SR-7` | Diodes Incorporated | SOT-23 |  | 3.04/3.08/3.13 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-40SA-7` | Diodes Incorporated | SOT-23 |  | 3.94/4/4.06 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-44SA-7` | Diodes Incorporated | SOT-23 |  | 4.31/4.38/4.45 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-46SA-7` | Diodes Incorporated | SOT-23 |  | 4.56/4.63/4.7 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S-46SR-7` | Diodes Incorporated | SOT-23 |  | 4.56/4.63/4.7 |  | 140/240/280 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S00-29SA-7` | Diodes Incorporated | SOT-23 |  | 2.89/2.93/2.97 |  | 1/1.7/3.3 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S00-31SA-7` | Diodes Incorporated | SOT-23 |  | 3.04/3.08/3.13 |  | 1/1.7/3.3 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S05-29SA-7` | Diodes Incorporated | SOT-23 |  | 2.89/2.93/2.97 |  | 20/50/70 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S05-31SA-7` | Diodes Incorporated | SOT-23 |  | 3.04/3.08/3.13 |  | 20/50/70 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX803S05-44SA-7` | Diodes Incorporated | SOT-23 |  | 4.31/4.38/4.45 |  | 20/50/70 | ≥1 | 1/–/5.5 | 1e-05 | ≤1.5e-05 |  |  | 11/15 | 0 |
+| `APX811-23UG-7` | Diodes Incorporated | SOT-143 |  | 2.22/2.25/2.28 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX811-26UG-7` | Diodes Incorporated | SOT-143 |  | 2.59/2.63/2.67 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX811-29UG-7` | Diodes Incorporated | SOT-143 |  | 2.89/2.93/2.98 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX811-31UG-7` | Diodes Incorporated | SOT-143 |  | 3.03/3.08/3.13 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX811-40UG-7` | Diodes Incorporated | SOT-143 |  | 3.94/4/4.06 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX811-44UG-7` | Diodes Incorporated | SOT-143 |  | 4.31/4.38/4.45 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX811-46UG-7` | Diodes Incorporated | SOT-143 |  | 4.56/4.63/4.7 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX812-26UG-7` | Diodes Incorporated | SOT-143 |  | 2.59/2.63/2.67 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX812-29UG-7` | Diodes Incorporated | SOT-143 |  | 2.89/2.93/2.98 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX812-31UG-7` | Diodes Incorporated | SOT-143 |  | 3.03/3.08/3.13 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX812-44UG-7` | Diodes Incorporated | SOT-143 |  | 4.31/4.38/4.45 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `APX812-46UG-7` | Diodes Incorporated | SOT-143 |  | 4.56/4.63/4.7 |  | 140/200/280 | ≥1 | 1.1/–/5.5 | 3e-05 | ≤4e-05 |  |  | 11/15 | 0 |
+| `MCP102T-195I/TT` | Microchip | SOT-23 | 1.853/1.9/1.948 | 1.872/1.9/1.929 | 19/–/114 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 14/15 | 0 |
+| `MCP102T-300E/TT` | Microchip | SOT-23 | 2.857/2.93/3.003 | 2.886/2.93/2.974 | 29/–/176 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP102T-315E/TT` | Microchip | SOT-23 | 3.003/3.08/3.157 | 3.034/3.08/3.126 | 31/–/185 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP103T-270E/TT` | Microchip | SOT-23 | 2.564/2.63/2.696 | 2.591/2.63/2.67 | 26/–/158 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP103T-300E/TT` | Microchip | SOT-23 | 2.857/2.93/3.003 | 2.886/2.93/2.974 | 29/–/176 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP103T-315E/TT` | Microchip | SOT-23 | 3.003/3.08/3.157 | 3.034/3.08/3.126 | 31/–/185 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP103T-475E/TT` | Microchip | SOT-23 | 4.514/4.63/4.746 | 4.561/4.63/4.7 | 46/–/278 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP111T-195I/LB` | Microchip | SC-70 | 1.853/1.9/1.948 | 1.872/1.9/1.929 | 19/–/114 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 14/15 | 0 |
+| `MCP111T-240E/LB` | Microchip | SC-70 | 2.262/2.32/2.378 | 2.285/2.32/2.355 | 23/–/139 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP111T-270E/LB` | Microchip | SC-70 | 2.564/2.63/2.696 | 2.591/2.63/2.67 | 26/–/158 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP111T-290E/LB` | Microchip | SC-70 | 2.828/2.9/2.973 | 2.857/2.9/2.944 | 29/–/174 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP111T-300E/LB` | Microchip | SC-70 | 2.857/2.93/3.003 | 2.886/2.93/2.974 | 29/–/176 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP111T-315E/LB` | Microchip | SC-70 | 3.003/3.08/3.157 | 3.034/3.08/3.126 | 31/–/185 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP111T-450E/LB` | Microchip | SC-70 | 4.271/4.38/4.49 | 4.314/4.38/4.446 | 44/–/263 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP111T-475E/LB` | Microchip | SC-70 | 4.514/4.63/4.746 | 4.561/4.63/4.7 | 46/–/278 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP112T-290E/LB` | Microchip | SC-70 | 2.828/2.9/2.973 | 2.857/2.9/2.944 | 29/–/174 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP112T-300E/LB` | Microchip | SC-70 | 2.857/2.93/3.003 | 2.886/2.93/2.974 | 29/–/176 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 14/15 | 0 |
+| `MCP112T-315E/LB` | Microchip | SC-70 | 3.003/3.08/3.157 | 3.034/3.08/3.126 | 31/–/185 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 13/15 | 0 |
+| `MCP112T-475E/LB` | Microchip | SC-70 | 4.514/4.63/4.746 | 4.561/4.63/4.7 | 46/–/278 | 0.09 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤1.75e-06 |  |  | 14/15 | 0 |
+| `MCP120T-300I/TT` | Microchip | SOT-23 | 2.85/2.925/3 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP120T-315I/TT` | Microchip | SOT-23 | 3/3.075/3.15 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP120T-450I/TT` | Microchip | SOT-23 | 4.25/4.375/4.5 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP120T-475I/TT` | Microchip | SOT-23 | 4.5/4.625/4.75 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP121T-240E/TT` | Microchip | SOT-23 | 2.262/2.32/2.378 | 2.285/2.32/2.355 | 23/–/139 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP121T-270E/TT` | Microchip | SOT-23 | 2.564/2.63/2.696 | 2.591/2.63/2.67 | 26/–/158 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP121T-300E/TT` | Microchip | SOT-23 | 2.857/2.93/3.003 | 2.886/2.93/2.974 | 29/–/176 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP121T-315E/TT` | Microchip | SOT-23 | 3.003/3.08/3.157 | 3.034/3.08/3.126 | 31/–/185 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP121T-450E/TT` | Microchip | SOT-23 | 4.271/4.38/4.49 | 4.314/4.38/4.446 | 44/–/263 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 14/15 | 0 |
+| `MCP121T-475E/TT` | Microchip | SOT-23 | 4.514/4.63/4.746 | 4.561/4.63/4.7 | 46/–/278 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤2e-05 |  |  | 13/15 | 0 |
+| `MCP130T-270I/TT` | Microchip | SOT-23 | 2.55/2.625/2.7 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP130T-300I/TT` | Microchip | SOT-23 | 2.85/2.925/3 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP130T-315I/TT` | Microchip | SOT-23 | 3/3.075/3.15 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP130T-450I/TT` | Microchip | SOT-23 | 4.25/4.375/4.5 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP130T-460I/TT` | Microchip | SOT-23 | 4.35/4.475/4.6 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP130T-475I/TT` | Microchip | SOT-23 | 4.5/4.625/4.75 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP130T-485I/TT` | Microchip | SOT-23 | 4.6/4.725/4.85 |  | 50 | 150/350/700 | ≥1 | 1/–/5.5 | –/4.5e-05/6e-05 | ≤6e-05 |  |  | 12/15 | 0 |
+| `MCP131T-300E/TT` | Microchip | SOT-23 | 2.857/2.93/3.003 | 2.886/2.93/2.974 | 29/–/176 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤9e-05 |  |  | 13/15 | 0 |
+| `MCP131T-315E/TT` | Microchip | SOT-23 | 3.003/3.08/3.157 | 3.034/3.08/3.126 | 31/–/185 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤9e-05 |  |  | 14/15 | 0 |
+| `MCP131T-475E/TT` | Microchip | SOT-23 | 4.514/4.63/4.746 | 4.561/4.63/4.7 | 46/–/278 | 80/120/180 | ≥1 | 1/–/5.5 | ≤1.75e-06 | ≤9e-05 |  |  | 13/15 | 0 |
+| `MIC803-26D3VM3-TR` | Microchip | SOT-23 | 2.55/2.63/2.7 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-29D2VC3-TR` | Microchip | SC-70 | 2.82/2.93/3 |  |  | 20/35/44 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 13/15 | 0 |
+| `MIC803-29D3VC3-TR` | Microchip | SC-70 | 2.82/2.93/3 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 13/15 | 0 |
+| `MIC803-29D3VM3-TR` | Microchip | SOT-23 | 2.82/2.93/3 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 13/15 | 0 |
+| `MIC803-29D4VM3-TR` | Microchip | SOT-23 | 2.82/2.93/3 |  |  | 1120/1800/2400 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 13/15 | 0 |
+| `MIC803-30D3VM3-TR` | Microchip | SOT-23 | 2.93/3/3.08 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-31D2VM3-TR` | Microchip | SOT-23 | 3/3.08/3.15 |  |  | 20/35/44 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-31D3VM3-TR` | Microchip | SOT-23 | 3/3.08/3.15 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/4.5e-06/1e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-40D3VC3-TR` | Microchip | SC-70 | 3.89/4/4.1 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1.5e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-40D3VM3-TR` | Microchip | SOT-23 | 3.89/4/4.1 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1.5e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-41D3VM3-TR` | Microchip | SOT-23 | 4/4.1/4.2 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1.5e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-44D3VM3-TR` | Microchip | SOT-23 | 4.25/4.38/4.5 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1.5e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `MIC803-46D3VM3-TR` | Microchip | SOT-23 | 4.5/4.63/4.75 |  |  | 140/230/360 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1.5e-05 | ≤1.8e-05 |  |  | 12/15 | 0 |
+| `CAT811LTBI-GT3` | onsemi | SOT-143-4 | 4.5/–/4.75 | 4.56/4.63/4.7 |  | 140/240/400 | ≤1 | 1.2/–/5.5 | –/8e-06/2e-05 | ≤2e-05 | 4 |  | 11/15 | 0 |
+| `CAT811STBI-GT3` | onsemi | SOT-143-4 | 2.85/–/3 | 2.89/2.93/2.96 |  | 140/240/400 | ≤1 | 1.2/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 | 4 |  | 11/15 | 0 |
+| `CAT811TTBI-GT3` | onsemi | SOT-143-4 | 3/–/3.15 | 3.04/3.08/3.11 |  | 140/240/400 | ≤1 | 1.2/–/5.5 | –/6e-06/1.5e-05 | ≤1.5e-05 | 4 |  | 11/15 | 0 |
+| `MAX803SQ308T1G` | onsemi | SC-70 | 3/–/3.15 | 3.04/3.08/3.11 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX803SQ438T1G` | onsemi | SC-70 | 4.27/–/4.49 | 4.31/4.38/4.45 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809HTRG` | onsemi | SOT-23 | 4.43/–/4.67 | 4.48/4.55/4.62 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809JTRG` | onsemi | SOT-23 | 3.9/–/4.1 | 3.94/4/4.06 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809LTRG` | onsemi | SOT-23 | 4.5/–/4.75 | 4.56/4.63/4.7 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809MTRG` | onsemi | SOT-23 | 4.27/–/4.49 | 4.31/4.38/4.45 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809RTRG` | onsemi | SOT-23 | 2.56/–/2.7 | 2.59/2.63/2.66 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809SN120T1G` | onsemi | SOT-23 | 1.17/–/1.23 | 1.18/1.2/1.22 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 13/15 | 0 |
+| `MAX809SN160T1G` | onsemi | SOT-23 | 1.56/–/1.64 | 1.58/1.6/1.62 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809SN232T1G` | onsemi | SOT-23 | 2.25/–/2.38 | 2.28/2.32/2.35 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809SN293D1T1G` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 1/–/3.3 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 14/15 | 0 |
+| `MAX809SN293D3T1G` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 100/–/330 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 14/15 | 0 |
+| `MAX809SN490T1G` | onsemi | SOT-23 | 4.78/–/5.02 | 4.83/4.9/4.97 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 14/15 | 0 |
+| `MAX809SQ308T1G` | onsemi | SC-70 | 3/–/3.16 | 3.04/3.08/3.11 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX809STRG` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 14/15 | 0 |
+| `MAX809TTRG` | onsemi | SOT-23 | 3/–/3.16 | 3.04/3.08/3.11 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX810LTRG` | onsemi | SOT-23 | 4.5/–/4.75 | 4.56/4.63/4.7 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX810MTRG` | onsemi | SOT-23 | 4.27/–/4.49 | 4.31/4.38/4.45 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX810RTRG` | onsemi | SOT-23 | 2.56/–/2.7 | 2.59/2.63/2.66 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `MAX810STRG` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 14/15 | 0 |
+| `MAX810TTRG` | onsemi | SOT-23 | 3/–/3.16 | 3.04/3.08/3.11 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP300LSN27T1G` | onsemi | TSOP-5 | 2.619/–/2.781 | 2.646/2.7/2.754 | 81/135/189 | –/0.115/0.3 | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 | 5 |  | 13/15 | 0 |
+| `NCP300LSN30T1G` | onsemi | TSOP-5 | 2.91/–/3.09 | 2.94/3/3.06 | 90/150/210 | –/0.115/0.3 | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 | 5 |  | 13/15 | 0 |
+| `NCP300LSN45T1G` | onsemi | TSOP-5 | 4.365/–/4.635 | 4.41/4.5/4.59 | 135/225/315 | –/0.13/0.3 | –/0.65/0.8 | 0.8/–/10 | –/5.2e-07/1.4e-06 | ≤1.4e-06 | 5 |  | 13/15 | 0 |
+| `NCP301LSN27T1G` | onsemi | TSOP-5 | 2.619/–/2.781 | 2.646/2.7/2.754 | 81/135/189 | ≤0.3 | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 | 5 |  | 13/15 | 0 |
+| `NCP301LSN30T1G` | onsemi | TSOP-5 | 2.91/–/3.09 | 2.94/3/3.06 | 90/150/210 | ≤0.3 | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 | 5 |  | 13/15 | 0 |
+| `NCP301LSN45T1G` | onsemi | TSOP-5 | 4.365/–/4.635 | 4.41/4.5/4.59 | 135/225/315 | ≤0.3 | –/0.65/0.8 | 0.8/–/10 | –/5.2e-07/1.4e-06 | ≤1.4e-06 | 5 |  | 13/15 | 0 |
+| `NCP302LSN27T1G` | onsemi | TSOP-5 | 2.619/–/2.781 | 2.646/2.7/2.754 | 81/135/189 |  | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCP302LSN30T1G` | onsemi | TSOP-5 | 2.91/–/3.09 | 2.94/3/3.06 | 90/150/210 |  | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCP302LSN45T1G` | onsemi | TSOP-5 | 4.365/–/4.635 | 4.41/4.5/4.59 | 135/225/315 |  | –/0.65/0.8 | 0.8/–/10 | –/5.2e-07/1.4e-06 | ≤1.4e-06 |  |  | 11/15 | 0 |
+| `NCP303LSN20T1G` | onsemi | TSOP-5 | 1.94/–/2.06 | 1.96/2/2.04 | 60/100/140 |  | –/0.65/0.8 | 0.8/–/10 | –/4.8e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCP303LSN27T1G` | onsemi | TSOP-5 | 2.619/–/2.781 | 2.646/2.7/2.754 | 81/135/189 |  | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCP303LSN30T1G` | onsemi | TSOP-5 | 2.91/–/3.09 | 2.94/3/3.06 | 90/150/210 |  | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCP303LSN45T1G` | onsemi | TSOP-5 | 4.365/–/4.635 | 4.41/4.5/4.59 | 135/225/315 |  | –/0.65/0.8 | 0.8/–/10 | –/5.2e-07/1.4e-06 | ≤1.4e-06 |  |  | 11/15 | 0 |
+| `NCP803SN120T1G` | onsemi | SOT-23 | 1.17/–/1.23 | 1.18/1.2/1.22 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 13/15 | 0 |
+| `NCP803SN160T1G` | onsemi | SOT-23 | 1.56/–/1.64 | 1.58/1.6/1.62 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN232T1G` | onsemi | SOT-23 | 2.26/–/2.38 | 2.29/2.32/2.35 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN263T1G` | onsemi | SOT-23 | 2.55/–/2.7 | 2.59/2.63/2.66 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN293D1T1G` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 1/–/3.3 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN293D2T1G` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 20/–/66 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN293D3T1G` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 100/–/330 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN293T1G` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN308T1G` | onsemi | SOT-23 | 3/–/3.15 | 3.04/3.08/3.11 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN400T1G` | onsemi | SOT-23 | 3.9/–/4.1 | 3.94/4/4.06 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCP803SN463T1G` | onsemi | SOT-23 | 4.51/–/4.75 | 4.56/4.63/4.7 |  | 140/–/460 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 14/15 | 0 |
+| `NCV300LSN28T1G` | onsemi | TSOP-5 | 2.716/–/2.884 | 2.744/2.8/2.856 | 84/140/196 | –/0.115/0.3 | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 | 5 |  | 13/15 | 0 |
+| `NCV301LSN22T1G` | onsemi | TSOP-5 | 2.134/–/2.266 | 2.156/2.2/2.244 | 66/110/154 | ≤0.3 | –/0.65/0.8 | 0.8/–/10 | –/4.8e-07/1.3e-06 | ≤1.3e-06 | 5 |  | 13/15 | 0 |
+| `NCV301LSN28T1G` | onsemi | TSOP-5 | 2.716/–/2.884 | 2.744/2.8/2.856 | 84/140/196 | ≤0.3 | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 | 5 |  | 13/15 | 0 |
+| `NCV303LSN20T1G` | onsemi | TSOP-5 | 1.94/–/2.06 | 1.96/2/2.04 | 60/100/140 |  | –/0.65/0.8 | 0.8/–/10 | –/4.8e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCV303LSN27T1G` | onsemi | TSOP-5 | 2.619/–/2.781 | 2.646/2.7/2.754 | 81/135/189 |  | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCV303LSN30T1G` | onsemi | TSOP-5 | 2.91/–/3.09 | 2.94/3/3.06 | 90/150/210 |  | –/0.65/0.8 | 0.8/–/10 | –/5e-07/1.3e-06 | ≤1.3e-06 |  |  | 11/15 | 0 |
+| `NCV303LSN45T1G` | onsemi | TSOP-5 | 4.365/–/4.635 | 4.41/4.5/4.59 | 135/225/315 |  | –/0.65/0.8 | 0.8/–/10 | –/5.2e-07/1.4e-06 | ≤1.4e-06 |  |  | 11/15 | 0 |
+| `NCV803SQ308D2T1G` | onsemi | SC-70 | 3/–/3.15 | 3.04/3.08/3.11 |  | 20/–/66 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 | 5 |  | 13/15 | 0 |
+| `NCV809SN293D2T1G` | onsemi | SOT-23 | 2.85/–/3 | 2.89/2.93/2.96 |  | 20/–/66 | ≥1 | 1.2/–/5.5 | 5e-07 | ≤2.5e-06 |  |  | 14/15 | 0 |
+| `SGM803-JXN3/TR` | SG Micro | SOT-23-3 | 3.8/–/4.2 | 3.92/4/4.08 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.7e-05/3e-05 | ≤5e-05 |  |  | 13/15 | 0 |
+| `SGM803-LXN3/TR` | SG Micro | SOT-23-3 | 4.4/–/4.86 | 4.537/4.63/4.723 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.7e-05/3e-05 | ≤5e-05 |  |  | 13/15 | 0 |
+| `SGM803-MXN3/TR` | SG Micro | SOT-23-3 | 4.16/–/4.56 | 4.292/4.38/4.468 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.7e-05/3e-05 | ≤5e-05 |  |  | 13/15 | 0 |
+| `SGM803-RXN3/TR` | SG Micro | SOT-23-3 | 2.5/–/2.76 | 2.564/2.63/2.696 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM803-SXN3/TR` | SG Micro | SOT-23-3 | 2.78/–/3.08 | 2.857/2.93/3.003 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM803-TXN3/TR` | SG Micro | SOT-23-3 | 2.92/–/3.23 | 3.003/3.08/3.157 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM803-XXN3/TR` | SG Micro | SOT-23-3 | 1.55/–/1.71 | 1.589/1.63/1.671 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 12/15 | 0 |
+| `SGM803-ZXN3/TR` | SG Micro | SOT-23-3 | 2.22/–/2.42 | 2.262/2.32/2.378 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM809-JXN3/TR` | SG Micro | SOT-23-3 | 3.8/–/4.2 | 3.92/4/4.08 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.7e-05/3e-05 | ≤5e-05 |  |  | 13/15 | 0 |
+| `SGM809-LXN3/TR` | SG Micro | SOT-23-3 | 4.4/–/4.86 | 4.537/4.63/4.723 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.7e-05/3e-05 | ≤5e-05 |  |  | 13/15 | 0 |
+| `SGM809-MXN3/TR` | SG Micro | SOT-23-3 | 4.16/–/4.56 | 4.292/4.38/4.468 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.7e-05/3e-05 | ≤5e-05 |  |  | 13/15 | 0 |
+| `SGM809-RXN3/TR` | SG Micro | SOT-23-3 | 2.5/–/2.76 | 2.564/2.63/2.696 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM809-SXN3/TR` | SG Micro | SOT-23-3 | 2.78/–/3.08 | 2.857/2.93/3.003 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM809-TXN3/TR` | SG Micro | SOT-23-3 | 2.92/–/3.23 | 3.003/3.08/3.157 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM809-XXN3/TR` | SG Micro | SOT-23-3 | 1.55/–/1.71 | 1.589/1.63/1.671 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 12/15 | 0 |
+| `SGM809-ZXN3/TR` | SG Micro | SOT-23-3 | 2.22/–/2.42 | 2.262/2.32/2.378 |  | 150/240/560 | ≥1 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM810-LXN3/TR` | SG Micro | SOT-23-3 | 4.4/–/4.86 | 4.537/4.63/4.723 |  | 150/240/560 | ≥1.8 | 1.2/–/5.5 | –/1.7e-05/3e-05 | ≤5e-05 |  |  | 13/15 | 0 |
+| `SGM810-SXN3/TR` | SG Micro | SOT-23-3 | 2.78/–/3.08 | 2.857/2.93/3.003 |  | 150/240/560 | ≥1.8 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `SGM810-TXN3/TR` | SG Micro | SOT-23-3 | 2.92/–/3.23 | 3.003/3.08/3.157 |  | 150/240/560 | ≥1.8 | 1.2/–/5.5 | –/1.3e-05/2.5e-05 | ≤4.5e-05 |  |  | 13/15 | 0 |
+| `STM809LWX6F` | STMicroelectronics | SOT23-3 | 4.5/–/4.75 | 4.56/4.63/4.7 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/7e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `STM809MWX6F` | STMicroelectronics | SOT23-3 | 4.25/–/4.5 | 4.31/4.38/4.45 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/7e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `STM809RWX6F` | STMicroelectronics | SOT23-3 | 2.55/–/2.7 | 2.59/2.63/2.66 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1e-05 | ≤1e-05 |  |  | 12/15 | 0 |
+| `STM809SWX6F` | STMicroelectronics | SOT23-3 | 2.85/–/3 | 2.89/2.93/2.96 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1e-05 | ≤1e-05 |  |  | 12/15 | 0 |
+| `STM809TWX6F` | STMicroelectronics | SOT23-3 | 3/–/3.15 | 3.04/3.08/3.11 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1e-05 | ≤1e-05 |  |  | 12/15 | 0 |
+| `STM811LW16F` | STMicroelectronics | SOT143-4 | 4.5/–/4.75 | 4.56/4.63/4.7 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/7e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `STM811MW16F` | STMicroelectronics | SOT143-4 | 4.25/–/4.5 | 4.31/4.38/4.45 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/7e-06/1.5e-05 | ≤1.5e-05 |  |  | 12/15 | 0 |
+| `STM811RW16F` | STMicroelectronics | SOT143-4 | 2.55/–/2.7 | 2.59/2.63/2.66 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1e-05 | ≤1e-05 |  |  | 12/15 | 0 |
+| `STM811SW16F` | STMicroelectronics | SOT143-4 | 2.85/–/3 | 2.89/2.93/2.96 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1e-05 | ≤1e-05 |  |  | 12/15 | 0 |
+| `STM811TW16F` | STMicroelectronics | SOT143-4 | 3/–/3.15 | 3.04/3.08/3.11 |  | 140/210/280 | ≥1 | 1.2/–/5.5 | –/5.5e-06/1e-05 | ≤1e-05 |  |  | 12/15 | 0 |
+| `LM809M3X-2.63/NOPB` | Texas Instruments | SOT-23-3 | 2.55/–/2.7 | 2.59/2.63/2.66 |  | 140/240/560 | ≥1 | 1.2/–/5.5 | –/1.5e-05/5e-05 | ≤0.0001 |  |  | 12/15 | 0 |
+| `LM809M3X-2.93/NOPB` | Texas Instruments | SOT-23-3 | 2.85/–/3 | 2.89/2.93/2.96 |  | 140/240/560 | ≥1 | 1.2/–/5.5 | –/1.5e-05/5e-05 | ≤0.0001 |  |  | 12/15 | 0 |
+| `LM809M3X-3.08/NOPB` | Texas Instruments | SOT-23-3 | 3/–/3.15 | 3.04/3.08/3.11 |  | 140/240/560 | ≥1 | 1.2/–/5.5 | –/1.5e-05/5e-05 | ≤0.0001 |  |  | 12/15 | 0 |
+| `LM809M3X-4.38/NOPB` | Texas Instruments | SOT-23-3 | 4.25/–/4.5 | 4.31/4.38/4.45 |  | 140/240/560 | ≥1 | 1.2/–/5.5 | –/1.8e-05/6e-05 | ≤0.0001 | 20 |  | 12/15 | 0 |
+| `LM809M3X-4.63/NOPB` | Texas Instruments | SOT-23-3 | 4.5/–/4.75 | 4.56/4.63/4.7 |  | 140/240/560 | ≥1 | 1.2/–/5.5 | –/1.8e-05/6e-05 | ≤0.0001 | 20 |  | 12/15 | 0 |
+| `LM810M3X-4.63/NOPB` | Texas Instruments | SOT-23-3 | 4.5/–/4.75 | 4.56/4.63/4.7 |  | 140/240/560 | ≥1.8 | 1.2/–/5.5 | –/1.8e-05/6e-05 | ≤0.0001 | 20 |  | 12/15 | 0 |
+| `TL7705ACDR` | Texas Instruments | SOIC-8 |  | 4.5/4.55/4.6 | 15 | 0.65/1.2/2.6 | –/2.5/3 | 3.5/–/18 | –/0.0018/0.003 | ≤0.003 |  |  | 11/15 | 0 |
+| `TL7705AIDR` | Texas Instruments | SOIC-8 |  | 4.5/4.55/4.6 | 15 | 0.65/1.2/2.6 | –/2.5/3 | 3.5/–/18 | –/0.0018/0.003 | ≤0.003 |  |  | 11/15 | 0 |
+| `TL7709ACDR` | Texas Instruments | SOIC-8 |  | 7.5/7.6/7.7 | 20 | 0.65/1.2/2.6 | –/2.5/3 | 3.5/–/18 | –/0.0018/0.003 | ≤0.003 |  |  | 11/15 | 0 |
+| `TL7712ACDR` | Texas Instruments | SOIC-8 |  | 10.6/10.8/11 | 35 | 0.65/1.2/2.6 | –/2.5/3 | 3.5/–/18 | –/0.0018/0.003 | ≤0.003 |  |  | 11/15 | 0 |
+| `TLV803EA22DBZR` | Texas Instruments | SOT-23-3 | 2.205/2.25/2.295 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EA26DBZR` | Texas Instruments | SOT-23-3 | 2.587/2.64/2.693 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EA29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 15/15 | 0 |
+| `TLV803EA29RDBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 15/15 | 0 |
+| `TLV803EA29VDBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 15/15 | 0 |
+| `TLV803EA30DBZR` | Texas Instruments | SOT-23-3 | 3.018/3.08/3.142 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EA42RDBZR` | Texas Instruments | SOT-23-3 | 4.116/4.2/4.284 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EA43DBZR` | Texas Instruments | SOT-23-3 | 4.292/4.38/4.468 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EB29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | –/0.04/0.08 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EC29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 6.5/10/13.5 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EC30DBZR` | Texas Instruments | SOT-23-3 | 3.018/3.08/3.142 |  |  | 6.5/10/13.5 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EC43DBZR` | Texas Instruments | SOT-23-3 | 4.292/4.38/4.468 |  |  | 6.5/10/13.5 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803ED29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 33/50/67 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EF26DBZR` | Texas Instruments | SOT-23-3 | 2.587/2.64/2.693 |  |  | 260/400/540 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803EF29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 260/400/540 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV803MDBZR` | Texas Instruments | SOT-23-3 | 4.28/4.38/4.48 |  | 60 | 120/200/280 | ≥1.1 | 1.1/–/6 | –/9e-06/1.5e-05 | –/2e-05/3e-05 |  |  | 12/15 | 0 |
+| `TLV803RDBZR` | Texas Instruments | SOT-23-3 | 2.58/2.64/2.7 |  | 35 | 120/200/280 | ≥1.1 | 1.1/–/6 | –/9e-06/1.5e-05 | –/2e-05/3e-05 |  |  | 12/15 | 0 |
+| `TLV803SDBZR` | Texas Instruments | SOT-23-3 | 2.87/2.93/2.99 |  | 40 | 120/200/280 | ≥1.1 | 1.1/–/6 | –/9e-06/1.5e-05 | –/2e-05/3e-05 |  |  | 12/15 | 0 |
+| `TLV803ZDBZR` | Texas Instruments | SOT-23-3 | 2.2/2.25/2.3 |  | 30 | 120/200/280 | ≥1.1 | 1.1/–/6 | –/9e-06/1.5e-05 | –/2e-05/3e-05 |  |  | 12/15 | 0 |
+| `TLV809EA17DBZR` | Texas Instruments | SOT-23-3 | 1.666/1.7/1.734 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EA22DBZR` | Texas Instruments | SOT-23-3 | 2.205/2.25/2.295 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EA26DBZR` | Texas Instruments | SOT-23-3 | 2.587/2.64/2.693 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EA29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 15/15 | 0 |
+| `TLV809EA30DBZR` | Texas Instruments | SOT-23-3 | 3.018/3.08/3.142 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EA43DBZR` | Texas Instruments | SOT-23-3 | 4.292/4.38/4.468 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EA45DBZR` | Texas Instruments | SOT-23-3 | 4.459/4.55/4.641 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EA46DBZR` | Texas Instruments | SOT-23-3 | 4.537/4.63/4.723 |  |  | 130/200/270 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EC26DBZR` | Texas Instruments | SOT-23-3 | 2.587/2.64/2.693 |  |  | 6.5/10/13.5 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809ED29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 33/50/67 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809EF30DBZR` | Texas Instruments | SOT-23-3 | 3.018/3.08/3.142 |  |  | 260/400/540 | ≤0.7 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV809I50DBZR` | Texas Instruments | SOT-23-3 | 4.45/4.55/4.65 |  | 60 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 13/15 | 0 |
+| `TLV809J25DBZR` | Texas Instruments | SOT-23-3 | 2.2/2.25/2.3 |  | 30 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 13/15 | 0 |
+| `TLV809K33DBVR` | Texas Instruments | SOT-23-3 | 2.87/2.93/2.99 |  | 40 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 13/15 | 0 |
+| `TLV809K33DBZR` | Texas Instruments | SOT-23-3 | 2.87/2.93/2.99 |  | 40 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 13/15 | 0 |
+| `TLV809L30DBZR` | Texas Instruments | SOT-23-3 | 2.58/2.64/2.7 |  | 35 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 13/15 | 0 |
+| `TLV810EA29DBZR` | Texas Instruments | SOT-23-3 | 2.871/2.93/2.989 |  |  | 130/200/270 | ≤0.9 | 1.7/–/6 | –/2.5e-07/1e-06 | ≤1.2e-06 | 10 |  | 14/15 | 0 |
+| `TLV840CADL11DBVR` | Texas Instruments | SOT-23-5 | 1.073/1.1/1.127 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840CADL14DBVR` | Texas Instruments | SOT-23-5 | 1.365/1.4/1.435 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840CADL28DBVR` | Texas Instruments | SOT-23-5 | 2.744/2.8/2.856 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840CADL29DBVR` | Texas Instruments | SOT-23-5 | 2.842/2.9/2.958 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840CADL40DBVR` | Texas Instruments | SOT-23-5 | 3.92/4/4.08 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840MADL08DBVR` | Texas Instruments | SOT-23-5 | 0.78/0.8/0.82 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840MADL10DBVR` | Texas Instruments | SOT-23-5 | 0.975/1/1.025 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840MADL13DBVR` | Texas Instruments | SOT-23-5 | 1.268/1.3/1.333 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840MADL29DBVR` | Texas Instruments | SOT-23-5 | 2.842/2.9/2.958 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840MADL30DBVR` | Texas Instruments | SOT-23-5 | 2.94/3/3.06 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840MADL52DBVR` | Texas Instruments | SOT-23-5 | 5.096/5.2/5.304 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840NADL20DBVR` | Texas Instruments | SOT-23-5 | 1.96/2/2.04 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840NADL33DBVR` | Texas Instruments | SOT-23-5 | 3.234/3.3/3.366 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840NADL46DBVR` | Texas Instruments | SOT-23-5 | 4.508/4.6/4.692 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV840NAPL50DBVR` | Texas Instruments | SOT-23-5 | 4.9/5/5.1 |  |  | –/0.04/0.08 | ≤0.7 | 0.7/–/6 | –/1.5e-07/1.2e-06 | ≤1.2e-06 | 10 |  | 13/15 | 0 |
+| `TLV853MDBZR` | Texas Instruments | SOT-23-3 | 4.28/4.38/4.48 |  | 60 | 120/200/280 | ≥1.1 | 1.1/–/6 | –/9e-06/1.5e-05 | –/2e-05/3e-05 |  |  | 12/15 | 0 |
+| `TLV863MDBZR` | Texas Instruments | SOT-23-3 | 4.28/4.38/4.48 |  | 60 | 120/200/280 | ≥1.1 | 1.1/–/6 | –/9e-06/1.5e-05 | –/2e-05/3e-05 |  |  | 12/15 | 0 |
+| `TPS3808G01DBVR` | Texas Instruments | SOT-23-6 | 0.3969/0.405/0.4131 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G09DBVR` | Texas Instruments | SOT-23-6 | 0.8274/0.84/0.8526 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G125DBVR` | Texas Instruments | SOT-23-6 | 1.143/1.16/1.177 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G12DBVR` | Texas Instruments | SOT-23-6 | 1.103/1.12/1.137 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G15DBVR` | Texas Instruments | SOT-23-6 | 1.379/1.4/1.421 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G18DBVR` | Texas Instruments | SOT-23-6 | 1.645/1.67/1.695 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G19DBVR` | Texas Instruments | SOT-23-6 | 1.743/1.77/1.797 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G25DBVR` | Texas Instruments | SOT-23-6 | 2.295/2.33/2.365 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G30DBVR` | Texas Instruments | SOT-23-6 | 2.748/2.79/2.832 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G33DBVR` | Texas Instruments | SOT-23-6 | 3.024/3.07/3.116 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3808G50DBVR` | Texas Instruments | SOT-23-6 | 4.557/4.65/4.743 |  |  | 12/20/28 | ≤0.8 | 1.7/–/6.5 | –/2.4e-06/5e-06 | ≤6e-06 |  |  | 14/15 | 0 |
+| `TPS3809I50DBVR` | Texas Instruments | SOT-23-3 | 4.45/4.55/4.65 |  | 60 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 12/15 | 0 |
+| `TPS3809J25DBVR` | Texas Instruments | SOT-23-3 | 2.2/2.25/2.3 |  | 30 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 12/15 | 0 |
+| `TPS3809K33DBVR` | Texas Instruments | SOT-23-3 | 2.87/2.93/2.99 |  | 40 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 12/15 | 0 |
+| `TPS3809L30DBVR` | Texas Instruments | SOT-23-3 | 2.58/2.64/2.7 |  | 35 | 120/200/280 | ≥1.1 | 2/–/6 | –/9e-06/1.2e-05 | –/2e-05/2.5e-05 |  |  | 12/15 | 0 |
+| `TPS3820-33DBVR` | Texas Instruments | SOT-23-5 | 2.86/2.93/3 |  | 30 | 15/25/37 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3820-50DBVR` | Texas Instruments | SOT-23-5 | 4.46/4.55/4.64 |  | 50 | 15/25/37 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3823-25DBVR` | Texas Instruments | SOT-23-5 | 2.2/2.25/2.3 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3823-30DBVR` | Texas Instruments | SOT-23-5 | 2.57/2.63/2.69 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3823-33DBVR` | Texas Instruments | SOT-23-5 | 2.86/2.93/3 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3823-50DBVR` | Texas Instruments | SOT-23-5 | 4.46/4.55/4.64 |  | 50 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3823A-33DBVR` | Texas Instruments | SOT-23-5 | 2.83/2.93/3 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3824-25DBVR` | Texas Instruments | SOT-23-5 | 2.2/2.25/2.3 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3824-30DBVR` | Texas Instruments | SOT-23-5 | 2.57/2.63/2.69 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3824-33DBVR` | Texas Instruments | SOT-23-5 | 2.86/2.93/3 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3824-50DBVR` | Texas Instruments | SOT-23-5 | 4.46/4.55/4.64 |  | 50 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3825-33DBVR` | Texas Instruments | SOT-23-5 | 2.86/2.93/3 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3825-50DBVR` | Texas Instruments | SOT-23-5 | 4.46/4.55/4.64 |  | 50 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3828-33DBVR` | Texas Instruments | SOT-23-5 | 2.86/2.93/3 |  | 30 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3828-50DBVR` | Texas Instruments | SOT-23-5 | 4.46/4.55/4.64 |  | 50 | 120/200/300 | ≤0.9 | 1.1/–/5.5 | –/1.5e-05/2.5e-05 | ≤2.5e-05 |  |  | 13/15 | 0 |
+| `TPS3831G33DQNR` | Texas Instruments | X2SON-4 | 3.003/3.08/3.126 |  | 31 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3831K33DQNR` | Texas Instruments | X2SON-4 | 2.857/2.93/2.974 |  | 29 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3836E18DBVR` | Texas Instruments | SOT-23-5 | 1.66/1.71/1.74 |  | 30 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.2e-07/4e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3836H30DBVR` | Texas Instruments | SOT-23-5 | 2.7/2.79/2.85 |  | 40 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.5e-07/4.5e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3836J25DBVR` | Texas Instruments | SOT-23-5 | 2.18/2.25/2.29 |  | 30 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.2e-07/4e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3836K33DBVR` | Texas Instruments | SOT-23-5 | 2.84/2.93/2.99 |  | 40 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.5e-07/4.5e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3836L30DBVR` | Texas Instruments | SOT-23-5 | 2.56/2.64/2.69 |  | 40 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.5e-07/4.5e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3837J25DBVR` | Texas Instruments | SOT-23-5 | 2.18/2.25/2.29 |  | 30 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.2e-07/4e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3837K33DBVR` | Texas Instruments | SOT-23-5 | 2.84/2.93/2.99 |  | 40 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.5e-07/4.5e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3837L30DBVR` | Texas Instruments | SOT-23-5 | 2.56/2.64/2.69 |  | 40 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.5e-07/4.5e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3838E18DBVR` | Texas Instruments | SOT-23-5 | 1.66/1.71/1.74 |  | 30 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.2e-07/4e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3838J25DBVR` | Texas Instruments | SOT-23-5 | 2.18/2.25/2.29 |  | 30 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.2e-07/4e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3838K33DBVR` | Texas Instruments | SOT-23-5 | 2.84/2.93/2.99 |  | 40 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.5e-07/4.5e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3838L30DBVR` | Texas Instruments | SOT-23-5 | 2.56/2.64/2.69 |  | 40 | 100/200/300 | ≥1.1 | 1.6/–/6 | –/2.5e-07/4.5e-07 | –/1e-05/1.5e-05 |  |  | 13/15 | 0 |
+| `TPS3839A09DBZR` | Texas Instruments | SOT-23-3 | 0.874/0.9/0.914 |  | 54 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839E16DBZR` | Texas Instruments | SOT-23-3 | 1.482/1.52/1.543 |  | 15 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839G12DBZR` | Texas Instruments | SOT-23-3 | 1.073/1.1/1.117 |  | 11 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839G18DBZR` | Texas Instruments | SOT-23-3 | 1.628/1.67/1.695 |  | 17 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839G25DBZR` | Texas Instruments | SOT-23-3 | 2.267/2.325/2.36 |  | 23 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839G33DBZR` | Texas Instruments | SOT-23-3 | 3.003/3.08/3.126 |  | 31 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839K33DBZR` | Texas Instruments | SOT-23-3 | 2.857/2.93/2.974 |  | 29 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839K50DBZR` | Texas Instruments | SOT-23-3 | 4.271/4.38/4.446 |  | 44 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3839L30DBZR` | Texas Instruments | SOT-23-3 | 2.564/2.63/2.669 |  | 26 | 120/200/350 | ≤0.6 | 0.9/–/6.5 | –/1.5e-07/5e-07 | ≤5e-07 |  |  | 14/15 | 0 |
+| `TPS3840DL16DBVR` | Texas Instruments | SOT-23-5 | 1.576/1.6/1.624 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL20DBVR` | Texas Instruments | SOT-23-5 | 1.97/2/2.03 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL25DBVR` | Texas Instruments | SOT-23-5 | 2.462/2.5/2.537 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL27DBVR` | Texas Instruments | SOT-23-5 | 2.659/2.7/2.74 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL28DBVR` | Texas Instruments | SOT-23-5 | 2.758/2.8/2.842 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL29DBVR` | Texas Instruments | SOT-23-5 | 2.857/2.9/2.943 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL30DBVR` | Texas Instruments | SOT-23-5 | 2.955/3/3.045 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL31DBVR` | Texas Instruments | SOT-23-5 | 3.054/3.1/3.146 |  | 175/200/225 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL44DBVR` | Texas Instruments | SOT-23-5 | 4.334/4.4/4.466 |  | 175/200/225 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840DL45DBVR` | Texas Instruments | SOT-23-5 | 4.433/4.5/4.567 |  | 175/200/225 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PH27DBVR` | Texas Instruments | SOT-23-5 | 2.659/2.7/2.74 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PH30DBVR` | Texas Instruments | SOT-23-5 | 2.955/3/3.045 |  | 75/100/125 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PH45DBVR` | Texas Instruments | SOT-23-5 | 4.433/4.5/4.567 |  | 175/200/225 | ≤0.05 | ≤0.95 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL16DBVR` | Texas Instruments | SOT-23-5 | 1.576/1.6/1.624 |  | 75/100/125 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL18DBVR` | Texas Instruments | SOT-23-5 | 1.773/1.8/1.827 |  | 75/100/125 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL25DBVR` | Texas Instruments | SOT-23-5 | 2.462/2.5/2.537 |  | 75/100/125 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL27DBVR` | Texas Instruments | SOT-23-5 | 2.659/2.7/2.74 |  | 75/100/125 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL28DBVR` | Texas Instruments | SOT-23-5 | 2.758/2.8/2.842 |  | 75/100/125 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 14/15 | 0 |
+| `TPS3840PL29DBVR` | Texas Instruments | SOT-23-5 | 2.857/2.9/2.943 |  | 75/100/125 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL30DBVR` | Texas Instruments | SOT-23-5 | 2.955/3/3.045 |  | 75/100/125 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL31DBVR` | Texas Instruments | SOT-23-5 | 3.054/3.1/3.146 |  | 175/200/225 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL43DBVR` | Texas Instruments | SOT-23-5 | 4.236/4.3/4.364 |  | 175/200/225 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+| `TPS3840PL45DBVR` | Texas Instruments | SOT-23-5 | 4.433/4.5/4.567 |  | 175/200/225 | ≤0.05 | ≤0.3 | 1.5/–/10 | –/3e-07/7e-07 | ≤7e-07 | 10 |  | 13/15 | 0 |
+
+### Battery protectors (34)
+
+| MPN | Maker | Package | OV V | release V | UV V | release V | OC V | SC V | OC A | OC ms | SC µs | IQ µA | off µA | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `DW01+G` | Fortune Semiconductor | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | ≤0.1 |  | 12/14 | 0 |
+| `DW01-G` | Fortune Semiconductor | SOT-23-6 | 4.2/4.25/4.3 | 4/4.05/4.1 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | ≤0.1 |  | 12/14 | 0 |
+| `DW01A-G` | Fortune Semiconductor | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | –/1.5/3.5 |  | 12/14 | 0 |
+| `DW01B-G` | Fortune Semiconductor | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | ≤0.1 |  | 12/14 | 0 |
+| `DW01C-G` | Fortune Semiconductor | SOT-23-6 | 4.2/4.25/4.3 | 4/4.05/4.1 | 2.28/2.38/2.48 | 2.88/2.98/3.08 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | –/1.5/3.5 |  | 12/14 | 0 |
+| `DW01E-G` | Fortune Semiconductor | SOT-23-6 | 4.23/4.28/4.33 | 4.03/4.08/4.13 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | –/1.5/3.5 |  | 12/14 | 0 |
+| `DW01F-G` | Fortune Semiconductor | SOT-23-6 | 4.3/4.35/4.4 | 4.1/4.15/4.2 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | –/1.5/3.5 |  | 12/14 | 0 |
+| `FS312F-G` | Fortune Semiconductor | SOT-23-6 | 4.225/4.25/4.275 | 4.095/4.145/4.195 | 2.82/2.9/2.98 | 2.92/3/3.08 | 0.12/0.15/0.18 | 1/1.35/1.7 |  | –/10/20 | –/5/50 | –/3/6 | ≤0.1 |  | 12/14 | 0 |
+| `DW01A(HL)` | HL Microelectronics | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.425/2.5/2.575 | 2.825/2.9/2.975 | 0.13/0.15/0.17 | 1.44 |  | 4.9/7/9.1 |  |  |  |  | 9/14 | 0 |
+| `DW01A-JSM` | JSMSEMI | SOT-23-6 | 4.23/4.28/4.33 | 4.03/4.08/4.13 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 0.7/1/1.3 |  | –/10/20 | –/300/600 | –/1.5/5 | –/0.7/1.5 |  | 14/14 | 0 |
+| `DW01(PJSEMI)` | PJSEMI | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 0.7/1/1.3 |  | –/10/20 | –/50/400 | 1.8/3/6 | –/0.1/0.6 |  | 14/14 | 0 |
+| `DW01A(PUOLOP)` | PUOLOP | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.4/2.5/2.6 | 2.8/2.9/3 | 0.13/0.15/0.17 | 0.82/1.36/1.75 |  | –/7/20 | –/400/600 | –/3/6 | ≤4 |  | 12/14 | 0 |
+| `DW01A(Slkor)` | Slkor | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.425/2.5/2.575 | 2.825/2.9/2.975 | 0.13/0.15/0.17 | 0.82/1.36/1.75 |  | 4.9/7/9.1 | 200/400/600 | –/2/6 | –/0.7/1 |  | 13/14 | 0 |
+| `BQ29700DSER` | Texas Instruments | WSON-6 | 4.265/4.275/4.285 | 4.175 | 2.75/2.8/2.85 | 2.9 | 0.09/0.1/0.11 | 0.4/0.5/0.6 |  | 16/20/24 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29701DSER` | Texas Instruments | WSON-6 | 4.27/4.28/4.29 | 4.18 | 2.25/2.3/2.35 | 2.4 | 0.115/0.125/0.135 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29702DSER` | Texas Instruments | WSON-6 | 4.34/4.35/4.36 | 4.25 | 2.75/2.8/2.85 | 2.9 | 0.15/0.16/0.17 | 0.2/0.3/0.4 |  | 12.8/16/19.2 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29703DSER` | Texas Instruments | WSON-6 | 4.415/4.425/4.435 | 4.325 | 2.25/2.3/2.35 | 2.4 | 0.15/0.16/0.17 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29704DSER` | Texas Instruments | WSON-6 | 4.415/4.425/4.435 | 4.325 | 2.45/2.5/2.55 | 2.6 | 0.115/0.125/0.135 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29705DSER` | Texas Instruments | WSON-6 | 4.415/4.425/4.435 | 4.325 | 2.45/2.5/2.55 | 2.6 | 0.14/0.15/0.16 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29706DSER` | Texas Instruments | WSON-6 | 3.84/3.85/3.86 | 3.75 | 2.45/2.5/2.55 | 2.6 | 0.19/0.2/0.21 | 0.5/0.6/0.7 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29707DSER` | Texas Instruments | WSON-6 | 4.27/4.28/4.29 | 4.18 | 2.75/2.8/2.85 | 2.9 | 0.08/0.09/0.1 | 0.2/0.3/0.4 |  | 12.8/16/19.2 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29716DSER` | Texas Instruments | WSON-6 | 4.415/4.425/4.435 | 4.325 | 2.25/2.3/2.35 | 2.4 | 0.155/0.165/0.175 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29717DSER` | Texas Instruments | WSON-6 | 4.415/4.425/4.435 | 4.325 | 2.45/2.5/2.55 | 2.6 | 0.12/0.13/0.14 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29718DSER` | Texas Instruments | WSON-6 | 4.415/4.425/4.435 | 4.325 | 2.45/2.5/2.55 | 2.6 | 0.09/0.1/0.11 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29723DSER` | Texas Instruments | WSON-6 | 4.415/4.425/4.435 | 4.325 | 2.45/2.5/2.55 | 2.6 | 0.09/0.1/0.11 | 0.2/0.3/0.4 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29728DSER` | Texas Instruments | WSON-6 | 4.27/4.28/4.29 | 4.18 | 2.75/2.8/2.85 | 2.9 | 0.14/0.15/0.16 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29729DSER` | Texas Instruments | WSON-6 | 4.265/4.275/4.285 | 4.175 | 2.25/2.3/2.35 | 2.4 | 0.12/0.13/0.14 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29732DSER` | Texas Instruments | WSON-6 | 4.27/4.28/4.29 | 4.18 | 2.45/2.5/2.55 | 2.6 | 0.18/0.19/0.2 | 0.4/0.5/0.6 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29733DSER` | Texas Instruments | WSON-6 | 4.39/4.4/4.41 | 4.3 | 2.75/2.8/2.85 | 2.9 | 0.11/0.12/0.13 | 0.2/0.3/0.4 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29737DSER` | Texas Instruments | WSON-6 | 4.24/4.25/4.26 | 4.15 | 2.75/2.8/2.85 | 2.9 | 0.09/0.1/0.11 | 0.2/0.3/0.4 |  | 12.8/16/19.2 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `BQ29740DSER` | Texas Instruments | WSON-6 | 4.44/4.45/4.46 | 4.35 | 2.45/2.5/2.55 | 2.6 | 0.09/0.1/0.11 | 0.2/0.3/0.4 |  | 6.4/8/9.6 | 125/250/375 | –/4/5.5 | ≤0.1 |  | 14/14 | 0 |
+| `WSTDW01` | Winsok Semiconductor | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.3/2.4/2.5 | 2.9/3/3.1 | 0.12/0.15/0.18 | 1.25/1.35/1.45 |  | –/10/20 | –/5/50 | –/3/6 | ≤0.1 |  | 12/14 | 0 |
+| `XB8089D` | XySemi | SOP-8 with pad | 4.2/4.25/4.3 | 4.05/4.1/4.15 | 2.4/2.5/2.6 | 2.9/3/3.1 |  |  | 10 | 10 | 75 | –/6/12 | –/3/6 |  | 12/14 | 0 |
+| `DW01A(YONGYUTAI)` | YONGYUTAI | SOT-23-6 | 4.25/4.3/4.35 | 4.05/4.1/4.15 | 2.37/2.4/2.43 | 2.925/3/3.075 | 0.13/0.16/0.19 | 1.25 |  | 4.7/9.5/14.3 | 80/160/260 | 1/2.3/5 | 0.4/0.7/1 |  | 14/14 | 0 |
 
 ### LEDs (230)
 

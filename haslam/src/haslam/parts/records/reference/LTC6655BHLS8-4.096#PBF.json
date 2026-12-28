@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC6655BHLS8-4.096#PBF",
+ "manufacturer": "Analog Devices",
+ "class": "reference",
+ "status": "research record",
+ "summary": "LTC6655BHLS8-4.096#PBF: series reference with shutdown, 0.67 ppm rms noise, 4.096 V, 0.025 %, 2 ppm/C, 5 mA, LCC-8 (LS8, 05-08-1852).",
+ "family": "Analog Devices LTC6655, low-noise buried-zener series reference",
+ "variants": [
+  {
+   "mpn": "LTC6655BHMS8-1.25#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHMS8-1.25#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHMS8-2.048#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHMS8-2.048#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHMS8-2.5#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHMS8-2.5#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHMS8-3#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHMS8-3#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHMS8-3.3#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHMS8-3.3#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHMS8-4.096#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHMS8-4.096#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHMS8-5#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHMS8-5#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHLS8-2.5#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHLS8-2.5#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHLS8-4.096#PBF",
+   "note": "this record"
+  },
+  {
+   "mpn": "LTC6655CHLS8-4.096#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655BHLS8-5#PBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC6655CHLS8-5#PBF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f166ccb0ce10445eade314a2562defbd.pdf?productCode=C107983",
+   "revision": "6655fe",
+   "retrieved": "2026-12-25",
+   "sha256": "ed70a162e0a1a1ca4dcd295e5a68f7da642f2618d239bc5f5459a201c2157cfa"
+  }
+ ],
+ "package": {
+  "name": "LCC-8 (LS8, 05-08-1852)",
+  "body_mm": [
+   5,
+   5,
+   1.55
+  ],
+  "pins": {
+   "1": "SHDN",
+   "2": "VIN",
+   "3": "GND",
+   "4": "GND",
+   "5": "GND",
+   "6": "VOUT_S",
+   "7": "VOUT_F",
+   "8": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 24 package outline"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 4.096,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.025,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 2.7,
+   "max": 100,
+   "cond": "required, of low series resistance",
+   "src": "ds",
+   "loc": "p. 11 applications information",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "LS8 package",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 5.0,
+   "max": 25.0,
+   "cond": "VOUT + 0.5 V to 13.2 V, 25 C; 40 maximum from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 3.0,
+   "max": 15.0,
+   "cond": "sourcing 5 mA; typical at 25 C, maximum from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "load_regulation_sink_ppm_mA": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "sinking 5 mA; typical at 25 C, maximum from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "max": 5.0,
+   "cond": "sourcing and sinking, in the conditions of the operating voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 13.2,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 7000.0,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "max": 7500.0,
+   "cond": "no load, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 20.0,
+   "cond": "SHDN at ground, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 20.0,
+   "cond": "to ground or to VIN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 2.74432,
+   "cond": "rms, 10 Hz to 1 kHz; printed as 0.67 ppm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "noise_pp_uV": {
+   "typ": 1.024,
+   "cond": "peak to peak, 0.1 to 10 Hz; printed as 0.25 ppm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 400.0,
+   "cond": "to 0.1 %, 2.7 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 4.596,
+   "max": 13.2,
+   "cond": "5 mA; the output voltage and 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 operating voltage",
+   "method": "computed"
+  },
+  "dropout_mV": {
+   "max": 500,
+   "cond": "5 mA; 200 mV without load",
+   "src": "ds",
+   "loc": "p. 4 operating voltage",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "Pins 3, 5 and 8 are to be tied to ground at pin 4."
+ ],
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "The figures (p. 6 to 8) show three single parts of three voltages."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Pad 8 of the land pattern (2.50 mm long from 0.5 mm off the centre) does not fit the overall 5.80 mm; the others are drawn on p. 24."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

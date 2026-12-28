@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN6961SZ",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN6961SZ: power factor controller for a critical-conduction boost with an external MOSFET, voltage mode with fixed on time, largest on time by a resistor, clamped gate driver, output over-voltage protection, SOP-8 (M08A).",
+ "family": "FAN6961",
+ "variants": [
+  {
+   "mpn": "FAN6961SZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "FAN6961SY",
+   "note": "green mould compound"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan6961-d.pdf",
+   "revision": "Rev. 1.7",
+   "retrieved": "2026-12-25",
+   "sha256": "d3718342bc980117bcc0fd63aaaffd87fac5094e220be96fe91913229d684792"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 (M08A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.8,
+    -1.905,
+    1.75,
+    0.65
+   ],
+   [
+    2,
+    -2.8,
+    -0.635,
+    1.75,
+    0.65
+   ],
+   [
+    3,
+    -2.8,
+    0.635,
+    1.75,
+    0.65
+   ],
+   [
+    4,
+    -2.8,
+    1.905,
+    1.75,
+    0.65
+   ],
+   [
+    5,
+    2.8,
+    1.905,
+    1.75,
+    0.65
+   ],
+   [
+    6,
+    2.8,
+    0.635,
+    1.75,
+    0.65
+   ],
+   [
+    7,
+    2.8,
+    -0.635,
+    1.75,
+    0.65
+   ],
+   [
+    8,
+    2.8,
+    -1.905,
+    1.75,
+    0.65
+   ]
+  ],
+  "pins": {
+   "1": "INV",
+   "2": "COMP",
+   "3": "MOT",
+   "4": "CS",
+   "5": "ZCD",
+   "6": "GND",
+   "7": "GATE",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, p. 12 land pattern recommendation (read on the drawing)"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.525,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 150.0,
+   "cond": "SOP package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vcc_max_V": {
+   "max": 24.5,
+   "cond": "continuous operation",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.5,
+   "typ": 12.5,
+   "max": 13.5,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.5,
+   "typ": 9.5,
+   "max": 10.5,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 4.5,
+   "max": 6.0,
+   "cond": "VCC 12 V, 3 nF, 60 kHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 26.8,
+   "typ": 27.8,
+   "max": 28.8,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 125.0,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.7,
+   "typ": 2.75,
+   "max": 2.8,
+   "cond": "INV pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fb_disable_V": {
+   "min": 0.4,
+   "typ": 0.45,
+   "max": 0.5,
+   "cond": "INV pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 770.0,
+   "typ": 820.0,
+   "max": 870.0,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "max": 200.0,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "24 kohm at MOT, VCOMP 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_clamp_V": {
+   "min": 14.5,
+   "typ": 16.0,
+   "max": 17.5,
+   "cond": "VCC 25 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 80.0,
+   "cond": "3 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 40.0,
+   "cond": "3 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "zcd_threshold_V": {
+   "min": 1.9,
+   "typ": 2.1,
+   "max": 2.3,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "zcd_delay_ns": {
+   "min": 100.0,
+   "max": 400.0,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 300.0,
+   "typ": 500.0,
+   "max": 700.0,
+   "cond": "VCC 15 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 2800.0,
+   "cond": "inhibit time, 24 kohm at MOT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "typ": 25.0,
+   "cond": "24 kohm at MOT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 10",
+   "method": "text",
+   "check": "The inhibit time of 2.8 us limits the highest frequency.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1590 kohm, 10 kohm: 400 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.82 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.64 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the lockout thresholds and the highest continuous voltage (vcc_max_V)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Critical conduction: the clock follows the line voltage and the load."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives only the current with 3 nF at 60 kHz (supply_mA)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.82 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

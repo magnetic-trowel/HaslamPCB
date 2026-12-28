@@ -1,0 +1,359 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV33269DTRK-12G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV33269DTRK-12G: 800 mA bipolar low-dropout regulator, 12 V fixed output, up to 20 V input, TO-252 (DPAK, case 369C).",
+ "family": "MC33269",
+ "variants": [
+  {
+   "mpn": "MC33269DTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33269DTRK-3.3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33269DTRK-5.0G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV33269DTRK-12G",
+   "note": "this record"
+  },
+  {
+   "mpn": "MC33269ST-3.3T3G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc33269-d.pdf",
+   "revision": "October, 2021 - Rev. 29",
+   "retrieved": "2026-12-25",
+   "sha256": "19ba7f5d5b87e1c53d9972e542d2778d8c29d8a056695c786a0ddd50621d1f7b"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating die junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "cond": "VIN - VOUT 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.8,
+   "cond": "largest current of the output voltage and dropout rows",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "needed for stability",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 200.0,
+   "max": 10000.0,
+   "cond": "needed for stability; a ceramic capacitor close to the output can make the part oscillate",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "theta_ja_K_W": {
+   "typ": 92.0,
+   "cond": "DPAK",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.0,
+   "cond": "DPAK; junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "vout_V": {
+   "min": 11.76,
+   "typ": 12.0,
+   "max": 12.24,
+   "cond": "over line, load and temperature, to 800 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_minus_vout_V": {
+   "min": 1.35,
+   "max": 8.0,
+   "cond": "range over which the output voltage is specified at 800 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 5.538,
+   "cond": "10 mA, VIN from VOUT + 1.5 V to 20 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.3 %; times 10*V/(18.5-V)"
+  },
+  "load_regulation_mV_A": {
+   "max": 75.95,
+   "cond": "10 to 800 mA, VIN = VOUT + 3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.5 %; times 10*V/.79"
+  },
+  "quiescent_uA": {
+   "max": 20000.0,
+   "cond": "fixed outputs",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1100.0,
+   "max": 1350.0,
+   "cond": "TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.8,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 55.0,
+   "cond": "500 mA, 10 Vpp",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.5,
+     1250.0
+    ],
+    [
+     0.8,
+     1350.0
+    ]
+   ],
+   "cond": "TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table",
+   "same_as": "MC33269DTRK-3.3G"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.5,
+     1000.0
+    ],
+    [
+     0.8,
+     1100.0
+    ]
+   ],
+   "cond": "TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "table",
+   "same_as": "MC33269DTRK-3.3G"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     967.0
+    ],
+    [
+     1.0,
+     1037.0
+    ]
+   ],
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Figure 2 dropout voltage versus output load current",
+   "method": "digitized",
+   "uncertainty": "read from the drawn curve, about 5 mV",
+   "same_as": "MC33269DTRK-3.3G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     67.0
+    ],
+    [
+     167.9,
+     64.75
+    ],
+    [
+     252.8,
+     62.97
+    ],
+    [
+     360.4,
+     61.42
+    ],
+    [
+     500.0,
+     60.0
+    ],
+    [
+     4000.0,
+     60.0
+    ],
+    [
+     6300.0,
+     58.0
+    ],
+    [
+     8355.0,
+     54.94
+    ],
+    [
+     10000.0,
+     53.0
+    ],
+    [
+     13610.0,
+     48.56
+    ],
+    [
+     16820.0,
+     45.5
+    ],
+    [
+     20000.0,
+     43.0
+    ],
+    [
+     24520.0,
+     40.78
+    ],
+    [
+     29300.0,
+     38.83
+    ],
+    [
+     39760.0,
+     35.5
+    ],
+    [
+     50000.0,
+     33.0
+    ],
+    [
+     61890.0,
+     31.37
+    ],
+    [
+     80790.0,
+     29.33
+    ],
+    [
+     100000.0,
+     27.7
+    ]
+   ],
+   "cond": "VOUT 12 V, VIN 15 V, 800 mA",
+   "src": "ds",
+   "loc": "p. 4 Figure 6 ripple rejection versus frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.5: table 1000, figure 1002; 0.8: table 1100, figure 1023. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, case 369C)",
+  "pins": {
+   "1": "GND",
+   "2": "VOUT",
+   "3": "VIN",
+   "TAB": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 10 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.39,
+    -2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "3",
+    -4.39,
+    2.285,
+    3.0,
+    1.6
+   ],
+   [
+    "TAB",
+    2.79,
+    0,
+    6.2,
+    5.8
+   ]
+  ],
+  "body_mm": [
+   6.54,
+   6.1,
+   2.28
+  ]
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "given as a range above the output voltage, vin_minus_vout_V, and the 20 V maximum input"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives no curve"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

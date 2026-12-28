@@ -1,0 +1,203 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC2250-2YD5-TR",
+ "manufacturer": "Microchip (formerly Micrel)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MIC2250-2YD5-TR: 2.5 to 5.5 V input, boost up to 32 V, 0.5 ohm switch with constant peak current of 2 A, external Schottky, fixed off time with optional dithering, 52 uA quiescent current, thin SOT-23-5.",
+ "family": "MIC2250 (-1: enable pin, -2: dither pin, ML: both)",
+ "variants": [
+  {
+   "mpn": "MIC2250-2YD5-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/566511fd52774083813e75b4e7a5d88c.pdf?productCode=C625688",
+   "revision": "M9999-041811-B",
+   "retrieved": "2026-12-25",
+   "sha256": "2e5fb2b9ed1c954c4b57bcb1ddf3fdcbcbbe8a34138b7c5e214c7e8bc5bdea6c",
+   "note": "copy of the maker's sheet kept by LCSC under C625688"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-5",
+  "loc": "pins from p. 2",
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN/DITH",
+   "5": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 34.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 52.0,
+   "max": 80.0,
+   "cond": "VFB 1.5 V, not switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.24,
+   "max": 1.277,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "off_time_ns": {
+   "typ": 1600.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 75.0,
+   "typ": 87.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 2.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "switch_mohm": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "printed in ohm, 0.2 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 5.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 130.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 15 V, 40 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "fixed off time of 1.6 us; f_SW = (1 - D)/t_OFF, D about 1 - V_IN/V_OUT",
+   "src": "ds",
+   "loc": "p. 3 off time",
+   "check": "computed: 3.6 V to 15 V: 150 kHz in continuous conduction; no frequency is printed.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.24 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 8",
+   "check": "computed: R1 111 kohm, R2 10 kohm: 15.0 V (111 kohm, 10 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "The off time is fixed (off_time_ns); the sheet prints no frequency."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives it for the MLF-8 package only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

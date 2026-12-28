@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV62585DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TLV62585DRLR: 2.5-5.5 V input, 3 A synchronous step-down converter with integrated 56/32 mohm switches, 1.5 MHz, adaptive off-time with peak current control, pulse skipping at light load, 0.6 V reference, no power-good output, SOT-563-6 (DRL0006A).",
+ "family": "TLV62585",
+ "variants": [
+  {
+   "mpn": "TLV62585DRLR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV62585PDRLR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv62585.pdf",
+   "revision": "SLVSDE5F - NOVEMBER 2019 - REVISED NOVEMBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "b86da7682db78a2b2264d893249126b6a4c78adbf48c4f6d43227628d4d7b1a0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, PG",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "recommended operating conditions, up to the input voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 132.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 43.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 27.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 26.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 2.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.3,
+   "max": 2.45,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "PWM mode, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 56.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 32.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 4.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "clock_kHz": {
+   "typ": 1500.0,
+   "cond": "VOUT 1.8 V, 1 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal off-time, 1.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 200 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-563-6 (DRL0006A)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "EN",
+   "5": "FB",
+   "6": "NC"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DRL0006A land pattern"
+ }
+}

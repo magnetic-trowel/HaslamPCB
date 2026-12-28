@@ -1,0 +1,587 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5140QRWGRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5140QRWGRQ1: 3.8-65 V input dual synchronous step-down controller for external N-channel transistors, two interleaved channels, 2.2 MHz or 440 kHz by a pin, 1.2 V reference or fixed 3.3, 5 and 8 V outputs, peak current mode, 35 uA standby current, automotive, VQFN-40 (RWG0040A).",
+ "family": "LM5140-Q1",
+ "variants": [
+  {
+   "mpn": "LM5140QRWGRQ1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5140-q1.pdf",
+   "revision": "SNVSA02A - JANUARY 2016 - REVISED DECEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "19f9a9716c6684aff3c776df34211e1fc66e5dfba6b31afbf229435f312e7b68"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.5,
+   "max": 15.0,
+   "cond": "recommended operating conditions, VOUT1 and VOUT2",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 9.0,
+   "max": 12.5,
+   "cond": "both channels off",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "cond": "channel 1 in regulation, channel 2 off, no load, not switching, DEMB at ground",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.25,
+   "typ": 3.4,
+   "max": 3.55,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 1.19,
+   "typ": 1.2,
+   "max": 1.21,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2060.0,
+   "typ": 2200.0,
+   "max": 2340.0,
+   "cond": "OSC at VDDA, VIN 8 to 18 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_low_kHz": {
+   "min": 410.0,
+   "typ": 440.0,
+   "max": 470.0,
+   "cond": "OSC at ground, VIN 8 to 18 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 45.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "off_time_min_ns": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 66.0,
+   "typ": 73.0,
+   "max": 80.0,
+   "cond": "ILSET at VDDA, CS to VOUT, peak",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "limit_threshold_low_mV": {
+   "min": 44.0,
+   "typ": 48.0,
+   "max": 53.0,
+   "cond": "ILSET at ground, CS to VOUT, peak",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "gate_high_source_A": {
+   "typ": 3.25,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_sink_A": {
+   "typ": 4.25,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_source_A": {
+   "typ": 3.25,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_low_sink_A": {
+   "typ": 4.25,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 16.0,
+   "typ": 22.0,
+   "max": 28.0,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 350,
+   "max": 2600,
+   "cond": "with a clock at SYNIN: 350 to 550 kHz at the 440 kHz setting, 1800 to 2600 kHz at the 2.2 MHz setting; nothing between",
+   "src": "ds",
+   "loc": "p. 9 SYN input",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "OSC at VDDA: 2.2 MHz; OSC at ground: 440 kHz; read once at power-up; a clock at SYNIN moves it",
+   "src": "ds",
+   "loc": "p. 16 oscillator",
+   "set_by": "pin",
+   "check": "OSC at VDDA: 2060 to 2340 kHz (table)"
+  },
+  "output_setting": {
+   "expr": "VOUT1: FB1 at VDDA 3.3 V, at ground 5 V; VOUT2: FB2 at VDDA 5 V, at ground 8 V; with a divider R_FB2 = (V_OUT/1.2 V - 1)*R_FB1, R_FB2 from the output to FB, R_FB1 (10 to 20 kohm) to ground",
+   "src": "ds",
+   "loc": "p. 20 eq. 3",
+   "check": "V_OUT 5.5 V, R_FB1 10 kohm: 35.8 kohm (example of the sheet)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak inductor current = 73 mV or 48 mV (ILSET at VDDA or ground) over R_SENSE between CS and VOUT",
+   "src": "ds",
+   "loc": "p. 21 current sense",
+   "check": "10 mohm, ILSET at VDDA: 7.3 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-40 (RWG0040A)",
+  "body_mm": [
+   6,
+   6,
+   0.9
+  ],
+  "pins": {
+   "1": "SS2",
+   "2": "COMP2",
+   "3": "FB2",
+   "4": "CS2",
+   "5": "VOUT2",
+   "6": "VCCX",
+   "7": "PG2",
+   "8": "HOL2",
+   "9": "HO2",
+   "10": "SW2",
+   "11": "HB2",
+   "12": "LOL2",
+   "13": "LO2",
+   "14": "PGND2",
+   "15": "VCC",
+   "16": "VCC",
+   "17": "PGND1",
+   "18": "LO1",
+   "19": "LOL1",
+   "20": "HB1",
+   "21": "SW1",
+   "22": "HO1",
+   "23": "HOL1",
+   "24": "PG1",
+   "25": "VIN",
+   "26": "VOUT1",
+   "27": "CS1",
+   "28": "FB1",
+   "29": "COMP1",
+   "30": "SS1",
+   "31": "EN1",
+   "32": "RES",
+   "33": "DEMB",
+   "34": "ILSET",
+   "35": "AGND",
+   "36": "VDDA",
+   "37": "OSC",
+   "38": "SYNIN",
+   "39": "SYNOUT",
+   "40": "EN2",
+   "41": "AGND and PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -2.9,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -2.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -2.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -2.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -2.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -2.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -2.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -2.9,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -2.9,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    -2.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    -1.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    -1.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    -0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "16",
+    0.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "17",
+    0.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "18",
+    1.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "19",
+    1.75,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    2.25,
+    2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    2.9,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "22",
+    2.9,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "23",
+    2.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "24",
+    2.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "25",
+    2.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "26",
+    2.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "27",
+    2.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "28",
+    2.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "29",
+    2.9,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "30",
+    2.9,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "31",
+    2.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "32",
+    1.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "33",
+    1.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "34",
+    0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "35",
+    0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "36",
+    -0.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "37",
+    -0.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "38",
+    -1.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "39",
+    -1.75,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "40",
+    -2.25,
+    -2.9,
+    0.25,
+    0.6
+   ],
+   [
+    "41",
+    0,
+    0,
+    3.3,
+    3.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 47 RWG0040A land pattern"
+ }
+}

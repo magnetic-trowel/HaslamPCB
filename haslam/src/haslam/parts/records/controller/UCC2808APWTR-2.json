@@ -1,0 +1,336 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC2808APWTR-2",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC2808APWTR-2: push-pull current-mode PWM controller with two alternating low-side gate drivers, starts at 4.3 V, -40 to 85 C, clock by a resistor and a capacitor to 1 MHz, TSSOP-8 (PW0008A).",
+ "family": "UCC2808A, UCC3808A push-pull current-mode controllers",
+ "variants": [
+  {
+   "mpn": "UCC2808ADTR-1",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2808ADTR-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2808APWTR-2",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC3808ADTR-1",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC3808ADTR-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC3808APWTR-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc2808a-1.pdf",
+   "revision": "SLUS456G - APRIL 1999 - REVISED JULY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "54d87f3a969b8bbc29441b0d499838b9a00d07665888b7833aa29adee99cd159"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-8 (PW0008A)",
+  "body_mm": [
+   4.4,
+   3,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "OUTA",
+   "2": "VDD",
+   "3": "COMP",
+   "4": "FB",
+   "5": "CS",
+   "6": "RC",
+   "7": "GND",
+   "8": "OUTB"
+  },
+  "src": "ds",
+  "loc": "p. 25 PW0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 5.0,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.95,
+   "typ": 2.0,
+   "max": 2.05,
+   "cond": "FB, COMP 2 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "FB 0 V, CS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 157.7,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "10 mA or less",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "oscillator_kHz": {
+   "min": 175.0,
+   "typ": 194.0,
+   "max": 213.0,
+   "cond": "22 kohm, 330 pF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 48.0,
+   "typ": 49.0,
+   "max": 50.0,
+   "cond": "each output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 1.9,
+   "typ": 2.2,
+   "max": 2.5,
+   "cond": "VDD 10 V, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "cycle by cycle, COMP 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 700.0,
+   "typ": 750.0,
+   "max": 800.0,
+   "cond": "over-current threshold, full soft start",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "VDD 10 V, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "max": 60.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 25.0,
+   "max": 60.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 3.5,
+   "max": 20.0,
+   "cond": "COMP rising from 0.5 to 4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 130.0,
+   "max": 260.0,
+   "cond": "VDD 10 V, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 13.0,
+   "typ": 14.0,
+   "max": 15.0,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "typ": 4.3,
+   "max": 4.5,
+   "cond": "VDD 10 V, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.9,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "VDD 10 V, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "VDD 10 V, limits over the ambient range of the part",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 67.8,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1.41/(R*C), R from VDD to RC, C from RC to GND; each output switches at half of it",
+   "src": "ds",
+   "loc": "p. 11 eq. 1, p. 9",
+   "method": "text",
+   "check": "computed: 22 kohm, 330 pF: the oscillator runs at 194 kHz, the table row, each output at 97 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2 V*(1 + R1/R2) in a circuit without isolation, R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 6 error amplifier input voltage",
+   "method": "text",
+   "check": "computed: 14 kohm, 10 kohm: 4.8 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names operation to 1 MHz and no lower end."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the delay from CS to the output (sense_delay_ns)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

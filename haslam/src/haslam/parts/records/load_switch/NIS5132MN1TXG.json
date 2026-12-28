@@ -1,0 +1,440 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NIS5132MN1TXG",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NIS5132MN1TXG: 12 V, 3.6 A, 44 mOhm eFuse with adjustable current limit and ramp, latched off after overheating, output clamped at 15 V, DFN-10 (3 x 3 mm, case 485C).",
+ "family": "onsemi NIS5132, eFuse",
+ "variants": [
+  {
+   "mpn": "NIS5132MN1TXG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NIS5132MN2TXG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NIS5132MN3TXG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nis5132-d.pdf",
+   "revision": "September, 2022 - Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "a73482abc3145f7f19a44d99aceaec7ac1c3a6ace0dc1213614c061e7386bf57"
+  }
+ ],
+ "package": {
+  "name": "DFN-10 (3 x 3 mm, case 485C)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.375,
+    -1.0,
+    0.55,
+    0.3
+   ],
+   [
+    "2",
+    -1.375,
+    -0.5,
+    0.55,
+    0.3
+   ],
+   [
+    "3",
+    -1.375,
+    0.0,
+    0.55,
+    0.3
+   ],
+   [
+    "4",
+    -1.375,
+    0.5,
+    0.55,
+    0.3
+   ],
+   [
+    "5",
+    -1.375,
+    1.0,
+    0.55,
+    0.3
+   ],
+   [
+    "6",
+    1.375,
+    1.0,
+    0.55,
+    0.3
+   ],
+   [
+    "7",
+    1.375,
+    0.5,
+    0.55,
+    0.3
+   ],
+   [
+    "8",
+    1.375,
+    0.0,
+    0.55,
+    0.3
+   ],
+   [
+    "9",
+    1.375,
+    -0.5,
+    0.55,
+    0.3
+   ],
+   [
+    "10",
+    1.375,
+    -1.0,
+    0.55,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.9,
+    2.64
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "dV/dt",
+   "3": "EN/FAULT",
+   "4": "ILIM",
+   "5": "NC",
+   "6": "SRC",
+   "7": "SRC",
+   "8": "SRC",
+   "9": "SRC",
+   "10": "SRC",
+   "11": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 11 mounting footprint: 3.30 over the rows, lands 0.55 x 0.30, pitch 0.50, pad 1.90 x 2.64 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 9.0,
+   "max": 18.0,
+   "cond": "input range",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.6,
+   "max": 18.0,
+   "cond": "VCC to GND, steady state; 25 V for 100 ms",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.6,
+   "cond": "25 C, 0.5 in2 of copper; 1.7 A at 80 C with minimum copper",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "min": 35.0,
+   "typ": 44.0,
+   "max": 55.0,
+   "cond": "VCC 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2500.0,
+   "cond": "bias current, operational",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1000.0,
+   "cond": "bias current, shut down",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 4.6,
+   "cond": "overload limit, RLIMIT 15.4 ohm, Kelvin sensing",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 500.0,
+   "typ": 900.0,
+   "max": 1800.0,
+   "cond": "enable to 11.7 V, nothing at dv/dt",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 95.0,
+   "cond": "0.5 in2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "typ": 62.0,
+   "cond": "TJ 140 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.7,
+   "typ": 8.5,
+   "max": 9.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 800.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_short_A": {
+   "min": 2.75,
+   "typ": 3.44,
+   "max": 4.25,
+   "cond": "short circuit limit, RLIMIT 15.4 ohm, Kelvin sensing",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 220.0,
+   "cond": "enable to 100 mA, 1 A resistive load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.96,
+   "typ": 2.64,
+   "max": 3.3,
+   "cond": "output enabled; do not drive the pin, use an open drain",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "min": 0.35,
+   "typ": 0.58,
+   "max": 0.81,
+   "cond": "output disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "typ": 175.0,
+   "max": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 12.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clamp_V": {
+   "min": 14.0,
+   "typ": 15.0,
+   "max": 16.2,
+   "cond": "output clamping voltage, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     8.503,
+     52.2
+    ],
+    [
+     8.944,
+     50.21
+    ],
+    [
+     9.381,
+     48.37
+    ],
+    [
+     9.869,
+     46.69
+    ],
+    [
+     10.46,
+     45.18
+    ],
+    [
+     11.22,
+     43.83
+    ],
+    [
+     12.19,
+     42.66
+    ],
+    [
+     13.44,
+     41.68
+    ],
+    [
+     15.0,
+     40.89
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 18",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "current_limit_vs_resistor": {
+   "x": "rlimit_ohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     9.0,
+     6.3
+    ],
+    [
+     10.0,
+     5.75
+    ],
+    [
+     20.0,
+     3.95
+    ],
+    [
+     40.0,
+     2.95
+    ],
+    [
+     60.0,
+     2.72
+    ],
+    [
+     90.0,
+     2.53
+    ]
+   ],
+   "cond": "typical, Kelvin sensing",
+   "method": "digitized",
+   "loc": "p. 7 Figure 15, curve OL",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  },
+  "short_limit_vs_resistor": {
+   "x": "rlimit_ohm",
+   "y": "current_short_A",
+   "points": [
+    [
+     9.0,
+     5.4
+    ],
+    [
+     10.0,
+     4.9
+    ],
+    [
+     20.0,
+     2.69
+    ],
+    [
+     40.0,
+     1.42
+    ],
+    [
+     60.0,
+     0.99
+    ],
+    [
+     90.0,
+     0.7
+    ]
+   ],
+   "cond": "typical, Kelvin sensing",
+   "method": "digitized",
+   "loc": "p. 7 Figure 15, curve SC",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "t = 24E6*(50 pF + CEXT), s with CEXT in F, 0 to 12 V",
+   "src": "ds",
+   "loc": "p. 9 dv/dt circuit",
+   "method": "text",
+   "check": "CEXT 0 gives 1.2 ms; the table has 0.9 ms typ to 11.7 V"
+  }
+ },
+ "notes": [
+  "onsemi marks the sheet active, not recommended for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "equations.current_limit_setting",
+   "reason": "the sheet has no equation; current_limit_vs_resistor and short_limit_vs_resistor hold its Figure 15"
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet draws it against the input voltage only; the table has 140 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR23610ADDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR23610ADDAR: 4-36 V input, 1 A synchronous step-down converter with integrated 185/105 mohm switches, output 1 to 28 V, 400 kHz with synchronisation from 200 kHz to 2.2 MHz, pulse skipping at light load, internal compensation and soft start, 1 V reference, HSOIC-8 with pad (DDA0008B).",
+ "family": "LMR23610",
+ "variants": [
+  {
+   "mpn": "LMR23610ADDAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr23610.pdf",
+   "revision": "SNVSAH4C - DECEMBER 2015 - REVISED FEBRUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "24c692b94ec8fc0623ce76fa441526fa37a355fe60652de590fb9f4c14836dc8"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "TJ -40 to 125 C; 0.985 to 1.015 at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 340.0,
+   "typ": 400.0,
+   "max": 460.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "EN/SYNC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak inductor"
+  },
+  "current_limit_valley_A": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.1,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 185.0,
+   "cond": "VIN 12 V, 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 105.0,
+   "cond": "VIN 12 V, 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 75.0,
+   "cond": "not switching, VIN 12 V, FB at 1.1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "EN at 0 V, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.3,
+   "typ": 3.7,
+   "max": 3.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.9,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.4,
+   "typ": 1.55,
+   "max": 1.7,
+   "cond": "EN/SYNC rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_V": {
+   "typ": 4.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "min": 162.0,
+   "typ": 170.0,
+   "max": 178.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.0,
+   "cond": "the other rows of this table look misplaced in the sheet and are left out",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 400 kHz typ; an external clock of 200 kHz to 2.2 MHz may be coupled into EN/SYNC",
+   "src": "ds",
+   "loc": "p. 6 default switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 688 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "check": "V_OUT 5 V with R2 22.1 kohm: R1 = 88.4 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BOOT",
+   "3": "VCC",
+   "4": "FB",
+   "5": "EN/SYNC",
+   "6": "AGND",
+   "7": "VIN",
+   "8": "PGND",
+   "9": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 DDA0008B land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 21 eq. 20 and 21); it is not stored in this record"
+ ]
+}

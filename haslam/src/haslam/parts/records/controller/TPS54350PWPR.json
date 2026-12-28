@@ -1,0 +1,316 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54350PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54350PWPR: 4.5-20 V input, 3 A step-down converter with a gate driver for an optional external synchronous transistor, 250 or 500 kHz or 250 to 700 kHz by a resistor, synchronization in or out 180 degrees apart, 0.891 V reference, voltage mode control with input feed-forward, HTSSOP-16 with pad (PWP0016A).",
+ "family": "TPS54350",
+ "variants": [
+  {
+   "mpn": "TPS54350PWPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54350.pdf",
+   "revision": "SLVS456C - OCTOBER 2003 - REVISED OCTOBER 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "34189e1da359cef8de9182d7bce5c6ed975ada13b129940823d5540ebfb8c249"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 21.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 22.0,
+   "cond": "PH",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.1,
+   "cond": "pad soldered, 3 inch board; 151.9 without solder",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "cond": "RT open, no external transistor",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.32,
+   "max": 4.49,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.882,
+   "typ": 0.891,
+   "max": 0.899,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "RT open; 200 to 300 with RT grounded",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "sync_kHz": {
+   "min": 225.0,
+   "max": 770.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.3,
+   "typ": 4.5,
+   "max": 6.5,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "VIN 12 V, BOOT 8 V above PH, 0.5 A, from VIN to PH",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 250,
+   "max": 700,
+   "cond": "by RT",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT(kohm) = 46000/(f_s(kHz) - 35.9); open 500 kHz, grounded 250 kHz",
+   "src": "ds",
+   "loc": "p. 7 eq. 4",
+   "set_by": "resistor",
+   "check": "500 kHz: 99.1 kohm (computed), the table has 100"
+  },
+  "output_setting": {
+   "expr": "R2 = R1*0.891/(V_O - 0.891), R1 (10 kohm) from the output to VSENSE, R2 to AGND",
+   "src": "ds",
+   "loc": "p. 10 eq. 8",
+   "check": "3.3 V with 10 kohm: 3.70 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VIN",
+   "3": "UVLO",
+   "4": "PWRGD",
+   "5": "RT",
+   "6": "SYNC",
+   "7": "ENA",
+   "8": "COMP",
+   "9": "VSENSE",
+   "10": "AGND",
+   "11": "PGND",
+   "12": "VBIAS",
+   "13": "LSG",
+   "14": "PH",
+   "15": "PH",
+   "16": "BOOT",
+   "17": "PGND and AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.3,
+    3.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 PWP0016A land pattern"
+ }
+}

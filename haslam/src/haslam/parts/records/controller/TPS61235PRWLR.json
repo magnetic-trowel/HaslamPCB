@@ -1,0 +1,306 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61235PRWLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61235PRWLR: 2.3 V to V_OUT - 0.6 V input synchronous step-up converter with integrated 14/14 mohm switches, 8 A valley current limit, quasi-constant 1 MHz, pulse frequency modulation at light load, 5.1 V fixed output, programmable constant output current, VQFN-9 (RWL0009A).",
+ "family": "TPS61235P (5.1 V) and TPS61236P (adjustable)",
+ "variants": [
+  {
+   "mpn": "TPS61235PRWLR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS61236PRWLR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61236p.pdf",
+   "revision": "SLVSCK4A - SEPTEMBER 2015 - REVISED MAY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "87f0e39821aa160e7ae7f48821f9eff7cd228914a6fa721cac5b3bb689b19e26"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "cond": "recommended operating conditions; up to VOUT - 0.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, VOUT, CC, INACT, FB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "125 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "max": 30.0,
+   "cond": "into VOUT, not switching, VOUT 5.1 V; into VIN 5 typ, 11 max",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 3.0,
+   "cond": "TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 14.0,
+   "max": 30.0,
+   "cond": "VOUT 5.1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 14.0,
+   "max": 30.0,
+   "cond": "VOUT 5.1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 750.0,
+   "typ": 1000.0,
+   "max": 1250.0,
+   "cond": "VOUT 5.1 V, PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.5,
+   "typ": 8.0,
+   "max": 9.5,
+   "cond": "TJ -20 to 100 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "effective inductance, recommended",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 28.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 24.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 10.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 10.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "output_V": {
+   "min": 5.0,
+   "typ": 5.1,
+   "max": 5.2,
+   "cond": "PWM mode; 5.2 V typ in PFM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: quasi-constant 1 MHz",
+   "src": "ds",
+   "loc": "p. 10 and p. 5 switching frequency",
+   "check": "V_IN 3.6 V, V_OUT 5 V: switch on time (1 - V_IN/V_OUT)/f = 280 ns (computed)",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.244 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground). Fixed 5.1 V version: FB goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 17 programming the output voltage",
+   "check": "V_OUT 5 V with R2 300 kohm: R1 = 905.8 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.244 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-9 (RWL0009A)",
+  "body_mm": [
+   2.5,
+   2.5,
+   1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "CC",
+   "5": "AGND",
+   "6": "FB",
+   "7": "EN",
+   "8": "INACT",
+   "9": "VOUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.9,
+    -0.77,
+    1.1,
+    0.3
+   ],
+   [
+    "2",
+    0,
+    -0.17,
+    2.9,
+    0.3
+   ],
+   [
+    "3",
+    -1.15,
+    0.475,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -0.75,
+    1.15,
+    0.25,
+    0.6
+   ],
+   [
+    "5",
+    -0.25,
+    1.15,
+    0.25,
+    0.6
+   ],
+   [
+    "6",
+    0.25,
+    1.15,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    0.75,
+    1.15,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    1.15,
+    0.475,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    0.725,
+    -0.77,
+    1.45,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 RWL0009A land pattern"
+ }
+}

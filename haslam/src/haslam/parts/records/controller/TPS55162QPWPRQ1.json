@@ -1,0 +1,404 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS55162QPWPRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS55162QPWPRQ1: 36 V input automotive buck-boost converter with one inductor and four integrated switches, adjustable output, 2 MHz, spread spectrum by a pin, ignition wake-up, power good with a delay, HTSSOP-20 with pad (PWP0020W).",
+ "family": "TPS55160-Q1, TPS55162-Q1 (adjustable) and TPS55165-Q1 (5 V or 12 V)",
+ "variants": [
+  {
+   "mpn": "TPS55160QPWPRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS55162QPWPRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS55165QPWPRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps55165-q1.pdf",
+   "revision": "SLVSD46A - NOVEMBER 2017 - REVISED DECEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "fc2228e91106a13ae11131c449201943aee83a2dfd04324a8fbdb2320e992e8b"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VINP, VINL",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "step-down side; the same on the step-up side",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "step-down side; the same on the step-up side",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 3.5,
+   "max": 4.5,
+   "cond": "normal mode",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak"
+  },
+  "current_limit_average_A": {
+   "typ": 2.0,
+   "max": 2.8,
+   "cond": "coil, 4.7 uH",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 3.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.8,
+   "max": 2.0,
+   "cond": "VIN falling; 3.6 to 4 for the 12 V output",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "ovlo_V": {
+   "min": 36.0,
+   "max": 40.0,
+   "cond": "VIN rising, switching stops",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "min": 175.0,
+   "max": 210.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "inductor_uH": {
+   "min": 3.3,
+   "typ": 4.7,
+   "max": 6.2,
+   "cond": "recommended components",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "front page, typical; Figure 7-2 on p. 13 over temperature",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 19.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "on_time_min_ns": {
+   "typ": 55.0,
+   "max": 65.0,
+   "cond": "step-down operation; step-up is not given",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "vin_V": {
+   "min": 3.6,
+   "typ": 14.0,
+   "max": 36.0,
+   "cond": "after start; 5.3 V to start",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "normal mode",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vout_V": {
+   "min": 5.7,
+   "max": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.8,
+   "cond": "input at least 2 V above an output above 8 V; 300 at VIN 3.6 V to 0.76*VOUT, VOUT 5.7 to 8 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 21 normal mode",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2000 kHz: period 500 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS55160-Q1, TPS55162-Q1: V_OUT = 0.8 V*(1 + R1/R2), R1 from V_OUT to VOS_FB, R2 from VOS_FB to ground, the sum below 1 Mohm; fixed outputs of the TPS55165-Q1: 5 V with VOS_FB to GND, 12 V with VOS_FB to VREG",
+   "src": "ds",
+   "loc": "p. 29 eq. 1",
+   "check": "V_OUT 8 V with R2 100 kohm: R1 = 900 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "printed for the TPS55165-Q1 only; the table has no row for the adjustable parts"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020W)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "L1",
+   "3": "BST1",
+   "4": "VINP",
+   "5": "VINL",
+   "6": "IGN",
+   "7": "PS",
+   "8": "IGN_PWRL",
+   "9": "SS_EN",
+   "10": "PG_DLY",
+   "11": "VREG_Q",
+   "12": "VREG",
+   "13": "GND",
+   "14": "VOS_FB",
+   "15": "PG",
+   "16": "VOUT_SENSE",
+   "17": "VOUT",
+   "18": "GND",
+   "19": "BST2",
+   "20": "L2",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 46 PWP0020W land pattern"
+ }
+}

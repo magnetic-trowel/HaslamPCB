@@ -1,0 +1,479 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25611DRTWR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25611DRTWR: 4-13.5 V input, 3 A switching charger for one lithium cell, 1.5 MHz, power path with integrated switches, USB input detection, remote battery sense, 5 V boost out of the battery, set over I2C, WQFN-24 (RTW).",
+ "family": "BQ25611D",
+ "variants": [
+  {
+   "mpn": "BQ25611DRTWR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25611d.pdf",
+   "revision": "SLUSDF6B - JANUARY 2020 - REVISED SEPTEMBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "3a817e1c4d14d5159c6178a8aeac6872c08002eea03920d3b3b62450fe8e5b50"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 13.5,
+   "cond": "VBUS operating range",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -2.0,
+   "max": 22.0,
+   "cond": "VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.3,
+   "max": 3.7,
+   "cond": "VBUS rising, no battery",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iin_max_A": {
+   "max": 3.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vreg_V": {
+   "min": 3.49,
+   "max": 4.51,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "icharge_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "register range in 60 mA steps",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iprecharge_A": {
+   "min": 0.06,
+   "max": 0.78,
+   "cond": "register range in 60 mA steps",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iterm_A": {
+   "min": 0.06,
+   "max": 0.78,
+   "cond": "register range in 60 mA steps",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 3.0,
+   "typ": 3.12,
+   "max": 3.24,
+   "cond": "battery rising, precharge to fast charge",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "recharge_drop_V": {
+   "min": 0.09,
+   "typ": 0.12,
+   "max": 0.15,
+   "cond": "below the regulated voltage, VRECHG = 0; 210 mV typ with 1",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2300.0,
+   "cond": "into VBUS at 5 V, converter switching, charge disabled, no load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 9.5,
+   "max": 15.0,
+   "cond": "VBAT 4.5 V, battery switch on, TJ below 85 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "battery_shipmode_uA": {
+   "typ": 7.0,
+   "max": 9.5,
+   "cond": "battery switch off, TJ below 85 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "rds_on_in_mohm": {
+   "typ": 45.0,
+   "cond": "blocking switch, VBUS to PMID",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 62.0,
+   "cond": "PMID to SW",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 71.0,
+   "cond": "SW to GND",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 19.5,
+   "max": 26.0,
+   "cond": "SYS to BAT, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 110.0,
+   "cond": "one of two settings, the other 90 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "recovers at 130 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1320.0,
+   "typ": 1500.0,
+   "max": 1680.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.6,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.7,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.9,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.6,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 11 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 183 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHG = 60 mA*n, n the register code (I2C), up to 3 A",
+   "src": "ds",
+   "loc": "p. 8 charge current regulation range and step",
+   "check": "n = 12: 720 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register, not by a resistor"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set in a register as a current, see iprecharge_A"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set in a register as a current, see iterm_A"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger without a linear pass element: see the switch_ and rds_on_bat_ values"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "battery_leakage_uA",
+   "reason": "see battery_standby_uA and battery_shipmode_uA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives no peak limit of the converter switches"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet rates the air temperature up to 85 C and prints only an absolute maximum of the junction temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-24 (RTW)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "VAC",
+   "2": "D+",
+   "3": "D-",
+   "4": "STAT",
+   "5": "SCL",
+   "6": "SDA",
+   "7": "INT",
+   "8": "NC",
+   "9": "CE",
+   "10": "BATSNS",
+   "11": "TS",
+   "12": "QON",
+   "13": "BAT",
+   "14": "BAT",
+   "15": "SYS",
+   "16": "SYS",
+   "17": "GND",
+   "18": "GND",
+   "19": "SW",
+   "20": "SW",
+   "21": "BTST",
+   "22": "REGN",
+   "23": "PMID",
+   "24": "VBUS",
+   "25": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 61 land pattern RTW",
+  "lands_mm": [
+   [
+    "1",
+    -1.975,
+    -1.25,
+    0.85,
+    0.28
+   ],
+   [
+    "2",
+    -1.975,
+    -0.75,
+    0.85,
+    0.28
+   ],
+   [
+    "3",
+    -1.975,
+    -0.25,
+    0.85,
+    0.28
+   ],
+   [
+    "4",
+    -1.975,
+    0.25,
+    0.85,
+    0.28
+   ],
+   [
+    "5",
+    -1.975,
+    0.75,
+    0.85,
+    0.28
+   ],
+   [
+    "6",
+    -1.975,
+    1.25,
+    0.85,
+    0.28
+   ],
+   [
+    "7",
+    -1.25,
+    1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "8",
+    -0.75,
+    1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "9",
+    -0.25,
+    1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "10",
+    0.25,
+    1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "11",
+    0.75,
+    1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "12",
+    1.25,
+    1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "13",
+    1.975,
+    1.25,
+    0.85,
+    0.28
+   ],
+   [
+    "14",
+    1.975,
+    0.75,
+    0.85,
+    0.28
+   ],
+   [
+    "15",
+    1.975,
+    0.25,
+    0.85,
+    0.28
+   ],
+   [
+    "16",
+    1.975,
+    -0.25,
+    0.85,
+    0.28
+   ],
+   [
+    "17",
+    1.975,
+    -0.75,
+    0.85,
+    0.28
+   ],
+   [
+    "18",
+    1.975,
+    -1.25,
+    0.85,
+    0.28
+   ],
+   [
+    "19",
+    1.25,
+    -1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "20",
+    0.75,
+    -1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "21",
+    0.25,
+    -1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "22",
+    -0.25,
+    -1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "23",
+    -0.75,
+    -1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "24",
+    -1.25,
+    -1.975,
+    0.28,
+    0.85
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ]
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM2306AYPKE",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PAM2306AYPKE: 2.5 to 5.5 V input, two synchronous bucks of 1 A with fixed 3.3 V and 1.8 V outputs, 300/350 mohm switches, 1.5 MHz, current-mode control with internal compensation, pulse skipping at light load, 100 % duty, U-DFN3030-12.",
+ "family": "PAM2306",
+ "variants": [
+  {
+   "mpn": "PAM2306AYPKE",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b2ed82c69fe30eaebef74b97f97f1412.pdf?productCode=C508236",
+   "revision": "Rev. 3 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "93c73765fe86ebdb6555a20789b8f630fe368f1848184fd6fce31372969591b9",
+   "note": "copy of the maker's sheet kept by LCSC under C508236"
+  }
+ ],
+ "package": {
+  "name": "DFN-12 3 x 3 mm (U-DFN3030-12)",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.63
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.35,
+    -1.125,
+    0.6,
+    0.28
+   ],
+   [
+    2,
+    -1.35,
+    -0.675,
+    0.6,
+    0.28
+   ],
+   [
+    3,
+    -1.35,
+    -0.225,
+    0.6,
+    0.28
+   ],
+   [
+    4,
+    -1.35,
+    0.225,
+    0.6,
+    0.28
+   ],
+   [
+    5,
+    -1.35,
+    0.675,
+    0.6,
+    0.28
+   ],
+   [
+    6,
+    -1.35,
+    1.125,
+    0.6,
+    0.28
+   ],
+   [
+    7,
+    1.35,
+    1.125,
+    0.6,
+    0.28
+   ],
+   [
+    8,
+    1.35,
+    0.675,
+    0.6,
+    0.28
+   ],
+   [
+    9,
+    1.35,
+    0.225,
+    0.6,
+    0.28
+   ],
+   [
+    10,
+    1.35,
+    -0.225,
+    0.6,
+    0.28
+   ],
+   [
+    11,
+    1.35,
+    -0.675,
+    0.6,
+    0.28
+   ],
+   [
+    12,
+    1.35,
+    -1.125,
+    0.6,
+    0.28
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.8,
+    2.6
+   ]
+  ],
+  "loc": "p. 14: nominal body, greatest height; \"Suggested Pad Layout\": pads 0.60 x 0.28, 0.45 pitch, pad 1.80 x 2.60, gap 0.15 between pad and pins. Pins from p. 2",
+  "pins": {
+   "1": "VIN2",
+   "2": "LX2",
+   "3": "GND",
+   "4": "FB1",
+   "5": "NC1",
+   "6": "EN1",
+   "7": "VIN1",
+   "8": "LX1",
+   "9": "GND",
+   "10": "FB2",
+   "11": "NC2",
+   "12": "EN2",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 60.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 8.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 1.5,
+   "cond": "peak, VIN 3 V, VFB 0.5 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "per channel, no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "per channel",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1500.0,
+   "max": 1800.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_short_kHz": {
+   "typ": 500.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "0.1 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350.0,
+   "max": 500.0,
+   "cond": "0.1 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "per channel",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX1, LX2, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "1.2 to 1.8 MHz; 500 kHz in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT1 = 3.3 V (K), V_OUT2 = 1.8 V (E), fixed; adjustable type: V_OUT = 0.6 V*(1 + R1/R2)",
+   "src": "ds",
+   "loc": "p. 13, p. 11",
+   "check": "The last two letters name the two output voltages; the sheet calls every other version not recommended or end of life."
+  }
+ },
+ "notes": [
+  "The electrical values hold for each of the two channels."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

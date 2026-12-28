@@ -1,0 +1,302 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP6334CMTAATBG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP6334CMTAATBG: 2.3 to 5.5 V input, 2 A synchronous buck, 3 MHz, light-load mode, mode pin, 2 x 2 mm WDFN8.",
+ "family": "NCP6334",
+ "variants": [
+  {
+   "mpn": "NCP6334CMTAATBG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp6334b-d.pdf",
+   "revision": "Rev. 5",
+   "retrieved": "2026-12-24",
+   "sha256": "2239d99d09faaef129e738f28e93c96e8313bc6085f548886ec7dac3533db250",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WDFN8 2x2, exposed pad (not connected inside, solder to ground)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 14; exposed pad: not connected inside, soldered to ground",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    -0.75,
+    0.5,
+    0.3
+   ],
+   [
+    2,
+    -0.9,
+    -0.25,
+    0.5,
+    0.3
+   ],
+   [
+    3,
+    -0.9,
+    0.25,
+    0.5,
+    0.3
+   ],
+   [
+    4,
+    -0.9,
+    0.75,
+    0.5,
+    0.3
+   ],
+   [
+    5,
+    0.9,
+    0.75,
+    0.5,
+    0.3
+   ],
+   [
+    6,
+    0.9,
+    0.25,
+    0.5,
+    0.3
+   ],
+   [
+    7,
+    0.9,
+    -0.25,
+    0.5,
+    0.3
+   ],
+   [
+    8,
+    0.9,
+    -0.75,
+    0.5,
+    0.3
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.0,
+    1.7
+   ]
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "SW",
+   "3": "AGND",
+   "4": "FB",
+   "5": "EN",
+   "6": "MODE",
+   "7": "AVIN",
+   "8": "PVIN",
+   "EP": "AGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.0,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 12.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 30.0,
+   "cond": "to the board, case bottom",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "cond": "not switching, light-load mode",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "highest: VIN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "min": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 2.3,
+   "typ": 2.8,
+   "max": 3.3,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 140.0,
+   "max": 200.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "max": 140.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "max": 2.3,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.06,
+   "max": 0.2,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 2700.0,
+   "typ": 3000.0,
+   "max": 3300.0,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 0.4,
+   "max": 1.0,
+   "cond": "to 90 %",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "TJ 25 C, VIN 3.6 V, VOUT 1.8 V, 1 uH, limits to TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 3 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 (220 kohm) from the output to FB, R2 from FB to AGND",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: 220 kohm, 110 kohm: 1.8 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "APX803-31SAG-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "APX803-31SAG-7: Reset chip for one supply, 3.08 V, open drain, active low, 200 ms, SOT-23.",
+ "family": "APX803",
+ "variants": [
+  {
+   "mpn": "APX803-23SAG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "APX803-26SAG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "APX803-29SAG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "APX803-31SAG-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "APX803-40SAG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "APX803-44SAG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "APX803-46SAG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "APX803D-29SAG-7",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/80394c57a6c7705080bc46e236adb98f.pdf?productCode=C460551",
+   "revision": "DS32131 Rev. 3 - 3",
+   "retrieved": "2026-12-25",
+   "sha256": "49f1f0449cde1d5a871b5113df8c0e4e7880d6c2643e988faa666777254224d5"
+  }
+ ],
+ "package": {
+  "name": "SOT-23",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    "2",
+    -1,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    "3",
+    1,
+    0,
+    0.9,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 10 suggested pad layout"
+ },
+ "params": {
+  "threshold_tolerance_pct": {
+   "max": 1.62,
+   "cond": "the limits of the threshold from its typical 3.08 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 40.0,
+   "cond": "rising less falling threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "typ": 200.0,
+   "max": 280.0,
+   "cond": "0 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "text: the output is a logic low above this supply",
+   "src": "ds",
+   "loc": "p. 7 text",
+   "method": "text"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "1.2 mA, supply 0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "supply_A": {
+   "typ": 3e-05,
+   "cond": "supply 0.2 V above the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 4e-05,
+   "cond": "supply 0.2 V above the threshold, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 20.0,
+   "cond": "supply from the threshold to 100 mV below it",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 201.0,
+   "cond": "FR-4, 2 oz copper, minimum pads",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 30.0,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "open_drain_leakage_uA": {
+   "max": 1.0,
+   "cond": "supply 0.2 V above the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 56.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "threshold_25C_V": {
+   "min": 3.04,
+   "typ": 3.08,
+   "max": 3.13,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The sheet marks the family NOT RECOMMENDED FOR NEW DESIGN and names APX803S in its place."
+ ],
+ "gaps": [
+  {
+   "key": "threshold_V",
+   "reason": "The sheet gives limits at 25 C (threshold_25C_V) and a typical temperature coefficient (tempco_ppm_C), no limits over temperature."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet prints a delay to the output, no curve and no duration of a dip that is ignored."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

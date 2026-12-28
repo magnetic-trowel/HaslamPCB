@@ -1,0 +1,167 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "R-78B5.0-2.0",
+ "manufacturer": "RECOM Power",
+ "class": "controller",
+ "status": "research record",
+ "summary": "R-78B5.0-2.0: 6.5 to 32 V input, fixed 5 V output, 2 A buck module with everything inside, 460 kHz, also as positive to negative converter, pin-compatible with a 7805 regulator, SIP-3.",
+ "family": "R-78B-2.0: 1.2 to 15 V",
+ "variants": [
+  {
+   "mpn": "R-78B5.0-2.0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/110f/0900766b815e1ee1.pdf",
+   "revision": "REV.: 4/2019",
+   "retrieved": "2026-12-25",
+   "sha256": "d1cce9a053f9386bedceb43b38345e7c28849914baacd04e874649c1ebfa0752",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SIP-3 module, 2.54 mm pitch",
+  "body_mm": [
+   11.5,
+   8.5,
+   17.5
+  ],
+  "loc": "p. 4: nominal; pins from p. 5",
+  "pins": {
+   "1": "+VIN",
+   "2": "GND",
+   "3": "+VOUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.5,
+   "max": 32.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "cout_uF": {
+   "max": 820.0,
+   "cond": "TA 25 C, 24 V, full load",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "cond": "no load, TA 25 C, 24 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_kHz": {
+   "typ": 460.0,
+   "cond": "TA 25 C, 24 V, full load",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "start_up_ms": {
+   "typ": 10.0,
+   "cond": "TA 25 C, 24 V, full load",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "efficiency_pct": {
+   "typ": 94.0,
+   "cond": "6.5 V in, 90 % at 32 V, full load",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "ripple_mV": {
+   "typ": 75.0,
+   "cond": "100 nF at the output, 20 MHz",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "short_input_mA": {
+   "typ": 75.0,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "case_max_C": {
+   "max": 105.0,
+   "cond": "TA 25 C, 24 V, full load",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 460 kHz fixed",
+   "src": "ds",
+   "loc": "p. 2 switching frequency",
+   "check": "internal; no tolerance is given.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5 V fixed inside",
+   "src": "ds",
+   "loc": "p. 1",
+   "check": "2 % typical accuracy (p. 3)."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed inside and the sheet gives no reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet limits the case, not the junction: see case_max_C."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet says only that a short circuit may last and that the module recovers by itself."
+  },
+  {
+   "key": "tj_abs_max_C",
+   "reason": "The sheet limits the case, not the junction: see case_max_C."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The sheet gives only the input range."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a derating curve (p. 3) and no resistance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 5); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

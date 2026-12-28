@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61090RSAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61090RSAR: 1.8-5.5 V input synchronous step-up converter with integrated 55/55 mohm switches, 2.2 A switch current limit, 600 kHz, synchronizable, power save mode by a pin, adjustable output, 0.5 V reference, low-battery comparator, VQFN-16 (RSA0016B).",
+ "family": "TPS61090 (adjustable), TPS61091 (3.3 V) and TPS61092 (5 V)",
+ "variants": [
+  {
+   "mpn": "TPS61090RSAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61090.pdf",
+   "revision": "SLVS484C - JUNE 2003 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "6378e47289a28cc3f5a3198b506b91b4a14dae9e14f43c74be65925207e416b7"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW, VOUT, LBO, VBAT, SYNC, EN, FB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 500.0,
+   "max": 700.0,
+   "cond": "frequency range for synchronization",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.2,
+   "max": 2.5,
+   "cond": "VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "switch"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "cond": "boost switch, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 55.0,
+   "cond": "rectifying switch, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "into VBAT, no load, VBAT 1.8 V, VOUT 5 V; into VOUT 10 typ, 20 max",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0 V, VBAT 2.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.5,
+   "cond": "VBAT decreasing",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "overtemperature protection",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.1,
+   "cond": "exposed pad soldered, optimised board; the sheet does not describe the board",
+   "src": "ds",
+   "loc": "p. 20 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.49,
+   "typ": 0.5,
+   "max": 0.51,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 600 kHz typ; SYNC takes a clock of 500 to 700 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 455 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 programming the output voltage",
+   "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 1008 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RSA0016B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "NC",
+   "3": "SW",
+   "4": "SW",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "PGND",
+   "8": "VBAT",
+   "9": "LBI",
+   "10": "SYNC",
+   "11": "EN",
+   "12": "LBO",
+   "13": "GND",
+   "14": "FB",
+   "15": "VOUT",
+   "16": "VOUT",
+   "17": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "2",
+    -1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "3",
+    -1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "4",
+    -1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "5",
+    -0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "6",
+    -0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "7",
+    0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "8",
+    0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "9",
+    1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "10",
+    1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "11",
+    1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "12",
+    1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "13",
+    0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "14",
+    0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "15",
+    -0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "16",
+    -0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 RSA0016B land pattern"
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP4060B5F",
+ "manufacturer": "Low Power Semiconductor",
+ "class": "charger",
+ "status": "research record",
+ "summary": "LP4060B5F: 800 mA linear charger for one lithium cell, 4.2 V, thermal regulation, trickle charge, one status output, SOT-23-5.",
+ "family": "LP4060",
+ "variants": [
+  {
+   "mpn": "LP4060B5F",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f74433bdc8ce34162cba77e79e023a5d.pdf?productCode=C517259",
+   "revision": "LP4060-10",
+   "retrieved": "2026-12-25",
+   "sha256": "e2bf429d449af837e2d4a9f7ae2eb00b6730cba9f9269a7428863698d0674cd7",
+   "note": "copy of the maker's sheet kept by LCSC under C517259"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.9,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "adapter or USB voltage range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.8,
+   "max": 3.9,
+   "cond": "VCC rising; hysteresis 300 mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.158,
+   "typ": 4.2,
+   "max": 4.242,
+   "cond": "0 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 0.8,
+   "cond": "programmable charge current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1000.0,
+   "cond": "charge current times RPROG",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "battery rising; hysteresis 100 mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "typ": 0.1,
+   "cond": "a tenth of the programmed current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "min": 0.1,
+   "typ": 0.15,
+   "max": 0.2,
+   "cond": "float voltage less the recharge threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 400.0,
+   "cond": "between VCC and BAT",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 1000.0,
+   "cond": "charging, RPROG 10 k, without the charge current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "magnitude, VCC 0 V; 1 typ, 2 max in standby",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 125.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icharge_2k_A": {
+   "min": 0.4,
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "RPROG 2 k",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "icharge_10k_A": {
+   "min": 0.08,
+   "typ": 0.1,
+   "max": 0.12,
+   "cond": "RPROG 10 k",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "itrickle_A": {
+   "typ": 0.03,
+   "cond": "battery below the trickle threshold; the row names no RPROG",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 50.0,
+   "max": 200.0,
+   "cond": "charge complete",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 200.0,
+   "cond": "PROG open, or VCC below the battery voltage or the lockout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_BAT = 1000 V/R_PROG",
+   "src": "ds",
+   "loc": "p. 2 pin description",
+   "method": "text",
+   "check": "R_PROG 2 kohm: 500 mA, a row of the table"
+  }
+ },
+ "notes": [
+  "The sheet is marked preliminary. The pin description (p. 2) allows 6.5 V of supply, the table 6 V. A 4.35 V version is named without an order code."
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.295
+  ],
+  "loc": "p. 7 outline, middle of the limits, height the upper one; pins p. 2",
+  "pins": {
+   "1": "CHRG",
+   "2": "GND",
+   "3": "BAT",
+   "4": "VCC",
+   "5": "PROG"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "iprecharge_ratio",
+   "reason": "30 mA typical without the RPROG it holds at (p. 4)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet gives the regulated junction temperature only"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

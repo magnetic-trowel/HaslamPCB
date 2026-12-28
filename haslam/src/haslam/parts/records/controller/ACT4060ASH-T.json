@@ -1,0 +1,224 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACT4060ASH-T",
+ "manufacturer": "Active-Semi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ACT4060ASH-T: 4.5 to 24 V input, 2 A non-synchronous (external Schottky) buck, 180 mohm switch, 400 kHz, current-mode control with external compensation, SOP-8.",
+ "family": "ACT4060A",
+ "variants": [
+  {
+   "mpn": "ACT4060ASH-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/58c4d72682b84f13888bd493be45c3f7.pdf?productCode=C8116",
+   "revision": "Rev 0, 28-Apr-09",
+   "retrieved": "2026-12-25",
+   "sha256": "870e3dd57328621302dacb9117d1d02a4c64ec2d1e82ca02f7caf1b7869ac5ff",
+   "note": "copy of the maker's sheet kept by LCSC under C8116"
+  }
+ ],
+ "package": {
+  "name": "SOP-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "loc": "p. 11: body at mid tolerance, greatest height; pins from p. 2",
+  "pins": {
+   "1": "BS",
+   "2": "IN",
+   "3": "SW",
+   "4": "G",
+   "5": "FB",
+   "6": "COMP",
+   "7": "EN",
+   "8": "N/C"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "reference_V": {
+   "min": 1.267,
+   "typ": 1.293,
+   "max": 1.319,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 180.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_aux_ohm": {
+   "typ": 4.5,
+   "cond": "small lower switch",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 2.4,
+   "typ": 2.85,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 1.8,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "typ": 650.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gain_V_V": {
+   "typ": 4000.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 350.0,
+   "typ": 400.0,
+   "max": 450.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_short_kHz": {
+   "typ": 60.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "typ": 95.0,
+   "cond": "VFB 1.1 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_threshold_V": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 550.0,
+   "cond": "VEN 3 V, VFB 1.4 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 1.0,
+   "cond": "SW, absolute maximum above VIN; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 400 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "350 to 450 kHz; 60 kHz in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.293 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 5",
+   "check": "computed: R1 15.4 kohm, R2 10 kohm: 3.284 V (15.4 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

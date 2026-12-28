@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TD6810T",
+ "manufacturer": "Techcode Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TD6810T: 2.5 to 5.5 V input, 0.8 A synchronous buck, 350/350 mohm switches, 1.5 MHz, current-mode control with internal compensation, 100 % duty, TSOT-23-5.",
+ "family": "TD6810 (adjustable, 1.2 V, 1.5 V, 1.8 V)",
+ "variants": [
+  {
+   "mpn": "TD6810T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9bb41e52a3214f9d8a55df858babb167.pdf?productCode=C16510",
+   "revision": "July, 02, 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "2e7d3d003d08bb143417eadf16bf2830318dea58ba979c5e95c259070d6bf490",
+   "note": "copy of the maker's sheet kept by LCSC under C16510"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-5",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.31,
+    -0.95,
+    1.22,
+    0.62
+   ],
+   [
+    2,
+    -1.31,
+    0.0,
+    1.22,
+    0.62
+   ],
+   [
+    3,
+    -1.31,
+    0.95,
+    1.22,
+    0.62
+   ],
+   [
+    4,
+    1.31,
+    0.95,
+    1.22,
+    0.62
+   ],
+   [
+    5,
+    1.31,
+    -0.95,
+    1.22,
+    0.62
+   ]
+  ],
+  "loc": "p. 16: nominal body, greatest height; \"Recommended Solder Pad Layout\": pads 1.22 x 0.62, 2.62 between rows, 3.85 over all, 0.95 pitch. Pins from p. 2",
+  "pins": {
+   "1": "RUN",
+   "2": "GND",
+   "3": "SW",
+   "4": "VIN",
+   "5": "VFB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "SOT-23",
+   "src": "ds",
+   "loc": "p. 15 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.05,
+   "typ": 1.1,
+   "max": 1.15,
+   "cond": "peak, VIN 3 V, duty below 35 %",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "sleep, VFB 0.62 V, no load",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "VFB 0.5 V, no load",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VRUN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1500.0,
+   "max": 2000.0,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_short_kHz": {
+   "typ": 400.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "printed in ohm, 0.1 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "printed in ohm, 0.1 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_threshold_V": {
+   "min": 0.3,
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "TA 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "1 to 2 MHz; 400 kHz with VFB at 0.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R2/R1), R2 from the output to VFB, R1 from VFB to GND",
+   "src": "ds",
+   "loc": "p. 13 table 2",
+   "check": "computed: R2 300 kohm, R1 150 kohm: 1.8 V, the row of the table (the formula itself is missing from the sheet)."
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 2)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S-1333A18-M5T1U3",
+ "manufacturer": "ABLIC",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "S-1333A18-M5T1U3: 300 mA CMOS low-dropout regulator with enable and output discharge, 1.8 V fixed output, 1.5-5.5 V input, 25 uA quiescent current, SOT-23-5 (MP005-A).",
+ "family": "S-1333",
+ "variants": [
+  {
+   "mpn": "S-1333A18-M5T1U3",
+   "note": "this record"
+  },
+  {
+   "mpn": "S-1333A25-M5T1U3",
+   "note": "own record"
+  },
+  {
+   "mpn": "S-1333A33-M5T1U3",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ablic.com/en/doc/datasheet/voltage_regulator/S1333_E.pdf",
+   "revision": "Rev.2.5_00",
+   "retrieved": "2026-12-25",
+   "sha256": "f59c6428aa36108bf8bb65d863db680b048681d369bcbdf87588918cdc931d20"
+  }
+ ],
+ "params": {
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "VIN to VSS",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "output 5 % low, VIN at least VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.782,
+   "typ": 1.8,
+   "max": 1.818,
+   "cond": "30 mA, VIN = VOUT + 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.99x,1.01x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.36,
+   "max": 1.8,
+   "cond": "30 mA, VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 200.1,
+   "max": 400.1,
+   "cond": "0.1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /60/120 mV; times 1/.2999"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 38.0,
+   "cond": "no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "ON/OFF pin off",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.05,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic, over the whole temperature range",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 100000.0,
+   "cond": "1 uF, 25 C, example in the reference data",
+   "src": "ds",
+   "loc": "p. 26 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "determined by the output level",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.25,
+   "cond": "determined by the output level",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 220.0,
+   "max": 430.0,
+   "cond": "output 2 % low, TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "30 mA, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (MP005-A)",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "ON/OFF",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 30",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives the current into a short only (p. 9)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "not given; the ambient range is -40 to 85 C (p. 7)"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not given; the sheet has a power dissipation at 25 C instead (p. 7)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current at no load only"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern for this package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

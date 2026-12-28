@@ -1,0 +1,559 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5145RGYR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5145RGYR: 6-75 V input synchronous step-down controller for two external N-channel MOSFETs, voltage mode with input feedforward, 100 kHz to 1 MHz set by a resistor, 0.8 V reference, external compensation, valley current limit on the low-side switch or a shunt, VQFN-20 (RGY0020B).",
+ "family": "LM5145",
+ "variants": [
+  {
+   "mpn": "LM5145RGYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5145.pdf",
+   "revision": "SNVSAI4B - NOVEMBER 2017 - REVISED NOVEMBER 2020",
+   "retrieved": "2026-12-22",
+   "sha256": "9916caabb1429cc97985e260e0d0b0ccce1850156ac31557c9be079f7dd00a9e"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMB65",
+   "revision": "SNVMB65 \"LM5145 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "b81e351bcbbefbf0bb1ac9d49a1afefabc2cf397c382eec2ef09ba29eff1b90c",
+   "note": "LM5145_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 105.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 105.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 28.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 11.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2100.0,
+   "cond": "EN/UVLO 1.5 V, SS 0 V, not switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 13.5,
+   "max": 16.0,
+   "cond": "EN/UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vcc_V": {
+   "min": 7.3,
+   "typ": 7.5,
+   "max": 7.7,
+   "cond": "VIN 9 to 75 V, up to 20 mA",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.8,
+   "typ": 4.93,
+   "max": 5.2,
+   "cond": "VCC rising, 0.26 V hysteresis",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.164,
+   "typ": 1.2,
+   "max": 1.236,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_hyst_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "EN/UVLO 1.5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "FB connected to COMP",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "ea_gain_dB": {
+   "typ": 94.0,
+   "cond": "DC gain",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "typ": 6.5,
+   "cond": "unity gain bandwidth",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "soft_start_current_uA": {
+   "min": 8.5,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "out of SS/TRK",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 380.0,
+   "typ": 400.0,
+   "max": 420.0,
+   "cond": "RT 25 kohm; 100 typ at 100 kohm, 780 typ at 12.5 kohm",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "set by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 20 text",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "HO, BST - SW 7 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 140.0,
+   "max": 200.0,
+   "cond": "HO, BST - SW 7 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "dead_time_ns": {
+   "typ": 14.0,
+   "cond": "each edge",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 1.5,
+   "cond": "HO to BST, 100 mA",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 0.9,
+   "cond": "HO to SW, 100 mA",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 1.5,
+   "cond": "LO to VCC, 100 mA",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 0.9,
+   "cond": "LO to PGND, 100 mA",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_source_A": {
+   "typ": 2.3,
+   "cond": "HO, LO",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "gate_sink_A": {
+   "typ": 3.5,
+   "cond": "HO, LO",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 0.8,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LM5145_TRANS.LIB: V_U1_V1 U1_N01140 AGND 0.8",
+   "method": "model"
+  },
+  "model_ea_gain_V_V": {
+   "typ": 10000.0,
+   "cond": "error amplifier; 276 ohm and 1 uF behind it make a pole at 577 Hz",
+   "src": "model",
+   "loc": "LM5145_TRANS.LIB: E_U1_E5 U1_N16811554 AGND VREF U1_FB_EA 10000",
+   "method": "model"
+  },
+  "model_uvlo_threshold_V": {
+   "typ": 1.2,
+   "cond": "EN/UVLO",
+   "src": "model",
+   "loc": "LM5145_TRANS.LIB: V_U3_V1 U3_TEST AGND 1.2",
+   "method": "model"
+  },
+  "model_gate_high_pullup_ohm": {
+   "typ": 1.42,
+   "cond": "HO to BST",
+   "src": "model",
+   "loc": "LM5145_TRANS.LIB: .MODEL _U4_S6 Ron=1.42",
+   "method": "model"
+  },
+  "model_gate_high_pulldown_ohm": {
+   "typ": 0.85,
+   "cond": "HO to SW",
+   "src": "model",
+   "loc": "LM5145_TRANS.LIB: .MODEL _U4_S12 Ron=0.85",
+   "method": "model"
+  },
+  "model_gate_low_pullup_ohm": {
+   "typ": 1.42,
+   "cond": "LO to VCC",
+   "src": "model",
+   "loc": "LM5145_TRANS.LIB: .MODEL _U4_S13 Ron=1.42",
+   "method": "model"
+  },
+  "model_gate_low_pulldown_ohm": {
+   "typ": 0.85,
+   "cond": "LO to PGND",
+   "src": "model",
+   "loc": "LM5145_TRANS.LIB: .MODEL _U4_S14 Ron=0.85",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT (kohm) = 10^4/F_SW (kHz)",
+   "src": "ds",
+   "loc": "p. 20 eq. 3",
+   "check": "400 kHz: R_RT = 25 kohm (computed); the table of the sheet has 24.9 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 19",
+   "check": "V_OUT 5 V with R_FB2 10 kohm: R_FB1 = 52.5 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMB65",
+   "kind": "spice",
+   "note": "LM5145 PSpice transient model, LM5145_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the resistor at ILIM and the low-side switch or shunt outside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VQFN-20 (RGY0020B)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "RT",
+   "3": "SS/TRK",
+   "4": "COMP",
+   "5": "FB",
+   "6": "AGND",
+   "7": "SYNCOUT",
+   "8": "SYNCIN",
+   "9": "NC",
+   "10": "PGOOD",
+   "11": "ILIM",
+   "12": "PGND",
+   "13": "LO",
+   "14": "VCC",
+   "15": "AGND and PGND (exposed pad)",
+   "16": "NC",
+   "17": "BST",
+   "18": "HO",
+   "19": "SW",
+   "20": "VIN",
+   "21": "AGND and PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.75,
+    -2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "2",
+    -1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -0.75,
+    2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "20",
+    0.75,
+    -2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0,
+    0,
+    1.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 65 RGY0020B land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "gate_high_pulldown_ohm",
+    "model_gate_high_pulldown_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "gate_high_pulldown_ohm: the data sheet gives typ 0.9 (HO to SW, 100 mA; p. 10 Specifications), the maker's model typ 0.85 (HO to SW)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "gate_high_pullup_ohm",
+    "model_gate_high_pullup_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "gate_high_pullup_ohm: the data sheet gives typ 1.5 (HO to BST, 100 mA; p. 10 Specifications), the maker's model typ 1.42 (HO to BST)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "gate_low_pulldown_ohm",
+    "model_gate_low_pulldown_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "gate_low_pulldown_ohm: the data sheet gives typ 0.9 (LO to PGND, 100 mA; p. 10 Specifications), the maker's model typ 0.85 (LO to PGND)."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "gate_low_pullup_ohm",
+    "model_gate_low_pullup_ohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "gate_low_pullup_ohm: the data sheet gives typ 1.5 (LO to VCC, 100 mA; p. 10 Specifications), the maker's model typ 1.42 (LO to VCC)."
+  }
+ ]
+}

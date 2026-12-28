@@ -1,0 +1,582 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65251RHAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS65251RHAR: 4.5-18 V input, three synchronous step-down converters of 3, 2 and 2 A with integrated switches, 300 kHz to 2.2 MHz by a resistor or synchronised, peak current mode, 0.8 V reference, current limit, soft start and enable of each output by its own pin, power good, VQFN-40 (RHA0040E).",
+ "family": "TPS65251",
+ "variants": [
+  {
+   "mpn": "TPS65251RHAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65251.pdf",
+   "revision": "SLVSAA4G - JUNE 2010 - REVISED FEBRUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "a8a874759dd5862e6c365008fc8cffc8cf36d591bf1df9ee38bee90d02d0f884"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN1, VIN2, VIN3, LX1, LX2, LX3",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "buck 1, continuous; buck 2 and 3 2 A each",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_total_A": {
+   "max": 7.0,
+   "cond": "all outputs together: 3 + 2 + 2",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 25.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 1300.0,
+   "cond": "all converters off",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.22,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 4.1,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 2200.0,
+   "cond": "by the resistor at ROSC, 50 to 600 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 5.0,
+   "cond": "each SS pin",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "max": 120.0,
+   "cond": "current sense blanking",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 95.0,
+   "cond": "buck 1, 25 C; buck 2 and 3 120",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "buck 1, 25 C; buck 2 and 3 80",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "buck 1, range the resistor at RLIM1 sets, 75 to 300 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak"
+  },
+  "current_limit_2_A": {
+   "min": 1.0,
+   "max": 4.1,
+   "cond": "buck 2, range the resistor at RLIM2 sets, 100 to 300 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_3_A": {
+   "min": 1.3,
+   "max": 4.4,
+   "cond": "buck 3, range the resistor at RLIM3 sets, 100 to 300 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "2 % over VIN 4.5 to 18 V; 1 % at 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_OSC = 174*f^-1.122 (kohm, MHz)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "set_by": "resistor",
+   "check": "800 kHz: 223.5 kohm (computed); the text asks for 230 kohm"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 3",
+   "check": "V_OUT 3.3 V with R2 12.8 kohm: R1 = 40 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 20 eq. 24",
+   "check": "10 nF: 1.6 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "a resistor sets it (equations.clock_setting); the table gives the range and 10 % accuracy at 800 kHz"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives the current only for converters that switch without load, 20 mA, 1.5 mA in low power mode"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the front page says from 0.8 V to close to the input, no upper figure in volts"
+  },
+  {
+   "key": "theta_jb_K_W",
+   "reason": "the printed 73 K/W is a likely misprint, see notes"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-40 (RHA0040E)",
+  "body_mm": [
+   6,
+   6,
+   1
+  ],
+  "pins": {
+   "1": "RLIM3",
+   "2": "SS3",
+   "3": "COMP3",
+   "4": "FB3",
+   "5": "SYNC",
+   "6": "ROSC",
+   "7": "FB1",
+   "8": "COMP1",
+   "9": "SS1",
+   "10": "RLIM1",
+   "11": "EN1",
+   "12": "BST1",
+   "13": "VIN1",
+   "14": "LX1",
+   "15": "LX1",
+   "16": "LX2",
+   "17": "LX2",
+   "18": "VIN2",
+   "19": "BST2",
+   "20": "EN2",
+   "21": "RLIM2",
+   "22": "SS2",
+   "23": "COMP2",
+   "24": "FB2",
+   "25": "LOW_P",
+   "26": "GND",
+   "27": "PGOOD",
+   "28": "V7V",
+   "29": "V3V",
+   "30": "AGND",
+   "31": "GND",
+   "32": "VIN",
+   "33": "VIN",
+   "34": "VIN",
+   "35": "GND",
+   "36": "LX3",
+   "37": "LX3",
+   "38": "VIN3",
+   "39": "BST3",
+   "40": "EN3",
+   "41": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -2.9,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -2.9,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -2.9,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -2.9,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -2.9,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    -2.9,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    -2.9,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    -2.9,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    -2.9,
+    2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    -2.25,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "12",
+    -1.75,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "13",
+    -1.25,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    -0.75,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    0.25,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0.75,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "18",
+    1.25,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "19",
+    1.75,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "20",
+    2.25,
+    2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "21",
+    2.9,
+    2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "22",
+    2.9,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "23",
+    2.9,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "24",
+    2.9,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "25",
+    2.9,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "26",
+    2.9,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "27",
+    2.9,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "28",
+    2.9,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "29",
+    2.9,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "30",
+    2.9,
+    -2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "31",
+    2.25,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "32",
+    1.75,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "33",
+    1.25,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "34",
+    0.75,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "35",
+    0.25,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "36",
+    -0.25,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "37",
+    -0.75,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "38",
+    -1.25,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "39",
+    -1.75,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "40",
+    -2.25,
+    -2.9,
+    0.24,
+    0.6
+   ],
+   [
+    "41",
+    0,
+    0,
+    3.52,
+    2.62
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 RHA0040E land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_range_kHz"
+   ],
+   "says": "clock_range_kHz: for 800 kHz the text asks for 230 kohm, equation 1 above it gives 223.5 kohm (p. 12); they disagree by 3 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "The thermal table prints 73 K/W junction to board, more than the 30 K/W junction to ambient; it is left out as a likely misprint."
+ ]
+}

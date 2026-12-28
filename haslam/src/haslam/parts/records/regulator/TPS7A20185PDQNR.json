@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A20185PDQNR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A20185PDQNR: 300 mA ultra-low-noise CMOS low-dropout regulator with enable and output discharge, 1.85 V fixed output, 1.6-6 V input, 6.5 uA quiescent current, X2SON-4 (DQN0004A).",
+ "family": "TPS7A20",
+ "variants": [
+  {
+   "mpn": "TPS7A20185PDQNR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7A2033PDQNR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+   "revision": "SBVS338H - MARCH 2020 - REVISED JULY 2024",
+   "retrieved": "2026-12-22",
+   "sha256": "c01cf6ec61df34b6f42d989b25dd16a5aa8c0d080a528a900bdaa1a062158554"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.555,
+   "cond": "1 mA, VIN from VOUT + 0.3 V to 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 43.48,
+   "cond": "1 to 300 mA, DQN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /13/ mV; times 1/.299"
+  },
+  "current_limit_A": {
+   "min": 0.36,
+   "typ": 0.52,
+   "max": 0.73,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.16,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 166.1,
+   "cond": "DQN",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 98.8,
+   "cond": "DQN, exposed pad",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 103.6,
+   "cond": "DQN, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.47,
+   "max": 200.0,
+   "cond": "effective capacitance for stability",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "output enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "output disabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.8223,
+   "typ": 1.85,
+   "max": 1.8778,
+   "cond": "1 to 300 mA, TJ -40 to 125 C, DQN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "quiescent_uA": {
+   "typ": 6.5,
+   "max": 15.0,
+   "cond": "VIN 6 V; typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 95.0,
+   "cond": "20 mA, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 200.0,
+   "cond": "DQN, output 5 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     6.5
+    ],
+    [
+     0.3,
+     2000.0
+    ]
+   ],
+   "cond": "0: VIN 6 V; typ 25 C, max -40 to 125 C; 0.3: VIN 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     95.0
+    ],
+    [
+     1000.0,
+     95.0
+    ],
+    [
+     10000.0,
+     75.0
+    ],
+    [
+     100000.0,
+     75.0
+    ],
+    [
+     1000000.0,
+     45.0
+    ]
+   ],
+   "cond": "20 mA, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "X2SON-4 (DQN0004A)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 60",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.4
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern (p. 61) has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP781BMN033TAG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP781BMN033TAG: 100 mA linear regulator for up to 150 V input, with enable, 3.3 V fixed output, 27 uA quiescent current, DFN-6 3.3x3.3 (case 506DF).",
+ "family": "NCP781",
+ "variants": [
+  {
+   "mpn": "NCP781BMN033TAG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP781BMN050TAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP781BMN150TAG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp781-d.pdf",
+   "revision": "April, 2024 - Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "cd9acbbbb5d089e3836e7a6e882cf4273adfc6e08d6c4ec9e3f015537db534d8"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 150.0,
+   "cond": "also the highest operating input",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.1,
+   "cond": "title of the sheet; the safe operating area allows less at a high input voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 125.0,
+   "cond": "DFN6, 645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "ceramic or tantalum; more improves the load step",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "vin_V": {
+   "min": 6.0,
+   "max": 150.0,
+   "cond": "at least the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.201,
+   "typ": 3.3,
+   "max": 3.399,
+   "cond": "-40 to 125 C, VIN from VOUT + 10 V to 150 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -3%,+3% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.06148,
+   "max": 0.1222,
+   "cond": "50 uA, VIN from 15 to 150 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /8.3/16.5 mV; times 1/135"
+  },
+  "load_regulation_mV_A": {
+   "typ": 132.1,
+   "max": 265.1,
+   "cond": "50 uA to 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /13.2/26.5 mV; times 1/.09995"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "EN at 0 V, VIN 150 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.11,
+   "cond": "output 10 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.22,
+   "cond": "output at 0 V, VIN 25 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "voltage increasing",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "voltage decreasing",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 260.0,
+   "cond": "1 mA, 100 Hz to 100 kHz, VIN 150 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 4000.0,
+   "max": 6500.0,
+   "cond": "output 3 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 27.0,
+   "max": 57.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "10 mA, VIN 25 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     27.0
+    ],
+    [
+     0.1,
+     250.0
+    ]
+   ],
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     57.0
+    ],
+    [
+     0.1,
+     400.0
+    ]
+   ],
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     758.3
+    ],
+    [
+     0.01999,
+     1003.0
+    ],
+    [
+     0.02876,
+     1258.0
+    ],
+    [
+     0.05852,
+     2296.0
+    ],
+    [
+     0.08002,
+     3100.0
+    ],
+    [
+     0.1,
+     3940.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 8. dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     10000.0,
+     62.0
+    ],
+    [
+     100000.0,
+     48.0
+    ]
+   ],
+   "cond": "10 mA, VIN 25 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     74.0
+    ],
+    [
+     18.13,
+     75.62
+    ],
+    [
+     30.0,
+     77.0
+    ],
+    [
+     80.0,
+     78.7
+    ],
+    [
+     300.0,
+     78.0
+    ],
+    [
+     585.6,
+     76.61
+    ],
+    [
+     1000.0,
+     75.5
+    ],
+    [
+     1442.0,
+     73.67
+    ],
+    [
+     2080.0,
+     71.83
+    ],
+    [
+     3586.0,
+     68.89
+    ],
+    [
+     4686.0,
+     67.22
+    ],
+    [
+     7653.0,
+     64.17
+    ],
+    [
+     10000.0,
+     62.5
+    ],
+    [
+     13160.0,
+     60.12
+    ],
+    [
+     19870.0,
+     56.56
+    ],
+    [
+     28660.0,
+     53.4
+    ],
+    [
+     38730.0,
+     51.0
+    ],
+    [
+     50000.0,
+     49.0
+    ],
+    [
+     70000.0,
+     48.7
+    ],
+    [
+     121100.0,
+     50.16
+    ],
+    [
+     200000.0,
+     51.5
+    ],
+    [
+     300000.0,
+     54.0
+    ],
+    [
+     397300.0,
+     56.8
+    ],
+    [
+     505500.0,
+     59.2
+    ],
+    [
+     725400.0,
+     62.8
+    ],
+    [
+     1000000.0,
+     66.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 25 V, 10 mA, 1 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 10 Figure 19",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "notes": [
+  "The load regulation row for 3.3 V names no load range; the 5 and 15 V tables of the same sheet give 50 uA to 100 mA.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 1000: table 75, figure 75.5; 10000: table 62, figure 62.5; 100000: table 48, figure 49.65. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "DFN-6 3.3x3.3 (case 506DF)",
+  "pins": {
+   "1": "IN",
+   "2": "EN",
+   "3": "NC",
+   "4": "GND",
+   "5": "OUT",
+   "6": "SEN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 14",
+  "body_mm": [
+   3.3,
+   3.3,
+   0.9
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet gives no number; it allows small chip capacitors and tantalum (p. 12)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "two leads face four; the footprint drawing does not say clearly where the pad sits, so the lands were not taken over"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

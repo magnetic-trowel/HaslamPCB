@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3405XMK/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3405XMK/NOPB: 3-15 V input LED-driver buck with an integrated 0.3 ohm high-side switch, 1 A, external Schottky, 1.6 MHz, 205 mV feedback, SOT-23-6 thin, SOT-23-THIN-6 (DDC0006A).",
+ "family": "LM3405",
+ "variants": [
+  {
+   "mpn": "LM3405XMK/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3405XMKX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3405.pdf",
+   "revision": "SNVS429C - OCTOBER 2006 - REVISED DECEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "ff230223c72eaf4035e00cb812f944aa1de86f7fba5feb2897a2f3aeeafcae3a"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "BOOST",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN/DIM",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds",
+  "loc": "p. 31 DDC0006A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1600.0,
+   "max": 1900.0,
+   "cond": "VIN 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.188,
+   "typ": 0.205,
+   "max": 0.22,
+   "cond": "LED current feedback",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 2.0,
+   "max": 2.8,
+   "cond": "VBOOST - VSW 3 V, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2800.0,
+   "cond": "switching, FB 0.195 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 182.9,
+   "cond": "DDC package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.4,
+   "cond": "DDC package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.74,
+   "max": 2.95,
+   "cond": "VIN 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 1.9,
+   "typ": 2.3,
+   "cond": "VIN 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.44,
+   "cond": "VIN 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 94.0,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "VBOOST - VSW 3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "cond": "EN/DIM 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.8,
+   "cond": "VIN 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_falling_V": {
+   "max": 0.4,
+   "cond": "VIN 12 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "cond": "VIN 15 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.6 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "1.2 to 1.9 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_F = V_FB/R1, V_FB 0.205 V, R1 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11 eq. 9",
+   "method": "text",
+   "check": "computed: 0.2 ohm: 1.03 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

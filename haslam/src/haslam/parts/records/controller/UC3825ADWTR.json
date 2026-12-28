@@ -1,0 +1,254 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UC3825ADWTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UC3825ADWTR: high-speed PWM controller with two 2 A gate drivers, voltage or peak current mode, 5.1 V reference, clock by a resistor and a capacitor to 1 MHz, leading edge blanking, alternating outputs, each to 50 % duty, 9.2 V start, SOIC-16 wide (DW).",
+ "family": "UC3823A, UC3823B, UC3825A",
+ "variants": [
+  {
+   "mpn": "UC3823ADWTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3823BDWTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3825ADWTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uc3825a.pdf",
+   "revision": "SLUS334F - AUGUST 1995 - REVISED AUGUST 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "496b15f9e8ecb9d0b7741b454160d9aaa969d42e9c6a1fae40377790a0f111b8"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (DW)",
+  "pins": {
+   "1": "INV",
+   "2": "NI",
+   "3": "EAOUT",
+   "4": "CLK/LEB",
+   "5": "RT",
+   "6": "CT",
+   "7": "RAMP",
+   "8": "SS",
+   "9": "ILIM",
+   "10": "GND",
+   "11": "OUTA",
+   "12": "PGND",
+   "13": "VC",
+   "14": "OUTB",
+   "15": "VCC",
+   "16": "VREF"
+  },
+  "src": "ds",
+  "loc": "pins from the pin table"
+ },
+ "params": {
+  "quiescent_uA": {
+   "typ": 28000.0,
+   "max": 36000.0,
+   "cond": "VCC 12 V, RT 3.65 kohm, CT 1 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 45.0,
+   "max": 90.0,
+   "cond": "DW package, on 5 in2 of FR4",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "reference_output_V": {
+   "min": 5.05,
+   "typ": 5.1,
+   "max": 5.15,
+   "cond": "VREF, 1 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 300.0,
+   "typ": 375.0,
+   "max": 450.0,
+   "cond": "2 kohm, 470 pF at CLK/LEB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "ILIM",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "typ": 14.0,
+   "max": 20.0,
+   "cond": "VCC 12 V, RT 3.65 kohm, CT 1 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 950.0,
+   "typ": 1000.0,
+   "max": 1050.0,
+   "cond": "ILIM",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1140.0,
+   "typ": 1200.0,
+   "max": 1260.0,
+   "cond": "ILIM, restart",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 100.0,
+   "max": 300.0,
+   "cond": "VCC 0.5 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.4,
+   "typ": 9.2,
+   "max": 9.6,
+   "cond": "VCC 12 V, RT 3.65 kohm, CT 1 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.4,
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "VCC 12 V, RT 3.65 kohm, CT 1 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 375.0,
+   "typ": 400.0,
+   "max": 425.0,
+   "cond": "RT 3.65 kohm, CT 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "oscillator_1M_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "RT 6.6 kohm, CT 220 pF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By R_T from RT to GND and C_T from CT to GND; two table points, no formula in this sheet",
+   "src": "ds",
+   "loc": "p. 6 oscillator",
+   "method": "text",
+   "check": "3.65 kohm, 1 nF: 400 kHz; 6.6 kohm, 220 pF: 1 MHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_NI*(1 + R1/R2), V_NI the voltage made from VREF at NI, R1 from the output to INV, R2 to GND",
+   "src": "ds",
+   "loc": "error amplifier with both inputs on pins, p. 3",
+   "method": "text",
+   "check": "computed: 5.1 V at NI, 13.5 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  }
+ },
+ "notes": [
+  "The packaging table marks this ordering code as not recommended for new designs (p. 18)."
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "Both inputs of the error amplifier are on pins; the reference is at VREF (reference_output_V)."
+  },
+  {
+   "key": "vin_V",
+   "reason": "From the lockout thresholds to the 22 V rating; the table gives no recommended range."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Table points only, no range."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a smallest duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum and the ambient range are given. See tj_abs_max_C."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has no package drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

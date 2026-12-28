@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61045DRBR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61045DRBR: 1.8-6 V input, up to 28 V output non-synchronous step-up converter with an integrated 400 mohm switch and an input switch that cuts off the output, 375 mA switch current limit, pulse-frequency modulation up to 1 MHz, output adjustable by a pulse-programmed DAC, VSON-8 (DRB0008A).",
+ "family": "TPS61045",
+ "variants": [
+  {
+   "mpn": "TPS61045DRBR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61045.pdf",
+   "revision": "SLVS440C - JANUARY 2003 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "3ed8e217148073ff6322029c461de29cdb3bf0d1c1dd3e5f6362dde86204278b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 30.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 28.0,
+   "cond": "from the input voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 270.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 65.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "CTRL at GND",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.5,
+   "max": 1.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "max": 800.0,
+   "cond": "VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "input_switch_mohm": {
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.375,
+   "max": 0.45,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (main switch)"
+  },
+  "clock_kHz": {
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "note": "maximum; the frequency varies with load"
+  },
+  "reference_V": {
+   "min": 1.208,
+   "typ": 1.233,
+   "max": 1.258,
+   "cond": "output 18 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: pulse-frequency modulation with a constant peak current of 375 mA typ and a minimum off time of 400 ns; the frequency follows the input, the output and the load, up to 1 MHz",
+   "src": "ds",
+   "loc": "p. 8 overview",
+   "set_by": "none",
+   "check": "inductor 4.7 uH, V_IN 3.6 V: 375 mA after 490 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.233 V*(1 + R1/R2) with DO open (R1 from V_OUT to FB, R2 from FB to ground); a third resistor from DO to FB lets the DAC move the output",
+   "src": "ds",
+   "loc": "p. 14 eq. 15",
+   "check": "R2 160 kohm, R1 2200 kohm: 18.19 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet, which gives a maximum on time of 6 us"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-8 (DRB0008A)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "L",
+   "2": "VIN",
+   "3": "DO",
+   "4": "FB",
+   "5": "CTRL",
+   "6": "GND",
+   "7": "PGND",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "2",
+    -1.4,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "3",
+    -1.4,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "4",
+    -1.4,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "5",
+    1.4,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "6",
+    1.4,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "7",
+    1.4,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "8",
+    1.4,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.5,
+    1.75
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DRB0008A land pattern"
+ }
+}

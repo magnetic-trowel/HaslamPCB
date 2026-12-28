@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62510DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62510DRCR: 1.8-3.8 V input, 1.5 A synchronous step-down converter with integrated 120/80 mohm switches, 1.5 MHz, synchronizable, output tracking, pulse skipping at light load or forced PWM, 0.6 V reference, power good, VSON-10 (DRC0010J).",
+ "family": "TPS62510",
+ "variants": [
+  {
+   "mpn": "TPS62510DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62510.pdf",
+   "revision": "SLVS651B - MAY 2006 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "0736cee44d36634ddf34bd02a3f09c1d12e29646cb8010154867ef4278573ee0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 3.8,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 4.0,
+   "cond": "PVIN, AVIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 3.8,
+   "cond": "up to the input voltage",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "VIN 1.8 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 71.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 22.0,
+   "max": 30.0,
+   "cond": "power save mode, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 5.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.55,
+   "max": 1.58,
+   "cond": "AVIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "max": 170.0,
+   "cond": "VIN 3.3 V; 330 typ at 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "max": 130.0,
+   "cond": "VIN 3.3 V; 200 typ at 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.75,
+   "typ": 2.0,
+   "max": 2.25,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (both switches)"
+  },
+  "clock_kHz": {
+   "min": 1300.0,
+   "typ": 1500.0,
+   "max": 1700.0,
+   "cond": "MODE high",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 1150.0,
+   "max": 2250.0,
+   "cond": "synchronization at MODE",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "1 % in PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.5 MHz typ (1.3 to 1.7 MHz), or a clock of 1.15 to 2.25 MHz at MODE; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 7",
+   "check": "V_OUT 1.5 V with R2 200 kohm: R1 = 300 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet gives only a minimum duty cycle for synchronization, 75 ns times the clock"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "PGND",
+   "3": "AGND",
+   "4": "FB",
+   "5": "OVT",
+   "6": "EN",
+   "7": "MODE",
+   "8": "PG",
+   "9": "AVIN",
+   "10": "PVIN",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DRC0010J land pattern"
+ }
+}

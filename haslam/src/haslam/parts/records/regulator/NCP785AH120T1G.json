@@ -1,0 +1,196 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP785AH120T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP785AH120T1G: 10 mA linear regulator for inputs up to 450 V DC, 12 V fixed output, SOT-89 (case 528AG).",
+ "family": "NCP785A",
+ "variants": [
+  {
+   "mpn": "NCP785AH33T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP785AH50T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP785AH120T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP785AH150T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp785a-d.pdf",
+   "revision": "March, 2023 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "08fbb3a02b70617bab81f977a7a81b398b89ebcf466c0d816cd059b52f52c48a"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "VIN; peak 650 V for 1 ms, non repeated for 1 s",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.01,
+   "cond": "guaranteed output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 79.0,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 22.0,
+   "cond": "minimum decoupling value",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 500.0,
+   "cond": "can be used safely from a few mohm",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "vin_V": {
+   "min": 55.0,
+   "max": 450.0,
+   "cond": "DC input",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 11.4,
+   "typ": 12.0,
+   "max": 12.6,
+   "cond": "100 uA, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 8000.0,
+   "max": 12120.0,
+   "cond": "100 uA to 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.66/1.0 %; times 10*V/.0099"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN 340 V with 1 Vpp, 100 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 22.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     22.0
+    ],
+    [
+     0.01,
+     25.0
+    ]
+   ],
+   "cond": "0: no load; 0.01: up to 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "SOT-89 (case 528AG)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 10",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the sheet gives no dropout; vin_V has the least input of each version"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only a maximum output current of 10.5 mA (p. 3 and 4)"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.1 typ and 0.5 max are printed in %/V, which over the 390 V range is no regulation at all; the 3.3 and 5 V tables have the same limits in %"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the sheet gives no dropout; vin_V has the least input of each version"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "a maximum up to 10 mA is given; the figures are at no load"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the middle land of the drawing is not a rectangle"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

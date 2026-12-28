@@ -1,0 +1,427 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HIP4081AIBZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "HIP4081AIBZ: 2.6 A source / 2.4 A sink full-bridge driver, four inputs, two resistors for the turn-on delays, 80 V, charge pumps for the high sides, for external bootstrap diodes, SOIC-20W.",
+ "family": "Renesas (Intersil) HIP4081A, 80 V full-bridge driver",
+ "variants": [
+  {
+   "mpn": "HIP4081AIBZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/hip4081a-datasheet",
+   "revision": "FN3659 Rev 8.00",
+   "retrieved": "2026-12-25",
+   "sha256": "9712192314428f328145659674cafe4b8a58cbce7ca93da50d2ff27e74d685b5"
+  }
+ ],
+ "package": {
+  "name": "SOIC-20W",
+  "body_mm": [
+   12.8,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.7,
+    -5.715,
+    2.0,
+    0.6
+   ],
+   [
+    "2",
+    -4.7,
+    -4.445,
+    2.0,
+    0.6
+   ],
+   [
+    "3",
+    -4.7,
+    -3.175,
+    2.0,
+    0.6
+   ],
+   [
+    "4",
+    -4.7,
+    -1.905,
+    2.0,
+    0.6
+   ],
+   [
+    "5",
+    -4.7,
+    -0.635,
+    2.0,
+    0.6
+   ],
+   [
+    "6",
+    -4.7,
+    0.635,
+    2.0,
+    0.6
+   ],
+   [
+    "7",
+    -4.7,
+    1.905,
+    2.0,
+    0.6
+   ],
+   [
+    "8",
+    -4.7,
+    3.175,
+    2.0,
+    0.6
+   ],
+   [
+    "9",
+    -4.7,
+    4.445,
+    2.0,
+    0.6
+   ],
+   [
+    "10",
+    -4.7,
+    5.715,
+    2.0,
+    0.6
+   ],
+   [
+    "11",
+    4.7,
+    5.715,
+    2.0,
+    0.6
+   ],
+   [
+    "12",
+    4.7,
+    4.445,
+    2.0,
+    0.6
+   ],
+   [
+    "13",
+    4.7,
+    3.175,
+    2.0,
+    0.6
+   ],
+   [
+    "14",
+    4.7,
+    1.905,
+    2.0,
+    0.6
+   ],
+   [
+    "15",
+    4.7,
+    0.635,
+    2.0,
+    0.6
+   ],
+   [
+    "16",
+    4.7,
+    -0.635,
+    2.0,
+    0.6
+   ],
+   [
+    "17",
+    4.7,
+    -1.905,
+    2.0,
+    0.6
+   ],
+   [
+    "18",
+    4.7,
+    -3.175,
+    2.0,
+    0.6
+   ],
+   [
+    "19",
+    4.7,
+    -4.445,
+    2.0,
+    0.6
+   ],
+   [
+    "20",
+    4.7,
+    -5.715,
+    2.0,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "BHB",
+   "2": "BHI",
+   "3": "DIS",
+   "4": "VSS",
+   "5": "BLI",
+   "6": "ALI",
+   "7": "AHI",
+   "8": "HDEL",
+   "9": "LDEL",
+   "10": "AHB",
+   "11": "AHO",
+   "12": "AHS",
+   "13": "ALO",
+   "14": "ALS",
+   "15": "VCC",
+   "16": "VDD",
+   "17": "BLS",
+   "18": "BLO",
+   "19": "BHS",
+   "20": "BHO"
+  },
+  "src": "ds",
+  "loc": "p. 17 M20.3 outline and land pattern: rows 9.40 mm apart, pads 0.60 x 2.00 mm; body middles of the printed limits, height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 4,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 1 pinout",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 9.5,
+   "max": 15.0,
+   "cond": "VDD and VCC, operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.1,
+   "typ": 8.8,
+   "max": 9.4,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.6,
+   "typ": 8.3,
+   "max": 8.9,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 1.7,
+   "typ": 2.6,
+   "max": 3.8,
+   "cond": "peak, output at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 1.7,
+   "typ": 2.4,
+   "max": 3.3,
+   "cond": "peak, output at 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 8.0,
+   "typ": 9.5,
+   "max": 11.0,
+   "cond": "drop at 100 mA over the current, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 7.0,
+   "typ": 8.5,
+   "max": 10.0,
+   "cond": "drop at 100 mA over the current, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 45.0,
+   "max": 70.0,
+   "cond": "low side, 10 kohm on HDEL and LDEL, 25 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "low side, 25 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "1 nF, 25 C; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "1 nF, 25 C; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD, VCC and boot to source pin of the tables",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 8500.0,
+   "typ": 10500.0,
+   "max": 14500.0,
+   "cond": "VDD, inputs at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 85.0,
+   "cond": "SOIC, evaluation board, free air",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "VDD and VCC",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "hs_max_V": {
+   "max": 80.0,
+   "cond": "AHS and BHS, absolute maximum from 25 to 125 C; 70 V from -55 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_supply_V": {
+   "min": 5.0,
+   "max": 15.0,
+   "cond": "boot to source pin, operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 0.02,
+   "max": 1.0,
+   "cond": "source pin at 80 V, boot at 93 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 20.0,
+   "cond": "phase slew rate of the ratings",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_vcc_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "VCC, inputs at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "charge_pump_uA": {
+   "min": 11.0,
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "delivered at each boot pin at 10 V, inputs at 0 V, 25 C; printed as negative",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_high_on_ns": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "high side, 10 kohm on HDEL and LDEL, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "high side, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "notes": [
+  "rout_high_ohm and rout_low_ohm are the output drop over the test current; the drop holds a threshold, so at other currents they do not scale.",
+  "The low input of a half-bridge overrides its high input. The supply has two pins: VDD for the logic and high sides, VCC for the low gates."
+ ],
+ "gaps": [
+  {
+   "key": "boot_uvlo_rising_V",
+   "reason": "The sheet states no lockout of the boot supply."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "boot_quiescent_uA",
+   "reason": "On-chip charge pumps feed the boot pins; the table gives what they deliver, charge_pump_uA."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The resistors on HDEL and LDEL set the turn-on delays; the dead time over the resistor is a figure."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

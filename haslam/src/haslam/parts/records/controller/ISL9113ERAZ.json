@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL9113ERAZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL9113ERAZ: 0.8 to 4.7 V input, synchronous boost with a 1.3 A switch, 200/350 mohm, 1.8 MHz, peak current-mode control, adjustable 3 to 5.2 V output, 2 x 2 mm DFN.",
+ "family": "ISL9113 (ER7Z: 5 V output; EIAZ and EI9Z in a ball package)",
+ "variants": [
+  {
+   "mpn": "ISL9113ERAZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl9113-datasheet",
+   "revision": "Rev 3.00",
+   "retrieved": "2026-12-24",
+   "sha256": "1a55635ecaf96f27196c28688c0e58635a004364aac9a5b03757b954dcc5fdd6",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN 2x2, 8 leads",
+  "loc": "pins from p. 4; body (greatest height) and lands from the drawing on p. 14",
+  "body_mm": [
+   2.0,
+   2.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.75,
+    0.5,
+    0.22
+   ],
+   [
+    2,
+    -0.95,
+    -0.25,
+    0.5,
+    0.22
+   ],
+   [
+    3,
+    -0.95,
+    0.25,
+    0.5,
+    0.22
+   ],
+   [
+    4,
+    -0.95,
+    0.75,
+    0.5,
+    0.22
+   ],
+   [
+    5,
+    0.95,
+    0.75,
+    0.5,
+    0.22
+   ],
+   [
+    6,
+    0.95,
+    0.25,
+    0.5,
+    0.22
+   ],
+   [
+    7,
+    0.95,
+    -0.25,
+    0.5,
+    0.22
+   ],
+   [
+    8,
+    0.95,
+    -0.75,
+    0.5,
+    0.22
+   ],
+   [
+    "EP",
+    0,
+    0,
+    0.9,
+    1.55
+   ]
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VOUT",
+   "3": "NC",
+   "4": "FB",
+   "5": "EN",
+   "6": "AGND",
+   "7": "VBAT",
+   "8": "SW",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.8,
+   "max": 4.7,
+   "cond": "after start-up, 3.0 V to start at 50 ohm load",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 0.68,
+   "typ": 0.7,
+   "max": 0.76,
+   "cond": "lockout",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Ta -20 to 85 C, VBAT 3.0 V, VOUT 5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 3.0,
+   "max": 5.2,
+   "cond": "VBAT 2.8 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "from VOUT, no load",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "Ta -20 to 85 C, VBAT 3.0 V, VOUT 5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_n_mohm": {
+   "typ": 200.0,
+   "cond": "Ta -20 to 85 C, VBAT 3.0 V, VOUT 5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_p_mohm": {
+   "typ": 350.0,
+   "cond": "Ta -20 to 85 C, VBAT 3.0 V, VOUT 5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "typ": 1.3,
+   "max": 1.5,
+   "cond": "N-channel switch",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 87.5,
+   "cond": "Ta -20 to 85 C, VBAT 3.0 V, VOUT 5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 1500.0,
+   "typ": 1800.0,
+   "max": 2000.0,
+   "cond": "DFN version",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_us": {
+   "typ": 200.0,
+   "max": 1000.0,
+   "cond": "Ta -20 to 85 C, VBAT 3.0 V, VOUT 5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "VBAT 3.0 V, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -0.5,
+   "max": 8.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.8 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 PWM switching frequency",
+   "check": "1.5 to 2.0 MHz in the DFN version.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_FB*(1 + R1/R2), V_FB 0.8 V, R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 523 kohm, R2 100 kohm: 4.98 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS82150SILR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS82150SILR: 3-17 V input, 1 A synchronous step-down power module with the inductor and 90/40 mohm switches inside, output 0.9 to 6 V, 2 MHz with power save mode, 0.8 V reference, soft start and tracking pin, power good, MicroSiP-8 (SIL0008D).",
+ "family": "TPS82150",
+ "variants": [
+  {
+   "mpn": "TPS82150SILR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps82150.pdf",
+   "revision": "SLVSDN4 - JUNE 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "40ad16a10775687b6ed1ae8a397852d556dfb30ad981e6c6c15cadb3c3bf0727"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum module temperature, inductor included; 110 for 100 000 h",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.785,
+   "typ": 0.8,
+   "max": 0.815,
+   "cond": "PWM; up to 823 mV in power save mode with 22 uF",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "1 A, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "approximately, by which low outputs lower the frequency",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "max": 170.0,
+   "cond": "VIN 6 V and up; 120 typ at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "VIN 6 V and up; 50 typ at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "dropout_resistance_mohm": {
+   "typ": 125.0,
+   "cond": "100 % duty, VIN 6 V and up, inductor included; 160 at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 7.4,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.7,
+   "max": 2.8,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 2.1,
+   "typ": 2.5,
+   "max": 2.8,
+   "cond": "out of SS/TR",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 58.2,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 9.4,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.4,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 14.2,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 21.3,
+   "cond": "JEDEC 51-5 board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.7,
+   "typ": 2.2,
+   "max": 2.7,
+   "cond": "VIN 6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock pin: the on time follows the input and output voltage for 2 MHz typ",
+   "src": "ds",
+   "loc": "p. 8 equation 1",
+   "check": "VIN 12 V, 1 A, 1.8 V out: 2.0 MHz typ in the table",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 6",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 125 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.25 V/2.5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 12 eq. 7",
+   "check": "10 nF: 5 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "MicroSiP-8 (SIL0008D)",
+  "body_mm": [
+   3,
+   2.8,
+   1.53
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "GND",
+   "4": "VOUT",
+   "5": "VOUT",
+   "6": "FB",
+   "7": "PG",
+   "8": "SS/TR",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "2",
+    -1.05,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "3",
+    -1.05,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "4",
+    -1.05,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "5",
+    1.05,
+    0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "6",
+    1.05,
+    0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "7",
+    1.05,
+    -0.325,
+    0.5,
+    0.4
+   ],
+   [
+    "8",
+    1.05,
+    -0.975,
+    0.5,
+    0.4
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.1,
+    1.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 23 SIL0008D land pattern",
+  "lands_are": "mask_opening",
+  "mask_margin_mm": 0.05
+ }
+}

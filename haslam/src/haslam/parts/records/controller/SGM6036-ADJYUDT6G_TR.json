@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM6036-ADJYUDT6G/TR",
+ "manufacturer": "SG Micro (SGMICRO)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SGM6036-ADJYUDT6G/TR: 1.8 to 5.5 V input, 0.6 A synchronous buck, 510/540 mohm switches, up to 1.4 MHz, 450 nA quiescent current, UTDFN-6 1.5 x 2 mm.",
+ "family": "SGM6036 (1.0 V, 1.2 V, 3.3 V, adjustable)",
+ "variants": [
+  {
+   "mpn": "SGM6036-ADJYUDT6G/TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8f908455e7d4ba11b77cc9452f3fdc69.pdf?productCode=C5153601",
+   "revision": "NOVEMBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "308fcb336d8c6dd9145c7c43b1dfec3b6ced21a1be6d34d3e726de691dbe1b06",
+   "note": "copy of the maker's sheet kept by LCSC under C5153601"
+  }
+ ],
+ "package": {
+  "name": "UTDFN-6 1.5 x 2 mm, exposed pad",
+  "body_mm": [
+   2.0,
+   1.5,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.025,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    2,
+    -1.025,
+    -0.0,
+    0.55,
+    0.25
+   ],
+   [
+    3,
+    -1.025,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    4,
+    1.025,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    5,
+    1.025,
+    -0.0,
+    0.55,
+    0.25
+   ],
+   [
+    6,
+    1.025,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    0.9,
+    1.1
+   ]
+  ],
+  "loc": "p. 9: nominal body, greatest height; \"Recommended Land Pattern\": pads 0.55 x 0.25, 2.60 over all, 0.50 pitch, pad 1.10 x 0.90. Pins from p. 3",
+  "pins": {
+   "1": "IC",
+   "2": "SW",
+   "3": "FB",
+   "4": "GND",
+   "5": "EN",
+   "6": "VIN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, VOUT, FB and SW",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "cin_uF": {
+   "min": 22.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "cout_uF": {
+   "min": 10.0,
+   "typ": 22.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "inductor_uH": {
+   "min": 4.7,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 0.45,
+   "max": 0.715,
+   "cond": "printed in nA, no load, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 510.0,
+   "max": 620.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 540.0,
+   "max": 710.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 0.79,
+   "typ": 0.94,
+   "max": 1.1,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 1400.0,
+   "cond": "highest switching frequency",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 1.14,
+   "typ": 1.21,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TA 25 C, VIN 3.6 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = at most 1.4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "Typical only; the frequency falls with the load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7 figure 3; p. 4 feedback voltage",
+   "check": "computed: R1 80.6 kohm, R2 100 kohm: 1.806 V; the sheet draws the divider and prints no formula. (80.6 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

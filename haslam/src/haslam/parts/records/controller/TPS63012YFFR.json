@@ -1,0 +1,243 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63012YFFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63012YFFR: 2-5.5 V input buck-boost converter with one inductor and four integrated 100 mohm switches, 3.4 V fixed output, 2.2 A switch current limit, 2.4 MHz with synchronisation, power save mode by a pin, DSBGA-20 (YFF0020).",
+ "family": "TPS63010 (adjustable), TPS63011 (3.3 or 2.8 V) and TPS63012 (3.4 or 2.9 V)",
+ "variants": [
+  {
+   "mpn": "TPS63010YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63011YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63012YFFR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63010.pdf",
+   "revision": "SLVS653C - JUNE 2008 - REVISED FEBRUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "a6535b4d4b6a0e5b0cf01ee002c91eb28647cc80fb430ebe5427e6c62dd7ecf3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "every pin named in the table",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "L1, L2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "clock_kHz": {
+   "min": 2200.0,
+   "typ": 2400.0,
+   "max": 2600.0,
+   "cond": "2200 to 3000 with an external clock",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 50.0,
+   "cond": "into VINA at 3.6 V, VOUT 3.3 V, no load; into VIN 1 typ, 2 max",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.5,
+   "cond": "into VINA; into VIN 1 max",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.5,
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "VINA falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 11.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "output_V": {
+   "min": 3.339,
+   "typ": 3.4,
+   "max": 3.461,
+   "cond": "VSEL high",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_low_V": {
+   "min": 2.848,
+   "typ": 2.9,
+   "max": 2.952,
+   "cond": "VSEL low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2.4 MHz typ; the SYNC pin takes 2.2 to 3 MHz",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2400 kHz: period 417 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS63010: V_OUT = 0.5 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground, near 200 kohm; the fixed versions have the divider inside, FB tied to V_OUT",
+   "src": "ds",
+   "loc": "p. 16 eq. 1",
+   "check": "V_OUT 3.3 V with R2 200 kohm: R1 = 1120 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "printed for the adjustable TPS63010 only; in a fixed version the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet draws the package outline only, no land pattern"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-20 (YFF0020)",
+  "body_mm": [
+   2.156,
+   1.952,
+   0.625
+  ],
+  "pins": {
+   "A4": "EN",
+   "E3": "FB",
+   "C3": "GND",
+   "D3": "GND",
+   "E4": "GND",
+   "B1": "L1",
+   "B2": "L1",
+   "D1": "L2",
+   "D2": "L2",
+   "C1": "PGND",
+   "C2": "PGND",
+   "C4": "PS",
+   "B4": "SYNC",
+   "A1": "VIN",
+   "A2": "VIN",
+   "A3": "VINA",
+   "B3": "VINA1",
+   "E1": "VOUT",
+   "E2": "VOUT",
+   "D4": "VSEL"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

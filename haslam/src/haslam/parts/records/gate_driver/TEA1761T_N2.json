@@ -1,0 +1,246 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA1761T/N2",
+ "manufacturer": "NXP Semiconductors",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "TEA1761T/N2: synchronous rectifier controller with gate driver for one MOSFET of a discontinuous or quasi-resonant flyback converter: the drain voltage of the MOSFET switches the gate, no logic input; 8.6 to 38 V supply, with a 2.5 V voltage loop and a 50 mV current loop that drive an optocoupler, SO8 (SOT96-1).",
+ "family": "TEA1761T",
+ "control": "drain voltage",
+ "variants": [
+  {
+   "mpn": "TEA1761T/N2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA1761T.pdf",
+   "revision": "Rev. 02",
+   "retrieved": "2026-12-25",
+   "sha256": "c4b1920028b1ce908cab54efedf894b69ea9530f2cc254aa5418ee6814828e2f"
+  }
+ ],
+ "package": {
+  "name": "SO8 (SOT96-1)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "SRSENSE",
+   "2": "GND",
+   "3": "NC",
+   "4": "DRIVER",
+   "5": "OPTO",
+   "6": "VSENSE",
+   "7": "ISENSE",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body p. 10"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "1 gate driver output",
+   "src": "ds",
+   "loc": "p. 3 pin description",
+   "method": "computed"
+  },
+  "uvlo_rising_V": {
+   "min": 8.35,
+   "typ": 8.6,
+   "max": 8.85,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.2,
+   "typ": 0.25,
+   "max": 0.3,
+   "cond": "DRIVER at 2 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 2.2,
+   "typ": 2.7,
+   "cond": "DRIVER at 9.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 125.0,
+   "cond": "output rising, Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "free air",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.4,
+   "max": 38.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "drain_sense_abs_max_V": {
+   "max": 120.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -20.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 1.4,
+   "cond": "no load at DRIVER",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_on_threshold_mV": {
+   "min": -340.0,
+   "typ": -310.0,
+   "max": -280.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "regulation_mV": {
+   "min": -65.0,
+   "typ": -55.0,
+   "max": -45.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_threshold_mV": {
+   "typ": -12.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 1500.0,
+   "typ": 2000.0,
+   "max": 2500.0,
+   "cond": "short time",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "highest, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.525,
+   "cond": "VSENSE",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_current_sense_mV": {
+   "min": 46.0,
+   "typ": 50.0,
+   "max": 54.0,
+   "cond": "ISENSE",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "typ": 150.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 12.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rise_time_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "switching_load_nF",
+   "reason": "No rise and fall times are given."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "No rise and fall times are given."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The table gives currents at given gate voltages."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The table gives currents at given gate voltages."
+  },
+  {
+   "key": "propagation_delay_off_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "supply_V",
+   "reason": "The table gives the start-up voltage (uvlo_rising_V) and the rating."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The table gives the start-up voltage and the hysteresis; the text names 8.1 V."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the operating current is given (supply_mA)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

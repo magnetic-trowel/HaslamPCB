@@ -1,0 +1,427 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD433U2WEFJ-CE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "BD433U2WEFJ-CE2: 200 mA automotive low-dropout regulator, 3.3 V fixed output, up to 42 V input, 40 uA quiescent current, SO-8 with exposed pad (HTSOP-J8).",
+ "family": "BD4xxM2-C / BD4xxU2-C",
+ "variants": [
+  {
+   "mpn": "BD433U2WEFJ-CE2",
+   "note": "this record"
+  },
+  {
+   "mpn": "BD433M2WFP3-CE2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BD433M2FP3-CE2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BD450U2WEFJ-CE2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BD450M2WFP3-CE2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BD450M2FP3-CE2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/linear_regulator/bd4xxm2-c-e.pdf",
+   "revision": "22.May.2025 Rev.006",
+   "retrieved": "2026-12-25",
+   "sha256": "bb207aa4c4e011b44cb96924d9f38e5c1c85a95fa71c7bd84cc06c2895d4bc43"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "must not exceed the power dissipation",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.2,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 90.0,
+   "cond": "no load, TJ up to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.25,
+   "max": 3.75,
+   "cond": "VCC 8 to 16 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/30 mV; times 1/8"
+  },
+  "load_regulation_mV_A": {
+   "typ": 111.1,
+   "max": 333.3,
+   "cond": "10 to 100 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/30 mV; times 1/.09"
+  },
+  "current_limit_A": {
+   "typ": 0.55,
+   "cond": "over-current protection",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating conditions of the characteristics",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "typical value to use; 6 uF or more must remain over bias and temperature",
+   "src": "ds",
+   "loc": "p. 24 output capacitor"
+  },
+  "vin_V": {
+   "min": 4.3,
+   "max": 42.0,
+   "cond": "up to 200 mA; from 3.9 V up to 100 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.23,
+   "typ": 3.3,
+   "max": 3.37,
+   "cond": "0 to 50 mA, VCC 6 to 42 V, -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.1,
+   "cond": "HTSOP-J8, 4-layer board; the sheet prints it as a minimum",
+   "src": "ds",
+   "loc": "p. 8 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "HTSOP-J8, case bottom; the sheet prints it as a minimum",
+   "src": "ds",
+   "loc": "p. 8 thermal data"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 5.0,
+   "cond": "CTL at 0 V, TJ up to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.8,
+   "cond": "CTL",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "CTL",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 55.0,
+   "typ": 65.0,
+   "cond": "100 mA, 1 Vrms of ripple",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 200.0,
+   "max": 450.0,
+   "cond": "VCC = 0.95*VOUT, -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 5000.0,
+   "cond": "stable at every point of the figure: VCC 13.5 V, 10 uF or more, -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 24 Figure 41 ESR vs. IOUT",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     5.0
+    ],
+    [
+     0.2,
+     5.0
+    ]
+   ],
+   "cond": "VCC 13.5 V, 10 uF or more, -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 24 Figure 41 ESR vs. IOUT",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "BD433M2FP3-CE2"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2,
+     404.0
+    ]
+   ],
+   "cond": "VCC 3.135 V, 25 C",
+   "src": "ds",
+   "loc": "p. 11 Figure 11",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 8 mV",
+   "same_as": "BD433M2FP3-CE2"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0003257,
+     38.69
+    ],
+    [
+     0.0004246,
+     38.49
+    ],
+    [
+     0.001458,
+     38.49
+    ],
+    [
+     0.003983,
+     38.7
+    ],
+    [
+     0.01844,
+     38.86
+    ],
+    [
+     0.0886,
+     40.67
+    ],
+    [
+     0.1999,
+     41.89
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VCC 13.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 12 Figure 13. circuit current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range",
+   "same_as": "BD433M2FP3-CE2"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     74.0
+    ],
+    [
+     163.8,
+     69.93
+    ],
+    [
+     247.1,
+     66.54
+    ],
+    [
+     352.9,
+     63.6
+    ],
+    [
+     477.1,
+     61.11
+    ],
+    [
+     760.2,
+     57.26
+    ],
+    [
+     1210.0,
+     53.1
+    ],
+    [
+     1634.0,
+     50.12
+    ],
+    [
+     2089.0,
+     47.68
+    ],
+    [
+     2598.0,
+     45.51
+    ],
+    [
+     3232.0,
+     43.34
+    ],
+    [
+     4020.0,
+     41.17
+    ],
+    [
+     5000.0,
+     39.0
+    ],
+    [
+     6890.0,
+     37.36
+    ],
+    [
+     9000.0,
+     36.0
+    ],
+    [
+     13600.0,
+     37.03
+    ],
+    [
+     20000.0,
+     38.0
+    ],
+    [
+     28280.0,
+     41.5
+    ],
+    [
+     40000.0,
+     45.0
+    ],
+    [
+     45810.0,
+     48.15
+    ],
+    [
+     52470.0,
+     51.3
+    ],
+    [
+     60090.0,
+     54.45
+    ],
+    [
+     70000.0,
+     58.0
+    ],
+    [
+     84950.0,
+     50.4
+    ],
+    [
+     100000.0,
+     44.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 100 mA, 1 Vrms, 25 C",
+   "src": "ds",
+   "loc": "p. 11 Figure 12",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "BD433M2FP3-CE2"
+  }
+ },
+ "package": {
+  "name": "SO-8 with exposed pad (HTSOP-J8)",
+  "pins": {
+   "1": "VOUT",
+   "2": "NC",
+   "3": "NC",
+   "4": "NC",
+   "5": "GND",
+   "6": "NC",
+   "7": "CTL",
+   "8": "VCC",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 31",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.0
+  ]
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency"
+   ],
+   "says": "At 120 Hz the table on p. 9 gives 65 dB typical, Figure 12 on p. 11 shows about 73 dB.",
+   "used": "psrr_dB holds the table; the curve holds the figure"
+  }
+ ],
+ "notes": [
+  "The U2 and M2 codes are the same part from two production lines; the maker recommends U2 for new products (p. 2)."
+ ]
+}

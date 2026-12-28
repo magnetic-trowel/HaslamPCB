@@ -1,0 +1,197 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD2310G-TR",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "BD2310G-TR: single 4 A low-side gate driver, 4.5 to 18 V, input thresholds that follow a logic supply of 2.0 to 5.5 V, 3.8 V lockout, SOT-23-5.",
+ "family": "ROHM BD2310G, single low-side driver with a logic supply pin",
+ "variants": [
+  {
+   "mpn": "BD2310G-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/gate_driver/bd2310g-e.pdf",
+   "revision": "26.Mar.2020 Rev.001",
+   "retrieved": "2026-12-25",
+   "sha256": "00a9b66ce03cc87f60c6cc0dcec139a9905281cb87a96a6627eaaff52e476023"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.25
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "GND",
+   "3": "IN",
+   "4": "VREF",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 14 outline of SSOP5 (EX106-5001-2), pitch 0.95 mm; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin descriptions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.1,
+   "typ": 3.8,
+   "max": 4.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.9,
+   "typ": 3.6,
+   "max": 4.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 4.0,
+   "cond": "short circuit, pulse of 1 us at most",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "short circuit, pulse of 1 us at most",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC of the table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 70.0,
+   "cond": "input low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 185.4,
+   "cond": "four-layer board of JESD 51-7; 376.5 K/W on one layer",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "logic_supply_V": {
+   "min": 2.0,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "VREF, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "max": 50.0,
+   "cond": "shortest input pulse that passes",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "notes": [
+  "The input thresholds are shares of the logic supply VREF: high from 0.6 VREF at most, low from 0.2 VREF at least.",
+  "The lockout is far below the threshold of most transistors: it does not protect a gate that needs 8 V."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a greatest junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

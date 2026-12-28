@@ -1,0 +1,312 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC24612-1DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC24612-1DBVR: synchronous rectifier controller with gate driver for one MOSFET of a flyback converter, high or low side: the drain voltage of the MOSFET switches the gate, no logic input; 4 to 28 V supply, proportional gate voltage, 375 ns shortest on time, SOT-23-5 (DBV0005A).",
+ "family": "UCC24612",
+ "control": "drain voltage",
+ "variants": [
+  {
+   "mpn": "UCC24612-1DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC24612-2DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC24612-1DBVT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc24612.pdf",
+   "revision": "SLUSCM5A - AUGUST 2017 - REVISED FEBRUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "bfa77db9cd3f8febb25a255abf4501fe5706cdacaf710f4d03b29f029def567f"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VG",
+   "2": "VS",
+   "3": "REG",
+   "4": "VDD",
+   "5": "VD"
+  },
+  "src": "ds",
+  "loc": "p. 36 DBV0005A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "1 gate driver output",
+   "src": "ds",
+   "loc": "p. 3 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.0,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.15,
+   "typ": 4.5,
+   "max": 4.87,
+   "cond": "REG",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.65,
+   "typ": 4.0,
+   "max": 4.25,
+   "cond": "REG",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.0,
+   "cond": "highest, by design",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "highest, by design",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 40.0,
+   "typ": 80.0,
+   "max": 120.0,
+   "cond": "output rising, drain from 4.7 to -0.3 V in 5 ns",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 16.0,
+   "max": 35.0,
+   "cond": "output falling, VDD 12 V, no load at VG, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "min": 10.0,
+   "typ": 32.0,
+   "max": 65.0,
+   "cond": "10 to 90 %, 6.8 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "min": 5.0,
+   "typ": 16.0,
+   "max": 35.0,
+   "cond": "90 to 10 %, 6.8 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 6.8,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "computed"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "supply of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "min": 500.0,
+   "typ": 920.0,
+   "max": 1500.0,
+   "cond": "running",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 206.6,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "drain_sense_abs_max_V": {
+   "min": -0.7,
+   "max": 230.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 97.6,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "startup_uA": {
+   "min": 50.0,
+   "typ": 105.0,
+   "max": 150.0,
+   "cond": "VDD 4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 200.0,
+   "typ": 390.0,
+   "max": 650.0,
+   "cond": "VDD 12 V, no load at VG, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.425,
+   "typ": 0.5,
+   "max": 0.575,
+   "cond": "REG",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_threshold_mV": {
+   "min": -300.0,
+   "typ": -240.0,
+   "max": -175.0,
+   "cond": "drain to source, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_off_threshold_mV": {
+   "min": -20.0,
+   "typ": -9.0,
+   "max": -2.0,
+   "cond": "drain to source, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 8.55,
+   "typ": 9.4,
+   "max": 10.26,
+   "cond": "VDD 12 V, no load at VG, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 165.0,
+   "cond": "VDD 12 V, no load at VG, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VDD 12 V, no load at VG, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 245.0,
+   "typ": 375.0,
+   "max": 475.0,
+   "cond": "VDD 12 V, no load at VG, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 770.0,
+   "max": 1000.0,
+   "cond": "VDD 12 V, no load at VG, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rout_high_ohm",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The table gives 60 mV typical at 100 mA (VG output low voltage, p. 6)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM6623YN6G/TR",
+ "manufacturer": "SG Micro (SGMICRO)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SGM6623YN6G/TR: 0.8 to 12 V input, boost up to 13 V, 70 mohm switch with 4.4 A current limit, external Schottky, 600 kHz, SOT-23-6.",
+ "family": "SGM6623",
+ "variants": [
+  {
+   "mpn": "SGM6623YN6G/TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sg-micro.com/rect/assets/e16ffd62-25b3-4125-89d7-a50d79aa2f04/SGM6623.pdf",
+   "revision": "REV. B",
+   "retrieved": "2026-12-25",
+   "sha256": "41b9d3bf60c83027611bf2b1c87585da208f45948003b11e932b14cf57995bc8",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.295,
+    -0.95,
+    0.99,
+    0.69
+   ],
+   [
+    2,
+    -1.295,
+    -0.0,
+    0.99,
+    0.69
+   ],
+   [
+    3,
+    -1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    4,
+    1.295,
+    0.95,
+    0.99,
+    0.69
+   ],
+   [
+    5,
+    1.295,
+    -0.0,
+    0.99,
+    0.69
+   ],
+   [
+    6,
+    1.295,
+    -0.95,
+    0.99,
+    0.69
+   ]
+  ],
+  "loc": "p. 12: body at mid tolerance, greatest height; \"Recommended Land Pattern\": pads 0.99 x 0.69, rows 2.59 apart, 0.95 pitch. Pins from p. 3",
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VS",
+   "6": "NC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 14.5,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 14.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 12.0,
+   "cond": "VS joined to the output",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "bias_vin_V": {
+   "min": 3.0,
+   "max": 13.0,
+   "cond": "at VS, 1.5 V to start",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 47.0,
+   "max": 65.0,
+   "cond": "into VS, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 1.5,
+   "cond": "EN at GND, 1 uA at 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 1.177,
+   "typ": 1.205,
+   "max": 1.231,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 480.0,
+   "typ": 600.0,
+   "max": 720.0,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 96.0,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_ovp_V": {
+   "min": 13.3,
+   "typ": 13.8,
+   "max": 14.3,
+   "cond": "at VS",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_mohm": {
+   "typ": 70.0,
+   "max": 90.0,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 3.65,
+   "typ": 4.4,
+   "max": 5.25,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VS 3.6 V, EN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 600 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "480 to 720 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.205 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 88.7 kohm, R2 10 kohm: 11.89 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

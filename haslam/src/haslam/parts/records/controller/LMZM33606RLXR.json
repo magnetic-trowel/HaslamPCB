@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZM33606RLXR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZM33606RLXR: 3.5-36 V input, 6 A synchronous step-down power module with inductor and switches inside, output 1 to 20 V, 350 kHz to 2.2 MHz by a resistor, synchronisation, forced PWM or power save by a pin, tracking, power good, B3QFN-41 (RLX).",
+ "family": "LMZM33606",
+ "variants": [
+  {
+   "mpn": "LMZM33606RLXR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmzm33606.pdf",
+   "revision": "SNVSB11B - JUNE 2018 - REVISED MAY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "0c7383274c08a734197df6b590e0a591ede95025d3934ea777326911e70cfec1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.987,
+   "typ": 1.006,
+   "max": 1.017,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 440.0,
+   "typ": 500.0,
+   "max": 560.0,
+   "cond": "RT open",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 350.0,
+   "max": 2200.0,
+   "cond": "350 to 1200 recommended",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "output overcurrent"
+  },
+  "shutdown_uA": {
+   "typ": 0.8,
+   "max": 10.0,
+   "cond": "VIN 12 V, EN at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.12,
+   "cond": "VIN rising, VOUT 2.5 V, no load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.62,
+   "cond": "VIN falling, VOUT 2.5 V, no load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "out of SS/TRK",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 13.9,
+   "cond": "75 x 75 mm board, 2 oz copper, natural convection",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.2,
+   "cond": "the same board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "front page, operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = (1/R_RT + 0.0007)/2.675e-5 (kHz, kohm), R_RT from RT to AGND; RT open: 500 kHz typ",
+   "src": "ds",
+   "loc": "p. 20 eq. 3",
+   "set_by": "resistor",
+   "check": "38.3 kohm: 1002 kHz (computed), 1000 in table 6"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.006 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 1",
+   "check": "V_OUT 5 V with R2 10 kohm: R1 = 39.7 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1 V/2 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 24 eq. 6",
+   "check": "10 nF: 5 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet prints only the current into BIAS_SEL"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the module has many lands of several sizes; they were not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "B3QFN-41 (RLX)",
+  "body_mm": [
+   16,
+   10,
+   4
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "SW",
+   "4": "SW",
+   "5": "SW",
+   "6": "SW",
+   "7": "DNC",
+   "8": "PGND",
+   "9": "VCC",
+   "10": "BIAS_SEL",
+   "11": "PGND",
+   "12": "RT",
+   "13": "SS/TRK",
+   "14": "NC",
+   "15": "FB",
+   "16": "AGND",
+   "17": "PGOOD",
+   "18": "PGOOD_PU",
+   "19": "SYNC/MODE",
+   "20": "EN",
+   "21": "AGND",
+   "22": "VIN",
+   "23": "PGND",
+   "24": "VOUT",
+   "25": "VOUT",
+   "26": "VOUT",
+   "27": "VOUT",
+   "28": "VOUT",
+   "29": "VOUT",
+   "30": "PGND",
+   "31": "SW",
+   "32": "SW",
+   "33": "SW",
+   "34": "PGND",
+   "35": "PGND",
+   "36": "VOUT",
+   "37": "VOUT",
+   "38": "PGND",
+   "39": "VIN",
+   "40": "PGND",
+   "41": "PGND"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

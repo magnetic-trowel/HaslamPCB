@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9611MUV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9611MUV-E2: 10 to 56 V input, synchronous buck controller for external N-channel MOSFETs, 50 to 500 kHz set by a resistor, synchronizable, voltage-mode control with external compensation, current limit by a sense resistor, 10 V gate supply, VQFN020V4040.",
+ "family": "BD9611MUV",
+ "variants": [
+  {
+   "mpn": "BD9611MUV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9611muv-e.pdf",
+   "revision": "Rev.004",
+   "retrieved": "2026-12-24",
+   "sha256": "56a4cf5a33b8bf03dc78696fd32934c8c364858e86bfe3cdac9ecfd072d9efb6",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN020V4040, exposed pad",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 36: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "GND",
+   "2": "SS",
+   "3": "INV",
+   "4": "FB",
+   "5": "RCL",
+   "6": "RT",
+   "7": "RTSS",
+   "8": "CLKOUT",
+   "9": "PGND",
+   "10": "SYNC",
+   "11": "LG",
+   "12": "REG10",
+   "13": "LX",
+   "14": "HG",
+   "15": "BST",
+   "16": "CLL",
+   "17": "CLH",
+   "18": "VCC",
+   "19": "CTL",
+   "20": "REG5",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 60.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vin_V": {
+   "min": 10.0,
+   "max": 56.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 500.0,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 93.0,
+   "typ": 100.0,
+   "max": 107.0,
+   "cond": "RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 8.5,
+   "typ": 9.0,
+   "max": 9.5,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 2.522,
+   "typ": 2.6,
+   "max": 2.678,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "off_time_min_ns": {
+   "min": 150.0,
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_sense_threshold_mV": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "CLH to CLL, RCL 7.5 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "gate_pullup_ohm": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "Ta 25 C, VCC and CTL 24 V, RT 200 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "REG10, supply of the drivers",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 5.0,
+   "cond": "CTL 0",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "min": 1000.0,
+   "typ": 2000.0,
+   "max": 4000.0,
+   "cond": "INV 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_osc = 15900*R_RT^-0.955, kHz and kohm",
+   "src": "ds",
+   "loc": "p. 19",
+   "check": "200 kohm: 101 kHz (table: 100 kHz).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 28",
+   "check": "computed: R1 140 kohm, R2 10 kohm: 12.0 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP = V_OCPTH/R_S, V_OCPTH = 0.8/R_RCL*1850 mV, R_RCL 3.3 to 20 kohm",
+   "src": "ds",
+   "loc": "p. 22 eq. 8",
+   "check": "computed: 7.5 kohm: 197 mV (table: 200 mV); 5 mohm: 39 A"
+  }
+ },
+ "notes": [
+  "Two over-current events in a row stop the converter for 32768 clock cycles (p. 7)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: a sense resistor in the drain of the upper MOSFET; see equations.current_limit_setting."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives only the power dissipation, 3.56 W on a 4-layer board, 28.5 mW/C less above 25 C (p. 5)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The rating of LX is given as VCC (p. 5), with no number."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

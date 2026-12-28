@@ -1,0 +1,280 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX803SQ438T1G",
+ "manufacturer": "onsemi",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "MAX803SQ438T1G: Reset chip for one supply, 4.38 V, open drain, active low, 140 to 460 ms, SC-70 (CASE 419).",
+ "family": "MAX803, NCP803, NCV803",
+ "variants": [
+  {
+   "mpn": "NCV803SQ308D2T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX803SQ308T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN308T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN293T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN293D1T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN293D2T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN293D3T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN263T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN463T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN400T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN232T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN160T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP803SN120T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX803SQ438T1G",
+   "note": "this record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/max803-d.pdf",
+   "revision": "Rev. 13",
+   "retrieved": "2026-12-25",
+   "sha256": "c8144dd308d9872e9b74f92529baf2c99311fba8cd38751f10781f30bbf3e2d1"
+  }
+ ],
+ "package": {
+  "name": "SC-70 (CASE 419)",
+  "body_mm": [
+   2,
+   1.24,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -0.65,
+    0.9,
+    0.7
+   ],
+   [
+    "2",
+    -0.95,
+    0.65,
+    0.9,
+    0.7
+   ],
+   [
+    "3",
+    0.95,
+    0,
+    0.9,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 14 CASE 419 soldering footprint"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 4.27,
+   "max": 4.49,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.51,
+   "cond": "the limits of the threshold from its typical 4.38 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 3 reset threshold",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "max": 460.0,
+   "cond": "-40 to 105 C ambient; the sheet gives no typical value",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "text: the output is valid down to this supply",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "3.2 mA, supply 0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "-40 to 105 C ambient; from 1.0 V at 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "supply_A": {
+   "typ": 5e-07,
+   "cond": "3.3 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.5e-06,
+   "cond": "5.5 V, 85 to 105 C ambient; 1.8 uA to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 10.0,
+   "cond": "supply from the threshold to 100 mV below it",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40,
+   "max": 105,
+   "cond": "range of the characteristics",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 314,
+   "cond": "10 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 maximum ratings",
+   "method": "computed"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "open_drain_leakage_uA": {
+   "max": 1.0,
+   "cond": "supply above the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_25C_V": {
+   "min": 4.31,
+   "typ": 4.38,
+   "max": 4.45,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "threshold_hot_V": {
+   "min": 4.16,
+   "max": 4.6,
+   "cond": "falling supply, 85 to 105 C ambient",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "glitch_us": {
+   "typ": 5.0,
+   "cond": "text: a shorter dip gives no reset as a rule",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "glitch_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold, text",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "threshold_to_C": {
+   "max": 85,
+   "cond": "above it threshold_hot_V holds",
+   "src": "ds",
+   "loc": "p. 3 reset threshold",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "Order list p. 9: NCV803SQ308D2T1G stands as current; the types under DISCONTINUED are no longer made (note 7)."
+ ],
+ "gaps": [
+  {
+   "key": "hysteresis_mV",
+   "reason": "The sheet names no hysteresis."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 13 draws thresholds of 4.63 and 1.2 V only; the text gives one point, glitch_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

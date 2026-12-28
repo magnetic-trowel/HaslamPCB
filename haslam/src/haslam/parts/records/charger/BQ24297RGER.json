@@ -1,0 +1,505 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24297RGER",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24297RGER: 3.9-6.2 V input, 3 A switching charger for one lithium cell, 1.5 MHz, power path with integrated switches, 5 V boost up to 1.5 A out of the battery, USB input detection, set over I2C, VQFN-24 (RGE0024H).",
+ "family": "bq24296 and bq24297",
+ "variants": [
+  {
+   "mpn": "BQ24296RGER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24297RGER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24296.pdf",
+   "revision": "SLUSBP6D - SEPTEMBER 2013 - REVISED APRIL 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "6dbdb47621f6e9d53d3c1eaf2d762394d855514f1af07a5b9f0b62a6bf02cf6e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.9,
+   "max": 6.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -2.0,
+   "max": 15.0,
+   "cond": "VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 8 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 7.0,
+   "cond": "SW; 8 V peak for 20 ns",
+   "src": "ds",
+   "loc": "p. 8 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 3.6,
+   "cond": "VBUS rising, for active I2C, no battery",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "iin_max_A": {
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "isys_max_A": {
+   "max": 3.5,
+   "cond": "SYS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vreg_V": {
+   "min": 3.504,
+   "max": 4.4,
+   "cond": "register range; accuracy 0.5 % at 4.112 and 4.208 V",
+   "src": "ds",
+   "loc": "p. 38 text",
+   "method": "text"
+  },
+  "icharge_max_A": {
+   "max": 3.0,
+   "cond": "recommended operating conditions; register range 512 to 3008 mA",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iprecharge_A": {
+   "min": 0.128,
+   "max": 2.048,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 37 text",
+   "method": "text"
+  },
+  "iterm_A": {
+   "min": 0.128,
+   "max": 2.048,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 37 text",
+   "method": "text"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "precharge to fast charge, REG04[1] = 1",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "recharge_drop_V": {
+   "typ": 0.1,
+   "cond": "below the regulated voltage, REG04[0] = 0",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "into VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 5.0,
+   "cond": "VBUS below the lockout, VBAT 4.2 V, between BAT and VBUS",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 32.0,
+   "max": 55.0,
+   "cond": "no VBUS or high-impedance mode, battery switch on, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "rds_on_in_mohm": {
+   "typ": 28.0,
+   "max": 41.0,
+   "cond": "reverse blocking switch, VBUS to PMID",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 39.0,
+   "max": 58.0,
+   "cond": "PMID to SW, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 61.0,
+   "max": 90.0,
+   "cond": "SW to PGND, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 24.0,
+   "max": 35.0,
+   "cond": "SYS to BAT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "ilim_gain_V": {
+   "min": 395.0,
+   "typ": 435.0,
+   "max": 475.0,
+   "cond": "input current limit times RILIM, 1.5 A",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1300.0,
+   "typ": 1500.0,
+   "max": 1700.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "vin_ovp_V": {
+   "min": 6.2,
+   "typ": 6.4,
+   "max": 6.6,
+   "cond": "VBUS rising",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 120.0,
+   "cond": "REG06[1:0] = 11, junction temperature regulation",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "30 C hysteresis",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "upper end of the characterised range, table heading; no recommended value printed",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 29.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 12 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHG = 512 mA + 64 mA*n, n the six bits REG02[7:2], up to 3008 mA (I2C register); input current limit 435 V/R_ILIM at most",
+   "src": "ds",
+   "loc": "p. 37 charge current control register, p. 10 K_ILIM",
+   "check": "n = 24 (default 011000): 2048 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register, not by a resistor"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set in a register as a current, see iprecharge_A"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set in a register as a current, see iterm_A"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger without a linear pass element: see the switch_ and rds_on_bat_ values"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "no limit of the high-side switch is printed for the charge direction"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024H)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "VBUS",
+   "2": "D+",
+   "3": "D-",
+   "4": "STAT",
+   "5": "SCL",
+   "6": "SDA",
+   "7": "INT",
+   "8": "OTG",
+   "9": "CE",
+   "10": "ILIM",
+   "11": "TS",
+   "12": "QON",
+   "13": "BAT",
+   "14": "BAT",
+   "15": "SYS",
+   "16": "SYS",
+   "17": "PGND",
+   "18": "PGND",
+   "19": "SW",
+   "20": "SW",
+   "21": "BTST",
+   "22": "REGN",
+   "23": "PMID",
+   "24": "VBUS",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9125,
+    -1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "2",
+    -1.9125,
+    -0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "3",
+    -1.9125,
+    -0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "4",
+    -1.9125,
+    0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "5",
+    -1.9125,
+    0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "6",
+    -1.9125,
+    1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "7",
+    -1.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "8",
+    -0.75,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "9",
+    -0.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "10",
+    0.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "11",
+    0.75,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "12",
+    1.25,
+    1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "13",
+    1.9125,
+    1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "14",
+    1.9125,
+    0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "15",
+    1.9125,
+    0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "16",
+    1.9125,
+    -0.25,
+    0.58,
+    0.24
+   ],
+   [
+    "17",
+    1.9125,
+    -0.75,
+    0.58,
+    0.24
+   ],
+   [
+    "18",
+    1.9125,
+    -1.25,
+    0.58,
+    0.24
+   ],
+   [
+    "19",
+    1.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "20",
+    0.75,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "21",
+    0.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9125,
+    0.24,
+    0.58
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 58 RGE0024H land pattern"
+ }
+}

@@ -1,0 +1,440 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN53541UCX",
+ "manufacturer": "onsemi (formerly Fairchild)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN53541UCX: 2.7 to 5.5 V input, 5 A synchronous buck, 33/28 mohm switches, 2.4 MHz, synchronizable, PFM at light load, internal compensation, power good, 20-ball WLCSP.",
+ "family": "FAN53541",
+ "variants": [
+  {
+   "mpn": "FAN53541UCX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://file.elecfans.com/web1/M00/0E/9F/pIYBAFocaOuAOxwNABuaEBYtX8c940.pdf",
+   "revision": "1.0.2",
+   "retrieved": "2026-12-25",
+   "sha256": "061d8fd563a5dcb33915819c7384e0bc8726d04a29862356b98c8159875aa8b3",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-20 4x5 array, 0.4 mm pitch",
+  "body_mm": [
+   1.96,
+   1.56,
+   0.625
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.6,
+    -0.8,
+    0.2,
+    0.2
+   ],
+   [
+    "A2",
+    -0.2,
+    -0.8,
+    0.2,
+    0.2
+   ],
+   [
+    "A3",
+    0.2,
+    -0.8,
+    0.2,
+    0.2
+   ],
+   [
+    "A4",
+    0.6,
+    -0.8,
+    0.2,
+    0.2
+   ],
+   [
+    "B1",
+    -0.6,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "B2",
+    -0.2,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "B3",
+    0.2,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "B4",
+    0.6,
+    -0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "C1",
+    -0.6,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "C2",
+    -0.2,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "C3",
+    0.2,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "C4",
+    0.6,
+    0.0,
+    0.2,
+    0.2
+   ],
+   [
+    "D1",
+    -0.6,
+    0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "D2",
+    -0.2,
+    0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "D3",
+    0.2,
+    0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "D4",
+    0.6,
+    0.4,
+    0.2,
+    0.2
+   ],
+   [
+    "E1",
+    -0.6,
+    0.8,
+    0.2,
+    0.2
+   ],
+   [
+    "E2",
+    -0.2,
+    0.8,
+    0.2,
+    0.2
+   ],
+   [
+    "E3",
+    0.2,
+    0.8,
+    0.2,
+    0.2
+   ],
+   [
+    "E4",
+    0.6,
+    0.8,
+    0.2,
+    0.2
+   ]
+  ],
+  "loc": "p. 15: nominal die, greatest height; 0.20 mm round pads, 0.30 mm mask opening (option 1), 0.40 pitch. Pins from p. 4",
+  "pins": {
+   "A1": "PGOOD",
+   "A2": "EN",
+   "A3": "FB",
+   "A4": "VOUT",
+   "B1": "MODE",
+   "B2": "GND",
+   "B3": "GND",
+   "B4": "AGND",
+   "C1": "GND",
+   "C2": "GND",
+   "C3": "GND",
+   "C4": "GND",
+   "D1": "VIN",
+   "D2": "VIN",
+   "D3": "SW",
+   "D4": "SW",
+   "E1": "VIN",
+   "E2": "VIN",
+   "E3": "SW",
+   "E4": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: 90 % duty",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "inductor_uH": {
+   "typ": 0.47,
+   "max": 1.2,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "cin_uF": {
+   "typ": 10.0,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "cout_uF": {
+   "typ": 20.0,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "cond": "no load, automatic mode",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 30000.0,
+   "cond": "no load, forced PWM",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.67,
+   "max": 2.8,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.3,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.365,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.05,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.787,
+   "typ": 0.8,
+   "max": 0.813,
+   "cond": "forced PWM",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 33.0,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 28.0,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 5.8,
+   "typ": 7.5,
+   "max": 8.8,
+   "cond": "upper switch, peak, open loop, 8 A closed loop",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vin_ovp_V": {
+   "typ": 6.1,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 2100.0,
+   "typ": 2400.0,
+   "max": 3000.0,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sync_range_kHz": {
+   "min": 525.0,
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "at MODE, a quarter of the switching frequency",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 1.2,
+   "cond": "to power good",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "lx_discharge_ohm": {
+   "typ": 175.0,
+   "cond": "output, EN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "hiccup_off_ms": {
+   "typ": 1.6,
+   "cond": "VIN 2.7 to 5.5 V, TA -40 to 85 C (typical: 25 C, 5 V, VOUT 1.2 V)",
+   "src": "ds",
+   "loc": "p. 11"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "2.1 to 3.0 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 100 kohm, R2 200 kohm: 1.2 V"
+  }
+ },
+ "notes": [
+  "Read from the Chinese edition of the sheet.",
+  "Page 2 also prints 2.3 to 5.5 V for the input; the table of the operating conditions says 2.7 to 5.5 V (p. 5)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62873Z0WRXSR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62873Z0WRXSR: 2.7-6 V input, 15 A stackable synchronous step-down converter with I2C, output of 0.4 to 3.35 V in register steps with four start values by a pin, 1.5, 2.25, 2.5 or 3 MHz by a resistor, fixed frequency control with differential sensing, wettable flanks, VQFN-FCRLF-16 (RXS0016A).",
+ "family": "TPS6287x",
+ "variants": [
+  {
+   "mpn": "TPS62870Z0WRXSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62871Z0WRXSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62872Z0WRXSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62873Z0WRXSR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62870.pdf",
+   "revision": "SLVSGC5E - JANUARY 2023 - REVISED OCTOBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "7d9d4bd016674fa6dc55e655f8f3e81080b486fdf659d6e17e36b997d6e2ce48"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 8 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.2,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 19.2,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.7,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.7,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.3,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 9 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1750.0,
+   "max": 3000.0,
+   "cond": "no load, not switching, 25 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 16.5,
+   "max": 40.0,
+   "cond": "standby, EN low, 25 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.5,
+   "typ": 2.6,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2025.0,
+   "typ": 2250.0,
+   "max": 2475.0,
+   "cond": "6.2 kohm from FSEL to GND",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 7.0,
+   "max": 16.0,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 4.1,
+   "max": 9.4,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "iout_max_A": {
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 18.0,
+   "typ": 24.0,
+   "max": 26.0,
+   "cond": "high side, DC",
+   "src": "ds",
+   "loc": "p. 11 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "clock_range_kHz": {
+   "min": 1500,
+   "max": 3000,
+   "cond": "four values by the resistor at FSEL",
+   "src": "ds",
+   "loc": "p. 22 frequency options",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FSEL at ground 1.5 MHz, 6.2 kohm to ground 2.25 MHz, 47 kohm to VIN 2.5 MHz, at VIN 3 MHz",
+   "src": "ds",
+   "loc": "p. 22 frequency options",
+   "set_by": "resistor",
+   "check": "47 kohm to VIN: 2.5 MHz"
+  },
+  "output_setting": {
+   "expr": "VSEL sets the start voltage and the address: 6.2 kohm to GND 0.800 V, GND 0.750 V, VIN 0.875 V, 47 kohm to VIN 0.800 V; then the output register, 0.4 to 1.675 V in 5 mV steps by default",
+   "src": "ds",
+   "loc": "p. 5 device options, p. 23 table 7-3",
+   "check": "code 0x50 (80): 0.8 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is set in a register, there is no divider"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the table ends the range at 3.35 V or VIN - 1.4 V, whichever is lower"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the ground and input lands are notched and overlap the thermal pad; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "VQFN-FCRLF-16 (RXS0016A)",
+  "body_mm": [
+   3.55,
+   2.55,
+   1.05
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "GOSNS",
+   "3": "VOSNS",
+   "4": "EN",
+   "5": "VIN",
+   "6": "GND",
+   "7": "SW",
+   "8": "GND",
+   "9": "VIN",
+   "10": "PG",
+   "11": "MODE/SYNC",
+   "12": "SDA",
+   "13": "SCL",
+   "14": "SYNC_OUT",
+   "15": "VSEL",
+   "16": "FSEL",
+   "17": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

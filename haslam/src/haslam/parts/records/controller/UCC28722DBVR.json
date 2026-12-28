@@ -1,0 +1,339 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28722DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28722DBVR: flyback controller with primary-side regulation, constant voltage and constant current, drive for an external bipolar transistor, up to 80 kHz, cable compensation by a resistor, SOT-23-6, SOT-23-6 (DBV0006A).",
+ "family": "UCC28722",
+ "variants": [
+  {
+   "mpn": "UCC28722DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28722DBVT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28722.pdf",
+   "revision": "SLUSBL7B - DECEMBER 2013 - REVISED OCTOBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "5e87818af755c5717545d4ee13dd566e04d4e583bb7fafa130f0e2db0cd487b8"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "CBC",
+   "2": "VDD",
+   "3": "DRV",
+   "4": "CS",
+   "5": "GND",
+   "6": "VS"
+  },
+  "src": "ds",
+  "loc": "p. 32 DBV0006A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 35.0,
+   "cond": "VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 3.99,
+   "typ": 4.05,
+   "max": 4.11,
+   "cond": "VS pin, no load, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 2650.0,
+   "cond": "run state, no load at DRV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 180.0,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 72.2,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "standby_uA": {
+   "typ": 95.0,
+   "max": 170.0,
+   "cond": "wait state",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "VDD 18 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 19.0,
+   "typ": 21.0,
+   "max": 23.0,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.2,
+   "typ": 7.7,
+   "max": 8.3,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 730.0,
+   "typ": 780.0,
+   "max": 820.0,
+   "cond": "VS 3.7 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_min_mV": {
+   "min": 170.0,
+   "typ": 190.0,
+   "max": 220.0,
+   "cond": "VS 4.35 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "constant_current_sense_mV": {
+   "min": 314.0,
+   "typ": 330.0,
+   "max": 347.0,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 230.0,
+   "typ": 290.0,
+   "max": 355.0,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "base_source_A": {
+   "min": 0.031,
+   "typ": 0.037,
+   "max": 0.042,
+   "cond": "highest, DRV 2 V, VDD 9 V, VS 3.85 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 2.4,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "typ": 5.9,
+   "max": 7.0,
+   "cond": "clamp, VDD 35 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 72.0,
+   "typ": 80.0,
+   "max": 89.0,
+   "cond": "VS 3.7 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 0.57,
+   "typ": 0.65,
+   "max": 0.75,
+   "cond": "VS 4.35 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 4.49,
+   "typ": 4.6,
+   "max": 4.75,
+   "cond": "VS pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1400.0,
+   "typ": 1500.0,
+   "max": 1600.0,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vs_run_current_uA": {
+   "min": 188.0,
+   "typ": 225.0,
+   "max": 277.0,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vs_stop_current_uA": {
+   "min": 70.0,
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VDD 25 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cable_compensation_mV": {
+   "min": 270.0,
+   "typ": 320.0,
+   "max": 385.0,
+   "cond": "at VS, highest",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the frequency follows the load up to 80 kHz",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "80 kHz: period 12.5 us",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "R_S2 = R_S1*4.05 V/(N_AS*(V_OUT + V_F) - 4.05 V), R_S1 from the auxiliary winding to VS, R_S2 from VS to ground, N_AS the auxiliary to secondary turns ratio, V_F the drop of the output rectifier near zero current",
+   "src": "ds",
+   "loc": "p. 9",
+   "method": "text",
+   "check": "computed: 100 kohm, N_AS 4, 5 V, 0.3 V: 23.6 kohm"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.78 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.56 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load between clock_min_kHz and clock_max_kHz."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.78 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS56628DDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS56628DDAR: 4.5-18 V input, 6 A synchronous step-down converter with integrated 36/28 mohm switches, D-CAP2 adaptive on-time, 650 kHz, 0.765 V reference, pulse skipping at light load, power good, HSOIC-8 with pad (DDA0008B).",
+ "family": "TPS56628",
+ "variants": [
+  {
+   "mpn": "TPS56628DDAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps56628.pdf",
+   "revision": "SLVSC94A - OCTOBER 2013 - REVISED DECEMBER 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "ae56db7dcaa005e65f8ed716b4f9dc7e47ae083c50a22fcda3bbab79ee715225"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.76,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended conditions give only TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 49.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 7.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 25.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 950.0,
+   "max": 1400.0,
+   "cond": "EN 5 V, VFB 0.8 V, 25 C, not switching",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.757,
+   "typ": 0.765,
+   "max": 0.773,
+   "cond": "25 C, continuous conduction; 0.751 to 0.779 over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 36.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 28.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.6,
+   "typ": 7.3,
+   "max": 8.9,
+   "cond": "inductor 1.5 uH; the sheet does not say which current",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text",
+   "type": "valley (low side)"
+  },
+  "soft_start_ms": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 650.0,
+   "cond": "pseudo-constant",
+   "src": "ds",
+   "loc": "p. 7 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 650 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "650 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 423 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "V_OUT 1.05 V with R2 22.1 kohm: R1 = 8.233 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VFB",
+   "3": "VREG5",
+   "4": "PG",
+   "5": "GND",
+   "6": "SW",
+   "7": "VBST",
+   "8": "VIN",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DDA0008B land pattern"
+ }
+}

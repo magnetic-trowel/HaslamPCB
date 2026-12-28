@@ -1,0 +1,661 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM846C23MOLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM846C23MOLR: 4.5-15 V input, 35 A step-down power module with inductor and switches inside and a PMBus interface, output 0.35 to 2 V, 300 kHz to 1 MHz by a resistor, voltage mode with external compensation, synchronizable, current sharing of two modules, output voltage, current and temperature readout, 15 mm x 16 mm, QFM-59 (MOL0059A).",
+ "family": "TPSM846C23",
+ "variants": [
+  {
+   "mpn": "TPSM846C23MOLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm846c23.pdf",
+   "revision": "SLVSDF3F - MARCH 2017 - REVISED JANUARY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "c730b652058e510dd708435b73e6a11e19ad58fc4a673fc22bbd06e88dcd1365"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN; 19 V below 2 ms",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.35,
+   "max": 2.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 35.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 8.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 4.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 7700.0,
+   "max": 12000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.5,
+   "cond": "factory default without R_SET; moved over PMBus",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 42.0,
+   "cond": "output current, factory default; 5 to 52 A over PMBus",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "overcurrent threshold at the output"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.5,
+   "cond": "turn-on voltage, factory default; 4.25 to 7.75 V over PMBus",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 4.0,
+   "cond": "turn-off voltage, factory default",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1000.0,
+   "max": 1150.0,
+   "cond": "R_T 20.0 kohm, RT_SEL open",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 1000.0,
+   "cond": "adjustment range",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT (kohm) = (18290 + 120*V_IN)/f with f in kHz, from RT to AGND with RT_SEL open; RT open and RT_SEL at AGND: 500 kHz",
+   "src": "ds",
+   "loc": "p. 22 eq. 3",
+   "set_by": "resistor",
+   "check": "V_IN 12 V, 1000 kHz: 19.73 kohm (computed), 20.0 kohm in the table"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + 10 kohm/R_SET) at the factory reference of 0.5 V (R_SET from FB to AGND); or over PMBus",
+   "src": "ds",
+   "loc": "p. 22 eq. 2",
+   "check": "R_SET 7.15 kohm: 1.2 V (table), 1.199 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "QFM-59 (MOL0059A)",
+  "body_mm": [
+   16,
+   15,
+   6.4
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "ISHARE",
+   "3": "VSHARE",
+   "4": "VS+",
+   "5": "VS-",
+   "6": "DIFFO",
+   "7": "FB",
+   "8": "DNC",
+   "9": "COMP",
+   "10": "AGND",
+   "11": "SYNC",
+   "12": "CNTL",
+   "13": "RT",
+   "14": "RT_SEL",
+   "15": "NC",
+   "16": "ADDR1",
+   "17": "ADDR0",
+   "18": "DATA",
+   "19": "CLK",
+   "20": "ALERT",
+   "21": "DNC",
+   "22": "PH",
+   "23": "PH",
+   "24": "PH",
+   "25": "PH",
+   "26": "PH",
+   "27": "PH",
+   "28": "PH",
+   "29": "PH",
+   "30": "DNC",
+   "31": "DNC",
+   "32": "PGND",
+   "33": "PGND",
+   "34": "PGND",
+   "35": "PGND",
+   "36": "PGND",
+   "37": "VOUT",
+   "38": "VOUT",
+   "39": "VOUT",
+   "40": "VOUT",
+   "41": "VOUT",
+   "42": "PGND",
+   "43": "PGND",
+   "44": "VIN",
+   "45": "VIN",
+   "46": "VIN",
+   "47": "BP3",
+   "48": "BP6_RTN",
+   "49": "BP6",
+   "50": "VINBP",
+   "51": "BP_RTN",
+   "52": "PGOOD",
+   "53": "VIN",
+   "54": "PGND",
+   "55": "VOUT",
+   "56": "PGND",
+   "57": "PGND",
+   "58": "PGND",
+   "59": "PGND"
+  },
+  "src": "ds",
+  "loc": "p. 90 MOL0059A land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -6.025,
+    -6.675,
+    2.85,
+    2.55
+   ],
+   [
+    "2",
+    -7.2,
+    -4.8,
+    0.5,
+    0.4
+   ],
+   [
+    "3",
+    -7.2,
+    -4.0,
+    0.5,
+    0.4
+   ],
+   [
+    "4",
+    -7.2,
+    -3.2,
+    0.5,
+    0.4
+   ],
+   [
+    "5",
+    -7.2,
+    -2.4,
+    0.5,
+    0.4
+   ],
+   [
+    "6",
+    -7.2,
+    -1.6,
+    0.5,
+    0.4
+   ],
+   [
+    "7",
+    -7.2,
+    -0.8,
+    0.5,
+    0.4
+   ],
+   [
+    "8",
+    -7.2,
+    0.0,
+    0.5,
+    0.4
+   ],
+   [
+    "9",
+    -7.2,
+    0.8,
+    0.5,
+    0.4
+   ],
+   [
+    "10",
+    -7.2,
+    1.6,
+    0.5,
+    0.4
+   ],
+   [
+    "11",
+    -7.2,
+    2.4,
+    0.5,
+    0.4
+   ],
+   [
+    "12",
+    -7.2,
+    3.2,
+    0.5,
+    0.4
+   ],
+   [
+    "13",
+    -7.2,
+    4.0,
+    0.5,
+    0.4
+   ],
+   [
+    "14",
+    -7.2,
+    4.8,
+    0.5,
+    0.4
+   ],
+   [
+    "15",
+    -6.025,
+    6.675,
+    2.85,
+    2.55
+   ],
+   [
+    "16",
+    -4.0,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "17",
+    -3.2,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "18",
+    -2.4,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "19",
+    -1.6,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "20",
+    -0.8,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "21",
+    0.0,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "22",
+    0.8,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "23",
+    1.6,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "24",
+    2.4,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "25",
+    3.2,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "26",
+    4.0,
+    7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "27",
+    6.025,
+    6.675,
+    2.85,
+    2.55
+   ],
+   [
+    "28",
+    7.2,
+    4.8,
+    0.5,
+    0.4
+   ],
+   [
+    "29",
+    7.2,
+    4.0,
+    0.5,
+    0.4
+   ],
+   [
+    "30",
+    7.2,
+    3.2,
+    0.5,
+    0.4
+   ],
+   [
+    "31",
+    7.2,
+    2.4,
+    0.5,
+    0.4
+   ],
+   [
+    "32",
+    7.2,
+    1.6,
+    0.5,
+    0.4
+   ],
+   [
+    "33",
+    7.2,
+    0.8,
+    0.5,
+    0.4
+   ],
+   [
+    "34",
+    7.2,
+    0.0,
+    0.5,
+    0.4
+   ],
+   [
+    "35",
+    7.2,
+    -0.8,
+    0.5,
+    0.4
+   ],
+   [
+    "36",
+    7.2,
+    -1.6,
+    0.5,
+    0.4
+   ],
+   [
+    "37",
+    7.2,
+    -2.4,
+    0.5,
+    0.4
+   ],
+   [
+    "38",
+    7.2,
+    -3.2,
+    0.5,
+    0.4
+   ],
+   [
+    "39",
+    7.2,
+    -4.0,
+    0.5,
+    0.4
+   ],
+   [
+    "40",
+    7.2,
+    -4.8,
+    0.5,
+    0.4
+   ],
+   [
+    "41",
+    6.025,
+    -6.675,
+    2.85,
+    2.55
+   ],
+   [
+    "42",
+    4.0,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "43",
+    3.2,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "44",
+    2.4,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "45",
+    1.6,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "46",
+    0.8,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "47",
+    0.0,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "48",
+    -0.8,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "49",
+    -1.6,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "50",
+    -2.4,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "51",
+    -3.2,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "52",
+    -4.0,
+    -7.7,
+    0.4,
+    0.5
+   ],
+   [
+    "53",
+    1.31,
+    -5.1,
+    1.24,
+    4.27
+   ],
+   [
+    "54",
+    3.6,
+    -5.45,
+    1.1,
+    3.3
+   ],
+   [
+    "55",
+    5.6,
+    -3.7,
+    2.0,
+    2.6
+   ],
+   [
+    "56",
+    5.5,
+    0.0,
+    2.2,
+    3.2
+   ],
+   [
+    "57",
+    2.9,
+    0.0,
+    2.2,
+    3.2
+   ],
+   [
+    "58",
+    0.3,
+    0.0,
+    2.2,
+    3.2
+   ],
+   [
+    "59",
+    -2.3,
+    0.0,
+    2.2,
+    3.2
+   ]
+  ],
+  "lands_are": "mask_opening",
+  "mask_margin_mm": 0.07
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: the table has 300 kHz at 68.1 kohm (p. 9), equation 3 gives 65.8 kohm for it at 12 V (p. 22); they disagree by 3 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "package.lands_mm: the drawing prints four copper keep-outs of 0.5 x 0.85 mm with centres at (-3.575, -6.4), (-1.125, -6.4), (-3.575, -4.9) and (-0.1, -4.775) mm in the axes of lands_mm"
+ ]
+}

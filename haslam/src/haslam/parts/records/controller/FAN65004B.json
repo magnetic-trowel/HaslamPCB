@@ -1,0 +1,285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN65004B",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN65004B: 4.5 to 65 V input, 6 A synchronous buck, 100 kHz to 1 MHz set by a resistor, synchronizable, voltage-mode control with input feed-forward and external compensation, adjustable current limit and soft start, power good, PQFN-35 6 x 6 mm.",
+ "family": "FAN65004B",
+ "variants": [
+  {
+   "mpn": "FAN65004B",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan65004b-d.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "1e9778739b5531af62f62ca99cb3d831fa995c4dfa89dc196c529c776aee928d",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "PQFN-35 6 x 6 mm",
+  "body_mm": [
+   6.0,
+   6.0,
+   0.8
+  ],
+  "loc": "p. 24: nominal body, greatest height; pins from p. 4, the pins of VIN, PGND and SW join large pads below the body",
+  "pins": {
+   "1": "VIN",
+   "2": "VIN",
+   "3": "VIN",
+   "4": "PGND",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "SW",
+   "8": "SW",
+   "9": "SW",
+   "10": "SW",
+   "11": "NC",
+   "12": "LG",
+   "13": "MODE",
+   "14": "ILIM",
+   "15": "FB",
+   "16": "COMP",
+   "17": "SS",
+   "18": "GND",
+   "19": "RT",
+   "20": "PGOOD",
+   "21": "SYNC",
+   "22": "EN/UVLO",
+   "23": "VCC",
+   "24": "PVCC",
+   "25": "GND",
+   "26": "EXTBIAS",
+   "27": "HVBIAS",
+   "28": "VINMON",
+   "29": "BOOT",
+   "30": "PH",
+   "31": "VIN",
+   "32": "VIN",
+   "33": "VIN",
+   "34": "VIN",
+   "35": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 70.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 70.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 65.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 1200.0,
+   "cond": "forced continuous mode, VFB 0.64 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "cond": "pulse-skipping mode, VFB 0.64 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 9.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.92,
+   "cond": "HVBIAS rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 1.0,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "PVCC",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "max": 0.606,
+   "cond": "TJ -40 to 125 C, 0.600 typical",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_rising_V": {
+   "min": 1.141,
+   "typ": 1.22,
+   "max": 1.296,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "min": 425.0,
+   "typ": 500.0,
+   "max": 575.0,
+   "cond": "RT at GND",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ea_gbw_MHz": {
+   "typ": 10.0,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ea_gain_dB": {
+   "typ": 80.0,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_uA": {
+   "min": 4.3,
+   "typ": 5.0,
+   "max": 5.9,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "hiccup_off_ms": {
+   "typ": 1000.0,
+   "cond": "printed as 1 s",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 48 V, VOUT 5 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 75.0,
+   "cond": "SW, 100 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = the smaller of 10^4/(RT + 2.5) + 50 and 1300 kHz, RT in kohm; RT at VCC 250 kHz, RT at GND 500 kHz",
+   "src": "ds",
+   "loc": "p. 18 eq. 5",
+   "check": "199 kohm: 85 to 125 kHz (p. 7).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), the sheet names the resistors R10 and R11 (figure 1, table 1)",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "computed: R1 28.01 kohm, R2 0.7182 kohm: 24.0 V"
+  }
+ },
+ "notes": [
+  "The ordering table (p. 23) prints the code FAN65004B alone."
+ ],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Set by a resistor R_ILIM (60 to 350 kohm): upper switch 59.3 uA per ohm of R_ILIM, lower switch 17.9 (p. 8, p. 20); no fixed value."
+  },
+  {
+   "key": "switch_high_side_mohm",
+   "reason": "The sheet gives no resistance of either switch."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

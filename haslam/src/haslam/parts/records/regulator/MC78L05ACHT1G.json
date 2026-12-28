@@ -1,0 +1,208 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC78L05ACHT1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MC78L05ACHT1G: 100 mA bipolar regulator, 5 V fixed output, about 1.7 V dropout, SOT-89 (case 528AG).",
+ "family": "MC78L00A",
+ "variants": [
+  {
+   "mpn": "MC78L05ACHT1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "MC78L05ABPRAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78L05ACPRAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78L05ABDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78L12ABDR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78L12ABPG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc78l00a-d.pdf",
+   "revision": "July, 2025 - Rev. 21",
+   "retrieved": "2026-12-25",
+   "sha256": "bc048a807d5f406e6af173162ca17ce49f6fedf531afea5c4061bd31a8b923a5"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 7.0,
+   "max": 20.0,
+   "cond": "range of the output voltage specification, 1 to 40 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "input voltage of the 5 to 9 V versions",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VIN 7 to 20 V, 1 to 40 mA, over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 4.231,
+   "max": 11.54,
+   "cond": "VIN 7 to 20 V, 40 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /55/150 mV; times 1/13"
+  },
+  "load_regulation_mV_A": {
+   "typ": 111.1,
+   "max": 606.1,
+   "cond": "1 to 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /11/60 mV; times 1/.099"
+  },
+  "quiescent_uA": {
+   "typ": 3800.0,
+   "max": 6000.0,
+   "cond": "40 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1700.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.04,
+   "cond": "test current of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "SOT-89",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "psrr_dB": {
+   "min": 41.0,
+   "typ": 49.0,
+   "cond": "40 mA, VIN 8 to 18 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     1510.0
+    ],
+    [
+     0.04,
+     1700.0
+    ],
+    [
+     0.07,
+     1860.0
+    ]
+   ],
+   "cond": "25 C, output 2 % low; one point from each of the three curves",
+   "src": "ds",
+   "loc": "p. 7 Figure 4 dropout voltage versus junction temperature",
+   "method": "digitized",
+   "uncertainty": "vector figure, about 25 mV",
+   "same_as": "MC78L05ABDR2G"
+  }
+ },
+ "package": {
+  "name": "SOT-89 (case 528AG)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 17",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "internal limiting; the tables give no value"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "no output capacitor is needed for stability (p. 2 note)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no output capacitor is needed for stability (p. 2 note)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the table gives the bias current at 40 mA and a change of at most 0.1 mA from 1 to 40 mA"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the middle land of the drawing is not a rectangle"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

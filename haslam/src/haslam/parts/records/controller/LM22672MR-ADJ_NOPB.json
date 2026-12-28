@@ -1,0 +1,309 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM22672MR-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM22672MR-ADJ: 4.5-42 V input, 1 A non-synchronous (external Schottky) step-down converter with an integrated high-side switch, 500 kHz (200 kHz to 1 MHz by a resistor, synchronizable) voltage mode with input feed-forward and internal compensation, adjustable output, enable and soft start pin, HSOIC-8 with pad (DDA0008B).",
+ "family": "LM22672 (fixed 5 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM22672MR-ADJ/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM22672MR-5.0/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm22672.pdf",
+   "revision": "SNVS588M - SEPTEMBER 2008 - REVISED NOVEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "35a6d99f7a806cd787bf413a73678b142a8f2bab3026e621875a2e54e7411dec"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 43.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "1 in2 of copper; 42 to 115 by the copper area",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 3400.0,
+   "max": 6000.0,
+   "cond": "VFB 5 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.3,
+   "typ": 1.5,
+   "max": 1.7,
+   "cond": "25 C; 1.2 to 1.8 A over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "25 C; 0.32 ohm max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "RT/SYNC open, limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 100.0,
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 1.3,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_hysteresis_V": {
+   "typ": 0.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 30.0,
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_us": {
+   "typ": 500.0,
+   "cond": "SS open; about 26000 s/F x C_SS with 0.1 to 1 uF",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "sync_range_kHz": {
+   "max": 1000.0,
+   "cond": "external clock at RT/SYNC, which has to be above the internal frequency; printed in the TYP column",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.266,
+   "typ": 1.285,
+   "max": 1.304,
+   "cond": "VIN 4.7 to 42 V, 25 C; 1.259 to 1.311 V over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 230.0,
+   "cond": "VFB 1.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 1000,
+   "cond": "RT/SYNC resistor of 200 to 25 kohm, about +/-25 %",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0,
+   "cond": "SW above VIN, DC; printed as VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "cond": "SW to GND, DC; -10 V for pulses up to 50 ns; the upper limit is VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT/SYNC open: 500 kHz typ. A resistor of 25 to 200 kohm from RT/SYNC to ground sets 1 MHz to 200 kHz by a curve, about +/-25 %; no formula in the sheet",
+   "src": "ds",
+   "loc": "p. 10 switching frequency adjustment",
+   "set_by": "resistor",
+   "check": "RT/SYNC open: 500 kHz"
+  },
+  "output_setting": {
+   "expr": "Adjustable version: V_OUT = 1.285 V*(1 + RFBT/RFBB) (RFBT from V_OUT to FB, RFBB from FB to ground, about 1 kohm). Fixed version: FB goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 16 output voltage divider selection",
+   "check": "V_OUT 3.3 V with RFBB 1 kohm: RFBT = 1.568 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = 26e3*C_SS (s, F), C_SS from SS to ground, about; 500 us without it",
+   "src": "ds",
+   "loc": "p. 10 eq. 3",
+   "check": "100 nF: 2.6 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_OFF/1.6 V - 1), R_ENT from the input to EN, R_ENB (20 kohm) from EN to ground; V_ON = V_OFF*2.2/1.6",
+   "src": "ds",
+   "loc": "p. 9 eq. 1 and 2, with the falling threshold and the hysteresis of p. 5",
+   "check": "off at 8 V: 80 kohm, on at 11 V (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "SS",
+   "3": "RT/SYNC",
+   "4": "FB",
+   "5": "EN",
+   "6": "GND",
+   "7": "VIN",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 DDA0008B land pattern"
+ }
+}

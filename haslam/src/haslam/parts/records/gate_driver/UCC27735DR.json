@@ -1,0 +1,390 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC27735DR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "UCC27735DR: 3.5 A source / 4 A sink half-bridge driver, two inputs with interlock, 600 V, 9 V lockout, enable pin and separate logic ground, SOIC-14 (D0014A).",
+ "family": "Texas Instruments UCC27734, UCC27735, 700 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "UCC27734DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC27735DR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc27735.pdf",
+   "revision": "SLUSEX2A",
+   "retrieved": "2026-12-24",
+   "sha256": "04c832fde7f35be653329324175092359b7a2eb9ead0b95429ea0f88da0005d6"
+  }
+ ],
+ "package": {
+  "name": "SOIC-14 (D0014A)",
+  "body_mm": [
+   8.65,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    -2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    -2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    -2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "10",
+    2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "11",
+    2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "12",
+    2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "13",
+    2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "14",
+    2.7,
+    -3.81,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "HI",
+   "2": "LI",
+   "3": "VSS",
+   "4": "EN/NC",
+   "5": "COM",
+   "6": "LO",
+   "7": "VDD",
+   "8": "NC",
+   "9": "NC",
+   "10": "NC",
+   "11": "HS",
+   "12": "HO",
+   "13": "HB",
+   "14": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 35 D0014A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 4 pin functions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 21.0,
+   "cond": "VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.3,
+   "typ": 9.0,
+   "max": 9.7,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.8,
+   "typ": 8.5,
+   "max": 9.2,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 3.5,
+   "cond": "peak, pulse below 10 us, by design",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, pulse below 10 us, by design",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 12.6,
+   "max": 25.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 32.0,
+   "max": 49.0,
+   "cond": "no load, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 32.0,
+   "max": 49.0,
+   "cond": "no load, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 7.0,
+   "cond": "1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 6.0,
+   "cond": "1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "supply of the tables",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "VDD, inputs at 0 or 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.6,
+   "cond": "D, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "max": 21.0,
+   "cond": "HB to HS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 23.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hs_max_V": {
+   "max": 600.0,
+   "cond": "HS, recommended operating conditions; 650 V for less than 100 ns",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -18.0,
+   "max": 700.0,
+   "cond": "HS, HB to HS 15 V",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": -200.0,
+   "max": 200.0,
+   "cond": "slew rate allowed on HS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 7.6,
+   "typ": 8.3,
+   "max": 9.0,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 7.1,
+   "typ": 7.8,
+   "max": 8.5,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 85.0,
+   "max": 180.0,
+   "cond": "HB to HS, input at 0 or 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 0.1,
+   "max": 25.0,
+   "cond": "HB and HS at 700 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.7,
+   "typ": 2.1,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 6.0,
+   "cond": "turn-off of one side against turn-on of the other",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 11.0,
+   "max": 20.0,
+   "cond": "on pulse",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 41.4,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 40.1,
+   "cond": "D",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "dead_time_ns",
+   "reason": "The driver has an interlock (both inputs high: both outputs low) and no dead time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

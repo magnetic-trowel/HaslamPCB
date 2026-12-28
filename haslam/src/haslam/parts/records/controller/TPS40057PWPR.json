@@ -1,0 +1,351 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS40057PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS40057PWPR: 8-40 V input synchronous step-down controller for external N-channel transistors, 100 kHz to 1 MHz by a resistor, 0.7 V reference, voltage mode control with input feed-forward, high-side on-resistance current limit, safe start into a precharged output, HTSSOP-16 with pad (PWP0016A).",
+ "family": "TPS4005x",
+ "variants": [
+  {
+   "mpn": "TPS40055PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS40057PWPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps40055.pdf",
+   "revision": "SLUS593J - DECEMBER 2003 - REVISED JUNE 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "5d81cfcaae87692450c5d4927f39917e38447e06621d66e78305abd864f98618"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 28.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 8.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "not switching, output drivers off",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 470.0,
+   "typ": 520.0,
+   "max": 570.0,
+   "cond": "RT 90.9 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.693,
+   "typ": 0.7,
+   "max": 0.715,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 1.65,
+   "typ": 2.35,
+   "max": 2.95,
+   "cond": "SS/SD",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 8.5,
+   "typ": 10.0,
+   "max": 11.5,
+   "cond": "ILIM sink",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "HDRV",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 7.2,
+   "typ": 7.5,
+   "max": 7.9,
+   "cond": "VIN, fixed lockout",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 1000,
+   "cond": "programmable up to 1 MHz (p. 1); the setting curve starts at 100 kHz",
+   "src": "ds",
+   "loc": "p. 8 figure of the switching frequency against RT",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 1/(f_SW*17.82e-6) - 17 kohm (f_SW in kHz) from RT to ground",
+   "src": "ds",
+   "loc": "p. 8 eq. 1",
+   "set_by": "resistor",
+   "check": "520 kHz: 90.9 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "R_BIAS = 0.7 V*R1/(V_O - 0.7 V), R1 from V_O to VFB, R_BIAS from VFB to ground",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "V_O 3.3 V, R1 100 kohm: 26.9 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_ILIM = (I_OC*R_DS(on) + V_OS)/(1.12*I_SINK) + 42.86 mV/I_SINK from ILIM to VIN",
+   "src": "ds",
+   "loc": "p. 12 eq. 8",
+   "check": "I_OC*R_DS(on) 200 mV, V_OS 0, 10 uA: 22.1 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.7 V/2.35 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 11 eq. 6",
+   "check": "10 nF: 2.98 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "KFF",
+   "2": "RT",
+   "3": "BP5",
+   "4": "SYNC",
+   "5": "SGND",
+   "6": "SS/SD",
+   "7": "VFB",
+   "8": "COMP",
+   "9": "PGND",
+   "10": "LDRV",
+   "11": "BP10",
+   "12": "SW",
+   "13": "HDRV",
+   "14": "BOOST",
+   "15": "VIN",
+   "16": "ILIM",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 42 PWP0016A land pattern"
+ }
+}

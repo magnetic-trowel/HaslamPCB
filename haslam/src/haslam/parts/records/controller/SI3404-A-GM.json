@@ -1,0 +1,421 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SI3404-A-GM",
+ "manufacturer": "Skyworks Solutions",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SI3404-A-GM: PoE powered-device interface (IEEE 802.3af) with a current-mode converter and an integrated 120 V, 0.9 ohm switch for flyback and buck, 100 V hot-swap switch, 250 kHz or set by a resistor, QFN-20.",
+ "family": "Si3404",
+ "variants": [
+  {
+   "mpn": "SI3404-A-GM",
+   "note": "this record"
+  },
+  {
+   "mpn": "SI3404-A-GMR",
+   "note": "tape and reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f916f59d6b3394267350589906210199.pdf?productCode=C430213",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "330ad05e9ef0f7be27ee14a2124e494f856180efb3621f6e6b5afc0a3ecb887b",
+   "note": "copy of the maker's sheet kept by LCSC under C430213"
+  }
+ ],
+ "package": {
+  "name": "QFN-20",
+  "body_mm": [
+   4,
+   4,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.0,
+    -1.0,
+    0.75,
+    0.3
+   ],
+   [
+    2,
+    -2.0,
+    -0.5,
+    0.75,
+    0.3
+   ],
+   [
+    3,
+    -2.0,
+    0.0,
+    0.75,
+    0.3
+   ],
+   [
+    4,
+    -2.0,
+    0.5,
+    0.75,
+    0.3
+   ],
+   [
+    5,
+    -2.0,
+    1.0,
+    0.75,
+    0.3
+   ],
+   [
+    6,
+    -1.0,
+    2.0,
+    0.3,
+    0.75
+   ],
+   [
+    7,
+    -0.5,
+    2.0,
+    0.3,
+    0.75
+   ],
+   [
+    8,
+    0.0,
+    2.0,
+    0.3,
+    0.75
+   ],
+   [
+    9,
+    0.5,
+    2.0,
+    0.3,
+    0.75
+   ],
+   [
+    10,
+    1.0,
+    2.0,
+    0.3,
+    0.75
+   ],
+   [
+    11,
+    2.0,
+    1.0,
+    0.75,
+    0.3
+   ],
+   [
+    12,
+    2.0,
+    0.5,
+    0.75,
+    0.3
+   ],
+   [
+    13,
+    2.0,
+    -0.0,
+    0.75,
+    0.3
+   ],
+   [
+    14,
+    2.0,
+    -0.5,
+    0.75,
+    0.3
+   ],
+   [
+    15,
+    2.0,
+    -1.0,
+    0.75,
+    0.3
+   ],
+   [
+    16,
+    1.0,
+    -2.0,
+    0.3,
+    0.75
+   ],
+   [
+    17,
+    0.5,
+    -2.0,
+    0.3,
+    0.75
+   ],
+   [
+    18,
+    -0.0,
+    -2.0,
+    0.3,
+    0.75
+   ],
+   [
+    19,
+    -0.5,
+    -2.0,
+    0.3,
+    0.75
+   ],
+   [
+    20,
+    -1.0,
+    -2.0,
+    0.3,
+    0.75
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.65,
+    2.65
+   ]
+  ],
+  "pins": {
+   "1": "ISNS",
+   "2": "FBH",
+   "3": "EROUT",
+   "4": "FBL",
+   "5": "VDD",
+   "6": "RDET",
+   "7": "NC",
+   "8": "HSO",
+   "9": "RCL",
+   "10": "RFREQ",
+   "11": "NC",
+   "12": "NC",
+   "13": "VPOS",
+   "14": "NC",
+   "15": "NC",
+   "16": "VT15",
+   "17": "NC",
+   "18": "SWO",
+   "19": "VSS",
+   "20": "NC",
+   "EP": "VNEG (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pins p. 14, body p. 19, lands table 6.2, highest values"
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 57.0,
+   "cond": "VPORT",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 215.0,
+   "typ": 250.0,
+   "max": 290.0,
+   "cond": "internal oscillator",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.28,
+   "typ": 1.32,
+   "max": 1.36,
+   "cond": "FBL, FBH",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "max": 2.7,
+   "cond": "switch",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics",
+   "type": "peak"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.8,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 13 thermal characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating ambient temperature",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.7,
+   "max": 100.0,
+   "cond": "VPOS to VNEG",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.7,
+   "max": 120.0,
+   "cond": "SWO",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "poe_uvlo_V": {
+   "min": 34.0,
+   "typ": 37.0,
+   "max": 40.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "poe_uvlo_falling_V": {
+   "min": 30.0,
+   "typ": 32.0,
+   "max": 34.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "inrush_limit_A": {
+   "min": 0.1,
+   "typ": 0.17,
+   "max": 0.2,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "min": 650.0,
+   "typ": 1500.0,
+   "max": 2900.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "clock_215k_kHz": {
+   "min": 75.0,
+   "typ": 95.0,
+   "max": 115.0,
+   "cond": "215 kohm at RFREQ",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "clock_39k_kHz": {
+   "min": 420.0,
+   "typ": 470.0,
+   "max": 520.0,
+   "cond": "39 kohm at RFREQ",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "max": 75.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "average_sense_threshold_mV": {
+   "min": -305.0,
+   "typ": -270.0,
+   "max": -255.0,
+   "cond": "ISNS",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 15.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 900.0,
+   "max": 1200.0,
+   "cond": "typical values at 25 C, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.9,
+   "typ": 5.2,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.0,
+   "max": 5.0,
+   "cond": "VPORT 57 V, 250 kHz",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "250 kHz with RFREQ at VPOS, or a resistor from RFREQ to VPOS: 215 kohm for 95 kHz, 39 kohm for 470 kHz, a curve in between",
+   "src": "ds",
+   "loc": "p. 12",
+   "method": "text",
+   "check": "The curve is on p. 8. The sheet prints no formula.",
+   "set_by": "resistor"
+  },
+  "average_limit_setting": {
+   "expr": "I_avg(max) = 0.270 V/R_SENSE, R_SENSE from ISNS to VSS",
+   "src": "ds",
+   "loc": "p. 12",
+   "method": "text",
+   "check": "computed: 0.33 ohm: 0.82 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "A divider at FBL (flyback) or FBH (buck, referred to VPOS) sets it, see reference_V. The sheet prints no formula."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the current of the running converter is given (supply_mA)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The table of ratings gives the ambient of -40 to 85 C. The electrical table holds for TJ -40 to 125 C."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The sheet gives a curve and two points of it (clock_215k_kHz, clock_39k_kHz)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

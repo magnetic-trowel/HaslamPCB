@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM53603RDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM53603RDAR: 3.8-36 V input, 3 A step-down power module with inductor and switches inside, output 1 to 7 V by one resistor, 1.4 MHz, 24 uA quiescent current, power good, 5 mm x 5.5 mm x 4 mm, B3QFN-15 (RDA0015A).",
+ "family": "TPSM53603",
+ "variants": [
+  {
+   "mpn": "TPSM53603RDAR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm53603.pdf",
+   "revision": "SNVSB77B - DECEMBER 2019 - REVISED SEPTEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "f1c42e14d672ec473596904df21119e275c671ad9a25b12f106d08a4c292a98d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 7.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended conditions give only TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 19.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 5.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 24.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.55,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 3.05,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 4.5,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "overcurrent threshold at the output"
+  },
+  "clock_kHz": {
+   "typ": 1400.0,
+   "cond": "2 A; lower at a low ratio of output to input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "front page, operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed inside, 1.4 MHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 12 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 196 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "V_OUT 3.3 V with R2 4.35 kohm: R1 = 10 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the module has many lands of several sizes; they were not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "B3QFN-15 (RDA0015A)",
+  "body_mm": [
+   5.5,
+   5,
+   4.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "NC",
+   "4": "DNC",
+   "5": "DNC",
+   "6": "PGOOD",
+   "7": "VOUT",
+   "8": "VOUT",
+   "9": "FB",
+   "10": "NC",
+   "11": "NC",
+   "12": "AGND",
+   "13": "V5V",
+   "14": "VIN",
+   "15": "PGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

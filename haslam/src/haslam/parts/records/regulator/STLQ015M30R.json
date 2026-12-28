@@ -1,0 +1,337 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STLQ015M30R",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "STLQ015M30R: 150 mA low-dropout regulator with 1 uA quiescent current and enable, 3 V fixed output, 1.5-5.5 V input, SOT-23-5 (SOT23-5L).",
+ "family": "STLQ015",
+ "variants": [
+  {
+   "mpn": "STLQ015M12R",
+   "note": "own record"
+  },
+  {
+   "mpn": "STLQ015M15R",
+   "note": "own record"
+  },
+  {
+   "mpn": "STLQ015M18R",
+   "note": "own record"
+  },
+  {
+   "mpn": "STLQ015M21R",
+   "note": "own record"
+  },
+  {
+   "mpn": "STLQ015M25R",
+   "note": "own record"
+  },
+  {
+   "mpn": "STLQ015M28R",
+   "note": "own record"
+  },
+  {
+   "mpn": "STLQ015M30R",
+   "note": "this record"
+  },
+  {
+   "mpn": "STLQ015M31R",
+   "note": "own record"
+  },
+  {
+   "mpn": "STLQ015M33R",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/760fe4f110fc7791f571d42cb907fb43.pdf?productCode=C136154",
+   "revision": "DocID17285 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "0243c07b1f4516ee2f583ecf3733fd3e469a39fb483a9e6c3892941e5093a7bc",
+   "note": "copy of the maker's sheet kept by LCSC under C136154"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.55,
+   "max": 5.5,
+   "cond": "150 mA, over temperature; from 1.5 V without load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "1 mA, 25 C; 3 % over temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "guaranteed output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.3,
+   "cond": "1 mA, VIN to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 60.0,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/ %/mA; times 10*V*1000"
+  },
+  "shutdown_uA": {
+   "typ": 0.001,
+   "max": 0.2,
+   "cond": "over temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.25,
+   "typ": 0.35,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 255.0,
+   "cond": "board not named",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 81.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "thermal_shutdown_C": {
+   "typ": 170.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.47,
+   "max": 10.0,
+   "cond": "range of the output capacitance",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 56.0,
+   "max": 6000.0,
+   "cond": "for stability",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "quiescent_uA": {
+   "typ": 1.0,
+   "max": 1.7,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 40.0,
+   "cond": "version of 0.8 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 112.0,
+   "max": 300.0,
+   "cond": "output 100 mV low; typical at 25 C, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     0.15,
+     1.4
+    ]
+   ],
+   "cond": "0: 25 C; 0.15: over temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "STLQ015M12R"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.7
+    ],
+    [
+     0.15,
+     2.4
+    ]
+   ],
+   "cond": "0: 25 C; 0.15: over temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "STLQ015M12R"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     40.0
+    ],
+    [
+     10000.0,
+     30.0
+    ],
+    [
+     100000.0,
+     15.0
+    ]
+   ],
+   "cond": "1000: version of 0.8 V, 10 mA; 10000: version of 0.8 V, 1 mA; 100000: version of 0.8 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "STLQ015M12R"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (SOT23-5L)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 13 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "2",
+    -1.15,
+    0.0,
+    1.2,
+    0.6
+   ],
+   [
+    "3",
+    -1.15,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "4",
+    1.15,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "5",
+    1.15,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "body_mm": [
+   2.95,
+   1.6,
+   1.45
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet gives the absolute maximum only: tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

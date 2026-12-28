@@ -1,0 +1,363 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM20133MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM20133MHX: 2.95-5.5 V input, 3 A synchronous step-down converter with integrated switches, 410 kHz or 500 kHz to 1.5 MHz by an external clock, peak current mode with external compensation, 0.8 V reference, soft start or tracking, power good, adjustable input lockout, HTSSOP-16 with pad (PWP0016A).",
+ "family": "LM20133",
+ "variants": [
+  {
+   "mpn": "LM20133MHX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm20133.pdf",
+   "revision": "SNVS526F - OCTOBER 2007 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "74ab37770a74e65155e4a0f4161f31fd09a2dff68da228c2d27cfb3d7419f37d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.95,
+   "max": 5.5,
+   "cond": "AVIN, PVIN, operating ratings",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "AVIN, PVIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "VIN 2.95 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.7,
+   "typ": 5.2,
+   "max": 5.7,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 36.0,
+   "max": 55.0,
+   "cond": "3.5 A",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 32.0,
+   "max": 52.0,
+   "cond": "3.5 A",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 3500.0,
+   "max": 6000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 90.0,
+   "max": 180.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.45,
+   "typ": 2.7,
+   "max": 2.95,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 4.5,
+   "max": 7.0,
+   "cond": "SS/TRK at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 360.0,
+   "typ": 410.0,
+   "max": 460.0,
+   "cond": "no external clock",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 85.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.08,
+   "typ": 1.18,
+   "max": 1.28,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 450.0,
+   "typ": 510.0,
+   "max": 600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.0,
+   "cond": "2 x 2 inch board of 4 layers",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "clock_range_kHz": {
+   "min": 410,
+   "max": 1500,
+   "cond": "free running, and the highest external clock",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency and maximum external SYNC frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Without a clock at SYNC: 410 kHz typ; a clock at SYNC of 500 kHz to 1.5 MHz sets the frequency",
+   "src": "ds",
+   "set_by": "pin",
+   "check": "SYNC at ground: 410 kHz",
+   "loc": "p. 4 oscillator, p. 1 features"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "V_OUT 1.2 V with R_FB2 10 kohm: R_FB1 = 5 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/5 uA, C_SS from the soft-start pin to ground; the table of characteristics has 4.5 uA typ",
+   "src": "ds",
+   "loc": "p. 18 eq. 11",
+   "check": "10 nF: 1.6 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "0.8 V up to near the input voltage by the duty cycle limit; no range in the tables"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "SS/TRK",
+   "2": "FB",
+   "3": "PGOOD",
+   "4": "COMP",
+   "5": "NC",
+   "6": "PVIN",
+   "7": "PVIN",
+   "8": "SW",
+   "9": "SW",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "EN",
+   "13": "VCC",
+   "14": "AVIN",
+   "15": "AGND",
+   "16": "SYNC",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 PWP0016A land pattern",
+  "lands_are": "copper"
+ },
+ "notes": [
+  "package.lands_mm: land 17 is the copper of the pad, 3.4 x 5.0 mm; the mask opens 3.3 x 3.3 mm of it, and the sheet lets the copper vary with the creepage distance"
+ ]
+}

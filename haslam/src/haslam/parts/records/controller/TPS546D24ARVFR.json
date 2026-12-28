@@ -1,0 +1,537 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS546D24ARVFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS546D24ARVFR: 2.95-16 V input, 40 A synchronous step-down converter with PMBus, up to four stacked for one output, 225 kHz to 1.5 MHz by pin strap or register, output 0.25 to 6 V by pin strap or register, average current mode control with selectable compensation, telemetry, 7x5 mm LQFN-40, LQFN-CLIP-40 (RVF0040A).",
+ "family": "TPS546D24A",
+ "variants": [
+  {
+   "mpn": "TPS546D24ARVFR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps546d24a.pdf",
+   "revision": "SLUSDN0A - DECEMBER 2019 - REVISED NOVEMBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "3e3386f3a58051d99d7d0c97ca63c95b8154f92a144bd7e07e0467794f291c2e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.95,
+   "typ": 12.0,
+   "max": 16.0,
+   "cond": "PVIN, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "PVIN; 19 V under 2 ms",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 19.5,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 40.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 28.9,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 8.1,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 18.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 4.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 4.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 12500.0,
+   "max": 17000.0,
+   "cond": "into AVIN, not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "AVIN, PMBus start; the converter starts at 2.75 V on PVIN by default",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.4,
+   "cond": "default; 0.25 to 0.75 V by register",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 500.0,
+   "typ": 550.0,
+   "max": 600.0,
+   "cond": "default setting",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 225.0,
+   "max": 1500.0,
+   "cond": "adjustment range",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 4.5,
+   "cond": "BOOT to SW 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 0.9,
+   "cond": "VDD5 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 52.0,
+   "cond": "low side, default; 8 to 62 A by register",
+   "src": "ds",
+   "loc": "p. 11 Specifications",
+   "type": "output overcurrent"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "typ": 170.0,
+   "cond": "bandgap shutdown; the programmable limit is 150 by default",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Divider at MSEL1 or register 33h; no divider with 7 to 25 as resistor code: 550 kHz; divider code 0 or 1 275 kHz, 2 or 3 325, 4 or 5 450, 6 or 7 550, 8 or 9 650, 10 or 11 900 kHz",
+   "src": "ds",
+   "loc": "p. 39 MSEL1 table",
+   "set_by": "register",
+   "check": "code 4: 450 kHz"
+  },
+  "output_setting": {
+   "expr": "VSEL pin strap at start or VOUT_COMMAND over PMBus; no external divider",
+   "src": "ds",
+   "loc": "p. 27 setting the output voltage",
+   "check": "factory default 0.8 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "LQFN-CLIP-40 (RVF0040A)",
+  "body_mm": [
+   7,
+   5,
+   1.52
+  ],
+  "pins": {
+   "1": "PGD/RST_B",
+   "2": "PMB_DATA",
+   "3": "PMB_CLK",
+   "4": "BP1V5",
+   "5": "DRTN",
+   "6": "SMB_ALRT",
+   "7": "BOOT",
+   "8": "SW",
+   "9": "SW",
+   "10": "SW",
+   "11": "SW",
+   "12": "SW",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "PGND",
+   "16": "PGND",
+   "17": "PGND",
+   "18": "PGND",
+   "19": "PGND",
+   "20": "PGND",
+   "21": "PVIN",
+   "22": "PVIN",
+   "23": "PVIN",
+   "24": "PVIN",
+   "25": "PVIN",
+   "26": "AVIN",
+   "27": "EN/UVLO",
+   "28": "VDD5",
+   "29": "MSEL2",
+   "30": "VSEL",
+   "31": "ADRSEL",
+   "32": "MSEL1",
+   "33": "VOSNS",
+   "34": "GOSNS/SLAVE",
+   "35": "VSHARE",
+   "36": "NC",
+   "37": "AGND",
+   "38": "SYNC",
+   "39": "BCX_CLK",
+   "40": "BCX_DAT",
+   "41": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.4,
+    -2.75,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -2.4,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -2.4,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -2.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -2.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -2.4,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    -2.4,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "12",
+    -2.4,
+    2.75,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    -1.75,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    -1.25,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "15",
+    -0.75,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "16",
+    -0.25,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "17",
+    0.25,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "18",
+    0.75,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "19",
+    1.25,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    1.75,
+    3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    2.4,
+    2.75,
+    0.6,
+    0.25
+   ],
+   [
+    "22",
+    2.4,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "23",
+    2.4,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "24",
+    2.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "25",
+    2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "26",
+    2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "27",
+    2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "28",
+    2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "29",
+    2.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "30",
+    2.4,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "31",
+    2.4,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "32",
+    2.4,
+    -2.75,
+    0.6,
+    0.25
+   ],
+   [
+    "33",
+    1.75,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "34",
+    1.25,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "35",
+    0.75,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "36",
+    0.25,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "37",
+    -0.25,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "38",
+    -0.75,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "39",
+    -1.25,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "40",
+    -1.75,
+    -3.4,
+    0.25,
+    0.6
+   ],
+   [
+    "41",
+    0,
+    0,
+    3.3,
+    5.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 177 RVF0040A land pattern"
+ }
+}

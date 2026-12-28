@@ -74,10 +74,13 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_bridge.py` | bridge rectifiers of ten makers from declared data-sheet rows and vector figures |
 | `partgen_igbt.py` | IGBTs with their diode and half-bridge modules from declared data-sheet rows and vector figures |
 | `partgen_jfet.py` | junction FETs of both channel types from declared data-sheet rows and vector figures |
+| `partgen_driver_makers.py` | gate drivers of Microchip, ST, Fortior, EG Micro and other makers from declared data-sheet rows |
 | `partgen_loadswitch.py` | load switches, USB power switches, eFuses, ideal diodes and power multiplexers from declared data-sheet rows |
+| `partgen_battery.py` | battery protectors for one lithium cell from declared data-sheet rows |
 | `partgen_led.py` | light-emitting diodes from one line of declared facts per chip, and their forward and derating figures |
 | `partgen_photo.py` | photodiodes and phototransistors from declared data-sheet rows, their capacitance, dark current and spectral figures |
 | `partgen_switcher.py` | switching regulators of other makers than TI from declared data-sheet rows, each number checked against its page |
+| `partgen_switcher_more.py` | more of them, with the rating of the switch pin and the net of the exposed pad in the entry |
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 | `partgen_ti_switcher.py` | TI switching converters from declared data-sheet rows and readable PSpice models |
 | `partgen_nexfet.py` | TI NexFET MOSFETs from data-sheet tables, vector figures and models |

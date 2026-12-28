@@ -1,0 +1,256 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICE3BR2280JZ",
+ "manufacturer": "Infineon Technologies",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ICE3BR2280JZ: offline fixed-frequency flyback switcher with an 800 V, 2.26 ohm MOSFET, start-up cell, 65 kHz with jitter, active burst mode, adjustable brown-out, external current sense resistor, PG-DIP-7.",
+ "family": "ICE3BR2280JZ",
+ "variants": [
+  {
+   "mpn": "ICE3BR2280JZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/239dd1fa3a0859f63878150560e4f183.pdf?productCode=C535795",
+   "revision": "Version 2.1a",
+   "retrieved": "2026-12-25",
+   "sha256": "70b206b94108d3d0a57029c385892995413479425928f0526fc6a411e33315c5",
+   "note": "copy of the maker's sheet kept by LCSC under C535795"
+  }
+ ],
+ "package": {
+  "name": "PG-DIP-7",
+  "pins": {
+   "1": "BBA",
+   "2": "FBB",
+   "3": "CS",
+   "4": "NC",
+   "5": "D",
+   "7": "VCC",
+   "8": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 6"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 56.5,
+   "typ": 65.0,
+   "max": 73.4,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1900.0,
+   "max": 3200.0,
+   "cond": "gate off",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -25.0,
+   "max": 130.0,
+   "cond": "operating range table; controller, limited by its thermal shutdown",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 96.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 22 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 800.0,
+   "cond": "drain",
+   "src": "ds",
+   "loc": "p. 22 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 4.9,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 22 ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 27.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 22 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 22 ratings"
+  },
+  "startup_uA": {
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "VCC 16 V",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 0.55,
+   "typ": 0.9,
+   "max": 1.6,
+   "cond": "VCC 1 V",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.1,
+   "max": 4.8,
+   "cond": "gate switching",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 16.0,
+   "typ": 17.0,
+   "max": 18.0,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.8,
+   "typ": 10.5,
+   "max": 11.2,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "typ": 75.0,
+   "max": 80.0,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 10.0,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.8,
+   "typ": 0.9,
+   "max": 1.0,
+   "cond": "pin BBA",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 25.0,
+   "typ": 25.5,
+   "max": 26.3,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 140.0,
+   "max": 150.0,
+   "cond": "controller",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 50.0,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "typ": 20.0,
+   "cond": "overload",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 990.0,
+   "typ": 1060.0,
+   "max": 1130.0,
+   "cond": "sense voltage rising with 0.6 V/us",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 220.0,
+   "cond": "VCC 17 V, typical at 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 2260.0,
+   "max": 2620.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed",
+   "src": "ds",
+   "loc": "p. 24",
+   "method": "text",
+   "check": "56.5 to 73.4 kHz.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.06 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.12 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "VCC runs from the turn-off threshold (uvlo_falling_V) to 25 V."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.06 V across the shunt from CS to ground, in the source of the internal MOSFET."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

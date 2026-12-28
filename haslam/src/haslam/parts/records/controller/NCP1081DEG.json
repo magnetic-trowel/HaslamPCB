@@ -1,0 +1,432 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1081DEG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1081DEG: PoE powered-device interface (IEEE 802.3at) with a current-mode controller for a flyback, forward or buck converter with an external MOSFET, up to 40 W, two-event classification, adjustable current limits up to 1.1 A, 80 % duty cycle, TSSOP-20 with pad.",
+ "family": "NCP1081",
+ "variants": [
+  {
+   "mpn": "NCP1081DEG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP1081DER2G",
+   "note": "2500 / tape and reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ac66144cebd69dc6fbfa9419c3482eff.pdf?productCode=C897411",
+   "revision": "Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "a56ae64ad4516614b5e4e05615289410cd434ddd2d765db44abc17bc16c501f7",
+   "note": "copy of the maker's sheet kept by LCSC under C897411"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-20 with pad",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.89,
+    -2.925,
+    0.98,
+    0.35
+   ],
+   [
+    2,
+    -2.89,
+    -2.275,
+    0.98,
+    0.35
+   ],
+   [
+    3,
+    -2.89,
+    -1.625,
+    0.98,
+    0.35
+   ],
+   [
+    4,
+    -2.89,
+    -0.975,
+    0.98,
+    0.35
+   ],
+   [
+    5,
+    -2.89,
+    -0.325,
+    0.98,
+    0.35
+   ],
+   [
+    6,
+    -2.89,
+    0.325,
+    0.98,
+    0.35
+   ],
+   [
+    7,
+    -2.89,
+    0.975,
+    0.98,
+    0.35
+   ],
+   [
+    8,
+    -2.89,
+    1.625,
+    0.98,
+    0.35
+   ],
+   [
+    9,
+    -2.89,
+    2.275,
+    0.98,
+    0.35
+   ],
+   [
+    10,
+    -2.89,
+    2.925,
+    0.98,
+    0.35
+   ],
+   [
+    11,
+    2.89,
+    2.925,
+    0.98,
+    0.35
+   ],
+   [
+    12,
+    2.89,
+    2.275,
+    0.98,
+    0.35
+   ],
+   [
+    13,
+    2.89,
+    1.625,
+    0.98,
+    0.35
+   ],
+   [
+    14,
+    2.89,
+    0.975,
+    0.98,
+    0.35
+   ],
+   [
+    15,
+    2.89,
+    0.325,
+    0.98,
+    0.35
+   ],
+   [
+    16,
+    2.89,
+    -0.325,
+    0.98,
+    0.35
+   ],
+   [
+    17,
+    2.89,
+    -0.975,
+    0.98,
+    0.35
+   ],
+   [
+    18,
+    2.89,
+    -1.625,
+    0.98,
+    0.35
+   ],
+   [
+    19,
+    2.89,
+    -2.275,
+    0.98,
+    0.35
+   ],
+   [
+    20,
+    2.89,
+    -2.925,
+    0.98,
+    0.35
+   ],
+   [
+    "EP",
+    0,
+    0,
+    4.3,
+    3.1
+   ]
+  ],
+  "pins": {
+   "1": "VPORTP",
+   "2": "CLASS",
+   "3": "UVLO",
+   "4": "INRUSH",
+   "5": "ILIM1",
+   "6": "VPORTN1",
+   "7": "RTN",
+   "8": "VPORTN2",
+   "9": "TEST1",
+   "10": "TEST2",
+   "11": "OSC",
+   "12": "CS",
+   "13": "nCLASS_AT",
+   "14": "ARTN",
+   "15": "GATE",
+   "16": "VDDH",
+   "17": "VDDL",
+   "18": "COMP",
+   "19": "FB",
+   "20": "SS",
+   "EP": "VPORTN1,2 (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 17 soldering footprint, case 948AB"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.0,
+   "max": 57.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.15,
+   "typ": 1.2,
+   "max": 1.25,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3500.0,
+   "cond": "converter off, 57 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 37.6,
+   "cond": "pad connected to VPORTN",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 72.0,
+   "cond": "VPORTP",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "poe_uvlo_V": {
+   "typ": 38.0,
+   "max": 40.0,
+   "cond": "rising, UVLO pin at VPORTN",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "poe_uvlo_falling_V": {
+   "min": 29.5,
+   "typ": 32.0,
+   "cond": "UVLO pin at VPORTN",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "typ": 600.0,
+   "max": 1200.0,
+   "cond": "maximum at TJ 130 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "inrush_limit_A": {
+   "min": 0.095,
+   "typ": 0.125,
+   "max": 0.155,
+   "cond": "150 kohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "pass_current_limit_A": {
+   "min": 0.97,
+   "typ": 1.1,
+   "max": 1.23,
+   "cond": "38.3 kohm at ILIM1",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 8.4,
+   "typ": 9.0,
+   "max": 9.6,
+   "cond": "VDDH",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.3,
+   "max": 8.3,
+   "cond": "VDDH",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.0,
+   "max": 7.0,
+   "cond": "VDDH",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "max": 50.0,
+   "cond": "2 nF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "max": 50.0,
+   "cond": "2 nF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 3.0,
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 324.0,
+   "typ": 360.0,
+   "max": 396.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 100.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 80.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 500.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 4.7,
+   "max": 6.5,
+   "cond": "100 kHz, 2 nF at GATE, 57 V",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "limits over the operating conditions",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_OSC = 38600/f_OSC, R_OSC in kohm from OSC to ARTN, f_OSC in kHz",
+   "src": "ds",
+   "loc": "p. 16",
+   "method": "text",
+   "check": "computed: 250 kHz: 154 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 9 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 31.6 kohm, 10 kohm: 5 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.36 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.72 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor; the table gives the range and an accuracy of 25 %."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.36 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

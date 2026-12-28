@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51100DGQR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS51100DGQR: memory termination regulator that sources and sinks 3 A, output half of the sensed memory supply, 5 V supply, buffered 10 mA reference output, S3 and S5 power states, HVSSOP-10 (DGQ0010D).",
+ "family": "TPS51100",
+ "variants": [
+  {
+   "mpn": "TPS51100DGQR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51100.pdf",
+   "revision": "SLUS600E - APRIL 2004 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "e73346bf2acf0acdd51c4efac43556b570e134a846512092a23b83e115beb756"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 3.6,
+   "cond": "VLDOIN, the power input",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vbias_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VIN, the supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VLDOIN, VDDQSNS",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "source and sink; title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tracking_error_mV": {
+   "min": -40.0,
+   "max": 40.0,
+   "cond": "VTT against VTTREF at 3 A, memory supply 2.5 V; 20 mV without load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "typ": 3.8,
+   "max": 6.0,
+   "cond": "source limit, output near its value; 1.5 to 3 A at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "output overcurrent"
+  },
+  "current_limit_sink_A": {
+   "min": 3.0,
+   "typ": 3.6,
+   "max": 6.0,
+   "cond": "sink limit, output near its value",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 250.0,
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "into VIN, S3 and S5 at 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "standby_uA": {
+   "min": 25.0,
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "into VIN, S3 at 0 V, S5 at 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.4,
+   "typ": 3.7,
+   "max": 4.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "cout_min_uF": {
+   "min": 20.0,
+   "cond": "two ceramic 10 uF capacitors",
+   "src": "ds",
+   "loc": "p. 14 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 63.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 51.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 22.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 9.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "vout_V": {
+   "min": 0.75,
+   "max": 1.25,
+   "cond": "half of a memory supply of 1.5 to 2.5 V, the points of the table",
+   "src": "ds",
+   "loc": "p. 5 VTT output",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_TT = V_VTTREF = V_VDDQSNS/2, set inside",
+   "src": "ds",
+   "loc": "p. 5 VTT and VTTREF output",
+   "check": "VDDQSNS 1.8 V: 0.9 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet rates the ambient temperature only, -40 to 85 C"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no limit in the sheet; above 2 mohm it asks for a filter at VTTSNS"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "a termination regulator: the sheet gives the error against its reference instead, tracking_error_mV"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "a termination regulator: the sheet gives the error against its reference over load instead, tracking_error_mV"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-10 (DGQ0010D)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VDDQSNS",
+   "2": "VLDOIN",
+   "3": "VTT",
+   "4": "PGND",
+   "5": "VTTSNS",
+   "6": "VTTREF",
+   "7": "S3",
+   "8": "GND",
+   "9": "S5",
+   "10": "VIN",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.83,
+    1.89
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DGQ0010D land pattern"
+ }
+}

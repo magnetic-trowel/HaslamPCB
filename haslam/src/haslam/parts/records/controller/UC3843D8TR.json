@@ -1,0 +1,409 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UC3843D8TR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UC3843D8TR: 28 V max supply, single-output low-side gate driver controller for flyback, boost, forward and SEPIC converters: fixed-frequency peak-current-mode PWM with a 1 V sense threshold, RC-set clock up to 500 kHz, 97 % maximum duty cycle, starts at 8.4 V, SOIC-8 (D0008A).",
+ "family": "UC2842-45 and UC3842-45",
+ "variants": [
+  {
+   "mpn": "UC2842D8",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2842D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2843D8TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2843D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2844D8TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2844DTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2844N",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2845D8TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2845D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3842D8",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3842D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3843D8TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UC3843DTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3844D8",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3844D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3844N",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3845D8TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC3845D",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uc3842.pdf",
+   "revision": "SLUS223H - APRIL 1997 - REVISED OCTOBER 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "20223dc45625b47475d2eadda61bd2e720116abbd80b5ac5d5e890c473e76391"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 12.0,
+   "max": 28.0,
+   "cond": "recommended supply at VCC and VC; a start resistor lets the converter run from a higher input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "VCC from a low-impedance source",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature; the sheet recommends a range of ambient temperature only",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 47.0,
+   "typ": 52.0,
+   "max": 57.0,
+   "cond": "oscillator, RT 10 kohm and CT 3.3 nF, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "max": 500.0,
+   "cond": "recommended oscillator frequency; 100 kHz typ",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gain_dB": {
+   "min": 65.0,
+   "typ": 90.0,
+   "cond": "open loop",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "min": 0.7,
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_sink_mA": {
+   "min": 2.0,
+   "typ": 6.0,
+   "cond": "VFB 2.7 V, COMP 1.1 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_source_mA": {
+   "min": 0.5,
+   "typ": 0.8,
+   "cond": "VFB 2.3 V, COMP 5 V; printed as negative currents",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "ISENSE, VCOMP 5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_sense_gain_V_V": {
+   "min": 2.85,
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "COMP to ISENSE",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "cs_to_output_delay_ns": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "ISENSE step from 0 to 2 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "max": 150.0,
+   "cond": "1 nF, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_fall_ns": {
+   "typ": 25.0,
+   "max": 150.0,
+   "cond": "1 nF, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "startup_current_uA": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 11000.0,
+   "max": 17000.0,
+   "cond": "VFB and ISENSE at 0 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 7.8,
+   "typ": 8.4,
+   "max": 9.0,
+   "cond": "turn-on threshold",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 7.6,
+   "max": 8.2,
+   "cond": "turn-off threshold",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 92.0,
+   "typ": 97.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "min": 2.42,
+   "typ": 2.5,
+   "max": 2.58,
+   "cond": "VCOMP 2.5 V, TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vref_out_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VREF pin, 1 mA, 25 C; 4.82 to 5.18 V in all",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ta_operating_C": {
+   "min": 0.0,
+   "max": 70.0,
+   "cond": "free air",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 117.4,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 51.5,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 61.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 7.8,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 60.2,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1.72/(R_RT*C_CT) for R_RT above 5 kohm (Hz, ohm, F); 5 to 100 kohm, 1 to 100 nF; the 50 % versions switch at half that rate",
+   "src": "ds",
+   "loc": "p. 13 eq. 3",
+   "check": "10 kohm, 3.3 nF: 1.72/3.3e-5 = 52.1 kHz (computed); the table gives 52 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "FB is held at 2.5 V: V = 2.5 V*(1 + R_top/R_bottom) for a divider on the output or on an auxiliary winding; with an optocoupler the error amplifier outside sets it",
+   "src": "ds",
+   "loc": "p. 7 error amplifier, p. 15",
+   "method": "text",
+   "check": "R_top = R_bottom: 5 V (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_peak = V_CS/R_CS, V_CS 1 V typ (0.9 to 1.1 V)",
+   "src": "ds",
+   "loc": "p. 14 eq. 6",
+   "check": "R_CS 0.1 ohm: 10 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside: 1 V typ over R_CS; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet; the ISENSE to output delay is 150 ns typ"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no PSpice model"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "A part number with TR is the same part on a reel."
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "VFB",
+   "3": "ISENSE",
+   "4": "RT/CT",
+   "5": "GROUND",
+   "6": "OUTPUT",
+   "7": "VCC",
+   "8": "VREF"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 60 D0008A land pattern"
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TC4427EOA",
+ "manufacturer": "Microchip Technology",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "TC4427EOA: dual 1.5 A non-inverting low-side gate driver, 4.5 to 18 V, no undervoltage lockout, SOIC-8.",
+ "family": "Microchip TC4426, TC4427, TC4428, dual low-side driver",
+ "variants": [
+  {
+   "mpn": "TC4426EOA",
+   "note": "own record"
+  },
+  {
+   "mpn": "TC4427EOA",
+   "note": "this record"
+  },
+  {
+   "mpn": "TC4428EOA",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/22f39814ef11f5591a6710069875d6b4.pdf?productCode=C636891",
+   "revision": "DS20001422G",
+   "retrieved": "2026-12-25",
+   "sha256": "92aa2e8a1bda9e95217b31444c271a09ae15595134a697132f379c20a8b6a021",
+   "note": "copy of the maker's sheet kept by LCSC under C636891"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "INA",
+   "3": "GND",
+   "4": "INB",
+   "5": "OUTB",
+   "6": "VDD",
+   "7": "OUTA",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 21 recommended land pattern C04-2057A: rows 5.40 mm apart, pads 0.60 x 1.55 mm; p. 20 body nominal, height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 1 package types",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "operating range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.5,
+   "cond": "peak, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.5,
+   "cond": "peak, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 7.0,
+   "max": 10.0,
+   "cond": "10 mA, VDD 18 V, both transistors",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 7.0,
+   "max": 10.0,
+   "cond": "10 mA, VDD 18 V, both transistors",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "VDD 18 V, 1000 pF, input rising, 25 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 40.0,
+   "max": 50.0,
+   "cond": "VDD 18 V, 1000 pF, input falling, 25 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 19.0,
+   "max": 30.0,
+   "cond": "VDD 18 V, 1000 pF, 10 to 90 %, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 19.0,
+   "max": 30.0,
+   "cond": "VDD 18 V, 1000 pF, 90 to 10 %, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 18.0,
+   "cond": "VDD of the switching times",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 400.0,
+   "cond": "inputs at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 155.0,
+   "cond": "SO-8",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 22.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_high_V": {
+   "min": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_on_uA": {
+   "max": 4500.0,
+   "cond": "inputs at 3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "notes": [
+  "No undervoltage lockout: below 4.5 V the output follows the input with less and less drive, and the transistor may be left half on.",
+  "The two inputs are independent: no dead time and no interlock in the driver."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

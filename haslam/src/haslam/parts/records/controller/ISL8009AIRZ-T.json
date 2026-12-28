@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8009AIRZ-T",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8009AIRZ-T: 2.7 to 5.5 V input, 1.5 A synchronous buck, 1.6 MHz, light-load mode by a pin, reset output with timer, 2 x 3 mm DFN8.",
+ "family": "ISL8009A",
+ "variants": [
+  {
+   "mpn": "ISL8009AIRZ-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8009a-datasheet",
+   "revision": "Rev 3.00",
+   "retrieved": "2026-12-24",
+   "sha256": "a7f4bec04e19ae25e7e8da0b63dc34a2e9a277dbd0aedbbd9be99c05c6a47f0d",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN8 2x3, exposed pad (GND)",
+  "loc": "pins from p. 1; body (greatest height) and lands from the drawing on p. 13",
+  "body_mm": [
+   3.0,
+   2.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    2,
+    -1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    -1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    4,
+    -1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    5,
+    1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    6,
+    1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    7,
+    1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    8,
+    1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.8,
+    1.65
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "POR",
+   "4": "SKIP",
+   "5": "RSI",
+   "6": "VFB",
+   "7": "GND",
+   "8": "LX",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "junction temperature range; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_falling_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "no load, light-load mode",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "typ": 20.0,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "max": 220.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "max": 220.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 1.8,
+   "typ": 2.1,
+   "max": 2.6,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 1350.0,
+   "typ": 1600.0,
+   "max": 1750.0,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 1.1,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "Ta 25 C, VIN 5 V, 2.2 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.6 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_O = 0.8 V*(1 + R2/R3), R2 from the output to the feedback pin, R3 from there to GND",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "computed: 124 kohm, 100 kohm: 1.79 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

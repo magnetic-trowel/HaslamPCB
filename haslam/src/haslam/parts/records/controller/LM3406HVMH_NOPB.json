@@ -1,0 +1,336 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3406HVMH/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3406HVMH/NOPB: 6-75 V input LED-driver buck with an integrated 0.37 ohm high-side switch, 1.5 A, controlled on time with an error amplifier on the average of the 200 mV sense voltage, PWM dimming on a logic pin or on the input, HTSSOP-14 with pad (PWP0014A).",
+ "family": "LM3406, LM3406HV",
+ "variants": [
+  {
+   "mpn": "LM3406MH/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3406HVMH/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3406HVMHX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3406.pdf",
+   "revision": "SNVS512E - SEPTEMBER 2008 - REVISED MARCH 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "701e308df9f549cb6a371fef88bf084c5331a87648f103651b9bf49b307460b2"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "BOOT",
+   "4": "NC",
+   "5": "VOUT",
+   "6": "CS",
+   "7": "GND",
+   "8": "DIM",
+   "9": "COMP",
+   "10": "RON",
+   "11": "VCC",
+   "12": "VINS",
+   "13": "VIN",
+   "14": "VIN",
+   "15": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 40 PWP0014A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.1875,
+   "typ": 0.2,
+   "max": 0.21,
+   "cond": "CS, LED current sense",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.7,
+   "typ": 2.1,
+   "max": 2.7,
+   "cond": "VIN 24 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 280.0,
+   "cond": "VIN 24 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "cond": "not switching, CS 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "pad on 2 square inches of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ea_gm_uS": {
+   "typ": 145.0,
+   "cond": "VIN 24 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 230.0,
+   "cond": "CS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 6.4,
+   "typ": 7.0,
+   "max": 7.4,
+   "cond": "VCC regulator",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_uvlo_V": {
+   "typ": 5.3,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 240.0,
+   "max": 350.0,
+   "cond": "RON 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.2,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 370.0,
+   "max": 750.0,
+   "cond": "200 mA, BOOT 6.3 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 24 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 24 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 76.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 76.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_ON = 9.92e-12*(V_O + 0.65 V)*R_ON/(V_IN - 1.5 V) + 175 ns, f_SW = D/t_ON, R_ON from VIN to RON",
+   "src": "ds",
+   "loc": "p. 31 eq. 91 and 93",
+   "method": "text",
+   "check": "computed: 24 V, 11.8 V, 143 kohm: t_ON 960 ns, about 510 kHz, the example of p. 21 gives 504 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.2 V/R_SNS, R_SNS from CS to GND",
+   "src": "ds",
+   "loc": "p. 10 eq. 8",
+   "method": "text",
+   "check": "computed: 0.13 ohm: 1.54 A, the example of p. 23"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Controlled on time: the clock is set by R_ON and the voltages."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

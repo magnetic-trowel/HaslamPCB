@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA1733LT/N1",
+ "manufacturer": "NXP Semiconductors",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TEA1733LT/N1: fixed-frequency flyback controller for an external MOSFET, peak current mode, 66.5 kHz with jitter, frequency reduction at light load, over-power timer, input voltage and protection inputs, SO8 (SOT96-1).",
+ "family": "TEA1733LT",
+ "variants": [
+  {
+   "mpn": "TEA1733LT/N1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA1733LT.pdf",
+   "revision": "Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "fe96cfad8e6f20742d08b8b7815b4bce989e2e60b84ea8a56d5c6f4384080eaf"
+  }
+ ],
+ "package": {
+  "name": "SO8 (SOT96-1)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "GND",
+   "3": "DRIVER",
+   "4": "ISENSE",
+   "5": "VINSENSE",
+   "6": "PROTECT",
+   "7": "CTRL",
+   "8": "OPTIMER"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 16"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 62.0,
+   "typ": 66.5,
+   "max": 71.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "no load at DRIVER",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 30.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 79.0,
+   "cond": "JEDEC board, junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 18.6,
+   "typ": 20.6,
+   "max": 22.6,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 11.2,
+   "typ": 12.2,
+   "max": 13.2,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 8.0,
+   "typ": 9.0,
+   "max": 10.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "startup_uA": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 0.89,
+   "typ": 0.94,
+   "max": 0.99,
+   "cond": "VINSENSE",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.68,
+   "typ": 0.72,
+   "max": 0.76,
+   "cond": "VINSENSE",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_ovp_V": {
+   "min": 3.39,
+   "typ": 3.52,
+   "max": 3.65,
+   "cond": "VINSENSE",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 68.5,
+   "typ": 72.0,
+   "max": 79.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 480.0,
+   "typ": 510.0,
+   "max": 540.0,
+   "cond": "50 mV/us, VINSENSE 0.78 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "overpower_sense_mV": {
+   "min": 370.0,
+   "typ": 400.0,
+   "max": 430.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 250.0,
+   "typ": 300.0,
+   "max": 350.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 140.0,
+   "max": 150.0,
+   "cond": "Tamb 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 66.5 kHz fixed",
+   "src": "ds",
+   "loc": "p. 13",
+   "method": "text",
+   "check": "62 to 71 kHz, jitter 4 kHz; lower at light load.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.51 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.02 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The first page names 12 to 30 V; the table gives the lockout thresholds and the rating."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.51 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

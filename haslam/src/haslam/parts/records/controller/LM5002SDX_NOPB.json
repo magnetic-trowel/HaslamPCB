@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5002SDX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5002SDX: 3.1-75 V input step-up, flyback, forward or SEPIC converter with integrated 75 V 850 mohm switch, 0.5 A cycle-by-cycle current limit, 50 kHz to 1.5 MHz, 1.26 V reference, external compensation, WSON-8 (NGT0008A).",
+ "family": "LM5002",
+ "variants": [
+  {
+   "mpn": "LM5002MAX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5002SDX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5002.pdf",
+   "revision": "SNVS496F - JANUARY 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "9043ea42cfd77a9e2600909c611525daa998d6047711b737fd36f15ad0a0385b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.1,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 76.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 76.0,
+   "cond": "SW, steady state",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vcc_V": {
+   "min": 6.55,
+   "typ": 6.85,
+   "max": 7.15,
+   "cond": "regulator output",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 3100.0,
+   "max": 4500.0,
+   "cond": "FB at 1.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 95.0,
+   "max": 130.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_threshold_V": {
+   "min": 1.2,
+   "typ": 1.26,
+   "max": 1.32,
+   "cond": "standby threshold, EN rising; full shutdown at 0.45 typ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 850.0,
+   "max": 1600.0,
+   "cond": "0.25 A, with the current sense resistance",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.4,
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "cycle by cycle",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 260.0,
+   "max": 295.0,
+   "cond": "RT 48.7 kohm; 780 typ at 15.8 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 25.0,
+   "cond": "COMP above its offset",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "typ": 85.0,
+   "max": 90.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.241,
+   "typ": 1.26,
+   "max": 1.279,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 25.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 14.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 1500,
+   "cond": "recommended, printed as 50 KHz to 1.5 MHz",
+   "src": "ds",
+   "loc": "p. 3 RT pin",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 13.1e9*(1/f_SW - 83 ns) (ohm, Hz, s)",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "set_by": "resistor",
+   "check": "48.7 kohm: 263 kHz (computed), 260 kHz typ in the table on p. 5"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.26 V*(1 + R_FB_TOP/R_FB_BOTTOM) (R_FB_TOP from V_OUT to FB, R_FB_BOTTOM from FB to ground)",
+   "src": "ds",
+   "loc": "p. 5 feedback reference, p. 22 feedback resistors",
+   "check": "10.2 kohm and 3.4 kohm: 5.04 V (computed), 5 V output in the example",
+   "method": "computed"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 = (V_PWR - 1.26 V)/I_DIVIDER from the input to EN, R2 = 1.26 V/(I_DIVIDER + 6 uA) from EN to ground, I_DIVIDER chosen freely",
+   "src": "ds",
+   "loc": "p. 14 eq. 2 and 3",
+   "check": "8 V, 100 uA: 67.4 and 11.9 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (NGT0008A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "EN",
+   "3": "SW",
+   "4": "VIN",
+   "5": "VCC",
+   "6": "GND",
+   "7": "RT",
+   "8": "FB",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 NGT0008A land pattern"
+ }
+}

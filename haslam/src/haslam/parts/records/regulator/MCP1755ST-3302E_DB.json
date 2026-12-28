@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1755ST-3302E/DB",
+ "manufacturer": "Microchip Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MCP1755ST-3302E: 300 mA CMOS low-dropout regulator with current foldback, 3.3 V fixed output, 3.6-16 V input, 68 uA quiescent current, SOT-223 (DB).",
+ "family": "MCP1755",
+ "variants": [
+  {
+   "mpn": "MCP1755T-1802E/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1755T-3302E/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1755T-5002E/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1755ST-1802E/DB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1755ST-3302E/DB",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP1755ST-5002E/DB",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1755T-1802E/DC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1755T-3302E/DC",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1755T-5002E/DC",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2a98d15835f87dc72d56207f9bffd47e.pdf?productCode=C625396",
+   "revision": "DS20005160B",
+   "retrieved": "2026-12-25",
+   "sha256": "4868d8c139ed953bee3106ff3f0f4c7a0e0747ec1d50f7980684e462e61154c3",
+   "note": "copy of the maker's sheet kept by LCSC under C625396"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.6,
+   "max": 16.0,
+   "cond": "input operating voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 17.6,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "maximum output current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "1 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.0% of the nominal voltage"
+  },
+  "quiescent_uA": {
+   "typ": 68.0,
+   "max": 100.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 4.0,
+   "cond": "SHDN at ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.45,
+   "cond": "soft limit: 10 ms after the load is applied, output at 0.1 V or more; foldback below",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.03,
+   "cond": "foldback current, output at ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.33,
+   "max": 1.65,
+   "cond": "VIN from VOUT + 1 V to 16 V, magnitude",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.05 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 11.04,
+   "max": 55.18,
+   "cond": "1 to 300 mA, magnitude",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.5 %; times 10*V/.299"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "stable with ceramic, tantalum or aluminium",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "electrolytic output capacitor",
+   "src": "ds",
+   "loc": "p. 17 output capacitor"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating temperature range; the limits of the table hold to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.0,
+   "cond": "SOT-223 (DB)",
+   "src": "ds",
+   "loc": "p. 8 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 80.0,
+   "cond": "VOUT 5 V, 100 mA, VIN 1.5 V or more above the output",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     70.0
+    ],
+    [
+     0.005,
+     107.0
+    ],
+    [
+     0.1,
+     180.0
+    ],
+    [
+     0.15,
+     213.0
+    ],
+    [
+     0.3,
+     298.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9 Figure 2-4 ground current vs. load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 5 uA",
+   "same_as": "MCP1755ST-1802E/DB"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     12.0
+    ],
+    [
+     0.3,
+     280.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 10 Figure 2-12 dropout voltage vs. load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 8 mV"
+  }
+ },
+ "notes": [
+  "The marking table names the die by voltage: 1.8, 3.3 and 5.0 V are the stock versions."
+ ],
+ "package": {
+  "name": "SOT-223 (DB)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 28 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -3.05,
+    -2.3,
+    1.9,
+    0.95
+   ],
+   [
+    "2",
+    -3.05,
+    0.0,
+    1.9,
+    0.95
+   ],
+   [
+    "3",
+    -3.05,
+    2.3,
+    1.9,
+    0.95
+   ],
+   [
+    "TAB",
+    3.05,
+    0,
+    1.9,
+    3.25
+   ]
+  ],
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ]
+ },
+ "gaps": [
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the figures were drawn for 1.8 and 5 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

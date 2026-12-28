@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS562209DDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS562209DDCR: 4.5-17 V input, 2 A synchronous step-down converter with integrated 122/72 mohm switches, D-CAP2 adaptive on-time, 650 kHz, 0.765 V reference, forced continuous conduction, internal soft start, SOT-23-THIN-6 (DDC0006A).",
+ "family": "TPS562209 and TPS563209",
+ "variants": [
+  {
+   "mpn": "TPS562209DDCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS563209DDCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps562209.pdf",
+   "revision": "SLVSCM5A - SEPTEMBER 2014 - REVISED NOVEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "6a0a8b9dc0f61ef26eda857698f7fa65fa89f3d33d1ec827d02ddeadfde7b85e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 19.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.76,
+   "max": 7.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended conditions give only TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 650.0,
+   "max": 900.0,
+   "cond": "EN 5 V, VFB 0.8 V, 25 C, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.758,
+   "typ": 0.765,
+   "max": 0.772,
+   "cond": "25 C, VO 1.05 V, continuous conduction",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.45,
+   "typ": 3.75,
+   "max": 4.05,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 650.0,
+   "cond": "quasi-fixed",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 109.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 44.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 60.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 122.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 72.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "typ": 3.2,
+   "max": 4.3,
+   "cond": "inductor 2.2 uH",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "direct output current"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions, table heading",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 650 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 12",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "650 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 423 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R2/R3), R2 from the output to VFB, R3 from VFB to ground",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "check": "R2 3.74 kohm, R3 10 kohm: 1.05 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "VFB",
+   "5": "EN",
+   "6": "VBST"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DDC0006A land pattern"
+ }
+}

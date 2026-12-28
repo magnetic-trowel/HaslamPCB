@@ -1,0 +1,371 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS922052DMTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS922052DMTR: 4.5-63 V input LED driver for buck and buck-boost circuits with an integrated 0.15 ohm low-side switch, 3 A limit, 100 kHz to 2.2 MHz set by a resistor, 200 mV sense, PWM and analog dimming, VSON-14 (DMT0014D).",
+ "family": "TPS922052, TPS922054",
+ "variants": [
+  {
+   "mpn": "TPS922052DMTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS922052DRRR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS922052DYYR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS922054DMTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS922054DRRR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps922054.pdf",
+   "revision": "SLVSGG9B - JUNE 2023 - REVISED FEBRUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "8b8425d369ad144f55bf6c6c1bc7b163463afd0ff9e60bee07766982466fe0af"
+  }
+ ],
+ "package": {
+  "name": "VSON-14 (DMT0014D)",
+  "body_mm": [
+   4.5,
+   3,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.95,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.4,
+    -1.3,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.4,
+    -0.65,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.4,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    -1.4,
+    0.65,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    -1.4,
+    1.3,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    -1.4,
+    1.95,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.4,
+    1.95,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    1.4,
+    1.3,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    1.4,
+    0.65,
+    0.6,
+    0.3
+   ],
+   [
+    "11",
+    1.4,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "12",
+    1.4,
+    -0.65,
+    0.6,
+    0.3
+   ],
+   [
+    "13",
+    1.4,
+    -1.3,
+    0.6,
+    0.3
+   ],
+   [
+    "14",
+    1.4,
+    -1.95,
+    0.6,
+    0.3
+   ],
+   [
+    "15",
+    0,
+    0,
+    1.6,
+    4.2
+   ]
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "AGND",
+   "3": "VIN",
+   "4": "VCC",
+   "5": "ADIM/HD",
+   "6": "EN/PWM",
+   "7": "FAULT",
+   "8": "TEMP",
+   "9": "FSET",
+   "10": "COMP",
+   "11": "UVP",
+   "12": "CSP",
+   "13": "CSN",
+   "14": "SW",
+   "15": "PGND/AGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 40 DMT0014D land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 63.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.194,
+   "typ": 0.2,
+   "max": 0.206,
+   "cond": "VCSP - VCSN, analog dimming at 100 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.6,
+   "typ": 3.0,
+   "max": 3.6,
+   "cond": "cycle by cycle",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "cond": "VIN 12 V, EN/PWM 0 V, enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature; VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.1,
+   "cond": "DMT package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.2,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.8,
+   "max": 2.3,
+   "cond": "VIN 12 V, EN/PWM 0 V, disabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 4.6,
+   "cond": "switching at 400 kHz",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 5.0,
+   "typ": 5.15,
+   "max": 5.3,
+   "cond": "VCC, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN/PWM",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN/PWM",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 205.0,
+   "typ": 265.0,
+   "max": 325.0,
+   "cond": "analog dimming at 100 %, VCSP - VCSN 200 mV, COMP 1.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "cond": "VIN 5 V or more",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2200.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 39.5,
+   "cond": "DMT package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Table 7-1: 100 kHz 232 kohm, 200 kHz 138, 300 kHz 83, 400 kHz 59, 600 kHz 38, 800 kHz 28, 1 MHz 23, 1.2 MHz 18, 1.5 MHz 13, 1.8 MHz 11, 2.2 MHz 9 kohm (R_FSET from FSET to AGND)",
+   "src": "ds",
+   "loc": "p. 12 table 7-1",
+   "method": "text",
+   "check": "computed: 400 kHz: 59 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 200 mV/R_SENSE at full scale, R_SENSE from CSP to CSN",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "method": "text",
+   "check": "computed: 0.2 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor from 100 kHz to 2.2 MHz."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

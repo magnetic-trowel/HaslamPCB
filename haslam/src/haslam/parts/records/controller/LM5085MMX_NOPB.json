@@ -1,0 +1,281 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5085MMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5085MMX: 4.5-75 V input step-down controller for one external P-channel transistor and a diode, constant on-time set by a resistor, to 1 MHz, 1.25 V reference, current limit on the on-resistance or a sense resistor, VSSOP-8 (DGK0008A).",
+ "family": "LM5085",
+ "variants": [
+  {
+   "mpn": "LM5085MMX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5085MYX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5085SDX/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5085.pdf",
+   "revision": "SNVS565I - NOVEMBER 2008 - REVISED AUGUST 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "5a34a0aa7ad4c733545a8659303cdfd08ca80e2562becfe3b1f228089790479c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 76.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 1800.0,
+   "cond": "FB 1.4 V, not switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 200.0,
+   "max": 345.0,
+   "cond": "RT at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.8,
+   "cond": "VCC (below VIN) increasing",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 32.0,
+   "typ": 40.0,
+   "max": 48.0,
+   "cond": "ADJ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_ns": {
+   "min": 276.0,
+   "typ": 360.0,
+   "max": 435.0,
+   "cond": "VIN 48 V, RT 100 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 55.0,
+   "typ": 140.0,
+   "max": 235.0,
+   "cond": "in current limit, VIN 48 V, 25 mV overdrive",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_source_A": {
+   "typ": 1.75,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_sink_A": {
+   "typ": 1.5,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 153.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 71.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 4.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 70.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_ON = 1.45e-7*(R_T + 1.4)/(V_IN - 1.56 V + R_T/3167) + 50 ns (R_T in kohm, from VIN to RT), f = V_OUT/(V_IN*t_ON)",
+   "src": "ds",
+   "loc": "p. 11 eq. 3 and 4",
+   "set_by": "resistor",
+   "check": "R_T 100 kohm, 48 V: 366 ns (computed; 360 ns typ in the table)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "V_OUT 5 V with R_FB1 3.4 kohm: R_FB2 = 10.2 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_CL = 40 uA*R_ADJ/R_DS(on), or R_SEN in place of R_DS(on); R_ADJ from ADJ to VIN",
+   "src": "ds",
+   "loc": "p. 12 eq. 8 and 9",
+   "check": "2.0 kohm, 10 mohm: 8 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the tables of the sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 1 MHz"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "ADJ",
+   "2": "RT",
+   "3": "FB",
+   "4": "GND",
+   "5": "ISEN",
+   "6": "PGATE",
+   "7": "VCC",
+   "8": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 DGK0008A land pattern"
+ }
+}

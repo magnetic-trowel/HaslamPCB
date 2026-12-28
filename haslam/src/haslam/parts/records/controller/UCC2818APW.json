@@ -1,0 +1,349 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC2818APW",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC2818APW: power factor controller for a continuous-conduction boost with an external MOSFET, average current mode with a multiplier and line feed-forward, leading-edge modulation, clock by a resistor and a capacitor, starts at 10.2 V, -40 to 85 C, TSSOP-16 (PW0016A).",
+ "family": "UCC2817A, UCC2818A, UCC3817A, UCC3818A",
+ "variants": [
+  {
+   "mpn": "UCC3817AD",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC3818AD",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2818APW",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc2817a.pdf",
+   "revision": "SLUS577D - NOVEMBER 2011 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "bd38dec546e1e7adb06e8b2e9e9a4dbff349290b7f05940102cce14b0d1a0c5a"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "PKLMT",
+   "3": "CAOUT",
+   "4": "CAI",
+   "5": "MOUT",
+   "6": "IAC",
+   "7": "VAOUT",
+   "8": "VFF",
+   "9": "VREF",
+   "10": "OVP/EN",
+   "11": "SSENSE",
+   "12": "RT",
+   "13": "SS",
+   "14": "CT",
+   "15": "VCC",
+   "16": "DRVOUT"
+  },
+  "src": "ds",
+  "loc": "p. 36 PW0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 85.0,
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 7.369,
+   "typ": 7.5,
+   "max": 7.631,
+   "cond": "SSENSE, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 2000.0,
+   "typ": 4000.0,
+   "max": 6000.0,
+   "cond": "no load at DRVOUT",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 98.9,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.2,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "startup_uA": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "VCC 12 V, 22 kohm, 270 pF, over the ambient range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 93.0,
+   "typ": 95.0,
+   "max": 99.0,
+   "cond": "VCC 12 V, 22 kohm, 270 pF, over the ambient range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "min": 150.0,
+   "typ": 350.0,
+   "max": 500.0,
+   "cond": "pin PKLMT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 6.0,
+   "typ": 10.0,
+   "max": 16.0,
+   "cond": "VCC 12 V, 22 kohm, 270 pF, over the ambient range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 10.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.7,
+   "typ": 10.2,
+   "max": 10.8,
+   "cond": "VCC 12 V, 22 kohm, 270 pF, over the ambient range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.4,
+   "typ": 9.7,
+   "cond": "VCC 12 V, 22 kohm, 270 pF, over the ambient range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.3,
+   "typ": 0.5,
+   "cond": "VCC 12 V, 22 kohm, 270 pF, over the ambient range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 30.2,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 0.6/(R_T*C_T)",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "method": "text",
+   "check": "computed: 22 kohm, 270 pF: 101 kHz, the table names 100 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 7.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 998 kohm, 20 kohm: 382 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a least controlled duty cycle of 2 % at 100 kHz."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the comparator at PKLMT trips at ground, a divider from VREF to the negative current signal sets the limit."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

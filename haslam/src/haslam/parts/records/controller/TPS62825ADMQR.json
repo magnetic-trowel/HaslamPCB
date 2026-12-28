@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62825ADMQR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62825ADMQR: 2.4-5.5 V input, 2 A synchronous step-down converter with integrated 26/25 mohm switches, adjustable output, 2.2 MHz on time that follows VOUT/VIN (DCS-Control), forced PWM, 100 % duty, power good, 1.5 mm QFN, VSON-HR-6 (DMQ0006A).",
+ "family": "TPS62824, TPS62825, TPS62826 and TPS62827",
+ "variants": [
+  {
+   "mpn": "TPS62824ADMQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62825DMQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62825ADMQR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62826DMQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62826ADMQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62827DMQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62827ADMQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS6282533DMQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS6282518DMQR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62825.pdf",
+   "revision": "SLVSEF9I - MARCH 2018 - REVISED MARCH 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "8a309f2a40486a380242d3f178eb4bda3ef4dca3deca647fa82f763d14866f63"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, FB, EN, PG",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 129.5,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 103.9,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.1,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.8,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 33.1,
+   "cond": "JEDEC board, by the heading of the table",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 0.5,
+   "cond": "EN low, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 26.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2200.0,
+   "cond": "1 A, output 1.8 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "note": "typical only; set by the on time"
+  },
+  "vin_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.74,
+   "typ": 3.3,
+   "max": 3.9,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "quiescent_uA": {
+   "typ": 8000.0,
+   "cond": "no load, forced PWM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: t_on = V_OUT/V_IN*450 ns, about 2.2 MHz in PWM",
+   "src": "ds",
+   "loc": "p. 8 eq. 1",
+   "set_by": "fixed",
+   "check": "V_IN 5 V, V_OUT 1.8 V: t_on = 162 ns, 1/450 ns = 2222 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 4",
+   "check": "V_OUT 1.8 V with R2 100 kohm: R1 = 200 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-HR-6 (DMQ0006A)",
+  "body_mm": [
+   1.5,
+   1.5,
+   1
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "PG",
+   "3": "FB",
+   "4": "GND",
+   "5": "SW",
+   "6": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.65,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -0.65,
+    0,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -0.65,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    0.45,
+    0.5,
+    1,
+    0.2
+   ],
+   [
+    "5",
+    0.45,
+    0,
+    1,
+    0.2
+   ],
+   [
+    "6",
+    0.45,
+    -0.5,
+    1,
+    0.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 DMQ0006A land pattern"
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2384GG-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP2384GG-Z: 4.5 to 24 V input, 4 A synchronous buck, 60/20 mohm switches, 700 kHz, constant on-time control with internal compensation, 105 uA quiescent current, output discharge, overvoltage protection, power good, QFN-11 2 x 2 mm.",
+ "family": "MP2384",
+ "variants": [
+  {
+   "mpn": "MP2384GG-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/3a86/A700000013717515.pdf",
+   "revision": "Rev. 1.01",
+   "retrieved": "2026-12-25",
+   "sha256": "ebc7b14d95376d25c5cf58fbd6b0e31aadac02d4e2061ac3bb022281b461b305",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-11 2 x 2 mm",
+  "body_mm": [
+   2.0,
+   2.0,
+   1.0
+  ],
+  "loc": "p. 25: nominal body, greatest height; pins from p. 2. The drawing also gives a land pattern",
+  "pins": {
+   "1": "VIN",
+   "2": "PGND",
+   "3": "PGND",
+   "4": "PGND",
+   "5": "PG",
+   "6": "SW",
+   "7": "BST",
+   "8": "VCC",
+   "9": "AGND",
+   "10": "FB",
+   "11": "EN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 26.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "4-layer board (JESD51-7), 34 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 16.0,
+   "cond": "4-layer board (JESD51-7), 9 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 13.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 105.0,
+   "max": 145.0,
+   "cond": "VEN 3.3 V, VFB 0.62 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 2.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 60.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 20.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 5.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_valley_A": {
+   "min": 4.5,
+   "typ": 6.5,
+   "max": 8.0,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 600.0,
+   "typ": 700.0,
+   "max": 800.0,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 200.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.59,
+   "typ": 0.6,
+   "max": 0.61,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 1.1,
+   "typ": 1.7,
+   "max": 2.3,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.15,
+   "typ": 1.25,
+   "max": 1.35,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 4.2,
+   "typ": 4.35,
+   "max": 4.48,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.55,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_V": {
+   "min": 3.45,
+   "typ": 3.65,
+   "max": 3.85,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -1 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "cond": "SW, 5 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 4.0,
+   "cond": "SW, 5 ns, above the input",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 700 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "600 to 800 kHz; an on-time control.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "computed: R1 40.2 kohm, R2 8.87 kohm: 3.319 V"
+  }
+ },
+ "notes": [
+  "The switch pin may also reach -9 V for less than 2 ns (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "Only the valley limit in the lower switch is printed (current_limit_valley_A)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 25); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

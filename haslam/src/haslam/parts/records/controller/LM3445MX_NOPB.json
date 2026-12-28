@@ -1,0 +1,349 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3445MX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3445MX/NOPB: offline LED-driver buck controller for an external MOSFET, constant off time by a resistor and a capacitor, triac dimming decoder with bleeder, low-side peak current sense, SOIC-14 (D0014A).",
+ "family": "LM3445",
+ "variants": [
+  {
+   "mpn": "LM3445MMX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3445MX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3445M/NOPB",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3445.pdf",
+   "revision": "SNVS570M - JANUARY 2009 - REVISED NOVEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "e690e402245bfa5e1e762e5cd26da2d69b4e1f709e855d7fbf8dd3af5f6a0758"
+  }
+ ],
+ "package": {
+  "name": "SOIC-14 (D0014A)",
+  "body_mm": [
+   8.65,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    -2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    -2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    -2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "10",
+    2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "11",
+    2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "12",
+    2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "13",
+    2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "14",
+    2.7,
+    -3.81,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "COFF",
+   "2": "NC",
+   "3": "FLTR2",
+   "4": "GND",
+   "5": "NC",
+   "6": "NC",
+   "7": "ISNS",
+   "8": "GATE",
+   "9": "VCC",
+   "10": "BLDR",
+   "11": "NC",
+   "12": "ASNS",
+   "13": "FLTR1",
+   "14": "DIM"
+  },
+  "src": "ds",
+  "loc": "p. 41 D0014A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 12.0,
+   "cond": "recommended operating conditions, VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.72,
+   "typ": 0.75,
+   "max": 0.78,
+   "cond": "FLTR2, open circuit, the peak at ISNS without dimming",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 2850.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 82.8,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 14.0,
+   "cond": "VCC, GATE",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "bleeder_abs_max_V": {
+   "min": -0.3,
+   "max": 17.0,
+   "cond": "BLDR",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 7.4,
+   "max": 7.7,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.0,
+   "typ": 6.4,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 1.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "off_time_threshold_V": {
+   "min": 1.225,
+   "typ": 1.276,
+   "max": 1.327,
+   "cond": "COFF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1174.0,
+   "typ": 1269.0,
+   "max": 1364.0,
+   "cond": "ISNS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 125.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 33.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.77,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.88,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 40.2,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_OFF = C11*1.276 V*R4/V_LED, f_SW = (1 - V_LED/(eta*V_BUCK))/t_OFF, R4 from the LED voltage charges C11 at COFF",
+   "src": "ds",
+   "loc": "p. 21 eq. 7, p. 24 eq. 21",
+   "method": "text",
+   "check": "computed: 270 pF, 180 kohm, 24 V: t_OFF 2.6 us",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 750 mV/R3 - di/2, R3 from ISNS to GND, di the ripple of the inductor current",
+   "src": "ds",
+   "loc": "p. 24 eq. 24 and 25",
+   "method": "text",
+   "check": "computed: 1.5 ohm, 0.2 A: 0.4 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Constant off time: the clock follows the input and LED voltages."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the shunt at ISNS sets it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

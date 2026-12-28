@@ -1,0 +1,221 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28780DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28780DR: offline active-clamp flyback controller with zero-voltage switching, logic outputs for the low-side and the clamp switch, adaptive demagnetisation time, burst mode at light load, over-power and over-voltage protection, SOIC-16 (D).",
+ "family": "UCC28780",
+ "variants": [
+  {
+   "mpn": "UCC28780RTER",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28780DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28780D",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28780.pdf",
+   "revision": "SLUSD12A - OCTOBER 2017 - REVISED FEBRUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "e6a546a4a9ab43ce8ef23b2ec0cd7151026087514277f770f8e6dad00289d9bf"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 (D)",
+  "pins": {
+   "1": "VDD",
+   "2": "GND",
+   "3": "CS",
+   "4": "PWML",
+   "5": "PWMH",
+   "6": "RUN",
+   "7": "SWS",
+   "8": "HVG",
+   "9": "VS",
+   "10": "SET",
+   "11": "NTC",
+   "12": "FB",
+   "13": "RTZ",
+   "14": "RDM",
+   "15": "BUR",
+   "16": "REF"
+  },
+  "src": "ds",
+  "loc": "pins p. 3"
+ },
+ "params": {
+  "vin_V": {
+   "min": 12.0,
+   "max": 34.0,
+   "cond": "recommended operating conditions, VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 70.0,
+   "typ": 90.0,
+   "max": 115.0,
+   "cond": "SET 5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2300.0,
+   "max": 3000.0,
+   "cond": "run state, no switching",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 83.9,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 38.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "startup_uA": {
+   "typ": 70.0,
+   "max": 140.0,
+   "cond": "VDD 0.1 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 16.7,
+   "typ": 17.5,
+   "max": 18.2,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.35,
+   "typ": 9.8,
+   "max": 10.4,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 765.0,
+   "typ": 800.0,
+   "max": 825.0,
+   "cond": "highest",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "SET 5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "VDD 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 34.0,
+   "typ": 42.0,
+   "max": 51.0,
+   "cond": "PWML low to PWMH high, SET 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "REF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 43.0,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the clock follows the transformer, the clamp and the load, at the zero-voltage point of the switch; the resistors at RDM and RTZ tune the demagnetisation time and the dead time",
+   "src": "ds",
+   "loc": "p. 4 pin functions",
+   "method": "text",
+   "check": "The burst clock at the lightest load is 25 kHz (p. 8).",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.8 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.6 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "The clock follows the transformer and the load."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.8 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has no drawing of this package."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

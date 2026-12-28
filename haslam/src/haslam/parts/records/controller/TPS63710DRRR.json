@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63710DRRR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63710DRRR: 3.1-14 V input inverting converter with a flying capacitor and an inductor in the output path, -1 to -5.5 V output, 1 A, three integrated switches, 1.5 MHz, low-noise reference with a filter capacitor, WSON-12 (DRR0012C).",
+ "family": "TPS63710",
+ "variants": [
+  {
+   "mpn": "TPS63710DRRR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63710.pdf",
+   "revision": "SLVSD44A - SEPTEMBER 2017 - REVISED JULY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "0adb68014dda081f0a74806b9a3d82d1426fec3fdc81720baaf886a426537d16"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.1,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 15.0,
+   "cond": "VIN, EN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": -5.5,
+   "max": -1.0,
+   "cond": "below ground; magnitude under 0.7 of the input",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "magnitude, duty cycle up to 70 %",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 47.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 15000.0,
+   "cond": "no load, EN high",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 25.0,
+   "cond": "EN low, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.55,
+   "typ": 2.6,
+   "max": 2.7,
+   "cond": "at VAUX, VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 80.0,
+   "max": 130.0,
+   "cond": "VIN 5 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 120.0,
+   "max": 190.0,
+   "cond": "VIN 5 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_rectifier_mohm": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "VIN 5 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.4,
+   "typ": 2.1,
+   "max": 3.0,
+   "cond": "VIN 4 to 14 V, duty cycle up to 70 %",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (low-side switch)"
+  },
+  "clock_kHz": {
+   "min": 1400.0,
+   "typ": 1500.0,
+   "max": 1600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 130.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "typ": -0.7,
+   "cond": "FB pin",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed, 1.5 MHz typ (1.4 to 1.6 MHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 183 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = -0.778 V*(1 + R1/R2), R1 + R2 from 100 to 500 kohm between VREF and ground with FB at the tap; FB is at -0.7 V and a gain of 1/0.9 follows",
+   "src": "ds",
+   "loc": "p. 13 eq. 3",
+   "check": "R1 196 kohm, R2 150 kohm: -1.795 V, -1.8 V in the table (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DRR0012C)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "VAUX",
+   "2": "EN",
+   "3": "PG",
+   "4": "VREF",
+   "5": "FB",
+   "6": "CAP",
+   "7": "VOUT",
+   "8": "SW",
+   "9": "GND",
+   "10": "GND",
+   "11": "CP",
+   "12": "VIN",
+   "13": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "12",
+    1.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    1.5,
+    2.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DRR0012C land pattern"
+ }
+}

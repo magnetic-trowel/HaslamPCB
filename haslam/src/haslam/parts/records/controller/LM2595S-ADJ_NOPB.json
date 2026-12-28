@@ -1,0 +1,350 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2595S-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2595S-ADJ: 4.5-40 V input, 1 A non-synchronous (external Schottky) step-down converter with an integrated bipolar switch, 150 kHz fixed frequency, voltage-mode control with internal compensation, adjustable output, ON/OFF pin, TO-263-5 (KTT0005B).",
+ "family": "LM2595 (fixed 3.3, 5, 12 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM2595S-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2595S-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2595S-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2595S-ADJ/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2595T-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2595T-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2595T-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2595T-ADJ/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2595.pdf",
+   "revision": "SNVS122C - MAY 1999 - REVISED MAY 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "da40d6af2ea0e5fc4646a738844887b71b73fb0dd0eb8650f7fb6e9381ad33c8"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMAE6",
+   "revision": "SNVMAE6 \"LM2595-ADJ PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "5f47166f573c19e51060c5239703345d4765332c265b6ee47615b16c30058312",
+   "note": "LM2595_ADJ_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 40.0,
+   "cond": "recommended operating conditions; above the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "load of the feedback test",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.193,
+   "typ": 1.23,
+   "max": 1.267,
+   "cond": "adjustable version, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 127.0,
+   "typ": 150.0,
+   "max": 173.0,
+   "cond": "TJ 25 C; 110 to 173 kHz over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "note": "falls in current limit"
+  },
+  "switch_vce_sat_V": {
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "IOUT 1 A, TJ 25 C; 1.3 V max over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "note": "bipolar output stage: a voltage drop, not a resistance"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "switch always on",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.5,
+   "max": 2.4,
+   "cond": "TJ 25 C; 1.15 to 2.6 A over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (switch), pulse by pulse"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 10000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 85.0,
+   "max": 200.0,
+   "cond": "ON/OFF 5 V, TJ 25 C; 250 max over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_off_high_V": {
+   "min": 2.0,
+   "cond": "pin high: regulator off; limit over temperature; threshold 1.3 V typ",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_off_low_V": {
+   "max": 0.6,
+   "cond": "pin low: regulator on; limit over temperature; threshold 1.3 V typ",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "TO-263 on 0.5 in2 of 1 oz copper; 30 on 2.5 in2, 20 on a double-sided board with 3 in2",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.0,
+   "cond": "TO-263",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "output (switch) to ground, steady state; the sheet prints no upper limit",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "model_current_limit_A": {
+   "typ": 1.504,
+   "cond": "pulse limit: 0.20 V across 0.133 ohm",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: V_U2_V1 VIN1 U2_N16797695 0.2",
+   "method": "computed"
+  },
+  "model_current_limit_second_A": {
+   "typ": 1.654,
+   "cond": "second comparator, 0.22 V across 0.133 ohm; raises the clock-capacitor current",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: V_U2_V2 VIN1 U2_N16797663 0.22",
+   "method": "computed"
+  },
+  "model_current_sense_mohm": {
+   "typ": 133.0,
+   "cond": "in series with the switch",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: R_U2_R1 VIN N16780168 0.133",
+   "method": "model"
+  },
+  "model_ea_gm_uS": {
+   "typ": 380.0,
+   "cond": "output limited to +/-20 uA",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: *380u, 20u, -20u)",
+   "method": "model"
+  },
+  "model_ea_ro_Mohm": {
+   "typ": 0.65,
+   "cond": "error-amplifier output resistance",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: R_U1_R7 0 U1_ERROR_AMP_OUT 650k",
+   "method": "model"
+  },
+  "model_comp_rc_kohm": {
+   "typ": 15.0,
+   "cond": "in series with model_comp_cc_nF",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: R_U1_R6 U1_N169558510 U1_ERROR_AMP_OUT 15k",
+   "method": "model"
+  },
+  "model_comp_cc_nF": {
+   "typ": 4.0,
+   "cond": "in series with model_comp_rc_kohm",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: C_U1_C3 U1_N169558510 0 4n",
+   "method": "model"
+  },
+  "model_comp_cp_pF": {
+   "typ": 15.0,
+   "cond": "error-amplifier output to ground",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: C_U1_C2 U1_ERROR_AMP_OUT 0 15p",
+   "method": "model"
+  },
+  "model_reference_V": {
+   "typ": 1.23,
+   "cond": "reference after soft start",
+   "src": "model",
+   "loc": "LM2595_ADJ_TRANS.LIB: E_U1_ABM2 U1_VREF 0 VALUE { IF(V(U1_N16955924)<1.23",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 150 kHz typ (127 to 173 kHz at 25 C); no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "150 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 1833 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable version: V_OUT = 1.23 V*(1 + R2/R1) (R1 from Feedback to ground, 240 ohm to 1.5 kohm; R2 from V_OUT to Feedback). Fixed versions: Feedback goes to V_OUT",
+   "src": "ds",
+   "check": "V_OUT 20 V with R1 1 kohm: R2 = 15.26 kohm (computed); the sheet finds 15.26 kohm",
+   "loc": "p. 27 eq. 2 and 3"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAE6",
+   "kind": "spice",
+   "note": "LM2595-ADJ PSpice transient model, LM2595_ADJ_TRANS.LIB; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAE5",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "TO-263-5 (KTT0005B)",
+  "body_mm": [
+   10.16,
+   8.64,
+   4.57
+  ],
+  "pins": {
+   "1": "Output",
+   "2": "+VIN",
+   "3": "Ground",
+   "4": "Feedback",
+   "5": "ON/OFF",
+   "TAB": "GROUND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    6.545,
+    3.4,
+    2.16,
+    1.07
+   ],
+   [
+    "2",
+    6.545,
+    1.7,
+    2.16,
+    1.07
+   ],
+   [
+    "3",
+    6.545,
+    0,
+    2.16,
+    1.07
+   ],
+   [
+    "4",
+    6.545,
+    -1.7,
+    2.16,
+    1.07
+   ],
+   [
+    "5",
+    6.545,
+    -3.4,
+    2.16,
+    1.07
+   ],
+   [
+    "TAB",
+    -6.67,
+    0,
+    1.91,
+    10.8
+   ],
+   [
+    "TAB",
+    -3.175,
+    0,
+    5.08,
+    8.33
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 42 KTT0005B land pattern"
+ }
+}

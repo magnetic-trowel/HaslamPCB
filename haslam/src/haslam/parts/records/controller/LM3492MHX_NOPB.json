@@ -1,0 +1,417 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3492MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3492MHX/NOPB: 4.5-65 V input boost with an integrated 65 V, 0.19 ohm low-side switch and two 50-200 mA low-side LED current regulators, projected on-time control, dynamic headroom control, 1000:1 dimming per string, clock by a resistor, HTSSOP-20 with pad (PWP0020A).",
+ "family": "LM3492",
+ "variants": [
+  {
+   "mpn": "LM3492MHX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3492MH/NOPB",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3492.pdf",
+   "revision": "SNVS656D - SEPTEMBER 2010 - REVISED OCTOBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "7ea739bbe0afd383c47e284004e2b68faf96dde2d06b6fce6989e538a66077f3"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "SW",
+   "4": "SW",
+   "5": "VOUT",
+   "6": "RT",
+   "7": "FB",
+   "8": "GND",
+   "9": "IOUT2",
+   "10": "IOUT1",
+   "11": "CDHC",
+   "12": "IREF",
+   "13": "COMM",
+   "14": "LGND",
+   "15": "DIM1",
+   "16": "DIM2",
+   "17": "PGND",
+   "18": "PGND",
+   "19": "VCC",
+   "20": "ILIM",
+   "21": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 32 PWP0020A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 3.3,
+   "typ": 3.9,
+   "max": 4.5,
+   "cond": "ILIM at GND",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 145.0,
+   "cond": "at current limit",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3600.0,
+   "max": 5200.0,
+   "cond": "not switching, FB 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 67.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 20.8,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vcc_V": {
+   "min": 4.7,
+   "typ": 5.5,
+   "max": 6.3,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.56,
+   "typ": 3.78,
+   "max": 4.0,
+   "cond": "VCC, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.31,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 30.0,
+   "max": 95.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.55,
+   "typ": 1.63,
+   "max": 1.71,
+   "cond": "VIN 12 V, limits over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "led_reference_V": {
+   "min": 1.231,
+   "typ": 1.256,
+   "max": 1.281,
+   "cond": "IREF pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "led_current_mA": {
+   "min": 96.0,
+   "typ": 100.0,
+   "max": 104.0,
+   "cond": "RIREF 12.5 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "led_current_200_mA": {
+   "min": 192.0,
+   "typ": 200.0,
+   "max": 208.0,
+   "cond": "RIREF 6.25 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "led_dropout_V": {
+   "typ": 0.4,
+   "max": 0.65,
+   "cond": "200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 190.0,
+   "max": 430.0,
+   "cond": "500 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 145.0,
+   "max": 350.0,
+   "cond": "VIN 12 V, limits over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 12 V, limits over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 12 V, limits over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "curve of the clock over R_RT, from RT to VOUT; 442 kohm for 300 kHz",
+   "src": "ds",
+   "loc": "p. 13 fig. 16, p. 21",
+   "method": "text",
+   "check": "No formula in the sheet.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT(max) = 2.5 V*(1 + R_FB1/R_FB2), the headroom control lowers the output from there to what the LEDs need; LED current by R_IREF, curve in fig. 21",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "method": "text",
+   "check": "computed: 402 kohm, 16.2 kohm: 64.5 V; the sheet aims at 65 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_CL = 3.9 A - 4290*I_ILIM, I_ILIM = (V_VCC - 0.7 V)/R_ILIM, R_ILIM from ILIM to VCC, ILIM at GND: 3.9 A",
+   "src": "ds",
+   "loc": "p. 14 eq. 2",
+   "method": "text",
+   "check": "computed: 5.5 V, 11 kohm: 2.0 A, as in the table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor; the table gives on times only."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The headroom control moves the FB voltage between 1.05 V and 2.5 V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

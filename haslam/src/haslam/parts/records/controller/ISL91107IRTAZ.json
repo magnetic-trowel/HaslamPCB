@@ -1,0 +1,375 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL91107IRTAZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL91107IRTAZ: 1.8 to 5.5 V input, 2 A synchronous buck-boost with four switches, 55 mohm P-channel and 47 mohm N-channel, 2.5 MHz, light-load mode, 20-lead TQFN.",
+ "family": "ISL91107IR (IRTNZ: 3.3 V output)",
+ "variants": [
+  {
+   "mpn": "ISL91107IRTAZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl91107ir-datasheet",
+   "revision": "Rev 0.00",
+   "retrieved": "2026-12-24",
+   "sha256": "9a87207abe4306e5104844dbe487841ba53f9b0c0598ac601e3a6333d558e2fb",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TQFN 3x4, 20 leads, thermal pad (ground)",
+  "loc": "pins from p. 3; body (greatest height) and lands from the drawing on p. 13",
+  "body_mm": [
+   4.0,
+   3.0,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    2,
+    -1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    -1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    4,
+    -1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    5,
+    -1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    6,
+    -1.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    7,
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    8,
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    9,
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    10,
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    11,
+    1.4,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    12,
+    1.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    13,
+    1.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    14,
+    1.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    15,
+    1.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    16,
+    1.4,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    17,
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    18,
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    19,
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    20,
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.65,
+    2.65
+   ]
+  ],
+  "pins": {
+   "1": "LX2",
+   "2": "LX2",
+   "3": "PGND",
+   "4": "PGND",
+   "5": "LX1",
+   "6": "LX1",
+   "7": "PVIN",
+   "8": "PVIN",
+   "9": "PVIN",
+   "10": "PVIN",
+   "11": "NC",
+   "12": "VIN",
+   "13": "EN",
+   "14": "MODE",
+   "15": "SGND",
+   "16": "FB",
+   "17": "VOUT",
+   "18": "VOUT",
+   "19": "VOUT",
+   "20": "VOUT",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "maximum junction temperature; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.75,
+   "max": 1.795,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 1.6,
+   "typ": 1.71,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 45.0,
+   "max": 60.0,
+   "cond": "PFM mode, no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 0.6,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 2250.0,
+   "typ": 2500.0,
+   "max": 2750.0,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_p_mohm": {
+   "typ": 55.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_n_mohm": {
+   "typ": 47.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 3.8,
+   "typ": 4.1,
+   "max": 4.8,
+   "cond": "P-channel switch at the input",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output, 1 uH",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "PVIN 2.8 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency",
+   "check": "2.25 to 2.75 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 187 kohm, R2 60.4 kohm: 3.277 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

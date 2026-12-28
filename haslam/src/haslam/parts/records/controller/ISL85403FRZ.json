@@ -1,0 +1,422 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL85403FRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL85403FRZ: 3 to 40 V input, 2.5 A buck with an internal upper switch and a driver for an external lower one, or a boost stage ahead of it, 200 kHz to 2.2 MHz, peak current-mode control, 20-lead QFN.",
+ "family": "ISL85403",
+ "variants": [
+  {
+   "mpn": "ISL85403FRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl85403-datasheet",
+   "revision": "Rev.4.00",
+   "retrieved": "2026-12-24",
+   "sha256": "08ca41aaf894e59ee0bca4be83d4f9584998688e46fcfc024a4b7fbe064c20cd",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN 4x4, 20 leads, thermal pad (not joined to the IC)",
+  "loc": "pins from p. 5; body (greatest height) and lands from the drawing on p. 24; exposed pad: not connected inside, must lie on the ground plane",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.9,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    2,
+    -1.9,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    -1.9,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    4,
+    -1.9,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    5,
+    -1.9,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    6,
+    -1.0,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    7,
+    -0.5,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    8,
+    0.0,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    9,
+    0.5,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    10,
+    1.0,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    11,
+    1.9,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    12,
+    1.9,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    13,
+    1.9,
+    -0.0,
+    0.6,
+    0.25
+   ],
+   [
+    14,
+    1.9,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    15,
+    1.9,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    16,
+    1.0,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    17,
+    0.5,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    18,
+    -0.0,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    19,
+    -0.5,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    20,
+    -1.0,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "FS",
+   "3": "SS",
+   "4": "FB",
+   "5": "COMP",
+   "6": "ILIMIT",
+   "7": "MODE",
+   "8": "PGOOD",
+   "9": "PHASE",
+   "10": "PHASE",
+   "11": "EXT_BOOST",
+   "12": "SYNC",
+   "13": "LGATE",
+   "14": "PGND",
+   "15": "BOOT",
+   "16": "VIN",
+   "17": "VIN",
+   "18": "SGND",
+   "19": "VCC",
+   "20": "AUXVCC",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.05,
+   "max": 40.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 44.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 44.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 2.8,
+   "max": 4.5,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "cond": "PFM mode, no load",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 1300.0,
+   "cond": "forced PWM, no load",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "vcc_V": {
+   "min": 4.2,
+   "typ": 4.5,
+   "max": 4.8,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_rising_V": {
+   "min": 2.82,
+   "typ": 2.9,
+   "max": 3.05,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.6,
+   "max": 2.8,
+   "cond": "VCC falling",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_high_V": {
+   "min": 1.7,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "en_low_V": {
+   "max": 1.0,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "FS at VCC, open or at ground",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_665k_kHz": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "665 kohm from FS to ground",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_51k1_kHz": {
+   "min": 1870.0,
+   "typ": 2200.0,
+   "max": 2530.0,
+   "cond": "51.1 kohm from FS to ground",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "typ": 130.0,
+   "max": 225.0,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "typ": 210.0,
+   "max": 330.0,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "accuracy 1 percent",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_uA": {
+   "min": 3.0,
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "switch_high_side_mohm": {
+   "typ": 127.0,
+   "max": 140.0,
+   "cond": "Ta -40 to 105 C, VIN 12 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "typ": 3.6,
+   "max": 4.2,
+   "cond": "ILIMIT at VCC, open or at ground",
+   "src": "ds",
+   "loc": "p. 9",
+   "type": "peak"
+  },
+  "hiccup_limit_pct": {
+   "typ": 115.0,
+   "cond": "of the cycle-by-cycle limit",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "ea_out_V": {
+   "typ": 3.6,
+   "cond": "highest COMP voltage",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "iout_max_A": {
+   "max": 2.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "resistor from FS to ground; the inside 500 kHz with FS at VCC, open or at ground",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz with FS at VCC, open or at ground; a resistor from FS to ground sets 200 kHz to 2.2 MHz by the curve",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "665 kohm: 200 kHz; 51.1 kohm: 2200 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 (R_UP) from VOUT to FB, R2 (R_LOW) from FB to GND",
+   "src": "ds",
+   "loc": "p. 19",
+   "check": "computed: R1 52.5 kohm, R2 10 kohm: 5.0 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,333 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM843620SITR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM843620SITR: 4-18 V input, 6 A step-down power module with inductor and 25/6.5 mohm switches inside, output 0.5 to 5.5 V by a divider, 500 kHz to 2.2 MHz in five steps by a resistor, fixed-frequency current mode with internal compensation, synchronizable, current limit and ramp by a resistor, power good, 3.5 mm x 3.5 mm x 1.6 mm, uSiP-15 (SIT0015A).",
+ "family": "TPSM843620",
+ "variants": [
+  {
+   "mpn": "TPSM843620SITR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm843620.pdf",
+   "revision": "SLUSET8B - OCTOBER 2023 - REVISED JUNE 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "fb4dd593c6788307d9e611a430c267231cbd021c14e6bf38b80078c5a3033530"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 31.2,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 8.99,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 1600.0,
+   "cond": "not switching, VIN 12 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "EN at 0 V, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.0,
+   "max": 4.1,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "R_FSEL 11.8 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 400.0,
+   "max": 2600.0,
+   "cond": "external clock",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 25.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 6.5,
+   "cond": "TJ 25 C, high current limit; 13.9 with the low one",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 30.0,
+   "max": 37.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 8.6,
+   "typ": 9.0,
+   "max": 9.6,
+   "cond": "R_MODE 1.78 kohm; 4.5 typ with 22.1 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 6.4,
+   "typ": 7.3,
+   "max": 8.1,
+   "cond": "R_MODE 1.78 kohm; 4.2 typ with 22.1 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "max": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 500,
+   "max": 2200,
+   "cond": "the lowest and the highest of five settings",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FSEL from SYNC/FSEL to AGND picks one of five frequencies: 24.3 kohm 500 kHz, 17.4 kohm 750 kHz, 11.8 kohm 1 MHz, 8.06 kohm 1.5 MHz, 4.99 kohm 2.2 MHz",
+   "src": "ds",
+   "loc": "p. 5, p. 13 table 6-1",
+   "set_by": "resistor",
+   "check": "11.8 kohm: 1000 kHz (table)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 3",
+   "check": "V_OUT 1.2 V with R2 10 kohm: R1 = 14 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "uSiP-15 (SIT0015A)",
+  "body_mm": [
+   3.5,
+   3.5,
+   1.6
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "AGND",
+   "3": "BP5",
+   "4": "PG",
+   "5": "MODE",
+   "6": "EN",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "PGND",
+   "10": "VIN",
+   "11": "SW",
+   "12": "BOOT",
+   "13": "SYNC/FSEL",
+   "14": "VOUT",
+   "15": "PGND"
+  },
+  "src": "ds",
+  "loc": "p. 38 SIT0015A land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.335,
+    -1.5,
+    0.625,
+    0.3
+   ],
+   [
+    "2",
+    -1.4,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -1.4,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -1.4,
+    0.0,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -1.4,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    -1.4,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    -1.335,
+    1.5,
+    0.625,
+    0.3
+   ],
+   [
+    "8",
+    0.0,
+    1.4,
+    1.65,
+    0.475
+   ],
+   [
+    "9",
+    1.335,
+    1.5,
+    0.625,
+    0.3
+   ],
+   [
+    "10",
+    1.35,
+    0.5,
+    0.6,
+    1.25
+   ],
+   [
+    "11",
+    1.4,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "12",
+    1.4,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "13",
+    1.335,
+    -1.5,
+    0.625,
+    0.3
+   ],
+   [
+    "14",
+    0.0,
+    -1.405,
+    1.65,
+    0.49
+   ],
+   [
+    "15",
+    0.0,
+    0.01,
+    1.65,
+    1.935
+   ]
+  ],
+  "lands_are": "mask_opening",
+  "mask_margin_mm": 0.05
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 12 eq. 1 and 2); it is not stored in this record"
+ ]
+}

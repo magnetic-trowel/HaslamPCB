@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3414MR/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3414MR/NOPB: 4.5-42 V input LED-driver buck with an integrated low-side switch, 1 A average current regulation without an external sense resistor, 250 kHz to 1 MHz set by a resistor, HSOIC-8 with pad (DDA0008A).",
+ "family": "LM3414, LM3414HV",
+ "variants": [
+  {
+   "mpn": "LM3414MR/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3414SD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3414HVMR/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3414HVSD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3414MRX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3414.pdf",
+   "revision": "SNVS678F - JUNE 2010 - REVISED NOVEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "ecc957fcb5e20b742586832daf51462d94262b64e1f18fcabb673a2eeac0e2d3"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "PGND",
+   "3": "IADJ",
+   "4": "GND",
+   "5": "FS",
+   "6": "DIM",
+   "7": "LX",
+   "8": "VIN",
+   "9": "PGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 30 DDA0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 500.0,
+   "max": 580.0,
+   "cond": "RFS 40 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.23,
+   "typ": 1.255,
+   "max": 1.28,
+   "cond": "IADJ pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "max": 400.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 2200.0,
+   "typ": 3200.0,
+   "max": 3500.0,
+   "cond": "RIADJ 3.125 kohm, DIM high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.5,
+   "cond": "DDA package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 250.0,
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.95,
+   "typ": 1.0,
+   "max": 1.05,
+   "cond": "average LED current, RIADJ 3.125 kohm, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_uvlo_falling_V": {
+   "min": 3.6,
+   "typ": 3.75,
+   "max": 3.9,
+   "cond": "VCC falling, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_rising_V": {
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 4.7,
+   "typ": 5.4,
+   "max": 6.0,
+   "cond": "VCC, 1 uF, up to 2 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "max": 1800.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "LX",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "standby_uA": {
+   "min": 800.0,
+   "typ": 1150.0,
+   "max": 1400.0,
+   "cond": "DIM low, RIADJ 3.125 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 55.7,
+   "cond": "DDA package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.2,
+   "cond": "DDA package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 20e6/R_FS, f_SW in kHz, R_FS in ohm from FS to GND",
+   "src": "ds",
+   "loc": "p. 16 eq. 5",
+   "method": "text",
+   "check": "computed: 40 kohm: 500 kHz, the table row",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 3125e3/R_IADJ, I_LED in mA from 350 to 1000 mA, R_IADJ in ohm from IADJ to GND",
+   "src": "ds",
+   "loc": "p. 16 eq. 6",
+   "method": "text",
+   "check": "computed: 3.125 kohm: 1000 mA, the table row"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet gives no limit beyond the regulated average current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

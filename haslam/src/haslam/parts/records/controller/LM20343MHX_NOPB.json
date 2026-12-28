@@ -1,0 +1,405 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM20343MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM20343MHX: 4.5-36 V input, 3 A synchronous step-down converter with integrated 130 and 110 mohm switches, peak current mode control with external compensation, 0.8 V reference, tracking soft start, 250 kHz to 1 MHz by a resistor, HTSSOP-20 with pad (PWP0020A).",
+ "family": "LM20343",
+ "variants": [
+  {
+   "mpn": "LM20343MHX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm20343.pdf",
+   "revision": "SNVS559B - MAY 2008 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "6a04da8b548e29a85cb7e0dc7771026636211f49350f3eb6dbe257c430410586"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 38.0,
+   "cond": "SW to GND",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 27.0,
+   "cond": "no airflow, four-layer test board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.6,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 2300.0,
+   "max": 3000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 150.0,
+   "max": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.0,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 130.0,
+   "max": 225.0,
+   "cond": "3 A",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "max": 190.0,
+   "cond": "3 A",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 675.0,
+   "typ": 750.0,
+   "max": 825.0,
+   "cond": "R_RT 49.9 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_249k_kHz": {
+   "min": 225.0,
+   "typ": 250.0,
+   "max": 325.0,
+   "cond": "R_RT 249 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 80.0,
+   "cond": "3 A load",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 450.0,
+   "typ": 515.0,
+   "max": 600.0,
+   "cond": "error amplifier",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.3,
+   "typ": 5.2,
+   "max": 6.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 250,
+   "max": 1000,
+   "cond": "by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 10 operation description",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT(kohm) = 78000/f_SW(kHz) - 55",
+   "src": "ds",
+   "loc": "p. 14 eq. 7",
+   "set_by": "resistor",
+   "check": "750 kHz: 49 kohm (computed), the table has 49.9"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 output voltage equation",
+   "check": "V_OUT 3.3 V with R_FB2 10.2 kohm: R_FB1 = 31.87 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/4.5 uA, C_SS from the soft-start pin to ground; the table of characteristics has 5 uA typ",
+   "src": "ds",
+   "loc": "p. 16 eq. 9",
+   "check": "10 nF: 1.78 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the sheet gives no output voltage range"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "pins": {
+   "1": "SS/TRK",
+   "2": "FB",
+   "3": "PGOOD",
+   "4": "COMP",
+   "5": "VIN",
+   "6": "VIN",
+   "7": "SW",
+   "8": "SW",
+   "9": "GND",
+   "10": "GND",
+   "11": "GND",
+   "12": "AGND",
+   "13": "SW",
+   "14": "SW",
+   "15": "VIN",
+   "16": "VIN",
+   "17": "BOOT",
+   "18": "VCC",
+   "19": "EN",
+   "20": "RT",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 PWP0020A land pattern"
+ }
+}

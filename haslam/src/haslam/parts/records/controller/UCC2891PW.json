@@ -1,0 +1,414 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC2891PW",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC2891PW: active-clamp forward or flyback controller in current mode for an external MOSFET, second output of 2 A for a P-channel clamp switch, 0.75 V current limit, 110 V start-up circuit, delays, clock and largest duty cycle by resistors, line under-voltage lock-out, TSSOP-16 (PW0016A).",
+ "family": "UCC2891 to UCC2894",
+ "variants": [
+  {
+   "mpn": "UCC2891DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2891PW",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC2893DR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2893PWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2892PW",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC2894PW",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc2891.pdf",
+   "revision": "SLUS542F - OCTOBER 2003 - REVISED JULY 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "7236cbb62ce131a1d109139b979976a69a9f67cd3ae18fabb36c04a174c3abcf"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "RTDEL",
+   "2": "RTON",
+   "3": "RTOFF",
+   "4": "VREF",
+   "5": "SYNC",
+   "6": "GND",
+   "7": "CS",
+   "8": "RSLOPE",
+   "9": "FB",
+   "10": "SS/SD",
+   "11": "PGND",
+   "12": "AUX",
+   "13": "OUT",
+   "14": "VDD",
+   "15": "LINEUV",
+   "16": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 39 PW0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.5,
+   "typ": 12.0,
+   "max": 16.0,
+   "cond": "VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 237.0,
+   "typ": 250.0,
+   "max": 263.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 108.4,
+   "max": 147.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 16.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "gate_abs_max_A": {
+   "min": -2.5,
+   "max": 2.5,
+   "cond": "peak, OUT, AUX",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "startup_uA": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 12.2,
+   "typ": 12.7,
+   "max": 13.2,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.6,
+   "typ": 8.0,
+   "max": 8.4,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 4.4,
+   "typ": 4.7,
+   "max": 5.0,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.243,
+   "typ": 1.268,
+   "max": 1.293,
+   "cond": "LINEUV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "VREF pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 66.0,
+   "typ": 70.0,
+   "max": 74.0,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 19.0,
+   "max": 28.0,
+   "cond": "2 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 14.0,
+   "max": 23.0,
+   "cond": "2 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "aux_to_out_delay_ns": {
+   "typ": 110.0,
+   "cond": "10 kohm at RTDEL",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "out_to_aux_delay_ns": {
+   "typ": 115.0,
+   "cond": "10 kohm at RTDEL",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 2.0,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 2.0,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "min": 33.6,
+   "max": 35.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 710.0,
+   "typ": 750.0,
+   "max": 790.0,
+   "cond": "VDD 12 V, 75 kohm at RTON and RTOFF, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "hv_abs_max_V": {
+   "max": 120.0,
+   "cond": "pin VIN",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "hv_supply_V": {
+   "min": 18.0,
+   "max": 110.0,
+   "cond": "pin VIN",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "T_SW = 36.1e-12*R_ON + 15e-12*R_OFF + 170 ns, resistors in ohm from RON and ROFF to GND; the largest on time is 36.1e-12*R_ON less the delay between the two gate signals",
+   "src": "ds",
+   "loc": "p. 8 eq. 2 to 4",
+   "method": "text",
+   "check": "computed: 75 kohm, 75 kohm: 250 kHz, the table row",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.75 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a least duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the threshold at CS across the user shunt, see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

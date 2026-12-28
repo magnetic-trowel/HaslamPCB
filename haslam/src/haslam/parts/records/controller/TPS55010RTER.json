@@ -1,0 +1,389 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS55010RTER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS55010RTER: 2.95-6 V input isolated synchronous half-bridge regulator (Fly-Buck) for up to 2 W with integrated 45 mohm switches, primary-side regulation of the capacitor voltage, no optocoupler, clock by a resistor or from outside, 100 kHz to 2 MHz, WQFN-16 (RTE0016F).",
+ "family": "TPS55010",
+ "variants": [
+  {
+   "mpn": "TPS55010RTER",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS55010RTET",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps55010.pdf",
+   "revision": "SLVSAV0B - APRIL 2011 - REVISED OCTOBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "8b78b774594f8d944e755ff380ff908fcd8eeb17399ec1c514db9633880b1345"
+  }
+ ],
+ "package": {
+  "name": "WQFN-16 (RTE0016F)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    2,
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    3,
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    4,
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    5,
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    6,
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    7,
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    8,
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    9,
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    10,
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    11,
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    12,
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    13,
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    14,
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    15,
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    16,
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.65,
+    1.65
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VIN",
+   "3": "GND",
+   "4": "GND",
+   "5": "GND",
+   "6": "VSENSE",
+   "7": "COMP",
+   "8": "RT/CLK",
+   "9": "SS",
+   "10": "PH",
+   "11": "PH",
+   "12": "PH",
+   "13": "BOOT",
+   "14": "FAULT",
+   "15": "EN",
+   "16": "VIN",
+   "EP": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 45 RTE0016F land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.95,
+   "max": 6.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "195 kohm at RT/CLK",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.804,
+   "typ": 0.829,
+   "max": 0.854,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.75,
+   "cond": "high-side source current, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 130.0,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 360.0,
+   "max": 575.0,
+   "cond": "VSENSE 0.9 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 7.0,
+   "cond": "PH",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "pout_max_W": {
+   "max": 2.0,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 55.5,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 9.9,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 5.0,
+   "cond": "EN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_V": {
+   "typ": 2.6,
+   "max": 2.9,
+   "cond": "internal lock-out",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_rising_V": {
+   "typ": 1.25,
+   "max": 1.37,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.15,
+   "typ": 1.18,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 45.0,
+   "max": 81.0,
+   "cond": "BOOT - PH 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 45.0,
+   "max": 81.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 245.0,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_negative_A": {
+   "min": 3.0,
+   "typ": 4.5,
+   "cond": "low-side sink current, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 171.0,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 12.0,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 0.5,
+   "typ": 2.2,
+   "max": 4.0,
+   "cond": "VIN 2.95 to 6 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sync_range_kHz": {
+   "min": 300.0,
+   "max": 2000.0,
+   "cond": "external clock",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 2000.0,
+   "cond": "set by a resistor",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 156000/f_SW**1.0793, f_SW in kHz, R_T in kohm from RT/CLK to GND",
+   "src": "ds",
+   "loc": "p. 13 eq. 6",
+   "method": "text",
+   "check": "computed: 195 kohm: 490 kHz, the table names 500 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_PRI = 0.829 V*(1 + R_HS/R_LS), V_OUT = V_PRI*N_SEC/N_PRI - V_fd, V_PRI the voltage of the primary-side capacitor",
+   "src": "ds",
+   "loc": "p. 11 eq. 1 and 2",
+   "method": "text",
+   "check": "computed: 20.2 kohm, 10 kohm: V_PRI 2.5 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The recommended conditions give no temperature; the tables hold from TJ -40 to 150 C, the absolute maximum. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

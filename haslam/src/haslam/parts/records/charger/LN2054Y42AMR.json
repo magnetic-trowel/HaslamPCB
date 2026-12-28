@@ -1,0 +1,210 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LN2054Y42AMR",
+ "manufacturer": "Natlinear",
+ "class": "charger",
+ "status": "research record",
+ "summary": "LN2054Y42AMR: 500 mA linear charger for one lithium cell, 4.2 V, trickle charge, thermal regulation, one status output, SOT-23-5L.",
+ "family": "LN2054",
+ "variants": [
+  {
+   "mpn": "LN2054Y42AMR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/493709fecbce4a0580b92917c6db32a9.pdf?productCode=C141406",
+   "revision": "Rev.1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "ee683b9026f3719a9f1be52f7d98ffa6733da91a5a547bbba3832f4968fd79e5",
+   "note": "copy of the maker's sheet kept by LCSC under C141406"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.25,
+   "max": 6.5,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.8,
+   "max": 3.93,
+   "cond": "VCC rising; hysteresis 200 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.158,
+   "typ": 4.2,
+   "max": 4.242,
+   "cond": "0 to 85 C ambient, 40 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 0.5,
+   "cond": "largest programmable charge current (features)",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1000.0,
+   "cond": "charge current times RPROG",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.186,
+   "typ": 0.2,
+   "max": 0.214,
+   "cond": "RPROG 2 k: 100 mA over the 500 mA fast charge current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "battery rising; hysteresis 80 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.085,
+   "typ": 0.1,
+   "max": 0.115,
+   "cond": "RPROG 2 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "regulated voltage less the recharge threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 2000.0,
+   "cond": "charging, RPROG 10 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "sleep mode, no input",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 120.0,
+   "cond": "the charge current falls to hold this junction temperature (block diagram)",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 10.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "icharge_2k_A": {
+   "min": 0.465,
+   "typ": 0.5,
+   "max": 0.535,
+   "cond": "RPROG 2 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_10k_A": {
+   "min": 0.093,
+   "typ": 0.1,
+   "max": 0.107,
+   "cond": "RPROG 10 k",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 200.0,
+   "max": 500.0,
+   "cond": "charge complete",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 40.0,
+   "cond": "RPROG open, or VCC below the battery voltage or the lockout",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG = 1000 V/R_PROG",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "R_PROG 2 kohm: 500 mA, a row of the table"
+  }
+ },
+ "notes": [
+  "The order code follows p. 3: Y with trickle charge, 42 and A for 4.20 V, M for SOT-23-5L, R for the tape."
+ ],
+ "package": {
+  "name": "SOT-23-5L",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ],
+  "loc": "p. 3 pin configuration, p. 9 outline (D 2.82-3.02, E 1.5-1.7, A to 1.25 mm)",
+  "pins": {
+   "1": "CHRG",
+   "2": "GND",
+   "3": "BAT",
+   "4": "VIN",
+   "5": "PROG"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "rds_on_mohm",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current against junction temperature; the sheet shows the PROG voltage against temperature only"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

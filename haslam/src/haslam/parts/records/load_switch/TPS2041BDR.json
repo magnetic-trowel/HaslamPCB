@@ -1,0 +1,404 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2041BDR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS2041BDR: 2.7 to 5.5 V, 0.5 A power switch with fixed current limit, enabled by a low level, SOIC-8 (D0008A).",
+ "family": "Texas Instruments TPS20xxB, USB power switch",
+ "variants": [
+  {
+   "mpn": "TPS2041BDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2041BDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2041BDR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS2051BDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2051BDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2051BDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2042BDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2042BDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2042BDRBR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2052BDGNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2052BDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2052BDRBR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2043BDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2053BDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2044BDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2054BDR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2051b.pdf",
+   "revision": "SLVS514Q - APRIL 2004 - REVISED OCTOBER 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "ec188337faaf7f5d0697e0471fd1f63b8985b2c8f70ba3f355fc302612a8c32e"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "IN",
+   "4": "EN",
+   "5": "OC",
+   "6": "OUT",
+   "7": "OUT",
+   "8": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 71 D0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN, OUT, EN, OC",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "recommended continuous current of one switch",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 70.0,
+   "max": 135.0,
+   "cond": "VIN 5 V or 3.3 V, 0.5 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 75.0,
+   "max": 95.0,
+   "cond": "VIN 5.5 V, no load, on, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "VIN 5.5 V, no load, 25 C; 5 max to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 600.0,
+   "max": 1500.0,
+   "cond": "VIN 5.5 V, 1 uF, 10 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.0,
+   "cond": "into the output, VOUT 5.5 V, input at ground, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 119.3,
+   "cond": "D8, JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_short_A": {
+   "min": 0.75,
+   "typ": 1.0,
+   "max": 1.25,
+   "cond": "VIN 5 V, enabled into a short, 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "turn_on_us": {
+   "max": 3000.0,
+   "cond": "100 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 75.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 4.0,
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "cond": "acts under overcurrent only",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.0,
+   "max": 2.6,
+   "cond": "the sheet prints it as the low-level input voltage of the lockout",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 135.0,
+   "cond": "VIN 5 V or 3.3 V, 0.5 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 67.6,
+   "cond": "D8",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 59.6,
+   "cond": "D8",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.7,
+     75.0
+    ],
+    [
+     3.3,
+     70.0
+    ],
+    [
+     5.0,
+     70.0
+    ]
+   ],
+   "cond": "typical, 0.5 A; the 3.3 and 5 V values are one row",
+   "method": "table",
+   "loc": "p. 8 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS2041BDGNR"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     59.0
+    ],
+    [
+     0.0,
+     67.5
+    ],
+    [
+     25.0,
+     73.0
+    ],
+    [
+     60.0,
+     82.5
+    ],
+    [
+     90.0,
+     91.5
+    ],
+    [
+     125.0,
+     103.0
+    ]
+   ],
+   "cond": "typical, 0.5 A; x = junction temperature",
+   "method": "digitized",
+   "loc": "p. 11 Figure 6-11, 5 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "TPS2041BDGNR"
+  }
+ },
+ "notes": [
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it."
+ ],
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet gives only the current into a short, current_short_A."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

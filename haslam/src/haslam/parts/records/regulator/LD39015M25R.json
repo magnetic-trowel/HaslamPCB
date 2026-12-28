@@ -1,0 +1,436 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LD39015M25R",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LD39015M25R: 150 mA CMOS low-dropout regulator with enable, 2.5 V fixed output, 1.5-5.5 V input, 18 uA quiescent current, SOT-23-5 (SOT23-5L).",
+ "family": "LD39015",
+ "variants": [
+  {
+   "mpn": "LD39015M12R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD39015M18R",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD39015M25R",
+   "note": "this record"
+  },
+  {
+   "mpn": "LD39015M33R",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c54188ea7e954f8d323a2ca15b9dc30c.pdf?productCode=C2798212",
+   "revision": "DocID14003 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "3f7482af11a2ca762c17828bcbf198c77162d4d66c5363414cac8dd6023399d7",
+   "note": "copy of the maker's sheet kept by LCSC under C2798212"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.25,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 50.0,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/ %/mA; times 1e4*V"
+  },
+  "current_short_A": {
+   "typ": 0.35,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 255.0,
+   "cond": "SOT23-5L",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 81.0,
+   "cond": "SOT23-5L; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "range of the output capacitor, up to 22 uF",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.425,
+   "typ": 2.5,
+   "max": 2.575,
+   "cond": "1 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3.0% of the nominal voltage"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 50.0,
+   "cond": "typical at 25 C, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "VOUT 1.5 V, VIN 2 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "TJ -40 to 125 C, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "stable at every point of the figure: VIN 1.5 to 5.5 V, 1 mA to 0.15 A, resistance at 100 kHz",
+   "src": "ds",
+   "loc": "p. 9 Figure 7 COUT stability region",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 0.02 ohm"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     18.0
+    ],
+    [
+     0.15,
+     38.0
+    ]
+   ],
+   "cond": "0: typical at 25 C, maximum over TJ -40 to 125 C; 0.15: up to 150 mA; typical at 25 C, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "LD39015M12R"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.15,
+     70.0
+    ]
+   ],
+   "cond": "0: typical at 25 C, maximum over TJ -40 to 125 C; 0.15: up to 150 mA; typical at 25 C, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "LD39015M12R"
+  },
+  "esr_max_vs_cout": {
+   "x": "cout_uF",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.5,
+     2.0
+    ],
+    [
+     1.2,
+     2.0
+    ],
+    [
+     2.3,
+     2.07
+    ],
+    [
+     12.0,
+     2.07
+    ],
+    [
+     22.0,
+     2.11
+    ]
+   ],
+   "cond": "VIN 1.5 to 5.5 V, 1 mA to 0.15 A, resistance at 100 kHz",
+   "src": "ds",
+   "loc": "p. 9 Figure 7 COUT stability region",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 0.02 ohm",
+   "same_as": "LD39015M12R"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.002,
+     1.5
+    ],
+    [
+     0.015,
+     10.0
+    ],
+    [
+     0.055,
+     39.0
+    ],
+    [
+     0.1,
+     67.0
+    ],
+    [
+     0.2,
+     137.0
+    ]
+   ],
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 9 Figure 6 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1.5 mV",
+   "same_as": "LD39015M12R"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     65.0
+    ],
+    [
+     10000.0,
+     62.0
+    ]
+   ],
+   "cond": "VOUT 1.5 V, VIN 2 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "LD39015M12R"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     68.5
+    ],
+    [
+     312.7,
+     67.31
+    ],
+    [
+     763.8,
+     65.94
+    ],
+    [
+     1770.0,
+     64.88
+    ],
+    [
+     4000.0,
+     64.0
+    ],
+    [
+     8000.0,
+     62.5
+    ],
+    [
+     12000.0,
+     61.0
+    ],
+    [
+     16570.0,
+     57.53
+    ],
+    [
+     20000.0,
+     55.5
+    ],
+    [
+     25840.0,
+     52.03
+    ],
+    [
+     36000.0,
+     47.3
+    ],
+    [
+     45000.0,
+     44.0
+    ],
+    [
+     57180.0,
+     41.3
+    ],
+    [
+     70750.0,
+     38.9
+    ],
+    [
+     85240.0,
+     36.8
+    ],
+    [
+     100000.0,
+     35.0
+    ]
+   ],
+   "cond": "10 mA, 0.1 Vpp ripple; output voltage not named",
+   "src": "ds",
+   "loc": "p. 9 Figure 8 supply voltage rejection vs. frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1 dB",
+   "same_as": "LD39015M12R"
+  }
+ },
+ "notes": [
+  "The lower border of the stable region in Figure 7 lies near 0.05 ohm and at zero within the reading for 1 uF; it is not recorded.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 1000: table 65, figure 65.6; 10000: table 62, figure 61.67. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT23-5L)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "2",
+    -1.15,
+    0.0,
+    1.2,
+    0.6
+   ],
+   [
+    "3",
+    -1.15,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "4",
+    1.15,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    "5",
+    1.15,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "body_mm": [
+   2.95,
+   1.6,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

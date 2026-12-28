@@ -1,0 +1,361 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TOP264KG-TL",
+ "manufacturer": "Power Integrations",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TOP264KG-TL: offline flyback switcher with a 725 V, 5.4 ohm MOSFET and a 1.30 A peak limit, 132 or 66 kHz by a pin, voltage-mode control by a current into the CONTROL pin, line voltage monitor, adjustable current limit, eSOP-12, 11 pins, exposed pad (SOURCE).",
+ "family": "TOPSwitch-JX",
+ "variants": [
+  {
+   "mpn": "TOP264KG-TL",
+   "note": "this record"
+  },
+  {
+   "mpn": "TOP265KG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP266KG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP267KG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP268KG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP269KG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP270KG-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP271KG-TL",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.power.com/sites/default/files/documents/topswitch-jx_family_datasheet.pdf",
+   "revision": "TOP264-271",
+   "retrieved": "2026-12-25",
+   "sha256": "3e7efea4b5d4fc7090615f399bb9f4698881ee6145e6627415a4b462a518f9e5"
+  }
+ ],
+ "package": {
+  "name": "eSOP-12, 11 pins, exposed pad (SOURCE)",
+  "body_mm": [
+   10.16,
+   8.89,
+   2.49
+  ],
+  "lands_mm": [
+   [
+    1,
+    -5.45,
+    -4.45,
+    1.7,
+    0.71
+   ],
+   [
+    2,
+    -5.45,
+    -2.67,
+    1.7,
+    0.71
+   ],
+   [
+    3,
+    -5.45,
+    -0.89,
+    1.7,
+    0.71
+   ],
+   [
+    4,
+    -5.45,
+    0.89,
+    1.7,
+    0.71
+   ],
+   [
+    6,
+    -5.45,
+    4.45,
+    1.7,
+    0.71
+   ],
+   [
+    7,
+    5.45,
+    4.45,
+    1.7,
+    0.71
+   ],
+   [
+    8,
+    5.45,
+    2.67,
+    1.7,
+    0.71
+   ],
+   [
+    9,
+    5.45,
+    0.89,
+    1.7,
+    0.71
+   ],
+   [
+    10,
+    5.45,
+    -0.89,
+    1.7,
+    0.71
+   ],
+   [
+    11,
+    5.45,
+    -2.67,
+    1.7,
+    0.71
+   ],
+   [
+    12,
+    5.45,
+    -4.45,
+    1.7,
+    0.71
+   ],
+   [
+    "EP",
+    0,
+    0,
+    5.51,
+    8.15
+   ]
+  ],
+  "pins": {
+   "1": "V",
+   "2": "X",
+   "3": "C",
+   "4": "F",
+   "6": "D",
+   "7": "S",
+   "8": "S",
+   "9": "S",
+   "10": "S",
+   "11": "S",
+   "12": "S",
+   "EP": "S"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body and land pattern p. 37"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 119.0,
+   "typ": 132.0,
+   "max": 145.0,
+   "cond": "F pin at SOURCE, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.209,
+   "typ": 1.3,
+   "max": 1.391,
+   "cond": "di/dt 270 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "min": 800.0,
+   "typ": 1400.0,
+   "max": 2100.0,
+   "cond": "into the CONTROL pin, MOSFET switching at 132 kHz",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.0,
+   "cond": "K package, soldered to 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 24 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 725.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 24 ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 9.0,
+   "cond": "CONTROL pin",
+   "src": "ds",
+   "loc": "p. 24 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 24 ratings"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 45.0,
+   "cond": "K package, soldered to 0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 24 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "K package, exposed pad",
+   "src": "ds",
+   "loc": "p. 24 thermal characteristics"
+  },
+  "clock_66k_kHz": {
+   "min": 59.4,
+   "typ": 66.0,
+   "max": 72.6,
+   "cond": "F pin at CONTROL, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 75.0,
+   "typ": 78.0,
+   "max": 83.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 17.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.8,
+   "cond": "CONTROL pin",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.5,
+   "typ": 4.8,
+   "max": 5.1,
+   "cond": "CONTROL pin",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 600.0,
+   "max": 1000.0,
+   "cond": "remote off, drain supply at 150 V, X or V pin open",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 220.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 142.0,
+   "max": 150.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 75.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "min": 18.0,
+   "cond": "TJ up to 85 C",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  },
+  "drain_current_abs_max_A": {
+   "max": 2.08,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 24 ratings"
+  },
+  "switch_mohm": {
+   "typ": 5400.0,
+   "max": 6250.0,
+   "cond": "150 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "132 kHz with the F pin at SOURCE, 66 kHz with it at CONTROL",
+   "src": "ds",
+   "loc": "p. 3 pin FREQUENCY, p. 24",
+   "method": "text",
+   "check": "119 to 145 kHz and 59.4 to 72.6 kHz.",
+   "set_by": "pin"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler that feeds the CONTROL pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler that feeds the CONTROL pin."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Two fixed frequencies, clock_kHz and clock_66k_kHz."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The CONTROL pin regulates itself at about 5.8 V; the drain feeds it at the start."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 150 C stands under the absolute maximum ratings. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

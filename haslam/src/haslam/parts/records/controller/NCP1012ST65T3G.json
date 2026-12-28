@@ -1,0 +1,211 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1012ST65T3G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1012ST65T3G: offline switcher with a 700 V, 11 ohm MOSFET and a 250 mA peak limit, supplied from the drain, 65 kHz, SOT-223.",
+ "family": "NCP1010, NCP1011, NCP1012, NCP1013, NCP1014",
+ "variants": [
+  {
+   "mpn": "NCP1012ST65T3G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c370e9854152f5a90b726ad08e6bbd63.pdf",
+   "revision": "Rev. 24",
+   "retrieved": "2026-12-24",
+   "sha256": "95e3c4e712b589f1e6f27ec516f41c253a659073b48535bbc7e4df368a4ea247",
+   "note": "copy of the maker's sheet kept by LCSC under C894932"
+  }
+ ],
+ "package": {
+  "name": "SOT-223",
+  "loc": "pins from p. 3",
+  "pins": {
+   "1": "VCC",
+   "2": "FB",
+   "3": "Drain",
+   "4": "GND (tab)"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vcc_abs_max_V": {
+   "min": -0.3,
+   "max": 10.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "SOT-223, 1.0 square inch of 2.0 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 74.0,
+   "cond": "SOT-223, 0.36 square inch",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_junction_lead_K_W": {
+   "typ": 14.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vcc_source_off_V": {
+   "min": 7.9,
+   "typ": 8.5,
+   "max": 9.1,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_source_on_V": {
+   "min": 6.9,
+   "typ": 7.5,
+   "max": 8.1,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "supply_mA": {
+   "typ": 0.92,
+   "max": 1.1,
+   "cond": "switching at 65 kHz",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_mohm": {
+   "typ": 11000.0,
+   "max": 16000.0,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 0.225,
+   "typ": 0.25,
+   "max": 0.275,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "sense_delay_ns": {
+   "typ": 125.0,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "blanking_ns": {
+   "typ": 250.0,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 59.0,
+   "typ": 65.0,
+   "max": 71.0,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 62.0,
+   "typ": 67.0,
+   "max": 72.0,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "typ": 150.0,
+   "max": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 50.0,
+   "cond": "TJ 25 C, VCC 8.0 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "100 and 130 kHz are other order codes.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain (breakdown 700 V); it needs 15 V there to start (p. 5)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet gives only the supply current while switching (supply_mA)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and the delay (sense_delay_ns)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum junction temperature of 150 C is given."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has no drawing of the SOT-223 package, so neither body size nor land pattern is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The first page names SPICE models on the site of the maker; none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

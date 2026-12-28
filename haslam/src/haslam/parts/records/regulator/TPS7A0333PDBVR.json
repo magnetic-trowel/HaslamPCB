@@ -1,0 +1,256 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A0333PDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A0333PDBVR: 200 mA nanopower CMOS low-dropout regulator with enable and output discharge, 3.3 V fixed output, 1.5-6 V input, 0.2 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TPS7A03",
+ "variants": [
+  {
+   "mpn": "TPS7A0309PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0318PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0325PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0330PDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A0333PDBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a03.pdf",
+   "revision": "SBVS375D - JULY 2019 - REVISED JULY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "380a29471a259514a129855475f0c3761eefb59a1c1d849fe7a70076e47cf9eb"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 100.5,
+   "max": 251.3,
+   "cond": "1 to 200 mA; typ 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/50 mV; times 1/.199"
+  },
+  "quiescent_uA": {
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "no load; typ 25 C, max -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.24,
+   "typ": 0.45,
+   "max": 0.75,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.065,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 181.9,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.0,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jb_K_W": {
+   "typ": 88.1,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.5,
+   "max": 22.0,
+   "cond": "effective capacitance for stability",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.2505,
+   "typ": 3.3,
+   "max": 3.3495,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "max": 2.273,
+   "cond": "VIN from VOUT + 0.5 V to 6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //5 mV; times 1/(5.5-V)"
+  },
+  "psrr_dB": {
+   "typ": 55.0,
+   "cond": "30 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 310.0,
+   "cond": "output 5 % low, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 43 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet asks for low-ESR ceramic capacitors and gives no limit"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the table gives the maximum at 200 mA only"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "given as a share of the load: 1 % typ from 20 uA to 1 mA, 0.25 % to 100 mA, 0.15 % above (p. 6)"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

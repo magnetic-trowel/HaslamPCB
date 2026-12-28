@@ -1,0 +1,330 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TNY276GN-TL",
+ "manufacturer": "Power Integrations",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TNY276GN-TL: offline flyback switcher with a 700 V, 14 ohm MOSFET and a 350 mA peak limit, 132 kHz, on/off control through an optocoupler, supplied from the drain, SMD-8 (gull wing DIP).",
+ "family": "TinySwitch-III",
+ "variants": [
+  {
+   "mpn": "TNY276GN-TL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.power.com/sites/default/files/documents/tinyswitch-iii_family_datasheet.pdf",
+   "revision": "Rev. N 12/21",
+   "retrieved": "2026-12-24",
+   "sha256": "efc3738133ffb57045ae76bbdc7bef1ec259e9f9f8bbbc8670a4e614dedbd3af",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SMD-8 (gull wing DIP), 7 pins",
+  "loc": "pins from p. 2; body (greatest height) and lands from the drawing on p. 22; the height is the highest body (3.68) plus the highest stand-off (0.30)",
+  "body_mm": [
+   9.44,
+   6.35,
+   3.98
+  ],
+  "lands_mm": [
+   [
+    1,
+    -4.318,
+    -3.632,
+    2.032,
+    1.168
+   ],
+   [
+    2,
+    -4.318,
+    -1.27,
+    2.032,
+    1.524
+   ],
+   [
+    4,
+    -4.318,
+    3.632,
+    2.032,
+    1.168
+   ],
+   [
+    8,
+    4.318,
+    -3.632,
+    2.032,
+    1.168
+   ],
+   [
+    7,
+    4.318,
+    -1.27,
+    2.032,
+    1.524
+   ],
+   [
+    6,
+    4.318,
+    1.27,
+    2.032,
+    1.524
+   ],
+   [
+    5,
+    4.318,
+    3.632,
+    2.032,
+    1.168
+   ]
+  ],
+  "pins": {
+   "1": "EN/UV",
+   "2": "BP/M",
+   "4": "D",
+   "5": "S",
+   "6": "S",
+   "7": "S",
+   "8": "S"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "soldered to 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 12 thermal characteristics"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 70.0,
+   "cond": "soldered to 0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 12 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.0,
+   "cond": "SOURCE pin close to the plastic",
+   "src": "ds",
+   "loc": "p. 12 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction, normally limited by the internal circuit",
+   "src": "ds",
+   "loc": "p. 12 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 12 absolute maximum ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.72,
+   "cond": "peak, drain at 400 V or more",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "clock_kHz": {
+   "min": 124.0,
+   "typ": 132.0,
+   "max": 140.0,
+   "cond": "average, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "clock_jitter_kHz": {
+   "typ": 8.0,
+   "cond": "peak to peak",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "duty_max_pct": {
+   "min": 62.0,
+   "typ": 65.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "enable_threshold_uA": {
+   "min": -150.0,
+   "typ": -115.0,
+   "max": -90.0,
+   "cond": "EN/UV pin, upper turn-off threshold",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "quiescent_uA": {
+   "typ": 290.0,
+   "cond": "drain supply, not switching",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "supply_mA": {
+   "typ": 0.31,
+   "max": 0.43,
+   "cond": "drain supply, switching, EN/UV open",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.85,
+   "cond": "BP/M pin rising, text, 4.9 V falling",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "bypass_V": {
+   "min": 5.6,
+   "typ": 5.85,
+   "max": 6.15,
+   "cond": "BP/M pin",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "bypass_hysteresis_V": {
+   "min": 0.8,
+   "typ": 0.95,
+   "max": 1.2,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "bypass_shunt_V": {
+   "min": 6.0,
+   "typ": 6.4,
+   "max": 6.7,
+   "cond": "2 mA",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "line_undervoltage_uA": {
+   "min": 22.5,
+   "typ": 25.0,
+   "max": 27.5,
+   "cond": "EN/UV pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "current_limit_A": {
+   "min": 0.326,
+   "typ": 0.35,
+   "max": 0.382,
+   "cond": "0.1 uF at BP/M, di/dt 70 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13",
+   "type": "peak"
+  },
+  "current_limit_reduced_A": {
+   "min": 0.256,
+   "typ": 0.275,
+   "max": 0.311,
+   "cond": "1 uF at BP/M, di/dt 70 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "current_limit_increased_A": {
+   "min": 0.419,
+   "typ": 0.45,
+   "max": 0.509,
+   "cond": "10 uF at BP/M, di/dt 70 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "blanking_ns": {
+   "min": 170.0,
+   "typ": 215.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "sense_delay_ns": {
+   "typ": 150.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 142.0,
+   "max": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 75.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "switch_mohm": {
+   "typ": 14000.0,
+   "max": 16000.0,
+   "cond": "35 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "drain_supply_min_V": {
+   "min": 50.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 16"
+  },
+  "auto_restart_on_ms": {
+   "typ": 64.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 16"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 132 kHz fixed",
+   "src": "ds",
+   "loc": "p. 12 switching frequency",
+   "check": "The control skips cycles; jitter 8 kHz.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain; the table gives only the lowest drain voltage (drain_supply_min_V) and the breakdown voltage."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The part takes its supply from the drain; see sw_abs_max_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 150 C stands under the absolute maximum ratings; the table holds for -40 to 125 C."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler that draws current from the pin EN/UV."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler that draws current from the pin EN/UV."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and the delay (sense_delay_ns)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

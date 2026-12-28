@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLP352(TP1,F)",
+ "manufacturer": "Toshiba",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "TLP352(TP1,F): isolated single 2.5 A gate driver with a light-emitting diode as input, 12.5 V lockout, 3.75 kV rms, SMD-8.",
+ "family": "Toshiba TLP352, optocoupled gate driver",
+ "variants": [
+  {
+   "mpn": "TLP352(TP1,F)",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1964fc3ba8ae4c66809cb225ae8764bd.pdf?productCode=C99497",
+   "revision": "Rev.7.0",
+   "retrieved": "2026-12-25",
+   "sha256": "890346d1bb1ff80ed2426d8ca8fd2a33218cb3332e27b0fef95d0f1fbd5b451b",
+   "note": "copy of the maker's sheet kept by LCSC under C99497"
+  }
+ ],
+ "package": {
+  "name": "SMD-8",
+  "body_mm": [
+   9.66,
+   6.4,
+   4.25
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.35,
+    -3.81,
+    1.6,
+    1.5
+   ],
+   [
+    "2",
+    -4.35,
+    -1.27,
+    1.6,
+    1.5
+   ],
+   [
+    "3",
+    -4.35,
+    1.27,
+    1.6,
+    1.5
+   ],
+   [
+    "4",
+    -4.35,
+    3.81,
+    1.6,
+    1.5
+   ],
+   [
+    "5",
+    4.35,
+    3.81,
+    1.6,
+    1.5
+   ],
+   [
+    "6",
+    4.35,
+    1.27,
+    1.6,
+    1.5
+   ],
+   [
+    "7",
+    4.35,
+    -1.27,
+    1.6,
+    1.5
+   ],
+   [
+    "8",
+    4.35,
+    -3.81,
+    1.6,
+    1.5
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "ANODE",
+   "3": "CATHODE",
+   "4": "NC",
+   "5": "GND",
+   "6": "VO",
+   "7": "NC",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 12 land pattern of (LF1), (TP1): rows 8.7 mm apart, pads 1.5 x 1.6 mm; p. 17 outline 11-10C401S, height 4.0 +0.25 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "pin assignment",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 15.0,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.5,
+   "max": 13.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.5,
+   "typ": 11.0,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 2.0,
+   "cond": "peak, 7 V of drop",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 2.0,
+   "cond": "peak, 7 V of drop",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 2.19,
+   "max": 3.5,
+   "cond": "3.5 V of drop over the peak current there",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "rout_low_ohm": {
+   "typ": 1.56,
+   "max": 2.5,
+   "cond": "2.5 V of drop over the peak current there",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "propagation_delay_on_ns": {
+   "min": 50.0,
+   "typ": 130.0,
+   "max": 200.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 50.0,
+   "typ": 130.0,
+   "max": 200.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 15.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 8.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the switching times, behind 20 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 30.0,
+   "cond": "output supply of the switching times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 35.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "input_current_mA": {
+   "min": 6.5,
+   "max": 10.0,
+   "cond": "forward current of the input for the on state",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "forward current that turns the output on",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.4,
+   "typ": 1.55,
+   "max": 1.7,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 20.0,
+   "typ": 25.0,
+   "cond": "common-mode transient immunity, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 7.0,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The gate resistor of the switching times is in series with the output, so the delays hold for the gate, not for the pin alone.",
+  "This record describes the surface-mount leads; the same number without an option has through-hole leads."
+ ],
+ "gaps": [
+  {
+   "key": "input_supply_V",
+   "reason": "The input is a diode: it needs no supply."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an operating ambient range of -40 to 125 C and no junction temperature."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

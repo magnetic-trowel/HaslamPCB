@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADUM4135BRWZ-RL",
+ "manufacturer": "Analog Devices",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "ADUM4135BRWZ-RL: isolated single gate driver, 4.6 A at 2 ohm, with separate turn-on and turn-off pins, desaturation detection, soft shutdown, Miller clamp, fault and ready outputs and negative supply, 11.7 V lockout, 5 kV rms, SOIC-16W.",
+ "family": "Analog Devices ADuM4135, isolated single gate driver with desaturation detection",
+ "variants": [
+  {
+   "mpn": "ADUM4135WBRWZ-RL",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADUM4135BRWZ-RL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3485f6753c10a53b0ac445469ce9d733.pdf?productCode=C17190273",
+   "revision": "Rev. E",
+   "retrieved": "2026-12-25",
+   "sha256": "96bc348391f17b84032ac89a7544ae5f86ea12926362ac58d72f974da28f5863",
+   "note": "copy of the maker's sheet kept by LCSC under C17190273"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16W",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "pins": {
+   "1": "VSS1",
+   "2": "VI+",
+   "3": "VI-",
+   "4": "READY",
+   "5": "FAULT*",
+   "6": "RESET*",
+   "7": "VDD1",
+   "8": "VSS1",
+   "9": "VSS2",
+   "10": "DESAT",
+   "11": "GND2",
+   "12": "VOUT_OFF",
+   "13": "VDD2",
+   "14": "VOUT_ON",
+   "15": "GATE_SENSE",
+   "16": "VSS2"
+  },
+  "src": "ds",
+  "loc": "p. 17 outline RW-16, length and width in the middle of the limits, height maximum; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 8 pin function descriptions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 12.25,
+   "max": 30.0,
+   "cond": "VDD2 to GND2; VDD2 to VSS2 30 V at most",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 11.67,
+   "max": 12.25,
+   "cond": "VDD2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 10.4,
+   "typ": 11.27,
+   "cond": "VDD2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 13.0,
+   "cond": "VDD2 15 V, no gate resistor",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 14.0,
+   "cond": "VDD2 15 V, no gate resistor",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 0.471,
+   "max": 0.975,
+   "cond": "250 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.315,
+   "max": 0.625,
+   "cond": "250 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 40.0,
+   "typ": 55.0,
+   "max": 70.0,
+   "cond": "2 nF, VDD2 15 V, gate resistors 3.9 ohm, to the output rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 40.0,
+   "typ": 55.0,
+   "max": 70.0,
+   "cond": "2 nF, VDD2 15 V, gate resistors 3.9 ohm, to the output falling",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "min": 11.0,
+   "typ": 16.0,
+   "max": 22.9,
+   "cond": "2 nF, VDD2 15 V, gate resistors 3.9 ohm, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "min": 11.0,
+   "typ": 16.0,
+   "max": 22.9,
+   "cond": "2 nF, VDD2 15 V, gate resistors 3.9 ohm, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 2.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VDD2 of the switching times",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3620.0,
+   "max": 4950.0,
+   "cond": "VDD2, ready high",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.4,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "VDD2 to GND2 and to VSS2",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "input_supply_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "VDD1",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VDD1",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "input_uvlo_rising_V": {
+   "typ": 2.439,
+   "max": 2.5,
+   "cond": "VDD1",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 2.3,
+   "typ": 2.342,
+   "cond": "VDD1",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "typ": 1950.0,
+   "max": 3000.0,
+   "cond": "VDD1, output low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clamp_threshold_V": {
+   "min": 1.75,
+   "typ": 2.0,
+   "max": 2.25,
+   "cond": "Miller clamp, relative to VSS2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "desat_threshold_V": {
+   "min": 8.73,
+   "typ": 9.2,
+   "max": 9.61,
+   "cond": "DESAT pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "desat_current_uA": {
+   "min": 440.0,
+   "typ": 537.0,
+   "max": 600.0,
+   "cond": "DESAT pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "desat_blanking_ns": {
+   "min": 213.0,
+   "typ": 370.0,
+   "max": 529.0,
+   "cond": "masking after turn-on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "min": 50.0,
+   "cond": "shortest input pulse with the times given",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 100.0,
+   "cond": "common-mode transient immunity, static and dynamic, at 1500 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "safety limit of the junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  }
+ },
+ "notes": [
+  "VSS2 may lie down to 15 V under GND2, with 30 V at most between VDD2 and VSS2.",
+  "The input thresholds follow the input supply: 0.7 x VDD1 at least for high and 0.29 x VDD1 at most for low up to 5 V, 3.5 V and 1.5 V above.",
+  "The first page and the table give 13 A and 14 A into a short without a gate resistor, typical and without a pulse length."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "input_high_V",
+   "reason": "Given as 0.7 x VDD1 up to 5 V and 3.5 V above."
+  },
+  {
+   "key": "input_low_V",
+   "reason": "Given as 0.29 x VDD1 up to 5 V and 1.5 V above."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

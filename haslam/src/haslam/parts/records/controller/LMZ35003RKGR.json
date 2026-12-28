@@ -1,0 +1,559 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZ35003RKGR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZ35003RKGR: 7-50 V input, 2.5 A step-down power module with inductor and switches inside, output 2.5 to 15 V by one resistor, 400 kHz to 1 MHz, synchronisation, tracking, power good, B1QFN-41 (RKG0041A).",
+ "family": "LMZ35003",
+ "variants": [
+  {
+   "mpn": "LMZ35003RKGR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmz35003.pdf",
+   "revision": "SNVS988B - JULY 2013 - REVISED APRIL 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "b401d6ca614c0e1aa104ac430a9596124c906790d1b38615784e09bc00d37e5d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 50.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 65.0,
+   "cond": "PH",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "typ": 0.798,
+   "cond": "equation 1; 2 % set point at TA 25 C",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "RT/CLK open",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 400.0,
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 300.0,
+   "max": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 5.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications",
+   "type": "output overcurrent"
+  },
+  "shutdown_uA": {
+   "typ": 1.3,
+   "max": 4.0,
+   "cond": "INH to AGND",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 14.0,
+   "cond": "100 x 100 mm 4-layer board, 1 oz copper, natural convection",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.3,
+   "cond": "the same board",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT/CLK open: 400 kHz typ; other values by the resistor from RT/CLK to AGND, table of the sheet: 1100 kohm 500 kHz, 549 kohm 600 kHz, 365 kohm 700 kHz, 267 kohm 800 kHz, 215 kohm 900 kHz, 178 kohm 1000 kHz",
+   "src": "ds",
+   "loc": "p. 16 table 7",
+   "set_by": "resistor",
+   "check": "178 kohm: 1000 kHz (table)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.798 V*(1 + R_SET/10 kohm), R_SET from V_OUT to VADJ; the lower resistor of 10 kohm is inside",
+   "src": "ds",
+   "loc": "p. 14 eq. 1",
+   "check": "5 V: R_SET = 52.7 kohm (computed), 52.3 in the table"
+  },
+  "uvlo_divider": {
+   "expr": "R_UVLO1 = (V_START - V_STOP)/2.9 uA, R_UVLO2 = 1.25 V/((V_START - 1.25 V)/R_UVLO1 + 0.9 uA), R_UVLO1 from the input to INH/UVLO, R_UVLO2 from INH/UVLO to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 2 and 3",
+   "check": "on at 8 V, off at 7 V: 344.8 and 61.1 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet prints only the standby current with INH/UVLO at ground (shutdown_uA)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "B1QFN-41 (RKG0041A)",
+  "body_mm": [
+   11,
+   9,
+   2.8
+  ],
+  "pins": {
+   "1": "AGND",
+   "2": "DNC",
+   "3": "DNC",
+   "4": "AGND",
+   "5": "AGND",
+   "6": "PH",
+   "7": "PH",
+   "8": "GND_PT",
+   "9": "GND_PT",
+   "10": "VOUT",
+   "11": "VOUT",
+   "12": "VOUT",
+   "13": "VOUT",
+   "14": "VOUT",
+   "15": "VOUT",
+   "16": "PGND",
+   "17": "PGND",
+   "18": "PGND",
+   "19": "PGND",
+   "20": "PGND",
+   "21": "PH",
+   "22": "PH",
+   "23": "PH",
+   "24": "PH",
+   "25": "DNC",
+   "26": "VIN",
+   "27": "INH/UVLO",
+   "28": "SS/TR",
+   "29": "STSEL",
+   "30": "AGND",
+   "31": "RT/CLK",
+   "32": "AGND",
+   "33": "AGND",
+   "34": "AGND",
+   "35": "PWRGD",
+   "36": "VADJ",
+   "37": "AGND",
+   "38": "PH",
+   "39": "VOUT",
+   "40": "PGND",
+   "41": "PH"
+  },
+  "src": "ds",
+  "loc": "p. 35 RKG0041A land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.025,
+    -4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "2",
+    -4.35,
+    -3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "3",
+    -4.35,
+    -2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "4",
+    -4.35,
+    -1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "5",
+    -4.35,
+    -0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "6",
+    -4.35,
+    0.0,
+    0.7,
+    0.6
+   ],
+   [
+    "7",
+    -4.35,
+    0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "8",
+    -4.35,
+    1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "9",
+    -4.35,
+    2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "10",
+    -4.35,
+    3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "11",
+    -4.025,
+    4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "12",
+    -2.7,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "13",
+    -1.8,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "14",
+    -0.9,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "15",
+    0.0,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "16",
+    0.9,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "17",
+    1.8,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "18",
+    2.7,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "19",
+    4.025,
+    4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "20",
+    4.35,
+    3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "21",
+    4.35,
+    2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "22",
+    4.35,
+    1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "23",
+    4.35,
+    0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "24",
+    4.35,
+    0.0,
+    0.7,
+    0.6
+   ],
+   [
+    "25",
+    4.35,
+    -0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "26",
+    4.35,
+    -1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "27",
+    4.35,
+    -2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "28",
+    4.35,
+    -3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "29",
+    4.025,
+    -4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "30",
+    2.7,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "31",
+    1.8,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "32",
+    0.9,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "33",
+    0.0,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "34",
+    -0.9,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "35",
+    -1.8,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "36",
+    -2.7,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "37",
+    -0.24,
+    -3.3,
+    1.0,
+    2.15
+   ],
+   [
+    "38",
+    -1.295,
+    0.11,
+    3.0,
+    2.1
+   ],
+   [
+    "39",
+    -1.295,
+    3.59,
+    3.0,
+    2.1
+   ],
+   [
+    "40",
+    2.34,
+    4.07,
+    1.3,
+    1.14
+   ],
+   [
+    "41",
+    2.66,
+    1.325,
+    1.94,
+    2.95
+   ]
+  ],
+  "lands_are": {
+   "1": "copper",
+   "2": "copper",
+   "3": "copper",
+   "4": "copper",
+   "5": "copper",
+   "6": "copper",
+   "7": "copper",
+   "8": "copper",
+   "9": "copper",
+   "10": "copper",
+   "11": "copper",
+   "12": "copper",
+   "13": "copper",
+   "14": "copper",
+   "15": "copper",
+   "16": "copper",
+   "17": "copper",
+   "18": "copper",
+   "19": "copper",
+   "20": "copper",
+   "21": "copper",
+   "22": "copper",
+   "23": "copper",
+   "24": "copper",
+   "25": "copper",
+   "26": "copper",
+   "27": "copper",
+   "28": "copper",
+   "29": "copper",
+   "30": "copper",
+   "31": "copper",
+   "32": "copper",
+   "33": "copper",
+   "34": "copper",
+   "35": "copper",
+   "36": "copper",
+   "37": "mask_opening",
+   "38": "copper",
+   "39": "copper",
+   "40": "copper",
+   "41": "copper"
+  },
+  "mask_margin_mm": 0.05
+ }
+}

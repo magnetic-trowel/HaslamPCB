@@ -1,0 +1,285 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SCT2450STER",
+ "manufacturer": "Silicon Content Technology (SCT)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SCT2450STER: 3.8 to 36 V input, 5 A synchronous buck, 45/20 mohm switches, 100 kHz to 1.1 MHz set by a resistor or a clock, peak current-mode control with external compensation, 25 uA quiescent current, SOP-8 with exposed pad.",
+ "family": "SCT2450",
+ "variants": [
+  {
+   "mpn": "SCT2450STER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3040e55b7413b32e19020d3bd018ca46.pdf?productCode=C509400",
+   "revision": "Rev.1.5",
+   "retrieved": "2026-12-25",
+   "sha256": "2013652fe0f227029c174c12b2ae514ed55a8c69673e47bf478896f69d4ac217",
+   "note": "copy of the maker's sheet kept by LCSC under C509400"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad (ESOP-8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "loc": "p. 21: body at mid tolerance, greatest height; pins from p. 2",
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "EN",
+   "4": "RT/CLK",
+   "5": "FB",
+   "6": "COMP",
+   "7": "GND",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 38.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.8,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 36.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 45.8,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.5,
+   "max": 3.7,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.4,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "EN 0, no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 45.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 20.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gm_uS": {
+   "typ": 300.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_source_uA": {
+   "typ": 30.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_sink_uA": {
+   "typ": 30.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 6.8,
+   "typ": 8.0,
+   "max": 9.2,
+   "cond": "upper switch, peak",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "current_limit_low_side_A": {
+   "typ": 9.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "typ": 1.18,
+   "max": 1.25,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "min": 1.03,
+   "typ": 1.1,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_current_uA": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "EN 1 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1100.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RRT 200 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sync_range_kHz": {
+   "min": 100.0,
+   "max": 1100.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 24 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW[kHz] = 100000/R_T[kohm], R_T from RT/CLK to GND",
+   "src": "ds",
+   "loc": "p. 9 eq. 4",
+   "check": "computed: 200 kohm: 500 kHz, the point of the table (450 to 550 kHz).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "computed: R1 53.6 kohm, R2 10.2 kohm: 5.004 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

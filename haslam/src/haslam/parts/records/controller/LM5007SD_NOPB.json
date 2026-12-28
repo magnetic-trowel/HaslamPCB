@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5007SD/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5007SD: 9-75 V input, 0.5 A step-down converter with an integrated 0.74 ohm, 80 V switch and an external diode, constant on-time without loop compensation, on-time and current-limit off-time by resistors, 2.5 V reference, WSON-8 (NGT0008A).",
+ "family": "LM5007",
+ "variants": [
+  {
+   "mpn": "LM5007MM/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5007SD/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5007.pdf",
+   "revision": "SNVS252H - SEPTEMBER 2003 - REVISED NOVEMBER 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "a3fe08731e43e5ab5311f898bdee9a4cbb602b58a8faa439e082be2a1a456718"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 80.0,
+   "cond": "VIN to RTN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vcc_uvlo_rising_V": {
+   "typ": 6.3,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 675.0,
+   "cond": "not switching, FB at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "RON at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 740.0,
+   "max": 1340.0,
+   "cond": "0.2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.535,
+   "typ": 0.725,
+   "max": 0.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 300.0,
+   "cond": "lowest on-time the sheet recommends",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "off_time_min_ns": {
+   "typ": 300.0,
+   "cond": "FB at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 2.445,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "trip point for switch on",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 27.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(1.42e-10*R_ON) (Hz, V, ohm), R_ON from VIN to RON, in continuous conduction; t_ON = 1.42e-10*R_ON/V_IN",
+   "src": "ds",
+   "loc": "p. 8 eq. 2; p. 3 pin table",
+   "set_by": "resistor",
+   "check": "V_OUT 10 V, 200 kohm: 352 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 8 eq. 3",
+   "check": "V_OUT 10 V with R2 10 kohm: R1 = 30 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "no range is printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (NGT0008A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BST",
+   "3": "RCL",
+   "4": "RTN",
+   "5": "FB",
+   "6": "RON",
+   "7": "VCC",
+   "8": "VIN",
+   "9": "RTN (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 NGT0008A land pattern"
+ }
+}

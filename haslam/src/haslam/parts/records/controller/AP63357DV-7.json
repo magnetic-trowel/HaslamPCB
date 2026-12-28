@@ -1,0 +1,265 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP63357DV-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP63357DV-7: 3.8 to 32 V input, 3.5 A synchronous buck, 74/40 mohm switches, 450 kHz with spread spectrum, peak current-mode control with internal or external compensation, light-load mode with 22 uA quiescent current, power good, V-DFN3020-13.",
+ "family": "AP63356 (fixed-frequency mode), AP63357 (light-load mode)",
+ "variants": [
+  {
+   "mpn": "AP63357DV-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/68076c7c5615d3d87eb261143b869377.pdf?productCode=C2158014",
+   "revision": "Rev. 3 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "82b3f784fa3d02018795d7f450e84fbfe69add4209c67bf4af1d018f775093fe",
+   "note": "copy of the maker's sheet kept by LCSC under C2158014"
+  }
+ ],
+ "package": {
+  "name": "DFN 3 x 2 mm (V-DFN3020-13, type A), 9 pins",
+  "body_mm": [
+   3.0,
+   2.0,
+   0.85
+  ],
+  "loc": "p. 28: typical body, greatest height; the pads differ in shape, see \"Suggested Pad Layout\" on the same page. Pins from pp. 1 and 3",
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "FB",
+   "4": "COMP",
+   "5": "PG",
+   "6": "BST",
+   "7": "NC",
+   "8": "GND",
+   "9": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "DC, 40.0 V for 400 ms",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 170.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 25.0,
+   "cond": "four layers of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 3.8,
+   "max": 32.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 31.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 22.0,
+   "cond": "VFB 1.0 V, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 3.3,
+   "typ": 3.5,
+   "max": 3.6,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.42,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 74.0,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "upper switch (note 8)",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 3.2,
+   "typ": 4.2,
+   "max": 5.2,
+   "cond": "lower switch (note 8)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 450.0,
+   "max": 500.0,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "continuous conduction",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.15,
+   "typ": 1.18,
+   "max": 1.21,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_falling_V": {
+   "min": 1.02,
+   "typ": 1.08,
+   "max": 1.14,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "TA 25 C, VIN 12 V; limits over -40 to 85 C and 3.8 to 32 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 3.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.5,
+   "cond": "SW, 20 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 2.0,
+   "cond": "SW, 20 ns, above the input",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 450 kHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "400 to 500 kHz; spread by 6 % either way; lower at light load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), table 1: 5 V",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "computed: R1 157 kohm, R2 30 kohm: 4.987 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 28); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

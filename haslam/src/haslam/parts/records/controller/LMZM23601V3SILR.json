@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZM23601V3SILR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZM23601V3SILR: 4-36 V input, 1 A synchronous step-down power module with the 10 uH inductor inside, 3.3 V fixed output with synchronisation, power save or forced PWM by a pin, power good, MicroSiP-10 (SIL0010A).",
+ "family": "LMZM23601 (adjustable), LMZM23601V3 (3.3 V) and LMZM23601V5 (5 V)",
+ "variants": [
+  {
+   "mpn": "LMZM23601SILR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMZM23601V3SILR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LMZM23601V5SILR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmzm23601.pdf",
+   "revision": "SNVSAQ4C - DECEMBER 2017 - REVISED MARCH 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "7d6bd1e25e7e2dc552b17daa00ac91d2569f7f662ac125a8dfa54d3b73542e4f"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.45,
+   "typ": 1.81,
+   "max": 2.2,
+   "cond": "near zero duty",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.43,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 220.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "inductor_uH": {
+   "typ": 10.0,
+   "cond": "inside the module",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "inductor_dcr_mohm": {
+   "typ": 390.0,
+   "cond": "inside the module",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 7.0,
+   "cond": "VIN pin, not switching, VIN 12 V, VOUT 5 V, TJ 25 C; 48 typ, 80 max more into VOUT",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.8,
+   "cond": "EN at 0 V, VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.1,
+   "typ": 3.5,
+   "max": 3.85,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "output_V": {
+   "typ": 3.3,
+   "cond": "1.5 %, VIN 4 to 36 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 675.0,
+   "typ": 750.0,
+   "max": 825.0,
+   "cond": "VIN 24 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 500.0,
+   "max": 825.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1 MHz typ in the adjustable version and 750 kHz in the fixed ones; an external clock may replace it at MODE/SYNC",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "750 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 367 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "adjustable version: V_OUT = 1.0 V*(1 + R_FBT/R_FBB), R_FBT from V_OUT to FB, R_FBB from FB to ground, 100 kohm or less together; fixed versions have the divider inside, FB tied to V_OUT",
+   "src": "ds",
+   "loc": "p. 25 eq. 1",
+   "check": "V_OUT 5 V with R2 25.5 kohm: R1 = 102 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "printed for the adjustable version only; in a fixed version the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "MicroSiP-10 (SIL0010A)",
+  "body_mm": [
+   3.8,
+   3,
+   1.578
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "MODE/SYNC",
+   "3": "VIN",
+   "4": "EN",
+   "5": "PGOOD",
+   "6": "VOUT",
+   "7": "FB",
+   "8": "DNC",
+   "9": "DNC",
+   "10": "DNC",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.525,
+    -1.2,
+    0.65,
+    0.3
+   ],
+   [
+    "2",
+    -1.525,
+    -0.6,
+    0.65,
+    0.3
+   ],
+   [
+    "3",
+    -1.525,
+    0.0,
+    0.65,
+    0.3
+   ],
+   [
+    "4",
+    -1.525,
+    0.6,
+    0.65,
+    0.3
+   ],
+   [
+    "5",
+    -1.525,
+    1.2,
+    0.65,
+    0.3
+   ],
+   [
+    "10",
+    1.525,
+    -1.2,
+    0.65,
+    0.3
+   ],
+   [
+    "9",
+    1.525,
+    -0.6,
+    0.65,
+    0.3
+   ],
+   [
+    "8",
+    1.525,
+    0.0,
+    0.65,
+    0.3
+   ],
+   [
+    "7",
+    1.525,
+    0.6,
+    0.65,
+    0.3
+   ],
+   [
+    "6",
+    1.525,
+    1.2,
+    0.65,
+    0.3
+   ],
+   [
+    "11",
+    -0.175,
+    0,
+    0.7,
+    2.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 43 SIL0010A land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 26 eq. 3); it is not stored in this record"
+ ]
+}

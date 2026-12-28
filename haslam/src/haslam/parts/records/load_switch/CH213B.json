@@ -1,0 +1,231 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH213B",
+ "manufacturer": "WCH",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "CH213B: ideal diode, 2.2 to 5.5 V, 0.5 A, 160 mOhm, with fixed current limit and reverse blocking, two diodes, SOT-23-5 (called SOT23-6).",
+ "family": "WCH CH213, ideal diode with current limit",
+ "variants": [
+  {
+   "mpn": "CH213K",
+   "note": "own record"
+  },
+  {
+   "mpn": "CH213B",
+   "note": "this record"
+  },
+  {
+   "mpn": "CH213L",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b4efec620d414ed6c5f5cfc853ce3e05.pdf?productCode=C5456874",
+   "revision": "V1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "16dd504f1f02301c0f37f8933bc02f63615091533ce515d454fee6220899d761",
+   "note": "copy of the maker's sheet kept by LCSC under C5456874"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (called SOT23-6)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.35
+  ],
+  "pins": {
+   "1": "VIN1",
+   "2": "GND",
+   "3": "VIN2",
+   "4": "VOUT2",
+   "5": "VOUT1"
+  },
+  "src": "ds",
+  "loc": "p. 9 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two diodes with a common ground",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "vin_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "the higher one of input and output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -6.5,
+   "max": 6.5,
+   "cond": "input; the output -0.5 to 6.5 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "typ": 0.5,
+   "max": 0.9,
+   "cond": "range of the diode current at 5 V, rated 500 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "min": 120.0,
+   "typ": 160.0,
+   "max": 240.0,
+   "cond": "5 V, 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3.6,
+   "max": 10.0,
+   "cond": "5 V, on, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 2.7,
+   "max": 10.0,
+   "cond": "out of the output, 5 V, diode off (output above the input)",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.05,
+   "typ": 1.3,
+   "max": 1.6,
+   "cond": "5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.0,
+   "max": 3.0,
+   "cond": "from output to input with the diode off, 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "SOT23, board not named",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_3V_mohm": {
+   "min": 170.0,
+   "typ": 230.0,
+   "max": 340.0,
+   "cond": "3 V, 300 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_on_threshold_mV": {
+   "typ": 14.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_short_A": {
+   "min": 0.18,
+   "typ": 0.25,
+   "max": 0.33,
+   "cond": "5 V, output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 10.0,
+   "max": 60.0,
+   "cond": "1 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 600.0,
+   "max": 1200.0,
+   "cond": "5 V, 1 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 130.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_falling_C": {
+   "typ": 100.0,
+   "cond": "falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.0,
+     230.0
+    ],
+    [
+     5.0,
+     160.0
+    ]
+   ],
+   "cond": "typical, 300 mA at 3 V, 500 mA at 5 V, 25 C",
+   "method": "table",
+   "loc": "p. 3 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "Currents and resistance are of one diode: the sheet calls the part two CH213K with a common ground."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the ambient range (-40 to 85 C) and the shutdown temperature only."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The sheet gives the turn-on time only (600 us)."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The sheet describes no output discharge."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet gives no resistance against temperature."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "9.2 package table; the sheet draws no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

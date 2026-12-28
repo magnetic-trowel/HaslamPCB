@@ -1,0 +1,460 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65130RGER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS65130RGER: 2.7-5.5 V input dual converter with integrated switches: a step-up output to 15 V and an inverting output to -15 V, 0.8 A switch current limits, 1.38 MHz, external compensation, control pin for a battery switch, VQFN-24 (RGE0024B).",
+ "family": "TPS65131 (2 A) and TPS65130 (0.8 A)",
+ "variants": [
+  {
+   "mpn": "TPS65131RGER",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS65130RGER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65131.pdf",
+   "revision": "SLVS493E - MARCH 2004 - REVISED APRIL 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "e8360b9509047317416cfd9163a09d8cdf5c8accbd4e702ad6a43292ef48e0ed"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, INN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 17.0,
+   "cond": "INP, VPOS; OUTN no more than 24 V below VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 15.0,
+   "cond": "step-up output, from the input plus 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vout_neg_V": {
+   "min": -15.0,
+   "max": -2.0,
+   "cond": "inverting output",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating virtual junction",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.189,
+   "typ": 1.213,
+   "max": 1.237,
+   "cond": "FBP, step-up output; the VREF pin gives 1.2 to 1.225",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_neg_V": {
+   "min": -0.024,
+   "typ": 0.0,
+   "max": 0.024,
+   "cond": "FBN, inverting output",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_inverter_mohm": {
+   "typ": 440.0,
+   "max": 620.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "max": 200.0,
+   "cond": "step-up switch, VPOS 10 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "into VIN; into VPOS and VNEG 100 typ, 120 max each",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 1.5,
+   "cond": "both enables at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.35,
+   "max": 2.7,
+   "cond": "threshold, direction not stated",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1250.0,
+   "typ": 1380.0,
+   "max": 1500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 87.5,
+   "cond": "both converters",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_min_pct": {
+   "typ": 12.5,
+   "cond": "both converters",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 36.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "step-up switch, VPOS 8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "current_limit_negative_A": {
+   "min": 0.7,
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "inverter switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.38 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1380 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 198 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.213 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "check": "V_OUT 10.5 V with R2 130 kohm: R1 = 995.3 kohm (computed)"
+  },
+  "output_neg_setting": {
+   "expr": "V_NEG = -1.213 V*R3/R4, R3 from V_NEG to FBN, R4 from FBN to VREF, below 200 kohm",
+   "src": "ds",
+   "loc": "p. 13 eq. 2",
+   "check": "R3 1 Mohm, R4 121.2 kohm: -10.01 V, -10 V in the text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "INP",
+   "2": "PGND",
+   "3": "PGND",
+   "4": "VIN",
+   "5": "INN",
+   "6": "INN",
+   "7": "BSW",
+   "8": "ENP",
+   "9": "PSP",
+   "10": "ENN",
+   "11": "PSN",
+   "12": "NC",
+   "13": "OUTN",
+   "14": "OUTN",
+   "15": "VNEG",
+   "16": "FBN",
+   "17": "VREF",
+   "18": "CN",
+   "19": "AGND",
+   "20": "NC",
+   "21": "CP",
+   "22": "FBP",
+   "23": "VPOS",
+   "24": "INP",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.45,
+    2.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 RGE0024B land pattern"
+ }
+}

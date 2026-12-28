@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62993QRYTRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62993QRYTRQ1: 3-10 V input, 3 A automotive synchronous step-down converter with integrated 62/22 mohm switches, DCS-Control, 2.5 or 1 MHz by a pin, output 0.4 to 5.5 V by a divider or one resistor, 4 uA quiescent current, TJ to 165 C, VQFN-HR-9 (RYT0009A).",
+ "family": "TPS62993-Q1",
+ "variants": [
+  {
+   "mpn": "TPS62993QRYTRQ1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62993-q1.pdf",
+   "revision": "SLVSGV5A - OCTOBER 2022 - REVISED MARCH 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "7082867843a534bea64cd6e5e651bb91c2352a826e5edf564168f37171c85821"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 10.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 165.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 97.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 74.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 24.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "cond": "power save mode, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.27,
+   "max": 3.5,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.85,
+   "typ": 2.925,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.71,
+   "typ": 2.79,
+   "max": 2.87,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "min": 168.0,
+   "typ": 175.0,
+   "max": 185.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 62.0,
+   "max": 111.0,
+   "cond": "VIN above 4 V, 0.5 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 22.0,
+   "max": 41.0,
+   "cond": "VIN above 4 V, 0.5 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 4.4,
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 3.8,
+   "typ": 4.3,
+   "max": 4.8,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "2.5 MHz setting; 1 MHz with the other",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "external divider; 1.25 %",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 1000,
+   "max": 2500,
+   "cond": "typical values of the two settings",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "A resistor from MODE/S-CONF to GND or a logic level selects 2.5 MHz or 1 MHz, read at start",
+   "src": "ds",
+   "loc": "p. 7",
+   "set_by": "pin",
+   "check": "2.5 or 1 MHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) with the external divider (R1 from V_OUT to FB/VSET); or 16 fixed outputs from 0.4 to 5.5 V by one resistor at FB/VSET",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "check": "R1 200 kohm, R2 100 kohm: 1.8 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "pads 3, 4, 7 and 9 are L-shaped; the land pattern was not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-9 (RYT0009A)",
+  "body_mm": [
+   2.2,
+   2,
+   0.9
+  ],
+  "pins": {
+   "1": "PG",
+   "2": "SW",
+   "3": "VOS",
+   "4": "GND",
+   "5": "EN",
+   "6": "VIN",
+   "7": "MODE/S-CONF",
+   "8": "SS/TR",
+   "9": "FB/VSET"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ },
+ "notes": [
+  "The sheet prints a formula for the soft-start time (p. 27 eq. 18); it is not stored in this record"
+ ]
+}

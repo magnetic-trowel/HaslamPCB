@@ -1,0 +1,210 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TX4139",
+ "manufacturer": "XDS",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TX4139: 4.5 to 75 V input, 2 A non-synchronous (external Schottky) buck, 130 mohm switch, 200 kHz, peak current limit by a sense resistor, ESOIC8.",
+ "family": "TX4139",
+ "variants": [
+  {
+   "mpn": "TX4139",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a34cc432649d35759eaf066b2c156f7.pdf",
+   "revision": "V1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "267c7bcc1bd5573b64b3e271237e5556e230c679af6a805b8a3dc37f7cf628d2",
+   "note": "copy of the maker's sheet kept by LCSC under C329266"
+  }
+ ],
+ "package": {
+  "name": "ESOIC8, exposed pad (ILIM)",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.65
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "ILIM",
+   "3": "VIN",
+   "4": "GND",
+   "5": "FB",
+   "6": "EN",
+   "7": "POK",
+   "8": "BS",
+   "EP": "ILIM"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 75.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 76.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum, the only junction limit printed",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 40.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "reference_V": {
+   "min": 0.785,
+   "typ": 0.805,
+   "max": 0.825,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 130.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.35,
+   "max": 1.5,
+   "cond": "set by the sense resistor from VIN to ILIM, whose value this row does not state",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_foldback_kHz": {
+   "typ": 70.0,
+   "cond": "VFB 0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.2,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 700.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 200 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.805 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "The table of the sheet gives R1 300 kohm, R2 57.1 kohm for 5 V."
+  }
+ },
+ "notes": [
+  "The table on p. 4 names 50, 40 and 30 mohm sense resistors for 0.8, 1.0 and 2.0 A of output current and prints no equation.",
+  "The first page gives an output range up to 50 V, the operating conditions on p. 2 up to 40 V; this record holds 40 V."
+ ],
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

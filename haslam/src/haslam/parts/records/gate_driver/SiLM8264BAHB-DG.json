@@ -1,0 +1,312 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiLM8264BAHB-DG",
+ "manufacturer": "Sillumin Semiconductor",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "SiLM8264BAHB-DG: isolated half-bridge driver with one PWM input and programmable dead time, 8.5 V lockout version, 10 A peak, 2.5 kV rms, 5 x 5 mm LGA, LGA-13.",
+ "family": "Sillumin SiLM826x, isolated dual gate driver",
+ "variants": [
+  {
+   "mpn": "SiLM8263AAHB-DG",
+   "note": "own record"
+  },
+  {
+   "mpn": "SiLM8263BAHB-DG",
+   "note": "own record"
+  },
+  {
+   "mpn": "SiLM8264BAHB-DG",
+   "note": "this record"
+  },
+  {
+   "mpn": "SiLM8265AAHB-DG",
+   "note": "own record"
+  },
+  {
+   "mpn": "SiLM8265BAHB-DG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d211fca2293415f4cc6ce57b9783f4c9.pdf?productCode=C22435418",
+   "revision": "Rev1.0, Nov 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "c1fa670b61bd185e9afb537a19bfc2d9ff195b86ffed974acc41d15af2714b58",
+   "note": "copy of the maker's sheet kept by LCSC under C22435418"
+  }
+ ],
+ "package": {
+  "name": "LGA-13",
+  "body_mm": [
+   5,
+   5,
+   0.87
+  ],
+  "pins": {
+   "1": "GNDI",
+   "2": "PWM",
+   "3": "NC",
+   "4": "VDDI",
+   "5": "DIS",
+   "6": "DT",
+   "7": "VDDI",
+   "8": "GNDB",
+   "9": "VOB",
+   "10": "VDDB",
+   "11": "GNDA",
+   "12": "VOA",
+   "13": "VDDA"
+  },
+  "src": "ds",
+  "loc": "p. 20 outline, height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 9.1,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.5,
+   "max": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 7.5,
+   "max": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 10.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 10.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 0.4,
+   "max": 0.75,
+   "cond": "drop at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.4,
+   "max": 0.75,
+   "cond": "drop at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 80.0,
+   "max": 130.0,
+   "cond": "1 nF, to the output rising",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 80.0,
+   "max": 130.0,
+   "cond": "1 nF, to the output falling",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 15.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "cond": "1 nF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "output supply of the table",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "max": 2100.0,
+   "cond": "each output supply, inputs at 0 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "input_supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "VDDI, input side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 10 ratings"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "output supply",
+   "src": "ds",
+   "loc": "p. 10 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "creepage_mm": {
+   "min": 3.5,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 2.5,
+   "cond": "rms, 60 s, UL 1577, certification pending",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 560.0,
+   "cond": "rms, sine wave",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "isolation_surge_kV": {
+   "typ": 3.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "min": 2.5,
+   "typ": 2.7,
+   "max": 2.9,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 2.3,
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "min": 1400.0,
+   "typ": 2000.0,
+   "max": 2600.0,
+   "cond": "inputs at 0 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_high_V": {
+   "typ": 1.7,
+   "max": 2.1,
+   "cond": "threshold of the rising input",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.1,
+   "cond": "threshold of the falling input",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 40.0,
+   "cond": "between the two outputs",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 150.0,
+   "typ": 200.0,
+   "cond": "common-mode transient immunity, 1000 V, 25 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 250.0,
+   "cond": "20 kohm on DT",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Each channel is isolated from the other and from the input, so either can be the high side.",
+  "The certifications of the isolation are pending in this revision of the sheet.",
+  "The sheet gives no land pattern."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

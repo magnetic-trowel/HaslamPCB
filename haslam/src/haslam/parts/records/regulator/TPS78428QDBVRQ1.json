@@ -1,0 +1,559 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS78428QDBVRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS78428QDBVRQ1: 300 mA automotive CMOS low-dropout regulator with enable, 2.8 V fixed output, 1.65-6 V input, 25 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TPS784-Q1",
+ "variants": [
+  {
+   "mpn": "TPS78401QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78412QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78415QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78418QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78425QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78428QDBVRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS78430QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78433QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78450QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78401QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78412QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78415QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78418QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78425QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78430QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78433QWDRBRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78450QWDRBRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps784-q1.pdf",
+   "revision": "SBVS387C - FEBRUARY 2020 - REVISED JANUARY 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "0ae763c545d1486f098bc5c0bd59a601715865f76b140f7866b0f8df232d9ea3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.65,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 200.0,
+   "cond": "recommended operating conditions; at least 0.47 uF effective",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "uvlo_rising_V": {
+   "min": 1.32,
+   "typ": 1.42,
+   "max": 1.6,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "max": 33.33,
+   "cond": "0.1 to 300 mA, TJ to 150 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //10 mV; times 1/.3"
+  },
+  "noise_uV": {
+   "typ": 30.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.85,
+   "cond": "EN high",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.425,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 0.05,
+   "cond": "EN up to 0.3 V, TJ 25 C; 3 max to 150 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.32,
+   "max": 0.42,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.1625,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.8,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 93.1,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "vout_V": {
+   "min": 2.7524,
+   "typ": 2.8,
+   "max": 2.8476,
+   "cond": "1 to 300 mA, VIN from VOUT + 0.5 V to 6 V, TJ -40 to 150 C; 0.5 % at 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.7% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1111,
+   "cond": "VIN from VOUT + 0.5 V to 6 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.3/ mV; times 1/(5.5-V)"
+  },
+  "quiescent_uA": {
+   "min": 15.0,
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "no load, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "300 mA, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 115.0,
+   "cond": "output at 95 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0005,
+     43.0
+    ]
+   ],
+   "cond": "0: no load, TJ 25 C; 0.0005: TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS78401QDBVRQ1"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     60.0
+    ],
+    [
+     100000.0,
+     45.0
+    ],
+    [
+     1000000.0,
+     30.0
+    ]
+   ],
+   "cond": "300 mA, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS78401QDBVRQ1"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.0005,
+     33.0
+    ]
+   ],
+   "cond": "0: no load, TJ 25 C; 0.0005: TJ 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS78401QDBVRQ1"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     28.0
+    ],
+    [
+     0.0001141,
+     34.73
+    ],
+    [
+     0.0001219,
+     38.09
+    ],
+    [
+     0.0001345,
+     43.14
+    ],
+    [
+     0.0001485,
+     48.19
+    ],
+    [
+     0.0001639,
+     53.23
+    ],
+    [
+     0.000181,
+     58.28
+    ],
+    [
+     0.0001998,
+     63.33
+    ],
+    [
+     0.0002206,
+     68.37
+    ],
+    [
+     0.0002516,
+     75.1
+    ],
+    [
+     0.0002871,
+     81.83
+    ],
+    [
+     0.0003275,
+     88.56
+    ],
+    [
+     0.0003737,
+     95.29
+    ],
+    [
+     0.0004264,
+     102.0
+    ],
+    [
+     0.0004864,
+     108.7
+    ],
+    [
+     0.000555,
+     115.5
+    ],
+    [
+     0.0007224,
+     128.9
+    ],
+    [
+     0.0008242,
+     135.7
+    ],
+    [
+     0.0009718,
+     144.1
+    ],
+    [
+     0.001307,
+     159.2
+    ],
+    [
+     0.001759,
+     174.4
+    ],
+    [
+     0.002366,
+     189.5
+    ],
+    [
+     0.002883,
+     199.6
+    ],
+    [
+     0.0034,
+     208.0
+    ],
+    [
+     0.003864,
+     219.2
+    ],
+    [
+     0.004535,
+     233.1
+    ],
+    [
+     0.005495,
+     249.9
+    ],
+    [
+     0.006874,
+     269.4
+    ],
+    [
+     0.009169,
+     294.5
+    ],
+    [
+     0.01184,
+     316.8
+    ],
+    [
+     0.0158,
+     342.0
+    ],
+    [
+     0.0204,
+     364.3
+    ],
+    [
+     0.02636,
+     386.6
+    ],
+    [
+     0.03405,
+     408.9
+    ],
+    [
+     0.04398,
+     431.3
+    ],
+    [
+     0.05502,
+     450.8
+    ],
+    [
+     0.06884,
+     470.3
+    ],
+    [
+     0.08612,
+     489.9
+    ],
+    [
+     0.1077,
+     509.4
+    ],
+    [
+     0.1348,
+     528.9
+    ],
+    [
+     0.2043,
+     565.2
+    ],
+    [
+     0.3,
+     598.7
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 11 Figure 6-14 ground current vs output current",
+   "method": "digitized",
+   "uncertainty": "points of the vector curve, the fourth of seven over temperature, about 5 uA",
+   "same_as": "TPS78401QDBVRQ1"
+  }
+ },
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.0005: table 33, figure 110. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 50 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

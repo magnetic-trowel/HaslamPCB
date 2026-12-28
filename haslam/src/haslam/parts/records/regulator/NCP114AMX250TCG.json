@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP114AMX250TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP114AMX250TCG: 300 mA CMOS low-dropout regulator with enable, 2.5 V fixed output, 1.7-5.5 V input, 50 uA quiescent current, UDFN-4 (1.0 x 1.0 mm, case 517CU).",
+ "family": "NCP114",
+ "variants": [
+  {
+   "mpn": "NCP114AMX120TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX150TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX180TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX250TCG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP114AMX280TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP114AMX330TCG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp114-d.pdf",
+   "revision": "January, 2024 - Rev. 31",
+   "retrieved": "2026-12-23",
+   "sha256": "73af7f97e2e4140f2f5b3deed28c75e719ede390e629ac79b0dfc50f7191a33b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.25,
+   "max": 2.5,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.13,
+   "max": 100.3,
+   "cond": "UDFN4, 1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /12/30 mV; times 1/.299"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.6,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 95.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "range of the electrical characteristics; the power equation of the sheet takes 85 C as the limit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.0,
+   "cond": "UDFN4, 645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.22,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "VIN 3.6 V, VOUT 3.1 V, 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0009907,
+     81.32
+    ],
+    [
+     0.005226,
+     45.42
+    ],
+    [
+     0.008103,
+     29.49
+    ],
+    [
+     0.01004,
+     22.2
+    ],
+    [
+     0.01205,
+     16.89
+    ],
+    [
+     0.01446,
+     12.74
+    ],
+    [
+     0.01756,
+     9.642
+    ],
+    [
+     0.02313,
+     7.046
+    ],
+    [
+     0.03,
+     5.943
+    ],
+    [
+     0.07528,
+     4.007
+    ],
+    [
+     0.1105,
+     3.122
+    ],
+    [
+     0.19,
+     2.39
+    ],
+    [
+     0.3,
+     1.996
+    ]
+   ],
+   "cond": "VIN 5.5 V, 1 uF ceramic at input and output; no minimum is required",
+   "src": "ds",
+   "loc": "p. 9 Fig. 28 output capacitor ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range",
+   "same_as": "NCP114AMX120TCG"
+  }
+ },
+ "notes": [
+  "With active output discharge."
+ ],
+ "package": {
+  "name": "UDFN-4 (1.0 x 1.0 mm, case 517CU)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 18",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the table has no row for this voltage; it gives 365 mV typ at 1.5 V, 245 at 1.85 V and 155 at 2.8 V (p. 3)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figures are of the 2.8 and 3.45 V versions"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

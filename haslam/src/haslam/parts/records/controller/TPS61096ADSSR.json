@@ -1,0 +1,337 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61096ADSSR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61096ADSSR: 1.8-5.5 V input step-up converter with an integrated 30 V, 450 mohm switch and power diode, 1 uA quiescent current, 0.25 or 0.5 A peak current limit by a pin, pulse frequency modulation, output 4.5 to 28 V, 1 V reference, two level shifters, WSON-12 (DSS0012B).",
+ "family": "TPS61096A",
+ "variants": [
+  {
+   "mpn": "TPS61096ADSSR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61096a.pdf",
+   "revision": "SLVSE09A - APRIL 2017 - REVISED APRIL 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "e9119773ca737076ace3c77fbbc1b550c0825b28f9502b8f2db2f708f2f1ddb0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, ILIM, LVI1, LVI2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "SW, VOUT, VOSNS, HVO1, HVO2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.5,
+   "max": 1.7,
+   "cond": "0.2 V hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1.2,
+   "max": 2.5,
+   "cond": "into VIN, not switching, TJ -40 to 85 C; 0.2 typ into VOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.07,
+   "max": 0.3,
+   "cond": "into VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ovp_V": {
+   "min": 28.2,
+   "typ": 29.4,
+   "max": 30.6,
+   "cond": "output overvoltage protection, 0.8 V hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "max": 700.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "ILIM high; 0.15 to 0.35, 0.25 typ, with ILIM low",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "max": 4.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "max": 1.2,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "25 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 72.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 29.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: pulse frequency modulation with a peak current limit",
+   "src": "ds",
+   "loc": "p. 5; operation",
+   "check": "no frequency is printed",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "V_OUT 12 V with R2 100 kohm: R1 = 1100 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "no clock: pulse frequency modulation, no frequency printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DSS0012B)",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "LVI1",
+   "2": "LVI2",
+   "3": "VIN",
+   "4": "SW",
+   "5": "ILIM",
+   "6": "EN",
+   "7": "FB",
+   "8": "VOSNS",
+   "9": "VOUT",
+   "10": "GND",
+   "11": "HVO2",
+   "12": "HVO1",
+   "13": "exposed pad"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    -0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "10",
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "11",
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "12",
+    0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    1,
+    2.65
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DSS0012B land pattern"
+ },
+ "notes": [
+  "The sheet names no net for the exposed pad."
+ ]
+}

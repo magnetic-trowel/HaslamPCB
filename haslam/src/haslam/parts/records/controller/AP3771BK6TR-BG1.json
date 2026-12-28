@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3771BK6TR-BG1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3771BK6TR-BG1: primary-side regulated flyback controller for an external MOSFET, constant voltage and current without optocoupler, cable drop compensation, audio noise suppression, SOT26.",
+ "family": "AP3771",
+ "variants": [
+  {
+   "mpn": "AP3771BK6TR-BG1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/74af05f63d8bd17d8633a39f066222e4.pdf?productCode=C442628",
+   "revision": "DS37281 Rev. 1 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "138c6bb153fd736263baad4fdc5800f74623cf3f4f15fa2c6e68a5acdb45abd9",
+   "note": "copy of the maker's sheet kept by LCSC under C442628"
+  }
+ ],
+ "package": {
+  "name": "SOT26",
+  "body_mm": [
+   3.1,
+   1.7,
+   1.45
+  ],
+  "pins": {
+   "1": "GATE",
+   "2": "GND",
+   "3": "VCC",
+   "4": "CS",
+   "5": "CPC",
+   "6": "FB"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 9"
+ },
+ "params": {
+  "reference_V": {
+   "min": 3.94,
+   "typ": 4.0,
+   "max": 4.06,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 300.0,
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "SOT26",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 13.0,
+   "typ": 15.5,
+   "max": 18.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.5,
+   "typ": 6.5,
+   "max": 7.5,
+   "cond": "lowest operating voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "min": 0.0,
+   "typ": 0.2,
+   "max": 0.6,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 8.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_source_A": {
+   "min": 0.03,
+   "typ": 0.075,
+   "max": 0.12,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "min": 30.0,
+   "typ": 40.0,
+   "max": 50.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 480.0,
+   "typ": 510.0,
+   "max": 540.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 300.0,
+   "typ": 475.0,
+   "max": 800.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 25.0,
+   "typ": 27.5,
+   "max": 30.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fb_ovp_mV": {
+   "min": 5500.0,
+   "typ": 6500.0,
+   "max": 7500.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fb_short_V": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 24.0,
+   "typ": 35.0,
+   "max": 46.0,
+   "cond": "VCC 15 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the chip lengthens the off time as the load falls; the clock follows the inductance and the peak current",
+   "src": "ds",
+   "loc": "p. 3",
+   "method": "text",
+   "check": "No clock row in the table.",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_PEAK = 0.51 V/R_CS, R_CS from the source of the external MOSFET to ground",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "computed: 1 ohm: 0.51 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load; no row in the table."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The rating is 30 V; the table gives the start and lowest operating voltages."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.51 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the rating is given. See tj_abs_max_C."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The divider at the auxiliary winding sets it; no formula was read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

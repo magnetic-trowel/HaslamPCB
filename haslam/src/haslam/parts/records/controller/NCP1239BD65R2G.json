@@ -1,0 +1,353 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1239BD65R2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1239BD65R2G: current-mode flyback controller for an external MOSFET, 65 kHz with frequency foldback and jitter, 650 V start-up source, brown-out detection, over-power compensation, fault input, auto-recovery overload protection, SOIC-7.",
+ "family": "NCP1239",
+ "variants": [
+  {
+   "mpn": "NCP1239BD65R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1239-d.pdf",
+   "revision": "Rev. 26",
+   "retrieved": "2026-12-25",
+   "sha256": "f83ea03b1a461613cf30040bf88eb195d2ff95c2183ca86b990e2e55e1722c88"
+  }
+ ],
+ "package": {
+  "name": "SOIC-7",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "Fault",
+   "2": "FB",
+   "3": "CS",
+   "4": "GND",
+   "5": "DRV",
+   "6": "VCC",
+   "8": "HV"
+  },
+  "src": "ds",
+  "loc": "p. 27 soldering footprint, case 751U"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 60.0,
+   "typ": 65.0,
+   "max": 70.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "max": 2200.0,
+   "cond": "FB 3.2 V, no load at DRV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 650.0,
+   "cond": "pin HV",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "startup_source_mA": {
+   "min": 1.5,
+   "typ": 3.0,
+   "max": 4.5,
+   "cond": "VCC 0.5 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_source_on_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "the start-up source restarts",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.0,
+   "typ": 8.8,
+   "max": 9.4,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 3.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 6.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 6.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.5,
+   "cond": "DRV at 0 V, 1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.5,
+   "cond": "DRV at VCC",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 11.0,
+   "typ": 13.5,
+   "max": 16.0,
+   "cond": "clamp",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 752.0,
+   "typ": 800.0,
+   "max": 848.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "DRV unloaded",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 300.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 76.0,
+   "typ": 80.0,
+   "max": 84.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 100.0,
+   "typ": 110.0,
+   "max": 120.0,
+   "cond": "pin HV rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 93.0,
+   "typ": 101.0,
+   "max": 109.0,
+   "cond": "pin HV falling",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 51.0,
+   "typ": 64.0,
+   "max": 77.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 24.0,
+   "typ": 25.5,
+   "max": 27.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 150.0,
+   "max": 165.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VHV 125 V, VCC 11 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.1,
+   "max": 3.0,
+   "cond": "FB 3.2 V, 1 nF at DRV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "text",
+   "check": "Folds back at light load.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.8 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.6 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.8 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 35 V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum junction temperature is given (tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

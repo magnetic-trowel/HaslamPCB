@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiP32510DT-T1-GE3",
+ "manufacturer": "Vishay",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "SiP32510DT-T1-GE3: 1.2 to 5.5 V, 3 A, 46 mOhm N-channel load switch with slow rise, output discharge and reverse blocking when off, TSOT-23-6 (TSOT23-6).",
+ "family": "Vishay SiP32xxx, slew-rate controlled load switch",
+ "variants": [
+  {
+   "mpn": "SiP32510DT-T1-GE3",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2c7a5199217a4e3bb0c6e3dd7116990b.pdf?productCode=C145264",
+   "revision": "S17-0073-Rev. D, 23-Jan-17",
+   "retrieved": "2026-12-24",
+   "sha256": "a368e6933a41cfd0442b114e69b0fb937ddec69e61d194cf518f6dc33e48bd7e",
+   "note": "copy of the maker's sheet kept by LCSC under C145264"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-6 (TSOT23-6)",
+  "pins": {
+   "1": "OUT",
+   "2": "OUT",
+   "3": "EN",
+   "4": "GND",
+   "5": "IN",
+   "6": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 4 pin configuration; the sheet has no package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN, EN, OUT",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "absolute maximum continuous current, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 46.0,
+   "max": 52.0,
+   "cond": "VIN 5 V, 0.1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 105.0,
+   "max": 180.0,
+   "cond": "VIN 5 V, enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "VIN 5 V, output open, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 1300.0,
+   "typ": 1600.0,
+   "max": 2200.0,
+   "cond": "VIN 3.3 V, 0.1 uF, 10 ohm, 10 to 90 %, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 217.0,
+   "max": 280.0,
+   "cond": "disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "max": 10.0,
+   "cond": "VOUT 5 V, VIN 0 V, disabled, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "all leads soldered to the board",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 6.0,
+   "cond": "1 ms, 10 % duty cycle, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_1V2_uA": {
+   "typ": 10.5,
+   "max": 17.0,
+   "cond": "VIN 1.2 V, enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VIN 5 V, output at ground, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "VIN 5 V; 0.9 V at 1.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "VIN 5 V; 0.3 V at 1.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_off_us": {
+   "max": 1.0,
+   "cond": "delay, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 45.0,
+   "max": 53.0,
+   "cond": "VIN 1.8 V, 0.1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_tempco_ppm_C": {
+   "typ": 3570.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 400.0,
+   "cond": "delay, VIN 3.3 V, 0.1 uF, 10 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -39.97,
+     37.98
+    ],
+    [
+     -2.712,
+     43.34
+    ],
+    [
+     18.66,
+     46.83
+    ],
+    [
+     25.03,
+     47.81
+    ],
+    [
+     31.04,
+     48.61
+    ],
+    [
+     46.42,
+     50.44
+    ],
+    [
+     54.06,
+     51.51
+    ],
+    [
+     72.92,
+     54.38
+    ],
+    [
+     100.3,
+     58.66
+    ]
+   ],
+   "cond": "typical, VIN 5 V, 0.1 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Fig. 13",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.8,
+     45.0
+    ],
+    [
+     2.5,
+     44.0
+    ],
+    [
+     3.6,
+     44.0
+    ],
+    [
+     4.3,
+     44.0
+    ],
+    [
+     5.0,
+     46.0
+    ]
+   ],
+   "cond": "typical, 0.1 A, 25 C",
+   "method": "table",
+   "loc": "p. 3 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

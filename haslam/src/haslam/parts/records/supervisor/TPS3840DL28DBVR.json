@@ -1,0 +1,367 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3840DL28DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TPS3840DL28DBVR: Supervisor for supplies to 10 V with 300 nA supply current, 2.8 V, open drain, active low, 50 us or set by a capacitor, manual reset, SOT-23-5 (DBV0005A).",
+ "family": "TPS3840",
+ "variants": [
+  {
+   "mpn": "TPS3840PL16DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL18DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL25DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL27DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL28DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL29DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL31DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL43DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PL45DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL16DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL20DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL25DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL27DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL28DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS3840DL29DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL31DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL44DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840DL45DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PH27DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PH30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3840PH45DBVR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3840.pdf",
+   "revision": "SNVSB03E - DECEMBER 2018 - REVISED MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "052f98de1256ff235b09499ae54008e1113a9f0bd55fe826165c6c0e628020c0"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "RESET",
+   "2": "VDD",
+   "3": "GND",
+   "4": "MR",
+   "5": "CT"
+  },
+  "src": "ds",
+  "loc": "p. 49 DBV0005A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.758,
+   "typ": 2.8,
+   "max": 2.842,
+   "cond": "falling, -40 to 125 C; typical value and accuracy of 1.5 %",
+   "src": "ds",
+   "loc": "p. 30 table 9-2 and p. 6 accuracy",
+   "method": "computed"
+  },
+  "threshold_tolerance_pct": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "hysteresis_mV": {
+   "min": 75.0,
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "threshold of 1.6 to 3.0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "max": 0.05,
+   "cond": "CT open",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "valid_output_V": {
+   "max": 0.95,
+   "cond": "5.6 uA; output low from this supply on",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.2,
+   "cond": "2 mA, supply 1.5 to 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.5,
+   "max": 10.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "supply_A": {
+   "typ": 3e-07,
+   "max": 7e-07,
+   "cond": "supply above the threshold and hysteresis, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 7e-07,
+   "cond": "supply above the threshold and hysteresis, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "to 10 % below the threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 187.5,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "reset_timeout_10nF_ms": {
+   "typ": 6.2,
+   "cond": "10 nF at CT",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "glitch_us": {
+   "typ": 10.0,
+   "cond": "longest dip that gives no reset",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "glitch_at_pct": {
+   "typ": 5.0,
+   "cond": "depth below the threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_delay_us": {
+   "min": 100.0,
+   "typ": 220.0,
+   "max": 350.0,
+   "cond": "from a supply below 1.5 V to the release, CT open; a capacitor at CT adds its time-out",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "mr_low_V": {
+   "max": 0.6,
+   "cond": "supply 1.5 to 10 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "mr_high_ratio": {
+   "min": 0.7,
+   "cond": "of the supply",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "mr_pulse_ns": {
+   "typ": 300.0,
+   "cond": "supply 1.5 to 10 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "mr_pullup_kohm": {
+   "typ": 100.0,
+   "cond": "to the supply",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "timeout_resistance_kohm": {
+   "min": 350.0,
+   "typ": 500.0,
+   "max": 650.0,
+   "cond": "inside the CT pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 109.2,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "open_drain_leakage_uA": {
+   "max": 0.09,
+   "cond": "5.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "timeout_setting": {
+   "expr": "tD_s = 618937*CT_F + 50e-6",
+   "src": "ds",
+   "loc": "p. 18 equation 4",
+   "method": "text",
+   "check": "10 nF gives 6.24 ms (table: 6.2 ms); limits: tD_min = 1.022*RCT_min*CT_min, tD_max = 1.347*RCT_max*CT_max plus the time without a capacitor (equations 6 and 7); 10 uF at most"
+  }
+ },
+ "gaps": [
+  {
+   "key": "ambient_max_C",
+   "reason": "The sheet gives the range for the junction and takes it as equal to the ambient."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 6-32 is measured on TPS3840PL28 alone; the table gives one point, glitch_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

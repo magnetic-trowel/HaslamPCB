@@ -1,0 +1,463 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5160DNTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5160DNTR: 4.5-65 V input, 2 A synchronous step-down (buck or fly-buck) converter with integrated 0.29/0.13 ohm switches, adaptive constant on time with the frequency set by a resistor, diode emulation or forced continuous conduction by the FPWM pin, 2 V reference, adjustable output, WSON-12 (DNT0012B).",
+ "family": "LM5160/LM5160A (A: external bias of VCC allowed; one data sheet)",
+ "variants": [
+  {
+   "mpn": "LM5160DNTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5160ADNTR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5160.pdf",
+   "revision": "SNVSA03E - OCTOBER 2014 - REVISED OCTOBER 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "43e329f968d42caab7e133474b0d723749bee642009b6f24c19013c8c9f54d3e"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM965",
+   "revision": "SNVM965 \"LM5160 unencrypted PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "6a10250ffb36cfc0e4a77fbf05b249359b5b161d2ebcc89460b55b1c9997743e",
+   "note": "lm5160.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "VIN, EN/UVLO, RON",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 70.0,
+   "cond": "SW; -3 V for 20 ns",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 24.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 11.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 90.7,
+   "cond": "VIN 24 V, EN/UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2300.0,
+   "max": 2840.0,
+   "cond": "VIN 24 V, VFB 3 V, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.47,
+   "typ": 7.5,
+   "max": 8.52,
+   "cond": "VIN 24 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_uvlo_V": {
+   "typ": 3.98,
+   "max": 4.1,
+   "cond": "VCC rising, 185 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 290.0,
+   "cond": "BST - SW 7 V, 1 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 130.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.125,
+   "typ": 2.5,
+   "max": 2.875,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high side), then an off time that depends on FB and VIN"
+  },
+  "current_limit_valley_A": {
+   "min": 1.9,
+   "typ": 2.5,
+   "max": 3.0,
+   "cond": "low side, sourcing",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_limit_off_time_us": {
+   "min": 2.18,
+   "typ": 3.5,
+   "max": 5.12,
+   "cond": "FB 1 V, VIN 24 V; 29 typ at FB 0 V, VIN 65 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_negative_A": {
+   "typ": 5.4,
+   "cond": "magnitude, sinking current limit of the low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.977,
+   "typ": 2.0,
+   "max": 2.017,
+   "cond": "VIN 24 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 105.0,
+   "cond": "error correction amplifier",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_current_uA": {
+   "min": 7.63,
+   "typ": 10.2,
+   "max": 12.5,
+   "cond": "out of SS",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.213,
+   "typ": 1.24,
+   "max": 1.277,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_hyst_uA": {
+   "min": 15.0,
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "EN/UVLO 1.4 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 170.0,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_ns": {
+   "min": 312.0,
+   "typ": 428.0,
+   "max": 520.0,
+   "cond": "VIN 24 V, RON 100 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 150.0,
+   "cond": "recommended smallest programmed on time, at the highest input",
+   "src": "ds",
+   "loc": "p. 13 text",
+   "method": "text"
+  },
+  "clock_range_kHz": {
+   "max": 1000.0,
+   "cond": "adjustable up to this",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "model_reference_V": {
+   "typ": 2.0,
+   "cond": "the soft-start voltage, up to 2 V",
+   "src": "model",
+   "loc": "lm5160.lib: E_U5_ABM165 VREF 0 VALUE { IF(V(SS) < 2, V(SS), 2)",
+   "method": "model"
+  },
+  "model_uvlo_threshold_V": {
+   "typ": 1.24,
+   "cond": "EN/UVLO rising",
+   "src": "model",
+   "loc": "lm5160.lib: V_U4_V84 U4_N16731170 0 1.24",
+   "method": "model"
+  },
+  "model_uvlo_hyst_uA": {
+   "typ": 20.0,
+   "cond": "into the divider above the threshold",
+   "src": "model",
+   "loc": "lm5160.lib: VALUE { IF(V(EN_UVLO) > 1.24, 20u, 0 )",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 300.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "lm5160.lib: .MODEL _U1_S5 Ron=0.3",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 150.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "lm5160.lib: .MODEL _U1_S9 Ron=0.15",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = V_OUT/(1e-10*R_ON), t_ON = 1e-10*R_ON/V_IN (Hz, V, ohm, s); keep t_ON above 150 ns at the highest input",
+   "src": "ds",
+   "loc": "eq. 3, 4 and 12",
+   "check": "V_OUT 5 V, 300 kHz: R_ON = 5/(300e3*1e-10) = 167 kohm (computed), as in the sheet",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 18 eq. 9",
+   "check": "V_OUT 5 V with R_FB1 2 kohm: R_FB2 = 3 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM965",
+   "kind": "spice",
+   "note": "LM5160 unencrypted PSpice transient model, lm5160.lib; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM692",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "set by the resistor at RON; see clock_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DNT0012B)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "AGND",
+   "2": "PGND",
+   "3": "VIN",
+   "4": "EN/UVLO",
+   "5": "RON",
+   "6": "SS",
+   "7": "FPWM",
+   "8": "FB",
+   "9": "VCC",
+   "10": "BST",
+   "11": "SW",
+   "12": "SW",
+   "13": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "12",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 37 DNT0012B land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "switch_low_side_mohm",
+    "model_switch_low_side_mohm"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "switch_low_side_mohm: the data sheet gives typ 130 (1 A; p. 6 Specifications), the maker's model typ 150 (low-side switch)."
+  }
+ ]
+}

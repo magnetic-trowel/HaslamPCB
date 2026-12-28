@@ -1,0 +1,1115 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP59152DSADJR4G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP59152DSADJR4G: 1.5 A low-dropout regulator with enable and reverse-current protection, adjustable output, 2.24-13.5 V input, TO-263-5 (D2PAK-5, case 936A-02).",
+ "family": "NCP59150",
+ "variants": [
+  {
+   "mpn": "NCP59151DS33R4G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP59152DSADJR4G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp59150-d.pdf",
+   "revision": "June, 2024 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "566d4c2c979874fd7bd7c26eb6f575241492c18918964ad642a47e91f0eeb6d3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.24,
+   "max": 13.5,
+   "cond": "at least the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "EN at 0.5 V or less",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions; the absolute maximum table prints the same",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 52.0,
+   "cond": "D2PAK-5, 100 mm2 of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.1,
+   "cond": "D2PAK-5; junction to case",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 47.0,
+   "cond": "ceramic; at least 5 mA of load",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "vout_V": {
+   "min": 1.24,
+   "cond": "from the reference; the sheet gives no upper end",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.209,
+   "typ": 1.24,
+   "max": 1.271,
+   "cond": "D2PAK, -40 to 125 C; 1.221 to 1.259 at 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.75,
+     350.0
+    ],
+    [
+     1.5,
+     500.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP59151DS33R4G"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.75,
+     175.0
+    ],
+    [
+     1.5,
+     300.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP59151DS33R4G"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05066,
+     100.7
+    ],
+    [
+     0.136,
+     121.3
+    ],
+    [
+     0.1922,
+     132.5
+    ],
+    [
+     0.2739,
+     146.8
+    ],
+    [
+     0.488,
+     180.2
+    ],
+    [
+     0.6778,
+     207.9
+    ],
+    [
+     0.9166,
+     239.8
+    ],
+    [
+     1.5,
+     313.5
+    ]
+   ],
+   "cond": "VOUT 2.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 4. dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range",
+   "same_as": "NCP59151DS33R4G"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.009345,
+     1072.0
+    ],
+    [
+     0.03926,
+     1415.0
+    ],
+    [
+     0.1585,
+     2745.0
+    ],
+    [
+     0.2188,
+     3461.0
+    ],
+    [
+     0.2492,
+     3852.0
+    ],
+    [
+     0.3112,
+     4718.0
+    ],
+    [
+     0.4682,
+     7097.0
+    ],
+    [
+     0.7184,
+     10790.0
+    ],
+    [
+     0.8747,
+     13300.0
+    ],
+    [
+     1.031,
+     15970.0
+    ],
+    [
+     1.25,
+     20040.0
+    ],
+    [
+     1.5,
+     25180.0
+    ]
+   ],
+   "cond": "VOUT 1.24 V",
+   "src": "ds",
+   "loc": "p. 5 Figure 8. ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range",
+   "same_as": "NCP59151DS33R4G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.04,
+     62.46
+    ],
+    [
+     10.33,
+     62.21
+    ],
+    [
+     10.63,
+     63.35
+    ],
+    [
+     10.98,
+     62.54
+    ],
+    [
+     11.58,
+     63.1
+    ],
+    [
+     11.92,
+     62.65
+    ],
+    [
+     12.26,
+     63.25
+    ],
+    [
+     12.94,
+     62.14
+    ],
+    [
+     13.36,
+     63.66
+    ],
+    [
+     13.75,
+     62.87
+    ],
+    [
+     14.2,
+     63.65
+    ],
+    [
+     14.92,
+     63.04
+    ],
+    [
+     15.41,
+     64.23
+    ],
+    [
+     15.91,
+     63.28
+    ],
+    [
+     16.84,
+     63.76
+    ],
+    [
+     17.33,
+     62.31
+    ],
+    [
+     17.83,
+     63.66
+    ],
+    [
+     18.35,
+     63.82
+    ],
+    [
+     18.88,
+     64.64
+    ],
+    [
+     19.43,
+     63.91
+    ],
+    [
+     19.99,
+     64.2
+    ],
+    [
+     20.81,
+     63.26
+    ],
+    [
+     21.24,
+     63.67
+    ],
+    [
+     21.78,
+     64.92
+    ],
+    [
+     22.41,
+     63.95
+    ],
+    [
+     22.9,
+     63.9
+    ],
+    [
+     23.67,
+     64.29
+    ],
+    [
+     24.49,
+     65.71
+    ],
+    [
+     26.59,
+     63.6
+    ],
+    [
+     27.46,
+     64.64
+    ],
+    [
+     28.25,
+     64.14
+    ],
+    [
+     29.07,
+     64.61
+    ],
+    [
+     29.81,
+     63.08
+    ],
+    [
+     30.35,
+     62.78
+    ],
+    [
+     30.78,
+     62.9
+    ],
+    [
+     31.67,
+     65.18
+    ],
+    [
+     32.36,
+     63.02
+    ],
+    [
+     32.59,
+     62.72
+    ],
+    [
+     32.82,
+     63.3
+    ],
+    [
+     33.41,
+     66.08
+    ],
+    [
+     33.63,
+     66.46
+    ],
+    [
+     36.4,
+     64.49
+    ],
+    [
+     37.59,
+     66.38
+    ],
+    [
+     38.81,
+     65.33
+    ],
+    [
+     39.93,
+     65.96
+    ],
+    [
+     41.08,
+     65.4
+    ],
+    [
+     42.28,
+     66.63
+    ],
+    [
+     43.51,
+     66.25
+    ],
+    [
+     44.76,
+     67.73
+    ],
+    [
+     46.23,
+     65.75
+    ],
+    [
+     47.57,
+     66.45
+    ],
+    [
+     50.19,
+     65.96
+    ],
+    [
+     51.63,
+     67.1
+    ],
+    [
+     53.13,
+     66.15
+    ],
+    [
+     54.88,
+     67.29
+    ],
+    [
+     57.89,
+     66.63
+    ],
+    [
+     59.75,
+     67.48
+    ],
+    [
+     61.71,
+     66.07
+    ],
+    [
+     63.95,
+     67.3
+    ],
+    [
+     70.42,
+     68.6
+    ],
+    [
+     72.97,
+     68.11
+    ],
+    [
+     75.09,
+     66.47
+    ],
+    [
+     77.55,
+     68.36
+    ],
+    [
+     81.52,
+     66.23
+    ],
+    [
+     82.11,
+     66.45
+    ],
+    [
+     84.18,
+     68.77
+    ],
+    [
+     86.62,
+     68.08
+    ],
+    [
+     89.14,
+     69.94
+    ],
+    [
+     91.71,
+     68.58
+    ],
+    [
+     95.01,
+     69.77
+    ],
+    [
+     100.6,
+     67.99
+    ],
+    [
+     105.4,
+     68.99
+    ],
+    [
+     111.2,
+     68.49
+    ],
+    [
+     115.6,
+     70.7
+    ],
+    [
+     119.0,
+     67.86
+    ],
+    [
+     122.4,
+     69.62
+    ],
+    [
+     132.0,
+     71.19
+    ],
+    [
+     133.9,
+     70.94
+    ],
+    [
+     137.2,
+     69.06
+    ],
+    [
+     141.7,
+     68.84
+    ],
+    [
+     144.7,
+     71.51
+    ],
+    [
+     146.3,
+     72.12
+    ],
+    [
+     149.5,
+     70.67
+    ],
+    [
+     153.2,
+     69.96
+    ],
+    [
+     154.9,
+     70.16
+    ],
+    [
+     158.8,
+     72.12
+    ],
+    [
+     163.4,
+     70.67
+    ],
+    [
+     168.1,
+     71.36
+    ],
+    [
+     173.0,
+     69.97
+    ],
+    [
+     178.1,
+     70.95
+    ],
+    [
+     183.2,
+     70.98
+    ],
+    [
+     188.5,
+     73.57
+    ],
+    [
+     198.9,
+     73.86
+    ],
+    [
+     206.8,
+     72.67
+    ],
+    [
+     216.7,
+     74.21
+    ],
+    [
+     218.2,
+     73.9
+    ],
+    [
+     223.8,
+     70.88
+    ],
+    [
+     231.7,
+     72.97
+    ],
+    [
+     248.9,
+     72.35
+    ],
+    [
+     258.0,
+     73.26
+    ],
+    [
+     266.4,
+     71.01
+    ],
+    [
+     277.1,
+     73.46
+    ],
+    [
+     283.1,
+     74.07
+    ],
+    [
+     298.6,
+     71.8
+    ],
+    [
+     307.3,
+     73.5
+    ],
+    [
+     318.5,
+     72.54
+    ],
+    [
+     338.4,
+     73.35
+    ],
+    [
+     366.9,
+     72.94
+    ],
+    [
+     376.6,
+     72.3
+    ],
+    [
+     387.4,
+     70.19
+    ],
+    [
+     398.7,
+     72.46
+    ],
+    [
+     413.2,
+     73.09
+    ],
+    [
+     423.6,
+     73.01
+    ],
+    [
+     447.0,
+     71.67
+    ],
+    [
+     473.2,
+     71.36
+    ],
+    [
+     486.9,
+     71.74
+    ],
+    [
+     511.9,
+     71.26
+    ],
+    [
+     528.6,
+     71.99
+    ],
+    [
+     545.9,
+     69.78
+    ],
+    [
+     561.6,
+     69.75
+    ],
+    [
+     577.7,
+     68.84
+    ],
+    [
+     596.6,
+     69.75
+    ],
+    [
+     643.0,
+     68.29
+    ],
+    [
+     668.8,
+     68.61
+    ],
+    [
+     695.6,
+     67.21
+    ],
+    [
+     747.1,
+     66.57
+    ],
+    [
+     771.5,
+     65.05
+    ],
+    [
+     793.7,
+     66.38
+    ],
+    [
+     809.2,
+     66.48
+    ],
+    [
+     840.5,
+     65.4
+    ],
+    [
+     871.1,
+     65.59
+    ],
+    [
+     921.8,
+     64.16
+    ],
+    [
+     972.5,
+     65.87
+    ],
+    [
+     1004.0,
+     64.04
+    ],
+    [
+     1033.0,
+     63.18
+    ],
+    [
+     1181.0,
+     63.18
+    ],
+    [
+     1226.0,
+     61.49
+    ],
+    [
+     1294.0,
+     61.96
+    ],
+    [
+     1346.0,
+     60.87
+    ],
+    [
+     1450.0,
+     61.1
+    ],
+    [
+     1498.0,
+     59.44
+    ],
+    [
+     1552.0,
+     60.41
+    ],
+    [
+     1709.0,
+     58.89
+    ],
+    [
+     1803.0,
+     58.62
+    ],
+    [
+     1882.0,
+     57.83
+    ],
+    [
+     1993.0,
+     58.02
+    ],
+    [
+     2102.0,
+     57.26
+    ],
+    [
+     2306.0,
+     56.75
+    ],
+    [
+     2424.0,
+     55.92
+    ],
+    [
+     2567.0,
+     55.87
+    ],
+    [
+     2919.0,
+     54.45
+    ],
+    [
+     3068.0,
+     54.29
+    ],
+    [
+     4199.0,
+     51.23
+    ],
+    [
+     4368.0,
+     51.19
+    ],
+    [
+     5605.0,
+     48.87
+    ],
+    [
+     8662.0,
+     45.34
+    ],
+    [
+     12470.0,
+     42.61
+    ],
+    [
+     14950.0,
+     41.36
+    ],
+    [
+     18200.0,
+     40.08
+    ],
+    [
+     24030.0,
+     38.43
+    ],
+    [
+     36480.0,
+     35.97
+    ],
+    [
+     48540.0,
+     33.79
+    ],
+    [
+     62290.0,
+     31.54
+    ],
+    [
+     74720.0,
+     29.53
+    ],
+    [
+     92220.0,
+     27.08
+    ],
+    [
+     108700.0,
+     25.05
+    ],
+    [
+     123200.0,
+     23.57
+    ],
+    [
+     136500.0,
+     22.44
+    ],
+    [
+     150900.0,
+     21.41
+    ],
+    [
+     167300.0,
+     20.51
+    ],
+    [
+     199400.0,
+     19.32
+    ],
+    [
+     229800.0,
+     18.71
+    ],
+    [
+     279700.0,
+     18.4
+    ],
+    [
+     324800.0,
+     18.52
+    ],
+    [
+     503800.0,
+     19.59
+    ],
+    [
+     610900.0,
+     20.38
+    ],
+    [
+     763300.0,
+     21.61
+    ],
+    [
+     815500.0,
+     21.84
+    ],
+    [
+     995900.0,
+     23.25
+    ]
+   ],
+   "cond": "VOUT 2.5 V, VIN 3.5 V, 1.5 A, 47 uF",
+   "src": "ds",
+   "loc": "p. 7 Figure 18. PSRR vs. frequency",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range",
+   "same_as": "NCP59151DS33R4G"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 1.24*(1 + R1/R2) + I_ADJ*R1, R1 from VOUT to ADJ, R2 from ADJ to ground",
+   "loc": "p. 8 and 9",
+   "check": "R1 = R2, no ADJ current: 2.48 V (computed)"
+  }
+ },
+ "package": {
+  "name": "TO-263-5 (D2PAK-5, case 936A-02)",
+  "pins": {
+   "1": "EN",
+   "2": "VIN",
+   "3": "GND",
+   "4": "VOUT",
+   "5": "ADJ",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -6.485,
+    -3.404,
+    3.05,
+    1.016
+   ],
+   [
+    "2",
+    -6.485,
+    -1.702,
+    3.05,
+    1.016
+   ],
+   [
+    "3",
+    -6.485,
+    0.0,
+    3.05,
+    1.016
+   ],
+   [
+    "4",
+    -6.485,
+    1.702,
+    3.05,
+    1.016
+   ],
+   [
+    "5",
+    -6.485,
+    3.404,
+    3.05,
+    1.016
+   ],
+   [
+    "TAB",
+    3.82,
+    0,
+    8.38,
+    10.49
+   ]
+  ],
+  "body_mm": [
+   10.02,
+   9.194,
+   4.572
+  ]
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the table gives the ground current at 1.5 A only; Figure 8 (p. 5) shows about 1 mA near no load"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.02 % typical, 0.5 % at most of the output from 1 V above it to 13.5 V (p. 4)"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.2 % typical, 1.0 % at most of the output from 10 mA to 1.5 A (p. 4)"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the tables have no row; Figure 18 (p. 7) shows it"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the part is made for ceramic capacitors; the sheet gives no limits (p. 8)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ground_current_vs_current"
+   ],
+   "says": "At 1.5 A the table on p. 4 gives 40 mA typical, Figure 8 on p. 5 shows about 25 mA for a 1.24 V output.",
+   "used": "both curves are kept"
+  }
+ ],
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.75: table 175, figure 217.5; 1.5: table 300, figure 313.5. The figure curve is used between them."
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63051RMWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63051RMWR: 2.5-5.5 V input buck-boost converter with one inductor and four integrated switches, 3.3 V fixed output, 0.5 A, 2.5 MHz, adjustable soft start, power save mode by a pin, power good, VQFN-HR-12 (RMW0012A).",
+ "family": "TPS63050 (adjustable) and TPS63051 (3.3 V)",
+ "variants": [
+  {
+   "mpn": "TPS63050YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63050RMWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63051YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS63051RMWR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63050.pdf",
+   "revision": "SLVSAM8D - JULY 2013 - REVISED AUGUST 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "3356d4bff802a2e9029ab09b3e78d28b994ae93b1c5c1d56a2406f4db3325642"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN, L1, EN, VOUT, FB, PFM/PWM",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "L1, L2; L2 9.5 V as a transient",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "typ": 0.5,
+   "cond": "both current limit pins high",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 43.0,
+   "max": 65.0,
+   "cond": "into VIN, VIN 3.6 V, VOUT 3.3 V, no load; into VOUT 10",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.6,
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 145.0,
+   "cond": "input side, 500 mA; 95 on the output side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "cond": "input side, 500 mA; 115 on the output side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.55,
+   "max": 1.4,
+   "cond": "step-up mode, VIN 2.7 to 3.3 V, VOUT 3.3 V, both current limit pins high; the sheet does not mark the columns in its text",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "input"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "inductor_uH": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 3.27,
+   "typ": 3.3,
+   "max": 3.34,
+   "cond": "PWM mode; up to 3.39 in PFM mode",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 30.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 8.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2500 kHz: period 400 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS63050: V_OUT = 0.8 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground, near 200 kohm; fixed output of the TPS63051: divider inside, FB tied to V_OUT",
+   "src": "ds",
+   "loc": "p. 18 eq. 7",
+   "check": "V_OUT 3.3 V with R2 200 kohm: R1 = 625 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "printed for the adjustable version only; in a fixed version the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-12 (RMW0012A)",
+  "body_mm": [
+   2.5,
+   2.5,
+   1
+  ],
+  "pins": {
+   "1": "L1",
+   "2": "GND",
+   "3": "L2",
+   "4": "VOUT",
+   "5": "FB",
+   "6": "PFM/PWM",
+   "7": "SS",
+   "8": "PG",
+   "9": "GND",
+   "10": "ILIM0",
+   "11": "EN",
+   "12": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.15,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.15,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.15,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -0.25,
+    1.15,
+    0.25,
+    0.6
+   ],
+   [
+    "6",
+    0.25,
+    1.15,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    1.15,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.15,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.15,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.15,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0.25,
+    -1.15,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    -0.25,
+    -1.15,
+    0.25,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 RMW0012A land pattern"
+ }
+}

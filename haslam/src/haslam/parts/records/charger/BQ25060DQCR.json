@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25060DQCR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25060DQCR: 1 A linear charger for one lithium cell, 4.2 V, power path through an external battery transistor, 4.9 V 60 mA output, 30 V input rating, WSON-10 (DQC0010A).",
+ "family": "bq25060",
+ "variants": [
+  {
+   "mpn": "BQ25060DQCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25060.pdf",
+   "revision": "SLUSA32 - MAY 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "29e6b6f949240583f33436691c76a5b6dff54f9b88a79d0b2bdadc17d3a97994"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.4,
+   "max": 10.2,
+   "cond": "IN operating voltage range, recommended",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 3.25,
+   "typ": 3.4,
+   "max": 3.55,
+   "cond": "VIN 0 to 4 V",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vreg_V": {
+   "min": 4.179,
+   "typ": 4.2,
+   "max": 4.221,
+   "cond": "TA 25 C; 4.16 minimum from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "icharge_max_A": {
+   "min": 0.1,
+   "max": 1.0,
+   "cond": "programmable range, RISET 1 to 10 kohm",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "prog_gain_V": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "input current limit or fast charge current times RISET",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "rprog_kohm": {
+   "min": 1.0,
+   "max": 10.0,
+   "cond": "RISET, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "power path control off, BGATE at VSS; 2.9 typ with it",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "iprecharge_A": {
+   "min": 0.0415,
+   "typ": 0.045,
+   "max": 0.0485,
+   "cond": "BGATE at VSS; 37 mA typ with the battery transistor",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "iterm_ratio": {
+   "min": 0.075,
+   "typ": 0.105,
+   "max": 0.135,
+   "cond": "of the input current limit, 100 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "quiescent_uA": {
+   "max": 3000.0,
+   "cond": "VIN 6 V, no load",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "battery_leakage_uA": {
+   "max": 6.0,
+   "cond": "VIN 0 V, TJ 85 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_dpm_V": {
+   "min": 4.2,
+   "typ": 4.3,
+   "max": 4.4,
+   "cond": "the charge current falls to hold the input here",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "ldo_V": {
+   "min": 4.7,
+   "typ": 4.9,
+   "max": 5.1,
+   "cond": "VIN 5.5 V, 0 to 50 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 125.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 58.7,
+   "cond": "JEDEC board with a 2 by 3 via matrix under the pad",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "rds_on_mohm": {
+   "typ": 667,
+   "max": 1200,
+   "cond": "500 mV typ, 900 max from IN to OUT at 0.75 A",
+   "src": "ds",
+   "loc": "p. 3 dropout",
+   "method": "computed"
+  },
+  "recharge_drop_V": {
+   "min": 0.065,
+   "typ": 0.1,
+   "max": 0.13,
+   "cond": "below the regulated voltage",
+   "src": "ds",
+   "loc": "p. 3 recharge detection threshold",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_IN,LIM = K_ISET/R_ISET, K_ISET = 1000 A*ohm, EN at VSS; 467 mA typ with EN open",
+   "src": "ds",
+   "loc": "p. 17 eq. 5",
+   "check": "R_ISET 2 kohm: 0.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "iprecharge_ratio",
+   "reason": "a fixed current, see iprecharge_A"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DQC0010A)",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "ISET",
+   "3": "VSS",
+   "4": "LDO",
+   "5": "NC",
+   "6": "BAT",
+   "7": "EN",
+   "8": "CHG",
+   "9": "BGATE",
+   "10": "OUT",
+   "11": "VSS (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    0.0,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -0.95,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    0.95,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    0.0,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0.95,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "10",
+    0.95,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    0.84,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DQC0010A land pattern"
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2673S-5.0/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2673S-5.0: 8-40 V input, 3 A non-synchronous (external Schottky) step-down converter with an integrated 0.12 ohm high-side switch, 260 kHz fixed frequency, internal voltage-mode compensation, 5 V fixed output, resistor-set current limit and soft-start pin, TO-263-7 (KTW0007B).",
+ "family": "LM2673 (fixed 3.3, 5, 12 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM2673S-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2673S-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2673S-5.0/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2673S-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2673SD-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2673T-ADJ/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2673.pdf",
+   "revision": "SNVS030O - APRIL 2000 - REVISED JUNE 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0d2838b8538afc10ecf0c5a5242b52ef4deb053a5561d00e6bc5270eb05726d2"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "title of the sheet; its characteristics table prints 5 A as the load range",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 260.0,
+   "max": 280.0,
+   "cond": "typical at 25 C, limits -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "max": 140.0,
+   "cond": "5 A, 25 C; 0.225 ohm max from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 4200.0,
+   "max": 6000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 91.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.5,
+   "typ": 6.3,
+   "max": 7.6,
+   "cond": "R_ADJ 5.6 kohm, 25 C; 5.3 to 8.1 A from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (switch), pulse by pulse"
+  },
+  "current_limit_adjust_V": {
+   "min": 1.181,
+   "typ": 1.21,
+   "max": 1.229,
+   "cond": "Current_adjust pin, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 3.7,
+   "max": 6.9,
+   "cond": "out of SS; limit from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_threshold_V": {
+   "min": 0.53,
+   "typ": 0.63,
+   "max": 0.74,
+   "cond": "switching starts; limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_V": {
+   "min": 8.0,
+   "max": 40.0,
+   "cond": "range of the output specification",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "25 C, 8 to 40 V, 0.1 to 5 A; 4.85 to 5.15 V from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.0,
+   "cond": "TO-263 on 0.4896 in2 of 1 oz copper; 56 on 0.136 in2, 26 on 1.0064 in2",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.0,
+   "cond": "TO-263",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 260 kHz typ, 225 to 280 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "260 kHz, V_IN 12 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 1603 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "ADJ: V_OUT = 1.21 V*(1 + R2/R1), R1 (1 kohm recommended) from FB to ground, R2 from V_OUT to FB; fixed versions: FB to the output capacitor",
+   "src": "ds",
+   "loc": "p. 22",
+   "check": "R1 1 kohm, R2 11.23 kohm: 1.21*12.23 = 14.80 V (computed); the example of the sheet asks for 14.8 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_CL = 37125/R_ADJ (A, ohm)",
+   "src": "ds",
+   "loc": "p. 6 note 1",
+   "check": "R_ADJ 5.6 kohm: 37125/5600 = 6.63 A (computed); the table gives 6.3 A typ"
+  },
+  "soft_start": {
+   "expr": "C_SS = 3.7 uA*t_SS/(0.63 V + 2.6 V*(V_OUT + V_D)/V_IN), V_D the drop of the diode, 0.5 V",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "check": "10 ms, V_IN 24 V, V_OUT 5 V: 30.2 nF (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.21 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TO-263-7 (KTW0007B)",
+  "body_mm": [
+   10.16,
+   8.64,
+   4.57
+  ],
+  "pins": {
+   "1": "Switch_output",
+   "2": "Input",
+   "3": "CB",
+   "4": "GND",
+   "5": "Current_adjust",
+   "6": "FB",
+   "7": "SS",
+   "TAB": "GROUND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    6.2225,
+    3.81,
+    2.16,
+    0.91
+   ],
+   [
+    "2",
+    6.2225,
+    2.54,
+    2.16,
+    0.91
+   ],
+   [
+    "3",
+    6.2225,
+    1.27,
+    2.16,
+    0.91
+   ],
+   [
+    "4",
+    6.2225,
+    0.0,
+    2.16,
+    0.91
+   ],
+   [
+    "5",
+    6.2225,
+    -1.27,
+    2.16,
+    0.91
+   ],
+   [
+    "6",
+    6.2225,
+    -2.54,
+    2.16,
+    0.91
+   ],
+   [
+    "7",
+    6.2225,
+    -3.81,
+    2.16,
+    0.91
+   ],
+   [
+    "TAB",
+    -2.0975,
+    0,
+    10.41,
+    10.8
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 KTW0007B land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "current_limit_A"
+   ],
+   "says": "current_limit_A: the table has 6.3 A typ at 5.6 kohm, the equation in its note gives 6.63 A (p. 6); they disagree by 5 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "A part number with X after the package letters is the same part on a reel."
+ ]
+}

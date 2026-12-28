@@ -1,0 +1,335 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2734YMK/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2734YMK: 3-20 V input, 1 A non-synchronous (external Schottky) step-down converter with an integrated high-side switch, 550 kHz fixed-frequency peak current mode, internal compensation and soft start, 0.8 V reference, SOT-23-THIN-6 (DDC0006A).",
+ "family": "LM2734X (1.6 MHz) and LM2734Y (550 kHz)",
+ "variants": [
+  {
+   "mpn": "LM2734XMK/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2734YMK/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2734.pdf",
+   "revision": "SNVS288K - SEPTEMBER 2004 - REVISED SEPTEMBER 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "737a26f91c5434f99fc620f20fa86fa9fdc8a251f4f39394f8ba1933d378af8e"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM837",
+   "revision": "SNVM837 \"LM2734Y PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "029c149a5cb6a4f39d29c0deb74cfb38042a9c03d9c9f31587478db73e9a6edf",
+   "note": "LM2734Y_trans.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 13.0,
+   "cond": "on times as low as this, says the text; no row in the table",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vin_V": {
+   "min": 3.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 24.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 24.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "FB, over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 10.0,
+   "max": 250.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.74,
+   "max": 2.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "typ": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "BOOST to SW 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.7,
+   "max": 2.5,
+   "cond": "BOOST to SW 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 2500.0,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.03,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 158.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 46.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 29.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 550.0,
+   "max": 660.0,
+   "cond": "Y version, over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 96.0,
+   "cond": "Y version, min over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_min_pct": {
+   "typ": 1.0,
+   "cond": "Y version",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 0.8,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LM2734Y_trans.lib: VREF 3 GND DC = 0.8",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 2.74,
+   "cond": "threshold 2.52 V plus hysteresis 0.22 V",
+   "src": "model",
+   "loc": "LM2734Y_trans.lib: .MODEL _UVLO vswitch VT=2.52 VH=0.22",
+   "method": "computed"
+  },
+  "model_uvlo_falling_V": {
+   "typ": 2.3,
+   "cond": "threshold 2.52 V less hysteresis 0.22 V",
+   "src": "model",
+   "loc": "LM2734Y_trans.lib: .MODEL _UVLO vswitch VT=2.52 VH=0.22",
+   "method": "computed"
+  },
+  "model_clock_kHz": {
+   "typ": 531.9,
+   "cond": "period 1.88 us",
+   "src": "model",
+   "loc": "LM2734Y_trans.lib: VCLK CLK GND PULSE 0 2.7 0 1N 1N 45N 1.88U",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version: X 1.6 MHz (1.2 to 1.9), Y 550 kHz (400 to 660); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 FSW",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "550 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 500 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground, 10 kohm is a good value)",
+   "src": "ds",
+   "loc": "p. 18 output voltage",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 31.25 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM837",
+   "kind": "spice",
+   "note": "LM2734Y PSpice transient model, LM2734Y_trans.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "BOOST",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 38 DDC0006A land pattern"
+ }
+}

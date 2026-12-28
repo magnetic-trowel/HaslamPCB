@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3809J25DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TPS3809J25DBVR: Reset chip for one supply, 2.25 V, push-pull, active low, 200 ms, SOT-23-3 (DBV0003A).",
+ "family": "TPS3809",
+ "variants": [
+  {
+   "mpn": "TPS3809J25DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS3809L30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3809K33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3809I50DBVR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3809.pdf",
+   "revision": "SLVS228D - AUGUST 1999 - REVISED DECEMBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "7577b9fc62a8de67c76cc1b67a7112f174be1c167cea6a293cf0fa71d4e07574"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBV0003A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    1.3,
+    0,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 15 DBV0003A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.2,
+   "typ": 2.25,
+   "max": 2.3,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.22,
+   "cond": "the limits of the threshold from its typical 2.25 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 30.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 120.0,
+   "typ": 200.0,
+   "max": 280.0,
+   "cond": "supply 0.2 V above the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.1,
+   "cond": "50 uA; the lowest supply at which the output is valid",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "2 mA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "supply_A": {
+   "typ": 9e-06,
+   "max": 1.2e-05,
+   "cond": "2 V, output unconnected",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 2e-05,
+   "max": 2.5e-05,
+   "cond": "6 V, output unconnected",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 10.0,
+   "cond": "from 0.2 V above to 0.2 V below the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reset_pulse_us": {
+   "min": 10.0,
+   "cond": "supply from 0.2 V above to 0.2 V below the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_pulse_at_mV": {
+   "typ": 200,
+   "cond": "0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 6 timing requirements",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power dissipation of 437 mW at 25 C and its derating, no thermal resistance."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet draws no curve; it gives one point, reset_pulse_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

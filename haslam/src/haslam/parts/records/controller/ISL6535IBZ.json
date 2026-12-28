@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6535IBZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6535IBZ: 12 V synchronous buck controller for external N-channel MOSFETs, 50 kHz to 1.5 MHz set by a resistor or 200 kHz without, voltage-mode control with external compensation, 0 to 100 % duty, current limit by the on-resistance of the upper MOSFET, 12 V gate drive, adjustable soft start, SOIC-14.",
+ "family": "ISL6535",
+ "variants": [
+  {
+   "mpn": "ISL6535IBZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6535-datasheet",
+   "revision": "Rev 4.00",
+   "retrieved": "2026-12-25",
+   "sha256": "a925ef924572818ef3104a91514eda19e550f5f929987f605342743a3fc19b3d",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-14",
+  "body_mm": [
+   8.65,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -3.81,
+    1.5,
+    0.6
+   ],
+   [
+    2,
+    -2.7,
+    -2.54,
+    1.5,
+    0.6
+   ],
+   [
+    3,
+    -2.7,
+    -1.27,
+    1.5,
+    0.6
+   ],
+   [
+    4,
+    -2.7,
+    -0.0,
+    1.5,
+    0.6
+   ],
+   [
+    5,
+    -2.7,
+    1.27,
+    1.5,
+    0.6
+   ],
+   [
+    6,
+    -2.7,
+    2.54,
+    1.5,
+    0.6
+   ],
+   [
+    7,
+    -2.7,
+    3.81,
+    1.5,
+    0.6
+   ],
+   [
+    8,
+    2.7,
+    3.81,
+    1.5,
+    0.6
+   ],
+   [
+    9,
+    2.7,
+    2.54,
+    1.5,
+    0.6
+   ],
+   [
+    10,
+    2.7,
+    1.27,
+    1.5,
+    0.6
+   ],
+   [
+    11,
+    2.7,
+    -0.0,
+    1.5,
+    0.6
+   ],
+   [
+    12,
+    2.7,
+    -1.27,
+    1.5,
+    0.6
+   ],
+   [
+    13,
+    2.7,
+    -2.54,
+    1.5,
+    0.6
+   ],
+   [
+    14,
+    2.7,
+    -3.81,
+    1.5,
+    0.6
+   ]
+  ],
+  "loc": "p. 14: nominal body, greatest height; \"Typical Recommended Land Pattern\": pads 1.50 x 0.60, rows 5.40 apart, 1.27 pitch. Pins from p. 2",
+  "pins": {
+   "1": "RT",
+   "2": "OCSET",
+   "3": "SS",
+   "4": "COMP",
+   "5": "FB",
+   "6": "EN",
+   "7": "GND",
+   "8": "PHASE",
+   "9": "UGATE",
+   "10": "BOOT",
+   "11": "PGND",
+   "12": "LGATE",
+   "13": "PVCC",
+   "14": "VCC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "shutdown_uA": {
+   "min": 3500.0,
+   "typ": 6100.0,
+   "max": 8500.0,
+   "cond": "VCC, EN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 6.45,
+   "typ": 7.1,
+   "max": 7.55,
+   "cond": "VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.17,
+   "typ": 0.25,
+   "max": 0.5,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_rising_V": {
+   "min": 1.4,
+   "typ": 1.5,
+   "max": 1.6,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "RT open",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ramp_V": {
+   "min": 1.7,
+   "typ": 1.9,
+   "max": 2.15,
+   "cond": "RT open",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gain_dB": {
+   "typ": 88.0,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gbw_MHz": {
+   "typ": 15.0,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_uA": {
+   "min": 22.0,
+   "typ": 30.0,
+   "max": 38.0,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.597,
+   "max": 0.606,
+   "cond": "TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "gate_pullup_ohm": {
+   "typ": 2.0,
+   "cond": "upper gate, 1.3 at the lower",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 1.3,
+   "cond": "upper gate, 0.94 at the lower",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT[kohm] = 6500/(f_S[kHz] - 200) - 1.3 from RT to ground, 200 kHz to 1.5 MHz; R_RT[kohm] = 55000/(200 - f_S[kHz]) + 70 from RT to VCC, 50 to 200 kHz; RT open: 200 kHz",
+   "src": "ds",
+   "loc": "p. 2 eq. 1, eq. 2",
+   "check": "computed: 500 kHz: 20.4 kohm to ground; 100 kHz: 620 kohm to VCC.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_REF at FB, by the divider of the feedback network",
+   "src": "ds",
+   "loc": "p. 2 FB, p. 6 reference",
+   "check": "0.597 V."
+  },
+  "current_limit_setting": {
+   "expr": "R_OCSET = I_OC*r_DS(on)/200 uA, R_OCSET from OCSET to the drain of the upper MOSFET, r_DS(on) of the upper MOSFET",
+   "src": "ds",
+   "loc": "p. 8 eq. 6",
+   "check": "computed: 30 A, 10 mohm: 1.5 kohm"
+  },
+  "soft_start": {
+   "expr": "C_SS = 30 uA*t_SS/2 V",
+   "src": "ds",
+   "loc": "p. 7 eq. 3",
+   "check": "computed: 5 ms: 75 nF"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Set by a resistor at OCSET and the on-resistance of the upper MOSFET; see equations.current_limit_setting."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "PHASE is rated against BOOT: V_BOOT - 16 V to V_BOOT + 0.3 V, BOOT up to 36 V (p. 5)."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The sheet gives 12 V within 10 % for the bias supplies VCC and PVCC (p. 5) and names a 12 V input."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "50 kHz to over 1.5 MHz (p. 1), printed with two units; see equations.clock_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

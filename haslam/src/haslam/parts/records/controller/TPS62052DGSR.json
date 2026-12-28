@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62052DGSR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62052DGSR: 2.7-10 V input, 800 mA synchronous step-down converter, 1.5 V fixed output, 850 kHz with synchronization, power save mode, 12 uA quiescent current, VSSOP-10 (DGS0010A).",
+ "family": "TPS6205x",
+ "variants": [
+  {
+   "mpn": "TPS62050DGSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62051DGSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62052DGSR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62054DGSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62056DGSR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62056.pdf",
+   "revision": "SLVS432F - SEPTEMBER 2002 - REVISED JUNE 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "cdd87ee1343e9356f266bdad37766e8659caafad9687cb10d0ed3492900db997"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 10.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 154.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 50.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 73.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 72.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 400.0,
+   "max": 650.0,
+   "cond": "VI at least 5.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "VI at least 5.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "clock_kHz": {
+   "min": 600.0,
+   "typ": 850.0,
+   "max": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sync_kHz": {
+   "min": 600.0,
+   "max": 1200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_V": {
+   "typ": 1.5,
+   "cond": "fixed",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 850 kHz; SYNC takes 600 to 1200 kHz",
+   "src": "ds",
+   "loc": "p. 5 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "850 kHz, V_IN 12 V, V_OUT 1.5 V: on time (V_OUT/V_IN)/f = 147 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output, 1.5 V; FB goes to the output",
+   "src": "ds",
+   "loc": "p. 3 pin functions",
+   "check": "1.5 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-10 (DGS0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "LBO",
+   "3": "GND",
+   "4": "PG",
+   "5": "FB",
+   "6": "LBI",
+   "7": "SYNC",
+   "8": "EN",
+   "9": "SW",
+   "10": "PGND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DGS0010A land pattern"
+ }
+}

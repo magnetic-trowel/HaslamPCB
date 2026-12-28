@@ -1,0 +1,316 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8002BIRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8002BIRZ: 2.7 to 5.5 V input, 2 A synchronous buck, 117/86 mohm switches, 2 MHz, peak current-mode control, 2 x 2 mm TDFN.",
+ "family": "ISL8002B (FRZ: to 125 C ambient)",
+ "variants": [
+  {
+   "mpn": "ISL8002BIRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8002b-datasheet",
+   "revision": "Rev 3.00",
+   "retrieved": "2026-12-24",
+   "sha256": "07cf246ac023f5a138a50c12cc901c79bb413ee0e0a55d6b9c93c44dcea68545",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TDFN 2x2, 8 leads, exposed pad (ground)",
+  "loc": "pins from p. 4; body (greatest height) and lands from the drawing on p. 22",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    2,
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    3,
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    4,
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    5,
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    6,
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    7,
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    8,
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    0.8,
+    1.45
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "MODE",
+   "4": "PG",
+   "5": "SS/TR",
+   "6": "FB",
+   "7": "PGND",
+   "8": "PHASE",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "7 V for 20 ms",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 60.0,
+   "cond": "PFM mode, no load",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.595,
+   "typ": 0.6,
+   "max": 0.605,
+   "cond": "Tj -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "SS/TR at VIN",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.2,
+   "max": 3.7,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "current_limit_negative_A": {
+   "min": -2.37,
+   "typ": -1.8,
+   "max": -1.0,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_sense_ohm": {
+   "min": 0.24,
+   "typ": 0.3,
+   "max": 0.4,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 117.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_low_side_mohm": {
+   "typ": 86.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "min": 1700.0,
+   "typ": 2000.0,
+   "max": 2300.0,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "max": 1.0,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "Tj -40 to 125 C, VIN 2.7 to 5.5 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "cond": "the on time needs to be greater",
+   "src": "ds",
+   "loc": "p. 16"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.5,
+   "max": 7.0,
+   "cond": "PHASE, lowest 100 ns, highest 20 ms",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 7 nominal switching frequency",
+   "check": "1700 to 2300 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(V_O/V_FB - 1), V_FB 0.6 V, R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 19",
+   "check": "computed: 1.8 V, R2 100 kohm: R1 200 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

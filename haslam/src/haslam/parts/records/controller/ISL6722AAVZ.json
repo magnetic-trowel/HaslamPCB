@@ -1,0 +1,398 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6722AAVZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6722AAVZ: current-mode PWM controller for one external MOSFET, sleep mode with 175 uA, adjustable over-current threshold, slope compensation, soft start and line under- and over-voltage pins, 1 A gate driver, clock to 1 MHz, TSSOP-16 (M16.173).",
+ "family": "ISL6722A",
+ "variants": [
+  {
+   "mpn": "ISL6722AABZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL6722AAVZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6722AAVZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6722a-isl6723a-datasheet",
+   "revision": "FN9237 Rev 2.00",
+   "retrieved": "2026-12-25",
+   "sha256": "31962a494fa4dc7eca448266ce6d80fd9433d7b60936d10098f8f6061a38fae3"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (M16.173)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.825,
+    -2.275,
+    1.45,
+    0.35
+   ],
+   [
+    "2",
+    -2.825,
+    -1.625,
+    1.45,
+    0.35
+   ],
+   [
+    "3",
+    -2.825,
+    -0.975,
+    1.45,
+    0.35
+   ],
+   [
+    "4",
+    -2.825,
+    -0.325,
+    1.45,
+    0.35
+   ],
+   [
+    "5",
+    -2.825,
+    0.325,
+    1.45,
+    0.35
+   ],
+   [
+    "6",
+    -2.825,
+    0.975,
+    1.45,
+    0.35
+   ],
+   [
+    "7",
+    -2.825,
+    1.625,
+    1.45,
+    0.35
+   ],
+   [
+    "8",
+    -2.825,
+    2.275,
+    1.45,
+    0.35
+   ],
+   [
+    "9",
+    2.825,
+    2.275,
+    1.45,
+    0.35
+   ],
+   [
+    "10",
+    2.825,
+    1.625,
+    1.45,
+    0.35
+   ],
+   [
+    "11",
+    2.825,
+    0.975,
+    1.45,
+    0.35
+   ],
+   [
+    "12",
+    2.825,
+    0.325,
+    1.45,
+    0.35
+   ],
+   [
+    "13",
+    2.825,
+    -0.325,
+    1.45,
+    0.35
+   ],
+   [
+    "14",
+    2.825,
+    -0.975,
+    1.45,
+    0.35
+   ],
+   [
+    "15",
+    2.825,
+    -1.625,
+    1.45,
+    0.35
+   ],
+   [
+    "16",
+    2.825,
+    -2.275,
+    1.45,
+    0.35
+   ]
+  ],
+  "pins": {
+   "1": "GATE",
+   "2": "ISENSE",
+   "3": "SYNC/SLEEP",
+   "4": "SLOPE",
+   "5": "UV",
+   "6": "OV",
+   "7": "RTCT",
+   "8": "ISET",
+   "9": "FB",
+   "10": "COMP",
+   "11": "SS",
+   "12": "LGND",
+   "13": "VREF",
+   "14": "VCC",
+   "15": "PGND",
+   "16": "VC"
+  },
+  "src": "ds",
+  "loc": "p. 25 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 18.0,
+   "cond": "supply voltage range, typical",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 289.0,
+   "typ": 318.0,
+   "max": 347.0,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.515,
+   "max": 2.59,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "max": 110.0,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 4500.0,
+   "max": 10000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.0,
+   "cond": "TSSOP package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "startup_uA": {
+   "typ": 100.0,
+   "max": 175.0,
+   "cond": "VCC below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "VREF pin, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 68.0,
+   "typ": 75.0,
+   "max": 81.0,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 0.77,
+   "typ": 0.79,
+   "max": 0.81,
+   "cond": "ISET over ISENSE",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_offset_mV": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 30.0,
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "iset_min_V": {
+   "max": 0.35,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "iset_max_V": {
+   "min": 1.2,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "restart_ms": {
+   "min": 150.0,
+   "typ": 295.0,
+   "max": 445.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_clamp_V": {
+   "min": 11.0,
+   "typ": 13.5,
+   "max": 16.0,
+   "cond": "VC 20 V, 1 nF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "1 nF, VC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "max": 40.0,
+   "cond": "1 nF, VC 20 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.95,
+   "typ": 8.25,
+   "max": 8.55,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.4,
+   "typ": 7.7,
+   "max": 8.2,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.5,
+   "typ": 0.55,
+   "max": 1.0,
+   "cond": "VCC 9 to 20 V, 11 kohm and 330 pF at RTCT, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1/(t_C + t_D), t_C = 0.655*R_T*C_T, t_D = -R_T*C_T*ln((0.001*R_T - 3.6)/(0.001*R_T - 1.9)), R_T in ohm from VREF to RTCT, C_T from RTCT to LGND",
+   "src": "ds",
+   "loc": "p. 10 eq. 1 to 3",
+   "method": "text",
+   "check": "computed: 11 kohm, 330 pF: 320 kHz, the table gives 318 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.515 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 7 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 38 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk = (V_ISET - 0.1 V)/(0.8*R_S), without slope compensation",
+   "src": "ds",
+   "loc": "p. 13 eq. 18",
+   "method": "text",
+   "check": "computed: 1 V, 50 mohm: 22.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The text names 100 kHz to 1.0 MHz (p. 10) and no table does."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the voltage at ISET (iset_max_V, iset_min_V) against the signal of the sense resistor sets the limit."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

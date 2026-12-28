@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP9943GQ-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP9943GQ-Z: 4 to 30 V input (36 V transients), 3 A peak synchronous buck, 85/55 mohm switches, 410 kHz, synchronizable, current-mode control with internal compensation, light-load power-save mode, power good, QFN-8 3 x 3 mm.",
+ "family": "MP9943",
+ "variants": [
+  {
+   "mpn": "MP9943GQ-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/1f02/0900766b814b8235.pdf",
+   "revision": "Rev.1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "280a478fcb386001b2814fe80f4858b9f5fc7430ef75a037315e9d06d490921a",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-8 3 x 3 mm",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "loc": "p. 20: nominal body, greatest height; pins from p. 2. The drawing also gives a land pattern",
+  "pins": {
+   "1": "FB",
+   "2": "VCC",
+   "3": "EN/SYNC",
+   "4": "BST",
+   "5": "GND",
+   "6": "SW",
+   "7": "IN",
+   "8": "PG"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 41.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 13.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.0,
+   "max": 30.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VIN times the largest duty cycle",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "max": 8.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 700.0,
+   "cond": "VFB 1 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 85.0,
+   "max": 105.0,
+   "cond": "VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "max": 75.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 3.2,
+   "typ": 4.4,
+   "max": 5.5,
+   "cond": "40 % duty",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 320.0,
+   "typ": 410.0,
+   "max": 500.0,
+   "cond": "VFB 0.75 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 92.0,
+   "typ": 95.0,
+   "cond": "410 kHz",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sync_range_kHz": {
+   "min": 200.0,
+   "max": 2400.0,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.778,
+   "typ": 0.792,
+   "max": 0.806,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.15,
+   "typ": 1.4,
+   "max": 1.65,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.3,
+   "typ": 3.5,
+   "max": 3.7,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_V": {
+   "min": 4.6,
+   "typ": 4.9,
+   "max": 5.2,
+   "cond": "VIN 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 0.45,
+   "max": 2.55,
+   "cond": "VOUT from 10 to 90 %, 1.5 ms typical",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "typ": 170.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 410 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "320 to 500 kHz; an external clock at EN/SYNC replaces it, 70 to 130 kHz below 0.4 V at FB.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.792 V*(1 + R1/R2), table 1: 3.3 V, with 51 kohm from the tap to FB",
+   "src": "ds",
+   "loc": "p. 15",
+   "check": "computed: R1 41.2 kohm, R2 13 kohm: 3.302 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

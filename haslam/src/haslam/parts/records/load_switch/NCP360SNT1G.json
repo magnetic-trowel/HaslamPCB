@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP360SNT1G",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP360SNT1G: USB input protection switch, turns off above 5.675 V and withstands 20 V, P-channel, 500 mA, without current limit, SOT-23-5 (TSOP-5, case 483).",
+ "family": "onsemi NCP360, overvoltage protection switch",
+ "variants": [
+  {
+   "mpn": "NCP360SNT1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP360SNAET1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP360MUTBG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp360-d.pdf",
+   "revision": "April, 2025 - Rev. 11",
+   "retrieved": "2026-12-24",
+   "sha256": "e3278e385e387bbc2e1b0ac0ac0b503a79037dae1711f88b2292f46de2bc24ad"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "body_mm": [
+   3,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "FLAG",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 12 mounting footprint: 2.400 between the rows, lands 1.000 x 0.700, pitch 0.950 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 20.0,
+   "cond": "input voltage range; the switch conducts between the two lockouts",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 21.0,
+   "cond": "IN; the other pins 7 V",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "maximum current with the minimum PCB area",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 210,
+   "max": 400,
+   "cond": "the dropout at 5 V and 500 mA, 105 mV typ and 200 mV max, over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 24.0,
+   "max": 35.0,
+   "cond": "no load, VIN 5.25 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 305.0,
+   "cond": "TSOP-5",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "dropout_mV": {
+   "typ": 105.0,
+   "max": 200.0,
+   "cond": "VIN 5 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 26.0,
+   "max": 37.0,
+   "cond": "VIN 5.25 V, EN at 1.2 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.85,
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "min": 50.0,
+   "typ": 70.0,
+   "max": 90.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_ovp_hysteresis_V": {
+   "min": 0.05,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN, active low: this level turns the switch off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN, active low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 4000.0,
+   "max": 15000.0,
+   "cond": "input above the undervoltage lockout to 80 % of the output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "overvoltage_response_us": {
+   "typ": 0.8,
+   "max": 1.5,
+   "cond": "input rising at 1 V/us to an output below 0.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 5.43,
+   "typ": 5.675,
+   "max": 5.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -42.0,
+     190.0
+    ],
+    [
+     0.0,
+     217.0
+    ],
+    [
+     25.0,
+     233.0
+    ],
+    [
+     50.0,
+     250.0
+    ],
+    [
+     100.0,
+     285.0
+    ],
+    [
+     145.0,
+     319.0
+    ]
+   ],
+   "cond": "typical, VIN 5 V, 500 mA",
+   "method": "digitized",
+   "loc": "p. 8 Figure 16, 5 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "NCP360MUTBG"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The part has no current limit."
+  },
+  {
+   "key": "shutdown_uA",
+   "reason": "The current with the switch turned off by EN is standby_uA: the sheet prints it above the quiescent current."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The table has the start-up delay to 80 % of the output and no rise time."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The figure is against temperature with curves at 3.6 and 5 V: rds_on_vs_temperature is the one at 5 V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_vs_temperature"
+   ],
+   "says": "The dropout of 105 mV typ at 500 mA is 210 mOhm, Figure 16 gives about 233 mOhm at 25 C.",
+   "used": "the table in rds_on_mohm, the figure in the curve"
+  }
+ ]
+}

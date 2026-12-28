@@ -1,0 +1,226 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT8458AGJ6",
+ "manufacturer": "Richtek",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT8458AGJ6: LED-driver buck controller for rectified mains, external MOSFET, 17 to 31 V supply, 47 kHz, 220 mV average current sense, analog dimming, TSOT-23-6.",
+ "family": "RT8458A",
+ "variants": [
+  {
+   "mpn": "RT8458AGJ6",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/85aedf0eb4dc2cb664c11429ddfc1f1d.pdf",
+   "revision": "DS8458A-09",
+   "retrieved": "2026-12-24",
+   "sha256": "229fd53fc9cbf8c19e060f27b945486de78f39946fa0aed1acd839834c6cfd75",
+   "note": "copy of the maker's sheet kept by LCSC under C3039674"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-6",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 13",
+  "body_mm": [
+   2.896,
+   1.6,
+   1.0
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "GND",
+   "3": "GATE",
+   "4": "ACTL",
+   "5": "VC",
+   "6": "SENSE"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 17.0,
+   "max": 31.0,
+   "cond": "supply VCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "supply VCC",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 255.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 135.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 17.0,
+   "max": 19.0,
+   "cond": "start",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "least voltage after the start",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 5000.0,
+   "cond": "VCC 24 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_uA": {
+   "typ": 250.0,
+   "max": 300.0,
+   "cond": "the most at which VCC stops its hiccup",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "before the start, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 38.0,
+   "typ": 47.0,
+   "max": 56.0,
+   "cond": "Ta 25 C, VCC 24 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 97.0,
+   "cond": "Ta 25 C, VCC 24 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "blanking_ns": {
+   "typ": 300.0,
+   "cond": "Ta 25 C, VCC 24 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 600.0,
+   "cond": "Ta 25 C, VCC 24 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.213,
+   "typ": 0.22,
+   "max": 0.227,
+   "cond": "LED current sense, magnitude: the sheet prints -213, -220 and -227 mV, SENSE lies below GND",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "gate_max_V": {
+   "typ": 12.6,
+   "max": 16.0,
+   "cond": "Ta 25 C, VCC 24 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "gate_rise_ns": {
+   "typ": 60.0,
+   "max": 150.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 100.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_ovp_V": {
+   "min": 32.0,
+   "typ": 35.0,
+   "max": 38.0,
+   "cond": "at VCC",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 47 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_OUT = 220 mV/R_S, R_S from SENSE to GND, ACTL above 1.2 V",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 0.628 ohm: 350 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External MOSFET and sense resistor; the sheet gives the average-current sense voltage (reference_V) and no peak limit."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the 300 ns blanking time (blanking_ns) and no least on time."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

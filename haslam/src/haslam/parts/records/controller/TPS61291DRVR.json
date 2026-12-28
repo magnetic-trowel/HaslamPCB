@@ -1,0 +1,282 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61291DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61291DRVR: 0.9-5 V input synchronous step-up converter with integrated 400/600 mohm switches, 1 A switch current limit, hysteretic current control, 2.5, 3.0 or 3.3 V output by a pin, bypass mode, WSON-6 (DRV0006A).",
+ "family": "TPS61291",
+ "variants": [
+  {
+   "mpn": "TPS61291DRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61291.pdf",
+   "revision": "SLVSBX9A - SEPTEMBER 2014 - REVISED SEPTEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "f6a569d42e0424d571c8e0acc38dc2da9f324c5aff735bd6c1862ba68ef8785f"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.9,
+   "max": 5.0,
+   "cond": "once started; 1.5 V to start",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 2.5,
+   "max": 3.3,
+   "cond": "2.5, 3.0 or 3.3 V by VSEL",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 5.7,
+   "max": 9.0,
+   "cond": "into VOUT, boost mode, not switching, VOUT 3.3 V; 0.4 typ into VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "bypass_quiescent_uA": {
+   "typ": 0.015,
+   "max": 0.5,
+   "cond": "into VIN, bypass mode, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 0.65,
+   "max": 0.9,
+   "cond": "VIN decreasing",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 600.0,
+   "cond": "rectifier, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "cond": "main switch, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "bypass_switch_mohm": {
+   "typ": 1200.0,
+   "cond": "VIN 1.8 V, 50 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN/BYP, VIN above 1.5 V; 0.8 x VIN below",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "EN/BYP, VIN above 1.5 V; 0.2 x VIN below",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 93.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 46.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 41.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: hysteretic current control",
+   "src": "ds",
+   "loc": "block diagram and operation",
+   "check": "the frequency follows the inductor, the input and the output voltage; none is printed",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "VSEL at ground: 3.3 V; at VOUT: 3.0 V; floating: 2.5 V, read at start-up",
+   "src": "ds",
+   "loc": "p. 8 output voltage selection",
+   "check": "VSEL at ground: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "no clock: hysteretic control, no frequency printed"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "VOUT",
+   "3": "VIN",
+   "4": "EN/BYP",
+   "5": "VSEL",
+   "6": "GND",
+   "7": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 24 DRV0006A land pattern"
+ },
+ "notes": [
+  "The exposed pad has no connection inside the part; the sheet tells the board to join it to GND."
+ ]
+}

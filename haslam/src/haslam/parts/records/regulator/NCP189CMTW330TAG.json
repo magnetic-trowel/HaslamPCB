@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP189CMTW330TAG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP189CMTW330TAG: 500 mA low-noise low-dropout regulator with enable, power good and controlled start, 3.3 V fixed output, 1.6-5.5 V input, 85 dB ripple rejection at 1 kHz, WDFN-6 (WDFNW6 2 x 2 mm, case 511DW).",
+ "family": "NCP189",
+ "variants": [
+  {
+   "mpn": "NCP189CMTWADJTAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP189CMTW120TAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP189CMTW180TAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP189CMTW330TAG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp189-d.pdf",
+   "revision": "April, 2024 - Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "a713915524d53ef57b03afe5814d3fa3df52e997657d08a582dcfe2ea5437103"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.5,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 4.008,
+   "cond": "1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/ mV; times 1000/499"
+  },
+  "current_limit_A": {
+   "typ": 0.75,
+   "max": 0.85,
+   "cond": "output at 90 %; the sheet gives no minimum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.75,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 55.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 3.5,
+   "cond": "EN at 0.4 V or less",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "2s2p board, 1 in2 of 1 oz copper, simulated",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.9,
+   "cond": "exposed pad",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 167.0,
+   "cond": "case top",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 0.1 mA to 0.5 A, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1% of the nominal voltage"
+  },
+  "noise_uV": {
+   "typ": 10.0,
+   "cond": "rms, 10 Hz to 100 kHz, 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 85.0,
+   "cond": "VOUT 3.3 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 65.0,
+   "max": 108.0,
+   "cond": "500 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     85.0
+    ],
+    [
+     10000.0,
+     75.0
+    ],
+    [
+     100000.0,
+     53.0
+    ],
+    [
+     1000000.0,
+     40.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP189CMTW120TAG"
+  }
+ },
+ "package": {
+  "name": "WDFN-6 (WDFNW6 2 x 2 mm, case 511DW)",
+  "pins": {
+   "1": "OUT",
+   "2": "SNS",
+   "3": "GND",
+   "4": "EN",
+   "5": "PG",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.91,
+    -0.65,
+    0.48,
+    0.35
+   ],
+   [
+    "2",
+    -0.91,
+    0.0,
+    0.48,
+    0.35
+   ],
+   [
+    "3",
+    -0.91,
+    0.65,
+    0.48,
+    0.35
+   ],
+   [
+    "4",
+    0.91,
+    0.65,
+    0.48,
+    0.35
+   ],
+   [
+    "5",
+    0.91,
+    0.0,
+    0.48,
+    0.35
+   ],
+   [
+    "6",
+    0.91,
+    -0.65,
+    0.48,
+    0.35
+   ],
+   [
+    "7",
+    0,
+    0,
+    0.95,
+    1.65
+   ]
+  ],
+  "body_mm": [
+   2.0,
+   2.0,
+   0.8
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "a 4.7 uF ceramic capacitor or more is recommended; no lower limit is stated (p. 9)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no minimum is required and no maximum is stated (p. 9)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

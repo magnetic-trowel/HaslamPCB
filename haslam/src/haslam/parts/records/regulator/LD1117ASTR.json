@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LD1117ASTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LD1117ASTR: 1 A bipolar low-dropout regulator, adjustable output, 15 V input, SOT-223.",
+ "family": "LD1117A",
+ "variants": [
+  {
+   "mpn": "LD1117AS12TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117AS18TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117AS33TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117ASTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LD1117ADT12TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117ADT18TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117ADT33TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117ADT-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LD1117AV33",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bad2b7c9a0104f7f93b9ca5f4bf0c704.pdf?productCode=C98193",
+   "revision": "DocID7194 Rev 26",
+   "retrieved": "2026-12-25",
+   "sha256": "c2dd41daa75f2827424e31d950d2ddfc35fadf61952a8ce692a4cbb04caac87e",
+   "note": "copy of the maker's sheet kept by LCSC under C98193"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "DC input voltage",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "needed for stability",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223; junction to case",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vin_V": {
+   "min": 2.75,
+   "max": 10.0,
+   "cond": "lower end of the output voltage row at 1 A; operating input voltage",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "output current, VIN - VOUT 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "cond": "the reference; the upper end is the input less the dropout",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "max": 1.3,
+   "cond": "between VOUT and ADJ, 10 mA to 1 A, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 60.0,
+   "max": 120.0,
+   "cond": "VIN up to 10 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 2.0,
+   "max": 5.0,
+   "cond": "VIN 10 V, minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1150.0,
+   "max": 1300.0,
+   "cond": "TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 60.0,
+   "typ": 80.0,
+   "cond": "40 mA, VIN - VOUT 3 V, 1 Vpp",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1000.0
+    ],
+    [
+     0.5,
+     1050.0
+    ],
+    [
+     1.0,
+     1150.0
+    ]
+   ],
+   "cond": "TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "table",
+   "same_as": "LD1117ADT-TR"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     1100.0
+    ],
+    [
+     0.5,
+     1150.0
+    ],
+    [
+     1.0,
+     1300.0
+    ]
+   ],
+   "cond": "TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "table",
+   "same_as": "LD1117ADT-TR"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from VOUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 60 uA typ",
+   "loc": "p. 12 application note",
+   "check": "R1 120 ohm, R2 200 ohm: 1.25*(1 + 1.667) + 0.012 = 3.35 V (computed)"
+  }
+ },
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "ADJ",
+   "2": "VOUT",
+   "3": "VIN",
+   "TAB": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 15",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ]
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "iout_max_A holds the output current row, 1200 mA typical in the tables that give one"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "1 mV typ, 6 mV max from 2.75 to 8 V (p. 8): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "1 mV typ, 10 mV max from 0 to 1 A (p. 9): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet gives no limit"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern for this package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

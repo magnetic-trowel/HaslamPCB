@@ -1,0 +1,270 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV61048DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TLV61048DBVR: 2.65-5.5 V input step-up converter with integrated 85 mohm low-side switch, output 3.3 to 14 V, 3.7 A peak current limit, 600 kHz or 1 MHz by a pin, pulse frequency modulation at light load, 0.8 V reference, SOT-23-6 (DBV0006A).",
+ "family": "TLV61048",
+ "variants": [
+  {
+   "mpn": "TLV61048DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv61048.pdf",
+   "revision": "SLVSEX0A - MARCH 2019 - REVISED JULY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "4e6a08eb2e64e4aafd26d2e6ea34d8e656dc1a30c6e9bd9f58201bc5dc2bcd54"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.65,
+   "max": 5.5,
+   "cond": "recommended operating conditions; falling to 2.4 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, FREQ",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 3.3,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.55,
+   "max": 2.65,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.3,
+   "typ": 2.4,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "cond": "into VIN, no switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.78,
+   "typ": 0.8,
+   "max": 0.82,
+   "cond": "PWM mode, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 85.0,
+   "cond": "VIN 3.3 V, VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 430.0,
+   "typ": 550.0,
+   "max": 630.0,
+   "cond": "FREQ open or high, called 600 kHz in the text; VIN 3.3 V, VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_high_kHz": {
+   "min": 850.0,
+   "typ": 1000.0,
+   "max": 1250.0,
+   "cond": "FREQ at ground, VIN 3.3 V, VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 550.0,
+   "max": 1000.0,
+   "cond": "typical values of the two settings of FREQ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.9,
+   "typ": 3.7,
+   "max": 4.5,
+   "cond": "600 kHz setting, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "min": 2.2,
+   "typ": 4.7,
+   "max": 10.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 177.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 120.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 21.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 32.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FREQ open or high: 600 kHz; FREQ at ground: 1 MHz",
+   "src": "ds",
+   "loc": "p. 8 frequency select",
+   "set_by": "pin",
+   "check": "the table has 550 and 1000 kHz typ for the two settings (p. 5)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground, below 150 kohm",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "check": "V_OUT 12 V with R2 150 kohm: R1 = 2100 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VIN",
+   "6": "FREQ"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 22 DBV0006A land pattern"
+ }
+}

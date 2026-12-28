@@ -1,0 +1,350 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2852XMXA-3.3/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2852XMXA-3.3: 2.85-5.5 V input (power input from 1.5 V), 2 A synchronous step-down converter with integrated 75/55 mohm switches, 3.3 V fixed output, 1.5 MHz, voltage mode with the compensation inside, soft start by a capacitor, HTSSOP-14 with pad (PWP0014A).",
+ "family": "LM2852",
+ "variants": [
+  {
+   "mpn": "LM2852XMXA-1.2/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2852XMXA-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2852XMXA-3.3/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2852YMXA-1.2/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2852YMXA-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2852YMXA-3.3/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2852.pdf",
+   "revision": "SNVS325E - JANUARY 2005 - REVISED JANUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "79bb5e1b2e8a66f2e021214fafb97459536ae7634039183990fabff4bfc3f9d3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "PVIN; not above AVIN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vbias_V": {
+   "min": 2.85,
+   "max": 5.5,
+   "cond": "AVIN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "PVIN, AVIN, EN, SNS",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "maximum load current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 24.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.47,
+   "max": 2.85,
+   "cond": "AVIN; 25 C typ, over temperature max",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 850.0,
+   "max": 2000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 75.0,
+   "max": 140.0,
+   "cond": "P-channel, 2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "max": 120.0,
+   "cond": "2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_V": {
+   "min": 3.2257,
+   "max": 3.3743,
+   "cond": "over line and temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1050.0,
+   "typ": 1500.0,
+   "max": 1825.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.75,
+   "typ": 4.0,
+   "max": 4.95,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version, 1.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 5 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 440 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output by version, set at the factory in steps of 0.1 V, divider inside",
+   "src": "ds",
+   "loc": "p. 5 output voltage",
+   "check": "1.8 V version: 1.7595 to 1.8405 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed outputs; the sheet does not give the inside reference"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "AVIN",
+   "2": "EN",
+   "3": "SGND",
+   "4": "SS",
+   "5": "NC",
+   "6": "PVIN",
+   "7": "PVIN",
+   "8": "SW",
+   "9": "SW",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "NC",
+   "13": "NC",
+   "14": "SNS",
+   "15": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 PWP0014A land pattern"
+ }
+}

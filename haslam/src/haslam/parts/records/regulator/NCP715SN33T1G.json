@@ -1,0 +1,405 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP715SN33T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP715SN33T1G: 50 mA CMOS regulator, 3.3 V fixed output, up to 24 V input, 3.2 uA ground current, SOT-23-5 (TSOP-5, case 483).",
+ "family": "NCP715",
+ "variants": [
+  {
+   "mpn": "NCP715SQ18T2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP715SQ25T2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP715SQ33T2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP715SQ50T2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP715SN18T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP715SN25T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP715SN33T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP715SN50T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp715-d.pdf",
+   "revision": "August, 2024 - Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "c9937a51996d869c2a6b6e9c25f0616cf1de3c2d0da8e133b53d157214ee8810"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 24.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "cout_min_uF": {
+   "min": 0.47,
+   "cond": "needed for stability",
+   "src": "ds",
+   "loc": "p. 2 output capacitor"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.3,
+   "max": 24.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "1 to 50 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 0.05,
+   "cond": "output current of the title",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.1,
+   "max": 0.2,
+   "cond": "printed as maximum output current",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1523,
+   "max": 0.5076,
+   "cond": "4.3 to 24 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /3/10 mV; times 1/19.7"
+  },
+  "load_regulation_mV_A": {
+   "typ": 200.0,
+   "cond": "0 to 50 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/ mV; times 1/.05"
+  },
+  "quiescent_uA": {
+   "typ": 3.2,
+   "max": 4.2,
+   "cond": "0 to 50 mA, TA -40 to 85 C; 5.8 max at 24 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "TSOP-5",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "1 mA, 10 uF, 200 mVpp",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 230.0,
+   "max": 350.0,
+   "cond": "output 3 % low",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.05,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.00496,
+     22.88
+    ],
+    [
+     0.008362,
+     35.45
+    ],
+    [
+     0.01096,
+     46.54
+    ],
+    [
+     0.01994,
+     87.82
+    ],
+    [
+     0.0499,
+     216.8
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 13 dropout voltage vs. output current, VOUT 3.3 V",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     56.0
+    ],
+    [
+     161.0,
+     52.53
+    ],
+    [
+     240.8,
+     49.6
+    ],
+    [
+     300.0,
+     48.0
+    ],
+    [
+     387.3,
+     45.67
+    ],
+    [
+     500.0,
+     43.33
+    ],
+    [
+     622.3,
+     41.33
+    ],
+    [
+     746.9,
+     39.67
+    ],
+    [
+     1076.0,
+     36.26
+    ],
+    [
+     1440.0,
+     33.32
+    ],
+    [
+     1793.0,
+     31.11
+    ],
+    [
+     2151.0,
+     29.26
+    ],
+    [
+     2582.0,
+     27.42
+    ],
+    [
+     3214.0,
+     25.21
+    ],
+    [
+     4000.0,
+     23.0
+    ],
+    [
+     6000.0,
+     21.5
+    ],
+    [
+     8963.0,
+     22.68
+    ],
+    [
+     13900.0,
+     24.02
+    ],
+    [
+     20040.0,
+     25.16
+    ],
+    [
+     27850.0,
+     26.18
+    ],
+    [
+     37320.0,
+     27.09
+    ],
+    [
+     50000.0,
+     28.0
+    ],
+    [
+     66950.0,
+     30.11
+    ],
+    [
+     86420.0,
+     31.95
+    ],
+    [
+     124500.0,
+     34.89
+    ],
+    [
+     160700.0,
+     37.11
+    ],
+    [
+     240000.0,
+     40.84
+    ],
+    [
+     321400.0,
+     43.79
+    ],
+    [
+     400000.0,
+     46.0
+    ],
+    [
+     522100.0,
+     49.81
+    ],
+    [
+     700000.0,
+     54.0
+    ],
+    [
+     836700.0,
+     58.0
+    ],
+    [
+     1000000.0,
+     62.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 50 mA",
+   "src": "ds",
+   "loc": "p. 15 Figure 25",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "OUT",
+   "4": "NC",
+   "5": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 21 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet asks for no minimum and gives no maximum; ceramic capacitors of 0.47 to 10 uF are stable (p. 18)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "one limit for 0 to 50 mA is given"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

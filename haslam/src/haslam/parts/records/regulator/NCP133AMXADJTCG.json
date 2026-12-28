@@ -1,0 +1,565 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP133AMXADJTCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP133AMXADJTCG: 500 mA very low-dropout regulator with separate bias supply and enable, adjustable output, input from the output plus the dropout to 5.5 V, XDFN-6 1.2x1.2 (case 711AT).",
+ "family": "NCP133",
+ "variants": [
+  {
+   "mpn": "NCP133AMX090TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP133AMX120TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP133AMXADJTCG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp133-d.pdf",
+   "revision": "June, 2024 - Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "7b5851834b5f34e055192e037f8930359f5d2247c97db563948b620c512b9ad2"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 5.5,
+   "cond": "the minimum is VOUT plus the dropout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vbias_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "BIAS; at least VOUT + 1.40 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN, BIAS, EN and ADJ",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.5,
+   "cond": "load of the accuracy row",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.08,
+   "cond": "IN from VOUT + 0.3 V to 5.0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/V; times 10*(V or .8)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.006,
+   "cond": "1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.5/ mV; times 1/.499"
+  },
+  "bias_dropout_V": {
+   "typ": 1.1,
+   "max": 1.5,
+   "cond": "500 mA, IN and BIAS together",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 80.0,
+   "max": 110.0,
+   "cond": "into BIAS, 2.7 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.0,
+   "cond": "into BIAS and the same into IN, EN at 0.4 V or less",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.55,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "output 10 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "temperature increasing",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "the sheet recommends at most 125 C in use (p. 8)",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "2S2P board, 1 in2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "max": 10.0,
+   "cond": "effective capacitance, ceramic",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "range that the divider can set",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "ADJ, 25 C; the output is within 1.5 % over load and temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 140.0,
+   "max": 250.0,
+   "cond": "IN to OUT, output 3 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "IN to OUT, 150 mA, VIN at least VOUT + 0.5 V; 80 from BIAS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.15,
+     75.0
+    ],
+    [
+     0.5,
+     250.0
+    ]
+   ],
+   "cond": "IN to OUT, output 3 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP133AMX090TCG"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.15,
+     37.0
+    ],
+    [
+     0.5,
+     140.0
+    ]
+   ],
+   "cond": "IN to OUT, output 3 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP133AMX090TCG"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.02902
+    ],
+    [
+     0.001939,
+     0.02902
+    ],
+    [
+     0.002196,
+     0.06479
+    ],
+    [
+     0.002452,
+     0.113
+    ],
+    [
+     0.002706,
+     0.1708
+    ],
+    [
+     0.002955,
+     0.2353
+    ],
+    [
+     0.003198,
+     0.3036
+    ],
+    [
+     0.003871,
+     0.5028
+    ],
+    [
+     0.005936,
+     0.9765
+    ],
+    [
+     0.006614,
+     1.154
+    ],
+    [
+     0.007877,
+     1.45
+    ],
+    [
+     0.008548,
+     1.658
+    ],
+    [
+     0.009809,
+     2.082
+    ],
+    [
+     0.01174,
+     2.556
+    ],
+    [
+     0.01367,
+     2.795
+    ],
+    [
+     0.01497,
+     3.11
+    ],
+    [
+     0.01716,
+     3.77
+    ],
+    [
+     0.01842,
+     4.112
+    ],
+    [
+     0.01987,
+     4.437
+    ],
+    [
+     0.02129,
+     4.867
+    ],
+    [
+     0.02206,
+     5.034
+    ],
+    [
+     0.02374,
+     5.305
+    ],
+    [
+     0.02599,
+     5.914
+    ],
+    [
+     0.02967,
+     6.806
+    ],
+    [
+     0.0311,
+     7.236
+    ],
+    [
+     0.03626,
+     8.416
+    ],
+    [
+     0.04116,
+     9.749
+    ],
+    [
+     0.04335,
+     10.27
+    ],
+    [
+     0.04516,
+     10.54
+    ],
+    [
+     0.0529,
+     12.67
+    ],
+    [
+     0.05509,
+     12.97
+    ],
+    [
+     0.06077,
+     14.57
+    ],
+    [
+     0.06296,
+     15.09
+    ],
+    [
+     0.06522,
+     15.44
+    ],
+    [
+     0.07252,
+     17.42
+    ],
+    [
+     0.07652,
+     18.21
+    ],
+    [
+     0.08426,
+     20.26
+    ],
+    [
+     0.08633,
+     20.57
+    ],
+    [
+     0.09406,
+     22.71
+    ],
+    [
+     0.09614,
+     22.95
+    ],
+    [
+     0.1137,
+     27.45
+    ],
+    [
+     0.1177,
+     28.16
+    ],
+    [
+     0.1235,
+     29.74
+    ],
+    [
+     0.1275,
+     30.53
+    ],
+    [
+     0.1351,
+     32.6
+    ],
+    [
+     0.1392,
+     33.38
+    ],
+    [
+     0.1449,
+     34.97
+    ],
+    [
+     0.1583,
+     37.97
+    ],
+    [
+     0.1758,
+     42.4
+    ],
+    [
+     0.5,
+     118.8
+    ]
+   ],
+   "cond": "25 C, VOUT 1.0 V, VBIAS 2.7 V",
+   "src": "ds",
+   "loc": "p. 5 Figure 4. VIN dropout voltage vs. IOUT",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP133AMX090TCG"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.003749,
+     79.98
+    ],
+    [
+     0.01371,
+     81.95
+    ],
+    [
+     0.03127,
+     83.21
+    ],
+    [
+     0.09421,
+     84.31
+    ],
+    [
+     0.5,
+     85.02
+    ]
+   ],
+   "cond": "into BIAS; the curves between -40 and 125 C lie within 10 uA",
+   "src": "ds",
+   "loc": "p. 5 Figure 9. BIAS pin current vs. IOUT",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP133AMX090TCG"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 0.8*(1 + R1/R2), R1 from OUT to ADJ, R2 from ADJ to ground, R1 + R2 at most 100 kohm",
+   "loc": "p. 7 Figure 13 and p. 8 table 1",
+   "check": "R1 43.2 kohm, R2 49.9 kohm: 1.49 V (computed)"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.15: table 37, figure 36.11; 0.5: table 140, figure 118.8. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "XDFN-6 1.2x1.2 (case 711AT)",
+  "pins": {
+   "1": "OUT",
+   "2": "ADJ",
+   "3": "EN",
+   "4": "BIAS",
+   "5": "GND",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 10 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.515,
+    -0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "2",
+    -0.515,
+    0.0,
+    0.37,
+    0.24
+   ],
+   [
+    "3",
+    -0.515,
+    0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "4",
+    0.515,
+    0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "5",
+    0.515,
+    0.0,
+    0.37,
+    0.24
+   ],
+   [
+    "6",
+    0.515,
+    -0.4,
+    0.37,
+    0.24
+   ],
+   [
+    "7",
+    0,
+    0,
+    0.4,
+    1.08
+   ]
+  ],
+  "body_mm": [
+   1.2,
+   1.2,
+   0.37
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet asks for a ceramic capacitor and gives no number (p. 7)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet gives the rejection at 1 kHz only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

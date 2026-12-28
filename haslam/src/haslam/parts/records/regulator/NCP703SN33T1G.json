@@ -1,0 +1,744 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP703SN33T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP703SN33T1G: 300 mA low-noise low-dropout regulator with enable and output discharge, 3.3 V fixed output, 2-5.5 V input, 12 uA quiescent current, SOT-23-5 (TSOP-5, case 483).",
+ "family": "NCP703",
+ "variants": [
+  {
+   "mpn": "NCP703SN18T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP703SN28T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP703SN30T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP703SN33T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp703-d.pdf",
+   "revision": "September, 2022 - Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "b3eaad809eb84f5907d07f0d992f928c10753e2d6789325e3e26e7e3b0108727"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 0 to 300 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.6,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 10 mA; 450 up to 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 20.0,
+   "cond": "0 to 300 mA; printed in uV/mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.31,
+   "typ": 0.45,
+   "max": 0.75,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.52,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.55,
+   "max": 2.0,
+   "cond": "EN at 0 V, VIN 2 to 4.5 V, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 13.0,
+   "cond": "rms, 100 Hz to 100 kHz, VOUT 2.5 V, VIN 3 V, 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 1.2,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 241.0,
+   "cond": "TSOP-5, 645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 900.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 68.0,
+   "cond": "VIN 3 V, VOUT 2.5 V, 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0035,
+     9.91
+    ],
+    [
+     0.004116,
+     7.866
+    ],
+    [
+     0.004481,
+     6.943
+    ],
+    [
+     0.005531,
+     5.49
+    ],
+    [
+     0.0065,
+     4.42
+    ],
+    [
+     0.008409,
+     3.578
+    ],
+    [
+     0.01,
+     3.0
+    ],
+    [
+     0.01583,
+     2.095
+    ],
+    [
+     0.017,
+     1.95
+    ],
+    [
+     0.0278,
+     1.49
+    ],
+    [
+     0.04,
+     1.3
+    ],
+    [
+     0.0658,
+     1.17
+    ],
+    [
+     0.3,
+     0.903
+    ]
+   ],
+   "cond": "COUT 1 uF, the lower of two nearly equal curves (0.8 V and 3.3 V outputs)",
+   "src": "ds",
+   "loc": "p. 9 Figure 34 output capacitor ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "points of the vector curve, about 1 %",
+   "same_as": "NCP703SN18T1G"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     13.88
+    ],
+    [
+     2.29e-05,
+     14.57
+    ],
+    [
+     8.005e-05,
+     14.66
+    ],
+    [
+     8.021e-05,
+     14.7
+    ],
+    [
+     8.364e-05,
+     21.04
+    ],
+    [
+     0.0001601,
+     21.18
+    ],
+    [
+     0.0001602,
+     29.86
+    ],
+    [
+     0.000181,
+     30.31
+    ],
+    [
+     0.0002456,
+     30.69
+    ],
+    [
+     0.000272,
+     41.73
+    ],
+    [
+     0.0003155,
+     42.34
+    ],
+    [
+     0.0003253,
+     43.01
+    ],
+    [
+     0.0003255,
+     43.22
+    ],
+    [
+     0.0003292,
+     54.17
+    ],
+    [
+     0.000411,
+     55.62
+    ],
+    [
+     0.0004145,
+     66.82
+    ],
+    [
+     0.0004909,
+     67.87
+    ],
+    [
+     0.0004911,
+     78.78
+    ],
+    [
+     0.0004922,
+     78.95
+    ],
+    [
+     0.0005764,
+     80.0
+    ],
+    [
+     0.0005799,
+     90.49
+    ],
+    [
+     0.0006563,
+     91.57
+    ],
+    [
+     0.00066,
+     98.28
+    ],
+    [
+     0.0007419,
+     99.0
+    ],
+    [
+     0.000742,
+     103.7
+    ],
+    [
+     0.0008217,
+     104.1
+    ],
+    [
+     0.00085,
+     107.3
+    ],
+    [
+     0.0009071,
+     107.4
+    ],
+    [
+     0.0009336,
+     109.0
+    ],
+    [
+     0.001175,
+     111.4
+    ],
+    [
+     0.003854,
+     121.1
+    ],
+    [
+     0.006939,
+     126.2
+    ],
+    [
+     0.008111,
+     130.1
+    ],
+    [
+     0.008621,
+     132.9
+    ],
+    [
+     0.0134,
+     136.3
+    ],
+    [
+     0.01386,
+     137.1
+    ],
+    [
+     0.01412,
+     139.3
+    ],
+    [
+     0.01443,
+     139.9
+    ],
+    [
+     0.03418,
+     157.4
+    ],
+    [
+     0.04956,
+     168.4
+    ],
+    [
+     0.07059,
+     181.4
+    ],
+    [
+     0.1167,
+     205.2
+    ],
+    [
+     0.1523,
+     218.3
+    ],
+    [
+     0.1817,
+     226.4
+    ],
+    [
+     0.2203,
+     234.4
+    ],
+    [
+     0.2943,
+     244.6
+    ]
+   ],
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Figure 7 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.6 % of the axis range"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     70.0
+    ],
+    [
+     1000.0,
+     68.0
+    ],
+    [
+     10000.0,
+     53.0
+    ]
+   ],
+   "cond": "VIN 3 V, VOUT 2.5 V, 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     57.0
+    ],
+    [
+     13.9,
+     58.8
+    ],
+    [
+     18.3,
+     60.3
+    ],
+    [
+     30.0,
+     63.0
+    ],
+    [
+     40.51,
+     68.2
+    ],
+    [
+     53.45,
+     73.0
+    ],
+    [
+     75.12,
+     79.4
+    ],
+    [
+     100.0,
+     85.0
+    ],
+    [
+     143.6,
+     80.3
+    ],
+    [
+     200.0,
+     76.0
+    ],
+    [
+     324.9,
+     72.82
+    ],
+    [
+     500.0,
+     70.0
+    ],
+    [
+     691.0,
+     67.2
+    ],
+    [
+     1049.0,
+     63.61
+    ],
+    [
+     1537.0,
+     60.48
+    ],
+    [
+     2047.0,
+     58.13
+    ],
+    [
+     3504.0,
+     53.45
+    ],
+    [
+     5167.0,
+     49.58
+    ],
+    [
+     7050.0,
+     46.48
+    ],
+    [
+     9253.0,
+     43.77
+    ],
+    [
+     11410.0,
+     41.8
+    ],
+    [
+     14210.0,
+     39.8
+    ],
+    [
+     17710.0,
+     37.8
+    ],
+    [
+     25160.0,
+     34.6
+    ],
+    [
+     30000.0,
+     33.0
+    ],
+    [
+     41070.0,
+     30.65
+    ],
+    [
+     50640.0,
+     29.09
+    ],
+    [
+     59250.0,
+     27.91
+    ],
+    [
+     81110.0,
+     25.57
+    ],
+    [
+     100000.0,
+     24.0
+    ],
+    [
+     123800.0,
+     22.77
+    ],
+    [
+     161600.0,
+     21.23
+    ],
+    [
+     200000.0,
+     20.0
+    ],
+    [
+     400000.0,
+     19.5
+    ],
+    [
+     523700.0,
+     20.53
+    ],
+    [
+     649700.0,
+     21.35
+    ],
+    [
+     1000000.0,
+     23.0
+    ],
+    [
+     1149000.0,
+     25.0
+    ],
+    [
+     1320000.0,
+     27.0
+    ],
+    [
+     1602000.0,
+     29.8
+    ],
+    [
+     2000000.0,
+     33.0
+    ],
+    [
+     2324000.0,
+     37.0
+    ],
+    [
+     2700000.0,
+     41.0
+    ],
+    [
+     3280000.0,
+     36.26
+    ],
+    [
+     3857000.0,
+     32.32
+    ],
+    [
+     4463000.0,
+     28.76
+    ],
+    [
+     5000000.0,
+     26.0
+    ],
+    [
+     7262000.0,
+     23.85
+    ],
+    [
+     10000000.0,
+     22.0
+    ]
+   ],
+   "cond": "VIN 3.8 V, VOUT 3.3 V, 300 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 9 Figure 31 power supply rejection ratio",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 17 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives a 2.5 V output only: 180 mV typ, 300 mV max at 300 mA (p. 3), a voltage that is not in the order table"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ground_current_vs_current"
+   ],
+   "says": "At 300 mA the table on p. 3 gives 200 uA of ground current, Figure 7 on p. 5 shows about 245 uA.",
+   "used": "the curve holds the figure, the table curve the table"
+  }
+ ],
+ "notes": [
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 70, figure 85; 1000: table 68, figure 64.02; 10000: table 53, figure 43.04. The figure curve is used between them."
+ ]
+}

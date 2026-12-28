@@ -1,0 +1,439 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5148RGYR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5148RGYR: 3.5-80 V input synchronous step-down controller for external N-channel transistors, output 0.8 to 55 V, 100 kHz to 2.2 MHz by a resistor, peak current mode with a shunt or inductor sensing, 0.8 V reference or 3.3, 5 and 12 V by a resistor, 9.5 uA sleep current, dual random spread spectrum, two devices can be paralleled, VQFN-24 (RGY0024F).",
+ "family": "LM5148",
+ "variants": [
+  {
+   "mpn": "LM5148RGYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5148.pdf",
+   "revision": "SNVSC01 - FEBRUARY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "bdea4391ef5e5cfaf136062dc5b0539e4a756f696eff66cf5f52d3f1feafd961"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 80.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 85.0,
+   "cond": "VIN, SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 55.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 32.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.3,
+   "max": 3.8,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "standby_uA": {
+   "typ": 124.0,
+   "cond": "not switching, EN 0.5 to 1 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 9.5,
+   "max": 19.7,
+   "cond": "sleep, output 3.3 V in regulation, no load",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.3,
+   "typ": 3.4,
+   "max": 3.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.795,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1980.0,
+   "typ": 2200.0,
+   "max": 2420.0,
+   "cond": "RT 9.52 kohm, VIN 12 V; 0.22 MHz with 97.6 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 90.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 49.0,
+   "typ": 60.0,
+   "max": 73.0,
+   "cond": "ISNS+ to VOUT, peak",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_source_A": {
+   "typ": 2.2,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_sink_A": {
+   "typ": 3.2,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_source_A": {
+   "typ": 2.2,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_sink_A": {
+   "typ": 3.2,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "TJ rising, 15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 2200,
+   "cond": "by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 1 front page, p. 18 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1e6/f - 53)/45 (kohm, kHz)",
+   "src": "ds",
+   "loc": "p. 18 eq. 4",
+   "set_by": "resistor",
+   "check": "2100 kHz: 9.4 kohm (computed), the example uses 9.53"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2), R_FB1 from the output to FB, R_FB2 to ground; or FB to VDDA for 3.3 V, 24.9 kohm to VDDA for 5 V, 49.9 kohm for 12 V",
+   "src": "ds",
+   "loc": "p. 20 eq. 6",
+   "check": "V_OUT 5 V with R_FB2 10 kohm: R_FB1 = 52.5 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGY0024F)",
+  "body_mm": [
+   5.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "NC",
+   "3": "CNFG",
+   "4": "RT",
+   "5": "EXTCOMP",
+   "6": "FB",
+   "7": "AGND",
+   "8": "VDDA",
+   "9": "VCC",
+   "10": "PGND",
+   "11": "LO",
+   "12": "VIN",
+   "13": "HO",
+   "14": "SW",
+   "15": "CBOOT",
+   "16": "VCCX",
+   "17": "PG/SYNCOUT",
+   "18": "PFM/SYNC",
+   "19": "EN",
+   "20": "ISNS+",
+   "21": "VOUT",
+   "22": "NC",
+   "23": "NC",
+   "24": "NC",
+   "25": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.75,
+    -2.65,
+    0.25,
+    0.6
+   ],
+   [
+    "2",
+    -1.65,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -1.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    -1.65,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "12",
+    -0.75,
+    2.65,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    0.75,
+    2.65,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    1.65,
+    2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "20",
+    1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "21",
+    1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "22",
+    1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "23",
+    1.65,
+    -2.25,
+    0.6,
+    0.25
+   ],
+   [
+    "24",
+    0.75,
+    -2.65,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.1,
+    4.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 63 RGY0024F land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 17 eq. 2 and 3); it is not stored in this record"
+ ]
+}

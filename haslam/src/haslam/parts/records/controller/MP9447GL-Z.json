@@ -1,0 +1,295 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP9447GL-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP9447GL-Z: 4.5 to 36 V input, 5 A synchronous buck, 65/30 mohm switches, 200 to 650 kHz by a resistor, constant on-time control with an external ramp for ceramic capacitors, adjustable soft start, QFN-25 3 x 4 mm.",
+ "family": "MP9447",
+ "variants": [
+  {
+   "mpn": "MP9447GL-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/1bc4/A700000013716822.pdf",
+   "revision": "Rev. 1.22",
+   "retrieved": "2026-12-25",
+   "sha256": "d7ca26f20b90c43a1a069f681e9ca3a3cfd5fbb18f8f178fcf8cde289c362cbf",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-25 3 x 4 mm, pads 21 to 25 for IN and SW",
+  "body_mm": [
+   4.0,
+   3.0,
+   1.0
+  ],
+  "loc": "p. 19: nominal body, greatest height; pins from p. 2. The drawing also gives a land pattern",
+  "pins": {
+   "1": "AGND",
+   "2": "FREQ",
+   "3": "FB",
+   "4": "SS",
+   "5": "EN",
+   "6": "NC",
+   "7": "BST",
+   "8": "IN",
+   "9": "SW",
+   "10": "SW",
+   "11": "PGND",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "PGND",
+   "16": "PGND",
+   "17": "SW",
+   "18": "SW",
+   "19": "IN",
+   "20": "VCC",
+   "21": "IN",
+   "22": "IN",
+   "23": "IN",
+   "24": "SW",
+   "25": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: 0.9 times VIN",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 0.2,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "VFB 0.95 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 65.0,
+   "max": 75.0,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 30.0,
+   "cond": "bench characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 0.2,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 6.0,
+   "typ": 8.0,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "on_time_ns": {
+   "min": 230.0,
+   "typ": 280.0,
+   "max": 330.0,
+   "cond": "VIN 12 V, RFREQ 30 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "bench characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.803,
+   "typ": 0.815,
+   "max": 0.827,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 6.0,
+   "typ": 8.5,
+   "max": 11.0,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.0,
+   "typ": 1.25,
+   "max": 1.4,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "min": 0.7,
+   "typ": 0.86,
+   "max": 0.92,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.3,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.88,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_V": {
+   "min": 4.5,
+   "typ": 4.85,
+   "max": 5.2,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "bench characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "bench characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 650.0,
+   "cond": "TA 25 C, VIN 24 V, VEN 2 V",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_ON[ns] = 96*R_FREQ[kohm]/V_IN + t_DELAY, f_SW = V_OUT/(V_IN*t_ON), t_DELAY about 20 ns",
+   "src": "ds",
+   "loc": "p. 10 eq. 1, p. 11 eq. 3",
+   "check": "computed: 24 V, 3.3 V, 63.4 kohm: 503 kHz; table 2 has 63.4 kohm for 500 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.815 V*(1 + R1/R2), table 1 (p. 15): 3.3 V; with an external ramp eq. 11 replaces it",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 30.1 kohm, R2 10 kohm: 3.268 V"
+  }
+ },
+ "notes": [
+  "The switch pin may reach -7 V for less than 10 ns (p. 3).",
+  "The name of the current limit row does not say whether it is the peak or the valley of the inductor current."
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor; the sheet gives the on time at one resistor (on_time_ns) and the range."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the on time at one resistor and no least one."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

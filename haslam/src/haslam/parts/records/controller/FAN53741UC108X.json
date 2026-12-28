@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN53741UC108X",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN53741UC108X: 2.3 to 5.5 V input, 1.3 A synchronous buck, output 0.6 to 3.3 V in 25 mV steps and current limit 0.53 to 2.15 A set over I2C, 125/82 mohm switches, 2.5 MHz, PFM at light load, internal compensation, 6-ball WLCSP.",
+ "family": "FAN53741",
+ "variants": [
+  {
+   "mpn": "FAN53741UC108X",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/1349/A700000006606341.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "9dfd9bb0c64e8b975c3daf31d912208ec1bce4ae35b34eadf85962147afc3745",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-6 2x3 array, 0.4 mm pitch",
+  "body_mm": [
+   1.38,
+   0.94,
+   0.625
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "A2",
+    0.2,
+    -0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "B1",
+    -0.2,
+    0.0,
+    0.215,
+    0.215
+   ],
+   [
+    "B2",
+    0.2,
+    0.0,
+    0.215,
+    0.215
+   ],
+   [
+    "C1",
+    -0.2,
+    0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "C2",
+    0.2,
+    0.4,
+    0.215,
+    0.215
+   ]
+  ],
+  "loc": "p. 17, case 567UH: name of the package, greatest height; \"Recommended land pattern\": 0.215 mm round pads, 0.300 mm mask opening. Pins from p. 2",
+  "pins": {
+   "A1": "SDA",
+   "A2": "VIN",
+   "B1": "SCL",
+   "B2": "SW",
+   "C1": "FB",
+   "C2": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 1.3,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "cin_uF": {
+   "typ": 2.2,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "cout_uF": {
+   "typ": 10.0,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "inductor_uH": {
+   "typ": 0.47,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 125.0,
+   "cond": "4-layer board without vias, simulated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "PFM, no load, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 2.1,
+   "typ": 2.15,
+   "max": 2.22,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "typ": 2.05,
+   "max": 2.11,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 2250.0,
+   "typ": 2500.0,
+   "max": 2750.0,
+   "cond": "PWM",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.55,
+   "typ": 1.934,
+   "max": 2.35,
+   "cond": "set to 1934 mA",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "current_limit_negative_A": {
+   "typ": 1.0,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 125.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 82.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 3.3,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "soft_start_us": {
+   "typ": 600.0,
+   "cond": "to 95 % of the output",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 3.8 V, TA -40 to 85 C (typical: 25 C, VOUT 3.3 V)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "2.25 to 2.75 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.225 V + BUCK_VOUT*25 mV, BUCK_VOUT 0FH to 7BH in register 04H, read from the table",
+   "src": "ds",
+   "loc": "p. 13 and 14 table 8",
+   "check": "40H: 1.825 V as printed; 7BH, the start value: 3.300 V as printed."
+  }
+ },
+ "notes": [
+  "I2C address 52H (p. 7). The output is off until the ENABLE bit is written (p. 7).",
+  "The inductor text on p. 15 names 1.0 uH, the tables 0.47 uH."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set over I2C; the sheet gives no reference voltage."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

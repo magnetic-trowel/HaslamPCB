@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR21363STRPBF",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "IR21363STRPBF: 200 mA source / 350 mA sink three-phase driver, 600 V, 11.1 V lockout, all inputs active low, trip at 0.46 V, overcurrent trip with fault output and timed restart, SOIC-28W.",
+ "family": "Infineon (International Rectifier) IR2136, IR21362, IR21363, IR21368, 600 V three-phase driver",
+ "variants": [
+  {
+   "mpn": "IR2136STRPBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "IR21362STRPBF",
+   "note": "own record"
+  },
+  {
+   "mpn": "IR21363STRPBF",
+   "note": "this record"
+  },
+  {
+   "mpn": "IR21368STRPBF",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7791e9ab6b3d4d28a5d19e3fce14d42c.pdf?productCode=C2980",
+   "revision": "PD60166 revU",
+   "retrieved": "2026-12-25",
+   "sha256": "7ebd77902442f01410bf30160b711cd701baaf2c3b823441831f0728b83d563e",
+   "note": "copy of the maker's sheet kept by LCSC under C2980"
+  }
+ ],
+ "package": {
+  "name": "SOIC-28W",
+  "body_mm": [
+   17.9,
+   7.5,
+   2.65
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "HIN1*",
+   "3": "HIN2*",
+   "4": "HIN3*",
+   "5": "LIN1*",
+   "6": "LIN2*",
+   "7": "LIN3*",
+   "8": "FAULT*",
+   "9": "ITRIP",
+   "10": "EN",
+   "11": "RCIN",
+   "12": "VSS",
+   "13": "COM",
+   "14": "LO3",
+   "15": "LO2",
+   "16": "LO1",
+   "17": "NC",
+   "18": "VS3",
+   "19": "HO3",
+   "20": "VB3",
+   "21": "NC",
+   "22": "VS2",
+   "23": "HO2",
+   "24": "VB2",
+   "25": "NC",
+   "26": "VS1",
+   "27": "HO1",
+   "28": "VB1"
+  },
+  "src": "ds",
+  "loc": "p. 34 outline of the 28-lead wide SOIC (01-6013, MS-013AE), middles of the printed limits, maximum height; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 6,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 9 and 10 lead definitions and assignments",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 12.0,
+   "max": 20.0,
+   "cond": "VCC, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.6,
+   "typ": 11.1,
+   "max": 11.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 10.4,
+   "typ": 10.9,
+   "max": 11.4,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.12,
+   "typ": 0.2,
+   "cond": "short circuit, output at 0 V, pulse of 10 us at most",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.25,
+   "typ": 0.35,
+   "cond": "short circuit, output at 15 V, pulse of 10 us at most",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 45.0,
+   "max": 70.0,
+   "cond": "drop from the supply at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "drop at 20 mA over the current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 300.0,
+   "typ": 425.0,
+   "max": 550.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 250.0,
+   "typ": 400.0,
+   "max": 550.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 125.0,
+   "max": 190.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC and boot supplies of the tables",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1600.0,
+   "max": 2300.0,
+   "cond": "VCC, input at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 78.0,
+   "cond": "28-lead SOIC",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 625.0,
+   "cond": "VB to COM",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "hs_max_V": {
+   "max": 600.0,
+   "cond": "VS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on VS",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 50.0,
+   "cond": "VB and VS at 600 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 70.0,
+   "max": 120.0,
+   "cond": "for each phase, input at 0 V or 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_low_ohm": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "FAULT output, on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cs_delay_ns": {
+   "min": 500.0,
+   "typ": 750.0,
+   "max": 1000.0,
+   "cond": "ITRIP to the outputs going low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cs_blanking_ns": {
+   "min": 100.0,
+   "typ": 150.0,
+   "cond": "ITRIP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 220.0,
+   "typ": 290.0,
+   "max": 360.0,
+   "cond": "internal, fixed",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "typ": 40.0,
+   "max": 75.0,
+   "cond": "turn-on and turn-off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_supply_V": {
+   "min": 12.0,
+   "max": 20.0,
+   "cond": "VB to VS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cs_threshold_V": {
+   "min": 0.37,
+   "typ": 0.46,
+   "max": 0.55,
+   "cond": "ITRIP rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 10.6,
+   "typ": 11.1,
+   "max": 11.6,
+   "cond": "VB to VS",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 10.4,
+   "typ": 10.9,
+   "max": 11.4,
+   "cond": "VB to VS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The inputs marked with * are active low.",
+  "All inputs are clamped on chip at 5.2 V.",
+  "Three bootstrap diodes are needed outside.",
+  "A trip or a low VCC turns all six outputs off; the delay to the restart is set by the resistor and capacitor on RCIN."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C among the ratings and an operating range for the ambient only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

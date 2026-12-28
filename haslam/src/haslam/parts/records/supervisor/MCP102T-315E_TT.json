@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP102T-315E/TT",
+ "manufacturer": "Microchip",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "MCP102T-315E/TT: Reset chip for one supply, 3.080 V, push-pull, active low, 120 ms, SOT-23 (TT).",
+ "family": "MCP102, MCP103, MCP121, MCP131",
+ "variants": [
+  {
+   "mpn": "MCP121T-240E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP121T-270E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP121T-300E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP121T-315E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP121T-450E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP121T-475E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP131T-300E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP131T-315E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP131T-475E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP102T-195I/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP102T-300E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP102T-315E/TT",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP103T-270E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP103T-300E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP103T-315E/TT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP103T-475E/TT",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RST",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7ffedb7a0b4f1119d805ceb39796d1d7.pdf?productCode=C220766",
+   "revision": "DS20001906D",
+   "retrieved": "2026-12-25",
+   "sha256": "46a5e4721c4ef5775136a6f362868293fd3d80d6f044164fbf57d1c73f70dd76",
+   "note": "copy of the maker's sheet kept by LCSC under C220766"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (TT)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "pins": {
+   "1": "RST",
+   "2": "VDD",
+   "3": "VSS"
+  },
+  "src": "ds",
+  "loc": "p. 19 drawing C04-104B"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 3.003,
+   "typ": 3.08,
+   "max": 3.157,
+   "cond": "falling supply, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.5,
+   "cond": "the limits of the threshold from its typical 3.080 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 4 VDD trip point",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "min": 31.0,
+   "max": 185.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 80.0,
+   "typ": 120.0,
+   "max": 180.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "10 uA, output below 0.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "0.5 mA, supply at the lowest threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 5.5,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "supply_A": {
+   "max": 1.75e-06,
+   "cond": "time-out not running; the sheet prints the typical value as below 1 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2e-05,
+   "cond": "time-out running",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 130.0,
+   "cond": "from 250 mV above the highest to 250 mV below the lowest threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "specified range",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 308.0,
+   "cond": "SOT-23",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature with power applied",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "threshold_25C_V": {
+   "min": 3.034,
+   "typ": 3.08,
+   "max": 3.126,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 2-32 is measured on MCP121-450, MCP102-195, MCP131-315 alone."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives the outline, no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC7915CD2TR4G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MC7915CD2TR4G: 1 A negative bipolar regulator with 1.3 V dropout, -15 V fixed output, TO-263-3 (D2PAK-3, case 936-03).",
+ "family": "MC7900",
+ "variants": [
+  {
+   "mpn": "MC7905CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7905BTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7912CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7912BTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7912BD2TR4G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7915CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7915BTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC7915CD2TR4G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc7900-d.pdf",
+   "revision": "October, 2021 - Rev. 21",
+   "retrieved": "2026-12-25",
+   "sha256": "bcc234049db53d48d17f44373d65f4fe65307483bdac24892728b0cefc7d5dd2"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "input voltage, parts of 5 to 18 V",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "largest current of the output voltage row; the same in every table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "vin_V": {
+   "min": 17.5,
+   "max": 30.0,
+   "cond": "input range of the output voltage row",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 14.25,
+   "max": 15.75,
+   "cond": "5 mA to 1 A, 15 W or less, over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 4.56,
+   "max": 24.0,
+   "cond": "500 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /57/300 mV; times 1/12.5"
+  },
+  "load_regulation_mV_A": {
+   "typ": 45.48,
+   "max": 200.7,
+   "cond": "5 mA to 1.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /68/300 mV; times 1/1.495"
+  },
+  "quiescent_uA": {
+   "typ": 4400.0,
+   "max": 8000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 90.0,
+   "cond": "rms, 10 Hz to 100 kHz, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "range of the electrical tables; 150 C is the maximum rating",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 1300.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "A negative regulator: input and output lie below ground. Every value here is a magnitude and `polarity` N carries the sign."
+ ],
+ "package": {
+  "name": "TO-263-3 (D2PAK-3, case 936-03)",
+  "pins": {
+   "1": "GND",
+   "2": "IN",
+   "3": "OUT",
+   "TAB": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 14 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -6.326,
+    -2.54,
+    3.504,
+    1.016
+   ],
+   [
+    "3",
+    -6.326,
+    2.54,
+    3.504,
+    1.016
+   ],
+   [
+    "TAB",
+    3.888,
+    0,
+    8.38,
+    10.49
+   ]
+  ],
+  "body_mm": [
+   10.02,
+   9.194,
+   4.572
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "no table row; Figure 3 (p. 8) shows a peak output current of about 2.1 A at 7.5 V across the part"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "1.0 uF in the application circuit (p. 1): it improves stability and the transient response; the sheet states no minimum"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet says nothing about it"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "Figure 4 (p. 8) was measured on the 6 V part"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

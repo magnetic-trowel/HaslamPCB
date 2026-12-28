@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9E302EFJ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9E302EFJ-E2: 7 to 28 V input, 3 A synchronous buck, 90/70 mohm switches, 550 kHz, current-mode control with external compensation, light-load mode, HTSOP-J8.",
+ "family": "BD9E302EFJ",
+ "variants": [
+  {
+   "mpn": "BD9E302EFJ-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9e302efj-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "ab3f8b03406de86acdc1f57cb885c3a475e99fe94522e7a0545edad3c2cf7510",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "HTSOP-J8, exposed pad",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 40; exposed pad: joined to the ground plane of the board",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.0
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "EN",
+   "4": "AGND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "PGND",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 7.0,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 290.0,
+   "max": 580.0,
+   "cond": "VFB 0.9 V, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 484.0,
+   "typ": 550.0,
+   "max": 616.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 70.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "typ": 5.2,
+   "cond": "over current limit",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "uvlo_falling_V": {
+   "min": 6.0,
+   "typ": 6.4,
+   "max": 6.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 1.2,
+   "typ": 2.5,
+   "max": 5.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 200.0,
+   "cond": "shortest output pulse the setting may ask for (note 1)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.2,
+   "cond": "4-layer board (2s2p), 206.4 on one layer",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "cond": "highest: VIN times 0.7",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.5 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 550 kHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "484 to 616 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 30",
+   "check": "computed: R1 30 kohm, R2 10 kohm: 3.2 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The ratings give the ambient range (-40 to 85 C) and no junction limit; the thermal shutdown is at 175 C."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

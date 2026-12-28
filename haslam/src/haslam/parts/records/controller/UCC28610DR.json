@@ -1,0 +1,333 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28610DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28610DR: green-mode flyback controller with a 90 mohm low-side switch that drives an external high-voltage MOSFET at its source (cascode), no sense resistor, discontinuous and critical conduction, 30 to 130 kHz, SOIC-8 (D0008A).",
+ "family": "UCC28610",
+ "variants": [
+  {
+   "mpn": "UCC28610DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28610D",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28610.pdf",
+   "revision": "SLUS888G - JANUARY 2009 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "dd82f27d921e135105d02b9b53899a9b7c5e865d0a0c93033a59a07e8309a831"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "ZCD",
+   "3": "CL",
+   "4": "MOT",
+   "5": "VGG",
+   "6": "DRV",
+   "7": "GND",
+   "8": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 49 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 20.0,
+   "cond": "VDD, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.85,
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "DRV pin, RCL 33.2 kohm, no feedback current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "min": 2500.0,
+   "typ": 3000.0,
+   "max": 3700.0,
+   "cond": "VDD 20 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 117.5,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 25.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 9.7,
+   "typ": 10.2,
+   "max": 10.7,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.55,
+   "typ": 8.0,
+   "max": 8.5,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.9,
+   "typ": 2.2,
+   "max": 2.5,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 550.0,
+   "max": 900.0,
+   "cond": "between bursts",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 225.0,
+   "max": 310.0,
+   "cond": "VDD 0.1 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 63.7,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 20.0,
+   "cond": "DRV, not conducting",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "current_limit_100k_A": {
+   "min": 0.8,
+   "typ": 0.9,
+   "max": 1.0,
+   "cond": "DRV pin, RCL 100 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_period_min_us": {
+   "min": 7.125,
+   "typ": 7.5,
+   "max": 7.875,
+   "cond": "no feedback current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_period_max_us": {
+   "min": 31.0,
+   "typ": 34.0,
+   "max": 38.0,
+   "cond": "end of the frequency modulation",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 120.0,
+   "typ": 220.0,
+   "max": 450.0,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "zcd_trip_mV": {
+   "min": 5.0,
+   "typ": 20.0,
+   "max": 50.0,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 150.0,
+   "typ": 240.0,
+   "max": 300.0,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 90.0,
+   "max": 190.0,
+   "cond": "4.0 A",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "ZCD pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 200.0,
+   "typ": 250.0,
+   "max": 325.0,
+   "cond": "overload",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VDD and VGG 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the current into FB moves the period from 7.5 to 34 us, then the peak current, then bursts",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "7.5 us: 133 kHz; 34 us: 29 kHz (computed)",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_DRV(pk) = 100 kV/R_CL, R_CL from CL to ground",
+   "src": "ds",
+   "loc": "p. 20 eq. 15",
+   "method": "text",
+   "check": "computed: 33.2 kohm: 3.01 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load; clock_period_min_us and clock_period_max_us hold the ends of the frequency modulation."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the absolute maximum ratings is given (tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

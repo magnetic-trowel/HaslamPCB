@@ -1,0 +1,366 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV75801PDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TLV75801PDBVR: 500 mA CMOS low-dropout regulator with enable and output discharge, adjustable output 0.55-5.5 V, 1.5-6 V input, 25 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TLV758P",
+ "variants": [
+  {
+   "mpn": "TLV75801PDBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV75801PDRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv758p.pdf",
+   "revision": "SBVS351D - APRIL 2018 - REVISED OCTOBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "bd4cc8d8930a54037b4cef32bc8ec3cea63f64eb4fa159e028d892b1d9160fbe"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.55,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "reference_V": {
+   "typ": 0.55,
+   "cond": "FB, TJ 25 C; 1.5 % over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN up to 0.3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.53,
+   "typ": 0.72,
+   "max": 0.865,
+   "cond": "VIN 1 V above the output, output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.35,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 53.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 0.9 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 1.21,
+   "typ": 1.33,
+   "max": 1.47,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 220.0,
+   "cond": "recommended operating conditions; at least 0.47 uF effective",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "EN high",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 176.9,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 95.3,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 95.0,
+   "max": 130.0,
+   "cond": "outputs of 3.3 to 5.5 V, output at 95 %; 285 typ, 400 max at 1.2 to 1.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "min": 10.0,
+   "typ": 25.0,
+   "max": 31.0,
+   "cond": "no load, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 50.0,
+   "cond": "50 mA, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     50.0
+    ],
+    [
+     100000.0,
+     45.0
+    ],
+    [
+     1000000.0,
+     30.0
+    ]
+   ],
+   "cond": "50 mA, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001304,
+     2.047
+    ],
+    [
+     0.002976,
+     4.645
+    ],
+    [
+     0.005027,
+     7.717
+    ],
+    [
+     0.008983,
+     13.87
+    ],
+    [
+     0.02003,
+     30.55
+    ],
+    [
+     0.03,
+     31.73
+    ],
+    [
+     0.1,
+     35.36
+    ],
+    [
+     0.2,
+     41.54
+    ],
+    [
+     0.3,
+     53.2
+    ],
+    [
+     0.4,
+     68.27
+    ],
+    [
+     0.4987,
+     83.97
+    ]
+   ],
+   "cond": "25 C, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 7 Figure 5-4 3.3 V dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0013,
+     187.0
+    ],
+    [
+     0.05,
+     416.0
+    ],
+    [
+     0.1,
+     495.0
+    ],
+    [
+     0.2,
+     592.0
+    ],
+    [
+     0.3,
+     665.0
+    ],
+    [
+     0.5,
+     786.0
+    ]
+   ],
+   "cond": "the curves over temperature lie within about 3 % of each other above 0.05 A",
+   "src": "ds",
+   "loc": "p. 8 Figure 5-8 ground current vs output current",
+   "method": "digitized",
+   "uncertainty": "read from the figure, about 10 uA"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_FB*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_FB 0.55 V",
+   "loc": "p. 16 equation 2",
+   "check": "R1 150 kohm, R2 30 kohm: 0.55*(1 + 5) = 3.30 V (computed)"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "FB",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "2 mV typ, 7.5 mV max from VOUT + 0.5 V to 6 V (p. 6): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.030 V/A typ (p. 6) without the output it holds for"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it asks for ceramic capacitors"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

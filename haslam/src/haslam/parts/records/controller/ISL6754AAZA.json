@@ -1,0 +1,404 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6754AAZA",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6754AAZA: full-bridge voltage- or current-mode PWM controller for zero-voltage switching, upper switches at 50 % and lower switches modulated, adjustable resonant delay, outputs for synchronous rectifiers with adjustable delay or advance, average current signal, logic-level outputs, oscillator to 2 MHz, QSOP-20 (M20.15).",
+ "family": "ISL6754",
+ "variants": [
+  {
+   "mpn": "ISL6754AAZA",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6754AAZA-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6754-datasheet",
+   "revision": "FN6754 Rev 2.00",
+   "retrieved": "2026-12-25",
+   "sha256": "794d4d540a226838c38a53d098860967f0dbc6db0ad41555e73fb405f7950555"
+  }
+ ],
+ "package": {
+  "name": "QSOP-20 (M20.15)",
+  "body_mm": [
+   8.65,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.795,
+    -2.857,
+    1.52,
+    0.38
+   ],
+   [
+    "2",
+    -2.795,
+    -2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "3",
+    -2.795,
+    -1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "4",
+    -2.795,
+    -0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "5",
+    -2.795,
+    -0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "6",
+    -2.795,
+    0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "7",
+    -2.795,
+    0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "8",
+    -2.795,
+    1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "9",
+    -2.795,
+    2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "10",
+    -2.795,
+    2.857,
+    1.52,
+    0.38
+   ],
+   [
+    "11",
+    2.795,
+    2.857,
+    1.52,
+    0.38
+   ],
+   [
+    "12",
+    2.795,
+    2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "13",
+    2.795,
+    1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "14",
+    2.795,
+    0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "15",
+    2.795,
+    0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "16",
+    2.795,
+    -0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "17",
+    2.795,
+    -0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "18",
+    2.795,
+    -1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "19",
+    2.795,
+    -2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "20",
+    2.795,
+    -2.857,
+    1.52,
+    0.38
+   ]
+  ],
+  "pins": {
+   "1": "VREF",
+   "2": "VERR",
+   "3": "CTBUF",
+   "4": "RTD",
+   "5": "RESDEL",
+   "6": "CT",
+   "7": "FB",
+   "8": "RAMP",
+   "9": "CS",
+   "10": "IOUT",
+   "11": "GND",
+   "12": "OUTLRN",
+   "13": "OUTLLN",
+   "14": "OUTUR",
+   "15": "OUTUL",
+   "16": "OUTLR",
+   "17": "OUTLL",
+   "18": "VDD",
+   "19": "VADJ",
+   "20": "SS"
+  },
+  "src": "ds",
+  "loc": "p. 20 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 16.0,
+   "cond": "supply voltage range, typical",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.59,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "FB, with the offset of the amplifier",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 11000.0,
+   "max": 15500.0,
+   "cond": "outputs open",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 88.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 0.1,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "startup_uA": {
+   "typ": 175.0,
+   "max": 400.0,
+   "cond": "VDD 5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.0,
+   "typ": 8.75,
+   "max": 9.0,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.5,
+   "typ": 7.0,
+   "max": 7.5,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 1.75,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "VREF pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 970.0,
+   "typ": 1000.0,
+   "max": 1030.0,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 35.0,
+   "cond": "without the blanking",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 70.0,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 94.0,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 165.0,
+   "typ": 183.0,
+   "max": 201.0,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 110.0,
+   "max": 200.0,
+   "cond": "220 pF, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 90.0,
+   "max": 150.0,
+   "cond": "220 pF, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VDD 9 to 20 V, RTD 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1/(t_C + t_D), t_C = 11500*C_T, t_D = 0.06*R_TD*C_T + 50 ns, C_T from CT to GND, R_TD from RTD to GND; each output switches at half of it",
+   "src": "ds",
+   "loc": "p. 12 eq. 1 to 3",
+   "method": "text",
+   "check": "computed: 470 pF, 10 kohm: 174 kHz of the oscillator, the table gives 183 kHz",
+   "set_by": "capacitor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 8 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 73 kohm, 10 kohm: 5 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a capacitor and a resistor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The first page names 2 MHz as the highest clock of the oscillator and no lower end."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

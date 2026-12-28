@@ -1,0 +1,341 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP333FCT2G",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP333FCT2G: 1.2 to 5.5 V, 1.5 A, 55 mOhm P-channel load switch with output discharge, WLCSP-4 (0.76 x 0.76 mm, case 567FJ).",
+ "family": "onsemi NCP333, load switch",
+ "variants": [
+  {
+   "mpn": "NCP333FCT2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp333-d.pdf",
+   "revision": "March, 2022 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "b83707a5e35914c6da0ce6b12b9ed07fd042b59793687befc08a9163761baf2b"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-4 (0.76 x 0.76 mm, case 567FJ)",
+  "body_mm": [
+   0.76,
+   0.76,
+   0.655
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.2,
+    0.2,
+    0.2
+   ],
+   [
+    "A2",
+    0.2,
+    -0.2,
+    0.2,
+    0.2
+   ],
+   [
+    "B1",
+    -0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   [
+    "B2",
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ]
+  ],
+  "pins": {
+   "A1": "OUT",
+   "A2": "IN",
+   "B1": "GND",
+   "B2": "EN"
+  },
+  "src": "ds",
+  "loc": "p. 10 mounting footprint, round lands of 0.2 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, OUT, EN; 0 to 7 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "maximum DC current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 55.0,
+   "max": 74.0,
+   "cond": "VIN 3.3 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "VIN 4.2 V, enabled, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "VIN 4.2 V, disabled, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 95.0,
+   "cond": "VIN 3.6 V, 1 uF, 25 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 70.0,
+   "max": 110.0,
+   "cond": "VIN 3.3 V, disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "WLCSP; depends on the board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 2.0,
+   "cond": "1 ms",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 3.3,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_5V5_mohm": {
+   "typ": 45.0,
+   "max": 55.0,
+   "cond": "VIN 5.5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 90.0,
+   "max": 125.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C; 135 max at 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V2_mohm": {
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "VIN 1.2 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 195.0,
+   "cond": "enable and rise time, VIN 3.6 V, 1 uF, 25 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.194,
+     305.1
+    ],
+    [
+     1.264,
+     256.7
+    ],
+    [
+     1.295,
+     238.1
+    ],
+    [
+     1.327,
+     220.4
+    ],
+    [
+     1.385,
+     183.7
+    ],
+    [
+     1.401,
+     175.7
+    ],
+    [
+     1.418,
+     168.8
+    ],
+    [
+     1.436,
+     163.5
+    ],
+    [
+     1.548,
+     138.3
+    ],
+    [
+     1.607,
+     127.1
+    ],
+    [
+     1.656,
+     120.1
+    ],
+    [
+     1.819,
+     103.1
+    ],
+    [
+     1.98,
+     91.43
+    ],
+    [
+     2.198,
+     81.3
+    ],
+    [
+     2.44,
+     73.13
+    ],
+    [
+     2.671,
+     67.37
+    ],
+    [
+     3.035,
+     60.88
+    ],
+    [
+     3.857,
+     51.97
+    ],
+    [
+     5.51,
+     43.87
+    ]
+   ],
+   "cond": "typical, 100 mA, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.03,
+     48.13
+    ],
+    [
+     -15.47,
+     52.82
+    ],
+    [
+     32.26,
+     59.25
+    ],
+    [
+     64.45,
+     64.88
+    ],
+    [
+     88.47,
+     70.66
+    ],
+    [
+     124.4,
+     76.14
+    ]
+   ],
+   "cond": "typical, VIN 3.3 V, 100 mA",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 6",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

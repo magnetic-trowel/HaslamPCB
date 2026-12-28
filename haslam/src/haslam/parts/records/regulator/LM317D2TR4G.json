@@ -1,0 +1,393 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM317D2TR4G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LM317D2TR4G: 1.5 A bipolar regulator, adjustable output 1.2-37 V, 3-40 V from input to output, TO-263-3 (D2PAK-3, case 936-03).",
+ "family": "LM317",
+ "variants": [
+  {
+   "mpn": "LM317D2TR4G",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM317BD2TR4G",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM317TG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM317BTG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/lm317-d.pdf",
+   "revision": "September, 2026 - Rev. 18",
+   "retrieved": "2026-12-25",
+   "sha256": "74051789ef86d7bac44c0ca59971c2fbf7d849449c48b83c45372525da68a328"
+  }
+ ],
+ "params": {
+  "vin_minus_vout_V": {
+   "min": 3.0,
+   "max": 40.0,
+   "cond": "range over which the reference voltage is specified",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 37.0,
+   "cond": "adjustment range",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.2,
+   "typ": 1.25,
+   "max": 1.3,
+   "cond": "between OUT and ADJ, 10 mA to 1.5 A, over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_min_mA": {
+   "typ": 3.5,
+   "max": 10.0,
+   "cond": "VIN - VOUT 40 V, minimum load for regulation",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 1.5,
+   "typ": 2.2,
+   "cond": "VIN - VOUT up to 15 V, T package; 0.4 A typ at 40 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "adjust_current_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "LM317, note 1; operating range of the ordering table, the ratings print -55 to +150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "VOUT 10 V, no capacitor at ADJ; 80 dB typ with 10 uF",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     51.0
+    ],
+    [
+     13.89,
+     53.29
+    ],
+    [
+     18.28,
+     55.19
+    ],
+    [
+     29.94,
+     58.62
+    ],
+    [
+     46.42,
+     61.67
+    ],
+    [
+     71.97,
+     64.71
+    ],
+    [
+     100.0,
+     67.0
+    ],
+    [
+     200.0,
+     67.0
+    ],
+    [
+     400.0,
+     65.0
+    ],
+    [
+     615.6,
+     62.65
+    ],
+    [
+     1000.0,
+     60.0
+    ],
+    [
+     1931.0,
+     57.14
+    ],
+    [
+     2683.0,
+     55.71
+    ],
+    [
+     3728.0,
+     54.29
+    ],
+    [
+     6105.0,
+     52.14
+    ],
+    [
+     10000.0,
+     50.0
+    ],
+    [
+     13770.0,
+     48.15
+    ],
+    [
+     20000.0,
+     46.0
+    ],
+    [
+     25200.0,
+     43.67
+    ],
+    [
+     30550.0,
+     41.72
+    ],
+    [
+     40000.0,
+     39.0
+    ],
+    [
+     47350.0,
+     36.24
+    ],
+    [
+     54730.0,
+     33.87
+    ],
+    [
+     67990.0,
+     30.32
+    ],
+    [
+     84470.0,
+     26.76
+    ],
+    [
+     100000.0,
+     24.0
+    ],
+    [
+     124600.0,
+     22.6
+    ],
+    [
+     146900.0,
+     21.55
+    ],
+    [
+     193300.0,
+     19.8
+    ],
+    [
+     240800.0,
+     18.4
+    ],
+    [
+     300000.0,
+     17.0
+    ],
+    [
+     373400.0,
+     15.91
+    ],
+    [
+     440000.0,
+     15.09
+    ],
+    [
+     518600.0,
+     14.27
+    ],
+    [
+     611100.0,
+     13.45
+    ],
+    [
+     803400.0,
+     12.09
+    ],
+    [
+     1000000.0,
+     11.0
+    ]
+   ],
+   "cond": "VOUT 10 V, VIN 15 V, 500 mA, 25 C, without capacitor at ADJ",
+   "src": "ds",
+   "loc": "p. 6 Figure 15 ripple rejection versus frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "LM317BD2TR4G"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.02,
+     1540.0
+    ],
+    [
+     0.2,
+     1698.0
+    ],
+    [
+     0.5,
+     1800.0
+    ],
+    [
+     1.5,
+     2230.0
+    ]
+   ],
+   "cond": "25 C, output 100 mV low; one point from each of the five curves over temperature",
+   "src": "ds",
+   "loc": "p. 5 Figure 10 dropout voltage",
+   "method": "digitized",
+   "uncertainty": "vector figure, about 20 mV; 40 mV for the 20 mA curve",
+   "same_as": "LM317BD2TR4G"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R2/R1) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, V_REF 1.25 V, I_ADJ 50 uA typ",
+   "loc": "p. 7 basic circuit operation",
+   "check": "R1 240 ohm, R2 390 ohm: 1.25*(1 + 1.625) + 0.0195 = 3.30 V (computed)"
+  }
+ },
+ "package": {
+  "name": "TO-263-3 (D2PAK-3, case 936-03)",
+  "pins": {
+   "1": "ADJ",
+   "2": "OUT",
+   "3": "IN",
+   "TAB": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 13 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -6.326,
+    -2.54,
+    3.504,
+    1.016
+   ],
+   [
+    "3",
+    -6.326,
+    2.54,
+    3.504,
+    1.016
+   ],
+   [
+    "TAB",
+    3.888,
+    0,
+    8.38,
+    10.49
+   ]
+  ],
+  "body_mm": [
+   10.02,
+   9.194,
+   4.572
+  ]
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "the limit is on the input-to-output difference, vin_minus_vout_V; the part has no ground pin"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives no dropout; dropout_vs_current is read from Figure 10"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "iout_max_A holds the current at which the part limits, 2.2 A typ"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.07 %/V max (p. 2): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "1.5 % max from 10 mA to 1.5 A (p. 2): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "no output capacitor is needed for stability (p. 1 note)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no output capacitor is needed for stability (p. 1 note)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "an adjustable part has no ground pin; the minimum load is iout_min_mA and the ADJ current adjust_current_uA"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

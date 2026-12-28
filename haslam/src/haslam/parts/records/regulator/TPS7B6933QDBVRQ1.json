@@ -1,0 +1,1149 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7B6933QDBVRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7B6933QDBVRQ1: 150 mA automotive low-dropout regulator, 3.3 V fixed output, 45 V rated input, 15 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TPS7B69-Q1",
+ "variants": [
+  {
+   "mpn": "TPS7B6925QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B6925QDCYRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B6933QDBVRQ1",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7B6933QDCYRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B6950QDBVRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7B6950QDCYRQ1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7b69-q1.pdf",
+   "revision": "SLVSCJ8B - NOVEMBER 2014 - REVISED JANUARY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "91652020d6cc8bc6d293c68a11c2b9fe5521bb7f79edd3ee75ff89d6c006c2d2"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.201,
+   "typ": 3.3,
+   "max": 3.399,
+   "cond": "1 to 150 mA, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "output in regulation",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.2941,
+   "cond": "10 mA, VIN 6 to 40 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //10 mV; times 1/34"
+  },
+  "load_regulation_mV_A": {
+   "max": 134.2,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //20 mV; times 1/.149"
+  },
+  "quiescent_uA": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "VIN 4 to 40 V, 0.2 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.15,
+   "max": 0.5,
+   "cond": "output shorted to ground; the table calls it the output current limit",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "max": 100.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 2000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "vin_V": {
+   "min": 4.0,
+   "max": 40.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 210.4,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 126.1,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "10 mA, 2.2 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 800.0,
+   "cond": "TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     799.0
+    ],
+    [
+     0.1,
+     800.0
+    ]
+   ],
+   "cond": "TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0003978,
+     16.37
+    ],
+    [
+     0.001001,
+     19.0
+    ],
+    [
+     0.004987,
+     27.62
+    ],
+    [
+     0.01,
+     34.74
+    ],
+    [
+     0.02999,
+     52.22
+    ],
+    [
+     0.04998,
+     65.02
+    ],
+    [
+     0.07499,
+     79.62
+    ],
+    [
+     0.15,
+     116.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 7 quiescent current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7B6925QDBVRQ1"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     0.01039,
+     74.05
+    ],
+    [
+     0.01078,
+     70.54
+    ],
+    [
+     0.01122,
+     71.35
+    ],
+    [
+     0.01164,
+     66.02
+    ],
+    [
+     0.01209,
+     80.37
+    ],
+    [
+     0.01258,
+     68.21
+    ],
+    [
+     0.01305,
+     78.27
+    ],
+    [
+     0.01356,
+     75.47
+    ],
+    [
+     0.01406,
+     71.08
+    ],
+    [
+     0.01463,
+     71.67
+    ],
+    [
+     0.01518,
+     73.02
+    ],
+    [
+     0.01577,
+     80.85
+    ],
+    [
+     0.01641,
+     67.42
+    ],
+    [
+     0.01702,
+     87.08
+    ],
+    [
+     0.01769,
+     71.63
+    ],
+    [
+     0.01835,
+     79.09
+    ],
+    [
+     0.01909,
+     76.97
+    ],
+    [
+     0.01983,
+     70.08
+    ],
+    [
+     0.02057,
+     73.49
+    ],
+    [
+     0.02141,
+     81.06
+    ],
+    [
+     0.02221,
+     77.94
+    ],
+    [
+     0.02307,
+     69.7
+    ],
+    [
+     0.02393,
+     68.82
+    ],
+    [
+     0.0249,
+     80.22
+    ],
+    [
+     0.02587,
+     78.8
+    ],
+    [
+     0.02684,
+     76.06
+    ],
+    [
+     0.02792,
+     79.01
+    ],
+    [
+     0.02896,
+     70.44
+    ],
+    [
+     0.03009,
+     75.07
+    ],
+    [
+     0.03131,
+     67.5
+    ],
+    [
+     0.03248,
+     76.89
+    ],
+    [
+     0.03501,
+     73.8
+    ],
+    [
+     0.03642,
+     77.19
+    ],
+    [
+     0.03778,
+     72.27
+    ],
+    [
+     0.03926,
+     71.93
+    ],
+    [
+     0.04085,
+     75.0
+    ],
+    [
+     0.04238,
+     74.55
+    ],
+    [
+     0.04402,
+     77.49
+    ],
+    [
+     0.04566,
+     83.01
+    ],
+    [
+     0.04752,
+     75.75
+    ],
+    [
+     0.04937,
+     77.31
+    ],
+    [
+     0.05121,
+     75.75
+    ],
+    [
+     0.05328,
+     73.43
+    ],
+    [
+     0.05527,
+     83.31
+    ],
+    [
+     0.05742,
+     77.52
+    ],
+    [
+     0.05957,
+     73.3
+    ],
+    [
+     0.06199,
+     80.58
+    ],
+    [
+     0.06439,
+     75.64
+    ],
+    [
+     0.06679,
+     72.39
+    ],
+    [
+     0.0721,
+     80.26
+    ],
+    [
+     0.07491,
+     80.07
+    ],
+    [
+     0.07794,
+     76.22
+    ],
+    [
+     0.08085,
+     77.27
+    ],
+    [
+     0.084,
+     73.92
+    ],
+    [
+     0.08713,
+     79.69
+    ],
+    [
+     0.09406,
+     85.47
+    ],
+    [
+     0.0977,
+     77.0
+    ],
+    [
+     0.1017,
+     77.24
+    ],
+    [
+     0.1055,
+     78.27
+    ],
+    [
+     0.1095,
+     75.62
+    ],
+    [
+     0.1137,
+     74.84
+    ],
+    [
+     0.1183,
+     78.62
+    ],
+    [
+     0.1229,
+     80.74
+    ],
+    [
+     0.1275,
+     74.43
+    ],
+    [
+     0.1376,
+     77.53
+    ],
+    [
+     0.1429,
+     77.59
+    ],
+    [
+     0.1483,
+     80.69
+    ],
+    [
+     0.1543,
+     84.73
+    ],
+    [
+     0.1603,
+     74.41
+    ],
+    [
+     0.1663,
+     82.12
+    ],
+    [
+     0.173,
+     80.02
+    ],
+    [
+     0.1794,
+     75.93
+    ],
+    [
+     0.1864,
+     77.38
+    ],
+    [
+     0.194,
+     82.82
+    ],
+    [
+     0.2012,
+     81.71
+    ],
+    [
+     0.2091,
+     82.87
+    ],
+    [
+     0.2169,
+     79.72
+    ],
+    [
+     0.2257,
+     80.1
+    ],
+    [
+     0.2341,
+     79.09
+    ],
+    [
+     0.2432,
+     75.81
+    ],
+    [
+     0.253,
+     81.4
+    ],
+    [
+     0.2625,
+     76.71
+    ],
+    [
+     0.2727,
+     78.2
+    ],
+    [
+     0.2829,
+     76.87
+    ],
+    [
+     0.3063,
+     79.66
+    ],
+    [
+     0.3177,
+     82.03
+    ],
+    [
+     0.3301,
+     76.51
+    ],
+    [
+     0.3425,
+     79.8
+    ],
+    [
+     0.3563,
+     75.22
+    ],
+    [
+     0.3696,
+     81.97
+    ],
+    [
+     0.384,
+     86.28
+    ],
+    [
+     0.3996,
+     80.35
+    ],
+    [
+     0.4145,
+     80.51
+    ],
+    [
+     0.4305,
+     78.24
+    ],
+    [
+     0.4466,
+     76.97
+    ],
+    [
+     0.4648,
+     74.52
+    ],
+    [
+     0.4829,
+     80.14
+    ],
+    [
+     0.5009,
+     80.22
+    ],
+    [
+     0.5211,
+     75.98
+    ],
+    [
+     0.5406,
+     79.17
+    ],
+    [
+     0.5617,
+     80.35
+    ],
+    [
+     0.5826,
+     78.09
+    ],
+    [
+     0.6063,
+     80.39
+    ],
+    [
+     0.63,
+     70.52
+    ],
+    [
+     0.6535,
+     75.06
+    ],
+    [
+     0.6799,
+     76.87
+    ],
+    [
+     0.7053,
+     79.95
+    ],
+    [
+     0.7328,
+     75.22
+    ],
+    [
+     0.7623,
+     72.58
+    ],
+    [
+     0.7908,
+     81.95
+    ],
+    [
+     0.8216,
+     76.01
+    ],
+    [
+     0.8523,
+     72.16
+    ],
+    [
+     0.887,
+     74.92
+    ],
+    [
+     0.9213,
+     71.3
+    ],
+    [
+     0.9556,
+     71.77
+    ],
+    [
+     0.9945,
+     71.67
+    ],
+    [
+     1.032,
+     69.95
+    ],
+    [
+     1.072,
+     74.21
+    ],
+    [
+     1.112,
+     71.79
+    ],
+    [
+     1.157,
+     73.2
+    ],
+    [
+     1.247,
+     69.07
+    ],
+    [
+     1.297,
+     68.74
+    ],
+    [
+     1.346,
+     69.28
+    ],
+    [
+     1.455,
+     68.7
+    ],
+    [
+     1.509,
+     69.51
+    ],
+    [
+     1.626,
+     68.25
+    ],
+    [
+     1.755,
+     67.73
+    ],
+    [
+     1.824,
+     66.6
+    ],
+    [
+     1.898,
+     68.21
+    ],
+    [
+     1.969,
+     66.27
+    ],
+    [
+     2.045,
+     66.41
+    ],
+    [
+     2.121,
+     67.95
+    ],
+    [
+     2.207,
+     65.36
+    ],
+    [
+     2.294,
+     64.93
+    ],
+    [
+     2.568,
+     65.63
+    ],
+    [
+     2.668,
+     63.72
+    ],
+    [
+     2.767,
+     64.44
+    ],
+    [
+     2.88,
+     62.79
+    ],
+    [
+     2.991,
+     62.68
+    ],
+    [
+     3.103,
+     63.95
+    ],
+    [
+     3.35,
+     62.51
+    ],
+    [
+     3.48,
+     62.69
+    ],
+    [
+     3.756,
+     62.16
+    ],
+    [
+     3.974,
+     61.19
+    ],
+    [
+     4.368,
+     60.68
+    ],
+    [
+     4.723,
+     59.7
+    ],
+    [
+     5.494,
+     59.36
+    ],
+    [
+     5.706,
+     58.66
+    ],
+    [
+     5.923,
+     58.82
+    ],
+    [
+     6.39,
+     58.37
+    ],
+    [
+     7.165,
+     57.05
+    ],
+    [
+     8.037,
+     56.86
+    ],
+    [
+     8.334,
+     56.06
+    ],
+    [
+     8.662,
+     56.33
+    ],
+    [
+     9.715,
+     55.12
+    ],
+    [
+     10.88,
+     54.38
+    ],
+    [
+     11.76,
+     54.21
+    ],
+    [
+     12.2,
+     53.59
+    ],
+    [
+     13.14,
+     53.35
+    ],
+    [
+     13.67,
+     52.85
+    ],
+    [
+     15.91,
+     51.91
+    ],
+    [
+     19.99,
+     50.87
+    ],
+    [
+     22.43,
+     50.83
+    ],
+    [
+     25.07,
+     51.17
+    ],
+    [
+     29.25,
+     52.27
+    ],
+    [
+     38.18,
+     55.61
+    ],
+    [
+     46.13,
+     58.77
+    ],
+    [
+     53.65,
+     60.31
+    ],
+    [
+     60.16,
+     59.85
+    ],
+    [
+     81.57,
+     56.01
+    ],
+    [
+     95.03,
+     54.75
+    ],
+    [
+     123.9,
+     53.93
+    ],
+    [
+     168.2,
+     53.96
+    ],
+    [
+     286.4,
+     55.48
+    ],
+    [
+     418.9,
+     57.86
+    ],
+    [
+     566.5,
+     60.98
+    ],
+    [
+     659.8,
+     63.17
+    ],
+    [
+     828.7,
+     67.06
+    ],
+    [
+     963.6,
+     68.28
+    ],
+    [
+     1042.0,
+     67.73
+    ],
+    [
+     1212.0,
+     64.84
+    ],
+    [
+     1307.0,
+     64.03
+    ],
+    [
+     1581.0,
+     60.64
+    ],
+    [
+     1911.0,
+     57.92
+    ],
+    [
+     2400.0,
+     55.16
+    ],
+    [
+     3131.0,
+     52.05
+    ],
+    [
+     3782.0,
+     49.87
+    ],
+    [
+     4756.0,
+     47.36
+    ],
+    [
+     5531.0,
+     45.61
+    ],
+    [
+     6827.0,
+     43.29
+    ],
+    [
+     9074.0,
+     40.25
+    ],
+    [
+     11390.0,
+     37.88
+    ],
+    [
+     13780.0,
+     36.11
+    ],
+    [
+     15450.0,
+     34.64
+    ],
+    [
+     16990.0,
+     33.66
+    ],
+    [
+     20180.0,
+     31.94
+    ],
+    [
+     22630.0,
+     30.13
+    ],
+    [
+     24380.0,
+     29.11
+    ],
+    [
+     27340.0,
+     27.74
+    ],
+    [
+     29530.0,
+     26.62
+    ],
+    [
+     31800.0,
+     26.2
+    ],
+    [
+     33110.0,
+     26.4
+    ],
+    [
+     34330.0,
+     26.84
+    ],
+    [
+     35660.0,
+     27.86
+    ],
+    [
+     38510.0,
+     29.61
+    ],
+    [
+     40000.0,
+     32.03
+    ]
+   ],
+   "cond": "10 mA, VIN 14 V, 2.2 uF, 25 C; the figure does not name the output voltage",
+   "src": "ds",
+   "loc": "p. 7 Figure 11 power supply rejection ratio",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7B6925QDBVRQ1"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "NC",
+   "3": "GND",
+   "4": "GND",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "given with the output shorted to ground: current_short_A"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency"
+   ],
+   "says": "The table on p. 5 gives 60 dB at 100 Hz and 10 mA, Figure 11 on p. 7 shows about 77 dB there.",
+   "used": "psrr_dB holds the table; the curve holds the figure"
+  }
+ ]
+}

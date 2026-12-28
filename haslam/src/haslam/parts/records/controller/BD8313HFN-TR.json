@@ -1,0 +1,234 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD8313HFN-TR",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD8313HFN-TR: 3.5 to 14 V input, 1 A synchronous buck, 450/300 mohm switches, 1 MHz, voltage-mode control with built-in compensation, up to 100 % duty cycle, HSON8.",
+ "family": "BD8313",
+ "variants": [
+  {
+   "mpn": "BD8313HFN-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd8313hfn-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "bb1605262490723f5224f8eb483ca7b81b2dc4e6eac96d0d540c8e9b35e83e05",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "HSON-8 (HSON8)",
+  "body_mm": [
+   3.0,
+   2.9,
+   0.6
+  ],
+  "loc": "p. 26: nominal outline, greatest height; pins from p. 2",
+  "pins": {
+   "1": "GND",
+   "2": "VCC",
+   "3": "VREG",
+   "4": "PGND",
+   "5": "LX",
+   "6": "PVCC",
+   "7": "STB",
+   "8": "INV",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.5,
+   "max": 14.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 12.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.9,
+   "max": 3.2,
+   "cond": "measured at VREG",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.1,
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_V": {
+   "min": 4.65,
+   "typ": 5.0,
+   "max": 5.35,
+   "cond": "VREG",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 4.8,
+   "typ": 8.0,
+   "max": 11.1,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "max": 100.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 450.0,
+   "max": 600.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "max": 420.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "min": -1.0,
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VCC 7.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "each of the pins VCC and PVCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 900.0,
+   "cond": "VCC pin, VINV 1.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "0.9 to 1.1 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), figures chosen for the check",
+   "src": "ds",
+   "loc": "p. 19",
+   "check": "computed: R1 23 kohm, R2 10 kohm: 3.3 V (23 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the allowable dissipation and its derating, and no thermal resistance."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet names a short-circuit protection with a timer and prints no current; the largest input current is 1.2 A (p. 4)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The rating table gives VCC and PVCC, not LX (p. 4)."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing on p. 26 shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

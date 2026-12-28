@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP110AMX280TBG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP110AMX280TBG: 200 mA low-noise low-dropout regulator with enable and output discharge, 2.8 V fixed output, 1.1-5.5 V input, 95 dB ripple rejection at 1 kHz, XDFN-4 (1.0 x 1.0 mm, case 711AJ).",
+ "family": "NCP110",
+ "variants": [
+  {
+   "mpn": "NCP110AMX080TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP110AMX100TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP110AMX105TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP110AMX120TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP110AMX180TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP110AMX280TBG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp110-d.pdf",
+   "revision": "July, 2024 - Rev. 13",
+   "retrieved": "2026-12-25",
+   "sha256": "748ef4b78c43c537314d5fa07397505caa45f1ed8b19222df7bfe9b4bbec9fd2"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.56,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 28.0,
+   "cond": "1 to 200 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.001/ %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.225,
+   "typ": 0.3,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.3,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "EN at 0.2 V or less, VIN 1.1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 8.8,
+   "cond": "rms, 10 Hz to 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 208.0,
+   "cond": "XDFN4, JESD51-7 board",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.6,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 1600.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.7,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.744,
+   "typ": 2.8,
+   "max": 2.856,
+   "cond": "VIN = VOUT + 0.3 V and at least 1.1 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 95.0,
+   "cond": "20 mA, VIN = VOUT + 0.3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 45.0,
+   "max": 100.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     90.0
+    ],
+    [
+     1000.0,
+     95.0
+    ],
+    [
+     10000.0,
+     85.0
+    ],
+    [
+     100000.0,
+     55.0
+    ]
+   ],
+   "cond": "20 mA, VIN = VOUT + 0.3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP110AMX080TBG"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0,
+     20.02
+    ],
+    [
+     0.005536,
+     14.52
+    ],
+    [
+     0.01,
+     12.01
+    ],
+    [
+     0.02125,
+     8.963
+    ],
+    [
+     0.03793,
+     5.986
+    ],
+    [
+     0.051,
+     4.24
+    ],
+    [
+     0.07122,
+     3.245
+    ],
+    [
+     0.09002,
+     2.707
+    ],
+    [
+     0.14,
+     2.1
+    ],
+    [
+     0.2,
+     1.702
+    ]
+   ],
+   "cond": "VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 6 Figure 18 maximum COUT ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP110AMX080TBG"
+  }
+ },
+ "package": {
+  "name": "XDFN-4 (1.0 x 1.0 mm, case 711AJ)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 16",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.43
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

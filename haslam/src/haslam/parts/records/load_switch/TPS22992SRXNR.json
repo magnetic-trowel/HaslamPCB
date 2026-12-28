@@ -1,0 +1,356 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22992SRXNR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22992SRXNR: 1 to 5.5 V, 6 A, 8.7 mOhm load switch with bias supply, adjustable rise, power good, short-circuit limit and discharge pin, WQFN-HR-8 (RXN0008A).",
+ "family": "Texas Instruments TPS2299x, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22992RXPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22992SRXNR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22992.pdf",
+   "revision": "SLVSFT0A - JULY 2021 - REVISED DECEMBER 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "573ce9db8df0007e14ab23432bc5cb3ee32137f7299421cb10299ba274a8ed6e"
+  }
+ ],
+ "package": {
+  "name": "WQFN-HR-8 (RXN0008A)",
+  "body_mm": [
+   1.25,
+   1.25,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.4,
+    -0.6,
+    0.2,
+    0.45
+   ],
+   [
+    "2",
+    -0.475,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    "3",
+    -0.4,
+    0.6,
+    0.2,
+    0.45
+   ],
+   [
+    "4",
+    0,
+    0.6,
+    0.2,
+    0.45
+   ],
+   [
+    "5",
+    0.4,
+    0.6,
+    0.2,
+    0.45
+   ],
+   [
+    "6",
+    0.475,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    "7",
+    0.4,
+    -0.6,
+    0.2,
+    0.45
+   ],
+   [
+    "8",
+    0,
+    -0.6,
+    0.2,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "VBIAS",
+   "2": "VIN",
+   "3": "PG",
+   "4": "GND",
+   "5": "QOD",
+   "6": "VOUT",
+   "7": "CT",
+   "8": "ON"
+  },
+  "src": "ds",
+  "loc": "p. 30 RXN0008A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 5.5,
+   "cond": "recommended, up to VBIAS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VBIAS, ON, PG, QOD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "absolute maximum current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 8.7,
+   "cond": "VIN 5 V, VBIAS 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "cond": "VBIAS 5 V, 25 C; 50 max to 125 C; the comparison table on p. 3 says 40",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "cond": "VBIAS 5 V, 25 C; 0.36 max to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 11.0,
+   "cond": "output less than 1.5 V below the input, VBIAS 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1430.0,
+   "cond": "VIN and VBIAS 5 V, CT 1000 pF, 10 ohm, 10 uF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 25.0,
+   "cond": "QOD pin, 25 C; 100 max to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 119.4,
+   "cond": "RXN, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "ambient_max_C": {
+   "max": 125.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbias_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "VBIAS; the input stays at or below it",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 14.0,
+   "cond": "VIN 5 V, VBIAS 5 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "max": 0.1,
+   "cond": "VIN, off, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 1.5,
+   "cond": "output below the short detection threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "short_threshold_V": {
+   "typ": 0.45,
+   "cond": "VOUT rising; 0.35 falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 5.0,
+   "cond": "short circuit",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1980.0,
+   "cond": "VIN and VBIAS 5 V, CT 1000 pF, 10 ohm, 10 uF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 15.3,
+   "cond": "VIN and VBIAS 5 V, CT 1000 pF, 10 ohm, 10 uF",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.8,
+     8.7
+    ],
+    [
+     1.2,
+     8.7
+    ],
+    [
+     1.8,
+     8.7
+    ],
+    [
+     3.3,
+     8.7
+    ],
+    [
+     5.0,
+     8.7
+    ]
+   ],
+   "cond": "typical, VBIAS 5 V, 25 C",
+   "method": "table",
+   "loc": "p. 6 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS22992RXPR"
+  },
+  "rds_on_vs_bias": {
+   "x": "vbias_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.5,
+     12.7
+    ],
+    [
+     2.5,
+     8.8
+    ],
+    [
+     3.3,
+     8.3
+    ],
+    [
+     5.5,
+     8.0
+    ]
+   ],
+   "cond": "typical, VIN = VBIAS, 200 mA, 25 C",
+   "method": "digitized",
+   "loc": "p. 11 Figure 7-3, 25 C curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "TPS22992RXPR"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "tR = VIN*(0.27*CT + 25.5) + 24.9, us with V and pF",
+   "src": "ds",
+   "loc": "p. 15 equation 1",
+   "method": "text",
+   "check": "CT 1000 pF at 5 V gives 1502 us; the table has 1430"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "\"Internally limited\": the tables run to 125 C ambient, the shutdown is at 170 C."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Figure 7-3 against the bias voltage has curves at -40, 25, 85 and 125 C: rds_on_vs_bias is the one at 25 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

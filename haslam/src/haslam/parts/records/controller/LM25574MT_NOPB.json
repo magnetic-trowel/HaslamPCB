@@ -1,0 +1,364 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25574MT/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25574MT: 6-42 V input, 0.5 A step-down converter with an integrated 750 mohm switch and an external diode, 50 kHz to 1 MHz by a resistor, emulated current mode, synchronisation, external soft start, 1.225 V reference, TSSOP-16 (PW0016A).",
+ "family": "LM25574",
+ "variants": [
+  {
+   "mpn": "LM25574MT/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25574.pdf",
+   "revision": "SNVS483I - JANUARY 2007 - REVISED APRIL 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "7a4672af882cb2a5837428ba99a2b9620244d09eddab53803b6c523fcd79f076"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 95.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 32.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 55.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 54.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 4500.0,
+   "cond": "FB at 1.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 48.0,
+   "max": 85.0,
+   "cond": "SD at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_uvlo_rising_V": {
+   "min": 5.03,
+   "typ": 5.35,
+   "max": 5.67,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_threshold_V": {
+   "min": 1.17,
+   "typ": 1.225,
+   "max": 1.28,
+   "cond": "SD pin, standby threshold",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 750.0,
+   "max": 1500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.6,
+   "typ": 0.7,
+   "max": 0.8,
+   "cond": "RAMP at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 14.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "32.4 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_high_kHz": {
+   "min": 425.0,
+   "typ": 485.0,
+   "max": 525.0,
+   "cond": "11 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.207,
+   "typ": 1.225,
+   "max": 1.243,
+   "cond": "FB wired to COMP",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 416.0,
+   "typ": 500.0,
+   "max": 575.0,
+   "cond": "forced off-time",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 1000,
+   "cond": "by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 1 description, p. 10 overview",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1/f - 580e-9)/135e-12 (ohm, Hz), R_T from RT to AGND",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "set_by": "resistor",
+   "check": "300 kHz: 20.4 kohm (computed), 21 k chosen in the sheet"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.225 V*(1 + R5/R6) (R5 from V_OUT to FB, R6 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage; example of 5.11 k and 1.65 k for 5 V",
+   "check": "V_OUT 5 V with R6 1.65 kohm: R5 = 5.085 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.225 V/10 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 21 eq. 10",
+   "check": "10 nF: 1.23 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-16 (PW0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "SD",
+   "3": "VIN",
+   "4": "SYNC",
+   "5": "COMP",
+   "6": "FB",
+   "7": "RT",
+   "8": "RAMP",
+   "9": "AGND",
+   "10": "SS",
+   "11": "OUT",
+   "12": "PGND",
+   "13": "IS",
+   "14": "SW",
+   "15": "PRE",
+   "16": "BST"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 PW0016A land pattern"
+ }
+}

@@ -1,0 +1,453 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV33275ST-5.0T3G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV33275ST-5.0T3G: 300 mA bipolar low-dropout regulator, 5 V fixed output, up to 13 V input, 125 uA quiescent current, SOT-223 (case 318E).",
+ "family": "MC33275",
+ "variants": [
+  {
+   "mpn": "MC33275DT-2.5RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33275D-3.0R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33275D-3.3R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33275DT-3.3RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33275ST-3.3T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV33275ST3.3T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33275D-5.0R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33275DT-5.0RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33275ST-5.0T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV33275ST-5.0T3G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc33275-d.pdf",
+   "revision": "January, 2022 - Rev. 21",
+   "retrieved": "2026-12-25",
+   "sha256": "f81500efaee1cffbcab77db3da4e6492254be0d92edf9ae3edf8adf799ce8f50"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 12.0,
+   "cond": "end of the line regulation range; at least VOUT + the dropout",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 13.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "maximum rating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.3333,
+   "max": 1.667,
+   "cond": "VIN from VOUT + 1 V to 12 V, 250 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2.0/10 mV; times 1/(11-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 20.0,
+   "max": 100.0,
+   "cond": "0 to 250 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /5.0/25 mV; times 4"
+  },
+  "quiescent_uA": {
+   "typ": 125.0,
+   "max": 200.0,
+   "cond": "no load, VIN = VOUT + 1 V; 1500 typ when the input is 0.5 V below the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.45,
+   "cond": "output shorted; the sheet calls it the current limit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 160.0,
+   "cond": "rms, 10 Hz to 100 kHz, 50 mA, 1 uF; 46 with 200 uF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum rating; the limits hold from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "cout_esr_mohm": {
+   "max": 8000.0,
+   "cond": "output capacitor, maximum above 100 mA, read from Figure 16; about 45 ohm at 20 mA",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "max": 5.1,
+   "cond": "0 to 100 mA, TJ -40 to 125 C; 1 % at 25 C and 0 to 250 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.22,
+   "cond": "output to ground, for stability; 0.68 recommended when it is far from the part",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "theta_ja_K_W": {
+   "typ": 245.0,
+   "cond": "SOT-223",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "SOT-223; junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 260.0,
+   "max": 500.0,
+   "cond": "output 100 mV low, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 65.0,
+   "typ": 75.0,
+   "cond": "VIN from VOUT + 1.5 V to VOUT + 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     25.0
+    ],
+    [
+     0.1,
+     115.0
+    ],
+    [
+     0.25,
+     220.0
+    ],
+    [
+     0.3,
+     260.0
+    ]
+   ],
+   "cond": "output 100 mV low, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MC33275D-3.0R2G"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     100.0
+    ],
+    [
+     0.1,
+     200.0
+    ],
+    [
+     0.25,
+     400.0
+    ],
+    [
+     0.3,
+     500.0
+    ]
+   ],
+   "cond": "output 100 mV low, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MC33275D-3.0R2G"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.05,
+     1000.0
+    ],
+    [
+     0.1,
+     2100.0
+    ],
+    [
+     0.25,
+     6600.0
+    ]
+   ],
+   "cond": "VIN not named, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Figure 10 ground pin current versus ambient temperature",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 100 uA",
+   "same_as": "MC33275D-3.0R2G"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.01,
+     100.0
+    ],
+    [
+     0.01483,
+     68.01
+    ],
+    [
+     0.01862,
+     50.24
+    ],
+    [
+     0.02,
+     45.0
+    ],
+    [
+     0.02267,
+     40.39
+    ],
+    [
+     0.03267,
+     26.93
+    ],
+    [
+     0.04,
+     20.0
+    ],
+    [
+     0.05053,
+     15.29
+    ],
+    [
+     0.06,
+     12.0
+    ],
+    [
+     0.1,
+     8.5
+    ],
+    [
+     0.3,
+     8.0
+    ]
+   ],
+   "cond": "VOUT 3.0 V, 1 uF at input and output",
+   "src": "ds",
+   "loc": "p. 8 Figure 16 ESR for VOUT 3.0 V",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 15 %",
+   "same_as": "MC33275D-3.0R2G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     65.5
+    ],
+    [
+     300.0,
+     65.5
+    ],
+    [
+     500.0,
+     65.0
+    ],
+    [
+     1000.0,
+     63.0
+    ],
+    [
+     1573.0,
+     60.38
+    ],
+    [
+     2000.0,
+     59.0
+    ],
+    [
+     2917.0,
+     56.12
+    ],
+    [
+     4030.0,
+     53.65
+    ],
+    [
+     5274.0,
+     51.62
+    ],
+    [
+     8079.0,
+     48.54
+    ],
+    [
+     10000.0,
+     47.0
+    ],
+    [
+     14520.0,
+     43.23
+    ],
+    [
+     20000.0,
+     40.0
+    ],
+    [
+     23720.0,
+     37.77
+    ],
+    [
+     28730.0,
+     35.26
+    ],
+    [
+     34810.0,
+     32.74
+    ],
+    [
+     41270.0,
+     30.51
+    ],
+    [
+     57210.0,
+     26.06
+    ],
+    [
+     70710.0,
+     23.0
+    ],
+    [
+     85720.0,
+     20.22
+    ],
+    [
+     100000.0,
+     18.0
+    ]
+   ],
+   "cond": "250 mA; the voltages are not named",
+   "src": "ds",
+   "loc": "p. 7 Figure 14 ripple rejection",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "MC33275D-3.0R2G"
+  }
+ },
+ "package": {
+  "name": "SOT-223 (case 318E)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 10"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the table gives the current into a shorted output only (450 mA typ, p. 3)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no drawing of this package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_dB",
+    "psrr_vs_frequency"
+   ],
+   "says": "The table on p. 3 gives 75 dB typical and 65 dB minimum at 120 Hz, Figure 14 on p. 7 shows about 66 dB there.",
+   "used": "psrr_dB holds the table; the curve holds the figure"
+  }
+ ]
+}

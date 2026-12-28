@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8203MIRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8203MIRZ: 2.85 to 6 V input, module with a dual 3 A or single 6 A synchronous buck and its inductors, 1.1 MHz per channel in opposite phase, synchronizable, current-mode control with internal compensation, soft start built in, output discharge, power good, 9.0 x 6.5 x 1.83 mm.",
+ "family": "ISL8203M",
+ "variants": [
+  {
+   "mpn": "ISL8203MIRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8203m-datasheet",
+   "revision": "Rev 4.00",
+   "retrieved": "2026-12-25",
+   "sha256": "aa9f703e98f8fb81eab1a596941be2b9c218dc974b189f29be03ed5f8f100a68",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-23 6.5 x 9 mm module",
+  "body_mm": [
+   9.0,
+   6.5,
+   1.9
+  ],
+  "loc": "p. 17: nominal body, greatest height; the pads differ in size, no table of them. Pins from p. 3 and pp. 3, 4",
+  "pins": {
+   "1": "SS",
+   "2": "VDD",
+   "3": "VIN1",
+   "4": "PGND",
+   "5": "SW1",
+   "6": "VOUT1",
+   "7": "VOUT2",
+   "8": "SW2",
+   "9": "PGND",
+   "10": "VIN2",
+   "11": "EN2",
+   "12": "PG2",
+   "13": "NC",
+   "14": "FB2",
+   "15": "NC",
+   "16": "NC",
+   "17": "COMP",
+   "18": "FB1",
+   "19": "NC",
+   "20": "PG1",
+   "21": "SYNC",
+   "22": "EN1",
+   "23": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "dc, 7 V for 20 ms",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "SW1, SW2, dc",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 15.0,
+   "cond": "on the evaluation board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vin_V": {
+   "min": 2.85,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "each channel, 6 A in parallel",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_total_A": {
+   "max": 6.0,
+   "cond": "all outputs together: 3 + 3",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "computed"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.85,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.035,
+   "typ": 0.13,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "max": 42.0,
+   "cond": "VIN 6 V, both off",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 1.5,
+   "cond": "SS at VDD",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_uA": {
+   "min": 4.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_current_limit_A": {
+   "typ": 4.8,
+   "cond": "each channel, VIN 5 V, VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1100.0,
+   "max": 1320.0,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "max": 140.0,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "output_discharge_ohm": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 124.0,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VOUT 1.2 V, TA 25 C; limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "cond": "in the text only",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "in the text only",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "max": 8.5,
+   "cond": "SW, 10 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "0.85 to 1.32 MHz; a clock at SYNC of twice the frequency, 2.64 to 4 MHz, replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), table 1: 2.5 V",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 100 kohm, R2 47.5 kohm: 2.484 V"
+  },
+  "soft_start": {
+   "expr": "t_SS[ms] = 0.16*C_SS[nF], one output of 6 A only, C_SS at most 33 nF",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "computed: 22 nF: 3.5 ms"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet gives the limit as an output current of the module, not a switch current; see output_current_limit_A."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 18); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

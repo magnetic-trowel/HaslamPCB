@@ -1,0 +1,254 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZ12003TZX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZ12003TZX-ADJ: 4.5-20 V input, 3 A synchronous step-down power module with a shielded inductor inside, output 0.8 to 6 V, constant on time by a resistor, to 1 MHz, 0.8 V reference, soft start pin, one-sided TO-PMOD package, TO-PMOD-7 (NDW0007A).",
+ "family": "LMZ12003",
+ "variants": [
+  {
+   "mpn": "LMZ12003TZX-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmz12003.pdf",
+   "revision": "SNVS636O - DECEMBER 2009 - REVISED AUGUST 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "173e63da870bdb1294a475815832c26ba67dbf6124b9fb2e2accd9041f9c6003"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VIN, RON to GND",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "reference_V": {
+   "min": 0.773,
+   "typ": 0.793,
+   "max": 0.813,
+   "cond": "3 A, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 260.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.2,
+   "typ": 4.2,
+   "max": 5.25,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "average output"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.18,
+   "max": 1.25,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "cond": "not switching, FB at 0.86 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 25.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 5.0,
+   "typ": 8.0,
+   "max": 11.0,
+   "cond": "out of SS",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 19.3,
+   "cond": "4-layer JEDEC board, no air flow",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.9,
+   "cond": "no air flow",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(1.3e-10*R_ON) (Hz, V, ohm), R_ON from VIN to RON, in continuous conduction; t_ON = 1.3e-10*R_ON/V_IN must be 150 ns or more",
+   "src": "ds",
+   "loc": "p. 14 eq. 10",
+   "set_by": "resistor",
+   "check": "V_OUT 3.3 V, R_ON 61.9 k: 410 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "check": "V_OUT 3.3 V with R2 1.07 kohm: R1 = 3.344 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/8 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 13 eq. 4",
+   "check": "10 nF: 1 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.18 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "on at 6 V with R_ENB 100 kohm: 408.5 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor at RON and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page says up to 1 MHz; no lower end is printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TO-PMOD-7 (NDW0007A)",
+  "body_mm": [
+   10.16,
+   9.85,
+   4.57
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "RON",
+   "3": "EN",
+   "4": "GND",
+   "5": "SS",
+   "6": "FB",
+   "7": "VOUT",
+   "8": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    7.66,
+    3.81,
+    3.06,
+    0.89
+   ],
+   [
+    "2",
+    7.66,
+    2.54,
+    3.06,
+    0.89
+   ],
+   [
+    "3",
+    7.66,
+    1.27,
+    3.06,
+    0.89
+   ],
+   [
+    "4",
+    7.66,
+    0.0,
+    3.06,
+    0.89
+   ],
+   [
+    "5",
+    7.66,
+    -1.27,
+    3.06,
+    0.89
+   ],
+   [
+    "6",
+    7.66,
+    -2.54,
+    3.06,
+    0.89
+   ],
+   [
+    "7",
+    7.66,
+    -3.81,
+    3.06,
+    0.89
+   ],
+   [
+    "8",
+    0.355,
+    0,
+    8.54,
+    5.35
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 NDW0007A land pattern"
+ }
+}

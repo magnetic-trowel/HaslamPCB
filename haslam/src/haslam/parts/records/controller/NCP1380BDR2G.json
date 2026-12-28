@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1380BDR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1380BDR2G: quasi-resonant current-mode flyback controller for an external MOSFET, valley lock-out, auto-recovery overload protection, over-voltage and over-temperature input, SOIC-8.",
+ "family": "NCP1380",
+ "variants": [
+  {
+   "mpn": "NCP1380BDR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0c2c8bfcf8d749abbc7ed09dde66261a.pdf",
+   "revision": "Rev. 1",
+   "retrieved": "2026-12-24",
+   "sha256": "0f75b6f5439c724913ca889b36d9724ac8932ae88dff53d89231d3d9e54663f9",
+   "note": "copy of the maker's sheet kept by LCSC under C15428"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "loc": "pins from p. 1; body (greatest height) and lands from the drawing on p. 26",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "ZCD",
+   "2": "FB",
+   "3": "CS",
+   "4": "GND",
+   "5": "DRV",
+   "6": "VCC",
+   "7": "Fault",
+   "8": "CT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 16.0,
+   "typ": 17.0,
+   "max": 18.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 8.3,
+   "typ": 9.0,
+   "max": 9.4,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "startup_uA": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 1700.0,
+   "max": 2000.0,
+   "cond": "enabled, 10 kHz, no load at DRV",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "supply_mA": {
+   "typ": 2.65,
+   "max": 3.0,
+   "cond": "65 kHz, 1 nF",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_sense_threshold_mV": {
+   "min": 760.0,
+   "typ": 800.0,
+   "max": 840.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "blanking_ns": {
+   "min": 210.0,
+   "typ": 275.0,
+   "max": 330.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sense_delay_ns": {
+   "typ": 125.0,
+   "max": 175.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.8 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "check": "computed: 0.5 ohm: 1.6 A"
+  },
+  "clock_setting": {
+   "expr": "Quasi-resonant: no fixed clock.",
+   "src": "ds",
+   "loc": "p. 1 \"Quasi-Resonant\"",
+   "check": "No clock to compute.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 28 V."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Quasi-resonant: the clock follows the load and the input (valley switching, then a foldback by the capacitor at CT)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.8 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns), which it calls the minimum on time minus the delay, and the delay (sense_delay_ns)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 125 C stands without the word junction; the maximum junction temperature is 150 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

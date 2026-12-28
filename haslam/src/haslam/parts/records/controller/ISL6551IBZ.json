@@ -1,0 +1,430 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6551IBZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6551IBZ: full-bridge current-mode PWM controller for zero-voltage switching with four gate drivers, upper switches at 50 % and lower switches modulated, adjustable resonant delay, dead time and blanking, signals for synchronous rectifiers, current sharing, SOIC-28 wide (M28.3).",
+ "family": "ISL6551",
+ "variants": [
+  {
+   "mpn": "ISL6551IBZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6551IBZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6551-datasheet",
+   "revision": "FN9066 Rev 7.00",
+   "retrieved": "2026-12-25",
+   "sha256": "de944134c726166666dc5e892bee5f7e2855c09e049578dccb9e8ca8ee4622aa"
+  }
+ ],
+ "package": {
+  "name": "SOIC-28 wide (M28.3)",
+  "body_mm": [
+   17.9,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.69,
+    -8.255,
+    1.5,
+    0.51
+   ],
+   [
+    "2",
+    -4.69,
+    -6.985,
+    1.5,
+    0.51
+   ],
+   [
+    "3",
+    -4.69,
+    -5.715,
+    1.5,
+    0.51
+   ],
+   [
+    "4",
+    -4.69,
+    -4.445,
+    1.5,
+    0.51
+   ],
+   [
+    "5",
+    -4.69,
+    -3.175,
+    1.5,
+    0.51
+   ],
+   [
+    "6",
+    -4.69,
+    -1.905,
+    1.5,
+    0.51
+   ],
+   [
+    "7",
+    -4.69,
+    -0.635,
+    1.5,
+    0.51
+   ],
+   [
+    "8",
+    -4.69,
+    0.635,
+    1.5,
+    0.51
+   ],
+   [
+    "9",
+    -4.69,
+    1.905,
+    1.5,
+    0.51
+   ],
+   [
+    "10",
+    -4.69,
+    3.175,
+    1.5,
+    0.51
+   ],
+   [
+    "11",
+    -4.69,
+    4.445,
+    1.5,
+    0.51
+   ],
+   [
+    "12",
+    -4.69,
+    5.715,
+    1.5,
+    0.51
+   ],
+   [
+    "13",
+    -4.69,
+    6.985,
+    1.5,
+    0.51
+   ],
+   [
+    "14",
+    -4.69,
+    8.255,
+    1.5,
+    0.51
+   ],
+   [
+    "15",
+    4.69,
+    8.255,
+    1.5,
+    0.51
+   ],
+   [
+    "16",
+    4.69,
+    6.985,
+    1.5,
+    0.51
+   ],
+   [
+    "17",
+    4.69,
+    5.715,
+    1.5,
+    0.51
+   ],
+   [
+    "18",
+    4.69,
+    4.445,
+    1.5,
+    0.51
+   ],
+   [
+    "19",
+    4.69,
+    3.175,
+    1.5,
+    0.51
+   ],
+   [
+    "20",
+    4.69,
+    1.905,
+    1.5,
+    0.51
+   ],
+   [
+    "21",
+    4.69,
+    0.635,
+    1.5,
+    0.51
+   ],
+   [
+    "22",
+    4.69,
+    -0.635,
+    1.5,
+    0.51
+   ],
+   [
+    "23",
+    4.69,
+    -1.905,
+    1.5,
+    0.51
+   ],
+   [
+    "24",
+    4.69,
+    -3.175,
+    1.5,
+    0.51
+   ],
+   [
+    "25",
+    4.69,
+    -4.445,
+    1.5,
+    0.51
+   ],
+   [
+    "26",
+    4.69,
+    -5.715,
+    1.5,
+    0.51
+   ],
+   [
+    "27",
+    4.69,
+    -6.985,
+    1.5,
+    0.51
+   ],
+   [
+    "28",
+    4.69,
+    -8.255,
+    1.5,
+    0.51
+   ]
+  ],
+  "pins": {
+   "1": "VSS",
+   "2": "CT",
+   "3": "RD",
+   "4": "R_RESDLY",
+   "5": "R_RA",
+   "6": "ISENSE",
+   "7": "PKILIM",
+   "8": "BGREF",
+   "9": "R_LEB",
+   "10": "CS_COMP",
+   "11": "CSS",
+   "12": "EANI",
+   "13": "EAI",
+   "14": "EAO",
+   "15": "SHARE",
+   "16": "LATSD",
+   "17": "DCOK",
+   "18": "ON/OFF",
+   "19": "SYNC2",
+   "20": "SYNC1",
+   "21": "LOWER2",
+   "22": "LOWER1",
+   "23": "UPPER2",
+   "24": "UPPER1",
+   "25": "PGND",
+   "26": "VDDP2",
+   "27": "VDDP1",
+   "28": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 27 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.8,
+   "max": 13.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.25,
+   "typ": 1.263,
+   "max": 1.28,
+   "cond": "BGREF, 399 kohm to VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 5000.0,
+   "typ": 13000.0,
+   "max": 18000.0,
+   "cond": "VDD, without the driver current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 9.2,
+   "typ": 9.6,
+   "max": 9.9,
+   "cond": "VDD and VDDP 12 V, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.03,
+   "typ": 8.6,
+   "max": 8.87,
+   "cond": "VDD and VDDP 12 V, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.3,
+   "typ": 1.0,
+   "max": 1.9,
+   "cond": "VDD and VDDP 12 V, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "oscillator_range_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "VDD and VDDP 12 V, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_range_ns": {
+   "min": 50.0,
+   "max": 1000.0,
+   "cond": "VDD and VDDP 12 V, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 75.0,
+   "cond": "peak current shutdown",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "resonant_delay_range_ns": {
+   "min": 50.0,
+   "max": 500.0,
+   "cond": "VDD and VDDP 12 V, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_range_ns": {
+   "min": 50.0,
+   "max": 300.0,
+   "cond": "VDD and VDDP 12 V, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "max": 12.0,
+   "cond": "CSS 0.6 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 8.9,
+   "max": 16.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 6.4,
+   "max": 10.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a capacitor; each bridge leg switches at half of the oscillator."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "oscillator_range_kHz holds the range of the oscillator, the bridge switches at half of it."
+  },
+  {
+   "key": "equations.clock_setting",
+   "reason": "The sheet gives a curve of the clock over C_T (figure 5) and no formula."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The reference at EANI and the feedback divider at EAI are outside."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: PKILIM against BGREF and the soft-start clamp set the limit."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_range_ns) and not the shortest on time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

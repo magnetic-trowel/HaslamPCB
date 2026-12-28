@@ -1,0 +1,427 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62841DGRR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62841DGRR: 1.8-6.5 V input, 750 mA synchronous step-down converter with integrated switches and 60 nA operating current, 1.8 MHz PWM, power save mode at light load, output set to 0.8-1.55 V by one resistor, HVSSOP-8 with pad (DGR0008A).",
+ "family": "TPS62840",
+ "variants": [
+  {
+   "mpn": "TPS62840DLCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62840YBGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62841DLCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62841YBGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62841DGRR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62842DGRR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62849DLCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62840.pdf",
+   "revision": "SLVSEC6D - JUNE 2019 - REVISED MARCH 2020",
+   "retrieved": "2026-12-22",
+   "sha256": "b715ae80beb8f08b5c4a417537c5f52e01ad0a52f3791c240146b72fec5f3214"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLUM691",
+   "revision": "SLUM691 \"TPS62840 PSpice transient model\"",
+   "retrieved": "2026-12-23",
+   "sha256": "99e9c2710d33317616cacf32c7ee96b0ec7a627ebc7eb805e211c941bb5fc568",
+   "note": "TPS62840_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 54.4,
+   "cond": "DGR, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 58.1,
+   "cond": "DGR, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.9,
+   "cond": "DGR, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "inductor_uH": {
+   "min": 1.51,
+   "typ": 2.2,
+   "max": 2.9,
+   "cond": "effective inductance",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "cout_uF": {
+   "min": 3.0,
+   "typ": 10.0,
+   "max": 40.0,
+   "cond": "effective output capacitance",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "cin_uF": {
+   "min": 1.0,
+   "typ": 4.7,
+   "cond": "effective input capacitance",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 1.55,
+   "cond": "sixteen steps of 0.05 V, by the resistor at VSET",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "output_accuracy_pct": {
+   "min": -2.0,
+   "typ": 0.0,
+   "max": 2.0,
+   "cond": "PWM, no load, 1.55 V and below",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 0.036,
+   "max": 0.1,
+   "cond": "into VIN, 25 C, not switching; VOS takes 56 nA typ, 120 max",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "input_current_no_load_uA": {
+   "typ": 0.06,
+   "cond": "switching, no load, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.025,
+   "max": 0.3,
+   "cond": "EN at ground, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.72,
+   "max": 1.8,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.45,
+   "max": 1.75,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "EN, MODE, STOP",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN, MODE, STOP",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 460.0,
+   "max": 630.0,
+   "cond": "DGR, VIN 3.6 V, 200 mA; 370 typ, 495 max at 5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "max": 270.0,
+   "cond": "DGR, VIN 3.6 V, 200 mA; 165 typ, 210 max at 5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "static; the comparator adds 50 ns of delay",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_low_side_A": {
+   "typ": 1.0,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_limit_negative_A": {
+   "typ": 0.533,
+   "cond": "magnitude, current sinking into the low side, PWM mode",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1800.0,
+   "cond": "VIN 3.6 V, VOUT 1.8 V, MODE high, no load",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "soft_start_us": {
+   "typ": 120.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "start_delay_us": {
+   "max": 200.0,
+   "cond": "from EN high to the first switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "discharge_current_mA": {
+   "min": 16.0,
+   "typ": 35.0,
+   "max": 44.0,
+   "cond": "EN at ground, into VOS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "hysteresis 5",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 8.5,
+   "cond": "SW, AC, less than 10 ns while switching; DC -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.75,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.7,
+   "cond": "DGR, JEDEC board, case bottom",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "model_current_limit_negative_A": {
+   "typ": 0.68,
+   "cond": "the sheet says 0.533",
+   "src": "model",
+   "loc": "TPS62840_TRANS.LIB: V_U21_V5 U21_LS_NEG_CURR_LIM 0 -680m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "set_by": "fixed",
+   "expr": "About 1.8 MHz in PWM, set inside; at light load with MODE low the part sends single pulses",
+   "src": "ds",
+   "loc": "p. 8 switching frequency",
+   "check": "1800 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 200 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "A resistor from VSET to ground, read once at start: V_OUT = 0.8 V + 0.05 V*n with n = 0 to 15 for 0, 0.909, 1.74, 2.87, 4.32, 6.04, 8.45, 11.5, 15.8, 21.5, 28.7, 38.3, 52.3, 71.5, 102, 267 kohm (1 %)",
+   "src": "ds",
+   "loc": "p. 13 Table 1",
+   "check": "1.15 V is n = 7: 11.5 kohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM691",
+   "kind": "spice",
+   "note": "TPS62840 PSpice transient model, TPS62840_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "the output is set by a resistor code read at start; there is no feedback pin"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-8 with pad (DGR0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VOS",
+   "2": "SW",
+   "3": "MODE",
+   "4": "VSET",
+   "5": "EN",
+   "6": "VIN",
+   "7": "NC",
+   "8": "GND",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.2,
+    3.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 43 DGR0008A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "current_limit_negative_A",
+    "model_current_limit_negative_A"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "current_limit_negative_A: the data sheet gives typ 0.533 (magnitude, current sinking into the low side, PWM mode; p. 8 Specifications), the maker's model typ 0.68 (the sheet says 0.533)."
+  }
+ ],
+ "notes": [
+  "The vendor model is of the TPS62840 (1.8 to 3.3 V) of the same data sheet."
+ ]
+}

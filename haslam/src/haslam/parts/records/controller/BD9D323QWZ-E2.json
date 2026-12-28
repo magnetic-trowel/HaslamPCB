@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9D323QWZ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9D323QWZ-E2: 4.5 to 18 V input, 3 A synchronous buck, 80/50 mohm switches, 700 kHz, constant on-time control, UMMP008Z2020.",
+ "family": "BD9D323QWZ",
+ "variants": [
+  {
+   "mpn": "BD9D323QWZ-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9d323qwz-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "8f27bd6bd4cd59dbbae509d9eb172377fee0f4540121a494371966bf61e061a2",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "UMMP008Z2020, exposed pad",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.4
+  ],
+  "loc": "body from p. 1 (greatest height), pins from p. 2",
+  "pins": {
+   "1": "VIN",
+   "2": "BOOT",
+   "3": "SW",
+   "4": "GND",
+   "5": "SS",
+   "6": "FB",
+   "7": "VREG",
+   "8": "EN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 58.3,
+   "cond": "4-layer board (2s2p)",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.765,
+   "max": 7.0,
+   "cond": "and between 0.07 and 0.65 times VIN",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 15.0,
+   "cond": "VEN at GND",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.2,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_V": {
+   "min": 5.0,
+   "typ": 5.25,
+   "max": 5.5,
+   "cond": "VREG output",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.4,
+   "typ": 3.8,
+   "max": 4.2,
+   "cond": "VREG rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.753,
+   "typ": 0.765,
+   "max": 0.777,
+   "cond": "VIN 12 V, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_ns": {
+   "typ": 215.0,
+   "cond": "VIN 12 V, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "off_time_min_ns": {
+   "min": 100.0,
+   "typ": 200.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 80.0,
+   "max": 160.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "typ": 5.0,
+   "cond": "lower switch, not tested at outgoing inspection (note 4)",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "valley"
+  },
+  "clock_kHz": {
+   "typ": 700.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.5 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = about 700 kHz, set by the on time: t_ON = V_OUT/(V_IN*f_SW)",
+   "src": "ds",
+   "loc": "p. 1, p. 6 on time",
+   "check": "VOUT 1.8 V, VIN 12 V, 215 ns: 698 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 27",
+   "check": "computed: R1 20 kohm, R2 10 kohm: 2.295 V (20 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the on time at one point (on_time_ns) and no least one."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

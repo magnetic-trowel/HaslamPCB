@@ -1,0 +1,207 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICE2HS01G",
+ "manufacturer": "Infineon Technologies",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ICE2HS01G: half-bridge LLC controller with logic outputs for the primary half bridge and for two synchronous rectifiers, frequency by a resistor up to 1 MHz, adjustable dead time, for external gate drivers, PG-DSO-20.",
+ "family": "ICE2HS01G",
+ "variants": [
+  {
+   "mpn": "ICE2HS01G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dd1dbdd72f43f28ea8a8074c959a59f6.pdf?productCode=C84197",
+   "revision": "Version 2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "a7582f9c729ab96245dd4eba87c8e266e88a7ae46a2e410bc43de69b1076d647",
+   "note": "copy of the maker's sheet kept by LCSC under C84197"
+  }
+ ],
+ "package": {
+  "name": "PG-DSO-20",
+  "body_mm": [
+   12.8,
+   7.6,
+   2.65
+  ],
+  "pins": {
+   "1": "Timer",
+   "2": "EnA",
+   "3": "SS",
+   "4": "LOAD",
+   "5": "FREQ",
+   "6": "Delay",
+   "7": "TD",
+   "8": "Vmc",
+   "9": "Vref",
+   "10": "Vres",
+   "11": "VINS",
+   "12": "CS",
+   "13": "CL",
+   "14": "SRD",
+   "15": "GND",
+   "16": "SLG",
+   "17": "SHG",
+   "18": "LG",
+   "19": "HG",
+   "20": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 6, body p. 28"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 48.25,
+   "typ": 50.0,
+   "max": 51.75,
+   "cond": "lowest frequency, 30 kohm at FREQ",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -25.0,
+   "max": 125.0,
+   "cond": "operating range table; VCC 15 V, typical at TA 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 20 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 20 ratings"
+  },
+  "startup_uA": {
+   "typ": 930.0,
+   "cond": "VCC 15 V, typical at TA 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "supply_mA": {
+   "max": 8.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.3,
+   "typ": 12.0,
+   "max": 12.7,
+   "cond": "VCC 15 V, typical at TA 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.6,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VCC 15 V, typical at TA 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "Vref pin",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "clock_with_6k2_kHz": {
+   "min": 205.0,
+   "typ": 215.0,
+   "max": 225.0,
+   "cond": "6.2 kohm at FREQ",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "clock_max_recommended_kHz": {
+   "typ": 1000.0,
+   "cond": "1.1 kohm at FREQ",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 260.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "VCC 15 V, typical at TA 25 C, limits from TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By the resistance from FREQ to ground: 30 kohm 50 kHz, 6.2 kohm 215 kHz, 1.1 kohm 1000 kHz; the feedback draws more current from the pin and raises the frequency",
+   "src": "ds",
+   "loc": "p. 23",
+   "method": "text",
+   "check": "Points of the table; figure 6 on p. 11 gives the curve.",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "VCC runs from the turn-off threshold up to the rating of 18 V."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The table gives three points and 1000 kHz as the highest recommended frequency."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the operating current is given (supply_mA)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The table gives the turn-on threshold and the hysteresis."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The outputs switch at 50 % duty cycle; the sheet gives no shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The current sense circuit sets it; the CS pin has several thresholds with timers."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

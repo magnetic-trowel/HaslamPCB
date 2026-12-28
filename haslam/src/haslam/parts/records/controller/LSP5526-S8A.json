@@ -1,0 +1,295 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSP5526-S8A",
+ "manufacturer": "Diodes Incorporated (formerly Lite-On Semiconductor)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LSP5526-S8A: 4.5 to 23 V input, 2 A synchronous buck, 95/95 mohm switches, 340 kHz, current-mode control with external compensation, adjustable soft start, output overvoltage protection, SOP-8.",
+ "family": "LSP5526",
+ "variants": [
+  {
+   "mpn": "LSP5526-S8A",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/d9db/A700000008877219.pdf",
+   "revision": "DS44109 Rev. 8 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "c9d85c424653c2b5b92cfa558a1603341be22e0803900b52d5d4af2516fac292",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SOP-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "loc": "p. 15: nominal body, greatest height; no land pattern. Pins from p. 3",
+  "pins": {
+   "1": "BS",
+   "2": "VIN",
+   "3": "SW",
+   "4": "GND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "EN",
+   "8": "SS"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 60.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 23.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vout_V": {
+   "min": 0.925,
+   "max": 18.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "reference_V": {
+   "min": 0.9,
+   "typ": 0.925,
+   "max": 0.95,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "fb_ovp_V": {
+   "typ": 1.1,
+   "cond": "at FB",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 95.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 95.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_leakage_uA": {
+   "max": 10.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.5,
+   "cond": "least duty cycle",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 3.3,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "typ": 920.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gain_V_V": {
+   "typ": 480.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "typ": 340.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_short_kHz": {
+   "typ": 120.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 92.0,
+   "cond": "VFB 0.8 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 220.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_shutdown_V": {
+   "min": 1.1,
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_rising_V": {
+   "min": 2.2,
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "switching allowed",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "max": 3.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 1500.0,
+   "cond": "VFB 1.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.05,
+   "max": 4.4,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_uA": {
+   "typ": 6.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 340 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "typical; 120 kHz with FB at ground.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.925 V*(1 + R1/R2), table 1: 3.3 V",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: R1 26.1 kohm, R2 10 kohm: 3.339 V"
+  },
+  "compensation": {
+   "expr": "R_COMP = 2*pi*V_OUT*C_OUT*f_SW/(10*G_EA*G_COMP*0.925 V), at most 10 kohm, C_COMP1 = 0.637/(R_COMP*f_C)",
+   "src": "ds",
+   "loc": "pp. 9-10 eqs. 9, 10",
+   "check": "computed: 3.3 V, 22 uF: 5.52 kohm for a crossover at 34 kHz, 3.4 nF"
+  },
+  "soft_start": {
+   "expr": "C_SS from SS to ground, 6 uA; 0.1 uF: 15 ms",
+   "src": "ds",
+   "loc": "p. 5",
+   "check": "computed: 0.1 uF charged by 6 uA to 0.925 V: 15.4 ms"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

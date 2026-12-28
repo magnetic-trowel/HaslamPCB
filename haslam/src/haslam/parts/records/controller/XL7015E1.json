@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL7015E1",
+ "manufacturer": "XLSEMI",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL7015E1: 5 to 80 V input, 0.8 A non-synchronous (external Schottky) buck, bipolar switch with 0.87 V saturation at 0.5 A, 150 kHz, internal compensation, TO-252-5L.",
+ "family": "XL7015",
+ "variants": [
+  {
+   "mpn": "XL7015E1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/82ebaf2306accee4233c556856cb2d83.pdf?productCode=C73013",
+   "revision": "Rev 1.7",
+   "retrieved": "2026-12-25",
+   "sha256": "113bfcda292062330dae29f7a8554b4b9c10854b50043eeb35d235a4a32e7b50",
+   "note": "copy of the maker's sheet kept by LCSC under C73013"
+  }
+ ],
+ "package": {
+  "name": "TO-252-5L",
+  "body_mm": [
+   6.6,
+   5.8,
+   2.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.54,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    2,
+    -1.27,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    3,
+    0.0,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    4,
+    1.27,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    5,
+    2.54,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    6,
+    0.0,
+    -2.7,
+    5.6,
+    5.6
+   ]
+  ],
+  "loc": "p. 9: nominal body without the tab, greatest height; \"Land Pattern Recommendation\": leads 2.0 x 0.6 at 1.27 pitch, tab 5.6 x 5.6, 7.2 between centres, 11.0 over all. Pins from p. 2, 6 is the tab",
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "FB",
+   "5": "EN",
+   "6": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "free air, no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 5.0,
+   "max": 80.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "VIN 20 to 80 V, 15 V output, 0.1 to 0.4 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 85.0,
+   "max": 200.0,
+   "cond": "VEN 2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 5000.0,
+   "cond": "VEN 0, VFB 2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 120.0,
+   "typ": 150.0,
+   "max": 180.0,
+   "cond": "TA 25 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 1.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "typ": 1.6,
+   "cond": "off (EN is active low)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "typ": 0.8,
+   "cond": "on",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_vce_sat_V": {
+   "typ": 0.87,
+   "cond": "VFB 0, 0.5 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_short_kHz": {
+   "typ": 45.0,
+   "cond": "output short",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 150 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "120 to 180 kHz; 45 kHz in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND (the sheet numbers them the other way round)",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: R1 30 kohm, R2 2.7 kohm: 15.14 V"
+  }
+ },
+ "notes": [
+  "EN is active low: a low level or an open pin turns the part on."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC6222B281MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "XC6222B281MR-G: 700 mA CMOS low-dropout regulator with enable, reverse blocking and output discharge, 2.8 V fixed output, 1.7-6 V input, 100 uA quiescent current, SOT-25.",
+ "family": "XC6222",
+ "variants": [
+  {
+   "mpn": "XC6222B121MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6222B151MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6222B181MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6222B251MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6222B281MR-G",
+   "note": "this record"
+  },
+  {
+   "mpn": "XC6222B301MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6222B331MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6222B421MR-G",
+   "note": "own record"
+  },
+  {
+   "mpn": "XC6222B501MR-G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1bf7d0c3763cc03d27dd1f06e7738026.pdf?productCode=C3743833",
+   "revision": "ETR03044-009b",
+   "retrieved": "2026-12-25",
+   "sha256": "4aa096bd159d1087621f153fa9c9d9ac24380548afc41e23b21551d2230ae799",
+   "note": "copy of the maker's sheet kept by LCSC under C3743833"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.7,
+   "cond": "VIN 1 V above the output, 2.5 V below 1.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.28,
+   "max": 2.8,
+   "cond": "30 mA, VIN to 6 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.1 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 220.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.72,
+   "typ": 0.95,
+   "cond": "VIN 1 V above the output, 2.5 V below 1.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.055,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "max": 6.0,
+   "cond": "CE high",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "CE low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.5,
+   "cond": "from output to input, VIN 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "discharge_ohm": {
+   "min": 370.0,
+   "typ": 530.0,
+   "max": 690.0,
+   "cond": "VIN 6 V, output 4 V, CE low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "thermal_shutdown_C": {
+   "typ": 150.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.772,
+   "typ": 2.8,
+   "max": 2.828,
+   "cond": "10 mA, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 116.7,
+   "max": 233.4,
+   "cond": "0.1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /35/70 mV; times 1/.2999"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "ceramic",
+   "src": "ds",
+   "loc": "p. 8 output capacitor"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "30 mA, VIN 1 V above the output, 0.5 Vpp",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 160.0,
+   "max": 260.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "Type B: CE active high without a pull-down, output discharge through the internal switch. The dropout columns of p. 7 are headed MIN and MAX, those of p. 6 TYP and MAX; both are read as typical and maximum (p. 1 names 120 mV at 3.0 V)."
+ ],
+ "package": {
+  "name": "SOT-25",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "CE",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it asks for a ceramic capacitor (p. 1)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives an ambient range and no junction limit"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives power dissipation ratings per package and links the thermal data"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet links the land pattern and does not print it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

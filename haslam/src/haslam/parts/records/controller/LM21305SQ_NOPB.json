@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM21305SQ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM21305SQ: 3-18 V input, 5 A synchronous step-down converter with integrated 44/22 mohm switches, 300 kHz to 1.5 MHz by a resistor or an external clock, peak current mode with external compensation, 0.598 V reference, power good, WQFN-28 (RSG).",
+ "family": "LM21305",
+ "variants": [
+  {
+   "mpn": "LM21305SQ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm21305.pdf",
+   "revision": "SNVS639G - DECEMBER 2009 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "028d98fc792ab5e878144b8a2a2630741aca549dfc52a5917d12795d428ed252"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "PVIN, AVIN, SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.598,
+   "max": 0.608,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 44.0,
+   "cond": "5 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 22.0,
+   "cond": "5 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.9,
+   "typ": 7.0,
+   "max": 7.87,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_valley_A": {
+   "min": 5.9,
+   "typ": 8.0,
+   "max": 10.2,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 9000.0,
+   "max": 9700.0,
+   "cond": "18 V, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 4.1,
+   "cond": "18 V; 0.1 typ, 2 max at 5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.84,
+   "typ": 2.93,
+   "max": 2.987,
+   "cond": "AVIN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.66,
+   "typ": 2.73,
+   "max": 2.83,
+   "cond": "AVIN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 2400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 695.0,
+   "typ": 750.0,
+   "max": 795.0,
+   "cond": "RFRQ 61.9 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 1.41,
+   "typ": 2.7,
+   "max": 4.15,
+   "cond": "internal, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "cond": "1.5 MHz",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "10 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 300,
+   "max": 1500,
+   "cond": "typical, by the resistor at FREQ, 167.5 to 28.4 kohm",
+   "src": "ds",
+   "loc": "p. 7 oscillator frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By the resistor from FREQ to AGND, points of the table: 28.4 kohm 1500 kHz, 61.9 kohm 750 kHz, 167.5 kohm 300 kHz; the rest only in a curve",
+   "src": "ds",
+   "loc": "p. 7 oscillator frequency, p. 9 Fig. 12",
+   "set_by": "resistor",
+   "check": "61.9 kohm: 750 kHz (table)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.598 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 19 eq. 7",
+   "check": "V_OUT 1.8 V with R_FB2 10 kohm: R_FB1 = 20.1 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.2 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 2",
+   "check": "on at 6 V with R_ENB 100 kohm: 400 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "0.598 V and up; no upper figure in the tables"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet draws the package outline only, no land pattern"
+  }
+ ],
+ "package": {
+  "name": "WQFN-28 (RSG)",
+  "body_mm": [
+   5,
+   5,
+   0.8
+  ],
+  "pins": {
+   "1": "PVIN",
+   "2": "PVIN",
+   "3": "SW",
+   "4": "SW",
+   "5": "SW",
+   "6": "SW",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "PGND",
+   "10": "PGND",
+   "11": "COMP",
+   "12": "PGOOD",
+   "13": "FB",
+   "14": "AGND",
+   "15": "EN",
+   "16": "FREQ",
+   "17": "AGND",
+   "18": "AGND",
+   "19": "AGND",
+   "20": "AGND",
+   "21": "2V5",
+   "22": "AVIN",
+   "23": "AVIN",
+   "24": "AGND",
+   "25": "5V0",
+   "26": "CBOOT",
+   "27": "PVIN",
+   "28": "PVIN",
+   "29": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

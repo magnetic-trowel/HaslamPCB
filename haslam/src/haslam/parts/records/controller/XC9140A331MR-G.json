@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9140A331MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XC9140A331MR-G: 0.9 to 5.5 V input, 3.3 V synchronous boost, 0.35 A peak current, pulse-frequency control without a clock, 6.3 uA quiescent current, load disconnect when off, SOT-25.",
+ "family": "XC9140",
+ "variants": [
+  {
+   "mpn": "XC9140A331MR-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/21c96673e04c5bdab74dbd546cbe314b.pdf?productCode=C484298",
+   "revision": "ETR04015-009a",
+   "retrieved": "2026-12-25",
+   "sha256": "2d1d53714528e117461c7b57d984b30bb47b5e19369649cd85f4a15cebeb25df",
+   "note": "copy of the maker's sheet kept by LCSC under C484298"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT-25)",
+  "loc": "pins from p. 5; the package drawing is on the web site of the maker",
+  "pins": {
+   "1": "CE",
+   "2": "GND",
+   "3": "VBAT",
+   "4": "VOUT",
+   "5": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "startup_vin_V": {
+   "max": 0.9,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "hold_vin_V": {
+   "typ": 0.7,
+   "cond": "1 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "max": 3.366,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "quiescent_uA": {
+   "typ": 6.3,
+   "max": 10.0,
+   "cond": "not switching, into VOUT",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "pfm_current_A": {
+   "min": 0.295,
+   "typ": 0.35,
+   "max": 0.405,
+   "cond": "peak inductor current of a pulse",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_max_us": {
+   "min": 3.1,
+   "typ": 4.6,
+   "max": 6.0,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 650.0,
+   "max": 850.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 0.75,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VOUT; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "pulse-frequency control: a pulse ends at the peak current of 350 mA or after the longest on time; the frequency follows the load",
+   "src": "ds",
+   "loc": "p. 6, p. 1",
+   "check": "No clock.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V, fixed; other codes: 1.8 to 5.0 V in steps of 0.1 V",
+   "src": "ds",
+   "loc": "p. 4, p. 10",
+   "check": "The characters after XC9140A name the output voltage."
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 4).",
+  "The switch pin is also limited to 7.0 V."
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and no junction limit."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Pulse-frequency control without a clock."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "No limit is printed besides the peak current of a pulse (pfm_current_A)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the longest on time only (on_time_max_us)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the power dissipation on a board of 40 x 40 mm, not a thermal resistance."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

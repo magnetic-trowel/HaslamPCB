@@ -1,0 +1,260 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8502IRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8502IRZ: 5.5 to 14 V input (or 5 V), 2 A synchronous buck, 180/90 mohm switches, 500 kHz to 1.2 MHz set by a resistor, up to six slaves on one clock, voltage-mode control with input feed-forward and external compensation, QFN-24 4 x 4 mm.",
+ "family": "ISL8502",
+ "variants": [
+  {
+   "mpn": "ISL8502IRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8502-datasheet",
+   "revision": "Rev 2.00",
+   "retrieved": "2026-12-24",
+   "sha256": "0038123ff6afdd69caaf20972bf65b7a8fa5d82cdf762dd4ed0895e6fd913f2e",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-24 4 x 4 mm, exposed pad",
+  "body_mm": [
+   4.0,
+   4.0,
+   1.0
+  ],
+  "loc": "p. 19: nominal body, greatest height; pins from p. 1",
+  "pins": {
+   "1": "PGOOD",
+   "2": "SGND",
+   "3": "EN",
+   "4": "SYNCH",
+   "5": "M/S",
+   "6": "FS",
+   "7": "COMP",
+   "8": "FB",
+   "9": "SS",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PHASE",
+   "15": "PHASE",
+   "16": "PHASE",
+   "17": "PHASE",
+   "18": "VIN",
+   "19": "VIN",
+   "20": "VIN",
+   "21": "VIN",
+   "22": "BOOT",
+   "23": "PVCC",
+   "24": "VCC",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 16.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "vin_V": {
+   "min": 5.5,
+   "max": 14.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 7000.0,
+   "cond": "VFB 1.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 1250.0,
+   "max": 2000.0,
+   "cond": "EN at GND, VIN 14 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "VIN 12 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.2,
+   "typ": 4.4,
+   "max": 4.49,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "RT 96 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ramp_V": {
+   "typ": 1.0,
+   "cond": "VIN 14 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "typ": 88.0,
+   "cond": "500 kHz",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "1 % system accuracy",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 20.0,
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "VIN 12 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gain_dB": {
+   "typ": 88.0,
+   "cond": "VIN 12 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gbw_MHz": {
+   "typ": 15.0,
+   "cond": "VIN 12 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 180.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 90.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "typ": 3.5,
+   "max": 4.5,
+   "cond": "upper switch, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "typ": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 48000/f_OSC, kohm and kHz, 500 kHz to 1.2 MHz; FS at VCC: 800 kHz",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "500 kHz: 96 kohm.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "R4 = R1*0.6 V/(V_OUT - 0.6 V), R1 (1 to 10 kohm) from the output to FB, R4 from FB to ground",
+   "src": "ds",
+   "loc": "p. 14 eq. 4",
+   "check": "computed: 2.5 V, R1 10 kohm: 3.16 kohm."
+  }
+ },
+ "notes": [
+  "The sheet also gives a lower current limit for the current into PHASE, 2.2/3.0/3.5 A (p. 7)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not given; the over-current circuit needs 150 ns to act (p. 5, note 5)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "500 kHz to 1.2 MHz (p. 12), printed with two units; see equations.clock_setting."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The ratings do not name PHASE; note 4 on p. 5 asks for no more than 15.5 V across either switch."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The lockout watches VCC, see vcc_uvlo_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

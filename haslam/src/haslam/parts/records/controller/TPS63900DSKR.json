@@ -1,0 +1,351 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63900DSKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63900DSKR: 1.8-5.5 V input, 0.4 A synchronous buck-boost converter with four integrated switches of 155/110/110/155 mohm, 75 nA quiescent current, bursts of single inductor pulses, output 1.8-5 V and average input current limit chosen by resistors, WSON-10 (DSK0010A).",
+ "family": "TPS63900",
+ "variants": [
+  {
+   "mpn": "TPS63900DSKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63900.pdf",
+   "revision": "SLVSET3D - MARCH 2020 - REVISED OCTOBER 2020",
+   "retrieved": "2026-12-23",
+   "sha256": "06ee84ef9067de0feb67614d3f9c29ab21878b1cac84c0c229fcaf36ebc79b0b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.9,
+   "cond": "every pin",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 0.4,
+   "cond": "VIN 2 V and up, VOUT 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "inductor_uH": {
+   "typ": 2.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "cout_uF": {
+   "min": 10.0,
+   "cond": "VIN 2.5 to 5 V, VOUT 3.3 V, 0.4 A",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 64.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 62.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 31.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 31.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 0.075,
+   "max": 1.0,
+   "cond": "EN 3 V, no load, not switching, no input current limit",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.06,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 1.73,
+   "typ": 1.75,
+   "max": 1.77,
+   "cond": "VIN rising, 100 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "max": 1.2,
+   "cond": "EN, SEL; printed under MAX",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "EN, SEL; printed under MIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_buck_high_mohm": {
+   "typ": 155.0,
+   "cond": "Q1, VIN 3 V, VOUT 5 V, 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_buck_low_mohm": {
+   "typ": 110.0,
+   "cond": "Q2, VIN 3 V, VOUT 3 V, 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_boost_low_mohm": {
+   "typ": 110.0,
+   "cond": "Q3, VIN 3 V, VOUT 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_boost_high_mohm": {
+   "typ": 155.0,
+   "cond": "Q4, VIN 5 V, VOUT 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.33,
+   "typ": 1.45,
+   "max": 1.6,
+   "cond": "Q1, no input current limit set, VIN 1.8 V, VOUT 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "typ": 150.0,
+   "max": 160.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_delay_ms": {
+   "max": 1.5,
+   "cond": "EN to the start of the output ramp",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 5.9,
+   "cond": "LX1 and LX2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No fixed frequency: bursts whose rate follows the load, see figures 8-3 to 8-5 of the sheet",
+   "src": "ds",
+   "loc": "p. 21",
+   "method": "text",
+   "check": "at the largest load of a setting the pulses follow each other; no number is given",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "No divider: R_CFG1 and R_CFG2 choose 1.8 to 5 V in 0.1 V steps with SEL high, R_CFG3 the voltage with SEL low",
+   "src": "ds",
+   "loc": "p. 14 table 7-2",
+   "method": "table",
+   "check": "R_CFG1 36.5 kohm and R_CFG2 0 ohm: 3.3 V without input current limit"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMDC0",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "no fixed frequency; the burst rate follows the load"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the divider is inside"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSK0010A)",
+  "body_mm": [
+   2.5,
+   2.5,
+   0.8
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "SEL",
+   "3": "CFG1",
+   "4": "CFG2",
+   "5": "CFG3",
+   "6": "VOUT",
+   "7": "LX2",
+   "8": "GND",
+   "9": "LX1",
+   "10": "VIN",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.2,
+    2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 38 DSK0010A land pattern"
+ }
+}

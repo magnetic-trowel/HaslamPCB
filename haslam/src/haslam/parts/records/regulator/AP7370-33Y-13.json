@@ -1,0 +1,478 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP7370-33Y-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP7370-33Y-13: 300 mA low-dropout regulator, 3.3 V fixed output, 3.2-18 V input, 1.5 uA quiescent current, SOT-89.",
+ "family": "AP7370",
+ "variants": [
+  {
+   "mpn": "AP7370-18SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-33SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-50SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-33Y-13",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP7370-50Y-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-33W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-50W5-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ed32a31d9281b239effb55abad46c49c.pdf?productCode=C5329418",
+   "revision": "DS41820 Rev. 2 -3",
+   "retrieved": "2026-12-25",
+   "sha256": "212ff738d2411cf67736e6ae942932efb273604d9bc337800190207543b85500",
+   "note": "copy of the maker's sheet kept by LCSC under C5329418"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.2,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.65,
+   "cond": "10 mA, up to 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 1.5,
+   "max": 2.5,
+   "cond": "no load, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 126.0,
+   "cond": "SOT89",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 26.0,
+   "cond": "SOT89; junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "vout_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "TA -40 to 85 C, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 99%,101% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the load regulation, VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 55.18,
+   "cond": "1 to 300 mA, VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/ %; times 10*V/.299"
+  },
+  "current_limit_A": {
+   "min": 0.35,
+   "cond": "output 2 % low, VIN = VOUT + 2.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "output 2 % low, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.005,
+     110.0
+    ],
+    [
+     0.05,
+     245.0
+    ],
+    [
+     0.1,
+     460.0
+    ],
+    [
+     0.2,
+     915.0
+    ],
+    [
+     0.25,
+     1180.0
+    ],
+    [
+     0.3,
+     1430.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Dropout voltage vs output current (VOUT = 3.3 V)",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 25 mV",
+   "same_as": "AP7370-33SA-7"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1.5
+    ],
+    [
+     0.02,
+     37.0
+    ],
+    [
+     0.03,
+     45.0
+    ],
+    [
+     0.06,
+     67.0
+    ],
+    [
+     0.1,
+     95.0
+    ],
+    [
+     0.15,
+     125.0
+    ],
+    [
+     0.2,
+     152.0
+    ],
+    [
+     0.24,
+     180.0
+    ],
+    [
+     0.28,
+     212.0
+    ],
+    [
+     0.3,
+     248.0
+    ]
+   ],
+   "cond": "VIN 5.3 V",
+   "src": "ds",
+   "loc": "p. 7 Ground current vs output current (VIN = 5.3 V, VOUT = 3.3 V)",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 5 uA",
+   "same_as": "AP7370-33SA-7"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     78.0
+    ],
+    [
+     20.0,
+     77.0
+    ],
+    [
+     28.47,
+     73.71
+    ],
+    [
+     37.48,
+     71.15
+    ],
+    [
+     49.33,
+     68.59
+    ],
+    [
+     62.43,
+     66.39
+    ],
+    [
+     92.45,
+     62.73
+    ],
+    [
+     126.5,
+     59.86
+    ],
+    [
+     173.2,
+     57.0
+    ],
+    [
+     228.0,
+     54.5
+    ],
+    [
+     300.0,
+     52.0
+    ],
+    [
+     337.1,
+     51.32
+    ],
+    [
+     537.2,
+     48.61
+    ],
+    [
+     792.1,
+     46.35
+    ],
+    [
+     1170.0,
+     44.0
+    ],
+    [
+     1540.0,
+     42.25
+    ],
+    [
+     1948.0,
+     40.75
+    ],
+    [
+     2466.0,
+     39.25
+    ],
+    [
+     3000.0,
+     38.0
+    ],
+    [
+     4255.0,
+     35.1
+    ],
+    [
+     5585.0,
+     32.84
+    ],
+    [
+     7050.0,
+     30.9
+    ],
+    [
+     8561.0,
+     29.29
+    ],
+    [
+     10000.0,
+     28.0
+    ],
+    [
+     12600.0,
+     25.33
+    ],
+    [
+     15870.0,
+     22.67
+    ],
+    [
+     20000.0,
+     20.0
+    ],
+    [
+     23400.0,
+     17.6
+    ],
+    [
+     26670.0,
+     15.6
+    ],
+    [
+     30410.0,
+     13.6
+    ],
+    [
+     33760.0,
+     12.0
+    ],
+    [
+     36520.0,
+     10.8
+    ],
+    [
+     39500.0,
+     9.6
+    ],
+    [
+     45030.0,
+     7.6
+    ],
+    [
+     50000.0,
+     6.0
+    ],
+    [
+     55200.0,
+     7.571
+    ],
+    [
+     62480.0,
+     9.536
+    ],
+    [
+     67300.0,
+     10.71
+    ],
+    [
+     72480.0,
+     11.89
+    ],
+    [
+     78070.0,
+     13.07
+    ],
+    [
+     86200.0,
+     14.64
+    ],
+    [
+     100000.0,
+     17.0
+    ],
+    [
+     111700.0,
+     18.6
+    ],
+    [
+     124800.0,
+     20.2
+    ],
+    [
+     139500.0,
+     21.8
+    ],
+    [
+     155800.0,
+     23.4
+    ],
+    [
+     174100.0,
+     25.0
+    ],
+    [
+     200000.0,
+     27.0
+    ]
+   ],
+   "cond": "VIN 5.3 V, 0.5 Vpp, VOUT 3.3 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 8 PSRR vs frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "AP7370-33SA-7"
+  }
+ },
+ "notes": [
+  "The sheet is marked not recommended for new design, use AP7375.",
+  "The current limit falls with the input voltage: about 390 mA at 5.3 V, 200 mA at 10 V and 80 mA at 18 V for the 3.3 V version (p. 5 figure)."
+ ],
+ "package": {
+  "name": "SOT-89",
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "VIN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 14",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "psrr_dB",
+   "reason": "no table value; the figure is of the 3.3 V version"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no minimum; it is characterised with 1 uF"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it is compatible with low-ESR ceramic capacitors (p. 1)"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the middle land of the pattern on p. 15 is not a rectangle"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
