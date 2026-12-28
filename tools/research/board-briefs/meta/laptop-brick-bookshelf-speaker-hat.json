@@ -1,0 +1,74 @@
+{
+ "slug": "laptop-brick-bookshelf-speaker-hat",
+ "title": "Bookshelf speaker HAT fed from an old laptop brick",
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-01",
+ "length_band": "short",
+ "summary": "Stereo 2 x 20 W I2S amplifier HAT that also powers a Raspberry Pi 4 from one 19 V laptop supply, judged on idle silence and thump-free power loss.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.hifiberry.com/docs/data-sheets/datasheet-amp2/",
+   "what": "Opened: 12-20 V recommended supply, 17 W into 8 ohm and 18 W into 4 ohm at 18 V, 104 dB SNR, powers a Pi up to the 4B"
+  },
+  {
+   "url": "https://www.cnx-software.com/2026/02/20/2-1-channel-audio-hat-for-raspberry-pi-features-texas-instruments-tas5825m-class-d-amplifier/?amp=1",
+   "what": "Opened: 7-26 V amplifier HAT with 5 V 3 A buck; needs a driver not in stock Raspberry Pi OS"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened: Power HAT+ must supply at least 3 A at 5.1 V, only source current, tolerate USB-C in parallel; standby state with 5 V on and 3.3 V off; ID EEPROM rules; 15-16 mm spacers for the Active Cooler"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/README",
+   "what": "Opened: list of audio overlays shipped with Raspberry Pi OS"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "audio-digital",
+  "power-buck",
+  "thermal",
+  "emi-source",
+  "mixed-signal"
+ ],
+ "distinct_because": "Amplifier and a bursty 3 A computer supply share one input, and the result is judged on microvolts of idle noise and on behaviour when the brick is pulled.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "18-20 V in; 5.1 V 3 A to the Pi; 3.3 V logic",
+ "max_current_A": 5,
+ "named_parts": [
+  "Raspberry Pi 4 (HAT+ header)"
+ ],
+ "good_design_must": [
+  "5.1 V at 3 A or more into the header, with reverse-current blocking so a USB-C supply can coexist",
+  "Early detection of falling input that mutes the amplifier before its rails collapse, plus muted power-up and shutdown",
+  "Amplifier with an overlay already in stock Raspberry Pi OS (for example a supported DAC plus analogue-input stage, or a supported digital amplifier)",
+  "Output power or current limiting so a 4 ohm pair stays inside a 65 W brick with the Pi running",
+  "Input filtering between converter and amplifier, and separately filtered analogue or DAC supply",
+  "Input reverse-polarity protection sized for 3.4 A and capacitors rated for 20 V plus margin",
+  "ID EEPROM alone on the ID pins, 3.9 k pull-ups, write protect",
+  "Output filters suited to 4-8 ohm and 3 m unshielded leads"
+ ],
+ "traps": [
+  "Amplifier that needs an out-of-tree driver",
+  "I2S or enable lines driving an unpowered amplifier or Pi in standby",
+  "Mute driven only by software, which is dead when the brick is pulled",
+  "4 ohm load free to draw 40 W per channel from a 65 W brick"
+ ],
+ "left_open": [
+  "amplifier and converter parts",
+  "DAC separate or integrated",
+  "filter topology",
+  "how power is limited",
+  "connector placement",
+  "header height and heatsink"
+ ],
+ "arithmetic": [
+  "18 V brick, about 17 V peak after switch and filter drops: 12 V RMS, 18 W into 8 ohm, so 15 W is safe; 4 ohm could reach 36-40 W per channel, hence the limit",
+  "2 x 20 W / 0.9 = 44.4 W; Pi 5.1 V x 3 A = 15.3 W / 0.9 = 17 W; total 61.4 W = 3.2 A at 19 V, inside 65 W",
+  "Loss 4.4 + 1.7 = 6.1 W worst case",
+  "17 W into 8 ohm = 11.7 V RMS; 104 dB below is 74 uV, so 150 uV is realistic with margin"
+ ]
+}

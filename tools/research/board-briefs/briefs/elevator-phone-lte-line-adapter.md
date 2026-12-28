@@ -1,0 +1,15 @@
+# LTE adapter that replaces the copper line to an elevator phone
+
+The phone company is retiring the copper pair that serves the emergency phone in an elevator car. The phone itself stays. This board sits in the machine room, looks like a telephone exchange to the existing wiring, and carries the calls over LTE. The technician who fits it should need a screwdriver and a SIM.
+
+**The line side.** One two-wire loop-start port on screw terminals, feeding up to three phones in parallel (3 REN in total) through as much as 300 ohms of building wiring and travelling cable. On hook it idles near 48 V DC. Off hook it supplies 20 to 25 mA and gives dial tone, and it must decode DTMF, since these phones dial on their own as soon as the button is pressed. Incoming calls matter just as much, because the monitoring centre rings the car: 20 Hz, at least 45 V RMS at the far phone with all three connected. Voice band is 300 to 3,400 Hz, full duplex, with no echo troublesome to the caller.
+
+**The network side.** An LTE module with carrier-approved voice over LTE for North America; do not count on 2G or 3G fallback. The antenna goes on an SMA, usually with a few metres of cable, because the room is full of steel. The SIM must be changeable without removing the board.
+
+**Power.** A listed 24 V DC, 1.5 A plug-in supply, backed by a standard 12 V, 7 Ah sealed lead-acid battery, the kind every alarm technician carries. Our target is 24 hours on standby followed by 4 hours of talking with a battery past its best; local code decides the final figure. The changeover must not drop a call. The board charges the battery, recovers it within a day, and disconnects it before deep discharge ruins it.
+
+**Supervision.** A dead line that nobody notices is the real failure. The board should detect loss of mains, a battery that no longer holds up under load, lost network registration, and a cut or shorted phone pair. The cut pair is the awkward one, since a healthy phone on hook is also an open circuit to DC, and the check mustn't make phones chirp. Faults go out as a data message and also drop a relay contact (30 V, 1 A) for the building alarm panel. Three status LEDs and a USB service port are enough locally.
+
+Three things share this board that would rather not: ringing that puts the pair around 100 V peak, millivolt-level voice, and a transmitter whose supply must cover millisecond bursts of up to 2 A. Those burst rates fall in the audio band, so whatever reaches the line circuit by supply or by radio is heard as buzz in an emergency call. I want none audible at full transmit power. The pair also runs the height of a building beside motor drives; design for the intra-building telecom surge class, about 1.5 kV and 100 A, 2/10 µs, and have the port recover unaided.
+
+It mounts in a ventilated steel wall box, 0 to 50 °C, with field wiring along one edge. Line-interface chips are patchy in stock, so choose one we can actually get. The controller, converters and audio path are yours. Fire-alarm diallers, fax and code certification are out of scope.

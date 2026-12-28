@@ -1,0 +1,65 @@
+{
+ "slug": "classroom-shrinking-disc-timer",
+ "title": "A silent disc that shows how much lesson is left",
+ "domain": "easy-gadgets",
+ "summary": "Round 200 mm wall timer whose twelve glowing wedges go out one every five minutes, completely silent, on three AA cells for a school week.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/AA_battery",
+   "what": "read: alkaline AA 1800-2850 mAh at 50 mA drain"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lux",
+   "what": "read: office lighting 320-500 lux"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-boost",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A large lit area must compete with classroom light on an 80 mA average budget, at constant brightness from sagging cells and without acoustic noise.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "3 x AA, 2.7-4.8 V",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Each wedge's LED current is regulated, independent of cell voltage and of how many wedges are lit",
+  "Average total current at or below 80 mA over a full hour at classroom brightness",
+  "LEDs at the same position within each 30 degree wedge, with enough of them to light a wedge about 90 mm long",
+  "Any converter and dimming run above the audible range, including light-load burst mode and ceramic capacitor buzz",
+  "Sleep current tens of microamps or less with knob wake-up",
+  "Timebase better than 0.8 % over temperature and cell voltage",
+  "Front parts other than the knob under 5 mm; cells on the back, clear of the nail hanger"
+ ],
+ "traps": [
+  "Budgeting on peak rather than on the average over a shrinking hour",
+  "White, blue or true green LEDs drop out below about 3 V without a boosted supply",
+  "Resistor-set LED current fades as cells discharge",
+  "Converter or PWM in the audible range whistles in a silent room"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-gadgets-03",
+ "left_open": [
+  "LED colour and count per wedge",
+  "LED driver circuit",
+  "converter, if any",
+  "microcontroller and timebase",
+  "knob type",
+  "low-battery indication"
+ ],
+ "arithmetic": [
+  "5 h x 5 days = 25 h; 2000 mAh / 25 h = 80 mA (alkaline AA is 1700-2850 mAh at 50 mA)",
+  "Energy: 3 x 2.0 Ah x 1.25 V = 7.5 Wh; / 25 h = 0.30 W average",
+  "Light: 500 lux on a white diffuser of 0.5 reflectance is about 80 cd/m2; adding 100 cd/m2 over 0.0254 m2 (180 mm lit disc) needs about 8 lm, or 20 lm from LEDs at 40 % grid efficiency",
+  "At 100 lm/W that is 0.2 W full disc; average over an hour is 6.5/12 = 54 %, 0.11 W; at 85 % conversion 0.13 W, about 34 mA from 3.75 V. A red LED at 50 lm/W doubles it to about 68 mA, close to the limit",
+  "With two LEDs per wedge, 24 LEDs share 0.2 W: about 8 mW or 3 mA each; heat is negligible",
+  "30 s / 3600 s = 0.83 %",
+  "Parts: 24 LEDs, driver, converter with 5 passives, MCU with 6, knob, battery holder, polarity protection, connector and about 9 small passives = about 50",
+  "The capacity at 80 mA to 0.9 V per cell and the optical efficiencies are engineering estimates"
+ ]
+}

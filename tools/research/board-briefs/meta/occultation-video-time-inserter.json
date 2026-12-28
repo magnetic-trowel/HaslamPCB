@@ -1,0 +1,75 @@
+{
+ "slug": "occultation-video-time-inserter",
+ "title": "Pocket GPS time stamper for occultation video",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-09",
+ "length_band": "short",
+ "summary": "Battery-powered box that overlays GPS-disciplined UTC on every NTSC or PAL field with explicit holdover and validity marking.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Occultation",
+   "what": "Limb events take 0.1 s or less; what amateur timings are used for"
+  },
+  {
+   "url": "https://occultations.org/observing/recommended-equipment/iota-vti/",
+   "what": "Existing inserter: predecessor ended by part shortages, external antenna, NTSC/PAL auto-detect, 12 V battery kit"
+  },
+  {
+   "url": "https://www.poyntsource.com/New/IOTAVTI.htm",
+   "what": "Per-field stamps, field order confusion, camera pointed at a 1PPS LED as a check"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/NTSC",
+   "what": "Field and line timing"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "clock-jitter",
+  "mixed-signal",
+  "emi-sensitive",
+  "surge-esd",
+  "display-interface"
+ ],
+ "distinct_because": "Timing integrity rather than resolution is the product: a photometric-quality analog video path beside a GNSS receiver, with disciplined holdover and honest validity flags.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "9-15 V in; 5 V video; 3.3 V logic, GNSS and antenna",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Vertical sync and GNSS pulse both captured by hardware timer inputs on one timebase, sync-separator delay accounted for",
+  "Oscillator stable enough for holdover (TCXO disciplined to the pulse), not a plain crystal",
+  "Passive or relay bypass that connects video through at power loss without double termination",
+  "Unity-gain 75 ohm path with DC restoration only as needed, overlay switching confined to the text strip",
+  "Both 50 Hz and 60 Hz standards detected from sync, overlay pixel clock locked or started per line so characters do not jitter",
+  "Ground-loop treatment between video, battery and laptop earth, for example differential input or isolated supply",
+  "Protected, current-limited 3.3 V antenna feed with ESD protection and 50 ohm RF line",
+  "Reverse-polarity and load-switching protection on the battery input"
+ ],
+ "traps": [
+  "Treating the GNSS time message as the timing edge or pairing it with the wrong second",
+  "Showing valid UTC before the leap-second offset is received",
+  "Overlay chip updating mid-field so digits from two fields mix",
+  "GNSS receiver desensed by the pixel clock or switching supply harmonics"
+ ],
+ "left_open": [
+  "overlay method",
+  "sync separator",
+  "GNSS receiver and MCU",
+  "ground-loop approach",
+  "bypass element",
+  "enclosure size",
+  "battery connector"
+ ],
+ "arithmetic": [
+  "Fields: 16.683 ms NTSC, 20 ms PAL, so four decimals tell every field apart",
+  "Holdover 0.3 ms over 600 s = 0.5 ppm mean total error: 0.1 ms initial leaves 0.2 ms, 0.33 ppm, feasible for a disciplined TCXO over a night's slow temperature drift",
+  "0.1 ms is about 1.6 lines (63.6 us), so sync detection to one line suffices and hardware capture is far better",
+  "GPS repeats the UTC offset every 12.5 min, hence the not-yet-valid state after a cold start",
+  "Power: receiver 30-40 mA, antenna 10-20 mA, MCU 50 mA at 3.3 V plus video 50 mA at 5 V, about 0.65 W, near 70 mA at 12 V",
+  "JLCPCB lookup: AT7456E overlay (11478), LM1881 (5365) and NEO-M9N (813) in stock, so at least one path is buildable"
+ ]
+}

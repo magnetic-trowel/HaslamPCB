@@ -1,0 +1,76 @@
+{
+ "slug": "led-wall-pi-hat-three-chains",
+ "title": "Raspberry Pi HAT for a six-panel LED shop sign",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "HAT+ that buffers three HUB75 chains from a Pi 4 to 5 V and keeps panels dark unless the display program is refreshing.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/hzeller/rpi-rgb-led-matrix",
+   "what": "read: library, up to three parallel chains on a 40-pin Pi, level shifters advised, refresh limits"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/hzeller/rpi-rgb-led-matrix/master/wiring.md",
+   "what": "read: regular mapping pin table; blanking already on GPIO18, E on GPIO15, chain 1-3 colour pins"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-rgb-matrix-bonnet-for-raspberry-pi.md?view=all",
+   "what": "read: up to 7.68 A per 32x64 panel, and the GPIO4-GPIO18 link its own mapping needs"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "read: STANDBY state with 5 V but no 3.3 V, weak pulls at power-on, ID EEPROM rules, spacer advice"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "level-shifting",
+  "dense-connector-pinout",
+  "display-interface",
+  "emi-source",
+  "safety-interlock"
+ ],
+ "distinct_because": "Every GPIO is taken, so the blanking default must be derived from refresh activity and hold through three partial-power states.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi header; optional 5 V sense or feed from the panel supply",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "Raspberry Pi 4",
+  "HUB75 panels"
+ ],
+ "good_design_must": [
+  "Regular three-chain mapping followed exactly, blanking on GPIO18 and E on GPIO15, with nothing but the EEPROM on the ID pins",
+  "5 V buffers with TTL-compatible inputs on all 26 signals",
+  "Panel blanking input actively held inactive when Pi 3.3 V is missing, the Pi is unpowered, or refresh activity stops",
+  "Missing-pulse detection taken from latch or clock with a timeout under 0.5 s, not a static level",
+  "No back-feed between panel 5 V and Pi 5 V through buffers or clamp diodes",
+  "Clock and latch driven per chain with source termination suited to 40 cm ribbon",
+  "Solid return on each ribbon header, and panel supply current kept from returning through the Pi",
+  "ID EEPROM of 16-bit addressed type with 3.9 kohm pull-ups and write protect"
+ ],
+ "traps": [
+  "Pull-up to 3.3 V on blanking, which vanishes in standby and lights the panels",
+  "Copying the GPIO4-GPIO18 jumper from a board that uses another mapping",
+  "HC buffers at 5 V that do not guarantee a 3.3 V high",
+  "Pin 8 of the HUB75 connector grounded, which kills the fifth address line on 64-row panels"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-pi-hat-comms-av-17",
+ "left_open": [
+  "buffer family and count",
+  "where buffer power comes from",
+  "activity detector circuit",
+  "termination",
+  "header positions and orientation",
+  "E line routing option on the panel connector"
+ ],
+ "arithmetic": [
+  "Signals: 3 x 6 colour + clock, latch, blanking + 5 address = 26, equal to GPIO2-27",
+  "Lines at the headers: 3 x 14 = 42 driven",
+  "6 x 7.68 A = 46 A, 230 W at 5 V",
+  "Buffer power: 21 fast lines x 50 pF x 5 V x 10 MHz average toggling = about 50 mA; under 0.3 A in any pattern",
+  "The 20 MHz clock figure is an engineering estimate, not from the library documents"
+ ]
+}

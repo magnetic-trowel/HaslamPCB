@@ -1,0 +1,73 @@
+{
+ "slug": "bed-leg-ballistocardiograph",
+ "title": "Four-channel load-cell recorder for heartbeats felt through a bed",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-16",
+ "length_band": "medium",
+ "summary": "Under-bed four-bridge acquisition board resolving about 10 mN of heartbeat recoil on top of body weight, streaming over 10 m of combined power and data cable.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Ballistocardiography",
+   "what": "origin of the signal and its 1-20 Hz band"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8692625/fullTextXML",
+   "what": "sensors beneath each bed leg recording weight, respiration and BCG at about 80 Hz using a hobby-grade weighing ADC"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1262.pdf",
+   "what": "noise table: gain 32, 100 SPS gives 41-58 nV rms, showing the target is reachable without heroic parts"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "low-noise-analog",
+  "thermal-isolation",
+  "long-cable",
+  "isolation-signal"
+ ],
+ "distinct_because": "Dynamic nanovolt-level AC signal on a large static bridge output, where thermal EMFs and excitation noise fall in the same band as the physiology, across four synchronous channels.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "about 11-12 V in over cable; 5 V analog and excitation, 3.3 V logic",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "Raspberry Pi (far end, existing)"
+ ],
+ "good_design_must": [
+  "Ratiometric measurement: bridge excitation and ADC reference derived from the same node, with sense terminals usable for four- or six-wire cells",
+  "One converter per bridge or true simultaneous sampling, started together",
+  "Input-referred noise including the bridge and filter resistors under 50 nV rms in 1-20 Hz",
+  "No heat sources near the bridge terminals and input network; thermally symmetric differential input paths",
+  "Full 200 kg output (10 mV at 5 V excitation) within the amplifier range at the chosen gain",
+  "Differential serial link with ESD protection, termination and enough supply margin at the end of 10 m",
+  "Isolated sync input captured by a timer or equivalent on the sample time base",
+  "Digital activity and link bursts kept off the analog supply and out of the conversions"
+ ],
+ "traps": [
+  "Using a separate precision reference for the ADC, so excitation noise times the static load appears as signal",
+  "A multiplexed single ADC that skews the legs",
+  "Large input filter resistors whose thermal noise uses up the budget",
+  "An isolator whose board side is powered from the sync side's ground"
+ ],
+ "left_open": [
+  "ADC and gain structure",
+  "AC or DC excitation",
+  "link type and MCU",
+  "regulation chain",
+  "how the status indicator is hidden or disabled",
+  "box and board size",
+  "isolation rating of the sync input: a careful designer picks a medical-grade barrier and says so, since the other system has electrodes on a person"
+ ],
+ "arithmetic": [
+  "2 mV/V x 5 V = 10 mV at 200 kg (1961 N) = 5.1 uV/N",
+  "1 N over four legs = 0.25 N = 1.3 uV each; 50 nV = 0.0098 N rms",
+  "100 kg static on a leg = 5 mV; 10 ppm of that = 50 nV",
+  "350 ohm thermal noise 2.4 nV/rtHz x sqrt(20) = 11 nV; ADC about 41-58 nV over the full 100 SPS bandwidth, about 35-45 nV when limited to 20 Hz",
+  "Excitation 4 x 5 V / 350 ohm = 57 mA",
+  "Data 4 ch x 4 bytes x 200 SPS = 25.6 kbit/s before framing"
+ ]
+}

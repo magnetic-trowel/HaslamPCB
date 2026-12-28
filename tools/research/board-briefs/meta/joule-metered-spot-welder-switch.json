@@ -1,0 +1,79 @@
+{
+ "slug": "joule-metered-spot-welder-switch",
+ "title": "1200 A battery-tab weld switch, pulse ended by energy",
+ "domain": "battery-systems",
+ "summary": "Pulsed 1200 A MOSFET switch between a battery or ultracapacitor and welding probes that ends each 1-100 ms pulse when a set energy has reached the weld.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.keenlab.de/wp-content/uploads/2026/10/kWeld-operation-manual-r4.0.pdf",
+   "what": "Opened. Comparable product: 4-30 V input, 2000 A trip, 2 J kickback rating, 200 ms firmware and 250 ms hardware pulse limits, path resistances, loop-inductance formula, holdup capacitor for logic, reversed polarity destroys it"
+  },
+  {
+   "url": "https://www.keenlab.de/index.php/product/kweld-complete-kit/",
+   "what": "Opened. Strip thickness to about 0.3 mm, currents seen with various batteries (1000-1700 A), 300 A ANL fuse, bolted bus bars, 2 m foot switch"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/projects/homemade-spot-welder-keeps-blowing-mosfets",
+   "what": "Opened. MOSFETs failed after about three welds with 16 mm2 cable, a stronger battery and no snubber; clamp power discussion"
+  },
+  {
+   "url": "https://malectrics.eu/product/diy-arduino-battery-spot-welder-prebuilt-kit-v3/",
+   "what": "Opened. 1-100 ms pulse range, contact-triggered auto pulse, added 470 uF to stop resets on long welds, over-temperature sensor"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "fast-pulse",
+  "gate-drive",
+  "inductive-load",
+  "mixed-signal",
+  "thermal"
+ ],
+ "distinct_because": "A single-shot kiloamp switch whose own supply collapses during the pulse and whose turn-off energy sits in cables on both sides of it, with joule metering in the same field; no switching converter is involved.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "6-15 V in, sagging to 4 V in the pulse; about 10-12 V gate supply; 3.3 V logic",
+ "max_current_A": 1800,
+ "named_parts": [],
+ "good_design_must": [
+  "Paralleled low-RDS(on) MOSFETs with individual gate resistors and symmetric connection to the bolted bars; current share does not depend on a long path in board copper",
+  "Clamp or freewheel path for probe-side cable energy AND a separate clamp/capacitor path for source-side cable energy; together rated for repetitive 1.4 J pulses plus source contribution and a 3 J class trip event",
+  "Drain voltage at turn-off, including stray inductance between clamp and dies, stays below MOSFET rating with margin",
+  "Gate supply isolated by a diode from the sagging input with holdup or a boost, with undervoltage lockout that turns off fully rather than partially",
+  "Hardware timeout and hardware overcurrent trip independent of firmware; gates held off by default",
+  "Kelvin sensing of current and probe voltage with minimal loop area, differential front end, blanking or inductive compensation at the edges",
+  "Temperature sensor thermally tied to the MOSFET group and shorted-switch detection when idle",
+  "Filtered and debounced foot-switch input with protection against pickup from the weld cables",
+  "Reversed input through a 5 A fuse leaves the controller undamaged and gives a visible indication"
+ ],
+ "traps": [
+  "Clamping only the probe side and letting battery-lead inductance avalanche the MOSFETs",
+  "Relying on board copper for 1200 A",
+  "Gate drive derived directly from an input that sags to 4 V, leaving MOSFETs half on",
+  "Shunt amplifier reading L di/dt as current"
+ ],
+ "length_band": "long",
+ "idea_id": "battery-systems-01",
+ "left_open": [
+  "MOSFET type and count",
+  "high- or low-side switch",
+  "clamp scheme",
+  "shunt, bar-drop or Hall/Rogowski current sensing",
+  "gate supply topology",
+  "microcontroller",
+  "source open-circuit warning thresholds"
+ ],
+ "arithmetic": [
+  "Cable energy 0.5 x 2 uH x 1200^2 = 1.44 J; at 1800 A trip 3.24 J",
+  "2 m single circular loop of 10 mm2 class wire: L = u0 r (ln(8r/a)-1.75) with r 0.318 m, a 1.63 mm = 2.2 uH, so 2 uH is a fair upper figure for closely run leads",
+  "Clamp energy with source still driving: 1.44 J x Vc/(Vc-Vs), e.g. 30 V clamp and 12 V source gives 2.4 J (before resistive losses); decay 1200 A x 2 uH / 18 V = 133 us",
+  "Weld power about 1200 A x 1.5 V = 1.8-2 kW, so 40 J takes about 20 ms and 150 J about 80 ms, inside 100 ms",
+  "Loop resistance for 1200 A from 12 V = 10 mohm; from a 9 V bank 7.5 mohm",
+  "Switch conduction at 0.2 mohm total: 288 W; 20 ms every 2 s averages 2.9 W; 80 ms every 10 s averages 2.3 W",
+  "di/dt at turn-off 18 V / 2 uH = 9 A/us; 5 nH of sense loop then gives 45 mV against 60 mV for 50 uohm at 1200 A",
+  "Weak source: 800 A into 1.25 mohm is 0.8 kW, 80 J in 100 ms, so 150 J is only reachable near full current; the brief now says to stop at 100 ms and report"
+ ],
+ "notes": "Idea estimate of 0.8 uH was replaced by a loop calculation. JLCPCB standard assembly plus hand-bolted bars."
+}

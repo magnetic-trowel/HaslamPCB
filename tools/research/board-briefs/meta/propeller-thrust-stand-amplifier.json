@@ -1,0 +1,78 @@
+{
+ "slug": "propeller-thrust-stand-amplifier",
+ "title": "Thrust stand board: thrust, torque, electrical power and RPM",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-17",
+ "length_band": "medium",
+ "summary": "Isolated USB acquisition board for a propeller test stand: three load cells, 100 A motor bus power, RPM and temperature sampled together, plus ESC throttle with hardware stop.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://ardupilot.org/copter/docs/common-rpm.html",
+   "what": "RPM pick-up types: hall, optical, electrical commutation"
+  },
+  {
+   "url": "https://oscarliang.com/capacitors-mini-quad/",
+   "what": "ESC-generated supply spikes well above pack voltage; capacitor rating advice 1.5-2x pack voltage"
+  },
+  {
+   "url": "https://www.tytorobotics.com/pages/series-1580-1585",
+   "what": "commercial 5 kgf / 2 Nm stand: 50 V, 55 A continuous, 80 Hz maximum rate, optical and electrical RPM"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads131m04.pdf",
+   "what": "simultaneous 24-bit ADC noise table: 0.77 uVrms at 1 kSPS, 1.20 uVrms at 4 kSPS at gain 32 and above; feasibility check"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "high-current",
+  "isolation-signal",
+  "mixed-signal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Microvolt bridge channels must hold 2 uV while a chopped 100 A motor bus crosses the same board, with simultaneous sampling and a hardware-safe throttle.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "9-25.2 V motor bus with spikes; 5 V USB; isolated 5 V and 3.3 V",
+ "max_current_A": 100,
+ "named_parts": [
+  "STM32 (family)"
+ ],
+ "good_design_must": [
+  "Kelvin-sense the shunt and keep bridge excitation, reference and ADC return out of any path carrying motor current",
+  "Ratiometric bridge measurement with anti-alias filtering adequate for the chosen modulator and output rate",
+  "Isolate USB data and supply power to the measurement side from USB through an isolated converter within 500 mA",
+  "Rate and clamp the motor bus input for spikes well above 25.2 V",
+  "Emergency stop gates the ESC signal in hardware, with a defined no-throttle state at power-up and reset",
+  "Filter and limit the phase tap so commutation is recovered from 24-48 kHz chopping",
+  "Shunt and copper sized for 60 A continuous below 80 C"
+ ],
+ "traps": [
+  "Battery negative copper shared with the bridge or ADC ground",
+  "Isolating the data lines but bridging grounds through the supply or cable shield",
+  "Powering the measurement side only from the battery so calibration is impossible",
+  "Relying on 1 kSPS conversion with aliasing from >1 kHz blade pass",
+  "Debug header on the battery-referenced side defeats the isolation when a mains-powered laptop's probe is plugged in; needs a label, isolated probe or other plan"
+ ],
+ "left_open": [
+  "ADC type",
+  "shunt or magnetic current sensing",
+  "isolated USB or isolated serial",
+  "high-current connection type",
+  "high or low side sensing"
+ ],
+ "arithmetic": [
+  "5 kg cell 2 mV/V at 5 V = 10 mV full scale, 1 g = 2.0 uV",
+  "0.77 uVrms at 1 kSPS = 0.4 g rms; averaged to 10 Hz (~50:1 bandwidth) about 0.06 g rms",
+  "100 A x 0.1 mohm = 10 mV = 5000 g equivalent",
+  "3 blades x 25,000 rpm / 60 = 1250 Hz blade pass",
+  "30,000 rpm x 7 pole pairs / 60 = 3.5 kHz commutation; 14 pairs = 7 kHz",
+  "0.2 mohm shunt: 0.72 W at 60 A, 2 W at 100 A",
+  "three 350 ohm bridges at 5 V = 43 mA, fits 500 mA USB after isolated conversion",
+  "8 channels x 3 bytes x 1 kSPS = 24 kB/s, trivial for full-speed USB",
+  "1 g on a 2 kg cell = 5 uV at 5 V excitation, easier than the thrust channel"
+ ]
+}

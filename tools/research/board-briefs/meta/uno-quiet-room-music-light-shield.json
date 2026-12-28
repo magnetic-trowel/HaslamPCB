@@ -1,0 +1,81 @@
+{
+ "slug": "uno-quiet-room-music-light-shield",
+ "title": "Uno shield for lights that follow quiet music",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-06",
+ "length_band": "short",
+ "summary": "Uno R3 shield with an electret microphone and line input, automatic gain and anti-alias filter, plus the feed for a 2 A addressable LED strip.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://learn.sparkfun.com/tutorials/spectrum-shield-hookup-guide-v2/all",
+   "what": "existing seven-band spectrum shield for the Uno: inputs, fixed bands, analogue and control pins"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/datasheets/CMA-4544PF-W.pdf",
+   "what": "electret capsule: -44 dB re 1 V/Pa, 60 dBA signal to noise"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Uno R3 header pinout, 5 V logic, I2C on A4/A5, AREF pin"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf",
+   "what": "10-bit ADC, up to 15 kSPS at full resolution"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",
+   "what": "5 V pixels, input high level 0.7 VDD, maximum input voltage tied to VDD"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "mixed-signal",
+  "high-current",
+  "ground-partition",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board's own 2 A load is correlated with the microvolt signal it listens to, so any coupling closes a loop and triggers itself.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "5 V in from external supply; 5 V from USB while programming",
+ "max_current_A": 2.3,
+ "named_parts": [
+  "Arduino Uno R3",
+  "WS2812B strip"
+ ],
+ "good_design_must": [
+  "Strip current, supply and return, does not pass through the Uno headers or the audio return",
+  "Microphone bias and preamp supply filtered or regulated separately from the strip's 5 V",
+  "ADC reference quiet, or signal and reference ratiometric, so strip dips do not appear as audio",
+  "About 40 dB of automatic gain range with a release slow enough to preserve beats",
+  "Enough total gain for 70 uV RMS to reach at least 1.25 V p-p",
+  "Low-pass filter well down by 4.8 kHz and above, signal biased to mid-range of the ADC",
+  "No backfeed between USB 5 V and the external 5 V, and data line cannot power an unpowered strip",
+  "R3 header positions right, underside clear of the USB socket and barrel jack, I2C pins unused, reset reachable"
+ ],
+ "traps": [
+  "Feeding the Uno's 5 V pin directly from the strip supply while USB is connected: the Uno joins USB to its 5 V rail unless VIN is above about 6.6 V",
+  "Fast AGC release that flattens the beat",
+  "Microphone next to the strip terminal or its supply input",
+  "Using the raw strip 5 V for microphone bias"
+ ],
+ "left_open": [
+  "AGC chip or discrete gain control",
+  "filter order and cut-off",
+  "supply selection between USB and external input",
+  "ADC reference source",
+  "external 5 V connector type",
+  "reverse polarity and overcurrent protection"
+ ],
+ "arithmetic": [
+  "55 dB SPL = 11.2 mPa; at 6.3 mV/Pa = 71 uV RMS; 95 dB SPL = 1.12 Pa = 7.1 mV RMS",
+  "Quarter of 5 V = 1.25 V p-p = 0.44 V RMS, so about 6200x or 76 dB gain from the quiet microphone level",
+  "ADC 16 MHz / 128 / 13 = 9615 samples/s, Nyquist 4.8 kHz",
+  "60 pixels x about 60 mA = 3.6 A at full white, hence the 2 A cap in code",
+  "2 A across 20 milliohm of shared copper = 40 mV, over 500 times the quiet microphone signal",
+  "LSB at 5 V reference = 4.9 mV"
+ ]
+}

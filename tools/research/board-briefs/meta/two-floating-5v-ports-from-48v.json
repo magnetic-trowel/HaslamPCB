@@ -1,0 +1,62 @@
+{
+ "slug": "two-floating-5v-ports-from-48v",
+ "title": "Two floating 5 V sensor supplies from a 48 V machine rail",
+ "domain": "easy-power-step",
+ "summary": "Dual-output 48 V to 5 V isolated supply for two sensor heads, each floating from the input and the other, holding 5 % down to no load.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5180.pdf",
+   "what": "opened: 4.5-65 V primary-side regulated flyback up to 7 W, multi-output, minimum load about 0.5 %, output Zener clamps in the examples"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5017.pdf",
+   "what": "opened: 100 V synchronous buck with an isolated coupled-winding output application"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "creepage",
+  "industrial-24v",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Two mutually isolated low-power outputs must hold tolerance with completely independent loads, including none, without optocoupler feedback.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "36-60 V in, spikes to about 80 V; two isolated 5 V outputs",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Three separate copper domains with spacing for 500 V DC between every pair, including under the transformer",
+  "Each port within 4.75-5.25 V for any load from 0 to 200 mA with the other at 0 to 200 mA",
+  "Defined minimum load or output clamp so an empty port cannot climb",
+  "Input survives 80 V spikes of about 1 ms: either parts rated around 100 V, or a clamp or cut-off that stays idle at 60 V and protects a lower-rated converter",
+  "Shorted port gives limited power and automatic recovery",
+  "Low interwinding capacitance or a controlled return path for common-mode current",
+  "Total loss under 1 W, including any post-regulators"
+ ],
+ "traps": [
+  "Regulating one winding and letting the other follow",
+  "Clamp chosen so close to 60 V that it conducts, or so high that a 65 V part is overstressed",
+  "Capacitors across the barrier that rebuild the ground loop at high frequency",
+  "Test points or indicators bridging the isolation gap"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-step-11",
+ "left_open": [
+  "one converter with two windings or two converters",
+  "post-regulation",
+  "transformer choice",
+  "input clamp and fuse",
+  "common-mode filtering",
+  "connector type for the ports"
+ ],
+ "arithmetic": [
+  "2 x 5 V x 0.2 A = 2 W",
+  "At 78 % input is 2.56 W, loss 0.56 W, 53 mA at 48 V and 71 mA at 36 V",
+  "With linear post-regulators from 5.6 V: extra 0.6 V x 0.4 A = 0.24 W, total about 0.9 W, still under 1 W",
+  "Under 1 W loss at 2 W out means at least 67 % efficiency",
+  "6.8 V on an empty port is 36 % high, typical of leakage-spike peak charging"
+ ]
+}

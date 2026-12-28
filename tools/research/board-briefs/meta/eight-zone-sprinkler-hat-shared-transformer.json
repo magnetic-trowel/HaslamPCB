@@ -1,0 +1,69 @@
+{
+ "slug": "eight-zone-sprinkler-hat-shared-transformer",
+ "title": "Sprinkler HAT+ that runs the Pi from the valve transformer",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "Raspberry Pi HAT+ that switches eight 24 VAC irrigation valves and powers the Pi from the same transformer, tolerating shorted zones and surges.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "HAT+ rules: power HAT+ at least 3 A at 5.1 V, must only source and tolerate USB-C, ID EEPROM, STANDBY state, spacer height"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf",
+   "what": "Pi 4: 5 V via GPIO header, minimum 3 A"
+  },
+  {
+   "url": "https://openthings.io/2014/08/",
+   "what": "sprinkler solenoid behaviour: 0.6 A inrush, about 200 mA holding"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "power-buck",
+  "surge-esd",
+  "long-cable",
+  "ground-partition"
+ ],
+ "distinct_because": "One AC source feeds both a DC logic supply and AC loads with a shared common, so the rectifier choice sets the ground relationship and the switch drive.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "24 VAC in (peaks over 40 V); 5.1 V; 3.3 V from Pi",
+ "max_current_A": 3,
+ "named_parts": [
+  "Raspberry Pi 4 (host)"
+ ],
+ "good_design_must": [
+  "Buck and bulk capacitors rated for about 43 V plus surge margin",
+  "5.1 V at 3 A continuous at 45 C, with no back-current into or from USB-C",
+  "Bridge negative not tied to transformer common while logic ground is the bridge negative; so the switch drive is isolated, or an equally sound arrangement that does not load the transformer half-wave",
+  "Triacs with commutation margin or snubbers for an inductive 0.2-0.3 A load, holding current checked",
+  "Resettable protection per zone, coordinated so the triac survives the fault until it trips",
+  "Surge clamping at the field terminals",
+  "Outputs default off with GPIO floating, in STANDBY (5 V on, 3.3 V off), and by a hardware timeout when the program hangs",
+  "ID EEPROM compliant with HAT+: 16-bit addressing, 3.9 k pull-ups, write protect, Standard class address since GPIOs are used"
+ ],
+ "traps": [
+  "Joining Pi ground to the valve common through a full bridge shorts a diode every half cycle",
+  "40 V rated buck fails with an unloaded transformer on high mains",
+  "Half-wave rectifying the 18 W Pi supply to get a common ground: DC in the secondary and more VA than the transformer has to spare",
+  "Using a Power class EEPROM address although the board uses GPIOs 2-27"
+ ],
+ "left_open": [
+  "triac, relay or MOSFET switching",
+  "rectifier and isolation arrangement",
+  "how a zone short is detected or limited",
+  "hang detection method",
+  "board outline"
+ ],
+ "arithmetic": [
+  "5.1 V x 3 A = 15.3 W; at 88 % 17.4 W in, about 18.5 W with rectifier loss",
+  "Power factor about 0.6 gives 31 VA; two valves 2 x 0.3 x 24 = 14.4 VA; at most about 45 VA of 50 VA; about 53 VA for the instant the second valve pulls in",
+  "24 x 1.414 = 34 V; with +10 % mains and 15 % regulation 43 V",
+  "Heat on board about 2.1 W buck + 1 W rectifier + 0.6 W for two triacs = 3.7 W",
+  "60 m of 18 AWG at 21 mohm/m, both ways = 2.5 ohm, 0.75 V drop at 0.3 A and 1.5 V at 0.6 A"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-pi-hat-power-io-10"
+}

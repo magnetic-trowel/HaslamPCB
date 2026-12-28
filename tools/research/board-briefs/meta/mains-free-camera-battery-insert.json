@@ -1,0 +1,76 @@
+{
+ "slug": "mains-free-camera-battery-insert",
+ "title": "USB-C insert that replaces a camera battery",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-07",
+ "length_band": "medium",
+ "summary": "USB PD sink and 8.0 V converter inside a dummy camera battery that holds its output through 3 A autofocus and shutter peaks.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://cam.start.canon/en/C003/manual/html/UG-09_Reference_0100.html",
+   "what": "Opened: camera specifications list the LP-E6 family packs and mains use through the DR-E6 DC coupler with AC-E6N adapter"
+  },
+  {
+   "url": "https://cam.start.canon/en/C003/manual/html/UG-07_Set-up_0310.html",
+   "what": "Opened: camera shows whether a battery or household power source is in use"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stusb4500.pdf",
+   "what": "Opened: example of a stand-alone USB PD sink controller that negotiates without a microcontroller"
+  },
+  {
+   "url": "https://community.usa.canon.com/t5/EOS-DSLR-Mirrorless-Cameras/R5c-usb-c-dummy-battery-issue/m-p/403385",
+   "what": "Search result supplied with the idea (page itself needs a login): shutdown trouble with a USB-C dummy battery"
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1860436-REG/zgcine_pd_fw50_usb_c_pd_to_sony.html",
+   "what": "Search result supplied with the idea, not opened: commercial 3 A unit and a battery-exhausted complaint"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "power-buck",
+  "thermal",
+  "mechanical-constraint",
+  "audio-analog"
+ ],
+ "distinct_because": "A fast pulsed load behind a lossy lead, in a sealed block with almost no thermal path, where the obvious 9 V contract has no headroom.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "15-20 V USB PD in (5 V before contract); 8.0 V out",
+ "max_current_A": 3,
+ "named_parts": [
+  "LP-E6 family battery format"
+ ],
+ "good_design_must": [
+  "Request 15 V or 20 V, with enough contract power for 24 W output peaks, and keep the output off if refused",
+  "Stay within 7.7-8.3 V at the contacts for a 0.5 A to 3 A step, counting board and spring resistance",
+  "Limit the output below 8.4 V on start, load release and single regulation faults where practical",
+  "Tolerate 20 V hot-plug ringing through the cable and lead",
+  "Lose no more than 1.2 W at 12 W output and spread that heat over the board",
+  "Avoid audible burst operation around 0.5 A",
+  "Fit all parts in 50 x 33 x 14 mm with lead pads and contact pads at opposite short ends"
+ ],
+ "traps": [
+  "Accepting a 9 V contract and running a step-down converter out of headroom",
+  "Enabling the output at 5 V before the contract is in place",
+  "Sizing output capacitors from nominal value and forgetting DC bias loss at 8 V",
+  "Putting the inductor or regulator hot against the shell wall"
+ ],
+ "left_open": [
+  "15 V or 20 V preference",
+  "converter part and frequency",
+  "PD controller, stand-alone or programmable",
+  "output overvoltage protection method",
+  "heat spreading"
+ ],
+ "arithmetic": [
+  "8.0 V x 3 A = 24 W peak; at 92 % = 26.1 W input",
+  "9 V less 5 % = 8.55 V; less 0.75 V allowed USB-C cable drop at 3 A = 7.8 V, before the lead: below 8 V, so the original 9 V idea was dropped",
+  "A 30 W PD source offers 15 V at 2 A: 14.25 V less about 0.6 V = 13.6 V; 26.1 W needs 1.92 A, inside 2 A",
+  "1.5 A x 8 V = 12 W; 1.2 W loss needs 90.9 % efficiency",
+  "Current figures, 7.7 V limit and internal space are design assumptions written as the customer's measurements"
+ ]
+}

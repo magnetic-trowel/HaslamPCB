@@ -1,0 +1,78 @@
+{
+ "slug": "starlight-photometer-head-femtoamp",
+ "title": "Stellar photometer head, silicon photodiode, digital output",
+ "domain": "src-niche-hobbies",
+ "summary": "50 mm round photodiode electrometer head reading 10 fA to 1 nA with 1 s integrations and a 5 m digital cable in a damp dome.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://archive.aavso.org/sites/default/files/ssp_3_generation1.pdf",
+   "what": "SSP-3 manual: 50 gigohm feedback, output saturates near 4 V, 1 and 10 s gates, 1 mm aperture, drift and moisture precautions"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa928.pdf",
+   "what": "20 fA maximum input bias, specified below 50 % relative humidity"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ddc112.pdf",
+   "what": "dual-integrator converter has no dead time, but bias is 0.1 pA typical and 10 pA maximum, too much for the 10 fA floor"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/s2386_series_kspd1035e.pdf",
+   "what": "1.1 mm photodiode: 100 gigohm typical and 5 gigohm minimum shunt, dark current 1.12 times per degree, 320-1100 nm"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "photodiode",
+  "high-impedance",
+  "precision-adc",
+  "odd-outline",
+  "harsh-environment"
+ ],
+ "distinct_because": "The board surface, range switch and self-heating set a 1 fA floor on a tiny damp disc that also carries the converter and digital link.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 4,
+ "voltages": "11-14.5 V in over 5 m cable; quiet low-voltage analog rails, 3.3 V logic",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Input node fully guarded at its own potential or lifted on air or PTFE, on every layer, with mask treatment considered",
+  "Amplifier bias of tens of fA maximum, stable with temperature; no integrator with pA-level bias directly on the input",
+  "Feedback of 50 gigohm class or a small-capacitor integrator, so thermal noise stays under 1 fA in 1 s",
+  "Range change that adds neither leakage nor lasting charge, such as switching away from the input node or scaling integration time",
+  "Near-zero bias across the photodiode, since offset over shunt resistance is a direct error",
+  "Bounded or isolated ground path so the cable shield and tube do not form a motor-current loop",
+  "Constant low power under 300 mW, with regulator and processor away from the detector",
+  "Electrostatic shield over the front end, and temperature and humidity sensors near it",
+  "Photodiode stands off the board so its window is close behind the aperture plate 8 mm away, centred and held against vibration"
+ ],
+ "traps": [
+  "Choosing a charge-input converter for its lack of dead time and missing its pA bias",
+  "Analog switch or reed relay directly on the summing node with no guard",
+  "Conformal coating over a contaminated or moist surface as the only leakage measure",
+  "Linear regulator from 12 V burning a varying load next to the diode"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-niche-hobbies-10",
+ "left_open": [
+  "TIA or integrator",
+  "ranging scheme",
+  "ADC and processor",
+  "serial standard and isolation",
+  "input wiring method",
+  "cable connector and entry"
+ ],
+ "arithmetic": [
+  "10 fA x 1 s = 10 fC = 62,400 electrons; shot noise 250 electrons = 0.04 fA rms, far below the electronics",
+  "Thermal noise at 10 C in 0.5 Hz: 50 gigohm 0.56 fA/rtHz = 0.40 fA; 100 gigohm shunt 0.28 fA; total 0.49 fA, under 1 fA",
+  "A 5 gigohm minimum-spec diode gives 1.25 fA alone, so diodes need selecting on shunt resistance",
+  "50 gigohm saturates at 80 pA with 4 V, and 1 nA would need 50 V, so 10 fA-1 nA needs ranging or integration",
+  "The idea's 10 nA top was cut to 1 nA; the existing head stops near 80 pA",
+  "1 V / 100 teraohm = 10 fA; 1 pC / 10 fA = 100 s",
+  "300 mW at 11 V = 27 mA",
+  "S2386-type diode is hand fitted; femtoamp op amps in SOIC-8 were in stock at JLCPCB when checked",
+  "f/10 beam spreads 0.1 mm per mm: chip 2.5 mm behind the aperture gives a 0.25 mm blur, inside a 1.1 mm diode for a star in the central 70 % of the aperture; 7 mm behind gives 0.7 mm and loses light when off centre"
+ ]
+}

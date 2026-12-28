@@ -1,0 +1,70 @@
+{
+ "slug": "pulsed-field-gel-24-electrode-driver",
+ "title": "24-electrode field driver for pulsed-field DNA gels",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-08",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Twenty-four high-voltage source/sink channels that hold a gel tank boundary at computed potentials and swing the field direction electronically.",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9041189/fullTextXML",
+   "what": "Opened: 6 V/cm, 120 degrees, 0.5x TBE at 12 C, 1-25 s and 60-120 s ramps, 12-16 h runs, commercial cost, use of a separate lab supply"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7189316",
+   "what": "Search result, not opened: hexagonal array of 24 electrodes, opposite sides 30 cm or more apart"
+  },
+  {
+   "url": "https://commerce.bio-rad.com/webroot/web/pdf/lsr/literature/Bulletin_5901.pdf",
+   "what": "Search result, not opened: each of the 24 electrodes is regulated"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "thermal",
+  "safety-interlock",
+  "isolation-signal",
+  "matrix-routing"
+ ],
+ "distinct_because": "Twenty-four coupled four-quadrant-like nodes share one conductive bath, so regulation, heat and leakage safety all interact.",
+ "size_class": "XL",
+ "est_parts": 420,
+ "est_layers": 4,
+ "voltages": "260-300 V DC floating; 24 V in; isolated low-voltage rails",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Every channel regulates while sourcing or sinking 40 mA",
+  "Transistors within safe operating area at up to 300 V, with current limit and shutdown on faults",
+  "Thermal design for about 26 W total and about 1.7 W in any channel, larger under brief fault",
+  "Reinforced barrier covering USB, 24 V, controls and chassis, with the thermistor on the bath side",
+  "Two-switch hardware interlock opening the high voltage and actively discharging electrodes",
+  "Active insulation monitoring to earth",
+  "Simultaneous update of all channels",
+  "Creepage between channels and to low voltage in contaminated conditions"
+ ],
+ "traps": [
+  "Source-only channels or floating electrodes",
+  "Budgeting heat only at the extreme-voltage channels",
+  "Wiring the tank thermistor to the low-voltage controller",
+  "Expecting a residual-current sum to reveal a first fault on a floating supply"
+ ],
+ "left_open": [
+  "output stage topology",
+  "DAC, multiplexed or PWM setpoints",
+  "barrier position",
+  "processor",
+  "heatsinking",
+  "insulation monitor method"
+ ],
+ "arithmetic": [
+  "6 V/cm x 33 cm = 198 V; corner to corner 38.1 cm = 229 V, leaving 31 V headroom at 260 V",
+  "Current density 0.5 mS/cm x 6 V/cm = 3 mA/cm2; electrode pitch 4.76 cm x 1.5 cm depth = 21.4 mA",
+  "Total 38.1 x 1.5 x 3 = 171 mA",
+  "Bath power 0.018 W/cm3 x 943 cm2 x 1.5 cm = 25.5 W; pack 300 V x 0.171 = 51 W, so about 26 W on the board",
+  "Channel near mid-potential on an adjacent side: 10.7 mA x about 138 V = 1.5 W; flat-side channel 21.4 mA x 51 V = 1.1 W; field 45 degrees off a side normal: 15.2 mA x 110 V = 1.7 W, the worst found",
+  "250 V / 2 mA = 125 kohm"
+ ]
+}

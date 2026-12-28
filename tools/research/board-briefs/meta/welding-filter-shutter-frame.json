@@ -1,0 +1,75 @@
+{
+ "slug": "welding-filter-shutter-frame",
+ "title": "Electronics frame for an auto-darkening welding filter",
+ "domain": "workshop-tools",
+ "idea_id": "workshop-tools-16",
+ "length_band": "medium",
+ "summary": "Thin frame-shaped board that detects a welding arc and drives a liquid-crystal shutter dark in microseconds while living on a coin cell and small solar cell.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Welding_helmet",
+   "what": "Passive UV/IR protection required even in the light state; history of electronic shutters"
+  },
+  {
+   "url": "https://patents.google.com/patent/US7232988B2/en",
+   "what": "30-45 V pulse for 1-3 ms then 5-20 V hold, 35-60 Hz alternating drive, solar plus battery supply"
+  },
+  {
+   "url": "https://patents.google.com/patent/US7026593B2/en",
+   "what": "30 V pulse about 10 ms; DC TIG light is nearly continuous so AC-only detection is not enough"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gas_tungsten_arc_welding",
+   "what": "High-frequency spark arc starting"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "energy-harvesting",
+  "photodiode",
+  "odd-outline",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Microamp standby with a stored 30 V charge that must reach a capacitive shutter in 20 us, on a frame with 3 mm side rails",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "CR2450 2-3 V plus solar; about 30 V pulse rail; 8-14 V hold rail",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "CR2450 cell"
+ ],
+ "good_design_must": [
+  "Keep a reservoir charged above 30 V (or on both sides of the shutter) before any arc, at microamp upkeep",
+  "Drive the shutter through a bridge with symmetric timing so average DC stays under 50 mV, including the first pulse over repeated arcs",
+  "Detect both a fast light step and a steady DC arc, with sunlight and 100/120 Hz lamps rejected",
+  "Make the arc-to-dark path hardware or an interrupt that meets 20 us from sleep, and fail towards dark when upset by the starter spark",
+  "Regulate or limit the solar cell and prevent it from charging the lithium primary cell",
+  "Meet 10 uA awake and 1 uA asleep including divider, reservoir leakage and photodiode bias",
+  "Fit the 5 mm cell in a board cut-out within 6 mm total height",
+  "Shield or place high-impedance photodiode nodes away from the 30 V switching and keep the 3 mm rails mechanically and electrically sound"
+ ],
+ "traps": [
+  "Starting the boost converter only when the arc arrives",
+  "Leakage of high-value ceramic reservoirs and the feedback divider eating the microamp budget",
+  "AC-coupled detection that lets the shutter clear during a smooth DC TIG arc",
+  "Unprotected solar path charging a primary lithium cell"
+ ],
+ "left_open": [
+  "two or four photodiodes",
+  "MCU or discrete logic",
+  "30 V generation",
+  "wake method",
+  "cell holder type"
+ ],
+ "arithmetic": [
+  "100 nF x 30 V / 20 us = 150 mA; charge 3 uC, so a 1 uF reservoir sags about 3 V",
+  "3 years = 26,300 h; 10 uA = 263 mAh of 600 mAh, even if always awake; about 340 mAh left",
+  "Hold drive 4 C V f = 4 x 100 nF x 12 V x 45 Hz = 216 uA at 12 V = 2.6 mW, about 1.2 mA at 3 V and 70 %; 340 mAh gives about 270 h dark without solar",
+  "Frame: 30 + 44 + 10 = 84 mm; 3 + 98 + 3 = 104 mm; 24.5 mm cell and 15 mm solar strip fit the 30 mm x 104 mm top strip side by side (55 + 24.5 = 79.5 mm)",
+  "100 nF and 600 mAh are engineering estimates, not from an opened source",
+  "1 h of arc a day for 3 years = 1100 h dark x 1.2 mA = 1300 mAh against 340 mAh spare, so the solar cell must carry about three quarters of the dark time"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "isolated-gpib-usb-ethernet-plug",
+ "title": "GPIB plug that drives a full bus and keeps the PC off our bench ground",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-15",
+ "length_band": "terse",
+ "summary": "Plug-on IEEE-488 controller with true 48 mA bus drivers, galvanically isolated from USB and Ethernet, powered from 5 V USB within 500 mA.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/Twilight-Logic/AR488",
+   "what": "README opened. MCU-pin adapters lack the 48 mA drive; SN7516x buffers give it and go high impedance when unpowered; 3.3 V boards need level shifting"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn75160b.pdf",
+   "what": "Opened. Data transceiver: 48 mA sink, no bus load at VCC = 0, 110 mA maximum supply current, built-in bus termination"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn75162b.pdf",
+   "what": "Opened. Control-line transceiver for controllers, 110 mA maximum supply current"
+  },
+  {
+   "url": "https://hackaday.com/tag/gpib/",
+   "what": "Opened. GPIB runs to 8 MB/s and has no galvanic isolation requirement"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "isolation-signal",
+  "power-isolated",
+  "ethernet",
+  "usb-fs",
+  "level-shifting"
+ ],
+ "distinct_because": "A heavily loaded simultaneous-switching 5 V bus sits across an isolation barrier from two PC ports, inside a 2.5 W budget and a plug-on outline.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "5 V USB in; isolated 5 V; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "IEEE-488 24-pin plug"
+ ],
+ "good_design_must": [
+  "Use real GPIB transceivers or equivalent with terminations, correct direction control and guaranteed no bus loading at zero supply; the data lines need three-state (not open-collector) drive to sustain 300 kB/s on a full bus",
+  "Place one unbroken isolation barrier with both USB and network cable grounds, including shields, on the far side from the instrument chassis",
+  "Size the isolated 5 V for both transceivers at maximum current plus logic, and prove the 500 mA total",
+  "Level-translate 5 V transceiver terminals to a 3.3 V MCU safely in both directions",
+  "Default all drivers off during reset, boot and brownout",
+  "Give the bus drivers strong local decoupling and enough ground pins through the plug",
+  "90 ohm USB pair and 100 ohm Ethernet pairs with proper magnetics",
+  "Support the plug mechanically so the board does not hang on solder joints"
+ ],
+ "traps": [
+  "Isolating USB but bonding the RJ45 shield to instrument ground",
+  "Counting only logic in the isolated supply budget",
+  "Transceiver glitches on power-up asserting bus lines",
+  "Fitting the socket gender or pin mirror the wrong way round"
+ ],
+ "left_open": [
+  "where the isolation barrier sits (USB side or behind the MCU)",
+  "MCU and Ethernet chip",
+  "isolated converter type",
+  "USB-C current negotiation",
+  "termination inside or outside the transceivers",
+  "enclosure"
+ ],
+ "arithmetic": [
+  "Transceivers 2 x 110 mA (datasheet maximum, drivers low, no load) x 5 V = 1.1 W worst case",
+  "Isolated logic about 0.1 W: 1.2 W / 0.8 efficiency = 1.5 W at the input",
+  "Ethernet chip about 130 mA x 3.3 V = 0.43 W and MCU about 0.15 W, through a buck at 0.9 = 0.65 W; total 2.15 W = 430 mA at 5 V, under 500 mA",
+  "300 kB/s = 2.4 Mbit/s, inside full-speed USB's practical 8 Mbit/s or so and Ethernet over SPI",
+  "15 devices on a bus = this one plus 14"
+ ],
+ "notes": "SN75160B and SN75162B showed zero JLCPCB stock and SN75161B about 30, so no chip is fixed and the customer solders the drivers. W5500 is well stocked. Ethernet current from general knowledge."
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "ethercat-iepe-eight-channel",
+ "title": "EtherCAT vibration node, 8 x IEPE, sampling locked to distributed clocks",
+ "domain": "industrial-comms",
+ "idea_id": "industrial-comms-06",
+ "length_band": "medium",
+ "summary": "Eight-channel 24-bit IEPE vibration node whose converter clock is disciplined to EtherCAT distributed clocks.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/EtherCAT",
+   "what": "Distributed clocks below 1 us, on-the-fly processing, 100 m links"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Integrated_Electronics_Piezo-Electric",
+   "what": "4 mA common, 8-12 V bias, 24-30 V compliance, bias used for open/short detection"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/DataSheets/00001909A.pdf",
+   "what": "LAN9252: 4 KB process RAM, 80 MHz quad SPI"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads127l18.pdf",
+   "what": "An eight-channel simultaneous 24-bit converter with over 110 dB dynamic range exists; stocked at JLCPCB when checked"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/OpenEtherCATsociety/SOES/master/README.md",
+   "what": "Open slave stack: C, small footprint"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "clock-jitter",
+  "low-noise-analog",
+  "precision-adc",
+  "mixed-signal",
+  "industrial-24v"
+ ],
+ "distinct_because": "The converter clock must be both locked to a jittery network sync pulse and clean to tens of picoseconds.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "18-30 V in; about 28 V excitation; 5 V, 3.3 V and lower rails",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "STM32 family",
+  "SOES stack compatibility"
+ ],
+ "good_design_must": [
+  "Clean the sync pulse with a narrow-bandwidth loop around a low-noise voltage-controlled oscillator, or equivalent, with holdover",
+  "Resolve start-phase ambiguity between 51.2 kS/s and a 1 ms sync, which only coincide every 5 ms, so nodes agree after rejoining",
+  "Generate excitation above 24 V from an 18-30 V input with filtering suited to a 35 uV noise floor",
+  "Pick an EtherCAT controller with adequate process RAM (about 8 KB class) and a fast host interface",
+  "Break the ground loop through frame-bonded sensors (3 V rms at mains harmonics, about 100 dB above the 35 uV floor) by isolation or a justified differential input",
+  "Detect open and shorted sensors from bias voltage",
+  "Protect inputs against cable discharge and hot-plugging a charged coupling capacitor",
+  "Synchronise or place converter switching frequencies so products stay out of the pass band"
+ ],
+ "traps": [
+  "Clocking the converter straight from the sync pulse or an MCU PLL",
+  "4 KB controller memory with triple-buffered 1.25 KB frames",
+  "Assuming 24 V input gives 24 V compliance",
+  "Ignoring converter filter delay when time-stamping"
+ ],
+ "left_open": [
+  "Converter and controller",
+  "Clock loop architecture",
+  "Isolation boundary",
+  "Filter split",
+  "Node address method"
+ ],
+ "arithmetic": [
+  "8 x 24 bit x 51.2 kS/s = 9.83 Mbit/s",
+  "52 x 8 x 3 = 1248 B per 1 ms plus count and timestamp; triple buffer about 3.8 KB of 4 KB",
+  "Six nodes x about 1300 B x 8 per ms = 62 Mbit/s on a 100 Mbit/s segment",
+  "Jitter: 10^(-100/20)/(2 pi 20 kHz) = 80 ps rms",
+  "5 V peak = 3.54 V rms; 100 dB below is 35 uV rms",
+  "Excitation 8 x 4 mA x 28 V = 0.9 W",
+  "1 degree at 10 kHz = 278 ns",
+  "30 m coax about 3 nF: 5 V peak at 20 kHz needs 1.9 mA, inside 4 mA",
+  "Frame potential 3 V rms against 35 uV rms floor = 99 dB of rejection wanted at mains harmonics"
+ ]
+}

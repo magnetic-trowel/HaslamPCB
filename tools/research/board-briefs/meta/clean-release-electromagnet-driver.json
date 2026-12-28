@@ -1,0 +1,69 @@
+{
+ "slug": "clean-release-electromagnet-driver",
+ "title": "Electromagnet driver that lets go cleanly",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-09",
+ "length_band": "medium",
+ "summary": "24 V, 0.5 A holding-magnet driver giving one current-controlled, adjustable reverse pulse at release, without pumping up the shared supply.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electromagnet",
+   "what": "Opened: core keeps remanent magnetism after current stops; field energy returns to the circuit and causes voltage spikes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8871.pdf",
+   "what": "Opened datasheet: integrated H-bridge with resistor-set current chopping, a feasibility check for the bridge"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Degaussing",
+   "what": "Opened: remanent magnetisation and removal by applied fields"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "gate-drive",
+  "industrial-24v"
+ ],
+ "distinct_because": "A single metered reverse-current dose, set by hand for each part, with the coil energy kept off a supply shared with voltage-sensitive drivers.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "24 V in; 3.3-24 V logic input; low-voltage control rail",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Bridge or equivalent that reverses the coil and regulates reverse current over 25-250 mA independent of coil resistance",
+  "Pulse timer starts when reverse current is established, not at the input edge",
+  "Returned coil energy (about 30 of the 50 mJ) stored or dissipated so the rail rises less than 2 V with no other load",
+  "Pulse ends with current decaying to zero and the bridge off, without a forward rebound",
+  "Defined off state at power-up and with the input open; no pulse unless a hold came before",
+  "Input accepts 3.3 V as high and survives 24 V, with filtering against the motor wiring",
+  "Retrigger to hold in mid-pulse without shoot-through",
+  "Short-circuit and open-cable tolerance; release light stretched to a visible time"
+ ],
+ "traps": [
+  "Fast decay straight into the supply with only a small capacitor",
+  "Fixed-voltage pulse whose strength falls as the coil heats",
+  "Integrated bridge whose current limit cannot regulate down to 25 mA",
+  "Timing from the input edge, so short settings end before the current has even reversed"
+ ],
+ "left_open": [
+  "integrated or discrete bridge",
+  "where the coil energy goes: capacitor, clamp or the coil itself",
+  "timer and current-control circuit",
+  "knob type and scale",
+  "processor or not",
+  "board fixing holes",
+  "reverse supply protection"
+ ],
+ "arithmetic": [
+  "24/0.5 = 48 ohm; 12 W in the magnet; L/R = 0.4/48 = 8.3 ms",
+  "0.5 x 0.4 x 0.5^2 = 50 mJ",
+  "With -24 V applied: zero current after 8.3 ln 2 = 5.8 ms, -100 mA at 7.6 ms, -250 mA at 11.6 ms; plus a mid pulse of about 25 ms gives 33-37 ms, consistent with about 40 ms",
+  "Returned charge while the current falls from 0.5 A to zero against 24 V = 1.28 mC, so about 31 mJ comes back and the coil burns 19 mJ; 1.28 mC / 2 V = 640 uF minimum, about 1000 uF with tolerance; 100 uF alone would reach about 34 V and a little less capacitance passes 35 V",
+  "Copper up 20 % means about 50 C rise; reverse at 250 mA needs only 14.4 V hot, so regulation has headroom",
+  "The inductance, clinging time and 35 V observation are plausible user figures, not from a source",
+  "50 mJ once a second = 50 mW average if dissipated"
+ ]
+}

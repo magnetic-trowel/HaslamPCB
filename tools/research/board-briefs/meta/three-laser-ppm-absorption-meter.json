@@ -1,0 +1,62 @@
+{
+ "slug": "three-laser-ppm-absorption-meter",
+ "title": "Three-wavelength laser photometer for ppm absorbance changes",
+ "domain": "src-stackexchange",
+ "summary": "Three sine-modulated laser drivers and six photodiode channels with synchronous ratiometric detection resolving 1 ppm in 10 s, on one board with an interlock and isolated USB.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/279334/design-dilemma-are-frequency-counting-methods-better-than-voltage-sensing-when",
+   "what": "read through the site API: three laser diodes, three photodiodes, AD9833 modulation, ppm to sub-ppm goal; answers favour lock-in detection and a beam pick-off"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "precision-adc",
+  "ground-partition",
+  "mixed-signal",
+  "isolation-signal"
+ ],
+ "distinct_because": "Coherent crosstalk from tens of milliamps to tens of picoamps at the same frequency on one board, over three simultaneous frequencies and six channels; unlike a swept gas-line instrument there is no harmonic to separate signal from drive.",
+ "size_class": "L",
+ "est_parts": 200,
+ "est_layers": 4,
+ "voltages": "12 V in; quiet analogue rails, 3.3 V digital, isolated USB 5 V",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Modulation frequencies and sampling derived from one clock and orthogonal over the averaging window",
+  "Drive current returns confined so they never share impedance with photodiode or reference circuits",
+  "Signal and reference channels matched, sampled simultaneously, with low-drift gain parts",
+  "Separate filtered supplies and references for drivers and receivers",
+  "Hardware current limit below 80 mA with cathode-common cans, safe at power-up, reset and cable pull",
+  "Two series interlocks that remove current without firmware",
+  "Isolated USB data and supply",
+  "Photodiode channels have headroom for DC plus full modulation without clipping"
+ ],
+ "traps": [
+  "Sharing the modulation reference voltage between driver and ADC, coupling drive directly into the receiver",
+  "Low-side drive that conflicts with cathodes tied to the cans and the optical mount",
+  "Measuring crosstalk only with lasers disabled",
+  "10-bit synthesiser spurs landing on another channel frequency"
+ ],
+ "length_band": "short",
+ "idea_id": "src-stackexchange-22",
+ "left_open": [
+  "analogue or digital lock-in",
+  "laser frequencies",
+  "ADC and processor",
+  "transimpedance gain",
+  "closed loop on optical power or current drive only",
+  "supply partition"
+ ],
+ "arithmetic": [
+  "Shot noise at 50 uA DC: sqrt(1.6e-19/5e-5) = 5.7e-8 in 1 s; with about 50 % modulation, sine detection and two detectors about 2.3e-7, or 7e-8 in 10 s, so 1 ppm in 10 s leaves a margin over 10",
+  "20 mA over (80-30) mA range gives about 50 % optical modulation; bias near 55 mA, peak 75 mA, below the 80 mA limit",
+  "50 uA x 0.5 = 25 uA sine; 1 ppm = 25 pA; 20 mA / 25 pA = 8e8",
+  "Isolation needed for 5 ppm: 125 pA from 20 mA = 1.6e8, 164 dB",
+  "ADC: 1 ppm in 10 s needs 120 dB in about 0.05 Hz, met by a converter with 105-110 dB over 20 kHz (adds about 56 dB averaging)",
+  "Lasers 3 x 80 mA from 12 V = 2.9 W linear at worst; whole board under 0.8 A of the 1 A brick"
+ ]
+}

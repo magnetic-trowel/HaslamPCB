@@ -1,0 +1,86 @@
+{
+ "slug": "four-camera-ribbon-selector",
+ "title": "Four-camera selector for a Raspberry Pi 5 inspection stand",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-24",
+ "length_band": "medium",
+ "summary": "HAT that connects one of four always-powered two-lane MIPI cameras to a single Raspberry Pi 5 camera port and separates their I2C addresses.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/camera-mux-4port-overlay.dts",
+   "what": "The existing four-port multiplexer support: PCA9544 at 0x70, select GPIOs 4, 18 and 17"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/imx219.dtsi",
+   "what": "Camera Module 2: address 0x10, two lanes, 456 MHz link, non-continuous clock"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/linux/rpi-6.12.y/arch/arm/boot/dts/overlays/imx708.dtsi",
+   "what": "Camera Module 3: 450 MHz link frequency"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ts5mp646.pdf",
+   "what": "A 2:1 D-PHY switch: 3 GHz bandwidth, 6 ohm typical on-resistance, -40 dB crosstalk, high impedance when unpowered"
+  },
+  {
+   "url": "https://hackaday.com/2014/12/19/multiplexing-pi-cameras",
+   "what": "Comments on camera multiplexers: ribbon length limits, identical I2C addresses"
+  },
+  {
+   "url": "https://www.cnx-software.com/2018/04/04/connect-up-to-16-pi-cameras-to-raspberry-pi-with-ivport-v2-camera-multiplexer-board/",
+   "what": "Commercial camera multiplexer controlled by three GPIOs"
+  }
+ ],
+ "challenges": [
+  "mipi",
+  "flex-interface",
+  "fine-pitch",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "hot-swap"
+ ],
+ "distinct_because": "Passive selection among four live D-PHY sources, where loss, stubs and coupling from unselected streaming cameras matter, with no serialiser or processor to regenerate the signal.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V in from header; 3.3 V camera supply; 1.2 V and sub-LVDS-level lane signalling",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "PCA9544",
+  "Raspberry Pi 5",
+  "Raspberry Pi Camera Module 2 and 3"
+ ],
+ "good_design_must": [
+  "D-PHY-rated switches passing both high-speed and 1.2 V low-power signalling, high impedance when off or unpowered",
+  "Balanced tree or equal paths, 100 ohm differential pairs, matched within pairs and lane to clock, minimal stubs at switch junctions",
+  "Pinout of all five 22-way connectors correct for the actual ribbon type (same-side or opposite-side contacts)",
+  "PCA9544 at 0x70, one channel per camera, pull-ups on each downstream segment; select decode matches the stated GPIO 4/17/18 scheme, with both enables low giving no camera",
+  "3.3 V converter good for over 1 A with a separate current-limited, reverse-blocking switch per camera",
+  "Default state at boot is defined with no two cameras joined to the output",
+  "HAT outline and holes, with connectors placed on both short sides",
+  "Low-capacitance ESD protection suited to about 900 Mbit/s, or a reasoned omission"
+ ],
+ "traps": [
+  "Ordinary analogue multiplexers or USB 2.0 switches used on D-PHY lanes",
+  "Mirrored FFC pinout from mixing contact orientation",
+  "Powering a switched-off camera through its I2C pull-ups or enable line",
+  "GPIO select encoding assumed to be plain binary instead of the two-enable plus select scheme"
+ ],
+ "left_open": [
+  "switch parts and tree structure",
+  "3.3 V converter",
+  "per-camera protection method",
+  "how camera power control is addressed",
+  "ESD strategy",
+  "layer count"
+ ],
+ "arithmetic": [
+  "456 MHz DDR = 912 Mbit/s per lane; 450 MHz = 900 Mbit/s; fundamental 456 MHz is far below a 3 GHz switch bandwidth",
+  "Two switch stages of 6 ohm typical in each leg = 24 ohm in series with a 100 ohm load, amplitude x0.81; 200 mV nominal becomes about 161 mV, above the 70 mV receiver threshold before ribbon loss",
+  "4 x 250 mA x 3.3 V = 3.3 W, about 0.73 A from 5 V at 90 % (250 mA per camera is an assumed ceiling)",
+  "At 30 frames/s a changeover costs at most a partial plus a full frame, 67 ms, under 100 ms; four views under 0.4 s",
+  "Connector fit: 22-way 0.5 mm body about 17 mm; two on a 56.5 mm side = 34 mm, clear of the mounting holes",
+  "JLCPCB lookup: TS5MP646-type switches in 0.4 mm WLCSP and PCA9544A in TSSOP-20 were in stock"
+ ]
+}

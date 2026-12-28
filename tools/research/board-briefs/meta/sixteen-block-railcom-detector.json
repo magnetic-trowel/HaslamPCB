@@ -1,0 +1,66 @@
+{
+ "slug": "sixteen-block-railcom-detector",
+ "title": "Sixteen-block train detector that listens to the locomotives",
+ "domain": "music-stage-art",
+ "idea_id": "music-stage-art-02",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Sixteen-channel DCC occupancy detector with simultaneous bipolar RailCom reception on every block, track powered, with isolated USB and RS-485.",
+ "sources": [
+  {
+   "url": "https://normen.railcommunity.de/RCN-217.pdf",
+   "what": "Opened: 250 kbit/s, 30 +4/-6 mA, 10/6 mA thresholds, 200 mV at 34 mA, cutout 26-32 to 454-488 us, ready by 75 us, channel 1 address broadcast, polarity convention"
+  },
+  {
+   "url": "https://www.opendcc.de/s88/gbm_bidi/gbm_bidi.html",
+   "what": "Opened: 60-train crash story, 16 inputs at 3 A, about 0.3 V drop, resistor wheelsets, isolation"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "high-current",
+  "isolation-signal",
+  "dense-connector-pinout",
+  "surge-esd",
+  "rs485-can"
+ ],
+ "distinct_because": "Sixteen ampere-carrying paths each double as a 250 kbit/s milliamp receiver that must recover within tens of microseconds, all on a common that swings with the track.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "DCC track up to +/-18 V; isolated 5 V USB; 5 V / 3.3 V logic",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Sense element about 5.9 ohm or less below the clamp level, with an antiparallel low-drop clamp carrying 3 A",
+  "Bipolar threshold near 8 mA with polarity reported",
+  "Sixteen simultaneous receivers or sampling fast enough for 4 us bits",
+  "Settled within about 43 us of cutout start after 3 A of load",
+  "Occupancy filter rejecting cable-capacitance current at DCC edges",
+  "Receiver input protected from clamp voltage and short-circuit surges",
+  "USB and RS-485 both isolated from the track-referenced side, functional isolation with clear copper separation",
+  "Clamp heat spread for 8 A total and 3 A in one block",
+  "Supply hold-up of ten seconds, or an equivalent that keeps the last occupancy report available on the buses"
+ ],
+ "traps": [
+  "Low milliohm shunt that saves heat but leaves 10 mA in the noise",
+  "Multiplexing one receiver over blocks that all answer at once",
+  "Common copper shared by block return currents and comparator references",
+  "Grounding the logic side to USB"
+ ],
+ "left_open": [
+  "shunt value and clamp type",
+  "comparators or ADC, and FPGA or microcontroller",
+  "isolated power for the bus side",
+  "layout-bus protocol",
+  "LED drive and board size",
+  "how the last report is held for ten seconds"
+ ],
+ "arithmetic": [
+  "200 mV / 34 mA = 5.9 ohm maximum; there 6 mA = 35 mV and 10 mA = 59 mV; at 5 ohm 30 and 50 mV",
+  "15 V / 10 kohm = 1.5 mA, 7.5 mV across 5 ohm",
+  "Clamp at 0.4 V x 3 A = 1.2 W in one block; 8 A total x 0.4 V = 3.2 W",
+  "75 us - 32 us = 43 us worst-case settling",
+  "16 x 250 kbit/s in parallel; 4 us bit, middle 50 % = 2 us decision window"
+ ]
+}

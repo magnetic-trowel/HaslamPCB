@@ -1,0 +1,75 @@
+{
+ "slug": "pulsed-laser-distance-head",
+ "title": "Two-nanosecond laser rangefinder board for a student project",
+ "domain": "imaging-sensing",
+ "idea_id": "imaging-sensing-09",
+ "length_band": "short",
+ "summary": "Direct time-of-flight range head, 905 nm 2 ns pulses, 0.5-30 m, 2 cm accuracy, with hardware-limited pulse energy and rate.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmg1020.pdf",
+   "what": "feasibility: 7 A/5 A driver, 1 ns minimum pulse, 400 ps edges, 0.8 x 1.2 mm ball package"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa858.pdf",
+   "what": "feasibility: 5.5 GHz GBW transimpedance amplifier, 2.5 nV/rtHz, stable at gain 7 and up"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tdc7201.pdf",
+   "what": "feasibility: 55 ps LSB, 35 ps deviation, 12 ns minimum single-channel interval, 0.25 ns in combined mode, 10 ns minimum input pulse width, edges about 1 ns"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "photodiode",
+  "emi-sensitive",
+  "emi-source",
+  "safety-interlock",
+  "power-boost"
+ ],
+ "distinct_because": "A tens-of-amps nanosecond pulser and a microamp receiver share a board at a fixed 32 mm optical spacing, with walk-error correction and a single-fault-safe pulse energy limit.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V; laser supply tens of volts; detector bias tens to about 200 V",
+ "max_current_A": 40,
+ "named_parts": [],
+ "good_design_must": [
+  "Laser discharge loop of very low inductance with energy stored in a small capacitor sized so one shot cannot exceed 150 nJ optical",
+  "Recharge or trigger path limited in hardware to 5 kHz, independent of firmware and tolerant of one failed part",
+  "Trigger edge-coupled or one-shot so a stuck-high input cannot extend the pulse",
+  "Pulse energy stays under 150 nJ even if the laser supply regulator fails high, since stored energy rises with the square of the voltage",
+  "Key switch removes the laser supply and the stored charge decays",
+  "Start time taken from the actual laser current or light, not the logic trigger",
+  "Walk correction from amplitude, pulse width or dual-threshold/constant-fraction timing",
+  "Timing scheme that covers 3.3 ns (0.5 m) as well as 200 ns, with stop pulses stretched if the timer needs it",
+  "Receiver input shielded and its supplies and bias filtered from the pulser, and overload recovery considered"
+ ],
+ "traps": [
+  "Using a TDC channel directly with its 12 ns minimum, blind below 1.8 m",
+  "Laser current return shared with the receiver",
+  "Firmware-only pulse-rate limit",
+  "Gain set for 30 m with no plan for saturation at 0.5 m"
+ ],
+ "left_open": [
+  "PIN or APD and bias supply",
+  "timing chip or other method",
+  "pulser switch and laser package",
+  "microcontroller",
+  "walk correction method",
+  "UART connector and key-switch connector",
+  "detector active area: at 0.5 m the 32 mm axis offset shifts the echo spot by about 2 mm for a 30 mm focal length, so a small detector sees only stray light there"
+ ],
+ "arithmetic": [
+  "50 W x 2 ns = 100 nJ, under 150 nJ; 150 nJ x 5 kHz = 0.75 mW average",
+  "The 150 nJ and 5 kHz limits are the customer safety officer figures; consistent with a class 1 estimate of about 200 nJ single pulse and 1 mW average at 905 nm, computed from memory of the 2014 standard and not checked against its text",
+  "30 m = 200 ns round trip; 0.5 m = 3.3 ns; 1 cm = 67 ps",
+  "White wall (50 %) at 30 m, 25 mm lens, 50 % optics: 2.2 uW; 10 % target: 0.43 uW",
+  "PIN at 0.5 A/W: 1.1 uA and 0.2 uA against about 60 nA rms receiver noise in 200 MHz; APD at 50 A/W about 100 uA and 20 uA",
+  "5000 / 100 = 50 shots averaged per reading, noise down by 7",
+  "Dynamic range (30/0.5)^2 x 5 = 18000",
+  "Shot energy of several uJ x 5 kHz = tens of mW; 1.5 W input is ample"
+ ],
+ "notes": "905 nm laser diodes showed zero stock at JLCPCB; laser and detector are hand fitted by the customer."
+}

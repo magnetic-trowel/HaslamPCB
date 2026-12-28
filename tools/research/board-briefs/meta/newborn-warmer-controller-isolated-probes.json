@@ -1,0 +1,80 @@
+{
+ "slug": "newborn-warmer-controller-isolated-probes",
+ "title": "Controller for a warm-air newborn warmer, 24 V, with isolated skin probes",
+ "domain": "src-developing-world",
+ "summary": "Repairable 24 V warm-air infant warmer controller with patient-isolated skin probes, 150 W heater and blower drive, battery ride-through and an independent hardware over-temperature trip.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.nexleaf.org/",
+   "what": "Opened: newborn babies doubled and tripled up in incubators, everything stops when power fails"
+  },
+  {
+   "url": "https://cdn.standards.iteh.ai/samples/15618/4c124c523cd74b82b75779c4e8f4f273/IEC-60601-2-19-2009.pdf",
+   "what": "Preview opened: control temperature 36 C for tests, skin sensor definitions, oxygen and spark warning; the limits for cut-outs were not in the preview"
+  },
+  {
+   "url": "https://www.cui.com/catalog/resource/iec-60601-1-medical-design-standards.pdf",
+   "what": "Opened: means of patient protection, one MOPP 1500 V AC and 4 mm, two MOPP 4000 V AC and 8 mm, body-floating category"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Neonatal_intensive_care_unit",
+   "what": "Opened: incubator role and servo-controlled incubators in neonatal care"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "precision-adc",
+  "safety-interlock",
+  "redundancy",
+  "creepage"
+ ],
+ "distinct_because": "The dangerous sensor failure looks like a valid cold reading, so independent detection paths and a separately tested heater cut-off matter as much as the patient isolation barrier.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "24 V supply; 21-29 V battery; isolated low-voltage probe supply; 5 V, 3.3 V",
+ "max_current_A": 8.2,
+ "named_parts": [
+  "400-series skin temperature probes (2252 ohm at 25 C)"
+ ],
+ "good_design_must": [
+  "Probe front end, its power and its data cross a barrier rated two MOPP at 230 V (about 4000 V AC, 8 mm creepage and clearance kept clear on all layers)",
+  "Two independent series means of removing heater power, the second tested at each start",
+  "Over-temperature trip with its own sensor, reference and latch, needing a manual reset and no firmware",
+  "Airflow loss from tachometer or equivalent removes heat directly",
+  "Detached and shunted probe detection from comparison and thermal response, not only open and short checks",
+  "Heater duty limited against measured rail voltage, 7.5 A handled at 29 V",
+  "Supply and battery combined without back-feed, with reverse battery protection and low-voltage disconnect",
+  "Alarm with its own stored energy for ten minutes"
+ ],
+ "traps": [
+  "Isolated front end defeated by a non-medical DC-DC converter or copper crossing the gap",
+  "Independent trip sharing the same reference, regulator or sensor as the controller",
+  "Probe excitation current that self-heats the thermistor",
+  "USB ground tied to the equipment while a baby is connected",
+  "Plain diode-OR of supply and battery: a battery floating at 27 V sits above the 24 V supply and carries the load even with mains present"
+ ],
+ "length_band": "long",
+ "idea_id": "src-developing-world-22",
+ "left_open": [
+  "processor",
+  "isolation method",
+  "front-end topology",
+  "second heater switch type",
+  "air probe type",
+  "display on board or on cable",
+  "alarm energy store",
+  "rail generation"
+ ],
+ "arithmetic": [
+  "Heater 24^2/150 = 3.84 ohm: 6.25 A at 24 V, 7.55 A and 219 W at 29 V; with blower 8.2 A peak",
+  "Supply: 150 + 14.4 + about 10 W electronics = 175 W, inside 250 W",
+  "Battery: 80 W / 24 V = 3.3 A; 17 Ah x 60 % usable = 10 Ah, about 3 h",
+  "Thermistor about 1355 ohm at 37 C with roughly 4 %/C slope: 0.1 C = 0.4 % of resistance, about 5.5 ohm",
+  "100 kohm of moisture leakage across 1355 ohm is 1.3 %, reading about 0.3 C warm",
+  "38 C trip against a 35 C maximum ward leaves 3 C of margin; the 38 C value and ten-minute alarm are the customer's figures, not confirmed against the full standard",
+  "Barrier capacitance: 100 uA at 230 V 50 Hz corresponds to about 1.4 nF, so total crossing capacitance should be a small fraction of that"
+ ]
+}

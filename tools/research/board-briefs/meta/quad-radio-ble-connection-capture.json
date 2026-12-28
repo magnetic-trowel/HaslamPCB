@@ -1,0 +1,79 @@
+{
+ "slug": "quad-radio-ble-connection-capture",
+ "title": "Four-receiver capture pod for Bluetooth LE connection set-up",
+ "domain": "wireless-short",
+ "idea_id": "wireless-short-16",
+ "length_band": "medium",
+ "summary": "Four nRF52840 receivers behind one amplified, split antenna, hardware-synchronised and hubbed over one USB cable to capture every BLE connection request.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://devzone.nordicsemi.com/f/nordic-q-a/128980/nrf-sniffer-misses-connect_ind-when-a-scan_req-scan_rsp-happens-on-channel-37-or-38",
+   "what": "search result only, fetch refused: a single-radio sniffer misses the connection request after a scan exchange"
+  },
+  {
+   "url": "https://community.nxp.com/docs/DOC-329656",
+   "what": "search result only, fetch refused: three sniffers on channels 37/38/39, fewer means missed events"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/nccgroup/Sniffle/master/README.md",
+   "what": "opened: single-channel sniffing misses most connections; hopping with one radio as the partial answer"
+  },
+  {
+   "url": "https://cdn-learn.adafruit.com/assets/assets/000/092/427/original/nRF52840_PS_v1.1.pdf",
+   "what": "opened: -95 dBm at 1 Mbit/s, 0 dBm maximum input, receive current 6.26-10.1 mA, radio needs a 32 MHz crystal oscillator, full-speed USB"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "usb-hs",
+  "emi-sensitive",
+  "clock-jitter",
+  "fine-pitch",
+  "mixed-signal"
+ ],
+ "distinct_because": "Four simultaneous receivers share one amplified antenna on a board whose own crystals and hub have harmonics in the band.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V, possibly a quiet RF rail",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "nRF52840 x4"
+ ],
+ "good_design_must": [
+  "Low-noise amplifier ahead of the split with enough gain to cover 7 dB or so of split loss, and headroom for -10 dBm in",
+  "Isolating four-way splitter with 50 ohm paths matched within 2 dB",
+  "Low-loss antenna/SMA selection that does not leave a stub",
+  "Filtering against out-of-band phone transmitters without spending the noise budget",
+  "Hardware sync line to capture inputs on all four, or another scheme the chip supports, giving 1 us alignment",
+  "Fast inter-processor link that delivers the request in well under 1.25 ms from any of three receivers",
+  "USB hub with four full-speed downstream ports and correct 90 ohm differential upstream pair",
+  "Shielding, supply filtering and separation keeping crystal and USB harmonics out of the amplifier input"
+ ],
+ "traps": [
+  "Feeding a common clock into chips specified only for a crystal",
+  "Splitter without an amplifier, losing 6-7 dB",
+  "So much gain that a nearby phone overloads every receiver",
+  "Hub crystal and high-speed pair beside the antenna end"
+ ],
+ "left_open": [
+  "antenna type",
+  "amplifier and splitter",
+  "manual or controlled antenna selection",
+  "sync method",
+  "inter-processor link",
+  "hub part",
+  "shield cans"
+ ],
+ "arithmetic": [
+  "Harmonics: 75, 76, 77 x 32 MHz = 2400, 2432, 2464 MHz; 5 x 480 = 2400 MHz",
+  "-95 dBm = 0.32 pW",
+  "1 us / 40 ppm = 25 ms between sync events",
+  "With receiver NF about 9 dB, 7 dB split loss, 15 dB gain at 1.5 dB NF: cascade about 4.2 dB, leaving some 4 dB for switch, filter and margin",
+  "-10 dBm + 15 - 7 = -2 dBm at each chip, under its 0 dBm limit",
+  "Current: 4 x about 25 mA + hub about 100 mA + amplifier 20 mA + LEDs 10 mA = 230 mA",
+  "Payload at most 4 x 2 Mbit/s = 8 Mbit/s, each port 12 Mbit/s",
+  "nRF52840 QIAA stock 33669 and four-port USB 2.0 hubs around 10000 at JLCPCB"
+ ]
+}

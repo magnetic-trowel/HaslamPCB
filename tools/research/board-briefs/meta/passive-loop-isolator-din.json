@@ -1,0 +1,74 @@
+{
+ "slug": "passive-loop-isolator-din",
+ "title": "4-20 mA loop isolator that needs no power supply",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-01",
+ "length_band": "terse",
+ "audience": "education",
+ "summary": "Single-channel 4-20 mA isolator powered wholly from its input loop, 0.1 % of span into 250 ohm, in a 12.5 mm DIN housing.",
+ "sources": [
+  {
+   "url": "https://www.elmark.com.pl/uploaded/karty_produktow/dataforth/dscl20/dscl20-izolatory-petli-pradowej-do-zabudowy_karta-katalogowa.pdf",
+   "what": "Opened: a commercial passive isolator module reaches 0.1 % span max at 100 ohm with under 2 V drop beyond the load, chopper plus transformer, 750 Hz bandwidth"
+  },
+  {
+   "url": "https://assets.omega.com/pdf/communication-and-connectivity/signal-conditioners-and-transmitters/signal-conditioners/DRI-LPI.pdf",
+   "what": "Opened: DIN passive isolator, 6 V drop plus load, 0.2 % accuracy, 50 ms response, reverse and short protected"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Current_loop",
+   "what": "Opened: below 3.8 mA and above 20.5 mA are treated as faults"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tidu414/tidu414.pdf",
+   "what": "Opened: milliwatt-class isolated converter fed from a 4-20 mA loop"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "energy-harvesting",
+  "low-noise-analog",
+  "isolation-signal",
+  "industrial-24v",
+  "surge-esd"
+ ],
+ "distinct_because": "The signal current is also the only supply, so every microamp used in shunt by the isolating converter is a measurement error.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "24 V loop; up to 9 V across the input at 20 mA; 5 V at the output load",
+ "max_current_A": 0.0215,
+ "named_parts": [],
+ "good_design_must": [
+  "Input drop no more than 4 V plus the reflected load voltage from 3.6 to 21.5 mA",
+  "Starts and runs from 3.6 mA alone with no auxiliary supply",
+  "Shunt and magnetising current accounted for in a 16 uA error budget, with leakage of clamps at 45 °C included",
+  "Transformer volt-seconds and insulation rating suit the chopping frequency and 1.5 kV rms",
+  "Creepage kept through the transformer and any feedback part",
+  "Input limits or survives 24 V directly across it, plus reversal and surge",
+  "Open output clamped to a safe voltage; shorted output tolerated",
+  "Output filter meets 10 mV p-p and still settles in 100 ms"
+ ],
+ "traps": [
+  "Leaky TVS or zener across the input stealing microamps at temperature",
+  "Using a stock isolated power module whose quiescent current is several milliamps in shunt",
+  "Forgetting that the load power also comes from the input loop",
+  "Push-pull imbalance walking the transformer into saturation"
+ ],
+ "left_open": [
+  "pure chopper reproduction or a regulated output stage",
+  "chopping frequency and transformer",
+  "trim method",
+  "HART not mentioned: a filter that blocks it is acceptable",
+  "where the internal supply is tapped",
+  "surge level and protection scheme",
+  "board outline within the housing"
+ ],
+ "arithmetic": [
+  "4 V x 4 mA = 16 mW; at 3.6 mA 14.4 mW",
+  "250 ohm x 20 mA = 5 V, 100 mW; total input drop 9 V at 20 mA, leaving 15 V of 24 V for cable and transmitter",
+  "0.1 % of 16 mA span = 16 uA",
+  "10 mV p-p on 250 ohm = 40 uA p-p, averaged by the PLC input",
+  "24 V straight across the input: (24-4)/250 = 80 mA if nothing limits it, about 1.6 W in the load and 0.3 W in the isolator"
+ ]
+}

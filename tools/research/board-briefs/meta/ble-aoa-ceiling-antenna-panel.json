@@ -1,0 +1,73 @@
+{
+ "slug": "ble-aoa-ceiling-antenna-panel",
+ "title": "Ceiling panel that finds our tool trolleys by Bluetooth angle",
+ "domain": "wireless-short",
+ "idea_id": "wireless-short-02",
+ "length_band": "medium",
+ "summary": "Ceiling-mounted 12-element printed 2.4 GHz array with switch tree and nRF52833 that measures tag angle and reports over a 24 V RS-485 cable.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/an/tida029/tida029.pdf",
+   "what": "Half-wave spacing limit, 1 and 2 us slots with sampling windows, switch settling and isolation (23-31 dB parts), effect of nearby ground and metal on measured phase"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2204.12188",
+   "what": "8-antenna 13 cm BLE 5.1 array, SP8T switch, equal-length tracks, 160 us tone, samples corrupted after switching; prior patch array reached up to 5 degree RMS error"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "antenna-pcb",
+  "sensor-placement",
+  "mechanical-constraint",
+  "rs485-can",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The measured quantity is phase between twelve printed antennas on the board itself, so element coupling, path matching and switch leakage set accuracy directly.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "24 V in; 3.3 V (or lower) for radio and switches",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "nRF52833"
+ ],
+ "good_design_must": [
+  "Element pitch at or below 60 mm in both axes, with two-dimensional aperture within 220 x 180 mm",
+  "Element bandwidth covers 2402-2480 MHz with allowance for permittivity spread and the plastic cover",
+  "Antenna usable with arbitrary tag polarisation (circular or dual, stated trade-off)",
+  "Twelve electrically matched 50 ohm paths including identical switch and bend counts, or documented fixed offsets",
+  "Switch tree settles within the switch slot (1 us at the faster setting, before sampling starts), with adequate total off-state leakage and unused elements terminated consistently",
+  "Switch control lines come from the radio direction-finding GPIOs in the order the pattern hardware supports",
+  "Converter and RS-485 kept from desensitising the 2.4 GHz receiver; cable is not part of the antenna",
+  "Conducted test access per path or an equivalent bench check; address switches and selectable bus termination"
+ ],
+ "traps": [
+  "Narrow FR-4 patches that drift off band with material tolerance",
+  "Pitch set at half a wavelength for 2.44 GHz so it is too wide at 2.48 GHz",
+  "Equal lengths but unequal switch paths or layer changes",
+  "Connector and cable on the radiating face, or steel ceiling behind antennas that have no ground plane"
+ ],
+ "left_open": [
+  "element type and polarisation method",
+  "array geometry and pitch",
+  "switch tree",
+  "substrate and layer count",
+  "power converter",
+  "bench test access",
+  "address setting and connector type"
+ ],
+ "arithmetic": [
+  "Half wavelength at 2.480 GHz = 120.9/2 = 60.4 mm",
+  "Height 3 m: error = 3 x 0.0873 / cos^2(theta) = 0.26 m at 0 deg, 1.05 m at 60 deg",
+  "160 us tone - 12 us guard and reference = 148 us: 37 samples at 2 us slots (3.1 rounds of 12), 74 at 1 us slots (6.2 rounds)",
+  "Microstrip on FR-4, effective permittivity about 3.3: guided wavelength 68 mm, 5.3 deg/mm",
+  "At 50 mm pitch a 5 deg angle error is 12.8 deg of phase between neighbours at broadside, 6.4 deg at 60 deg",
+  "Permittivity +/-5 % moves resonance about 2.5 % = 60 MHz against a 78 MHz band",
+  "4 x 3 elements at 50 mm: 150 x 100 mm between centres, about 180 x 130 mm with 30 mm elements",
+  "Bus: 8 panels x 25 tags x 2/s x about 20 bytes x 10 bits = 80 kbit/s; easy at 100 m",
+  "Supply: 8 x 1 W / 24 V = 0.33 A; 100 m of 24 AWG pair about 17 ohm gives at most 5.7 V drop, so panels should accept about 18 V",
+  "nRF52833 stock at JLCPCB in the thousands; SP8T SKY13418 about 3800"
+ ]
+}

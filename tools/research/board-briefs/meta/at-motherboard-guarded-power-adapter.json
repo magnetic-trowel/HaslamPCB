@@ -1,0 +1,80 @@
+{
+ "slug": "at-motherboard-guarded-power-adapter",
+ "title": "ATX to AT power adapter that saves old motherboards",
+ "domain": "src-crowdfunding",
+ "summary": "Bench adapter from ATX supply to vintage AT motherboards with switch-set electronic fuses, a hardware short cut-off, a -5 V rail and a current display.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://x86.fr/atx2at/",
+   "what": "the need: burnt 486 board, typical board currents, limit settings, slow and fast modes, rail set"
+  },
+  {
+   "url": "https://github.com/x86fr/ATX2AT-Smart-Converter",
+   "what": "existing product built on 2 layers, 2 oz"
+  },
+  {
+   "url": "https://hackaday.com/2019/11/25/atx2at-makes-retrocomputing-safer-heads-to-kickstarter/",
+   "what": "campaign and reader discussion"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ATX",
+   "what": "5 % tolerance on 5 V, 5 V standby, -5 V removed, -12 V now optional and omitted by some makers"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "hot-swap",
+  "safety-interlock",
+  "retro-5v-bus",
+  "through-hole",
+  "thermal"
+ ],
+ "distinct_because": "Two rails need user-set trip points and tight voltage drop, a microsecond hardware cut and start-up inrush tolerance, with all rails dropped together and -5 V made without relying on -12 V.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "ATX +5, +12, -12 (optional), 5 V standby; makes -5 V",
+ "max_current_A": 10,
+ "named_parts": [
+  "24-pin ATX connector"
+ ],
+ "good_design_must": [
+  "Hardware comparators and latch that open both main switches without the MCU within 20 us",
+  "Gate drive with enough pull-down current to switch large MOSFETs off in microseconds, and gate supply present from standby",
+  "Total 5 V path resistance 18 mohm or less, hot, including fuse, shunt, switch, copper and connectors",
+  "Kelvin shunt sensing with amplifier offset low enough for 2 % at 1 A",
+  "-5 V generated from a rail that is always present, not solely from -12 V",
+  "Trip state removes all rails and Power Good and latches until the button",
+  "Clamping of the inductive kick at input and output when a large fault current is interrupted",
+  "USB 5 V kept separate from standby and output rails"
+ ],
+ "traps": [
+  "ADC and firmware used as the only short protection",
+  "MOSFET body diode or -5 V converter back-feeds a tripped rail",
+  "10 A fuse resistance forgotten in the 150 mV budget",
+  "Fast short threshold trips on the old board's capacitor inrush because there is no controlled turn-on"
+ ],
+ "length_band": "short",
+ "idea_id": "src-crowdfunding-08",
+ "left_open": [
+  "MCU",
+  "shunt or other sensing",
+  "limiting or ramping inrush against ignoring it",
+  "how -5 V is made",
+  "output connector family",
+  "OLED mounting",
+  "minimum load for modern supplies",
+  "short-circuit threshold"
+ ],
+ "arithmetic": [
+  "8 A x 18.75 mohm = 150 mV, 1.2 W; example split (estimates, not datasheet values): warm 10 A fuse and holder 9, shunt 1.5, switch 1.5, two connectors 4, copper 2 = 18 mohm",
+  "ATX 5 V nominal minus 0.15 = 4.85 V, 100 mV left for the cable to the 4.75 V limit; a supply already at 4.90 V would leave none",
+  "1.5 mohm shunt: 12 mV at 8 A, 1.5 mV at 1 A; 2 % of that is 30 uV, so a low-offset amplifier is needed",
+  "2000 uF board on 5 V ramped in 10 ms draws 1 A",
+  "Fault rising to 100 A in 20 us stores little: 5 V x 100 A x 20 us = 10 mJ",
+  "-5 V at 0.1 A = 0.5 W; linear from -12 V would lose 0.7 W",
+  "125 % of 8 A = 10 A for 150 ms, within a 10 A fast fuse",
+  "0.2 A lowest 12 V limit needs about 20 mA resolution, while 2 % is asked only above 1 A"
+ ]
+}

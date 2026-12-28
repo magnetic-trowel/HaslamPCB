@@ -1,0 +1,68 @@
+{
+ "slug": "spi-boot-flash-emulator",
+ "title": "Boot flash emulator for firmware developers",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-07",
+ "length_band": "short",
+ "summary": "FPGA box that replaces an SPI NOR boot flash at 1.8 or 3.3 V, serves reads from RAM, logs accesses and takes images over USB 2.0 high speed.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://trmm.net/Spispy",
+   "what": "Opened. SDRAM random read about 50 ns at 132 MHz, 25 ns available at 20 MHz, refresh collisions, 8 minute worst-case erase, chip-select override of the fitted flash"
+  },
+  {
+   "url": "https://github.com/ArthurHeymans/tang_20k_spi_flash",
+   "what": "README opened. SDRAM-based port claiming SPI clocks to 48 MHz, with target power detection"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "sdram",
+  "usb-hs",
+  "level-shifting",
+  "fine-pitch"
+ ],
+ "distinct_because": "A hard single-digit-nanosecond response deadline through ribbon, translators, FPGA and dynamic RAM decides the architecture.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 6,
+ "voltages": "5 V USB in; FPGA core, 3.3 V, 1.8 V; target-side I/O 1.8 or 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Timing budget at target pins covering ribbon, translator, FPGA I/O and memory in both directions",
+  "Memory choice and bus width that let candidate words be prefetched before the last address bits, with refresh kept out of reads",
+  "At least 64 MB of RAM",
+  "Target-side I/O that follows 1.8/3.3 V and goes high impedance without back-powering an unpowered target",
+  "Current-limited chip-select override or equivalent hold-off for the fitted flash",
+  "Fast, direction-controlled quad I/O with ESD protection and ribbon return conductors",
+  "USB high-speed bridge with real throughput for a 16 MB load in 2 s",
+  "FPGA rails, sequencing, configuration flash and JTAG access within the 2.5 W USB budget"
+ ],
+ "traps": [
+  "Auto-direction level shifters on quad data lines",
+  "HyperRAM or SDRAM with uncontrolled refresh latency",
+  "Assuming a chip-select series resistor always exists",
+  "Clamping diodes powering the target"
+ ],
+ "left_open": [
+  "FPGA",
+  "RAM type",
+  "USB bridge",
+  "translators or native FPGA bank voltage",
+  "clip connector pinout",
+  "box size",
+  "behaviour of writes from the target"
+ ],
+ "arithmetic": [
+  "Half clock: 25 ns at 20 MHz, 10 ns at 50 MHz; last address edge to host sampling edge is a full clock, 50 ns and 20 ns",
+  "At 50 MHz, about 0.6 + 3 + 5 + 3 + 0.6 ns = 12 ns path exceeds a half clock, so data must be launched early on the preceding edge; 20 - 12 = 8 ns then remains",
+  "Three unknown address bits = 8 candidate bytes; starting the RAM access 3 to 4 clocks early at 50 MHz buys 60 to 80 ns",
+  "Quad I/O read with 6 mode/dummy clocks at 50 MHz = 120 ns",
+  "16 MB in 2 s = 8 MB/s, below practical USB high-speed rate",
+  "Log: shortest read 40 clocks = 0.8 us; 1.25 M/s x 12 bytes = 15 MB/s, fits",
+  "512 Mbit needed for 64 MB: two common 256 Mbit SDRAMs"
+ ],
+ "notes": "JLCPCB check: LFE5U-25F-7BG256I 728 in stock, W9825G6KB-6 1366, FT232HL 4729, SN74AVC4T774PW 10705, SN74AXC8T245PW 8957. The SDRAM anecdote is adapted from the published project. Clips and ribbon are off-board."
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "power-cut-safe-logger-shield",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-19",
+ "length_band": "short",
+ "summary": "Uno shield with microSD and clock that detects supply loss and holds host and card up for half a second so the file closes cleanly.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://learn.adafruit.com/adafruit-data-logger-shield.md?view=all",
+   "what": "existing logger shield: level shifting, its own 3.3 V regulator because card writes rebooted some hosts, clock with coin cell"
+  },
+  {
+   "url": "https://content.arduino.cc/assets/UNO-TH_Rev3e_sch.pdf",
+   "what": "Uno R3 USB to 5 V transistor and its VIN comparator"
+  },
+  {
+   "url": "https://www.arduino.cc/en/uploads/Main/Arduino_Uno_Rev3-schematic.pdf",
+   "what": "Uno R3 power section: P-channel FET between USB and 5 V, turned off only when half of VIN exceeds 3.3 V"
+  },
+  {
+   "url": "https://academy.cba.mit.edu/classes/networking_communications/SD/SD.pdf",
+   "what": "SD physical layer simplified specification: 250 ms maximum write busy for high-capacity cards, up to 500 ms for SDXC in some cases"
+  },
+  {
+   "url": "https://www.gammon.com.au/power",
+   "what": "Uno measured at about 50 mA"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "level-shifting",
+  "power-boost",
+  "hot-swap"
+ ],
+ "distinct_because": "The hard part is stored energy, early warning and reverse current into the host USB port, not the logging.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in; 5 V, 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Arduino Uno R3 (host)"
+ ],
+ "good_design_must": [
+  "Holds 150 mA for 0.5 s with the 5 V pin above 4.5 V, including capacitor resistance, tolerance and ageing at 50 C",
+  "Failure sensed on the charger side of the blocking element, not on the held-up rail",
+  "Total charger draw limited to 500 mA from flat, and USB-C sink pull-downs fitted",
+  "No current from shield or store into the Uno USB port whatever is connected, considering the FET on the Uno",
+  "Energy-ready signal independent of power-fail signal, both valid for the Uno at 5 V",
+  "Real level shifting to the card and a 3.3 V supply good for write peaks",
+  "Clock with a backup switchover that tolerates fast supply collapse, on a coin cell sized for two years",
+  "Card at the edge, parts clear of the Uno USB socket, A0 to A3 unused"
+ ],
+ "traps": [
+  "Coin-type backup supercapacitors have tens of ohms and collapse at 150 mA",
+  "Feeding the 5 V pin directly back-drives a laptop through the Uno FET",
+  "Sensing the held-up 5 V rail gives the warning too late",
+  "Clock corrupted by fast supply fall"
+ ],
+ "left_open": [
+  "storage element, voltage and topology",
+  "feeding via VIN or 5 V pin with blocking",
+  "clock chip",
+  "pins for signals and card select",
+  "threshold values"
+ ],
+ "arithmetic": [
+  "Uno 50 mA + card and shield 100 mA = 150 mA",
+  "150 mA x 0.5 s = 75 mC; at 5 V 0.375 J",
+  "Direct 5 V store with 0.4 V droop would need 0.19 F and total resistance well under 1 ohm; storing at another voltage relaxes this",
+  "Idea figure corrected: 250 ms is one worst-case write, so hold-up doubled to 0.5 s",
+  "Charging: 500 - 150 = 350 mA available; 0.5 F to 5 V is 2.5 C, about 7 s",
+  "Uno FET opens only when VIN/2 > 3.3 V, i.e. VIN above about 6.6 V",
+  "If fed through VIN at about 7.5 V: 7.5 V x 150 mA / 0.85 = 1.3 W, 265 mA from the charger, leaving about 235 mA to charge the store; Uno regulator loses 2.5 V x 150 mA = 0.38 W"
+ ],
+ "title": "Uno logging shield that finishes writing when the power goes"
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "galvo-marking-head-controller",
+ "title": "Motion and laser controller for a salvaged CO2 marking head",
+ "domain": "workshop-tools",
+ "summary": "Ethernet-fed XY2-100 scan head controller with position-synchronous isolated CO2 laser pulses, encoder tracking and a hardware lid interlock.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.newson.be/doc.php?id=XY2-100",
+   "what": "XY2-100 datasheet: 2 MHz clock, 20-bit frames, 100 kwords/s, D-sub pins, status meaning, setup and hold times"
+  },
+  {
+   "url": "https://hackaday.io/project/186320-laser-coder-repaired-and-hacked",
+   "what": "salvaged coder with 15 W CO2 laser: 30 V 6 A supply, 5 kHz PWM, 1 us +/-20 % tickle, lasing near 3 us, 95 % maximum"
+  },
+  {
+   "url": "https://hackaday.com/2022/07/15/collaborative-effort-gets-laser-galvos-talking-g-code/",
+   "what": "demand for open galvo control and gap in software support"
+  },
+  {
+   "url": "https://github.com/leswright1977/OPAL_PCB",
+   "what": "existing add-on board: line driver and 5 V buffering only"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "isolation-signal",
+  "safety-interlock",
+  "clock-jitter",
+  "long-cable",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Position frames and a laser pulse train that may never stop must share one time base, with a non-software kill across an isolation barrier.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V, 3.3 V, isolated 5 V laser side",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Position frames, laser pulses and encoder capture derived from one hardware time base (FPGA, or timer/DMA hardware), not interrupt timing",
+  "Pulse train phase-aligned to the mark start while never dropping the ready pulses in normal operation",
+  "RS-422 class drivers for clock, sync, X and Y with matched channel delays, meeting 50 ns setup and 100 ns hold at the head after 5 m",
+  "Terminated, protected receivers for status and encoder that tolerate ground offset at the head",
+  "Isolated laser output and isolated supply with pulse distortion small against 200 ns, and output defined low when unpowered",
+  "Interlock chain that removes pulses and contactor drive in hardware, fails safe on a broken wire, and latches until a deliberate reset",
+  "Flyback handling on the contactor coil that does not delay release unduly",
+  "Ethernet with magnetics and enough buffer memory for at least tens of ms of motion data"
+ ],
+ "traps": [
+  "Free-running PWM, giving up to 200 us of start uncertainty",
+  "Slow optocoupler that distorts a 1 us pulse beyond 20 %",
+  "Interlock routed through a processor input",
+  "Interlock that kills only the contactor while supply capacitors keep the laser alive"
+ ],
+ "left_open": [
+  "MCU, FPGA or both",
+  "buffer depth and memory",
+  "isolation technology",
+  "reset method for the latched interlock",
+  "board size and connector types beyond the D-sub and BNC",
+  "head-reference isolation or wide common-mode receiver"
+ ],
+ "arithmetic": [
+  "2 MHz / 20 bits = 100 kframes/s, 10 us per frame; bit period 500 ns",
+  "3 m/s x 200 us (free 5 kHz period) = 0.6 mm; 3 m/s x 1 us = 3 um",
+  "1 m/s / 10 um = 100 k counts/s, 25 kHz per quadrature channel",
+  "6 bytes per point x 100 k/s = 600 kB/s = 4.8 Mbit/s; 100 ms of buffer = 60 kB",
+  "1 us +/-20 % = 200 ns allowed error; 95 % of 200 us = 190 us",
+  "24 V x 0.2 A contactor = 4.8 W, plus about 3 W logic and 0.5 W encoder: under 0.5 A at 24 V"
+ ],
+ "length_band": "short",
+ "idea_id": "workshop-tools-11"
+}

@@ -1,0 +1,82 @@
+{
+ "slug": "bus-stop-display-osm-module",
+ "title": "Next-stop display for city buses, computer soldered to the board",
+ "domain": "sbc-carriers",
+ "idea_id": "sbc-carriers-16",
+ "length_band": "medium",
+ "summary": "Four-layer 24 V bus display carrier with a solder-down OSM-S i.MX8M Mini module, DSI panel, LED backlight, Ethernet and audio.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://sget.org/standards/osm/",
+   "what": "OSM Size-S: 332 contacts at 1.25 mm pitch, solder-on, interface counts including DSI, RGMII and console"
+  },
+  {
+   "url": "https://www.kontron.com/de/produkte/som-osm-s-i.mx8m-mini/p171657",
+   "what": "Real i.MX8M Mini OSM-S module, 30 x 30 mm; under 3.5 W maximum (power figure from the search result)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm74930-q1.pdf",
+   "what": "24 V vehicles: unsuppressed load dump modelled as 200 V for up to 350 ms; reverse battery protection"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slyt818/slyt818.pdf",
+   "what": "Reverse-battery and negative transient requirements of ISO 7637-2 and ISO 16750-2"
+  },
+  {
+   "url": "https://pim.kontron.com/downloads/userguide/osm-s-i-mx8m-mini-user-guide/osm-s_i-mx8m_mini_user-guide_en.pdf",
+   "what": "5 V supply and tolerance, I/O levels, recovery pin, soldering notes for the i.MX8M Mini OSM-S module"
+  }
+ ],
+ "challenges": [
+  "castellated-module",
+  "automotive-transient",
+  "mipi",
+  "ethernet",
+  "power-buckboost",
+  "thermal"
+ ],
+ "distinct_because": "A 332-pad solder-down computer must escape on four layers beside a supply that blocks 200 V load dump and a backlight whose voltage lies inside the input range.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "16-32 V nominal, 10 V crank, 200 V for 350 ms, reverse battery; 5 V, 3.3 V, 1.8 V, 24-27 V LED, about 10-12 V for audio",
+ "max_current_A": 3,
+ "named_parts": [
+  "OSM Size-S i.MX8M Mini module"
+ ],
+ "good_design_must": [
+  "Series high-voltage disconnect or clamp rated for 200 V, 350 ms, plus reverse polarity and negative pulse protection",
+  "Backlight driver that bucks and boosts, or a pre-boost above 27 V, with constant current and open-LED protection",
+  "5 V supply for the module holds up at 10 V input",
+  "DSI and Ethernet pairs routed at controlled impedance over an unbroken reference plane on four layers",
+  "Level translation between 1.8 V module signals and 3.3 V panel, PHY, card and control signals as needed",
+  "Test access for each rail, console, reset and the module's forced-recovery input, placed clear of the module",
+  "Ignition-controlled shutdown sequence with under 1 mA off-state draw",
+  "Module kept away from board edges, mounting holes and heavy parts that bend the board; stencil and paste to the module maker footprint"
+ ],
+ "traps": [
+  "A TVS alone asked to absorb an unsuppressed 24 V load dump",
+  "Buck-only or boost-only LED driver failing as the bus supply crosses the string voltage",
+  "PWM dimming in the audio band, heard from capacitors or in the speaker",
+  "Assuming module I/O is 3.3 V",
+  "Running the speaker amplifier from 5 V, which cannot deliver 5 W into 8 ohm"
+ ],
+ "left_open": [
+  "surge stopper or high-voltage front end",
+  "backlight dimming method",
+  "Ethernet PHY",
+  "class-D amplifier and audio codec",
+  "heat path to housing",
+  "connector families"
+ ],
+ "arithmetic": [
+  "LED 27 V x 0.4 A = 10.8 W, 12 W at 90 %; module 3.5 W; audio 5 W peak at 85 % is 5.9 W but speech averages under 1.5 W; panel, PHY, card about 2 W: about 20 W typical",
+  "20 W / 0.85 / 10 V = 2.4 A at crank with full backlight; dimming allowed there; 1.5 A at 16 V",
+  "Load dump energy through a clamp would be far beyond a small TVS: (200-58) V / 2 ohm assumed is about 70 A for 350 ms",
+  "1280 x 800 x 24 bit x 60 Hz x 1.2 blanking = 1.8 Gbit/s, about 0.44 Gbit/s on each of four lanes",
+  "5 W into 8 ohm is 6.3 V rms, 8.9 V peak, so a bridge amplifier needs a rail of roughly 10 V or more",
+  "Right-angle M12 sockets stand taller than 12 mm, so the connector edge has 22 mm of height"
+ ],
+ "notes": "The module is sourced from its maker and consigned; JLCPCB lists OSM-S modules with zero stock. Kontron's user guide confirms a single 5 V supply (+/-5 %), 1.8 V Ethernet signals, FORCE_RECOVERY# to ground for recovery from SD or USB, BOOT_SEL pins unsupported (leave floating), no open vias under the module, and soldering it in the last reflow pass."
+}

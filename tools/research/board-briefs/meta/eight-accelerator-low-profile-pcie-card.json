@@ -1,0 +1,67 @@
+{
+ "slug": "eight-accelerator-low-profile-pcie-card",
+ "title": "Eight-module inference card for a second-hand office PC",
+ "domain": "gap-memory-compute",
+ "summary": "Low-profile slot-powered PCIe card with a packet switch and eight solder-down Coral modules whose peaks can align at 24 A.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://gweb-coral-full.uc.r.appspot.com/static/files/Coral-Accelerator-Module-datasheet.pdf",
+   "what": "Module datasheet v1.4: supply window and absolute maximum, 3 A transients over 1 A/us for tens of us, idle and average power, thermal limits, alarm pins, reset sequence, 1.8 V I/O"
+  },
+  {
+   "url": "https://pi3g.com/products/machine-learning/google-coral/coral-accelerator-module/",
+   "what": "module availability, size, average and peak current"
+  }
+ ],
+ "challenges": [
+  "pcie",
+  "power-multiphase",
+  "high-current",
+  "thermal",
+  "fpga-bga",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Eight synchronised pulsed loads must be absorbed on the card behind a 25 W slot limit, together with a PCIe switch fan-out in a low-profile outline.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 6,
+ "voltages": "12 V and 3.3 V from slot; 3.3 V module rail; 1.8 V I/O; switch core rails",
+ "max_current_A": 24,
+ "named_parts": [
+  "Google Coral Accelerator Module (G313-06329-00)"
+ ],
+ "good_design_must": [
+  "Generate module 3.3 V from the slot's 12 V, not from slot 3.3 V (3 A limit, and its -9 % tolerance falls below 3.1 V)",
+  "Supply designed for a 24 A step with fast slew, both load application and release inside 3.1-3.63 V including DC tolerance and drop to the farthest module",
+  "Input energy storage or input current limiting so slot 12 V sees near-average current",
+  "Packet switch with at least x4 upstream and eight x1 downstream ports, with no reliance on slot bifurcation",
+  "100 MHz reference clock fanned out to the switch and all eight modules within PCIe jitter limits",
+  "AC coupling on each link where the module does not already include it (module TX has internal capacitors)",
+  "Per-module enable, reset sequencing at 1.8 V levels, and SD_ALARM acting on that module only",
+  "Heatsink mounting, fan connector, and component heights compatible with one low-profile slot"
+ ],
+ "traps": [
+  "Sizing the regulator for average current",
+  "Overshoot above 3.63 V on simultaneous load release",
+  "Driving 1.8 V module inputs with 3.3 V logic",
+  "Tall inductors or capacitors under the shared heatsink"
+ ],
+ "left_open": [
+  "switch chip",
+  "number of phases",
+  "peak energy storage method",
+  "module placement and heatsink footprint",
+  "CLKREQ and hot-reset handling"
+ ],
+ "arithmetic": [
+  "8 x 3 A = 24 A, 79 W at 3.3 V; at 90 % efficiency 88 W or 7.3 A from 12 V",
+  "Average: 8 x 0.5 A x 3.3 V = 13.2 W; plus switch about 4 W and conversion loss about 2 W = about 19 W, under 25 W",
+  "50 us peak: (7.3 - 2.1) A x 50 us = 260 uC, about 520 uF for 0.5 V sag on 12 V",
+  "13 W with 25 K rise (45 to 70 C) needs about 1.9 K/W total, so forced air is needed at sustained full load",
+  "MobileNet v2: 224x224x3 bytes x 416 fps x 8 = 500 MB/s, against 2 GB/s raw for Gen2 x4 and 500 MB/s per x1",
+  "JLCPCB search listed the module with zero stock, so the customer supplies it; PI7C9X2G1616PR switch showed 8 in stock, other switches zero, so the switch may also need consigning"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-memory-compute-13"
+}

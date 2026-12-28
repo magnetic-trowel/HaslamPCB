@@ -1,0 +1,63 @@
+{
+ "slug": "capacitor-placement-impedance-coupons",
+ "title": "Capacitor placement test board, readable down to 10 milliohms",
+ "domain": "src-hackaday",
+ "idea_id": "src-hackaday-09",
+ "length_band": "terse",
+ "summary": "Passive teaching fixture with two-layer and four-layer style plane coupons and calibration pieces for two-port shunt impedance measurements of capacitors at several distances.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://jmw.name/projects/exploring-pdns/",
+   "what": "Opened: two-port shunt method, 10 mohm = -68 dB, common-mode choke below 1 MHz, two- and four-layer coupons, 10 mm and 98 mm positions, footprints"
+  },
+  {
+   "url": "https://hackaday.com/2023/03/30/clever-test-rig-clarifies-capacitor-rules-of-thumb/",
+   "what": "Opened: why designers want to test placement rules by measurement"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "ground-partition",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The bare copper is the instrument: port-to-port coupling and shared impedance must sit below 10 milliohms with no circuit to correct them.",
+ "size_class": "S",
+ "est_parts": 14,
+ "est_layers": 4,
+ "voltages": "passive; up to 25 V DC bias",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Each coupon, reference and calibration piece electrically separate, grounds included",
+  "The two SMA launches placed so their fields and return currents share almost nothing but the device under test",
+  "Reference resistor of low inductance with force and sense paths separated right at its terminals",
+  "Two-layer coupon clear of inner copper; four-layer coupon with its planes on the inner layers, as in an ordinary stackup, and generous via connections",
+  "Same port geometry on coupons and on the open, short and through pieces",
+  "Capacitor sites at the ports, 10, 50 and 100 mm, for all four body styles, with polarity marked",
+  "Pads and connector anchoring that tolerate repeated soldering and cable torque",
+  "50 ohm launches usable to 1 GHz"
+ ],
+ "traps": [
+  "One continuous ground under all coupons",
+  "A trace or via shared by both ports in series with the part, which reads as extra milliohms and inductance",
+  "Thermal relief spokes on the capacitor pads, adding resistance and inductance to the measured path",
+  "Leaving inner planes under the two-layer coupon"
+ ],
+ "left_open": [
+  "connector style and orientation",
+  "board size and outline",
+  "coupon shape and plane spacing",
+  "reference resistor type",
+  "how site pads are reinforced",
+  "one board or snap-off pieces"
+ ],
+ "arithmetic": [
+  "S21 = Z/(Z+25): 10 mohm gives 0.0004 = -68 dB",
+  "Reference tolerance: 20 % magnitude rise on 10 mohm allows 6.6 mohm reactance; at 3 MHz that is 350 pH in total",
+  "350 pH is tight but reachable: an ordinary shunt is near 1 nH, a wide-terminal part or several in parallel over a close plane is about 0.15-0.3 nH",
+  "At 10 MHz the same reactance would be only 105 pH, so the reference limit stops at 3 MHz",
+  "100 nF at 100 kHz is 16 ohm; the 100 mm site needs a patch over 100 mm long",
+  "SMA count: 2 patches + reference = 6, calibration pieces up to 6 more"
+ ]
+}

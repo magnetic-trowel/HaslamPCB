@@ -1,0 +1,68 @@
+{
+ "slug": "pilot-tone-storage-ring-position-card",
+ "title": "Four-channel beam position digitizer with a built-in pilot tone",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-02",
+ "length_band": "long",
+ "summary": "Undersampling four-channel 500 MHz digitizer with an on-board pilot tone, FPGA demodulation and gigabit Ethernet for storage-ring beam position.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://epaper.kek.jp/ibic2016/papers/tupg02.pdf",
+   "what": "Read: pilot-compensated BPM front end; 19 mm chamber radius, 499.654/504.6 MHz, 160 MS/s 16 bit, 15 MHz filters, 0.25 dB attenuators, about 100 fs clock, 52 dB splitter isolation plus 25 dB coupler, 1.26 to 0.54 um over 24 h, revolution clock 1.156 MHz, -6 dBm input"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "clock-jitter",
+  "low-noise-analog",
+  "fpga-bga",
+  "ddr",
+  "mixed-signal"
+ ],
+ "distinct_because": "Accuracy rests on the ratio of two tones in four matched RF chains, so pilot division, crosstalk and thermal symmetry matter more than raw SNR.",
+ "size_class": "XL",
+ "est_parts": 520,
+ "est_layers": 6,
+ "voltages": "11-13 V in; 5 V, 3.3 V, 2.5 V, 1.8 V, 1.35/1.5 V, 1.0 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "AMD 7-series FPGA family"
+ ],
+ "good_design_must": [
+  "Passive filtering or attenuation before the first active stage, tolerant of volt-level pulses",
+  "Pilot summed into each channel ahead of filters, amplifiers and gain control, through a low-tempco passive splitter and couplers",
+  "At least 60 dB channel isolation including the path back through the pilot splitter",
+  "Low-jitter (about 100 fs) sampling clock locked to the 1.157 MHz revolution clock through a cleaning PLL, common to all four channels",
+  "Sample rate that puts beam and pilot in the middle of a Nyquist zone, not n x 125 MS/s",
+  "External memory for at least 10 MB of raw capture with bandwidth above 1.25 GB/s",
+  "Four thermally and geometrically matched RF chains, away from FPGA and converter heat, with provision for shield cans",
+  "Low-noise post-regulated rails for RF, clock and ADC, with switcher frequencies planned away from the demodulated bins"
+ ],
+ "traps": [
+  "Choosing 125 MS/s, which is exactly 108 x revolution clock and folds 500 MHz to DC",
+  "Active pilot buffers per channel, whose drift is not corrected",
+  "Crosstalk between inputs through the pilot splitter",
+  "FPGA heat creating a gradient across the uncorrected input parts"
+ ],
+ "left_open": [
+  "sample rate",
+  "pilot frequency and coupling method",
+  "ADC part and interface (LVDS or JESD204B)",
+  "filter type",
+  "memory type",
+  "layer count",
+  "shield can design"
+ ],
+ "arithmetic": [
+  "45-degree buttons, r = 19 mm: x = 0.707 r x DoS = 13.4 mm x DoS; 1 um = 7.4e-5 DoS; one channel gain error contributes g/4, so g = 3.0e-4 = 0.0026 dB",
+  "Jitter SNR = -20log10(2 pi x 500 MHz x 100 fs) = 70 dB",
+  "500 MHz / 432 = 1.1574 MHz; x108 = 125.0 MHz; 4 x 125 = 500 so alias at DC",
+  "Example alternative: 106 x 1.1574 = 122.7 MS/s puts 500 MHz at 9.3 MHz and 505 MHz at 14.3 MHz; a 492.5-507.5 MHz band maps to 1.8-16.8 MHz without folding",
+  "Revolution rate stream: 8 x 32 bit x 1.157 MHz = 296 Mbit/s, fits gigabit; 10 kHz stream 2.6 Mbit/s",
+  "Raw: 4 x 16 bit x 160 MS/s = 10.2 Gbit/s; 10 ms = 12.8 MB, needs external memory",
+  "Noise: 70 dB in about 62 MHz, averaged to 10 Hz, puts white noise in the nm range; 0.3 um is set by low-frequency drift (paper reports about 0.15 um intrinsic)",
+  "Power: RF amplifiers about 4 W, FPGA and memory 6-8 W, ADC and clocks 3-4 W, plus losses = 15-20 W, 1.7 A at 12 V, 3 A available"
+ ],
+ "notes": "Quad 16-bit parts of the AD9653 type (125 MS/s max) seen at JLCPCB only as compatible LKAD9653 grades; the ADC datasheet could not be opened, so no part is named. 500 MHz narrow filters and the ADC may need to be consigned."
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "four-gas-training-monitor",
+  "title": "Four-gas clip-on for slurry pit and sewer training",
+  "domain": "sensors-specialty",
+  "idea_id": "sensors-specialty-06",
+  "length_band": "terse",
+  "audience": "professional",
+  "summary": "Wearable training monitor with a dual toxic cell and an oxygen cell kept permanently conditioned, a catalytic bead pair and pulsed alarms on one lithium cell.",
+  "sources": [
+    {
+      "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/1023/s_5F00_4oxlf_5F00_datasheet_5F00_iss2.pdf",
+      "what": "Opened: lead-free oxygen cell, -600 +/-10 mV bias, 0.10 mA in air, up to 15 minutes settling after bias loss"
+    },
+    {
+      "url": "https://www.farnell.com/datasheets/3705477.pdf",
+      "what": "Opened: SGX-4DT dual CO and H2S cell in one body, 0-500 and 0-200 ppm, 80 +/-30 and 775 +/-275 nA/ppm, no bias, 10 ohm load"
+    },
+    {
+      "url": "https://www.tme.eu/Document/433f4358d50c1a46ebd87f055fe7b125/VQ548MP_V5.pdf",
+      "what": "Search result, PDF not readable directly: bead pair 2.9-3.1 V, 39-47 mA (under 96 mA at power on), 12 mV/% methane minimum, supply stable to 0.05 V"
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/lmp91000.pdf",
+      "what": "Opened: potentiostat front end, under 10 uA average, internal short of reference to working electrode when idle"
+    }
+  ],
+  "challenges": [
+    "high-impedance",
+    "mixed-signal",
+    "battery-charging",
+    "battery-ultra-low-power",
+    "thermal-isolation",
+    "harsh-environment"
+  ],
+  "distinct_because": "Cells need different off-state conditioning (the dual cell shorted, the oxygen cell held at -600 mV) for months while a hot bead and 300 mA alarm pulses share the board.",
+  "size_class": "M",
+  "est_parts": 105,
+  "est_layers": 4,
+  "voltages": "3.0-4.2 V cell, 5 V USB; 3.0 V bead; -600 mV cell bias",
+  "max_current_A": 1,
+  "named_parts": [],
+  "good_design_must": [
+    "Oxygen cell bias supplied from an always-on microamp rail in off, shelf and charging states",
+    "Both working electrodes of the dual CO/H2S cell tied to its reference when the front end is unpowered, and both read against that one shared reference and counter electrode",
+    "Bead supply regulated to 3.0 V within 0.05 V over the whole cell voltage range, so it needs headroom or boost at low battery",
+    "Alarm currents kept out of the cell and bead measurement reference and supply",
+    "Low-battery cutoff that leaves reserve for the always-on bias",
+    "Leakage control and coating provision around the electrode nodes, with sensor openings uncoated",
+    "Bead placed and thermally separated from the electrochemical cells while all face one way",
+    "Low-oxygen and bead-fault indication alongside the combustible reading"
+  ],
+  "traps": [
+    "Applying -600 mV to the CO/H2S cell too",
+    "Bias derived from a rail that the power button removes",
+    "A linear regulator for the bead that drops out below about 3.2 V",
+    "Budgeting shelf current from amplifier quiescent current only and forgetting the oxygen cell's own 100 uA"
+  ],
+  "left_open": [
+    "MCU",
+    "discrete or integrated potentiostats",
+    "display type",
+    "alarm thresholds",
+    "sensor socket choice",
+    "sealing method",
+    "data logging, not requested",
+    "combustible full scale, normally 0-5 % methane"
+  ],
+  "arithmetic": [
+    "Bead 3.0 V x 47 mA = 141 mW, about 166 mW at 85 % efficiency; 12 h = 2.0 Wh",
+    "Rest about 15 mW x 12 h = 0.2 Wh; 10 min of alarm at 1.1 W = 0.2 Wh; total 2.4 Wh against 5.5 Wh in 1500 mAh",
+    "Shelf: 10 % of 1500 mAh over 720 h = 208 uA average allowed",
+    "1 ppm CO = 80 nA, 1 ppm H2S = 775 nA; 0.1 % oxygen is about 0.5 uA of 100 uA",
+    "Full scale: 500 ppm CO = 40 uA, 200 ppm H2S = 155 uA (up to 210 uA at the sensitivity limit)",
+    "Oxygen cell current (about 100 uA in air) flows all the time the bias is on, so it alone takes about half of the 208 uA shelf budget; about 100 uA is left for the bias circuit, its rail and everything else"
+  ]
+}

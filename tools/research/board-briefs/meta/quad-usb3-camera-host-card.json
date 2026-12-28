@@ -1,0 +1,79 @@
+{
+ "slug": "quad-usb3-camera-host-card",
+ "title": "PCIe card with a separate USB 3 host for each of four cameras",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-10",
+ "length_band": "short",
+ "summary": "PCIe Gen 2 x4 card with a packet switch, four independent USB 3 host controllers and four isolated-fault 1.5 A camera power ports.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://1stvision.com/cameras/accessories/PCIe-USB340_Datasheet.pdf",
+   "what": "opened: comparable card, four uPD720202, x4 Gen 2, 900/1500 mA limits, per-port power control, Type-A with M2 threads, 168 x 111 mm"
+  },
+  {
+   "url": "https://www.activesilicon.com/news-media/news/host-controller-card-to-reliably-operate-four-usb-3-0-cameras-simultaneously/",
+   "what": "opened: multi-camera systems need dedicated controllers, same controller chip"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "what": "opened: x4 card limits of 25 W total, 2.1 A at 12 V, 3 A at 3.3 V"
+  },
+  {
+   "url": "https://www.diodes.com/assets/Datasheets/PI7C9X2G608GP.pdf",
+   "what": "opened: existing Gen 2 switch with a 5-port 8-lane mode, x4 upstream plus four x1 downstream, integrated clock buffer"
+  },
+  {
+   "url": "https://www.renesas.com/en/products/upd720202",
+   "what": "opened: controller is active, 48-pin QFN, firmware download or external ROM"
+  }
+ ],
+ "challenges": [
+  "pcie",
+  "usb-ss",
+  "high-current",
+  "hot-swap",
+  "power-buck",
+  "fine-pitch"
+ ],
+ "distinct_because": "One x4 link becomes four independent SuperSpeed hosts across a single bracket while 30 W of hot-pluggable port power, more than the slot allows, must not couple between ports.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "12 V auxiliary and slot 12 V / 3.3 V; 5 V ports; 3.3 V and about 1 V core rails",
+ "max_current_A": 6,
+ "named_parts": [
+  "Renesas uPD720202"
+ ],
+ "good_design_must": [
+  "PCIe switch configured for x4 upstream and four x1 downstream ports, with 100 MHz clock copies to every controller",
+  "85 ohm-class PCIe and 90 ohm USB differential routing with AC coupling on the correct transmit pairs",
+  "Firmware ROM on each host controller",
+  "5 V port power taken from the auxiliary 12 V, no back-feed between it and the slot, ports held off when it is absent",
+  "Individual current-limited switch, bulk capacitance and fault reporting per port",
+  "Per-port power control wired to the host controller's own port-power output or equivalent software path",
+  "Low-capacitance ESD protection on SuperSpeed pairs",
+  "PCIe-compliant outline, fingers, bracket and reset/power sequencing"
+ ],
+ "traps": [
+  "Budgeting 30 W of camera power from a 25 W slot",
+  "One shared 5 V limiter for all ports",
+  "Omitting controller firmware storage",
+  "Assuming the motherboard can bifurcate the slot"
+ ],
+ "left_open": [
+  "PCIe switch part",
+  "clock distribution",
+  "5 V converter arrangement",
+  "auxiliary connector type",
+  "whether redrivers are justified",
+  "heat sinking"
+ ],
+ "arithmetic": [
+  "Gen 2 x4: 4 x 5 GT/s x 0.8 = 16 Gbit/s = 2 GB/s",
+  "With 128-byte payloads and about 22 bytes overhead: about 1.7 GB/s usable; 4 x 360 MB/s = 1.44 GB/s, 85 % of that",
+  "One Gen 2 lane: 500 MB/s raw, about 427 MB/s after overhead, above 360 MB/s",
+  "4 x 1.5 A x 5 V = 30 W; at 90 % efficiency 33 W = 2.8 A at 12 V, above the slot's 2.1 A and 25 W",
+  "JLCPCB lookup: uPD720202K8-701 about 1000 in stock; PI7C9X2G608GP only 3, so brief leaves the switch open and allows separate sourcing"
+ ]
+}

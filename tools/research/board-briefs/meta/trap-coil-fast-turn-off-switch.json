@@ -1,0 +1,75 @@
+{
+ "slug": "trap-coil-fast-turn-off-switch",
+ "title": "100 amp coil switch that lets go in a tenth of a millisecond",
+ "domain": "physics-lab",
+ "summary": "In-line 100 A DC switch that forces a 120 uH magnetic-trap coil below 1 A in 100 us, absorbs 0.6 J per shot and supervises itself and the cooling.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/2401.03039",
+   "what": "Published trap: 82 uH and 25 mOhm coils at 200 A switched off in under 100 us with IGBTs and a 500 V TVS clamp"
+  },
+  {
+   "url": "https://arxiv.org/html/2503.22554v2",
+   "what": "Fast switching needs high voltage or low inductance; about 0.1 ms switching desired to avoid atom loss; clamps dissipate the stored energy"
+  },
+  {
+   "url": "https://github.com/JQIamo/20A-bipolar-current-source",
+   "what": "A lab current source that already needs a water-cooled sense resistor at 20 A"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "inductive-load",
+  "gate-drive",
+  "thermal",
+  "isolation-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Low conduction loss at 100 A DC conflicts with the 150 V or more needed to empty the coil in 100 us, and the board must detect its own shorted switch.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "12 V, 100 A coil circuit; roughly 150-450 V turn-off transient; 24 V auxiliary; isolated gate supply",
+ "max_current_A": 100,
+ "named_parts": [
+  "BNC trigger",
+  "M8 studs"
+ ],
+ "good_design_must": [
+  "Clamp voltage high enough for 120 uH from 100 A in under 100 us including delays, yet below both switch rating and 500 V coil insulation with tolerance",
+  "Energy goes to a defined clamp rated for repeated 0.6 J pulses at 2 per second, not to transistor avalanche",
+  "Parallel devices share both static current and turn-off, with individual gate damping",
+  "Total conduction loss at hot on-resistance below 80 W including copper, studs and sensing, coupled to the water plate with insulation",
+  "Trigger isolated, with an unplugged or unpowered input meaning off",
+  "Flow and thermal contacts act on the gate path in hardware, open meaning fault",
+  "Coil current decay measured, so a shorted switch or failed clamp latches a fault and opens the supply interlock contact, fail-safe on loss of 24 V",
+  "Damped decay, without the clamp and coil capacitance ringing current back above 1 A"
+ ],
+ "traps": [
+  "A plain freewheel diode, which gives a 3 ms decay",
+  "Choosing low-voltage FETs for low loss, so they avalanche every shot",
+  "Fault logic that only turns the gate off when the switch itself is shorted",
+  "Supply cable inductance ringing against the open switch and the supply output"
+ ],
+ "length_band": "short",
+ "idea_id": "physics-lab-09",
+ "left_open": [
+  "switch technology and count",
+  "clamp or energy-recovery method and its voltage",
+  "current sensing",
+  "isolation parts",
+  "fault logic",
+  "connector types for low-level signals",
+  "trigger input impedance (50 ohm or high)"
+ ],
+ "arithmetic": [
+  "Energy: 0.5 x 120 uH x 100^2 = 0.6 J; 1.2 W average at 2 shots per second",
+  "Voltage: 120 uH x 100 A / 90 us = 133 V across the coil, allowing 10 us delay; plus the 12 V supply; 200-450 V gives margin",
+  "Peak clamp power near 150 V x 100 A = 15 kW",
+  "Freewheel time constant: 120 uH / 40 mOhm = 3 ms",
+  "Coil drop 100 A x 40 mOhm = 4 V, inside the 12 V limit with 3 m cable and switch drop",
+  "80 W at 100 A allows 8 mOhm total or 0.8 V; reachable with several paralleled 200-300 V MOSFETs (IRFP4868, 300 V 32 mOhm, had JLCPCB stock; six at 1.5x hot resistance are 8 mOhm and use the whole 80 W before copper and sensing, so about eight for 60 W, or fewer of a lower-resistance 200-250 V type with a tight clamp) (an IGBT at 1.5 V would be 150 W and miss it)",
+  "Reference scaling: 82 uH x 200 A / 500 V = 33 us minimum, consistent with the published under 100 us"
+ ]
+}

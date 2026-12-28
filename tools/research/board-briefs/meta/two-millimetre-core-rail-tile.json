@@ -1,0 +1,66 @@
+{
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-19",
+ "length_band": "terse",
+ "summary": "Reflow-mounted 12 V to 1.0 V, 10 A converter tile limited to 2.3 mm total height on the back of a camera FPGA board.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps54a20.pdf",
+   "what": "Opened: two-phase series-capacitor buck, 8-14 V in, 10 A, 2-5 MHz per phase, 14 ns minimum on-time, 1 mm package, 1.2 mm high inductors, efficiency curves, thermal data, transient example"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slva750/slva750.pdf",
+   "what": "Opened: series-capacitor buck principle, loss and pulse-width limits at multi-MHz"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "power-buck",
+  "castellated-module",
+  "thermal",
+  "mechanical-constraint",
+  "fine-pitch"
+ ],
+ "distinct_because": "Total height including the tile PCB dictates the inductor, hence frequency, topology and loss, and the heat can leave mainly through solder pads into warm copper.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 4,
+ "voltages": "10.8-13.2 V in; 1.0 V out",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Height stack closed with tolerances: tile PCB, solder and tallest part inside 2.3 mm at worst case",
+  "Converter with a minimum on-time suited to 12 V to 1 V at the chosen frequency, for example a series-capacitor two-phase stage",
+  "Enough output and ground pad area for 10 A and for heat, with many thermal vias under the converter",
+  "Input ceramics on the tile to contain switching ripple current, voltage-derated for 13.2 V",
+  "Remote sense brought out as a pair with safe behaviour if open",
+  "Output capacitance on tile to stay within 50 mV, set-point error and ripple included, at a 5 A step given 100 uF on the host",
+  "Inductors rated for peak current of about 6 A or more per phase at temperature"
+ ],
+ "traps": [
+  "Using a 1.0 mm or thicker board under a 1.2 mm inductor and missing 2.3 mm at worst case",
+  "Quoting efficiency from 1.8 V curves",
+  "Ceramic capacitors taller than the inductors",
+  "Relying on the bare tile for cooling"
+ ],
+ "left_open": [
+  "topology and controller",
+  "frequency",
+  "pad pattern",
+  "how sense is protected",
+  "bias supply for gate drive",
+  "use of the gap pad and which part touches it"
+ ],
+ "arithmetic": [
+  "Plain buck on-time: (1/12) / 3.5 MHz = 24 ns; series-capacitor stage doubles this to 48 ns",
+  "Datasheet full-load efficiency at 2 MHz: about 83 % at 1.2 V and 78 % at 0.8 V with external gate supply, about 2 points lower with the internal one, so 1.0 V is roughly 79-81 %; the idea note of 85 % at 10 A is too optimistic",
+  "78 %: 10 W / 0.78 - 10 = 2.8 W lost",
+  "Junction to board 4.9 C/W x 2.8 W = 14 C (upper bound, some loss is in inductors), above 65 C host copper leaves margin to 125 C",
+  "Height: 0.8 + 1.2 + about 0.1 solder = 2.1 mm nominal, 2.2 mm with +0.1 mm on the board; 0.6 mm board leaves room for 1.5 mm parts (2.2 mm nominal, 2.3 mm worst); 3 mm gap leaves 0.7 mm or more for the pad",
+  "Load release, two 220 nH in parallel: 110 nH x 25 / (2 x 1 V x 40 mV) = 34 uF (40 mV left of the 50 after set-point error and ripple) minimum before control delay; a 0.5 us delay at 5 A adds about 63 uF"
+ ],
+ "notes": "TPS54A20RNJR had 596 in stock at JLCPCB (C2071749) and a 330 nH 2.5 x 2.0 x 1.2 mm inductor 2868; not named in the brief. Castellated edges and a thin four-layer board need the corresponding JLCPCB options and panel handling.",
+ "slug": "two-millimetre-core-rail-tile",
+ "title": "1.0 V, 10 A solder-down tile, about 2 mm tall"
+}

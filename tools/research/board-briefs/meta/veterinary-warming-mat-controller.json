@@ -1,0 +1,70 @@
+{
+ "slug": "veterinary-warming-mat-controller",
+ "title": "Warming mat controller for animals under anaesthetic",
+ "domain": "src-small-business",
+ "summary": "Four-zone 24 V, 80 W heated-mat controller with an independent hardware over-temperature cutoff and detection of detached sensors, for a veterinary operating table.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.veterinarypracticenews.com/avoid-getting-in-trouble-with-heating-devices/",
+   "what": "Opened: burns from electric pads under anaesthesia; malfunctions, overheated sections and uneven temperature are the usual causes"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Heating_pad",
+   "what": "Opened: moist pads reach 76-82 C and need overheating protection"
+  },
+  {
+   "url": "https://seer.ufrgs.br/ActaScientiaeVeterinariae/article/download/82874/48177",
+   "what": "Search summary: case report of a dog burned by a thermal mattress during surgery"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "redundancy",
+  "precision-adc",
+  "high-current",
+  "thermal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Contact heating of an immobile patient in four zones, where independence of two sensing and switching chains on one small sealed board is the design, alongside plausibility detection of detached mat sensors.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "24 V in; 5 V, 3.3 V",
+ "max_current_A": 3.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate trip sensors per zone, own reference and supply path, own switch in series with the control switches, no firmware in the path",
+  "Trip latches, survives power cycling sensibly, and needs a manual reset",
+  "Open, shorted and half-mated sensor wiring fails to heat-off in both chains",
+  "Start-up self-test exercises the independent cutoff and detects a shorted switch",
+  "Detached sensor detected from heat-in versus temperature response, or from disagreement between sensors, and a detached trip sensor is noticed as well as a detached control sensor",
+  "Sensor inputs filtered and protected against electrosurgery RF and ESD, with a watchdog",
+  "Error budget: control within 0.5 C, trip within 0.5 C over ambient and tolerance",
+  "Heat of switches kept low and away from references in an unvented box"
+ ],
+ "traps": [
+  "Both chains sharing one ADC reference, regulator, connector pin or thermistor",
+  "Low-side switches only, so a single wire short to ground heats a zone past all protection",
+  "Treating a cool, valid reading as proof the sensor is attached",
+  "A trip that self-resets and cycles the mat at 42 C"
+ ],
+ "length_band": "short",
+ "idea_id": "src-small-business-12",
+ "left_open": [
+  "sensor type and count per zone",
+  "high- or low-side switching and form of second switch",
+  "trip circuit",
+  "how detachment is detected",
+  "display and MCU",
+  "self-test method",
+  "box and board size"
+ ],
+ "arithmetic": [
+  "4 x 20 W = 80 W at 24 V = 3.33 A; 0.83 A per zone; a 5 A supply leaves 1.6 A",
+  "Highest setting 40 + 0.5 = 40.5 C; trip band 41.5-42.5 C, so 1 C clear of nuisance trips",
+  "10 k NTC slope about 4 %/C near 40 C: 0.5 C = 2 % total, feasible with 1 % NTC and 0.1 % resistors",
+  "Switch loss with 20 mohm at 3.33 A = 0.22 W, fine without vents"
+ ],
+ "notes": "Trip lowered from the idea's 43 C to 42 C because long contact and poor skin perfusion lower the burn threshold (engineering judgement, not an opened source). The voice is a practice partner, not a hobbyist. Not a certified medical device."
+}

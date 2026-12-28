@@ -1,0 +1,72 @@
+{
+ "slug": "eight-channel-20-bit-gate-voltage-card",
+ "title": "Eight steady 20-bit voltages on one rack card",
+ "domain": "src-stackexchange",
+ "summary": "Eight +/-10 V, 20-bit, slow and very steady voltage outputs on one Eurocard with a shared reference, isolated SPI and coax outputs to earthed instruments.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/564308/layout-of-multichannel-20-bit-dacs",
+   "what": "layout question on several 20-bit DACs with one reference; answers on connector common-mode current and about 500 uohm plane impedance (read through the public API)"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fdfe146cfe691f9fd0da92ff40924fba.pdf",
+   "what": "AD5791: code-dependent 5 kohm min / 6.6 kohm typ reference input, 1.1 uV p-p, about 4.2 mA per rail, supplies up to +/-16.5 V"
+  },
+  {
+   "url": "https://www.lcsc.com/product-detail/C578299.html",
+   "what": "AD5791BRUZ price about 114-120 USD in ones"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "ground-partition",
+  "isolation-signal",
+  "thermal"
+ ],
+ "distinct_because": "Milliamps of code-dependent reference current from eight converters share one reference, and must not turn into more than half a 19 uV step at a neighbour while cable shields carry foreign mains current.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "+/-18 V in, about +/-15 V analogue, 5 V isolated side, 3.3 V logic",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "AD5791"
+ ],
+ "good_design_must": [
+  "Force/sense buffers for both reference inputs at each converter, reference distributed by sense lines without DC load",
+  "Written estimate of reference and ground currents times copper resistance",
+  "Coax shells bonded near the connectors so shield current does not cross reference or converter returns",
+  "Isolated SPI with bus held silent between writes",
+  "Rails regulated to within the +/-16.5 V converter limit with rejection of 100 Hz ripple",
+  "Output clamp or disconnect during power-up, power-down and single-rail loss",
+  "Output amplifier stable into 300 pF plus shorts, with current limiting",
+  "Heat sources away from reference, buffers and output junctions; low thermal gradient"
+ ],
+ "traps": [
+  "Feeding all reference inputs from one trace",
+  "Running converters straight from 18 V",
+  "Output amplifiers with large offset drift or thermocouple pairs in regulator airflow",
+  "Amplifiers slamming to a rail when one supply is missing"
+ ],
+ "arithmetic": [
+  "20 V / 2^20 = 19.07 uV",
+  "10 V / 5 kohm = 2 mA per reference input; x 50 mohm = 100 uV = 5 steps; x 0.5 mohm plane = 1 uV, seven channels 7 uV",
+  "50 uV at 10 V = 5 ppm over 2 C: 2.5 ppm/C, so a 2 ppm/C reference just fits",
+  "Reference drift scales with setting: 5 ppm is +50 uV at +10 V and -50 uV at -10 V, so the 10 uV limit applies to what remains after that common ratio is removed",
+  "Channel tracking: converter 0.05 ppm/C x 20 V x 2 C = 2 uV plus amplifier drift, inside 10 uV",
+  "Rail current per channel 4 converter + 4 reference + 6 amplifiers + 5 load = about 19 mA, x 8 = 150 mA, 250 mA with regulators and margin; 5.4-9 W at 36 V",
+  "8 x 114 USD = 912 USD",
+  "SMA at 11 mm pitch x 7 + 8 = 85 mm on a 100 mm edge"
+ ],
+ "length_band": "long",
+ "idea_id": "src-stackexchange-17",
+ "left_open": [
+  "ground plane strategy",
+  "reference, buffers, amplifiers",
+  "chip-select scheme",
+  "power-loss clamp method",
+  "output filter"
+ ]
+}

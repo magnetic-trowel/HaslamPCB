@@ -1,0 +1,74 @@
+{
+ "slug": "thd-notch-autorange-front-end",
+ "title": "Notch front end and test oscillator for amplifier distortion down to -130 dB",
+ "domain": "audio-analog",
+ "summary": "Autoranging differential front end with self-tuning 1/10 kHz notch, residue gain and ultra-low-distortion oscillator for use with a USB audio interface.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://nutsvolts.com/magazine/article/build-a-basic-audio-distortion-analyzer",
+   "what": "read: DIY analyzer with twin-T notches; trimmers needed because tolerances are too loose, notch Q affects second harmonic, 80-85 dB notch depth, input clamp for range mistakes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa1656.pdf",
+   "what": "read: -131 dB THD+N at 1 kHz, 4.3 nV/rtHz at 1 kHz, 3.9 mA per channel"
+  },
+  {
+   "url": "https://www.diyaudio.com/community/goto/post?id=5965115",
+   "what": "search result only, from the idea notes: 1 kHz oscillator and passive twin-T, about -147 dBc second harmonic after correction, shield needed"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "mixed-signal",
+  "isolation-signal",
+  "surge-esd",
+  "high-voltage"
+ ],
+ "distinct_because": "Every passive, relay and tuning element that carries the fundamental must be more linear than -130 dBc, while ranging itself over 66 dB up to 141 V peak.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "12 V in; about +/-15 V analog; 5 V relays; 3.3 V logic; 141 V peak signal",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "OPA1656 (class of performance only)"
+ ],
+ "good_design_must": [
+  "Differential attenuator built from series thin-film or similarly low voltage-coefficient, low self-heating resistors with capacitive compensation",
+  "C0G/NP0 or film capacitors only in signal-carrying notch, oscillator and divider positions",
+  "Fine tuning element sees only a small fraction of the fundamental, or is inherently linear (switched fixed parts, multiplying DAC vernier, LDR at low level)",
+  "Both frequency and amplitude/phase balance tuned automatically from synchronous detection of the residue",
+  "Fail-safe range relay state and input clamps that do not conduct or add nonlinear capacitance at normal levels; 40 V DC common mode rejected on the sensitive ranges too, by linear film coupling capacitors or a common-mode scheme that does not overload",
+  "Isolated USB and a filtered, quiet split supply from the 12 V brick",
+  "Oscillator physically and electrically separated or shielded from notch output and gain stage",
+  "Clamped balanced outputs limited to interface-safe level"
+ ],
+ "traps": [
+  "JFET or LDR tuner carrying full signal generates its own harmonics",
+  "X7R capacitors in the signal path",
+  "Protection diodes with voltage-dependent capacitance on a high impedance divider node",
+  "Passive twin-T attenuating the second harmonic by 9 dB without correction"
+ ],
+ "length_band": "medium",
+ "idea_id": "audio-analog-13",
+ "left_open": [
+  "notch topology and tuning element",
+  "number of ranges",
+  "oscillator amplitude control",
+  "MCU",
+  "how to isolate USB",
+  "shielding",
+  "oscillator and line output connector types"
+ ],
+ "arithmetic": [
+  "50 mV to 100 V rms = 66 dB; 100 V rms = 141 V peak; 100 V squared / 100 kohm = 0.1 W in the divider",
+  "3 V x 10^(-130/20) = 0.95 uV; x100 = 95 uV at the interface",
+  "60 dB null: 3 mV fundamental, x100 = 0.3 V; interface harmonics at -100 dB of that = 3 uV, well under 95 uV",
+  "60 dB null with an active notch of Q=1 needs about 0.05 % frequency error (500 ppm), 170 ppm at Q=3; second-harmonic loss 9.1 dB at Q=0.25, 1.6 dB at Q=1, 0.2 dB at Q=3",
+  "Oscillator harmonic limit applies from 1 V up: -130 dBc of 1 V = 316 nV; at 10 mV it would be 3 nV, not verifiable",
+  "20 dual op-amps x 7.8 mA x 30 V = 4.7 W, about 6-7 W from the brick, 18 W available",
+  "50 kHz = fifth harmonic of 10 kHz, needs a 192 kHz interface (96 kHz sampling reaches only the fourth)"
+ ]
+}

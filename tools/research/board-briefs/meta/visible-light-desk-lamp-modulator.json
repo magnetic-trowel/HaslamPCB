@@ -1,0 +1,74 @@
+{
+ "slug": "visible-light-desk-lamp-modulator",
+ "title": "Desk lamp that also transmits data",
+ "domain": "lighting",
+ "idea_id": "lighting-14",
+ "length_band": "terse",
+ "summary": "Drives a 10 W white LED for lighting while adding a 100 kHz to 20 MHz analog signal of up to 100 mA peak to its current.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Visible_light_communication",
+   "what": "500 Mbit/s over 5 m with one white LED; 10 Mbit/s hobby optical links"
+  },
+  {
+   "url": "https://elmi.hbku.edu.qa/en/publications/impact-of-blue-filtering-on-effective-modulation-bandwidth-and-wi/",
+   "what": "Search result only: blue filtering raises normalised bandwidth at the cost of optical power"
+  },
+  {
+   "url": "https://www.arxiv.org/pdf/1612.08477",
+   "what": "Search result only: phosphor LED bandwidth and bias-tee/equaliser work"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ths3491.pdf",
+   "what": "Feasibility: current-feedback amplifier with 420 mA linear output and hundreds of MHz bandwidth"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "power-buck",
+  "led-high-power",
+  "emi-sensitive",
+  "low-noise-analog",
+  "thermal"
+ ],
+ "distinct_because": "A switching constant-current source and a wideband amplifier share one few-ohm capacitive load, with converter ripple inside the wanted band.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "48 V in; 30 V LED; amplifier rail(s) designer choice",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Bias path impedance well above 8 ohms from 100 kHz to beyond 20 MHz at 350 mA without core saturation or self-resonance holes",
+  "Filter converter ripple to about 0.3 mA peak or less in band",
+  "Amplifier with over 100 mA linear peak output and stability into about 8 ohms parallel 2 nF plus lead inductance",
+  "Terminate the SMA in 50 ohms",
+  "Limit open-circuit LED voltage and the energy dumped when the LED is reconnected",
+  "Protect the amplifier output from the charged coupling capacitor",
+  "Spread amplifier and converter heat with no fan"
+ ],
+ "traps": [
+  "One large inductor as bias choke that is capacitive at 20 MHz",
+  "Feedback loop of the current source fighting the low end of the signal band",
+  "Output coupling capacitor at 30 V discharging into the amplifier on hot-plug",
+  "LED lead inductance ignored in the 20 MHz response"
+ ],
+ "left_open": [
+  "amplifier type and rails",
+  "switching frequency or linear post-regulation",
+  "bias tee versus other combining",
+  "reverse polarity and input connector for the 48 V brick",
+  "board size",
+  "a current monitor output"
+ ],
+ "arithmetic": [
+  "LED 30 V x 0.35 A = 10.5 W; about 11.7 W at 90 %; plus roughly 3 W amplifier = 15 W of the 24 W brick",
+  "100 mA peak x 8 ohm = 0.8 V peak; 100 mA is 29 % of bias so no clipping",
+  "2 nF at 20 MHz = 4 ohm, so the LED terminals are lower than 8 ohm at the top of the band",
+  "30 mm wire pair about 25 nH = 3 ohm at 20 MHz",
+  "-50 dB of 100 mA peak = 0.32 mA peak",
+  "bias choke of 10 x 8 ohm at 100 kHz needs about 130 uH",
+  "25 nH of lead with 2 nF resonates near 22 MHz, just above the band, damped only by the 8 ohm slope and the drive impedance"
+ ]
+}

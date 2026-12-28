@@ -1,0 +1,76 @@
+{
+ "slug": "yamaha-fm-spdif-tap",
+ "title": "Digital recording tap for a Yamaha YM2151 and its DAC",
+ "domain": "audio-digital",
+ "idea_id": "audio-digital-11",
+ "length_band": "terse",
+ "summary": "DIP-16 interposer that reads the YM3012 DAC's floating-point serial stream, rate-converts it and sends 48 kHz S/PDIF on isolated coax and optical.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://bitsavers.mirrorservice.org/components/yamaha/YM3012_199204.pdf",
+   "what": "Opened. Pinout, 16-bit word with 3 invalid + 10 mantissa + 3 exponent bits, VIH 3.3 V, VIL 1.0 V, clock 0.65-3.2 MHz, 100 ns setup, 4.75-10 V supply"
+  },
+  {
+   "url": "https://bitsavers.mirrorservice.org/components/yamaha/YM2151_199112.pdf",
+   "what": "Opened. Connection to YM3012, bit clock load 100 pF, rise 180 ns and fall 120 ns max, data edges 250 ns max, 3.0-4.0 MHz master clock"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/src4392.pdf",
+   "what": "Opened as feasibility proof: 16:1 to 1:16 ratio, 3.3 V and 1.8 V supplies, line driver swing, supply currents"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Yamaha_YM2151",
+   "what": "Opened. YM2151 pairs with YM3012 or YM3014"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "audio-digital",
+  "level-shifting",
+  "clock-jitter",
+  "mechanical-constraint",
+  "through-hole"
+ ],
+ "distinct_because": "The source is a slow-edged, 5 V, floating-point serial stream at an arbitrary rate, tapped inside a live DAC socket.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 4,
+ "voltages": "4.75-5.25 V in; 3.3 V and probably 1.8 V on board",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "YM3012 socket and pinout (DIP-16)",
+  "YM2151 as signal source"
+ ],
+ "good_design_must": [
+  "Pass all 16 pins through to the original DAC, including its analog pins, without loading or coupling into them",
+  "5 V tolerant or translated inputs with hysteresis on the bit clock and low capacitance",
+  "Decode the exponent and mantissa into signed linear PCM of at least 16 bits (offset-binary mantissa, larger exponent = louder, exponent 0 not used)",
+  "Asynchronous rate converter with a low-jitter local clock that is a proper multiple of 48 kHz",
+  "Transformer-isolated 75 ohm S/PDIF output at about 0.5 Vpp plus an optical transmitter",
+  "Converter configured automatically at power-up",
+  "Local filtering and regulation from the noisy 5 V, with bounded inrush"
+ ],
+ "traps": [
+  "Clocking logic directly from a 180 ns edge",
+  "Assuming the stream is I2S, MSB first or 48 kHz",
+  "Using a receiver chip that expects a 256x master clock from the source",
+  "Tying the DAC's separate digital and analog ground pins (3, 8, 16) together or loading its analog pins on the interposer without considering the original board's grounding"
+ ],
+ "left_open": [
+  "programmable logic or microcontroller for decoding",
+  "rate converter part",
+  "how configuration is loaded",
+  "rail generation",
+  "interposer pin style",
+  "edge used by the optical part"
+ ],
+ "arithmetic": [
+  "3.579545 MHz / 64 = 55.93 kHz; 32 bits per stereo frame gives 1.79 MHz bit clock, within the DAC's 0.65-3.2 MHz",
+  "3.0-4.0 MHz master clock gives 46.9-62.5 kHz, inside the 45-65 kHz range",
+  "10-bit mantissa with shifts of up to 6 places (exponent 1-7) spans 16 bits, so 24-bit output loses nothing",
+  "SRC4392 active currents listed: about 23 mA core and 43 mA I/O plus other 3.3 V rails; with logic and a 15-20 mA optical transmitter about 150 mA, under 200 mA",
+  "3.3 V x 0.15 A from 5 V linear burns 0.26 W"
+ ],
+ "notes": "Restricted to YM2151 + YM3012 instead of covering the YM3526 family as well, whose DAC has 8 pins. The idea of fitting inside the DIP shadow was dropped: 20 x 7.6 mm cannot hold converter plus optical output. JLCPCB lists SRC4392IPFBR (191 in stock), XC9572XL and EPM240. Optical transmitter and DIP pins are likely hand soldered."
+}

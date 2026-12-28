@@ -1,0 +1,68 @@
+{
+ "slug": "camper-12v-24v-battery-bridge",
+ "title": "Two-way charger between a 24 V truck battery and a 12 V camper battery",
+ "domain": "easy-power-system",
+ "summary": "Portable switch-selected two-way 12 V/24 V lead-acid charger, 5 A on the 12 V side, with latched donor protection and true off.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5170-q1.pdf",
+   "what": "read: bidirectional dual-battery current controller; direction input, regulated average current both ways, OVP on both ports, breaker FET control"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "read: load dump up to 120 V and 400 ms, typically clamped to about 60 V in 24 V systems"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25756.pdf",
+   "what": "read: 4.2-70 V synchronous buck-boost charge controller, resistor or I2C set, with a reverse mode; one possible route, not required"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "power-boost",
+  "battery-charging",
+  "thermal"
+ ],
+ "distinct_because": "Energy flows either way on command between two live batteries, so both ports need current and voltage control, blocking and tolerance of live plugging.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "8-14.2 V and 16-28.4 V batteries",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Current regulated in both directions to about 5 A on the 12 V side, including into an 8 V or 16 V battery",
+  "Voltage taper at 14.2 V and 28.4 V, output kept within part ratings when the receiving battery is unplugged mid-charge",
+  "Blocking in both directions when off, stopped or refused, including the body-diode path from the 12 V side to a low or absent 24 V side",
+  "Donor cut-off at 12.2 V or 24.4 V that latches until the switch is moved",
+  "Refusal and red lamp for a receiver below 8 V or 16 V",
+  "Reverse battery survived on each port, including polarised input capacitors",
+  "24 V side parts rated for live-plug ringing (toward twice battery voltage) or damped",
+  "About 5.3 W carried from the hot parts into the metal box; high-current path good for 5 A plus ripple"
+ ],
+ "traps": [
+  "Relying on switching off a half-bridge to isolate the batteries",
+  "Donor cut-off that restarts as the resting voltage recovers, and cycles",
+  "Ceramic input capacitors on a 2 m live-plugged lead ringing past a 40 V rating",
+  "Sensing donor or receiver voltage behind a blocking element, so the box cannot tell what is connected"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-system-08",
+ "left_open": [
+  "one two-way stage, two one-way stages, or one stage with its ends swapped",
+  "controller and switching frequency",
+  "microcontroller or analogue control",
+  "fusing",
+  "sockets and leads",
+  "allowance for cable drop"
+ ],
+ "arithmetic": [
+  "To house: 14.2 V x 5 A = 71 W out; at 93% 76.3 W in, 5.3 W heat, 3.1 A from 24.4 V",
+  "To truck: 12.2 V x 5 A = 61 W in, 56.7 W out, 2.0 A at 28.4 V, 4.3 W heat",
+  "Overnight, 10 h: up to 50 Ah into the house battery, or about 20 Ah into the 24 V bank, less any taper or donor cut-off",
+  "Receiver floor 16 V stays above the 14.2 V maximum of the 12 V side, and the 24.4 V donor floor above 14.2 V, so conversion is always step-down one way and step-up the other",
+  "2 m lead of 2.5 mm2, out and back: 4 m x 6.9 mohm/m = 28 mohm, 0.14 V at 5 A",
+  "5.3 W from a box of about 0.055 m2 at 8 W/m2K is roughly 12 K above 40 C ambient"
+ ]
+}

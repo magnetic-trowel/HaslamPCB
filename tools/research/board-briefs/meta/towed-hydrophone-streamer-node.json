@@ -1,0 +1,79 @@
+{
+ "slug": "towed-hydrophone-streamer-node",
+ "title": "Eight-hydrophone node for a towed whale-listening streamer",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-14",
+ "length_band": "short",
+ "summary": "Oil-immersed 19 mm wide node that amplifies and digitises eight hydrophones synchronously and relays data, power and timing for a twelve-node streamer.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hightechincusa.com/products/dataacquisitionsystems/digitalarray.html",
+   "what": "Read: 1-96 channel digital array, 24-bit converter per channel, identical nodes, low power because it is fed down the cable"
+  },
+  {
+   "url": "https://www.hightechincusa.com/products/hydrophones/hti96min.html",
+   "what": "Read: bare element -201 dB re 1 V/uPa, preamplified self-noise 42 dB re 1 uPa/rtHz at 1 kHz"
+  },
+  {
+   "url": "https://swfsc-publications.fisheries.noaa.gov/publications/TM/SWFSC/NOAA-TM-NMFS-SWFSC-511.pdf",
+   "what": "Read: oil-filled array construction, 1 inch ID polyurethane tubing, steel strength wires inside, potted preamps"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads127l18.pdf",
+   "what": "Read: existence proof of an 8-channel simultaneous 24-bit ADC, 24-165 mW, 112 dB at 200 kSPS; not named in the brief"
+  },
+  {
+   "url": "https://www.seiche.com/wp-content/uploads/2022/10/Seiche-Data-Sheet-Thinline-Array.pdf",
+   "what": "Search result only (direct fetch gave 404): 22 mm digital thin-line array with 20/24 bit converters"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "precision-adc",
+  "clock-jitter",
+  "long-cable",
+  "redundancy",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A synchronous repeater chain, not just an ADC board: relayed clock jitter, fail-through data and power, and nV inputs all compete in a 19 mm wide, oil-immersed strip.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 6,
+ "voltages": "36-48 V in; low-noise analogue rail, 3.3 V and core logic rails",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Relay clock and data with jitter cleaning or a scheme in which jitter does not accumulate over eleven hops; ADC clock under 100 ps rms at node 12",
+  "Give a deterministic power-up phase for divided clocks and ADC filter reset, so skew is repeatable",
+  "Provide a default-on bypass for data and timing when a node is unpowered or hung, with a link margin that covers the doubled 16 m segment",
+  "Pass trunk power through independently of the node, with a current-limited or fused node tap that isolates a shorted node",
+  "Preamplifier with 5 nV/rtHz or lower total noise including bias resistor current noise into 10 nF, and high-pass before the main gain; input bled and clamped, since 5 bar on a -200 dB element is up to 50 V open circuit",
+  "Converter frequency and harmonics synchronised to or outside the 100 Hz-40 kHz band, including beats and aliases around the modulator clock",
+  "Fit 19 x 150 mm with 5 mm height per side, connectors at opposite ends, analogue zoned away from trunk drivers",
+  "Avoid aluminium electrolytics and other parts that suffer in pressurised oil"
+ ],
+ "traps": [
+  "Cascaded clock recovery whose jitter peaks at each hop",
+  "A dead node whose unpowered receiver loads or opens the trunk",
+  "One shorted node pulling down the common 48 V pair",
+  "Gain ahead of the high-pass, letting tow vibration saturate the preamp"
+ ],
+ "left_open": [
+  "how power, data and clock share the pairs",
+  "line driver type and coding",
+  "FPGA or other logic",
+  "ADC and gain",
+  "bypass method",
+  "hydrophone and trunk terminations (solder pads or connectors)"
+ ],
+ "arithmetic": [
+  "8 x 24 x 96k = 18.43 Mb/s per node; x12 = 221.2 Mb/s raw",
+  "1.5 W x 12 = 18 W, 0.375 A at 48 V; 26 AWG 0.134 ohm/m, 100 m loop 26.8 ohm, evenly spread load drops about 5 V, so 36 V at the tail leaves margin for supply tolerance and connectors",
+  "5 nV/rtHz over -200 dB re 1 V/uPa (0.1 nV/uPa) = 50 uPa/rtHz = 34 dB re 1 uPa/rtHz, better than the 42 dB of a common commercial preamplified hydrophone",
+  "100 ps rms at 40 kHz: 20log(2*pi*40e3*100e-12) = -92 dB relative to the tone",
+  "1 us at 40 kHz = 14 degrees; cable delay 8 m x 5 ns/m = 40 ns per hop, so 100 m gives 0.5 us before logic delay",
+  "Chord in 25 mm bore: 19 mm wide leaves sqrt(12.5^2-9.5^2)=8.1 mm half height, 5 mm per face plus board and ropes fits",
+  "Knudsen ambient at 10 kHz, from memory: about 28 / 33 / 38 dB re 1 uPa/rtHz at sea state 0 / 1 / 2, so 34 dB electronics is below the sea except in a flat calm"
+ ]
+}

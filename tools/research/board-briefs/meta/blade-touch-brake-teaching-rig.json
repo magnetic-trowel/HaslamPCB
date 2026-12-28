@@ -1,0 +1,83 @@
+{
+ "slug": "blade-touch-brake-teaching-rig",
+ "title": "Blade-contact detector and brake driver for a classroom rig",
+ "domain": "workshop-tools",
+ "idea_id": "workshop-tools-06",
+ "length_band": "medium",
+ "audience": "education",
+ "summary": "Teaching-rig board that senses blade contact through picofarads at 200 kHz, fires a capacitor-boosted electromagnetic brake and records the event.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/SawStop",
+   "what": "Opened: 12 V 200 kHz capacitively coupled signal, 25 us decision, 100 us tooth contact at 4000 RPM, wet timber limits, patent dates"
+  },
+  {
+   "url": "https://hackaday.com/2024/12/17/tech-in-plain-sight-table-saw-safety/",
+   "what": "Opened: false trips from a tape measure and wet wood"
+  },
+  {
+   "url": "https://hackaday.com/2022/08/02/homemade-sawstop-attachment-is-just-about-as-sketchy-as-it-sounds/",
+   "what": "Opened: home-made contact detection and electromagnetic clutch brake experiment"
+  },
+  {
+   "url": "https://ogura-clutch.com/downloads/marketbrochures/GasandBatteryTurfCare.pdf",
+   "what": "Search result: 12 V mower clutch-brakes draw 40-68 W"
+  },
+  {
+   "url": "https://www.manualslib.com/manual/40479/Dixon-Ztr-6601.html?page=35",
+   "what": "Search result: mower clutch coil resistance 2.4-2.9 ohm"
+  }
+ ],
+ "challenges": [
+  "emi-sensitive",
+  "high-impedance",
+  "mixed-signal",
+  "fast-pulse",
+  "inductive-load",
+  "safety-interlock"
+ ],
+ "distinct_because": "A microamp carrier through picofarads must be judged in tens of microseconds on the board that then dumps a brake pulse and must keep recording.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "12 V in; up to 60 V brake store; low-voltage analogue and 3.3 V logic; 24 V external stop loop",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Front end insensitive to pickup cable capacitance (virtual-ground input or driven guard) and protected against blade static discharge",
+  "Synchronous or narrow-band detection at 200 kHz with latency compatible with a 50 us trip",
+  "Slow baseline tracking with a defeat switch, and tracking too slow to follow a real contact",
+  "Boosted store under 60 V with bleed, delivering 4 A into 2.7 ohm / 30 mH in under 5 ms, then handover to 12 V hold without back-feeding",
+  "Clamp or recirculation path sized for the coil energy at release",
+  "Lid interlock that stops the motor and disarms the store without firmware",
+  "USB ground handled so a connected laptop does not alter the measurement, for example by isolation",
+  "Pre-trigger buffer in RAM of 100 ms x 3 channels",
+  "Teaching-rig-only warning in silkscreen"
+ ],
+ "traps": [
+  "Plain coax into a high-impedance amplifier, where tens of picofarads of cable swamp 10 pF",
+  "Envelope filter so slow that a 100 us touch is averaged away",
+  "Brake current return through the sensor reference, corrupting the record or retriggering",
+  "Baseline tracker that adapts to the hot dog fed slowly",
+  "Stray capacitance of the slide wire and its switch loading the blade even with the stand-in body switched out"
+ ],
+ "left_open": [
+  "hardware or firmware decision",
+  "demodulation method",
+  "sensor cable type and connectors",
+  "store voltage and capacitance",
+  "processor",
+  "isolation of USB"
+ ],
+ "arithmetic": [
+  "Tip speed 0.254 m x pi x 66.7 rev/s = 53 m/s; 100 us = 5.3 mm of fingertip",
+  "Blade voltage: 12 x 10/(10+10+200) = 0.55 V; with 100 pF added 12 x 10/320 = 0.375 V, a 31 % drop",
+  "Pickup current 0.55 V x 2 pi x 200 kHz x 10 pF = 6.9 uA",
+  "50 us at 200 kHz = 10 carrier cycles",
+  "Coil L/R = 11 ms; 12 V / 2.7 ohm = 4.4 A final, reaching 4 A takes about 26 ms; from 48 V, 11.1 ms x -ln(1 - 10.8/48) = 2.8 ms",
+  "Pull-in energy 0.5 x 30 mH x 16 = 0.24 J plus about 0.05 J copper loss; 1000 uF at 48 V holds 1.15 J",
+  "Recharging 1.15 J in 30 s needs 0.04 W average",
+  "Hold 4.4 A plus under 0.5 A electronics fits 6 A",
+  "Record: 0.1 s x 200 kS/s x 3 channels x 2 bytes = 120 kB"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "six-axis-cad-knob-inductive",
+ "title": "Six-axis CAD knob with the sensing coils etched into the board",
+ "domain": "src-hackaday",
+ "idea_id": "src-hackaday-05",
+ "length_band": "long",
+ "audience": "professional",
+ "summary": "Round USB HID board whose six planar coils track three brass discs on a sprung knob to give six-degree-of-freedom input.",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/187172-os3m-mouse",
+   "what": "Opened logs: 2 nF coil capacitor pushed Rp too low, high-current drive only for one coil, 16 KB flash overflow, 40 MHz external clock and four layers in revision 1"
+  },
+  {
+   "url": "https://hackaday.com/2024/01/31/3d-mouse-with-3d-printed-flexures-and-pcb-coils/",
+   "what": "Opened article: three coil pairs with metal discs, Stewart platform model, price of commercial devices"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc1614.pdf",
+   "what": "Opened datasheet: Rp 1-100 kohm, high-current mode on channel 0 only, 10 MHz sensor limit, 2-40 MHz external clock, example 14 mm coil 19.4 uH with 5.7 kohm at 2 MHz"
+  }
+ ],
+ "challenges": [
+  "antenna-pcb",
+  "sensor-placement",
+  "clock-jitter",
+  "usb-fs",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The copper is the transducer: six interacting planar coils must keep their Q and stability beside brass, steel, screws and digital electronics on an 80 mm disc.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "STM32 with USB",
+  "TI LDC1614 (preference only)"
+ ],
+ "good_design_must": [
+  "A coil arrangement that separates all six axes from three discs, for example three matched tangential pairs on the 22 mm radius, shown to be solvable",
+  "Coil parallel resistance above 1 kohm with the disc at 0.5 mm and the steel plate fitted, checked by calculation or simulation",
+  "No planes, copper fills or closed copper loops under or tightly around the coils, and parts and routing kept out of their field",
+  "Low-jitter, low-drift external reference shared by the converters, within their 2-40 MHz range",
+  "Stable low-loss (C0G/NP0) tuning capacitors placed at the converters or coils, with symmetric connections",
+  "Scan plan or frequency separation that prevents interaction between simultaneously driven neighbouring coils, at 100 Hz for all six",
+  "ESD path for discharge from the knob or discs that protects converter inputs without loading the resonators with unstable capacitance",
+  "All assembled parts on the underside, the USB-C at the rim, and both USB-C CC pull-downs fitted"
+ ],
+ "traps": [
+  "A full ground plane under the coils, which cuts inductance and Q",
+  "Tuning capacitor too large, leaving Rp below the multichannel drive limit when the disc comes close",
+  "Checking coil Rp only with the disc at rest or absent",
+  "ESD diodes with large voltage- and temperature-dependent capacitance across the coils"
+ ],
+ "left_open": [
+  "coil arrangement and number of coils",
+  "inductive converter",
+  "coil diameter, turns and layers",
+  "resonant frequency",
+  "two or four layers",
+  "channel split and scan order",
+  "clock source",
+  "coil ESD protection",
+  "exact STM32",
+  "regulator",
+  "positions of buttons and debug connectors"
+ ],
+ "arithmetic": [
+  "Six axes from three heights (z, tilt x, tilt y) and three tangential shifts (x, y, twist)",
+  "100 Hz with three channels per converter: 3.3 ms per channel, so a 2 ms conversion plus settling fits",
+  "2 ms at 40 MHz = 80000 reference counts, 12.5 ppm of frequency; at an estimated 7 %/mm frequency change 2 um is about 140 ppm",
+  "At the same slope 10 um drift is about 700 ppm, looser than the converter's -13 ppm/C internal clock, so coil and disc warming dominate drift",
+  "Disc outer edge 22 + 9 + 1 travel = 32 mm, inside the 34 mm flat zone",
+  "Disc centre spacing 2 x 22 x sin 60 = 38 mm, 20 mm between disc edges",
+  "M3 heads (5.5 mm) on a 74 mm circle span 34.25 to 39.75 mm radius: outside the flat zone, inside the 40 mm rim",
+  "USB-C centre 20 degrees from a screw is 12.7 mm away at 37 mm radius, clear of the screw head and about 5 mm from the nearest 14 mm coil",
+  "14 mm coils side by side reach about 30 mm radius",
+  "Underside height 8 mm inside 12 mm to the steel plate",
+  "LDC1614RGHR C968448 had 4097 in stock and STM32F072CBT6 (128 KB) 3179 at JLCPCB when checked"
+ ]
+}

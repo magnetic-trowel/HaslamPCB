@@ -1,0 +1,69 @@
+{
+ "slug": "sipm-neutron-soil-moisture-counter",
+ "title": "Low-power neutron counter for field soil moisture",
+ "domain": "src-hardwarex",
+ "summary": "Solar-powered two-channel SiPM front end that separates neutron from gamma scintillation by pulse shape within a 100 mW average.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9356203/fullTextXML",
+   "what": "boron scintillator detector: 29.5 V bias including 4.8 V overvoltage, 30 V risk, 6 mV trigger, 400/4000 ns gates, 20 ns reject, 4-6 W, about 6000 and 4800 counts per day"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/microc-series-d.pdf",
+   "what": "breakdown 24.2-24.7 V, 21.5 mV/K, 1-5 V overvoltage, 3400 pF, 1.2 MHz typical dark counts, gain 3e6"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "fast-pulse",
+  "low-noise-analog",
+  "battery-ultra-low-power",
+  "power-boost",
+  "mixed-signal"
+ ],
+ "distinct_because": "Rare events must be classified by charge ratio over 400 ns and 4 us from a 3.4 nF sensor, with an always-on front end on tens of milliwatts.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "6 V panel; 3.2 V cell; 3.3 V; 27-29.5 V bias",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "MICROFC-60035 (off board)"
+ ],
+ "good_design_must": [
+  "Bias trimmed per tube or from tube temperature, with a hardware ceiling below 30 V that holds in feedback or DAC failure",
+  "Bias ripple filtered so that the converter cannot trigger or modulate the 6 mV threshold",
+  "Coax terminated and front end stable with cable and sensor capacitance",
+  "Baseline and gate timing accurate enough for a stable tail-to-total ratio",
+  "Event-driven wake-up: continuous path limited to low-power amplifiers and comparators",
+  "Charging blocked below 0 C for the LiFePO4 cell",
+  "SDI-12 and coax ports protected against surge"
+ ],
+ "traps": [
+  "Fixed bias, so gain and pulse discrimination drift with temperature",
+  "Continuous fast ADC that exceeds the power budget alone",
+  "Burst-mode boost pulses counted as events",
+  "Threshold low enough to follow megahertz dark counts"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-hardwarex-04",
+ "left_open": [
+  "analog integrators or sampling",
+  "processor",
+  "bias converter topology",
+  "one or two bias supplies",
+  "cold-weather charging below 0 C (not stated in the brief)",
+  "barometer venting",
+  "coax connector",
+  "surge protection"
+ ],
+ "arithmetic": [
+  "Published 4.8 V overvoltage would need 24.7 + 4.8 + 29 x 0.0215 = 30.1 V at 50 C, over the 30 V risk; reduced to 4 V: 28.7 V at 21 C, 27.8 V at -20 C, 29.3 V at 50 C",
+  "100 mW x 24 h = 2.4 Wh/day; 7 days = 16.8 Wh of 32 Wh (3.2 V x 10 Ah)",
+  "5 W panel at 70 % needs about 0.7 sun hours per day",
+  "6000 per day: 1/sqrt(6000) = 1.3 % daily, 250 per hour = 6.3 % hourly",
+  "Front end of 2 x 5 mA at 3.3 V = 33 mW leaves about 65 mW for bias, processor and conversion loss",
+  "MICROFC-60035-SMT-TR: 644 in stock at JLCPCB"
+ ]
+}

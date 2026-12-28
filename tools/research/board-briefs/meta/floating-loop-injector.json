@@ -1,0 +1,68 @@
+{
+ "slug": "floating-loop-injector",
+ "title": "Battery-powered floating injector for power supply loop measurements",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-02",
+ "summary": "Battery-floated amplifier that injects a scope generator's signal across a 10 ohm feedback resistor, 10 Hz to 30 MHz, while rejecting earth-referred common mode.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://eevblog.com/forum/testgear/diy-active-injector-for-bode-plotting-(alternative-to-transformer-injector)",
+   "what": "Builder's battery BUF634A injector with one coupling capacitor; 0.2 Vpp was enough; transformer erratic below a few hundred Hz; peaking near 70 MHz; reply worries about capacitance"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/buf634a.pdf",
+   "what": "Example buffer: 210 MHz, 8.5 mA typ, +/-2.25 to +/-18 V, 36 mV typ / 65 mV max offset, 5 ohm output impedance"
+  },
+  {
+   "url": "https://ez.analog.com/adiacademy/university-program/a/studentzone-articles/SA1026/adalm2000-measuring-loop-gain",
+   "what": "Search result on loop gain measurement with a series injection resistor"
+  },
+  {
+   "url": "https://www.how2power.com/newsletters/1908/products/H2PToday1908_products_Picotest.pdf?NOREDIR=1",
+   "what": "Search result: injection transformers lose signal capacity with 5 mA or less of DC"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "ground-partition",
+  "isolation-signal",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The floating common rides on the circuit under test while the source is earth-referred, so common-mode rejection and stray capacitance across the barrier are the design, not the buffer.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "2x 9 V batteries (+/-9 V falling to +/-6 V); up to 60 V DC common mode",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Sense the generator differentially (centre minus shell) on the floating side, with matched coupling so common mode is rejected 40 dB to 100 kHz",
+  "Rate input blocking parts for at least 100 V and limit surge current into generator and amplifier inputs when 48-60 V is connected",
+  "Clamp the voltage across the 10 ohm resistor below about 0.5 V with either battery missing, without clipping the wanted 0.25 V peak",
+  "Keep 10 ohm in circuit in all power states",
+  "Remove the wideband buffer's tens of millivolts of offset, or attenuate it, to stay under 5 mV at the terminals",
+  "No earth-connected copper under or beside the floating copper; barrier capacitance under 30 pF",
+  "Switch both batteries together and monitor each separately",
+  "Damp buffer output against 15 cm lead inductance"
+ ],
+ "traps": [
+  "A single coupling capacitor from the generator to the buffer: injected voltage becomes Vgen minus Vout and opens the converter loop",
+  "Pouring ground on both layers across the barrier",
+  "One battery failing drives the buffer output to the other rail and through the feedback into the load",
+  "Taking the buffer offset as harmless"
+ ],
+ "arithmetic": [
+  "Single-ended coupling: divider top = Vout + (Vgen - Vout) = Vgen, so the loop is broken for AC; at 60 dB loop gain 0.2 V would ask for 200 V at the output",
+  "0.5 Vpp across 10 ohm = 50 mApp, 25 mA peak",
+  "5 Vpp input to 0.5 Vpp = 20 dB attenuation overall",
+  "Quiescent about 9 mA buffer + 11 mA receiver + 1-2 mA; plus up to 8 mA average signal current: under 30 mA; at about 400 mAh usable to 6 V gives over 13 h against 10 h",
+  "Leads 15 cm about 100 nH with 50 pF resonates near 71 MHz, with 30 pF near 92 MHz; larger strays fall into the tens of MHz",
+  "65 mV offset through a 50/10 ohm divider is about 11 mV, above the 5 mV limit, so correction is needed",
+  "Failed battery: 8 V through 50 ohm into 10 ohm = 1.3 V, so a clamp is needed",
+  "A fault voltage v on the 10 ohm moves the regulated output by v: 0.5 V on 3.3 V is 15 %, on a 1 V core it would be 50 %, hence the dummy-load remark",
+  "Rejection is referred to the 10 ohm: 40 dB is 10 mV per volt, about a 1 % change in measured loop gain"
+ ],
+ "grading_notes": "The idea's 100 MHz claim was cut to 30 MHz: converter loops cross far below this and the reading is a ratio. The idea's hard part (capacitance) is real but secondary to common-mode feedthrough."
+}

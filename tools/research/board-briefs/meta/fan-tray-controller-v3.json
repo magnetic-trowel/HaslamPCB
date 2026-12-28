@@ -1,0 +1,96 @@
+{
+ "slug": "fan-tray-controller-v3",
+ "title": "Four-fan tray controller with tach feedback and RS-485 (high-current fans)",
+ "domain": "families",
+ "audience": "industrial",
+ "summary": "Controller for a 1U tray of four 24 V four-wire fans with per-fan switching, tach and current monitoring and Modbus over RS-485.",
+ "challenges": [
+  "industrial-24v",
+  "high-current",
+  "rs485-can",
+  "surge-esd",
+  "mixed-signal",
+  "thermal"
+ ],
+ "distinct_because": "Per-fan power switching must not back-feed the logic through the tach and PWM wires, and commutation current must not corrupt tach or current readings.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "21.6-26.4 V in; low-voltage logic rail(s)",
+ "max_current_A": 12.0,
+ "named_parts": [
+  "STM32G0 family"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "fan switch type and protection",
+  "current measurement method",
+  "low-voltage supply topology",
+  "termination method",
+  "connector families",
+  "layer count and copper weight",
+  "hardware method for full speed on a hang"
+ ],
+ "family": "fan-tray-controller",
+ "changed": "fan current tripled from 0.8 A to 2.4 A each; the total follows, 3.2 A to 9.6 A",
+ "expected_effect": [
+  "wider or heavier copper, possibly more layers, for input, fan feeds and returns",
+  "lower-resistance switches and reverse-protection FET with real heat spreading",
+  "input and fan connectors in a higher current class",
+  "larger bulk capacitance and lower-value current sensing"
+ ],
+ "should_not_change": [
+  "straight-through 24 V topology without a converter",
+  "RS-485, NTC, PWM and tach circuits",
+  "logic supply",
+  "edge assignment, LED and address switch"
+ ],
+ "arithmetic": [
+  "Fans: 4 x 2.4 = 9.6 A, 230 W at 24 V; staggered start peak 3 x 2.4 + 4.8 = 12.0 A, under the 20 A fuse; all together 19.2 A leaves no margin, so staggering now matters",
+  "Heat: 30 mOhm fan switch at 2.4 A = 0.17 W each, nine times the 0.8 A case; 10 mOhm reverse-protection FET at 9.6 A = 0.92 W against 0.10 W",
+  "Tach: 10,000 rpm / 60 x 2 = 333 Hz maximum; timer period capture gives far better than 1 %",
+  "RS-485: 16 nodes is under the 32 unit-load limit; 19,200 baud over 40 m is far inside the rate-length limit",
+  "Address: 16 settings from four switch lines cover 1 to 16",
+  "Voltage margin: 21.6 V in less 20.4 V at the fan leaves 1.2 V; at 12 A about 20 mOhm of shared path and 60 mOhm per fan path at 4.8 A drop 0.53 V"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ebmpapst.com/content/dam/ebm-papst/loc/europe/gb/software-downloads/tms-gui/TMS_Modbus_Interface_Instructions_210-OMI14013.pdf",
+   "what": "Existing four-fan controller for four-wire fans with RS-485 Modbus RTU, 11-57 V in, 11 A total; its manual warns that the bus is not isolated, that an isolated repeater may be needed and that the 0 V reference wire matters"
+  },
+  {
+   "url": "https://static.chipdip.ru/lib/250/DOC027250318.pdf",
+   "what": "Sanyo Denki 9RA 120 x 38 mm fan datasheet: 24 V PWM model works from 21.6 to 26.4 V, 25 kHz PWM, open PWM pin gives full speed, 5 V internal pull-up, open-collector tach 30 V 5 mA max"
+  },
+  {
+   "url": "https://www.farnell.com/datasheets/3045945.pdf",
+   "what": "Sanyo Denki 9GV 120 mm fan datasheet: 9GV1224P1H01 takes 0.8 A, 19.2 W at 5200 rpm, 20.4 to 27.6 V; 9GV1224P1J22 takes 1.5 A at 6400 rpm"
+  },
+  {
+   "url": "https://uk.rs-online.com/web/p/axial-fans/0757124",
+   "what": "Search result listing (page itself not readable by script): Sanyo Denki San Ace 120 x 38 mm 24 V fan, 9HV1224P1A001, 2.4 A, 57.6 W, 9600 rpm"
+  },
+  {
+   "url": "https://cdn.noctua.at/media/Noctua_PWM_specifications_white_paper.pdf",
+   "what": "Four-wire fan signals: two tach cycles per turn, open collector, 2 mA limit on 24 V fans; 12 or 24 V on the PWM pin destroys the fan"
+  }
+ ],
+ "good_design_must": [
+  "Each fan has its own switch and short-circuit protection, so one shorted fan does not pull down the other three",
+  "No path from 24 V through a switched-off fan's tach or PWM wire into the MCU, by high-side switching or equivalent blocking",
+  "PWM outputs are open-drain style and fall to the full-speed state when the MCU is in reset or hung",
+  "Tach inputs are pulled up to a logic-safe level at under 2 mA, filtered well above 333 Hz, and referenced so fan return current does not shift their threshold",
+  "Input has reverse-polarity protection and transient clamping rated for the full supply range and the total fan current",
+  "RS-485 has in and out connectors, switchable termination and ESD/surge protection at the connectors",
+  "Bus connectors, LED and address switch on one long edge, power and fan connectors on the other",
+  "Input path carries 9.6 A continuous and 12 A peak at 55 C ambient with a stated temperature rise",
+  "Fan connectors rated for 2.4 A continuous and 4.8 A at start"
+ ],
+ "traps": [
+  "Low-side switching each fan, which lets 24 V return through the tach and PWM wires when it is off",
+  "Sharing fan return copper with the tach, NTC or current-sense reference",
+  "Powering up with every fan switch disabled by default and no hardware path to full speed if the firmware hangs",
+  "Using small-pitch PC fan headers beyond their contact rating"
+ ],
+ "idea_id": "fan-tray-controller-v3"
+}

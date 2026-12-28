@@ -1,0 +1,73 @@
+{
+ "slug": "pc-supply-from-48v-battery",
+ "title": "600 W PC power supply fed straight from the house battery",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-15",
+ "length_band": "long",
+ "audience": "hobbyist",
+ "summary": "ATX-bay supply that makes 600 W of PC rails directly from a 44-58 V lithium iron battery, with ATX 3 style overload capability.",
+ "sources": [
+  {
+   "url": "https://www.tomshardware.com/news/intel-atx-v3-psu-standard/2",
+   "what": "Opened: 200 % for 100 us, longer 180 and 160 % spikes, -8 % limit at the graphics connector, sense pins"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ATX",
+   "what": "Opened: rail tolerances and ripple, power-good delay 100-500 ms, 150 x 86 x 140 mm case"
+  },
+  {
+   "url": "https://seasonic.com/insights/gpu-power-spikes-explained/",
+   "what": "Search result, not opened: 200/180/160/120 % for 0.1/1/10/100 ms"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "power-buck",
+  "high-current",
+  "thermal",
+  "hot-swap",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Millisecond overloads at 180 % decouple electrical peak rating from thermal rating, while the same board must idle below 0.2 W from 58 V.",
+ "size_class": "L",
+ "est_parts": 270,
+ "est_layers": 6,
+ "voltages": "44-58.4 V in, survives 66 V transient and reverse; 12 V, 5 V, 3.3 V, 5 V standby",
+ "max_current_A": 100,
+ "named_parts": [
+  "12V-2x6 connector",
+  "ATX 24-pin and 8-pin CPU connectors"
+ ],
+ "good_design_must": [
+  "Multiphase 12 V stage with inductors and FETs unsaturated at 90 A or more for 1 ms",
+  "Current limit with time-dependent overload allowance, still fast on a hard short",
+  "Independent overvoltage detection that disconnects or crowbars after a shorted high-side FET",
+  "Input parts rated for 66 V with margin, inrush control and reverse protection",
+  "Damped input bank against several microhenries of cable",
+  "Standby converter and housekeeping below 0.2 W",
+  "Sense pins strapped for 300 W; power-on and power-good sequencing",
+  "Conductors, connectors and thermal path sized for 50 A continuous"
+ ],
+ "traps": [
+  "Sizing only for the 100 us excursion",
+  "80 V parts with no margin for ringing on top of 66 V",
+  "Relying on the PWM controller own OVP when its FET is shorted",
+  "Undamped ceramic input bank ringing at breaker closure"
+ ],
+ "left_open": [
+  "phases and frequency",
+  "source of 5 V and 3.3 V rails",
+  "isolation verdict and lost-negative detection",
+  "heatsinking",
+  "copper and layer count"
+ ],
+ "arithmetic": [
+  "600 W / 12 V = 50 A; 200 % = 100 A, extra 50 A x 100 us = 5 mC, 0.6 V droop needs about 8 mF from capacitors alone",
+  "180 %: extra 40 A x 1 ms = 40 mC, 67 mF at 0.6 V, so the converter must carry it",
+  "600/0.94/44 = 14.5 A input; 1200/0.94/44 = 29 A during the gulp",
+  "Loss at 94 %: 38 W; at 95 % and 300 W: 16 W",
+  "0.2 W / 52 V = 3.8 mA",
+  "5 m of 16 mm2 pair: about 11 mohm and several uH; 0.3 V drop at 29 A",
+  "Cable loss, outside the efficiency figure: 11 mohm x (12.3 A)^2 = 1.7 W, about 0.3 % at 600 W"
+ ]
+}

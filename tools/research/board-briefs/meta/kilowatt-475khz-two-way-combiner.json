@@ -1,0 +1,74 @@
+{
+ "slug": "kilowatt-475khz-two-way-combiner",
+ "title": "Two-into-one 1 kW combiner for a 475 kHz beacon transmitter",
+ "domain": "rf-transmit",
+ "summary": "Lumped 475 kHz two-way 1 kW combiner with off-board-cooled 250 W balance resistor, floating imbalance detector, latched lamp and fail-safe thermal shutdown loop.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://amateurradio.com/630m-wilkinson-power-combiner",
+   "what": "630 m lumped combiner values and a 1 kW 2200 m build with no detectable heating; purpose of the resistor"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Non-directional_beacon",
+   "what": "beacons at 190 to 535 kHz and their power classes"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/97.313",
+   "what": "US amateurs are limited to 500 W PEP at 472-479 kHz, so the brief is set in licensed beacon service instead"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-current",
+  "high-voltage",
+  "thermal",
+  "sensor-placement",
+  "safety-interlock"
+ ],
+ "distinct_because": "Kilowatt-level reactive current flows in board-mounted coils beside a small detector that must read a few tens of volts across a resistor floating at 160 V of carrier.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "158 V RMS inputs, 224 V RMS output (420 V peak at 2:1 SWR); 20-28 V DC monitoring",
+ "max_current_A": 6.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Correct network: with a Wilkinson about 23.7 uH per arm, 4.7 nF per input, 9.5 nF at the output, 100 ohm balance",
+  "Capacitor banks of low-loss parts rated for RF current at 475 kHz with mismatch margin, not only DC voltage",
+  "Inductors rated for about 4 A RMS plus mismatch, with low mutual coupling and clearance from the lid",
+  "Differential or transformer-coupled detection across the resistor with adequate common-mode rejection at 475 kHz",
+  "Lamp latch powers up in a known state and resets only by button",
+  "Shutdown loop open on overtemperature, loss of 24 V, and broken sensor lead",
+  "Voltage spacing for at least 420 V peak plus margin on RF nodes",
+  "RF filtering on lamp, button, loop, sensor and 24 V wires"
+ ],
+ "traps": [
+  "Capacitors chosen by voltage alone overheat at several amps RMS",
+  "Coils placed side by side on parallel axes couple and spoil isolation",
+  "Detector reading one end of the resistor to ground alarms all the time",
+  "Shutdown wired to the imbalance alarm, defeating the redundancy"
+ ],
+ "length_band": "medium",
+ "idea_id": "rf-transmit-18",
+ "left_open": [
+  "network topology",
+  "air-core or powdered-iron inductors",
+  "connector type",
+  "detector method",
+  "relay or solid-state loop contact",
+  "flange temperature sensor type",
+  "whether the overtemperature trip latches or recovers by itself"
+ ],
+ "arithmetic": [
+  "L = 70.7/(2 pi 475k) = 23.7 uH; C = 1/(2 pi 475k 70.7) = 4.74 nF; output 9.48 nF",
+  "Output: sqrt(1000 x 50) = 224 V RMS, 4.47 A; input 158 V, 3.16 A",
+  "Input capacitor 158/70.7 = 2.24 A; output capacitor bank 224/35.4 = 6.3 A; inductor sqrt(2.24^2 + 3.16^2) = 3.87 A RMS, 274 V RMS",
+  "2:1 SWR: peak voltage and current x 1.33, so 316 V peak becomes 420 V",
+  "Coils at Q 200: 0.35 ohm x 3.87^2 = 5.3 W each, 10.6 W total, 0.05 dB; the 0.1 dB limit is 23 W",
+  "One module dead: 250 W to load, 250 W in 100 ohm = 158 V, 1.58 A",
+  "25 W in 100 ohm = 50 V RMS across it, against 158 V common mode",
+  "Mismatch: 10 degrees of phase error gives sin^2(5 deg) x 1000 = 7.6 W, below the 25 W threshold",
+  "Nodal model of the lumped Wilkinson: one module dead gives 247 W out and 249 W in the resistor, whether the dead port is matched, open or short; isolation is above 40 dB into 50 ohm but only about 14 to 17 dB into 2:1 SWR, so the 25 dB figure applies to a matched load"
+ ]
+}

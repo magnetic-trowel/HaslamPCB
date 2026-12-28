@@ -1,0 +1,75 @@
+{
+ "slug": "panel-meter-24-branch-three-phase",
+ "title": "24-circuit energy meter for one distribution board",
+ "domain": "mains-offline",
+ "summary": "Self-powered 24-CT, three-voltage panel energy meter with simultaneous sampling and Ethernet.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/CircuitSetup/Expandable-6-Channel-ESP32-Energy-Meter",
+   "what": "README: six channels per board, AC-AC adapters as voltage references, 720 mV/33 mA limits, burden jumpers to cut"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010243",
+   "what": "three-phase CT metering with a standalone ADC, 8 kHz sampling, class 0.1 from 10 mA to 100 A"
+  },
+  {
+   "url": "https://docs.openenergymonitor.org/electricity-monitoring/ct-sensors/introduction.html",
+   "what": "burden needs the dangerous voltage of an open CT, and that some CTs include protective Zener diodes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads131m08.pdf",
+   "what": "8-channel simultaneous 24-bit ADC, programmable channel phase delay, -120 dB crosstalk"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "mixed-signal",
+  "dense-connector-pinout",
+  "mains-isolation",
+  "ethernet",
+  "creepage"
+ ],
+ "distinct_because": "27 channels across several converters must sample in step, with 24 field-pluggable CT pairs on one edge that must stay touch-safe beside a direct mains voltage input.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 4,
+ "voltages": "230/400 V AC in; low-voltage logic and analog rails, isolated",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "At least 27 simultaneously sampled channels with one shared clock and a common sync across converters",
+  "Burden permanently fitted on the board, with input protection that survives a live CT re-plugged from its 20 V clamped state",
+  "Reinforced isolation between the mains voltage dividers and the CT/Ethernet side",
+  "Supply that starts from any one phase and neutral, with surge protection and fusing",
+  "Per-channel gain and phase calibration, stored in nonvolatile memory",
+  "Differential, matched CT inputs with adjacent-channel crosstalk below about -80 dB",
+  "Power-fail detection with hold-up to save totals"
+ ],
+ "traps": [
+  "A removable or switched burden that lets a connected CT rise to its clamp voltage",
+  "Treating CT insulation alone as the barrier without checking its rating",
+  "Free-running clocks on separate converters",
+  "Anti-alias filters whose delay differs between voltage and current channels"
+ ],
+ "length_band": "terse",
+ "idea_id": "mains-offline-10",
+ "left_open": [
+  "converter type and count",
+  "where the isolation barrier sits",
+  "input protection against re-plugged CTs",
+  "processor",
+  "installation category and surge level (unstated; CAT III is the sensible reading)",
+  "single or two-level terminals"
+ ],
+ "arithmetic": [
+  "phase error 0.1 deg = 1.745 mrad x tan(60 deg) = 0.30 %",
+  "0.1 deg at 50 Hz = 5.6 us",
+  "100 A:50 mA gives 0.5 mA at 1 A",
+  "1 % of 1 A against 100 A = 1e-4 = -80 dB crosstalk",
+  "24 + 3 = 27 channels: four 8-channel converters",
+  "48 x 3.5 mm pitch = 168 mm, inside 210 mm",
+  "ADS131M08 checked: about 7000 in stock at JLCPCB",
+  "1 % is after per-channel calibration: clip-on transformer phase error is commonly far above 0.1 deg, so the board cannot meet it uncalibrated"
+ ]
+}

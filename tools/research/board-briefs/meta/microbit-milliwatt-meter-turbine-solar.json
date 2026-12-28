@@ -1,0 +1,72 @@
+{
+ "slug": "microbit-milliwatt-meter-turbine-solar",
+ "title": "Milliwatt meter for the micro:bit, for model wind turbines and solar panels",
+ "domain": "easy-small-hosts",
+ "summary": "School board with a micro:bit edge socket that measures power from a model turbine or panel into a knob-adjustable load and survives reversal and overvoltage.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://tech.microbit.org/hardware/edgeconnector/",
+   "what": "edge connector pitch, I2C on P19/P20 with 4.7k pull-ups already fitted"
+  },
+  {
+   "url": "https://tech.microbit.org/hardware/powersupply/",
+   "what": "accessory current about 90 mA on V1, 190 mA on V2; 3.6 V maximum"
+  },
+  {
+   "url": "https://tech.microbit.org/hardware/i2c/",
+   "what": "I2C addresses already used by on-board sensors and interface chip"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+   "what": "an I2C power monitor with 0-36 V bus range, 2.7-5.5 V supply and 1.25 mV bus step"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "energy-harvesting",
+  "mechanical-constraint",
+  "thermal"
+ ],
+ "distinct_because": "A milliwatt source leaves no voltage to spend on protection or load control, yet the same sockets must take a reversed or 20 V source.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "0-6 V measured, up to +/-20 V abuse; 3.3 V from micro:bit",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "BBC micro:bit"
+ ],
+ "good_design_must": [
+  "Total series drop under 100 mV at 500 mA, so no series diode in the measured path",
+  "Resolve about 0.1 mA and a few mV, with shunt amplifier offset small against 1 V and 20 mA",
+  "Voltage sensed at a point where the shunt and switch drop does not falsify the power reading",
+  "Block or safely absorb 20 V and 1 A of either polarity for a minute without raising the 3 V rail",
+  "Load element rated for more than 3 W with its hot surface away from fingers, and still able to draw current from a 1 V source",
+  "I2C address clear of 0x19, 0x1E, 0x70 and 0x72 and no strong extra pull-ups",
+  "Total supply draw well under 90 mA so it also suits a V1 micro:bit",
+  "80-way 1.27 mm edge socket holds the micro:bit upright with display and buttons visible"
+ ],
+ "traps": [
+  "An ordinary potentiometer as the load burns out near its low-resistance end",
+  "A series Schottky for reversal takes 0.3 V from a 1 V turbine",
+  "A clamp diode into the 3 V rail lifts the micro:bit above 3.6 V",
+  "A shunt clamp sized for a spike, not for a minute at several watts"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-small-hosts-12",
+ "left_open": [
+  "monitor chip and shunt",
+  "disconnect or clamp for overvoltage",
+  "electronic or resistive load",
+  "board size",
+  "whether reversed sources are also measured"
+ ],
+ "arithmetic": [
+  "6 V x 0.5 A = 3 W in the load; 1 V x 20 mA = 20 mW",
+  "0.1 ohm shunt: 50 mV and 25 mW at 0.5 A, leaving 50 mV for switch and contacts",
+  "20 mW to 21 mW is 5%: 1 mA at 1 V, or 100 uV across 0.1 ohm, 40 steps of 2.5 uV",
+  "Drill source of 20 V open and 1 A short looks like 20 ohm: worst power in a clamp is 10 V x 0.5 A = 5 W; at a 7 V clamp 0.65 A x 7 V = 4.6 W",
+  "Meter and light a few mA against a 90 mA V1 allowance"
+ ]
+}

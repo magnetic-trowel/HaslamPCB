@@ -1,0 +1,73 @@
+{
+ "slug": "student-micro-turbine-controller",
+ "title": "Engine controller for our student-built micro gas turbine",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-20",
+ "length_band": "long",
+ "summary": "Micro gas turbine controller with grounded thermocouples, coil speed pickup, fuel and starter drives, and processor-independent overspeed shutdown beside a 10 kV igniter.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.eurocircuits.com/student-projects/tu-delft-eco-runner-builds-fuel-flexible-micro-turbine-car/",
+   "what": "A student team's main control board functions (temperature, pressure, flow, motor, fuel, driver interface) and repeated failure of 10 kV ignition boards"
+  },
+  {
+   "url": "https://www.colorado.edu/aerospace/sites/default/files/attached-files/specs_pdd_signed.pdf",
+   "what": "Student project replacing a closed model-jet ECU: 0-130,000 rpm input, starter, igniter, pump, solenoid outputs, complaints about locked parameters"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0934/6224/files/Rabbit-SE-Manual.pdf",
+   "what": "Model turbine manual: 152,000 rpm, hot-start advice to isolate fuel but keep the starter running"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "emi-sensitive",
+  "safety-interlock",
+  "isolation-signal",
+  "motor-drive",
+  "inductive-load"
+ ],
+ "distinct_because": "Casing-grounded microvolt sensors and a tiny speed signal must stay valid during ignition, while a separate hardware chain cuts fuel but preserves cool-down cranking.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "8-14.6 V in; 5 V, 3.3 V; isolated sensor supply",
+ "max_current_A": 30,
+ "named_parts": [
+  "STM32 family"
+ ],
+ "good_design_must": [
+  "Tolerate all four grounded junctions sharing a casing that moves relative to battery negative, by isolation or adequate common-mode range, with no loop between channels",
+  "Filter thermocouple inputs against spark bursts and keep cold-junction sensing at the terminals",
+  "Condition the pickup over at least 50 mV to 1.3 V peak with hysteresis or adaptive threshold and input clamping",
+  "Implement overspeed, stop loop and processor-alive as a latched hardware chain that removes power from valves and pump",
+  "Decay solenoid current quickly with a clamp above battery voltage rather than a plain freewheel diode",
+  "Keep starter drive available after a fuel trip and hold the board supply until cool-down ends",
+  "Ride through the 8 V crank dip with logic and trip chain in regulation",
+  "Isolate or otherwise harden the igniter command, and address the USB ground path"
+ ],
+ "traps": [
+  "Non-isolated differential thermocouple inputs with four casing-grounded probes",
+  "Declaring lost speed as a fault at zero speed, or masking it so that it never trips",
+  "A freewheel diode that delays valve closure by many milliseconds",
+  "A stop loop that also cuts the starter and board power"
+ ],
+ "arithmetic": [
+  "115,000 rpm = 1917 Hz, 0.52 ms per turn; two or three periods give a decision in under 2 ms of the 5 ms budget",
+  "Pickup voltage scales with speed: 50 mV * 105,000/5,000 = 1.05 V",
+  "5 °C at about 41 uV/°C = 0.2 mV; 700 °C is about 29 mV and 850 °C about 35 mV",
+  "Load: 10 A starter + 3 A pump + 1.4 A valves + 0.5 A logic = 15 A cranking; 25 A locked starter gives about 30 A",
+  "Overspeed estimate: assumed inertia 3e-5 kg m2, 105k to 115k rpm needs about 0.36 kJ, 0.12 s at 3 kW surplus",
+  "Logging: 12 channels * 4 bytes * 100 Hz = 4.8 kB/s"
+ ],
+ "left_open": [
+  "Isolation architecture for sensors",
+  "Speed input conditioning and independent overspeed circuit",
+  "Trip self-test method",
+  "Motor and valve driver types, reverse-battery scheme",
+  "Specific STM32 and thermocouple converter",
+  "Connector family"
+ ],
+ "notes": "The idea's millisecond flame-out cut was dropped: thermocouple lag makes it impossible, so only overspeed is fast. Starter, pump, valve, igniter input and pickup figures are plausible customer values for this engine size, not taken from a source. Locking wire connectors may be hand-fitted."
+}

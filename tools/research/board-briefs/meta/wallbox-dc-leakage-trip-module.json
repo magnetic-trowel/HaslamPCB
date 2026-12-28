@@ -1,0 +1,72 @@
+{
+  "slug": "wallbox-dc-leakage-trip-module",
+  "title": "Residual current module, 6 mA DC / 30 mA AC, for a wallbox",
+  "domain": "ev-charging",
+  "idea_id": "ev-charging-05",
+  "length_band": "terse",
+  "audience": "professional",
+  "summary": "Residual-current daughterboard with separate fail-safe DC and AC trip outputs for an EV wallbox.",
+  "sources": [
+    {
+      "url": "https://www.ti.com/tool/TIDA-010237",
+      "what": "Opened: discrete detector, 6 mA DC / 30 mA rms AC thresholds from IEC 62752 and IEC 62955, H-bridge driving the core in and out of saturation"
+    },
+    {
+      "url": "https://www.ti.com/lit/pdf/TIDUF03",
+      "what": "Opened design guide: 12 V supply, 25/20 mm nanocrystalline core with two 100-turn windings, 600-800 Hz oscillation, 47 ms response at 6 mA DC, 11 ms at 30 mA AC, +/-0.26 mA drift, duty-cycle sensing found too noisy"
+    },
+    {
+      "url": "https://go.mail-archive.com/ev@lists.evdl.org/msg36432.html",
+      "what": "Opened: charger ground-fault self-test nuisance-trips upstream protection"
+    }
+  ],
+  "challenges": [
+    "precision-adc",
+    "low-noise-analog",
+    "mains-isolation",
+    "safety-interlock",
+    "emi-sensitive",
+    "inductive-load"
+  ],
+  "distinct_because": "The measurand is the milliamp sum of conductors carrying 32 A each, sensed in a core that the board itself saturates, with a fail-safe trip.",
+  "size_class": "M",
+  "est_parts": 75,
+  "est_layers": 4,
+  "voltages": "12 V in; 3.3-5 V analog",
+  "max_current_A": 0.3,
+  "named_parts": [],
+  "good_design_must": [
+    "Sensing method that responds to smooth DC of both polarities (normally a fluxgate); if so, core driven symmetrically into saturation both ways, with saturation sensing or adequate fixed drive",
+    "Separate filtering for the DC and 50/60 Hz AC channels, both rejecting the excitation frequency",
+    "Window detection so both DC polarities trip",
+    "Trip outputs whose idle, unpowered and unplugged states all read as tripped, with the main-board pull stated, plus detection of an open winding",
+    "Dedicated test winding or test current local to the core for both channels",
+    "Clearance between the aperture with mains wires and low-voltage circuitry suited to insulated conductors, slots or barriers as needed",
+    "Core mounting that centres the conductor bundle",
+    "Stable reference and trim for the thresholds"
+  ],
+  "traps": [
+    "Using a plain current transformer that saturates and goes blind with DC",
+    "Excitation asymmetry read as DC leakage",
+    "AC filter too slow for the 40 ms limit or too weak against excitation ripple",
+    "Open-drain output that floats healthy when the module is dead"
+  ],
+  "left_open": [
+    "sensing method (fluxgate expected)",
+    "turns and excitation frequency",
+    "comparator or MCU decision logic",
+    "ADC or analog window comparators",
+    "demagnetising method",
+    "board size and connector type",
+    "magnetic shield",
+    "certification margin",
+    "whether trip outputs latch or follow the fault"
+  ],
+  "arithmetic": [
+    "5 mA / 32 A = 156 ppm",
+    "Four 5 mm wires fit a 12.1 mm circle (2.414 x 5), inside a 20 mm core opening with insulation to spare",
+    "DC band 4-6 mA leaves +/-1 mA about 5 mA; the published design drifted +/-0.26 mA",
+    "Published responses of 47 ms (6 mA DC) and 11 ms (30 mA AC) show 100 ms and 40 ms are reachable",
+    "12 V x 100 mA = 1.2 W budget; 12 V across a 1 kohm burden is 12 mA of drive"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "rail-clamp-track-tone-meter",
+ "title": "Handheld rail current meter for audio-frequency track circuits",
+ "domain": "src-field-engineers",
+ "summary": "Battery handheld that measures milliamp FSK track-circuit tones with a Rogowski belt beside 1000 A of traction current.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Track_circuit",
+   "what": "traction return of thousands of amperes; UM71 tones 1700/2000/2300/2600 Hz; modulation at tone/128; shunt failures"
+  },
+  {
+   "url": "https://web.archive.org/web/2012id_/http://extranet.artc.com.au/docs/eng/signal/procedures/examination/SES06.pdf",
+   "what": "UM71 certification: 0.15 ohm test shunt, frequency-selective voltmeter needed, receiver levels of 60 to 350 mV"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rogowski_coil",
+   "what": "output proportional to rate of change of current; integration"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "emi-sensitive",
+  "mixed-signal",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "A microvolt FSK tone is recovered between traction harmonics 50 Hz away, with a 50 Hz blocker four to five decades larger at the same input.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "3.6-6.4 V from 4 AA; 3.3 V digital; low-noise analog rail",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "No integrator ahead of 50 Hz rejection: use the coil's own rise with frequency, and high-pass or band-pass before most of the gain",
+  "Input stage linear with 100 mV rms at 50 Hz (more with crest factor) while resolving about 3 uV at 1.7 kHz",
+  "Digital selectivity that passes the FSK sidebands but gives at least 70 dB at the nearest odd harmonics, 50 Hz away",
+  "Gain ranges covering 1 mA to 5 A with an overload detector ahead of the filters",
+  "High input impedance on the voltage leads at the tone, with series protection and clamps for 250 V",
+  "No excitation, bias or converter ripple leaking into the rails",
+  "Switching supply and display noise kept out of 1.6-2.7 kHz",
+  "Low-noise input matched to the belt impedance, with electrostatic screening of the lead maintained to the board"
+ ],
+ "traps": [
+  "Integrating first and saturating on 50 Hz",
+  "Very narrow lock-in that reads low or flickers on the warbling tone",
+  "Hiding overload behind a plausible filtered value",
+  "Low input impedance that acts as a shunt"
+ ],
+ "left_open": [
+  "ADC and gain ranging",
+  "analog versus digital share of filtering",
+  "processor",
+  "display type",
+  "whether both inputs are measured at once",
+  "auto power-off and battery indication"
+ ],
+ "arithmetic": [
+  "Belt: 0.1 mV/A at 50 Hz; x 34 at 1700 Hz = 3.4 mV/A, so 1 mA = 3.4 uV and 5 A = 17 mV (26 mV at 2600 Hz)",
+  "1000 A at 50 Hz = 100 mV rms, 29000 times the 1 mA signal (89 dB); 120 dB as current, 31 dB given back by the belt",
+  "1700, 2000, 2300 and 2600 Hz are even multiples of 50 Hz (34, 40, 46, 52), so odd harmonics fall at +/-50 Hz",
+  "1 A at 1750 Hz against a 1 mA reading is 60 dB; at 60 dB rejection the residue is still 1 mA, the whole 5 % budget at 20 mA, so aim for 70 dB or more",
+  "Modulation 1700/128 = 13.3 Hz to 2600/128 = 20.3 Hz; +/-11 Hz deviation is recalled for UM71-type systems, not found in the opened sources",
+  "10 nV/rtHz over 60 Hz = 77 nV, about 23 uA equivalent",
+  "AA 2000 mAh over 8 h allows 250 mA"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-field-engineers-07"
+}

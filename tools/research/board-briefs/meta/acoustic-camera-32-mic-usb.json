@@ -1,0 +1,75 @@
+{
+ "slug": "acoustic-camera-32-mic-usb",
+ "title": "32-microphone array for a build-your-own acoustic camera",
+ "domain": "audio-digital",
+ "summary": "Flat 200 mm panel of 32 synchronous PDM microphones around a camera hole, streaming raw channels and camera video over one high-speed USB cable.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://docs.soundimports.eu/UMA-16%20v2%20User%20Manual.pdf",
+   "what": "commercial 16-mic array: 42 mm uniform grid, PDM to USB Audio Class 2 up to 48 kHz, USB powered, camera use"
+  },
+  {
+   "url": "https://github.com/dinuxbg/beaglemic",
+   "what": "16-channel PDM capture, two mics per data line on opposite edges, 2.273 MHz clock"
+  },
+  {
+   "url": "https://www.hackster.io/dinux/16-microphone-array-using-pocketbeagle-63b814",
+   "what": "search result only, from the idea notes: half the microphones silent"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/mp34dt05-a.pdf",
+   "what": "typical PDM mic: 1.2-3.25 MHz clock, data valid up to 105 ns with 100 pF load"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "usb-hs",
+  "sensor-placement",
+  "odd-outline",
+  "clock-jitter",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "One multi-megahertz clock must reach 32 acoustically fixed positions over a 200 mm panel with clean edges and a narrow data window, while the front stays bare.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V and core rails",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Buffered clock distribution with several terminated branches rather than one unterminated net to 32 loads",
+  "Pairs of microphones on 16 data lines with select pins strapped oppositely, sampled late enough for about 105 ns valid delay",
+  "Bottom-port microphones on the back with unplugged acoustic holes, or an equally flat front",
+  "High-speed USB hub so audio and camera share the cable, with 90 ohm differential pairs",
+  "Filtered low-noise microphone supply separated from hub, camera and core converters",
+  "Irregular layout with about 20 mm minimum spacing and a delivered coordinate/channel table",
+  "Total 5 V draw below 500 mA with the camera on, with camera port current limiting",
+  "ESD protection on USB and a USB firmware recovery path"
+ ],
+ "traps": [
+  "Length-matching the clock to picoseconds while leaving stubs that ring",
+  "Sampling data on the clock edge and reading the partner microphone",
+  "Solder paste, mask or via plugging in the acoustic port",
+  "Forgetting the hub, so two cables are needed"
+ ],
+ "length_band": "medium",
+ "idea_id": "audio-digital-08",
+ "left_open": [
+  "capture device and USB audio engine",
+  "microphone part and exact clock rate",
+  "array pattern",
+  "clock tree topology",
+  "hub and rails",
+  "camera connector type and camera fixing holes, which vary between 38 mm modules"
+ ],
+ "arithmetic": [
+  "32 x 24 x 48 kHz = 36.9 Mbit/s; full-speed USB is 12",
+  "At high speed: 6 samples x 32 x 4 bytes = 768 bytes per 125 us, inside one 1024-byte isochronous transaction (7 samples = 896)",
+  "3.072 MHz half period = 163 ns, less 105 ns valid delay = 58 ns; at 2.4 MHz 208 - 105 = 103 ns",
+  "200 mm of trace is about 1.3 ns = 0.45 um of sound travel, negligible",
+  "Half wavelength at 8 kHz = 343/16000 = 21 mm",
+  "Disc of 190 mm: 28350 mm2 / 32 = 886 mm2 per mic, about 30 mm mean pitch, so 20 mm minimum fits",
+  "32 mics x 0.65 mA = 21 mA; camera 200 mA leaves about 280 mA at 5 V (1.4 W) for hub and bridge"
+ ]
+}

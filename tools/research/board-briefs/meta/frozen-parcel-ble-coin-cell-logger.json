@@ -1,0 +1,78 @@
+{
+ "slug": "frozen-parcel-ble-coin-cell-logger",
+ "title": "Temperature logger label for frozen parcels",
+ "domain": "wireless-short",
+ "summary": "Label-sized BLE temperature logger that keeps advertising for 60 days at -30 °C from a single CR2032.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://energy.panasonic.com/dam/master/pdf/en/datasheet/lithium/CR2032_Datasheet_EN.pdf",
+   "what": "225 mAh, -30 to +85 °C rating; load curves at 50 % depth and -10 °C fall from about 2.87 V at light load to about 2.42 V into 1 kohm; no curve colder than -10 °C"
+  },
+  {
+   "url": "https://novelbits.io/battery-percentage-bluetooth-le-brownout/",
+   "what": "about 10 ohm fresh, over 100 ohm near empty; 15 mA through 90 ohm example of radio brownout"
+  },
+  {
+   "url": "https://www.ti.com/lit/wp/swra349/swra349.pdf",
+   "what": "parallel capacitor is the most effective way to use a CR2032 with radio pulses; usable IR limits of about 30 and 60 ohm at 30 and 15 mA"
+  },
+  {
+   "url": "https://my.avnet.com/abacus/resources/article/extending-battery-lifetime-in-wireless-applications-using-supercapacitors/",
+   "what": "30 mA pulses cut usable CR2032 capacity; supercapacitor averaging"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "rf-2g4",
+  "antenna-pcb",
+  "harsh-environment",
+  "sensor-placement"
+ ],
+ "distinct_because": "The supply impedance of a deep-frozen coin cell, not average current, sets the design: radio, flash and LED bursts must come from storage whose cold behaviour and leakage are both acceptable.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "CR2032, about 2.0-3.0 V under cold load",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "CR2032"
+ ],
+ "good_design_must": [
+  "Local reservoir sized for the charge of a full advertising event, log write and LED flash with effective capacitance at bias, temperature and age, keeping the radio chip above its minimum supply",
+  "Reservoir leakage included in the 20 µA budget and in the drawer-storage budget",
+  "Source resistance well above 200 ohm assumed at -30 °C, with recharge between bursts and a sequenced connection transfer rather than continuous radio use",
+  "All parts, including cell, crystal and storage, rated to -30 °C or below",
+  "Antenna at a board edge clear of the cell and its holder, with matching provision and tolerance to frozen or foil-covered goods",
+  "Temperature sensor accurate to 0.5 °C over -30 to +10 °C, thermally separated from the radio and the button",
+  "Moisture protection of the sensor, button and crystal nodes",
+  "LED visible from a sagging cell and pulsed from the reservoir"
+ ],
+ "traps": [
+  "Checking only average current and room-temperature cell resistance",
+  "Counting the marked value of a small high-value ceramic, or adding a large leaky capacitor",
+  "Placing the antenna beside the metal cell",
+  "Attempting a full-speed log download from the cell at -30 °C with no pacing"
+ ],
+ "length_band": "terse",
+ "idea_id": "wireless-short-22",
+ "left_open": [
+  "radio chip",
+  "reservoir type and whether charge current is limited",
+  "sensor type",
+  "antenna type",
+  "LED colours and drive",
+  "cell holder or tabs",
+  "how the unit is switched from storage to logging",
+  "coating or sleeve"
+ ],
+ "arithmetic": [
+  "60 days = 1440 h; 20 µA x 1440 h = 28.8 mAh, against 225 mAh nominal",
+  "2 µA storage for 8760 h = 17.5 mAh; both together about 46 mAh",
+  "Read from the maker's curve: (2.87-2.42) V / 2.4 mA = about 190 ohm at -10 °C, half used, steady load",
+  "5 mA x 200 ohm = 1.0 V sag; 2.7 V cell falls to 1.7 V, the usual radio-chip minimum",
+  "Advertising event about 20 µC (estimate); every 3 s = about 7 µA; 200 mV droop needs 100 µF effective",
+  "60 d x 288 records x 2 bytes = 35 kB of log",
+  "Cell 3.2 mm + 0.8 mm board leaves 1 mm in a 5 mm stack; a cut-out for the cell gives more"
+ ]
+}

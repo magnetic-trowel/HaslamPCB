@@ -1,0 +1,65 @@
+{
+ "slug": "classroom-buck-capacitor-bias",
+ "title": "Classroom buck that shows ceramic capacitors disappearing",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-20",
+ "length_band": "terse",
+ "audience": "education",
+ "summary": "24 V to 3-18 V, 3 A teaching buck with hand-switched ceramic, polymer and electrolytic output banks that makes DC-bias capacitance loss visible.",
+ "sources": [
+  {
+   "url": "https://tahmidmc.blogspot.com/2025/08/why-is-my-buck-output-ripple-higher.html",
+   "what": "Opened: 50 uF nominal ceramic fell to about 34 uF at 5 V and 19.7 uF at 10 V bias; ripple 0.75 V against 0.45 V predicted at 5 V out, 2.7 V against 0.9 V at 10 V out, 50 kHz"
+  },
+  {
+   "url": "https://hackaday.com/2025/08/10/coping-with-disappearing-capacitance-in-a-buck-converter/",
+   "what": "Opened: summary of the same measurement and why it surprises people"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slyt639/slyt639.pdf",
+   "what": "Opened: ESR and capacitance trade-offs of ceramic, polymer and electrolytic outputs, and loop stability"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "mechanical-constraint",
+  "thermal"
+ ],
+ "distinct_because": "The loop must stay stable across swappable capacitor types, and the selection and probing hardware must not hide milliohm-level differences.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "24 V in; 3-18 V out",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Fixed-frequency operation with no pulse skipping or foldback at 1.5-3 A over 3-18 V output",
+  "Compensation checked for every bank alone, all banks together and none selected, including the biased-down ceramic value",
+  "Bank switches rated for capacitor inrush, with low contact resistance, or current limiting for a discharged bank that is bypassed in normal use",
+  "Coaxial or spring-ground probe points directly at the output and switching node",
+  "Equal marked capacitance in the three banks, each rated above 18 V with margin",
+  "Output short, input reversal and inductor saturation survived without damage",
+  "Bank path impedance equal enough that comparisons are fair"
+ ],
+ "traps": [
+  "Capacitor selector placed on long traces, so ripple is set by switch inductance",
+  "Hot-switching an empty bank welding a slide switch or upsetting the converter",
+  "Automatic light-load mode changing ripple frequency during the demonstration",
+  "A small always-fitted ceramic hiding or confusing the experiment without being labelled"
+ ],
+ "left_open": [
+  "switching frequency and inductor",
+  "controller or integrated regulator",
+  "bank capacitance value",
+  "switch type and any precharge scheme",
+  "whether a small permanent output capacitor is fitted",
+  "board size"
+ ],
+ "arithmetic": [
+  "Ripple current is proportional to Vout(1-Vout/Vin): 6 x 0.75 = 4.5 V and 18 x 0.25 = 4.5 V at 24 V in, so equal",
+  "18 V x 3 A = 54 W out; at 90 % 60 W or 2.5 A in, inside a 4 A supply",
+  "Example: 1.2 A p-p at 100 kHz into 44 uF = 34 mV; with 75 % bias loss 136 mV, visible on a cheap scope",
+  "20 mohm of contact resistance x 1.2 A p-p = 24 mV, comparable with the nominal ceramic ripple"
+ ]
+}

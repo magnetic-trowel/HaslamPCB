@@ -1,0 +1,75 @@
+{
+ "slug": "uhf-rfid-reader-carrier-null",
+ "title": "UHF RFID reader core that puts up with a bad antenna",
+ "domain": "wireless-short",
+ "summary": "1 W EPC Gen2 reader core with a firmware-tuned reflected-carrier canceller, single SMA antenna and USB or UART host.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://sarjaweb.vtt.fi/julkaisut/muut/2009/Reader-MWCL2009.pdf",
+   "what": "Read: reader with reflected power canceller, 15 dBm input compression and noise figures under incident carrier"
+  },
+  {
+   "url": "https://mdpi.com/2079-9292/11/15/2311",
+   "what": "Read: 20 dB coupler isolation plus 38 dB cancellation, search converging in under 0.5 ms"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/st25ru3993.pdf",
+   "what": "Read: 840-960 MHz reader chip, internal PA 20 dBm, mixer sensitivity -67/-77 dBm, 9 dBm compression, 3.0-3.6 V"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "low-noise-analog",
+  "thermal",
+  "emi-source",
+  "usb-fs",
+  "mixed-signal"
+ ],
+ "distinct_because": "The blocker is the board's own carrier returned by the antenna, so a tunable vector null has to stay deep beside a hot 1 W amplifier.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "12 V +/-10 % in, 5 V USB; PA rail, 5 V, 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [
+  "ST25RU3993 (customer supplied)",
+  "STM32 or similar"
+ ],
+ "good_design_must": [
+  "Separate transmit and receive with a coupler or circulator rated for full reflection at 30 dBm",
+  "Vector canceller with enough amplitude range for a 6 dB return loss at every phase and step size fine enough for 25 dB of null",
+  "Residual-carrier detector readable by the MCU",
+  "Take the cancel sample from the same carrier, after the PA, so its noise is correlated",
+  "Low-noise PA and synthesiser supplies with converter ripple well below tag-reply level",
+  "PA heat path to the base plate through the board, with the reference oscillator kept away from it",
+  "Hardware interlock so USB-only power cannot enable the PA",
+  "Region strap plus region-specific filter fitting"
+ ],
+ "traps": [
+  "Null range sized for a good antenna only",
+  "Coarse phase or attenuator steps that cap the null near 15-20 dB",
+  "Sampling the cancel signal before the PA, leaving PA noise uncancelled",
+  "Cooling fixed only by air in a sealed plastic case"
+ ],
+ "length_band": "medium",
+ "idea_id": "wireless-short-10",
+ "left_open": [
+  "Coupler or circulator",
+  "vector modulator, or switched attenuator and phase shifter",
+  "power amplifier part",
+  "whether a low-noise amplifier follows the null",
+  "residual detector",
+  "supply topology",
+  "shield type"
+ ],
+ "arithmetic": [
+  "30 dBm - 10 dB return loss = 20 dBm; 20 - (-70) = 90 dB",
+  "6 dB return loss gives 24 dBm back; behind a 10 dB coupler 14 dBm; minus 25 dB null = -11 dBm, well below the chip's 9 dBm compression",
+  "-70 dBm reply behind a 10 dB coupler is -80 dBm, 3 dB beyond the chip's -77 dBm, so either a tighter coupling or gain after the null is needed",
+  "25 dB null needs total vector error below 5.6 %, about 0.5 dB or 3.2 degrees when one error dominates",
+  "About 31 dBm (1.26 W) at the PA for 30 dBm at the SMA; at 35-40 % efficiency 3.2-3.6 W DC, about 2-2.3 W heat in the PA",
+  "Total about 5 W with reader chip, MCU and conversion loss: 0.45 A at 10.8 V",
+  "JLCPCB lookup: ST25RU3993 listed with zero stock, so consigned"
+ ]
+}

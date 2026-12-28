@@ -1,0 +1,79 @@
+{
+ "slug": "phone-tap-epaper-bin-label",
+ "title": "Batteryless e-paper bin label, written by phone",
+ "domain": "energy-harvest",
+ "summary": "NFC-powered 2.13 inch e-paper shelf label that banks the energy for a whole refresh before starting it, with a printed coil around a metal-bearing panel.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.st.com/resource/en/application_note/an4913-energy-harvesting-delivery-impact-on-st25dvi2c-series-behavior-during-rf-communication-stmicroelectronics.pdf",
+   "what": "measured harvest from an NFC tag chip on a class 1 antenna: about 2-13 mW over 0.5-5.5 A/m, less when communication must continue"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/st25dv04k.pdf",
+   "what": "28.5 pF internal tuning, unregulated harvest output, communication not guaranteed during harvesting"
+  },
+  {
+   "url": "https://www.good-display.com/product/391.html",
+   "what": "2.13 inch 250x122 panel, SSD1680Z, 59.2x29.2x1.0 mm, 3 s full refresh, 10.5 mW, 0-50 C"
+  },
+  {
+   "url": "https://www.waveshare.com/wiki/2.13inch_e-Paper_HAT_Manual",
+   "what": "same size panel: 2 s refresh at 26.4 mW typical"
+  },
+  {
+   "url": "https://www.waveshare.com/2.13inch-nfc-powered-e-paper.htm",
+   "what": "a phone-powered batteryless 2.13 inch display exists, so the energy budget is achievable"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "antenna-pcb",
+  "energy-harvesting",
+  "display-interface",
+  "power-boost",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A few milliwatts must be banked into a guaranteed all-or-nothing refresh while the display itself detunes the coil that supplies it.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "harvested, unregulated about 2-5 V; about 3 V logic; panel rails about +/-15 V and gate +/-20 V",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "2.13 inch 250x122 e-paper panel with SSD1680-type controller"
+ ],
+ "good_design_must": [
+  "Coil and tuning set with the panel and ferrite in place, with a way to trim resonance",
+  "Storage sized for a full refresh plus controller and converter losses over its usable voltage window, not nominal capacitance",
+  "Refresh gated by a measured stored voltage, never by a fixed delay",
+  "Controller and tag held off or in reset until the rail is valid, with no lock-up on a slow ramp",
+  "Harvest and data phases sequenced, since heavy harvesting can break communication",
+  "Local reservoir for the panel boost converter so its pulses do not brown out the logic",
+  "Storage leakage and charge-path loss small against a few milliwatts, with overvoltage limiting in a strong field",
+  "Total stack including panel within 5 mm and no solid copper filling the coil area"
+ ],
+ "traps": [
+  "Starting the refresh from the live field and leaving a half-written image",
+  "Ground copper or the panel closing a shorted turn inside the coil",
+  "Large empty capacitor loading the harvester so the tag never starts talking",
+  "Coil tuned bare, then detuned by the panel and a steel shelf"
+ ],
+ "length_band": "terse",
+ "idea_id": "energy-harvest-17",
+ "left_open": [
+  "tag chip and air protocol",
+  "controller",
+  "storage type and voltage",
+  "coil geometry relative to panel",
+  "how the user is told it is safe to lift",
+  "programming access"
+ ],
+ "arithmetic": [
+  "Picture: 250 x 122 padded to 128 bits = 4000 bytes, 32 kbit; about 1.2 s at 26 kbit/s before overhead",
+  "Refresh: 10.5 mW x 3 s = 32 mJ; 26.4 mW x 2 s = 53 mJ",
+  "6 mW x 20 s = 120 mJ; less about 3 s of transfer with no harvest (18 mJ) leaves 102 mJ; need 55 mJ at 75 % efficiency (73 mJ) plus roughly 10-20 mJ for the controller moving the picture, so about 10 mJ spare at worst",
+  "Storage example: 73 mJ between 5 V and 2.5 V needs 7.8 mF",
+  "75 x 42 mm leaves about 8 mm and 6 mm per side around the 59.2 x 29.2 mm glass"
+ ]
+}

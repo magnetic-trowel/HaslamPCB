@@ -1,0 +1,71 @@
+{
+ "slug": "torus-64-riscv-teaching-machine",
+ "title": "A 64-processor machine students can see thinking",
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-03",
+ "length_band": "medium",
+ "summary": "Desk-size teaching computer: 64 CH32V003 nodes in an 8x8 torus with nearest-neighbour links only, common clock and start, per-node programming, RGB lights and a USB-C host MCU.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/05/07/256-core-risc-v-megacluster/",
+   "what": "256-core hobby cluster: crowded 16-participant bus, and LEDs showing that RC oscillators disagree"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ee0c77ddc50063d144978a55793d7fa.pdf",
+   "what": "CH32V003 datasheet: 18 I/O, 4-25 MHz external clock, PLL x2, 6.4 mA typical run current at 48 MHz and 3.3 V"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/cnlohr/ch32fun/master/README.md",
+   "what": "Open toolchain; programming and debug need the SWIO pin PD1 reserved"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "fine-pitch",
+  "clock-jitter",
+  "power-buck",
+  "led-matrix",
+  "usb-fs"
+ ],
+ "distinct_because": "The board is mostly interconnect: 128 point-to-point links with wrap-around, plus clock, start and debug fanout to 64 identical nodes, instead of a shared bus.",
+ "size_class": "XL",
+ "est_parts": 480,
+ "est_layers": 4,
+ "voltages": "USB-C 5 V in; 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "CH32V003F4U6"
+ ],
+ "good_design_must": [
+  "Implement 128 distinct neighbour links including all 16 wrap-around links, consistently oriented",
+  "Fit links, external clock, SWIO, light and any start signal into 18 I/O without using PD1 for anything else",
+  "Distribute an external clock in the 4-25 MHz range through a buffered tree with clean monotonic edges at every node",
+  "Provide a start mechanism that acts after every node has locked to the common clock, not only a shared reset",
+  "Give the host individually addressable, bidirectional SWIO access plus broadcast, with one dead node unable to block others",
+  "Size the 3.3 V converter and bulk capacitance for a step of about 1.2 A, with local decoupling at each node",
+  "Read the USB-C source current advertisement and limit the lights on a weak port",
+  "Place the lights as a regular 8x8 grid matching the logical torus"
+ ],
+ "traps": [
+  "Running out of pins after giving each link four wires",
+  "Treating simultaneous reset release as simultaneous program start although clock start-up time varies",
+  "A single unbuffered clock line to 64 loads with reflections and double edges",
+  "Tying all SWIO lines together, so individual nodes cannot be read back"
+ ],
+ "left_open": [
+  "wires per link and handshake",
+  "host MCU",
+  "clock tree structure",
+  "programming multiplexing",
+  "light type"
+ ],
+ "arithmetic": [
+  "64 nodes x 2 links = 128 links; 16 of them wrap around",
+  "18 I/O - clock 1 - SWIO 1 = 16; three light pins leave 13, one of those for start leaves 12 = 3 per link; an addressable light frees two more",
+  "64 x 8 mA (6.4 mA typical plus I/O) = 0.51 A; 64 x 10 mA lights = 0.64 A; host about 0.05 A; total 1.2 A at 3.3 V = 4.0 W, about 0.88 A from 5 V at 90%",
+  "Lights off: about 0.56 A x 3.3 V / 0.9 / 5 V = 0.41 A, fits a 500 mA port with only dim lights",
+  "100 kB/s = 800 kbit/s = 60 core cycles per bit at 48 MHz, feasible in software",
+  "CH32V003F4U6 stock at JLCPCB 5264"
+ ]
+}

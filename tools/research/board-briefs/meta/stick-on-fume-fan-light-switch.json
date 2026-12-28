@@ -1,0 +1,66 @@
+{
+ "slug": "stick-on-fume-fan-light-switch",
+ "domain": "workshop-tools",
+ "idea_id": "workshop-tools-20",
+ "title": "Fume fan switch that watches the soldering station's lamp",
+ "summary": "Stamp-size stick-on board that reads a soldering station LED with a downward light sensor and runs a 12 V fan with a one-minute run-on, without firmware.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/02/19/tiny-pcb-banishes-soldering-fumes-automatically/",
+   "what": "non-invasive photodiode, comparator and MOSFET over the in-use LED, with a duplicate lamp; a commenter objects that the fan must run until the tip cools"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81521/bpw34.pdf",
+   "what": "photodiode giving about 75 uA at 1000 lx, 2 nA typical dark current, 65 degree half angle"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "sensor-placement",
+  "high-impedance",
+  "inductive-load",
+  "double-sided"
+ ],
+ "distinct_because": "Sensor and repeat lamp sit on opposite faces of the same tiny translucent board, making an optical feedback path beside a one-minute analog delay and a switched fan.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "12 V in; 12 V fan",
+ "max_current_A": 1.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensor on the underside and repeat lamp on top, offset and with opaque copper between them on both faces",
+  "Repeat lamp driven from the light detector, not from the fan output",
+  "Hysteresis in the light decision, larger than any residual lamp-to-sensor coupling",
+  "Filtering that bridges a 200 Hz multiplexed LED yet responds within 0.5 s",
+  "Delay that resets on each new detection and ends in 45-90 s, tolerant of surface leakage and capacitor leakage",
+  "Clean snap switching of the fan transistor, with a path for lead and winding energy",
+  "Detector and timer supply filtered from the fan ripple, with reverse-polarity protection",
+  "Sensor shrouded or sealed at the edges so 1000 lux bench light stays below the station LED signal",
+  "Low-profile underside with trimmer and cable exits usable while mounted"
+ ],
+ "traps": [
+  "Light through the bare laminate from the repeat lamp latches the sensor on",
+  "Slow RC ramp drives the MOSFET directly, so it cooks in its linear region",
+  "Multi-megohm timing node exposed to flux residue shifts or never times out",
+  "Through-hole leads on the underside stop it sitting flat",
+  "Supply dip at fan start moves the threshold and causes chatter"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "sensor type and conditioning",
+  "timer method: RC or oscillator and counter",
+  "connectors or soldered leads",
+  "light sealing around the sensor",
+  "sensitivity range"
+ ],
+ "arithmetic": [
+  "A 10 mcd LED seen from 5 mm gives roughly 0.01 / 0.005^2 = 400 lx, about 30 uA in a BPW34-class diode; one tenth of that is still 3 uA against nA dark current",
+  "1000 lx bench light leaking 5 % is 50 lx, about 4 uA, as much as a dim station LED gives: a light seal holding leakage near 1 % (10 lx, under 1 uA) or ambient rejection is needed before the trimmer can separate them",
+  "200 Hz flicker has a 5 ms period; a 50-100 ms filter bridges it and still meets 0.5 s",
+  "60 s with 10 uF needs several megohms, so 1 uA of leakage dominates; a counter avoids this",
+  "Fan 0.5 A running, about 1 A at start, within a 1.5 A adapter; 2 m of loop at about 0.1 ohm/m drops 0.2 V at 1 A",
+  "Switch loss at 0.5 A with 50 mohm is 13 mW"
+ ]
+}

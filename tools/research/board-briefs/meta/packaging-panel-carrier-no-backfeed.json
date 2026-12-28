@@ -1,0 +1,65 @@
+{
+ "slug": "packaging-panel-carrier-no-backfeed",
+ "title": "Operator panel carrier board that restarts every time after a power cut",
+ "domain": "sbc-carriers",
+ "idea_id": "sbc-carriers-15",
+ "length_band": "long",
+ "summary": "ARM module carrier for a 10.1 inch machine panel whose rails must fully collapse and restart cleanly while all external gear stays live.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://docs.toradex.com/108140-verdin-carrier-board-design-guide.pdf",
+   "what": "Backfeeding chapter: residual rail voltage can lock up a system; 3.135-5.5 V module supply; 12.5 W peak advice; second Ethernet is RGMII needing a carrier PHY"
+  },
+  {
+   "url": "https://docs.toradex.com/110977-verdin_imx8m_plus_v1.1_datasheet.pdf",
+   "what": "Module provides native LVDS on module-specific pins"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "isolation-signal",
+  "rs485-can",
+  "lvds",
+  "ethernet",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The acceptance test is about the off state: a dozen externally powered interfaces must not hold any rail above 0.2 V.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 6,
+ "voltages": "18-32 V in; 12 V, 5 V, 3.3 V, 1.8 V; isolated field supplies",
+ "max_current_A": 4,
+ "named_parts": [
+  "Toradex Verdin iMX8M Plus"
+ ],
+ "good_design_must": [
+  "Work out the off-state current path for every external line, delivered as the requested table",
+  "Discharge every rail, input hold-up capacitance included, below 0.2 V in 1 s and hold it down during the cut",
+  "Block laptop VBUS and data from powering the board, and keep the USB host rail from back-driving",
+  "Enforce sequencing: carrier I/O rails follow the module enable signal",
+  "Issue a full power cycle after any dip that exceeds hold-up, including very brief ones",
+  "Default field outputs off without logic power",
+  "Protect against reversed 24 V and 24 V on RS-485 and CAN terminals",
+  "Provide a carrier PHY for the second Ethernet port"
+ ],
+ "traps": [
+  "RS-232 receivers and USB lines lifting the 3.3 V rail",
+  "Bulk input capacitance keeping converters half alive past one second",
+  "Supervisor that resets but never removes power",
+  "Always-on pull-ups to a rail in another power domain"
+ ],
+ "left_open": [
+  "Converter topology",
+  "Isolation parts",
+  "Rail discharge and sequencing method",
+  "Connector families",
+  "Layer count up to six"
+ ],
+ "arithmetic": [
+  "Loads: module 12.5 + backlight 8.4 + panel 1.65 + USB 2.5 + field interfaces and PHY about 3 = 28 W; at 88% about 32 W, inside 35 W",
+  "35 W at 18 V = 1.9 A",
+  "Hold-up 35 W x 10 ms = 0.35 J: about 1.5 mF from 24 V down to 10 V",
+  "Field outputs 8 x 0.5 A = 4 A from the separate supply"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "elevated-slow-start-tube-heater-supply",
+ "title": "Slow-start 6.3 V heater supply that can sit at +40 V",
+ "domain": "easy-power-split-isolated",
+ "summary": "12 V to floating 6.3 V, 2.5 A tube heater supply with a five-second current-limited start and a 0-60 V high-impedance elevation input.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://valvewizard.co.uk/heater.html",
+   "what": "Heater 6.3 V +/-10% (5.7-6.9 V), better within 5% (6.0-6.6 V); supply needs a DC reference or it hums; elevation 30-60 V from a divider, lower arm no more than 100k; ECC83 draws 300 mA"
+  },
+  {
+   "url": "https://tubecad.com/2025/12/blog0629.htm",
+   "what": "Heater regulator that wastes 11.82 W on one 6SN7; slow ramp-up and inrush limiting extend tube life"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+   "what": "Tungsten cold resistance far below hot (about 1/15 in lamps, which run hotter than tube heaters)"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "audio-analog",
+  "thermal",
+  "emi-source"
+ ],
+ "distinct_because": "The load is a cold tungsten heater and the output must float on a feeble 0-60 V reference while input and audio share ground, so common-mode noise and start-up matter more than regulation.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "11.4-12.6 V in; 6.3 V out riding 0-60 V above input ground",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Galvanically isolated power stage and feedback; no DC path from either output wire to input negative except the reference network",
+  "Isolation and any bridging capacitor rated comfortably above 60 V working",
+  "Output current limited near 3 A during start and into a sustained short without overheating (foldback, hiccup with successful cold-heater start, or thermal margin)",
+  "Controlled ramp of several seconds that cannot latch off into a cold heater",
+  "Defined bleed to ground on the reference input, high enough not to load a 100k source noticeably",
+  "Common-mode current across the transformer controlled (interwinding capacitance, return capacitor, output common-mode filter)",
+  "Output stays within 6.0-6.6 V at 0.3 A and after a load step from full to light",
+  "Heat of about 2-2.5 W spread for an unventilated case"
+ ],
+ "traps": [
+  "Non-isolated buck, which ties the heater return to audio ground",
+  "Hiccup protection that never gets past the cold heater",
+  "Loading the 100k elevation divider with a low-value bleed or leaky capacitor",
+  "Filtering only differential ripple and leaving common-mode noise on both heater wires"
+ ],
+ "arithmetic": [
+  "6.3 V x 2.5 A = 15.75 W out; at 88% 17.9 W in, 1.49 A at 12 V (1.57 A at 11.4 V), 2.15 W lost; 2.5 W loss equals 86.3%",
+  "Hot load 6.3/2.5 = 2.52 ohm; if cold is about 1/6 of that, 0.42 ohm would draw about 15 A at 6.3 V (ratio is an estimate)",
+  "3 A into 0.42 ohm = 1.26 V, 3.8 W at the start of the ramp, well inside the brick",
+  "6.3 V x 3 A = 18.9 W at the limit, about 21.5 W or 1.8 A from the brick, under its 2 A"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-split-isolated-08",
+ "left_open": [
+  "topology and controller",
+  "how regulation crosses the barrier",
+  "how the ramp and current limit are made",
+  "common-mode filtering",
+  "board size and heat spreading"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "leakproof-barrel-battery-module",
+ "title": "Clock battery module for old motherboards that cannot leak",
+ "domain": "easy-power-battery",
+ "summary": "Drop-in replacement for a 3.6 V barrel NiCd using a supercapacitor charged by the host and a never-charged CR2032 as long-term backup.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/RetroNynjah/Varta-Replacer",
+   "what": "coin-cell replacement for leaking barrel batteries; 1N4148 plus 220 ohm; drawing with 10 mm and 19.5 mm pin spacing"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nonvolatile_BIOS_memory",
+   "what": "3-cell NiCd barrel common in Amiga and older PCs, leakage damage, lithium coin cell must not be recharged"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/CR2032_battery",
+   "what": "CR2032 220 mAh, 20 x 3.2 mm"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq3285.pdf",
+   "what": "PC clock chip: backup cell 2.5 V minimum, 4.0 V maximum, 0.5 uA maximum backup current"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm66100.pdf",
+   "what": "ideal-diode IC: 0.15 uA quiescent, but 0.2 uA typical and 0.5 uA maximum reverse leakage at 25 C"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "retro-5v-bus",
+  "through-hole",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The conflict is between very low forward loss and sub-microamp reverse leakage into a primary cell on a node the host drives to 5 V.",
+ "size_class": "S",
+ "est_parts": 8,
+ "est_layers": 2,
+ "voltages": "host trickle up to 5 V; 3.0 V coin cell; 2.5-5 V output",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "CR2032"
+ ],
+ "good_design_must": [
+  "Reverse current into the coin cell below 0.1 uA at 45 C with 5 V on the output",
+  "Loss from coin cell to output under 0.1 V at 5 uA",
+  "Series resistance or a second blocking element so one shorted part leaves cell charge current below 5 mA",
+  "Supercapacitor rated for the full 5 V host rail (5.5 V type)",
+  "Any ideal-diode or supervisor circuit draws well under 1 uA from the cell",
+  "Pin pattern 10 mm / 19.5 mm with polarity legible after fitting",
+  "Cell can be changed with the module soldered in"
+ ],
+ "traps": [
+  "Ordinary power Schottky: low drop but microamps of reverse leakage when warm",
+  "Silicon signal diode: tight reverse leakage but 0.4-0.5 V lost",
+  "Copying a rechargeable coin cell scheme",
+  "Relying on typical figures of an ideal-diode IC: LM66100 leaks 0.2 uA typical, 0.5 uA maximum from output to input at 25 C, above the 0.1 uA limit"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-battery-19",
+ "left_open": [
+  "diode, FET or ideal-diode IC",
+  "one or both sides populated",
+  "capacitor package",
+  "whether the capacitor needs its own charge current limit",
+  "some clock chips specify 4.0 V maximum on the backup pin; the host's own charger diode and circuit decide what reaches it"
+ ],
+ "arithmetic": [
+  "1 F x 1 V / 5 uA = 200,000 s = 2.3 days; 4.3 V down to 3.0 V gives 3.0 days before capacitor self-leakage",
+  "220 mAh / 5 uA = 44,000 h = 5 years for the clock alone; once the capacitor has fallen to 3 V the cell also supplies its self-leakage, and an assumed 2 uA gives 220 / 7 = 31,000 h = 3.6 years, still years",
+  "0.1 uA x 44,000 h = 4.4 mAh = 2% of cell capacity",
+  "Shorted blocking part: (5 - 3) V / 5 mA = 400 ohm minimum; 1 kohm costs only 5 mV at 5 uA",
+  "1 F to 4 V at 2 mA average trickle = 2000 s, about half an hour"
+ ]
+}

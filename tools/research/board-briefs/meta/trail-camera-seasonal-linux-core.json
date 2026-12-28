@@ -1,0 +1,80 @@
+{
+ "slug": "trail-camera-seasonal-linux-core",
+ "title": "Trail camera electronics for a three-month unattended wildlife survey",
+ "domain": "linux-mcu",
+ "idea_id": "linux-mcu-09",
+ "length_band": "long",
+ "audience": "lab",
+ "summary": "Battery trail-camera board on which a microamp supervisor and infrared motion sensor switch a Linux vision processor, camera, card and 10 W infrared flash on for seconds at a time.",
+ "sources": [
+  {
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20250728/0F25565987B346BAFAE15AD3F3BED3E9.pdf",
+   "what": "RV1106 datasheet opened: in-package DDR3L (G3 2 Gb), 1 TOPS NPU, two 2-lane MIPI CSI, separate PMU supply domain"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/lithiuml91l92_appman.pdf",
+   "what": "Li/FeS2 manual opened: 1.79-1.83 V fresh OCV, -40 to +60 C, reduced capacity in cold at high drain, internal PTC, do not charge"
+  },
+  {
+   "url": "https://wiki.luckfox.com/Core1106/Introduction/",
+   "what": "Opened: RV1106G3 has 256 MB DDR3L and 1 TOPS NPU"
+  },
+  {
+   "url": "https://jaycarlson.net/embedded-linux/",
+   "what": "From the idea notes, not reopened: back-powering through idle-high UART stopped a board booting"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "mipi",
+  "high-impedance",
+  "led-high-power",
+  "power-buckboost",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Energy per event and leakage into an unpowered Linux domain set the design, while a millivolt pyroelectric channel shares the board with a 10 W flash.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "4.0-7.3 V battery, USB 5 V; about 0.9 V, 1.35 V, 1.8 V, 3.3 V rails; LED supply",
+ "max_current_A": 4,
+ "named_parts": [
+  "Rockchip RV1106G3"
+ ],
+ "good_design_must": [
+  "Low-loss reverse and cross-charge protection for each cell string",
+  "Quiescent budget itemised below 50 uA, including divider, regulators, PIR amplifier and switch leakage",
+  "Every live-to-dead signal isolated, tri-stated or held low, including UART, SD, I2C and USB",
+  "RV1106 rails sequenced per datasheet with reset, and discharged between events",
+  "Converters work from 4.0 to 7.3 V with processor and flash peak load",
+  "100 ohm differential 2-lane CSI to the 22-pin connector",
+  "Flash with hardware maximum on-time and pulse energy storage or current limit",
+  "PIR front end filtered and fed from a quiet supply unaffected by flash, with blanking and fast recovery"
+ ],
+ "traps": [
+  "Processor back-powered through protection diodes",
+  "PIR retriggering from flash or converter steps, or the sleep converter's burst ripple",
+  "SD card left powered or cut off during a write",
+  "USB power feeding the primary cells"
+ ],
+ "left_open": [
+  "Supervisor",
+  "PIR element and amplifier",
+  "converter topology",
+  "boot memory type",
+  "flash LED count and driver",
+  "load switches",
+  "sensor module model",
+  "layer count"
+ ],
+ "arithmetic": [
+  "36 Wh x 0.7 = 25.2 Wh usable",
+  "30 x 32 J x 92 nights = 24.5 Wh; sleep 50 uA x 6 V x 2208 h = 0.66 Wh; total 25.2 Wh",
+  "8 s x 2.5 W + 0.5 s x 10 W = 25 J; 25/32 = 78 % required conversion efficiency including margin",
+  "12.5 W / 0.85 / 4.0 V = 3.7 A battery peak, about 1.8 A per string",
+  "1 min in 92 days = 7.5 ppm, so a temperature-compensated clock",
+  "AA Li/FeS2 limit is 2.0 A continuous, 3 A pulse (Energizer manual); 1.8 A per string passes only while both strings share the load",
+  "RV1106G3 is a QFN128, 0.35 mm pitch, with DDR3L in the package (datasheet), so no memory bus to route: 4 layers are credible"
+ ],
+ "sourcing_note": "RV1106G3 C5328706 showed 1631 in stock at JLCPCB; SG2002 and V851S3 showed none."
+}

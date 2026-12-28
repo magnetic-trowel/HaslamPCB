@@ -1,0 +1,74 @@
+{
+ "slug": "slave-clock-minute-pulse-line",
+ "title": "Minute-pulse driver for a building of slave clocks",
+ "domain": "motor-stepper-dc",
+ "summary": "Isolated alternating-polarity pulse driver for 30 slave clocks at 12/24/48 V with guaranteed pulse energy, current proof, remembered dial position and Wi-Fi time.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/12/31/tick-tock-train-station-clock/",
+   "what": "station clock needing alternating minute pulses, driven by a stepper chip, with reader comments on that choice"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Slave_clock",
+   "what": "history of building clock systems stepped by a master clock"
+  },
+  {
+   "url": "https://sound-au.com/clocks/alternate.html",
+   "what": "search result only (fetch refused): alternating-polarity movements have a magnetised rotor, need an H-bridge, and range from a few volts to 50 V or more"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "inductive-load",
+  "long-cable",
+  "surge-esd",
+  "isolation-signal",
+  "redundancy"
+ ],
+ "distinct_because": "Each output pulse is a transaction: energy must be banked before it starts, current confirmed, and state committed so that power loss at any instant leaves the dials known.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "24 V in; 12/24/48 V isolated line; 3.3 V logic",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Energy store checked before each pulse and able to finish 1 s at 48 V, 300 mA after input loss",
+  "Galvanically isolated line supply, bridge drive and current feedback",
+  "Current sensing that distinguishes normal, open and shorted lines",
+  "Non-volatile record of dial position, last polarity and pulse-in-progress that is safe against power loss mid-write",
+  "Defined freewheel path and surge clamps suited to the 48 V setting",
+  "Current limit that survives a continuous short",
+  "No pulse emitted at reset, boot or firmware update",
+  "Antenna end clear of metal and of the line circuitry"
+ ],
+ "traps": [
+  "Bulk capacitor on the 48 V rail sized for ripple, not 14 J",
+  "Saving state only after the pulse so a power cut loses the polarity",
+  "Reset glitch on bridge inputs stepping every clock",
+  "Clamping at a voltage below the 48 V setting",
+  "Rewriting one EEPROM or flash location each minute: 525,600 pulses a year, with several writes each, wears it out within a year or two"
+ ],
+ "length_band": "terse",
+ "idea_id": "motor-stepper-dc-06",
+ "left_open": [
+  "energy storage type and voltage",
+  "converter topology and isolation method",
+  "microcontroller",
+  "catch-up rate (depends on the movements, should be adjustable)",
+  "display type",
+  "clock backup",
+  "how voltage is selected",
+  "terminal style"
+ ],
+ "arithmetic": [
+  "30 clocks x 10 mA (estimate) = 300 mA",
+  "48 V x 0.3 A x 1 s = 14.4 J per pulse",
+  "Holding 48 V within 10 % from a capacitor on that rail alone needs about 66 mF, so energy should be stored elsewhere and regulated",
+  "48 V x 0.3 A = 14.4 W, about 0.75 A from 24 V at 80 %, inside the 2 A supply with room to recharge",
+  "200 m of 1 mm2 pair: 400 m x 17.5 ohm/km = 7 ohm, 2.1 V drop at 300 mA",
+  "Worst catch-up on a 12-hour dial: 720 pulses at 2 s each = 24 min",
+  "A few seconds a week, say 5 s = 8 ppm: needs a compensated clock, not a plain crystal"
+ ]
+}

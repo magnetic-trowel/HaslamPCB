@@ -1,0 +1,75 @@
+{
+ "slug": "el-vga-panel-tft-retrofit",
+ "title": "TFT replacement board for a 10.4 inch electroluminescent panel",
+ "domain": "video-display",
+ "summary": "Board that captures dual-scan 1-bit VGA video meant for an obsolete EL panel and drives a 10.4 inch TFT from the old 12 V or 24 V feed.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://docs.rs-online.com/3cf0/0900766b80028df6.pdf",
+   "what": "EL640.480-AM operations manual: pinout, dual-scan timing, supply limits, fuse advice, frame-rate greys, dimming, dimensions"
+  },
+  {
+   "url": "https://icdn.tradew.com/file/201606/1569362/pdf/8359516.pdf",
+   "what": "G104V1-T03 specification 3.5 (Dec 2021): active area, TTL interface and timing, supplies, backlight converter range, sequencing, size"
+  },
+  {
+   "url": "https://lektronix.com/equipment/planar-systems-inc--el640400-cd4ice/313620",
+   "what": "search result only: repair trade for EL panels"
+  }
+ ],
+ "challenges": [
+  "display-interface",
+  "level-shifting",
+  "power-buckboost",
+  "mechanical-constraint",
+  "harsh-environment",
+  "fine-pitch"
+ ],
+ "distinct_because": "Free-running capture of noisy dual-scan 5 V video with temporal greys, retimed through a frame store inside a 6 mm depth on the old panel supply.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "10.8-13.2 V or 21.6-26.4 V in; 12 V backlight; 3.3 V and core rails; 5 V sense and signals",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "EL640.480-AM8 (replaced)",
+  "Innolux G104V1-T03"
+ ],
+ "good_design_must": [
+  "Input pinout and header gender as the original",
+  "5 V CMOS receivers with hysteresis and filtering that keep 60 ns clock phases, safe when unpowered",
+  "Converter giving regulated 12 V (10.8-12.6 V) from inputs both below and above it",
+  "Backlight off by default and rails sequenced in hardware or fail-safe logic until video to the panel is valid",
+  "Frame store and output timing independent of the input clock, with averaging over several input frames",
+  "Fuse, reverse and surge protection on the display supply; 5 V loaded below 75 mA",
+  "Low-profile parts in the 6 mm zone, heat spread away from the glass",
+  "Panel power removed safely on loss of input, configuration or supply",
+  "Programming connector reachable, non-volatile configuration"
+ ],
+ "traps": [
+  "Linear or pass-through 12 V feeding 13.2 V to the backlight",
+  "Dropping alternate frames and destroying frame-rate greys",
+  "Clocking FPGA logic directly from an unconditioned ribbon clock",
+  "Signals back-powering the board through input clamps"
+ ],
+ "length_band": "long",
+ "idea_id": "video-display-20",
+ "left_open": [
+  "logic device and memory",
+  "converter topology",
+  "grey averaging method",
+  "board shape and panel connector mating parts",
+  "colour select method",
+  "behaviour when 5 V is present but video stops, beyond the test picture"
+ ],
+ "arithmetic": [
+  "Clock minimum 154 ns = 6.5 MHz; 160 clocks x 154 ns = 24.6 us, inside the 34.5 us line",
+  "240 lines x 34.5 us = 8.3 ms = 120 Hz",
+  "640 x 480 = 307 kbit per 1-bit frame; averaging 4 frames = 1.23 Mbit, so more than a small FPGA block RAM",
+  "Panel 1.6 W + backlight 5.8 W = 7.4 W; at 85-90 % plus 0.5 W logic about 9 W; 0.83 A at 10.8 V, 0.42 A at 21.6 V",
+  "Old depth 15.8 - 9.34 = 6.46 mm; width (266 - 225.5)/2 = 20 mm",
+  "Active area 211.2 x 158.4 against 211.1 x 158.3 mm"
+ ],
+ "notes": "The idea assumed a 4-bit interface and an LVDS panel; both changed to match opened datasheets (8-bit dual scan, parallel CMOS panel of equal active area). Panel availability to be confirmed at purchase."
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "quantum-cascade-laser-driver-1a",
+ "title": "Low-noise 1 A current driver for mid-infrared quantum cascade lasers",
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-02",
+ "length_band": "medium",
+ "summary": "0-1 A, 9-16 V laser current source with 1.5 uA RMS noise, a tracking pre-regulator, 100 kHz modulation and hardware laser protection.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.teamwavelength.com/download/Datasheets/qclseries.pdf",
+   "what": "Commercial 1 A driver: 16 V compliance, 0.7 uA RMS to 100 kHz, 2 nA/rtHz, about 10 ppm/C, 100 ms slow start, relay shorting output, soft clamp"
+  },
+  {
+   "url": "https://github.com/sinara-hw/Kirdy_laser_drv",
+   "what": "Open low-noise driver limited to about 4.9 V compliance and 300 mA"
+  },
+  {
+   "url": "https://arxiv.org/pdf/0805.0015",
+   "what": "Low-noise laser current source; role of sense resistor, set-point and modulation path"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "thermal",
+  "power-buck",
+  "emi-sensitive",
+  "safety-interlock",
+  "isolation-signal"
+ ],
+ "distinct_because": "Microamp noise at 16 W into a laser that dies from an open-circuit reconnect, with a switching follower whose ripple lands in the detection band.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "22.8-25.2 V in; tracking rail about 11-19 V; quiet analog rails; isolated USB side",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Loop anti-windup and voltage clamp so reconnecting an open laser gives no overshoot above the limit",
+  "Shorting element that is closed with no power, and fast enough or backed by a clamp during loss of input",
+  "Analog current limit acting after the modulation sum, independent of firmware",
+  "Sense resistor with Kelvin sensing, low temperature coefficient and thermal separation from pass device",
+  "Filtered reference and set-point; total error-amplifier and reference noise about 4 nV/rtHz referred to a 1 V sense drop",
+  "Pre-regulator headroom that covers ramp and dropout, with post-filtering before the linear stage",
+  "USB isolated from the laser circuit, with its isolated power supply noise considered",
+  "Modulation input that tolerates the generator's earthed shell without a ground loop adding noise to the laser current",
+  "Latched, reported fault cause and hardwired interlock"
+ ],
+ "traps": [
+  "Integrator windup on open circuit",
+  "Large output capacitance storing energy that discharges into the laser",
+  "Relay alone for shorting, too slow at power loss",
+  "Tracking loop interacting with modulation",
+  "PC ground through USB joining the laser circuit"
+ ],
+ "left_open": [
+  "power architecture (tracking pre-regulator plus linear stage is the expected answer, not stated)",
+  "high-side or low-side regulation",
+  "sense resistor value",
+  "converter frequency and topology",
+  "DAC and reference",
+  "microcontroller",
+  "shorting method",
+  "laser connector"
+ ],
+ "arithmetic": [
+  "Linear only: (24-10) x 1 A = 14 W",
+  "Tracking with 2.5 V headroom: 2.5 W pass + 1 W sense at 1 ohm + about 1.3 W converter loss at 90 % + about 0.7 W housekeeping = 5.5 W, under 6 W",
+  "Input at 16 V, 1 A: 19.5 W/0.9 + 1 W = 22.7 W, about 1 A at 22.8 V",
+  "1.5 uA RMS over 100 kHz = 4.7 nA/rtHz, or 4.7 nV/rtHz across 1 ohm",
+  "50 uA in 1 A = 20 000 steps, 15 bits; 16-bit DAC gives 15 uA",
+  "200 mA pp ramp x about 4 ohm slope = 0.8 V, inside the stated volt",
+  "16 V laser + 1 V sense + 2.5 V headroom = 19.5 V, below 22.8 V minimum input"
+ ]
+}

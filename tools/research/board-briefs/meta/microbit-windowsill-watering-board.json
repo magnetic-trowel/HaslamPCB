@@ -1,0 +1,77 @@
+{
+ "slug": "microbit-windowsill-watering-board",
+ "title": "Plant-watering board for a micro:bit on a classroom windowsill",
+ "domain": "easy-small-hosts",
+ "length_band": "medium",
+ "idea_id": "easy-small-hosts-03",
+ "summary": "Edge-socket carrier that powers a micro:bit from three AA cells, reads two soil probes and switches a 3 V pump without resetting the host.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://tech.microbit.org/hardware/powersupply/",
+   "what": "3.6 V maximum, about 1.7-1.95 V minimum, 90 mA / 190 mA accessory limit, back-powering needs regulation and a protection diode"
+  },
+  {
+   "url": "https://tech.microbit.org/hardware/edgeconnector/",
+   "what": "80-way 1.27 mm connector, pin functions, analogue pins, display-shared pins, P12 reserved for accessibility"
+  },
+  {
+   "url": "https://www.adafruit.com/product/4546",
+   "what": "3 V submersible pump, about 100 mA in typical use"
+  },
+  {
+   "url": "https://www.adafruit.com/product/3888",
+   "what": "micro:bit edge connector body size 57 x 12.3 x 11.2 mm"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-bonsai-buckaroo/pinouts",
+   "what": "existing plant board uses P2 for the pump"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "mechanical-constraint",
+  "through-hole"
+ ],
+ "distinct_because": "A 600 mA pump start on worn AA cells must not reset a host that also cannot tolerate the voltage of fresh cells.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "3 x AA, 2.7-4.8 V, dipping to about 1.5 V; regulated supply of 3.3 V or less to the micro:bit",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "BBC micro:bit",
+  "80-way 1.27 mm edge connector"
+ ],
+ "good_design_must": [
+  "Micro:bit supply never above 3.6 V with fresh cells, from a low-dropout regulator with low ground current",
+  "Micro:bit supply isolated from the pack dip by a blocking element and enough storage, or the pump start limited",
+  "Diode or equivalent so USB power does not flow into the board, cells or pump, and the board does not feed USB",
+  "Pump switch held off by default, with a flyback path and a gate that turns fully on at about 2.5 V drive",
+  "Pump supplied from the cells, not from the micro:bit 3V pin",
+  "Probe excitation switched, with P0 and P1 as readings and series protection for exposed prongs",
+  "Cell reversal protection with low drop",
+  "Micro:bit upright or otherwise with LEDs, buttons and USB usable, with wet wiring on a separate edge"
+ ],
+ "traps": [
+  "Wiring three cells straight to the 3V pin",
+  "Series Schottky for reverse protection plus LDO dropout leaves nothing at 3.3 V pack voltage",
+  "MOSFET chosen for 4.5 V gate drive",
+  "Bulk capacitor on the pack side of the regulator only, where the pump drains it"
+ ],
+ "left_open": [
+  "regulator and hold-up method",
+  "whether to limit the pump start or its voltage on fresh cells",
+  "which pin powers the probes",
+  "connector orientation",
+  "battery holder position",
+  "board size"
+ ],
+ "arithmetic": [
+  "3 x 1.6 V = 4.8 V fresh, above the 3.6 V limit",
+  "3 cells x 1 ohm x 0.6 A = 1.8 V dip; 3.3 V at rest falls to 1.5 V, below the 1.7 V minimum",
+  "Hold-up: 20 mA for 100 ms with 1 V allowed = 2000 uF, or limit the pump start to reduce it; the start lasts tens of ms, so a few hundred uF may do",
+  "Week of lessons: 5 x 7 h x 30 mA = 1.05 Ah, plus pump 0.2 A x 5 min = 0.02 Ah, inside a typical 2 Ah AA",
+  "The 200 / 600 mA pump figures are the customer's, above the 100 mA typical of one listed pump"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "slug": "sealed-transducer-wind-sensor-head",
+ "title": "Mast-head electronics for a rainproof ultrasonic wind sensor",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-08",
+ "length_band": "short",
+ "summary": "Two-axis ultrasonic time-of-flight anemometer board for sealed 40 kHz transducers with high-voltage drive, millivolt receive and RS-485.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://soldernerd.com/posts/ultrasonic-anemometer-part-29-transducer-comparison/",
+   "what": "Read: sealed cans give 37-47 mV p-p after x11 gain at 245 mm against 1.9 V for open ones"
+  },
+  {
+   "url": "https://soldernerd.com/posts/ultrasonic-anemometer-part-15-a-new-attempt/",
+   "what": "Read: 12 V MOSFET-driver transmit, lost tri-state, LC tuning trouble, readings off by a whole wavelength"
+  },
+  {
+   "url": "https://www.campbellsci.com/csat3b",
+   "what": "Fetched: commercial research instrument used as a benchmark"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "low-noise-analog",
+  "fast-pulse",
+  "mixed-signal",
+  "surge-esd",
+  "odd-outline"
+ ],
+ "distinct_because": "Every transducer is alternately driven at tens of volts and read at millivolts, and sub-microsecond channel delay mismatch is directly the measured quantity.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "9-16 V in; boosted tens of volts drive; 5 V/3.3 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Boosted drive rail with local storage for the burst, and a peak voltage inside the transducer rating",
+  "Transmit/receive protection that clamps the receiver input during the burst, adds little noise, and recovers well before 0.3 ms",
+  "One shared receive and timing chain, or matched chains, so fixed delays cancel between directions",
+  "Analog bandwidth wide enough that component tolerance does not shift phase at 40 kHz; no trimmed LC",
+  "Timing resolution well below 0.25 us from hardware capture or synchronous ADC sampling with a crystal clock",
+  "A means of resolving the cycle ambiguity: envelope, amplitude gating or multi-frequency burst",
+  "Boost converter paused or filtered during the listening window",
+  "Surge protection on both power and RS-485 at the cable entry"
+ ],
+ "traps": [
+  "Analog multiplexer on the transducer pins that cannot stand the drive voltage",
+  "Narrow filter whose phase drifts with temperature and reads as wind",
+  "Boost ripple or its burst mode falling near 40 kHz in the receive window"
+ ],
+ "left_open": [
+  "processor",
+  "drive voltage and topology",
+  "T/R switch",
+  "zero-crossing capture or sampled correlation",
+  "protocol"
+ ],
+ "arithmetic": [
+  "dt = 2Lv/c^2 = 2*0.15*0.1/343^2 = 0.255 us",
+  "Travel 0.15/343 = 437 us; 392 us at +40 m/s and 495 us at -40 m/s; difference 103 us at 40 m/s, about 4 periods of 25 us, so ambiguity is real",
+  "One 25 us cycle error: 25e-6*343^2/(2*0.15) = 9.8 m/s",
+  "47 mV p-p / 11 = 4.3 mV p-p at the transducer at 245 mm",
+  "One set is 4 shots (two axes, two directions), 12 ms at 3 ms each; about 20 sets fit in the 250 ms of one reading",
+  "12 V x 40 mA = 0.48 W average for boost, MCU and RS-485"
+ ]
+}

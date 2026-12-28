@@ -1,0 +1,73 @@
+{
+ "slug": "ccs-inlet-voltage-pin-temp-sentinel",
+ "title": "Voltage and pin temperature sender for a DC charging inlet",
+ "domain": "ev-charging",
+ "idea_id": "ev-charging-21",
+ "length_band": "short",
+ "summary": "Potted inlet-mounted sender: bipolar 500 V measurement with a plausibility channel and two pin temperature inputs at opposite HV potentials, reported over CAN across reinforced isolation.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/uhi22/pyPLC/master/doc/hardware.md",
+   "what": "Existing hand-wired inlet voltage sender: Pro Mini, B0505S-1W, optocoupler, 19200 baud, half-scale second channel, wish for negative measurement"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/uhi22/foccci/main/README.md",
+   "what": "Car-side controller wish list: more inlet temperature inputs including DC+ and DC-, NTC or PT1000"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/amc3330.pdf",
+   "what": "Isolated amplifier with integrated supply: +/-1 V input, 0.2 % gain error, reinforced, 8 mm creepage, 1700 V DC working"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "isolation-signal",
+  "creepage",
+  "precision-adc",
+  "sensor-placement",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Two temperature sensors must be treated as live at opposite poles, so a tiny board carries three mutually isolated domains rather than one barrier.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 4,
+ "voltages": "9-16 V in; +/-500 V sensed; isolated 3.3-5 V rails",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "PT1000 sensors"
+ ],
+ "good_design_must": [
+  "Three separate domains (DC+ sensor, DC- sensor, 12 V/CAN) with separate isolated supplies or an equivalent scheme",
+  "Reinforced insulation from both HV domains to the 12 V side at 500 V working, with creepage maintained on all layers and under parts",
+  "Bipolar voltage measurement; reversed inlet gives a negative reading",
+  "Main and plausibility dividers do not share resistors or a reference that would fail both together",
+  "Total pole-to-pole resistance at least 2 Mohm including both dividers, no resistive path to chassis",
+  "Divider top made of several series resistors with adequate voltage ratings",
+  "Open and short detection on both PT1000 inputs",
+  "Automotive transient and reverse protection on the 12 V input, ESD protection on CAN",
+  "Loss of the inlet-side supply or data is sent on CAN as a fault, never as 0 V"
+ ],
+ "traps": [
+  "Putting both PT1000 inputs on one converter, which puts 500 V between two adjacent pins",
+  "Using a functional-isolation DC/DC brick as the safety barrier",
+  "Forgetting that both dividers count toward the 0.25 mA leakage limit",
+  "Loss of HV-side power reported as 0 V instead of as a fault"
+ ],
+ "left_open": [
+  "isolation architecture",
+  "processor and where conversion happens",
+  "potting creepage assumptions",
+  "connector types",
+  "CAN termination at the sender",
+  "CAN message layout"
+ ],
+ "arithmetic": [
+  "500 V / 0.25 mA = 2 Mohm minimum for both dividers in parallel; dissipation 0.125 W",
+  "1 % at 400 V = 4 V, well inside the roughly 20 V match normally wanted before closing contactors",
+  "PT1000 about 3.8 ohm/K: 3 K = 11.4 ohm; 150 mm leads add well under 0.1 ohm, so two-wire is adequate",
+  "Idea reduced from 1000 V to 500 V: reinforced creepage at 1000 V would exceed the 8 mm of common wide-body isolators at pollution degree 2 and crowd a 45 mm wide board",
+  "100 mA x 9 V = 0.9 W; MCU + CAN about 0.3 W, two small isolated front ends about 0.2-0.4 W",
+  "Reinforced creepage at 500 V, pollution degree 2: about 5 mm for material group I, 10 mm for group III (FR4); 8 mm wide-body parts are usable, FR4 surface needs slots, potting credit or more distance"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "smart-ring-charging-post",
+ "title": "Charging post for smart rings",
+ "domain": "wearables",
+ "summary": "USB-C cradle electronics that deliver about 60 mW to a sealed smart ring over a post coil, decode its load modulation and refuse to heat an ordinary metal ring.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/06/20/the-repair-nightmare-that-are-smart-rings/",
+   "what": "10.5 mAh cell in a sealed ring that cannot be opened without damage"
+  },
+  {
+   "url": "https://hackaday.com/2025/03/04/cheap-hackable-smart-ring-gets-a-command-line-client/",
+   "what": "active interest in inexpensive Bluetooth rings"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "emi-source",
+  "mixed-signal",
+  "inductive-load",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The wanted load is tens of milliwatts and electrically resembles the main hazard, a shorted-turn metal band, so detection rather than power sets the design.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V USB in; adjustable bridge rail; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "length_band": "short",
+ "idea_id": "wearables-02",
+ "good_design_must": [
+  "Driver with fine power control over a wide coupling range, by rail voltage, phase or frequency",
+  "Tank current and phase or decay (Q) sensing with bandwidth suited to the chosen frequency",
+  "Metal detection before power and repeated during charge, combining tank measurements with the received power the ring reports; on doubt it stops and retries",
+  "A default to low power when no valid ring message is received",
+  "Demodulator that recovers 1 kbit/s load modulation at weak coupling",
+  "Tuning provision or frequency search covering 10 percent inductance spread",
+  "Resonant capacitors rated for tank voltage and low loss",
+  "Filtering of coil harmonics and USB common-mode current, with the frequency choice justified",
+  "Account for eddy loss in the steel weight and in board copper under the coil",
+  "Drive ceiling that keeps a band under about 50 mW even if detection fails"
+ ],
+ "traps": [
+  "Relying on input power accounting when losses exceed the load",
+  "Choosing a low frequency without noticing that a 1.2 uH ring coil has only about 1 ohm of reactance at 150 kHz",
+  "Treating the steel weight as harmless, so it detunes the tank and hides the metal-detection signal",
+  "Continuous sensing drive that breaks the 25 mW idle limit"
+ ],
+ "left_open": [
+  "operating frequency",
+  "bridge topology and regulation method",
+  "coil inductance",
+  "metal detection algorithm",
+  "MCU",
+  "trim method",
+  "message format above the Manchester bits",
+  "stop and retry times",
+  "how much of the band protection comes from frequency choice, drive limit or detection"
+ ],
+ "arithmetic": [
+  "Cell: 10 mA x 4.2 V = 42 mW; linear charger from 5 V = 50 mW; rectifier loss brings it to about 60 mW",
+  "At 10 percent worst-case link and driver efficiency: 0.6 W from USB, inside 1 W, leaving about 0.4 W for logic and margin",
+  "Band: about 5 cm2 wetted area at 10 W/m2K = 5 mW/K, so 50 mW gives 10 K",
+  "Ring coil check: 36 x 4e-7 pi x 10 mm x (ln(8 x 10 / 0.8) - 2) = 1.2 uH; the ring shell is ceramic, since a closed metal shell would itself be a shorted turn around this coil",
+  "Reactance of 1.2 uH: 1.1 ohm at 150 kHz, 51 ohm at 6.78 MHz",
+  "Idle 25 mW at 5 V = 5 mA average, so detection has to be duty-cycled",
+  "Ring inside diameter 16.5-22 mm over a 14 mm post leaves 1.3-4 mm radial gap when centred",
+  "An active full-speed USB link alone can use 25 mW or more, so the idle limit applies only without a logging host",
+  "Band heating estimate: ring coil needs about 0.7 V induced over 6 turns = 0.12 V per turn. Gold band about 30 nH; at 150 kHz 28 mohm reactance gives 4 A in about 1.8 mohm = 30 mW; at 6.78 MHz 1.3 ohm gives 0.09 A in about 12 mohm = 0.1 mW. So 50 mW is attainable at the field a ring needs; the danger is a regulator that raises the drive because the band shields the ring",
+  "Received power from the reported voltage and current is direct, so loss = drive power - tank loss - received power can be compared with a 50 mW limit"
+ ]
+}

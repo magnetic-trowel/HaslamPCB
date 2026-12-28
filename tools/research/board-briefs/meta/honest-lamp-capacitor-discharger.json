@@ -1,0 +1,65 @@
+{
+ "slug": "honest-lamp-capacitor-discharger",
+ "title": "Pocket capacitor discharger with a lamp you can believe",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-05",
+ "length_band": "medium",
+ "summary": "Battery-free two-probe tool that drains capacitors from up to 450 V at constant current and keeps a lamp lit until under 10 V remains, even in thermal or fuse cut-out.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://circuitcellar.com/resources/quickbits/capacitor-discharger/",
+   "what": "Opened: claims 251 s for a 16 kohm resistor on 1000 uF from 400 V (does not agree with its own 3.7 RC, which is 59 s); 25 mA constant current 15.6 s; 10 W peak, 90 C thermal switch, LED out at about 7 V"
+  },
+  {
+   "url": "https://meta.ifixit.com/Answers/View/15349/Wish+List:+A+Better+Capacitor+Discharger",
+   "what": "Opened: repairer asks for a compact discharger with visual indication and worries about an undetected open circuit"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "thermal",
+  "creepage",
+  "safety-interlock"
+ ],
+ "distinct_because": "The indicator has to stay truthful when the discharge path itself has cut out, blown or failed.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "0-450 V DC either polarity, 230 VAC by mistake",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Empties 1000 uF from 450 V to under 10 V in about 20 s with peak power near 10 W, either polarity; a steady current near 22 mA does this",
+  "Lamp visible down to below 10 V after bridge, LED and regulator drops, over unit and temperature spread",
+  "Voltage indication independent of the thermal cut-out and fuse, with no single open LED or resistor leaving it dark",
+  "Indefinite connection to 450 V DC or 230 VAC limited thermally by cut-back or cut-out",
+  "Resistor strings split so each part stays within its voltage rating at 450 V",
+  "Pass device used inside its DC safe operating area at 450 V and 22 mA, with a real heat path and thermal mass",
+  "Any fuse or fusible element rated to interrupt 450 V DC",
+  "Creepage across the bridge, pass device and probe pads suited to 450 V in a dirty environment"
+ ],
+ "traps": [
+  "LED only in series with the current path, so the thermal switch puts it out on a live supply",
+  "Single small resistor across 450 V exceeding its voltage rating",
+  "Switching MOSFET run linearly outside its DC safe area",
+  "Fuse with only a 250 VAC rating"
+ ],
+ "left_open": [
+  "how the discharge is controlled (constant current or another profile)",
+  "cut-back versus cut-out",
+  "one lamp with two feeds or two lamps",
+  "heat sink form",
+  "fuse type",
+  "any self-check scheme",
+  "how to treat voltage that creeps back after the probes lift off"
+ ],
+ "arithmetic": [
+  "0.5 x 1000 uF x 450^2 = 101 J",
+  "1000 uF x 440 V / 22 mA = 20 s; average 101/20 = 5 W; peak 450 x 0.022 = 9.9 W",
+  "Resistor at 10 W peak from 450 V: 20 kohm, ln(45) x 20 s = 77 s; the four-minute figure in the idea came from an error in the article and was dropped",
+  "101 J into 40 g of aluminium (36 J/K) = 2.8 K; six in a row about 17 K before losses, inside the 30 K allowance",
+  "Rectified 230 VAC: mean 207 V x 22 mA = 4.6 W continuous; case of about 0.012 m2 at 10 W/m2K and 30 K sheds about 3.5 W, so current must be cut back or interrupted",
+  "Drops: bridge 1.4 V + LED 2 V + sense 0.7 V + gate drive a few volts, about 7 V, below 10 V"
+ ]
+}

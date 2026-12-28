@@ -1,0 +1,77 @@
+{
+ "slug": "transformer-isolated-line-out-hat",
+ "title": "Isolated balanced line output for a Raspberry Pi 4",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "Raspberry Pi HAT+ with stereo DAC and two transformer-isolated +4 dBu balanced outputs for a 30 m run to a sound desk.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.hifiberry.com/docs/data-sheets/datasheet-dac2-pro-xlr/",
+   "what": "read: existing balanced HAT, 4.2 V RMS, 112 dB SNR, powered from the Pi; page does not mention isolation"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "read: ID EEPROM rules, STANDBY state with 5 V on and 3.3 V off, spacer and connector clearance advice"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "read: 48 V through 6.81 kohm on each signal leg, shield as return"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Line_level",
+   "what": "read: +4 dBu is 1.228 V RMS"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "audio-digital",
+  "isolation-signal",
+  "long-cable",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Galvanic isolation is made in the analogue output by small transformers sitting above the Pi's regulators, so drive level, source impedance and magnetic pickup decide the result.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi; internal supply for the line drivers",
+ "max_current_A": 0.3,
+ "assembly_note": "audio transformers able to hold 0.5 % at 50 Hz are usually not JLCPCB stock; expect to hand-fit them",
+ "named_parts": [
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "Transformer secondaries, XLR pin 1 and shield have no DC connection to Pi ground, with clearance kept across the board",
+  "Line driver swings 5.5 V peak at the secondary, by a raised or split supply or a step-up ratio",
+  "Low source impedance into the primary and no DC in the winding",
+  "48 V on both legs does no damage: no DC path from secondary to ground",
+  "ID EEPROM alone on ID_SD/ID_SC with 3.9 kohm pull-ups and write protect",
+  "Tolerates 5 V present with 3.3 V absent",
+  "Muted through power-up, reset and shutdown",
+  "Transformers oriented and placed away from the Pi's regulators and any converter on the HAT"
+ ],
+ "traps": [
+  "Joining the XLR shield to Pi ground, which restores the loop",
+  "Expecting +14 dBu from a driver running directly on 5 V",
+  "Coupling capacitor and primary inductance resonating in the bass",
+  "Boost converter for the drivers placed beside the transformers"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-pi-hat-comms-av-05",
+ "left_open": [
+  "DAC and clock scheme",
+  "transformer and turns ratio",
+  "driver supply",
+  "how the shield is terminated (open or through a capacitor)",
+  "spacer height and header type",
+  "board outline within the HAT+ rules",
+  "mute method"
+ ],
+ "arithmetic": [
+  "+4 dBu = 1.228 V RMS; +14 dBu = 3.88 V RMS = 5.49 V peak",
+  "A bridged driver on 5 V gives under 5 V peak, about 4.5 V in practice, so 1:1 from the 5 V rail is not enough",
+  "3.88^2 / 10 kohm = 1.5 mW per channel; 5 V x 0.3 A = 1.5 W is ample",
+  "85 dB below 1.228 V = 69 uV; a 112 dB, 4.2 V DAC contributes about 11 uV",
+  "Phantom fault current if a leg were grounded: 48 / 6.81 kohm = 7 mA",
+  "30 m at about 100 pF/m = 3 nF, 3.5 kohm at 15 kHz: light load for a low-impedance driver"
+ ]
+}

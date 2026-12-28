@@ -1,0 +1,79 @@
+{
+ "slug": "polar-night-titanate-solar-keeper",
+ "title": "Solar charger and battery keeper for stations that sit through the polar night",
+ "domain": "energy-harvest",
+ "summary": "MPPT charger, six-cell LTO protection and balancing, pack heater control and two shed-able loads for a polar station that must self-restart from the panel at -50 C.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.global.toshiba/ww/products-solutions/battery/scib/product/cell/high-energy.html",
+   "what": "Read: 20 Ah LTO cell, 2.3 V nominal, 515 g; low-temperature operation and charging, -30 C"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lithium-titanate_battery",
+   "what": "LTO nominal voltage, cycle life, energy density (idea lead)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
+   "what": "Discharged lead-acid freezes more easily (idea lead)"
+  },
+  {
+   "url": "https://www.pveducation.org/pvcdrom/solar-cell-operation/effect-of-temperature",
+   "what": "Read: Voc falls about 2.2 mV/C per cell, power 0.4-0.5 %/C; used for the cold panel voltage"
+  },
+  {
+   "url": "https://epic.earthscope.org/content/polar/equipment/year-round/batteries",
+   "what": "Read: polar stations use AGM with solar and primary lithium packs for the dark months; cold cuts capacity"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "battery-charging",
+  "battery-ultra-low-power",
+  "energy-harvesting",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "The same board handles 8 A from a cold panel and lives on 100 uA for five months, then must black-start at -50 C with a pack that is both disconnected and too cold to accept charge.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "Panel 0-29 V (30+ V with margin); pack 10.8-16.2 V; 3.3 V logic",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Supply its own logic from the panel with no battery connected, and start from it without firmware or a button",
+  "Block charging below -30 C cell temperature while allowing the panel to run the heater alone, with the converter stable with no battery on its output",
+  "Keep total standby drain at or below 100 uA including cell monitor, dividers, gate drives and reverse panel leakage",
+  "Use hysteresis or an energy criterion for dawn starts so weak sun does not cause repeated attempts or net battery loss",
+  "Protect every cell for over/under voltage at LTO levels, not LFP or NMC levels, and balance six cells",
+  "Use input parts rated well above 29 V plus surge, and fit surge and reverse-polarity protection on panel and loads",
+  "Avoid wet aluminium electrolytics in the start-up path and list every part not rated to -50 C",
+  "Make shedding order seismometer first, logger last, with reconnect only after a charge margin"
+ ],
+ "traps": [
+  "Picking a protector or charger IC with fixed Li-ion or LFP thresholds",
+  "Powering the controller only from the battery side of the protection switch, so it can never restart",
+  "Letting the heater pad draw from the pack",
+  "Counting only the MCU sleep current and forgetting divider and monitor currents"
+ ],
+ "length_band": "medium",
+ "idea_id": "energy-harvest-22",
+ "left_open": [
+  "MPPT method and converter type",
+  "Where the protection switch sits",
+  "Passive or active balancing",
+  "MCU or none",
+  "How the panel powers the heater (direct, regulated or switched; the pad is 12 V and the panel is up to 29 V)",
+  "Board size"
+ ],
+ "arithmetic": [
+  "Panel Voc: 22.5 V + 36 x 2.2 mV x 75 K = 28.4 V at -50 C",
+  "Pack: 6 x 2.3 V x 20 Ah = 276 Wh; 60 % = 166 Wh",
+  "Logger: 2.5 mA x 13.8 V x 3600 h = 124 Wh; board 100 uA = 5 Wh; about 37 Wh spare, or 1.5 days of the 1 W seismometer",
+  "Panel current: 100 W panel Isc about 6 A x 1.3 snow albedo = 8 A",
+  "Full 6 x 2.7 = 16.2 V, empty 6 x 1.8 = 10.8 V, inside the 9-18 V load range",
+  "Heater: 3.1 kg of cells at about 1 kJ/kgK, 20 K rise = 62 kJ = 52 min at 20 W before losses",
+  "The idea's hope of charging LTO near -40 C was not supported by the cell page read (-30 C), hence the heater"
+ ]
+}

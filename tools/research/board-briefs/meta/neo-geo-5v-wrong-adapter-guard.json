@@ -1,0 +1,66 @@
+{
+ "slug": "neo-geo-5v-wrong-adapter-guard",
+ "title": "Inline guard for a 5 V-only Neo Geo AES",
+ "domain": "retro-gaming",
+ "summary": "Matchbox inline protector that passes 5 V at 3 A with 50 mV loss and disconnects on over-voltage or reversal.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://wiki.neogeodev.org/index.php?title=Power_requirements",
+   "what": "5 V +/-0.2 V, 2 A, no protection, damage above 5.2 V, resets under 4.8 V"
+  },
+  {
+   "url": "https://wiki.neogeodev.org/index.php?title=Power_supply",
+   "what": "10 V 1 A and 11 V 700 mA adapters versus 5 V 3 A ones; outer positive, inner ground"
+  },
+  {
+   "url": "https://stoneagegamer.com/5v-3a-ul-certified-power-supply-transformer-for-early-neo-geo-aes-3000ma.html",
+   "what": "search result, not opened: replacement 5 V 3 A adapter for early AES, 2.1 x 5.5 mm plug, negative tip"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "high-current",
+  "safety-interlock",
+  "hot-swap"
+ ],
+ "distinct_because": "A 250 mV trip window right above the working voltage combined with a 17 milliohm loss budget and bipolar 20 V survival.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "5 V nominal, +/-20 V abuse",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Total on-board resistance (switches, any shunt, copper of both conductors) at or below 16.7 milliohm at operating temperature",
+  "Trip threshold with full tolerance stack inside 5.25-5.5 V: a precision reference and tight divider, not a zener",
+  "Output held off at plug-in until the input has settled, so a wrong adapter never reaches the output",
+  "Switches block both directions or otherwise stop both reversed and excessive input",
+  "Every part on the input side, gates included, rated or clamped for +/-20 V continuous plus ringing",
+  "Fast gate discharge on trip; latch cleared only by loss of input",
+  "Enough gate drive for low resistance from only a 5 V rail",
+  "Jack rated for at least 3 A; sleeve wired as positive"
+ ],
+ "traps": [
+  "Assuming centre positive",
+  "A P-channel or logic-level FET specified at 10 V gate drive but driven from 5 V",
+  "Clamping with a TVS whose clamp voltage is far above 5.5 V and calling it protection",
+  "A trip latch set by the hot-plug ring of a healthy supply"
+ ],
+ "length_band": "terse",
+ "idea_id": "retro-gaming-19",
+ "left_open": [
+  "high- or low-side switching",
+  "controller IC or discrete comparator",
+  "response time needed given output capacitance",
+  "input damping method",
+  "behaviour on an output short circuit",
+  "exact outline"
+ ],
+ "arithmetic": [
+  "50 mV / 3 A = 16.7 milliohm; 0.15 W dissipated at 3 A",
+  "window 5.25-5.5 V: centre 5.375 V +/-2.3 %, feasible with 1 % reference and 0.5 % divider",
+  "at 2 A typical the board loses 33 mV; jack contacts about 40 mV and 15 cm tail about 13 mV leave about 4.9 V from a 5.0 V supply, above 4.8 V",
+  "20 V rating covers an 11 V 700 mA unregulated unit unloaded (estimated up to about 16 V)"
+ ]
+}

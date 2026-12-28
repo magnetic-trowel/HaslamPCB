@@ -1,0 +1,82 @@
+{
+ "slug": "lf-mf-500w-switching-transmitter-stage",
+ "title": "500 W transmitter power stage for 136 kHz and 475 kHz that stays on the air",
+ "domain": "rf-transmit",
+ "summary": "Rugged 24-48 V, 500 W switching RF stage with resonant output and harmonic filter for the 2200 m or 630 m amateur band.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://qsl.net/ve7cnf/MFTransmitter/VE7CNF_MFTransmitter.htm",
+   "what": "Opened: 500 W at 48 V push-pull, IRFP4227, cool heatsinks but warm tank capacitors and cores, noisy surplus supplies, load varying with antenna sway"
+  },
+  {
+   "url": "https://www.qsl.net/ve7ca/630m.htm",
+   "what": "Opened: 132 W at 24 V with 87 % efficiency, avalanche failures with a disconnected antenna, SWR shutdown"
+  },
+  {
+   "url": "https://ka7oei.blogspot.com/2019/01/a-transmit-converter-and-amplifier-for.html",
+   "what": "Opened: lack of commercial gear, advice to make the transistor replaceable"
+  },
+  {
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-47.xml?part=97&section=97.313",
+   "what": "Opened: 1 W EIRP on 2200 m; 500 W PEP and 5 W EIRP on 630 m"
+  },
+  {
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-47.xml?part=97&section=97.307",
+   "what": "Opened: spurious at least 43 dB down below 30 MHz"
+  },
+  {
+   "url": "https://www.infineon.com/dgdl/irfp4227pbf.pdf?fileId=5546d462533600a40153562897a11f94",
+   "what": "Opened: 200 V, 21 mohm typical, 70 nC, TO-247"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "gate-drive",
+  "thermal",
+  "emi-source",
+  "fast-pulse",
+  "surge-esd"
+ ],
+ "distinct_because": "A 500 W converter whose load is a high-Q antenna that turns reactive, opens or shorts at any time, with half-hour key-down.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 4,
+ "voltages": "24-48 V DC in; 12 V, 5 V; about 160 V RMS RF output",
+ "max_current_A": 11.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a topology and clamping that keep the switches within voltage rating into open, short and any reactance at 48 V",
+  "Provide a hardware trip within 50 us, limited retries, and a latch cleared by cycling transmit-enable while the trip lights keep their record",
+  "Handle a stuck, missing or off-frequency clock without DC in the transformer or shoot-through",
+  "Rate tank and filter capacitors for RF current and voltage at frequency over 30 minutes, and give core and winding data",
+  "Provide at least 34 dB of third-harmonic attenuation beyond a square wave for 43 dBc, with one artwork for both bands",
+  "Withstand live connection and reversed input, and filter the switching current from the supply cable",
+  "Bleed static and clamp surges at the antenna output",
+  "Mount leaded power transistors on one long edge with replaceable, insulated heatsinking and airflow over cores and capacitors"
+ ],
+ "traps": [
+  "Choosing capacitors by DC voltage alone and overheating them with tank current",
+  "Relying on software or a slow supply fuse for mismatch protection",
+  "A transformer-coupled drive that saturates when the clock stops",
+  "Letting a mismatch trip open the DC feed inductively and create the very overvoltage it should prevent"
+ ],
+ "length_band": "medium",
+ "idea_id": "rf-transmit-06",
+ "left_open": [
+  "bridge or push-pull topology",
+  "tank Q and filter order",
+  "mismatch detection method",
+  "processor or none",
+  "core choice and winding",
+  "input reverse and inrush method"
+ ],
+ "arithmetic": [
+  "500 W / 0.9 = 556 W; / 48 V = 11.6 A; loss 56 W",
+  "500 W in 50 ohm = 3.16 A RMS, 158 V RMS, 224 V peak",
+  "Power scales with voltage squared: 24 V gives 125 W, matching the 132 W reported at 24 V by one builder",
+  "Series tank at loaded Q of 5 on the 50 ohm side: 250 ohm x 3.16 A = 790 V RMS across the capacitor",
+  "Square wave third harmonic is -9.5 dBc, so 43 dBc needs 33.5 dB more",
+  "50 us is 24 cycles at 475 kHz and 7 cycles at 136 kHz"
+ ]
+}

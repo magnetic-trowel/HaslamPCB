@@ -1,0 +1,78 @@
+{
+ "slug": "sodimm-training-listener-riser",
+ "title": "DDR4 SO-DIMM riser with logic analyser taps",
+ "domain": "gap-memory-compute",
+ "summary": "Passive 260-contact riser that passes a DDR4 SO-DIMM through and taps command/address and one byte lane for a 50 ohm logic analyser at 1600 MT/s, aiming for 2400.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.keysight.com/nl/en/assets/7018-05237/configuration-guides/5992-1539.pdf",
+   "what": "search result only (fetch refused): a commercial 260-pin SO-DIMM interposer rated around 2400-2500 MT/s, so the target is realistic"
+  },
+  {
+   "url": "https://go.keysight.com/fr/en/assets/7018-04539/data-sheets/5992-0084.pdf",
+   "what": "search result only: DDR4 probing interposers use buried isolation resistors at the tapped signals"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DDR4_SDRAM",
+   "what": "1.2 V VDD, 2.5 V VPP, 260 pins at 0.5 mm, 69.6 x 30 mm SO-DIMM"
+  }
+ ],
+ "challenges": [
+  "ddr",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "fine-pitch"
+ ],
+ "distinct_because": "No active parts at all: the whole problem is adding a second connector and 45 resistive taps to a live DDR4 bus without spoiling its margins.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 6,
+ "voltages": "1.2 V, 2.5 V, 0.6 V VTT/VREF, 3.3 V SPD, all passed through",
+ "max_current_A": 3,
+ "named_parts": [
+  "260-position DDR4 SO-DIMM socket (standard)"
+ ],
+ "good_design_must": [
+  "Straight-through mapping of all 260 contacts, with the riser edge and socket keyed and numbered for the same module orientation",
+  "Isolation resistor on every tapped line placed at the through line with negligible stub",
+  "Differential routing for clocks and strobes; matching within each byte lane and within the address/command group to its clock",
+  "Controlled impedance on a 1.2 mm total stackup with continuous reference planes",
+  "1.2 V and ground path of about 6.7 milliohm or less in total, including contacts",
+  "Tap attenuation that leaves at least 50 mV into 50 ohm without loading the bus heavily",
+  "Probe connector with interleaved grounds, plus mechanical support or strain relief",
+  "Gold-finger finish and chamfer, no parts or vias in the insertion zone",
+  "Nothing on the underside taller than about 1.2 mm, including socket pegs and solder tails",
+  "Module-style side notches so the slot's latches hold the riser",
+  "Socket oriented so the module lies further out and the same way up, clear of the slot's latches and of the angled insertion"
+ ],
+ "traps": [
+  "Resistors grouped at the probe connector, leaving long stubs on the bus",
+  "Ordering the board at 1.6 mm so that it does not fit the slot",
+  "Mirrored odd/even contacts between edge and socket",
+  "Only the tapped byte lane length-matched and the other seven ignored",
+  "Same low tap resistance on reset or alert, which may be open-drain with a weak pull-up: a 50 ohm termination behind it can spoil the logic level"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-memory-compute-04",
+ "left_open": [
+  "tap resistance",
+  "probe connector",
+  "which byte lane",
+  "riser length",
+  "mechanical support",
+  "extra decoupling",
+  "riser outline beyond the motherboard edge"
+ ],
+ "arithmetic": [
+  "1/2400 MT/s = 417 ps per bit; commands at 1T last 833 ps",
+  "Tapped lines: 17 address/command + 4 bank/group + ACT + 2 CS + 2 CKE + 2 ODT + parity + alert + reset + 2 clock = 33; byte lane 8 + 2 + 1 = 11; total 44",
+  "20 mV / 3 A = 6.7 milliohm round trip",
+  "Example: 450 ohm into 50 ohm is 10:1; a 0.64 V p-p address swing gives 64 mV, above 50 mV, with about 500 ohm loading",
+  "JLCPCB lists a 260-position 5.2 mm DDR4 socket (TE 2309409-1, C5164025) with about 3,600 in stock on lookup",
+  "Reset, if pulled up by about 470 ohm: a 500 ohm tap to 0.6 V drops the high level to about 0.91 V, below 0.8 x VDD = 0.96 V; about 1.1 kohm still gives 50 mV from a 1.2 V swing and leaves 1.03 V",
+  "1.2 V path: 19 VDD contacts at 30-50 milliohm = 1.6-2.6 milliohm for the added connector, leaving about 4 for planes and ground",
+  "1600 MT/s gives 625 ps per bit, 1.5 times the 2400 figure, as margin for the added connector and taps",
+  "Slot at the board edge with open bench beyond is an assumed customer condition"
+ ]
+}

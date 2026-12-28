@@ -1,0 +1,70 @@
+{
+ "slug": "el-wire-costume-fader-eight-strand",
+ "title": "Eight-strand EL wire fader for a stage costume",
+ "domain": "music-stage-art",
+ "summary": "Body-worn eight-channel driver that fades EL wire strands with a clean 100 V rms sine from a two-cell pack.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electroluminescent_wire",
+   "what": "90-120 V at about 1000 Hz, about 1 nF per 30 cm, interference into audio gear, need for voltage limiting. The 160 V peak ceiling in the brief is the customer's own limit, not from this page"
+  },
+  {
+   "url": "https://hackaday.io/project/26271",
+   "what": "A quiet 5 W wearable EL supply as a goal; self-oscillating supplies buzz at 1-2 kHz and rise in voltage without load"
+  },
+  {
+   "url": "https://www.sparkfun.com/products/12781",
+   "what": "Eight-channel EL sequencer product page"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-boost",
+  "class-d",
+  "audio-analog",
+  "emi-sensitive",
+  "thermal"
+ ],
+ "distinct_because": "Eight independently variable high-voltage sines into purely capacitive strands, low in harmonics at every level, where a plain linear stage would overheat a pocket.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V in; high-voltage rail or rails around 150 V; logic supply",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Amplitude dimming per strand that keeps the wave sinusoidal, not phase chopping",
+  "Reactive energy recovered, or a loss calculation showing the pocket case stays below 45 °C at the stated average (about 1.5 W of electronics loss)",
+  "Per-strand current limit and shutdown independent of the other strands",
+  "High-voltage rail regulated and clamped so an unplugged or faded strand cannot exceed 160 V peak",
+  "High-voltage storage discharged at switch-off",
+  "Creepage and coating suited to about 300 V peak-to-peak between strand contacts with sweat present",
+  "Switching ripple filtered before the strand connectors and converter magnetics kept off the output edge",
+  "Dimming resolution fine enough for step-free fades given the nonlinear light-voltage curve"
+ ],
+ "traps": [
+  "Chopping the sine with triacs or switches, which recreates the microphone buzz",
+  "A class-B stage from fixed rails, which turns about 6 W into heat at full output",
+  "Sizing for real power only and forgetting 42 mA rms of capacitive current"
+ ],
+ "length_band": "short",
+ "idea_id": "music-stage-art-08",
+ "left_open": [
+  "amplifier topology and dimming method",
+  "drive frequency",
+  "single-ended or balanced strand drive",
+  "controller",
+  "rail arrangement",
+  "strand connector type",
+  "how the trip threshold follows wire length, frequency and level"
+ ],
+ "arithmetic": [
+  "20 m at 1 nF per 0.3 m = 67 nF; I = 2 pi x 1 kHz x 67 nF x 100 V = 42 mA rms; 4.2 VA; per strand 8.3 nF, 5.2 mA",
+  "100 V rms = 141 V peak, 160 V ceiling leaves 13 %",
+  "Class-B from +/-160 V: 2/pi x 160 V x 59 mA = 6.0 W at full, about 3 W at half amplitude",
+  "Pack 7.4 V x 2.2 Ah = 16.3 Wh; two hours at 4 W = 8 Wh, plus 3 min at 8 W = 0.4 Wh",
+  "Case 100 x 60 x 25 mm has about 0.02 m2; in padding, at an assumed 5 W/m2K, 1.5 W gives 15 K rise (45 °C from 30 °C) and 3 W about 30 K, so average electronics loss must stay near 1.5 W; the three-minute finale is absorbed mostly by thermal mass",
+  "Input peak 8 W / 6 V = 1.3 A; trip at 1.5 times normal is about 8 mA at 1 kHz and full level, and scales with the chosen frequency and wire length"
+ ]
+}

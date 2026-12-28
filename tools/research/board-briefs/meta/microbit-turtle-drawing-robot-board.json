@@ -1,0 +1,81 @@
+{
+ "slug": "microbit-turtle-drawing-robot-board",
+ "title": "Drawing robot board for the micro:bit",
+ "domain": "easy-motor-steppers",
+ "summary": "micro:bit edge-connector board driving two 28BYJ-48 steppers and a pen servo from three AA cells, proof against classroom wiring mistakes.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://tech.microbit.org/hardware/edgeconnector/",
+   "what": "Read: 80-way 1.27 mm edge, display and button pins, accessibility pin P12, I2C pins, rings joined front to back, small rear strips unconnected"
+  },
+  {
+   "url": "https://tech.microbit.org/hardware/powersupply/",
+   "what": "Read: 3V ring is the raw on-board supply, 3.6 V maximum, protection advised so supplies cannot power each other, external supply advised for motors"
+  },
+  {
+   "url": "https://www.makerguides.com/28byj-48-stepper-motor-arduino-tutorial/",
+   "what": "Read: 5 V, 50 ohm coils, unipolar, about 4076 half steps per turn; warns against powering the motor from the controller board"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Servo_(radio_control)",
+   "what": "Read: three-pin 0.1 inch lead ordered signal, positive, ground; 50 Hz pulses"
+  },
+  {
+   "url": "https://www.powerstream.com/AA-tests.htm",
+   "what": "Read: AA cells of different makes behave very differently at 1 A and above"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "motor-drive",
+  "inductive-load",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Sagging AA cells feed both the motors and the computer, there are not enough free edge pins, and every connector will be misused.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "3.0-4.8 V battery; 5 V motors and servo; about 3.3 V micro:bit",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "BBC micro:bit",
+  "28BYJ-48 stepper"
+ ],
+ "good_design_must": [
+  "5 V supply good for 0.7 A from 3.0 V, with battery input current about 1.4 A",
+  "micro:bit supply separated or held up so motor-supply collapse does not reset it, and motor supply shed first",
+  "micro:bit 3V feed regulated below 3.6 V and unable to back-feed or be back-fed from USB",
+  "Drives eight coils and a servo using only pins free on both V1 and V2, for example an expander on I2C or complementary coil drive",
+  "Low driver voltage drop so the motors see close to 5 V",
+  "Self-resetting protection on battery polarity, outputs, servo lead and edge socket",
+  "Reversed micro:bit considered: 3V lands on ring 1 and ground on ring 0",
+  "Outputs off with floating or resetting inputs"
+ ],
+ "traps": [
+  "Counting nine direct signals when only eight pins are safely free",
+  "Boost current limit or cell resistance collapsing when the pen servo starts",
+  "Darlington drivers losing about 1 V of the 5 V",
+  "Powering the micro:bit from the 3V ring while its USB is connected, with no blocking"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-motor-steppers-17",
+ "left_open": [
+  "converter and whether motors and micro:bit share it",
+  "coil driver type",
+  "how pins are saved",
+  "protection method for each mistake",
+  "low-battery threshold",
+  "board size and holes",
+  "socket orientation"
+ ],
+ "arithmetic": [
+  "5 V / 50 ohm = 0.1 A per coil; two coils x two motors = 0.4 A = 2.0 W",
+  "Driving: (2.0 + 0.2 W) / 0.85 = 2.6 W, 0.86 A at 3.0 V",
+  "Pen jammed: 0.7 A x 5 V = 3.5 W, /0.85 = 4.1 W, 1.4 A at 3.0 V",
+  "Three 45 min lessons with wheels moving half the time: about 1.4 W x 2.25 h = 3.2 Wh; three AA at roughly 1.2 V x 1.8 Ah = 6.5 Wh",
+  "Pins free on V1 and V2: P0, P1, P2, P8, P13, P14, P15, P16 = 8; needed directly: 8 coils + 1 servo = 9",
+  "Servo currents are typical 9 g figures from experience, not from a cited page"
+ ]
+}

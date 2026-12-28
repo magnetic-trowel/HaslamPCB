@@ -1,0 +1,74 @@
+{
+ "slug": "pi-zero-timelapse-power-gate",
+ "title": "Power gate for unattended Pi Zero time-lapse cameras",
+ "domain": "sbc-carriers",
+ "summary": "Pi Zero sized board that wakes a Pi on schedule or contact, boosts from one-cell lithium, and fully disconnects it at under 10 uA.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Header power rules; Power HAT+ must supply 3 A, so this is not a HAT+; must tolerate other supplies being present"
+  },
+  {
+   "url": "https://www.cnx-software.com/2021/12/09/raspberry-pi-zero-2-w-power-consumption/",
+   "what": "Measured Pi Zero 2 W consumption, about 100 mA class idle with Wi-Fi traffic adding 187 mA"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf",
+   "what": "65 x 30 mm, 5 V input, -20 to 70 C"
+  },
+  {
+   "url": "https://www.uugear.com/product/witty-pi-4-mini/",
+   "what": "Existing scheduler board lists about 0.5 mA standby, fifty times this target"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-boost",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "Microamp off state with true disconnect plus back-power paths through a 40-pin header, combined with a watchdog cut that never strands the schedule.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "3.0-4.2 V cell; 5 V out to the Pi; always-on rail",
+ "max_current_A": 2.2,
+ "named_parts": [
+  "Raspberry Pi Zero 2 W (host)"
+ ],
+ "good_design_must": [
+  "True load disconnect: no path from cell through the boost inductor or diode to the Pi when off",
+  "No always-on signal or pull-up drives a Pi GPIO, I2C or ID pin while the Pi is unpowered",
+  "Always-on current including RTC, divider and protection leakage summed below 10 uA",
+  "Boost holds 5 V at 1 A from 3.0 V with cold cells, about 2 A input, with low enough source and connector resistance",
+  "Hardware or independent timeout cuts power if the done signal never comes and re-arms the next wake",
+  "Battery divider switched off between readings",
+  "Reverse-cell protection and no back-feed from Pi USB into the cells",
+  "Undervoltage lockout with hysteresis measured or predicted under load"
+ ],
+ "traps": [
+  "Boost converter without load disconnect passing cell voltage straight to the 5 V rail",
+  "I2C pull-ups to an always-on rail feeding the dead Pi",
+  "Floating done signal during boot read as finished",
+  "Uncompensated 32 kHz crystal: about 70 ppm slow at -20 C"
+ ],
+ "length_band": "terse",
+ "idea_id": "sbc-carriers-22",
+ "left_open": [
+  "MCU versus RTC plus logic",
+  "how the done signal is encoded and its idle state",
+  "battery connector and fusing",
+  "low-battery threshold",
+  "stacking header style",
+  "contact debounce and ESD, and any limit on motion wakes (about 190 one-minute sessions of spare charge at -20 C)",
+  "whether the clock keeps time during a cell swap"
+ ],
+ "arithmetic": [
+  "250 mA x 5 V = 1.25 W; at 3.5 V and 88% = 406 mA; one minute = 6.8 mAh",
+  "Four per day x 120 days = 3.25 Ah, 46% of 7 Ah; leaves room for cold derating to about 65% (4.55 Ah) and some motion wakes",
+  "10 uA x 2880 h = 29 mAh, under 1%",
+  "1 A at 5 V from 3.0 V at 85% = 1.96 A input",
+  "5 min in 120 days = 29 ppm; tuning-fork crystal at -20 C is about 0.034 x 45^2 = 69 ppm slow, so compensation is needed"
+ ]
+}

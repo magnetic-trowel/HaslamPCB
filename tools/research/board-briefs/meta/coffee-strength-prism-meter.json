@@ -1,0 +1,75 @@
+{
+ "slug": "coffee-strength-prism-meter",
+ "title": "Replacement electronics for a coffee strength refractometer",
+ "domain": "appliances-kitchen",
+ "idea_id": "appliances-kitchen-15",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Replacement board for a pocket critical-angle refractometer: LED, linear image sensor, drop thermometer and display on two AAA cells, repeatable to 0.02 % dissolved solids.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Refractometer",
+   "what": "Opened: critical-angle principle, Brix conversion limits, wavelength dependence"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12565998/fullTextXML",
+   "what": "Opened: coffee TDS (%) = Brix x 0.85"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13125547/fullTextXML",
+   "what": "Opened: refractive index is the industry-standard coffee strength method; about 1.35 % for filter"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AAA_battery",
+   "what": "Opened: alkaline AAA capacity 860-1200 mAh"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "mechanical-constraint",
+  "low-noise-analog",
+  "precision-adc",
+  "thermal-isolation",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The board is the optical bench: a shadow edge must be located to about a quarter of a sensor pixel while the drop temperature is known to a fraction of a degree.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "2 x AAA, 2.0-3.2 V in; about 3.3 V (sensor may need up to 4-5 V)",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "LED and linear sensor on one face at dimensioned positions with locating holes for the prism block, sensor long axis along the edge movement",
+  "Constant-current LED drive that does not change with cell voltage",
+  "Sensor video buffered and digitised synchronously with the pixel clock, enough bits for sub-pixel fitting (12-bit or better with averaging)",
+  "Boost supply works to 2.0 V under load with its ripple kept out of the video path",
+  "Temperature sensor in contact with the prism beside the drop (short leads or a flexible tail), not soldered flat on the main board",
+  "Converter, processor and display kept away from the prism",
+  "Sleep current of roughly 10 uA or less with the sensor and display rails off"
+ ],
+ "traps": [
+  "Reading board temperature instead of drop temperature",
+  "LED or regulator warming the prism during repeated readings",
+  "Relying on pixel count and ignoring video noise and fixed pattern",
+  "Choosing a sensor whose supply minimum is above the converter output"
+ ],
+ "left_open": [
+  "linear sensor type (TCD1304DG was in stock at JLCPCB; its through-hole package and supply need are the designer's concern)",
+  "LED colour",
+  "display type",
+  "processor",
+  "ADC internal or external",
+  "prism temperature sensor type",
+  "spill protection",
+  "USB or programming connector",
+  "LED, sensor and prism positions, and how the light path is folded"
+ ],
+ "arithmetic": [
+  "Sucrose index slope about 0.0015 per Brix; 1 % TDS = 1/0.85 Brix, so 0.00175 per % TDS (engineering values); 0.02 % = 3.5e-5",
+  "Water about -1e-4 per C (engineering value): 3.5e-5 = 0.35 C",
+  "Critical angle in n=1.517 glass: 61.5 deg at 0 %, 64.6 deg at 20 %; about 3 deg, 2.1 mm of arc at 40 mm",
+  "0.02 % at 40 mm = 1.9 um, 0.24 of an 8 um pixel",
+  "10 readings/day x 365 x 5 s x 100 mA = 507 mAh; 10 uA sleep = 88 mAh; total 595 mAh against 860-1200 mAh"
+ ]
+}

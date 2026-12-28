@@ -1,0 +1,72 @@
+{
+ "slug": "three-plate-nanometre-gap-gauge",
+ "title": "Three-point capacitive gap gauge for a flexure stage",
+ "domain": "src-odd-physics",
+ "summary": "50 mm disc board with three etched guarded plates that measures height, tip and tilt of a grounded target at 100 um to about 2 nm.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Capacitive_displacement_sensor",
+   "what": "principle and nanometre-level use in precision positioning"
+  },
+  {
+   "url": "https://www.pi-usa.us/fileadmin/user_upload/pi_us/files/catalogs/PI_Nanometrology_Capacitance_Displacement_Sensor_Capacitive_Sensor_E.pdf",
+   "what": "commercial gauges: guard rings, target ground connector, 0.115-0.14 ppm noise factor, 50 ppm/K sensor drift, tip/tilt use"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/FR-4",
+   "what": "expansion 13 ppm/C in plane and 60 ppm/C through thickness"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "low-noise-analog",
+  "precision-adc",
+  "sensor-placement",
+  "odd-outline",
+  "thermal"
+ ],
+ "distinct_because": "The circuit board is itself the measuring electrode, so its bending, coating and self-heating are first-order errors in the signal.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V in; quiet analog rails; 3.3 V logic",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Each plate surrounded by a driven guard on the front and shielded by guard, not ground, on the layer behind it and along its connection",
+  "Drive applied to the sense plate side, since the target is grounded",
+  "One common excitation, or locked phases, for all three channels with simultaneous sampling",
+  "Ratiometric measurement against a low-drift reference capacitor (C0G or better) so excitation amplitude cancels",
+  "Vias to the plates filled or plugged and flush; no solder, legend or components on the front",
+  "Low, constant power, spread evenly, with regulators and line driver away from any single plate",
+  "Series protection so a grounded target touching a plate causes no damage",
+  "Linearisation of the 1/gap response in firmware, with converter noise in 100 Hz well under 1 part in 100 000 of full scale (2 nm at nominal gap is 139 aF against 13.9 pF)"
+ ],
+ "traps": [
+  "Grounded copper directly behind the plates adding tens of pF of temperature- and humidity-dependent stray",
+  "Free-running capacitance-to-digital chips on each channel that beat together",
+  "Method that needs a floating or driven target",
+  "Solder mask over the plates left in without considering moisture"
+ ],
+ "length_band": "short",
+ "idea_id": "src-odd-physics-17",
+ "left_open": [
+  "excitation frequency and amplitude",
+  "bridge or charge-amplifier topology",
+  "ADC and demodulation split",
+  "front finish and mask",
+  "board thickness and laminate",
+  "layer count",
+  "connector type and baud rate"
+ ],
+ "arithmetic": [
+  "C = 8.854e-12 x 7.85e-5 / 1e-4 = 6.95 pF; 69.5 aF/nm at 100 um, 278 at 50 um, 31 at 150 um; 13.9 to 4.6 pF over range",
+  "2 nm in 100 Hz = 139 aF, one part in 5e4 of 7 pF, 14 aF/rtHz; amplifier noise 5 nV/rtHz x 50 pF / 2.5 V is about 0.1 aF/rtHz, so electronics noise has margin; 139 aF in the 13.9 pF full scale is 1 in 1e5, about 16.6 bits rms (18 bits only if 2 nm were wanted at 150 um)",
+  "Bow from 0.1 K front to back: 13e-6 x 0.1 / 1.6e-3 = 8.1e-4 per m curvature; x (20 mm)^2 / 2 = 163 nm",
+  "0.25 W entirely through 1.6 mm FR-4 (0.3 W/mK, 19.6 cm2) = 0.68 K gradient, so power stability of a few percent is needed for 20 nm; hence the two-tier drift target, looser than the original idea",
+  "Through-thickness growth 60e-6 x 1.6 mm = 96 nm/K does not enter directly because the front face is both plate and mounting datum",
+  "Plates reach 21 mm radius, 4 mm left for guard and edge; centre spacing 27.7 mm; hole edge at 5 mm, plate inner edge at 11 mm",
+  "Data: 3 x 24 bit + status and CRC = about 12 bytes x 1000/s = 120 kbit/s with framing; 150 mA x 5 V = 0.75 W maximum available, less is wanted"
+ ]
+}

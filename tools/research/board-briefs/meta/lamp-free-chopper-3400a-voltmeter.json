@@ -1,0 +1,71 @@
+{
+ "slug": "lamp-free-chopper-3400a-voltmeter",
+ "title": "Lamp-free chopper block for HP 3400A voltmeters",
+ "domain": "src-eevblog",
+ "summary": "Small solid-state replacement for the neon-and-photocell chopper block on the A6 card of early HP 3400A voltmeters.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "http://bee.mif.pg.gda.pl/ciasteczkowypotwor/HP/3400A.pdf",
+   "what": "Opened: 1967 service manual (TM 11-6625-1541-15) with theory, A5/A6 schematic and component drawing: 90-100 cps neon drive, 6 k lit / 500 k dark cells, -17.5 V and +75 V rails, -1 V full-scale output"
+  },
+  {
+   "url": "https://archive.org/details/hp_3400A",
+   "what": "Opened (PDF and text): later manual; thermocouple output 6.5 to 9 mV near full drive, retrofit procedure for the later A6 board"
+  },
+  {
+   "url": "https://www.pcbway.com/project/shareproject/HP_3400A_A6_Chopper_Board_Replacement_06465eb7.html",
+   "what": "Opened: existing whole-card replacement copies the later HP op-amp card and needs chassis rework on early units"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/testgear/hp-3400-a6-replacement-pcb-at-pcbway/",
+   "what": "Opened: photocells going out of tolerance is the stated need"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Switches must imitate the resistance as well as the timing of photocells inside an existing servo loop, with sub-microvolt offset and supply rails of only -17.5 V and +75 V.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "-17.5 V and +75 V from host; derived low bipolar switch supply",
+ "max_current_A": 0.003,
+ "named_parts": [
+  "HP 3400A (host instrument)"
+ ],
+ "good_design_must": [
+  "Four switch functions with series pair in phase and shunt pair in antiphase, series and shunt never shorting the source together for long",
+  "Effective on resistance near that of the old cells (deliberate series resistance or a justified alternative) so servo loop gain and demodulator time constant are preserved",
+  "Demodulator switches and their supplies tolerate an 18 V p-p swing on either side of ground, by range or by clamping that does not upset normal readings; input pair chosen for low charge injection",
+  "Clock stable between 90 and about 96 Hz with symmetrical duty, for example divided from a higher frequency",
+  "Switch supply and logic derived from -17.5 V and +75 V within 3 mA each; +75 V dropper rated for its voltage and dissipation",
+  "Input path kept apart from clock edges and with matched thermocouple junctions, away from warm parts",
+  "Labelled wire pads for the eight switch ends, ground and the two rails"
+ ],
+ "traps": [
+  "Milliohm-to-ohm switches dropped in directly, raising loop gain so the needle hunts",
+  "Switch supply that only covers 0 V to -17.5 V, clipping positive half cycles",
+  "RC clock drifting onto 100 Hz",
+  "Coupling full-swing clock edges into the 70 uV node"
+ ],
+ "arithmetic": [
+  "Thermocouple follows heating power: 7 mV full scale gives 70 uV at 1/10 scale; 1 uV is 1.4 % of that, 0.7 % of reading",
+  "Demodulator time constant with old cells 6 k x 10 uF = 60 ms; with a 50 ohm switch plus the 390 ohm in the card it becomes about 4 ms",
+  "Overload: collector stage swings between about 0 and -18 V, AC coupled, so 18 V p-p; the shunt switch grounds one half cycle, so the other can approach -18 or +18 V rather than sitting at +/-9 V",
+  "10 pC into 6 k is 6e-8 V.s; over a 5.3 ms half period that averages about 11 uV, so injection matters",
+  "+75 V at 3 mA is 225 mW"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-eevblog-02",
+ "left_open": [
+  "switch technology",
+  "how the old cell resistance is reproduced",
+  "positive supply derivation",
+  "clock circuit",
+  "wire pad arrangement; the brief says only short wires"
+ ],
+ "notes": "Changed from a whole A6 card to the A5 block, since a full-card replacement already exists and the manual gives this block a clean interface. Outline of about 50 x 35 mm is scaled from the manual drawing assuming a 0.156 inch connector pitch; the 3 mA limit and the lab story are stated customer assumptions."
+}

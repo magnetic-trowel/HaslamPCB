@@ -1,0 +1,79 @@
+{
+ "slug": "dekatron-six-decade-accumulator",
+ "title": "Six-tube dekatron accumulator for a museum shop exhibit",
+ "domain": "retro-computing",
+ "summary": "Exhibit board using six GC10B counting tubes as the only memory for a visible add/subtract accumulator with sensed carry and borrow.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.worldradiohistory.com/Archive-Catalogs/Suppliers/DEF/ETL--Ericsson-Electronic-Tube-Handbook-issue-3-1964-261-pages.pdf",
+   "what": "Read: GC10B limits and operating conditions: 310 uA +/-20 %, 475 V via 820 k, 191 V running, +18 V guide bias, -80 V double-pulse drive, 60 us, 140 V guide limit, 4000 pps, pinout"
+  },
+  {
+   "url": "https://bitsavers.mirrorservice.org/components/baird-atomic/Baird-Atomic_Handbook_of_Counting_Tubes_Aug1960.pdf",
+   "what": "Read in part: only cathode 0 is brought out on GC10B; glow transfer explanation; tube dimensions"
+  },
+  {
+   "url": "https://threeneurons.wordpress.com/dekatron-stuff/",
+   "what": "Read: stepping sequence, reversal, index-cathode sensing into logic, at least 380 V to strike"
+  },
+  {
+   "url": "https://www.r-type.org/exhib/aaa1449.htm",
+   "what": "Read: 29 mm envelope diameter, octal pinout"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-boost",
+  "creepage",
+  "level-shifting",
+  "safety-interlock",
+  "through-hole"
+ ],
+ "distinct_because": "The number lives in glow position, so twelve bidirectional high-voltage guide drives and trustworthy single-cathode sensing are the arithmetic unit.",
+ "size_class": "M",
+ "est_parts": 118,
+ "est_layers": 2,
+ "voltages": "12 V in; about 475 V, guide rails near +18 V and -62 V (or the cathodes lifted), 3.3 or 5 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "GC10B dekatron"
+ ],
+ "good_design_must": [
+  "Regulated supply near 475 V with a ballast per tube setting 250-370 uA",
+  "Independent overlapping drive for both guides of each tube, 80 V swing, 60 us or longer, never over 140 V guide to cathode",
+  "Cathode 0 sensing clamped so an open path or misfire cannot reach logic voltage limits",
+  "Hardware lid interlock that stops the converter and actively or passively discharges to under 60 V in 2 s, bleeder rated for the voltage",
+  "Creepage and spacing for about 500 V, with resistor voltage ratings respected by series parts where needed",
+  "Key wiring separated so no single failure bridges high voltage to it",
+  "Six octal sockets at 42 mm centres within 270 x 100 mm, tubes on the top face",
+  "During Clear or Demo, a tube that takes a full turn without showing zero lights that digit's fault lamp; carries come only from the sensed cathode 0, never from a stored total",
+  "Borrow is taken when a tube leaves zero going down, carry when it arrives at zero going up"
+ ],
+ "traps": [
+  "Single 1206 or smaller resistor across 400 V or more beyond its voltage rating",
+  "Driving guides only through coupling capacitors, which cannot hold a slow single step",
+  "Guide edges coupled into the high-impedance cathode 0 sense line causing false carries",
+  "Expecting to see a single missed step at once: with nine commoned cathodes it shows only when cathode 0 fails to appear on time"
+ ],
+ "length_band": "short",
+ "idea_id": "retro-computing-13",
+ "left_open": [
+  "converter topology",
+  "guide driver circuit and bias scheme",
+  "carry logic in hardware or firmware acting on the sensed cathode",
+  "zeroing method (forced reset or stepping)",
+  "controller",
+  "demo speed range, idle time before the self-started demo, ripple speed"
+ ],
+ "arithmetic": [
+  "Ballast check: (475 - 191) V / 820 k = 346 uA, within 310 uA +/-20 % (248-372)",
+  "Six tubes x 0.346 mA x 475 V = 0.99 W; at 70 % efficiency about 0.12 A from 12 V",
+  "A blur needs a few hundred steps/s; even 1000 steps/s is 1 ms per step against two 60 us guide dwells; tube limit 4000/s",
+  "Row: 5 x 42 = 210 mm between end centres + 29 mm tube = 239 mm, fits 270 mm",
+  "Discharge 475 to 60 V in 2 s needs a time constant under 0.97 s, e.g. 0.47 uF with 2 Mohm (tau 0.94 s) costs 0.11 W",
+  "Idea notes gave 400 V and +30 V bias; replaced with maker data for the GC10B",
+  "GC10B and sockets are salvage or hand-fitted, not JLCPCB assembly",
+  "Idle demo and per-digit fault lamps are assumed customer wishes"
+ ]
+}
