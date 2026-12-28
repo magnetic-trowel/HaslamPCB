@@ -136,6 +136,11 @@ def next_step(report):
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
     _switching(report,out)
     _manufacturing(report, out)
+    if screening := report.get("assist",{}).get("preflight"):
+        out["original_request"] = dict(
+            conflict_count=screening["conflict_count"], advisory_count=screening["advisory_count"],
+            first=(screening["conflicts"] or screening["advisories"] or [None])[0],
+            detail="--edit with --preflight checks the request before projection. Verify the saved alternative separately.")
     if "contact_limits" in s:
         out["contact_limits"] = s["contact_limits"]
     if s["warning_count"]:

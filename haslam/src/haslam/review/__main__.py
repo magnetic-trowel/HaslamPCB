@@ -135,6 +135,7 @@ def _main(argv=None, *, session=None):
     parser.add_argument("board", type=Path, nargs="?")
     parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
     views = parser.add_mutually_exclusive_group()
+    views.add_argument("--preflight", action="store_true", help="check an --edit or compare saved terminals with --before, without solving")
     views.add_argument("--actions", action="store_true", help="compact measurements and screened editor actions")
     views.add_argument("--next", action="store_true", help="one next step or blocking witness")
     views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
@@ -167,6 +168,16 @@ def _main(argv=None, *, session=None):
     limit = 5 if args.limit is None else args.limit
     if limit < 0:
         parser.error("--limit must be nonnegative")
+    if args.preflight:
+        allowed = {"board","limit","preflight"}
+        if args.before:
+            allowed.update(("before","refill_record"))
+        else:
+            if not (args.edit and args.loads):
+                parser.error("--preflight needs --edit with --loads or a saved --before")
+            allowed.update(("edit","loads","checks","intent"))
+        if any(k not in allowed and v != parser.get_default(k) for k,v in vars(args).items()):
+            parser.error("--preflight checks an original edit or two saved files separately, without solving")
 
     def read(path):
         try:
@@ -337,6 +348,18 @@ def _main(argv=None, *, session=None):
         from .access_guard import conflicts, declared, constrained, regions
         if guide or args.copper or args.probe_width_mm:
             search = constrained(board,regions(request))
+    if args.preflight:
+        from .edit_screen import preflight
+        from shapely.errors import GEOSException
+        try:
+            screening = preflight(search, before=old_board, edit=read(args.edit) if args.edit else None,
+                                  loads=loads, checks=checks if args.checks else None, limit=limit,
+                                  intent_issues=declared(inventory["preflight"]) if args.intent else ())
+        except (ValueError, ArithmeticError, GEOSException) as exc:
+            parser.error(str(exc))
+        print(json.dumps(screening,allow_nan=False))
+        return int(bool(screening.get("blocked_by") or screening.get("conflict_count")
+                        or screening.get("count") or any(screening["unresolved_fill"].values())))
     report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
                      tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed, compact=switches,
                      sections=bool(guide),probe_snapshot=search,taps=taps)

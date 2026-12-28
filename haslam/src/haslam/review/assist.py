@@ -208,6 +208,12 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
         response["variants"].append(item)
 
     if edit is not None:
+        from .edit_screen import evaluate
+        try:
+            response["preflight"] = evaluate(snapshot,edit,editable=solved,
+                                             protected=options["fixed"],compact=options["compact"])
+        except (ValueError, ArithmeticError) as exc:
+            response["warnings"].append("Original edit screen unavailable. "+str(exc))
         result = project(snapshot, report, edit, **options)
         response["projection"] = {k:result[k] for k in ("edit_sha256", "changes")}
         add("projected", result["alternative"], changes=len(result["changes"]))

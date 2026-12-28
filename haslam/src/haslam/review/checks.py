@@ -140,24 +140,32 @@ def _sense(snapshot, specs, results, refine):
     return rows
 
 
-def analyze(snapshot, requests, pitch, refine, *, results=None):
+def roles(requests):
+    """Validate the policy shared by the geometry-only and electrical paths."""
     if not isinstance(requests, dict) or not requests or requests.keys() - {
             "returns", "loops", "sense", "edits", "parts", "preserve_nets", "compact_nets", "suggest", "switching"}:
         raise ValueError("checks expects returns, loops, switching, sense, edits, parts, suggest, compact_nets or preserve_nets")
-    result = {}
-    if sense_ports(requests):
-        result["sense"] = _sense(snapshot, requests["sense"], results, refine)
-    if "suggest" in requests:
-        from . import suggest
-        result["suggest"] = suggest.analyze(snapshot, requests["suggest"])
     fixed = protected(requests)
     compact = compact_nets(requests)
     drives = set()
     if "switching" in requests:
         from . import switching
         spec = requests["switching"]
+        if not isinstance(requests.get("loops",{}),dict):
+            raise ValueError("expected named loops")
         switching.validate(spec, compact, requests.get("loops", {}))
         drives = {node["drive"] for node in spec["nodes"].values()}
+    return fixed,compact,drives
+
+
+def analyze(snapshot, requests, pitch, refine, *, results=None):
+    fixed, compact, drives = roles(requests)
+    result = {}
+    if sense_ports(requests):
+        result["sense"] = _sense(snapshot, requests["sense"], results, refine)
+    if "suggest" in requests:
+        from . import suggest
+        result["suggest"] = suggest.analyze(snapshot, requests["suggest"])
     if compact:
         result["compact_nets"] = {n:dict(compact=True) if n in snapshot.board.nets
                                   else dict(error="unknown compact net") for n in sorted(compact)}
