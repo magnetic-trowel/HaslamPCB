@@ -39,18 +39,59 @@ SAYS = dict(reference='feedback fb voltage reference vref vfb',en='en enable ce 
             hysteresis='hysteresis',start='start start-up startup',delay='delay',gm='transconductance',ea='error amplifier',theta='thermal resistance',dropout='dropout',vin='input supply voltage',
             vout='output voltage',output='output voltage',vf='forward voltage',ir='reverse leakage current',cj='capacitance junction diode',vbr='breakdown voltage',vclamp='clamping voltage',
             vgs='gate threshold gate-source',th='threshold',qg='gate charge total',qgs='gate-source charge',qgd='gate-drain charge miller',qrr='reverse recovery charge',qoss='output charge',
-            ciss='input capacitance',coss='output capacitance',crss='reverse transfer capacitance',hfe='current gain dc hfe',vce='collector-emitter saturation',vbe='base-emitter',ft='transition frequency',
+            ciss='input capacitance',coss='output capacitance',crss='reverse transfer capacitance',hfe='current gain dc hfe',vce='collector-emitter saturation',ft='transition frequency ft gain-bandwidth current-gain bandwidth',vi='input voltage',iceo='cut-off collector-emitter iceo',ices='cut-off collector-emitter ices',nf='noise figure',t='turn-on turn-off time',cob='output capacitance ccb',cib='input capacitance ceb emitter',vbe='base-emitter be',storage='storage',fall='fall',rise='rise',icbo='icbo cut-off collector-base',iebo='iebo cut-off emitter-base',
             vz='zener voltage',zz='impedance',rg='gate resistance',dcr='resistance dc',isat='saturation current',irms='rated heat current',srf='self resonant frequency')
 
 
+# the unit printed after the numbers of a row, by the last part of the key; a row with another kind of unit is another quantity's
+KIND = dict(V='V',mV='V',A='A',mA='A',uA='A',nA='A',MHz='Hz',kHz='Hz',GHz='Hz',pF='F',nF='F',ns='s',us='s',ms='s',nC='C',W='W',mW='W',kohm='ohm',mohm='ohm',ohm='ohm',ratio='',dB='dB')
+UNIT = re.compile(r'(?:[kMGmnpuµμ]?(V|A|Hz|F|s|C|W|Ω|ohm|OHM)|(dB))')
+GAIN = re.compile(r'\bh ?fe\b|\bfe ?\(|current gain(?!.?bandwidth)',re.I)
+RATED = 'vceo_max_V','vces_max_V','vcbo_max_V','vebo_max_V'
 GENERIC = set('voltage current resistance time supply input output charge thermal on off minimum maximum capacitance high low'.split())
 
 
 def words(pdf,page):
     """The words of a page with their places in points, y down."""
     out = subprocess.run(['pdftotext','-bbox','-f',str(page),'-l',str(page),str(pdf),'-'],capture_output=True,text=True).stdout
-    return [Word(*map(float,m.groups()[:4]),re.sub('[−–‐‑－]','-',html.unescape(m[5])))
-            for m in re.finditer(r'<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">(.*?)</word>',out)]
+    return joined(plain([q for w in [Word(*map(float,m.groups()[:4]),symbols(html.unescape(m[5])))
+            for m in re.finditer(r'<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">(.*?)</word>',out)] for q in split(w)]))
+
+
+def split(w):
+    """A word that holds tabs (Central's tables: `10 <tab> 60`): its parts, the first where it begins, the last where it ends."""
+    t = w.text.split()
+    if '\t' not in w.text or not t:
+        return [w._replace(text=w.text.strip())]
+    size = [.55*len(x)*(w.y1-w.y0) for x in t]
+    at = [w.x0+(w.x1-w.x0-size[-1])*i/max(len(t)-1,1) for i in range(len(t))]
+    return [Word(a,w.y0,a+s,w.y1,x) for a,s,x in zip(at,size,t)]
+
+
+def symbols(text):
+    """Characters of the Symbol font in their private place (U+F020..) as plain ones."""
+    return ''.join(chr(ord(c)-0xf000) if 0xf020<=ord(c)<0xf07f else c for c in text)
+
+
+def plain(page):
+    """The words, those of a font whose characters come out 29 places too low (Micro Commercial's) read back; "Collector" shows it."""
+    if not any('&ROOHFWRU' in w.text for w in page):
+        return [w._replace(text=re.sub('[−–‐‑－\x00-\x08\x0e-\x1f]','-',w.text)) for w in page]          # a minus sign without a code of its own
+    return [w._replace(text=''.join(chr(ord(c)+29) if ord(c)<0x63 else c for c in w.text)) if not re.fullmatch('min|typ|max|units?',w.text,re.I) else w for w in page]
+
+
+def joined(page):
+    """The words, those of a letter-spaced page (Panjit's: every letter a word of its own) put together where the gap is narrower than a space."""
+    if len(page)<50 or sum(len(w.text)==1 for w in page)<.6*len(page):
+        return page
+    out = []
+    for w in page:
+        a = out[-1] if out else None
+        if a and abs(a.y0-w.y0)<.5 and abs(a.y1-w.y1)<.5 and -3<w.x0-a.x1<.2*(w.y1-w.y0) and not (a.text.isalpha() and w.text.isdigit()):
+            out[-1] = Word(a.x0,a.y0,w.x1,a.y1,a.text+w.text)
+        else:
+            out.append(w)
+    return out
 
 
 def lines(page):
@@ -78,39 +119,56 @@ def tokens(text):
 
 
 def heading(line):
-    """{limit: word} when the line holds two or three of the headings, each once."""
-    found = {}
-    for w in line:
-        for k,pattern in HEAD.items():
-            if re.fullmatch(pattern,w.text.strip('()'),re.I):
-                if k in found:
-                    return {}
-                found[k] = w
-    xs = [found[k].x0 for k in LIMITS if k in found]
-    return found if len(xs)>1 and xs==sorted(xs) and max(xs)-min(xs)>12 else {}
+    """[(limit, word)] when the line holds two or three of the headings, each once or as a set for each of two parts; [] for any other line."""
+    found,i = [],0
+    while i<len(line):
+        for n in (1,2,3):                           # also in pieces: `MA X .`
+            part = line[i:i+n]
+            if len(part)==n and all(b.x0-a.x1<6 for a,b in zip(part,part[1:])):
+                k = [k for k,pattern in HEAD.items() if re.fullmatch(pattern,''.join(w.text for w in part).strip('()*'),re.I)]
+                if k:
+                    found.append((k[0],Word(part[0].x0,part[0].y0,part[-1].x1,part[0].y1,'')))
+                    i += n-1
+                    break
+        i += 1
+    names = [k for k,_ in found]
+    one = names[:len(set(names))]
+    whole = len(one)>1 and names==one*(len(names)//len(one)) and one==[k for k in LIMITS if k in one]
+    return found if whole and found[len(one)-1][1].x0-found[0][1].x0>12 else []
 
 
 def rows(page):
-    """(numbers, words of the line, words of the lines around it, line as text) of each table row; numbers = [(value, sign, column)].
+    """(numbers, words of the line, words of the lines around it, line as text, unit) of each table row; numbers = [(value, sign, column)].
     A label or condition cell that spans rows stands on a line of its own, before or after the row."""
     table = 0
-    head,out = {},[]
+    head,out,unit = [],[],None
     for y,line in lines(page):
         plain = ' '.join(w.text for w in line)
         h = heading(line)
-        if h or re.search(r'\bUNITS?\b|\bVALUE\b|单位',plain,re.I) and len(line)<12 or re.match(r'\d+(\.\d+)+\.? [A-Z]',plain):
-            head = h                                # the next table, perhaps with columns of another kind
+        if h or re.search(r'\bUNITS?\b|\bVALUE\b|单位',plain,re.I) and len(line)<12 and not any(number(w.text) for w in line) or re.match(r'[1-9]\d*(\.\d+)+\.? [A-Z][A-Za-z]{3}',plain):
+            unit = next(((w.x0+w.x1)/2 for w in line if re.fullmatch(r'units?|单位',w.text,re.I)),None)
+            head = head+h if h and head and h[0][1].x0>head[-1][1].x1+30 else h        # beside it (a table of dimensions), or the next table, perhaps with columns of another kind
             table += 1
         elif head:
-            out.append((table,cells_of(line,head),tokens(plain),plain))
-    for i,(t,cells,text,plain) in enumerate(out):
+            out.append((table,cells_of(line,head),tokens(plain),plain,unit_of(line,head,unit)))
+    for i,(t,cells,text,plain,unit) in enumerate(out):
         if cells:
-            yield cells,text,set().union(*(r[2] for r in out[max(i-3,0):i+3] if r[0]==t))-text,plain
+            yield cells,text,set().union(*(r[2] for r in out[max(i-3,0):i+3] if r[0]==t))-text,plain,unit
 
 
-def cells_of(line,head):
-    """[(value, sign, column)] of the numbers of a line that stand under a heading."""
-    at = sorted((w.x0+w.x1)/2 for w in head.values())
+def unit_of(line,head,at):
+    """The kind of unit ('V', 'Hz', ..) a row prints: under the heading UNIT at the place `at`, else right after its last number under a
+    heading; None when no unit stands there."""
+    cells = cells_of(line,head,True)
+    if cells:
+        after = [w for w in line if abs((w.x0+w.x1)/2-at)<20] if at else [w for w in line[cells[-1]+1:] if w.text!='-'][:1]
+        for m in filter(None,(UNIT.fullmatch(w.text) for w in after)):
+            return {'Ω':'ohm','OHM':'ohm'}.get(m[1] or m[2],m[1] or m[2])
+
+
+def cells_of(line,head,where=False):
+    """[(value, sign, column)] of the numbers of a line that stand under a heading; with `where` their places in the line."""
+    at = sorted((w.x0+w.x1)/2 for _,w in head)
     pitch = min(b-a for a,b in zip(at,at[1:]))
     cells = []
     for i,w in enumerate(line):
@@ -119,10 +177,9 @@ def cells_of(line,head):
             continue                                # inside running text
         if left and left.text=='-' and w.x0-left.x1<5 and n[1]=='':
             n = n[0],'-'
-        off = {k:min(abs(w.x0-c.x0),abs(w.x1-c.x1),abs(w.x0+w.x1-c.x0-c.x1)/2) for k,c in head.items()}
-        k = min(off,key=off.get)
-        if off[k]<.6*pitch:
-            cells.append((*n,k))
+        off,k = min((min(abs(w.x0-c.x0),abs(w.x1-c.x1),abs(w.x0+w.x1-c.x0-c.x1)/2),k) for k,c in head)
+        if off<.6*pitch:
+            cells.append(i if where else (*n,k))
     return cells
 
 
@@ -183,14 +240,21 @@ def check(record,sheets):
         for page in pages:
             if (p['src'],page) not in known:
                 known[p['src'],page] = list(rows(sheets[p['src']](page)))
-            for cells,text,around,shown in known[p['src'],page]:
+            for cells,text,around,shown,unit in known[p['src'],page]:
+                if unit is not None and not key.endswith('_ratio') and unit!=KIND.get(key.rsplit('_',1)[-1],unit) or GAIN.search(shown) and not key.startswith(('hfe','match','ft')):
+                    continue
                 where = columns(p,cells)
+                if where and key in RATED and re.search(r'break|BV|BR',shown,re.I):
+                    where = {k:at|{'max'}&{'max' for c in at if c=='min'} for k,at in where.items()}     # the rating is the smallest breakdown voltage
+                if where and key.startswith(('vi_on','vi_off')):
+                    where = {k:at|{'min','max'} if at&{'min','max'} else at for k,at in where.items()}      # stored as the guarantee: off at or below, on at or above
                 if where:
                     score = sum(1 if w in GENERIC else 2 for w in want&text)+sum(.5 if w in GENERIC else 1 for w in want&around)+.7*len(cond&text)
                     score += 2*(score>=1 and names(record['mpn'],shown))
                     found.append((score,fits(p,where,cells),where,page,shown))
         best = max((f[0] for f in found),default=0)
-        if best<2:
+        if best<2:                                  # too little to call a wrong one, but the number stands in no other column of the page
+            compared += bool(found) and all(f[1] for f in found)
             continue
         compared += 1
         near = [f for f in found if f[0]>=best-.1]

@@ -475,10 +475,12 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - batched FDTD: [ideas/physics-first/simulation](ideas/physics-first/simulation.md)
 - battery: [rules/power/chargers-bms](topics/rules/power/chargers-bms.md)
 - battery_host: [code stage/battery_host.py](../haslam/src/haslam/stage/battery_host.py) Bind the preset buck's two switching states to actual host terminals
+- battery_protector: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/battery_protector.py](../haslam/src/haslam/parts/battery_protector.py) Which current opens a battery protector (class `battery_protector`), and after how long
 - Baxter numbers: [placement/algorithm-families#families-overview](topics/placement/algorithm-families.md#families-overview)
 - Bayesian optimization: [solvers/bayesian-tuning](topics/solvers/bayesian-tuning.md)
 - bb_factor: [routing/pathfinder-negotiated-congestion#pathfinder-cost-and-vpr-defaults](topics/routing/pathfinder-negotiated-congestion.md#pathfinder-cost-and-vpr-defaults)
 - bbox_of: [research/second-router-2612](research/second-router-2612.md) (2026-12)
+- bead: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/bead.py](../haslam/src/haslam/parts/bead.py) Use a ferrite bead record (class `ferrite_bead`) in a simulation
 - beam: [research/joint/tree-search#verdict](research/joint/tree-search.md#verdict) (worked, 2026-10); [ideas/original/scorecard#methods-place--route](ideas/original/scorecard.md#methods-place--route); [placement/joint-pnr-experiments#method-index](topics/placement/joint-pnr-experiments.md#method-index)
 - beam search: [research/joint/tree-search](research/joint/tree-search.md) (worked, 2026-10); [ideas/original/joint-pnr#b-grow-the-board-constructive-interleaving](ideas/original/joint-pnr.md#b-grow-the-board-constructive-interleaving)
 - beam → repair_phys → anneal_phys: [research/joint/combo](research/joint/combo.md) (worked, 2026-10)
@@ -638,9 +640,10 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - branch tips: [research/archive-tags-2611](research/archive-tags-2611.md) (2026-11)
 - branched transport γ = 1: [physics/cross-domain-lessons](topics/physics/cross-domain-lessons.md)
 - breakdown: [research/placement/haslam-physics-terms#idea-and-how-it-works](research/placement/haslam-physics-terms.md#idea-and-how-it-works) (worked, 2026-10); [physics/place-terms](topics/physics/place-terms.md)
-- bridge: [STATE#switches-ground_grid](STATE.md#switches-ground_grid); [routing/freerouting-constraint-bridge#using-the-bridge](topics/routing/freerouting-constraint-bridge.md#using-the-bridge); [rules/precision-sensing#bridge](topics/rules/precision-sensing.md#bridge); [physics/physics-graph#operators](topics/physics/physics-graph.md#operators); [research/physics-coverage-2612#routing-default-path-routebridgepy](research/physics-coverage-2612.md#routing-default-path-routebridgepy) (2026-12); [architecture/status-2026-10-25#code-map-package-haslam](topics/architecture/status-2026-10-25.md#code-map-package-haslam); [research/routing/fr-ripup-ab6-2611](research/routing/fr-ripup-ab6-2611.md) (worked, 2026-11); [code route/bridge.py](../haslam/src/haslam/route/bridge.py) The KiCad -> Freerouting -> KiCad pipeline
+- bridge: [STATE#switches-ground_grid](STATE.md#switches-ground_grid); [routing/freerouting-constraint-bridge#using-the-bridge](topics/routing/freerouting-constraint-bridge.md#using-the-bridge); [rules/precision-sensing#bridge](topics/rules/precision-sensing.md#bridge); [physics/physics-graph#operators](topics/physics/physics-graph.md#operators); [research/physics-coverage-2612#routing-default-path-routebridgepy](research/physics-coverage-2612.md#routing-default-path-routebridgepy) (2026-12); [architecture/status-2026-10-25#code-map-package-haslam](topics/architecture/status-2026-10-25.md#code-map-package-haslam); [research/routing/fr-ripup-ab6-2611](research/routing/fr-ripup-ab6-2611.md) (worked, 2026-11); [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/bridge.py](../haslam/src/haslam/parts/bridge.py) Use a bridge rectifier record (class `bridge`): conduction loss, drop and junction temperature; [code route/bridge.py](../haslam/src/haslam/route/bridge.py) The KiCad -> Freerouting -> KiCad pipeline
 - bridge price Δφ: [ideas/physics-first/lens-sy](ideas/physics-first/lens-sy.md)
 - bridge probe: [research/joint/haslam-staged#results](research/joint/haslam-staged.md#results) (worked, 2026-10)
+- bridge rectifier list: [data/parts-index](topics/data/parts-index.md)
 - bridge-ses-width: [research/dead-ends-2611c#1-session-widths-given-back-after-freerouting-bridge-ses-width-w--w2](research/dead-ends-2611c.md#1-session-widths-given-back-after-freerouting-bridge-ses-width-w--w2) (2026-11)
 - bridge.route: [research/routing/haslam-freerouting-bridge#idea-and-how-it-works](research/routing/haslam-freerouting-bridge.md#idea-and-how-it-works) (worked, 2026-10)
 - bridges: [code stage/bridges.py](../haslam/src/haslam/stage/bridges.py) Close a residual open with a coplanar or cross-layer connection after DRC
@@ -1034,6 +1037,8 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - common factors: [physics/validation-program#2-the-first-board-val-1-in27](topics/physics/validation-program.md#2-the-first-board-val-1-in27)
 - common mode: [rules/diff-pairs#diff-pair-design-rules](topics/rules/diff-pairs.md#diff-pair-design-rules); [rules/emc-placement](topics/rules/emc-placement.md); [digests/rules-hs-emi-interfaces#stackup-and-differential-pairs](digests/rules-hs-emi-interfaces.md#stackup-and-differential-pairs)
 - common random numbers: [ideas/physics-first/lens-in#c-proxies-fidelity-and-selection](ideas/physics-first/lens-in.md#c-proxies-fidelity-and-selection)
+- common-mode choke: [data/parts-library](topics/data/parts-library.md)
+- common-mode choke list: [data/parts-index](topics/data/parts-index.md)
 - common-mode current: [physics/fields-emi-budget#sources](topics/physics/fields-emi-budget.md#sources); [ideas/physics-first/lens-ct](ideas/physics-first/lens-ct.md)
 - common-mode skew: [ideas/physics-first/si-emi-rf](ideas/physics-first/si-emi-rf.md)
 - common-source inductance: [physics/physics-ir-examples#6-48-v-half-bridge-motor-phase-with-low-side-shunt](topics/physics/physics-ir-examples.md#6-48-v-half-bridge-motor-phase-with-low-side-shunt); [physics/worked-thought-experiments#b-48-v-half-bridge-motor-driver-with-a-heatsink-and-a-low-side-shunt](topics/physics/worked-thought-experiments.md#b-48-v-half-bridge-motor-driver-with-a-heatsink-and-a-low-side-shunt); [physics/pdn-and-commutation#6-gate-loops-and-common-source-inductance](topics/physics/pdn-and-commutation.md#6-gate-loops-and-common-source-inductance); [rules/power/gate-drive-bootstrap#gate-drive-checks-to-emit](topics/rules/power/gate-drive-bootstrap.md#gate-drive-checks-to-emit); [ideas/physics-first/power](ideas/physics-first/power.md)
@@ -1228,6 +1233,8 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - counted field work: [research/physics/quick-physics-design](research/physics/quick-physics-design.md) (2026-12)
 - counterfactual: [ux/explanations-and-alternatives#contrastive-and-counterfactual-explanation-of-solver-output](topics/ux/explanations-and-alternatives.md#contrastive-and-counterfactual-explanation-of-solver-output)
 - counterfactual coupling map: [ideas/physics-first/lens-cd#b-jobs-verbs-and-explanations](ideas/physics-first/lens-cd.md#b-jobs-verbs-and-explanations)
+- coupled inductor: [data/parts-library#commands](topics/data/parts-library.md#commands)
+- coupled inductor list: [data/parts-index](topics/data/parts-index.md)
 - coupled relations: [llm/spatial-reasoning-limits#limits](topics/llm/spatial-reasoning-limits.md#limits); [digests/llm-data-ux#what-llms-can-and-cannot-do](digests/llm-data-ux.md#what-llms-can-and-cannot-do)
 - coupled share: [research/routing/bus-yardstick-2611](research/routing/bus-yardstick-2611.md) (2026-11)
 - coupling: [physics/physics-ir#entity-schema](topics/physics/physics-ir.md#entity-schema); [research/placement/haslam-physics-terms#idea-and-how-it-works](research/placement/haslam-physics-terms.md#idea-and-how-it-works) (worked, 2026-10); [physics/vocabulary#why-net-trace-via-and-pour-are-not-enough](topics/physics/vocabulary.md#why-net-trace-via-and-pour-are-not-enough); [rules/diff-pairs#diff-pair-design-rules](topics/rules/diff-pairs.md#diff-pair-design-rules)
@@ -1325,9 +1332,10 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - CRoute: [routing/routing-cross-domain-and-math#1-fpga-routers-convergence-machinery](topics/routing/routing-cross-domain-and-math.md#1-fpga-routers-convergence-machinery)
 - crowded: [research/placement/crowded-headers-2611#the-helps-haslamplacecrowded-all-off-by-default](research/placement/crowded-headers-2611.md#the-helps-haslamplacecrowded-all-off-by-default) (2026-11); [research/placement/channel-term-and-custom-pads-2611#channel-term-mechanism](research/placement/channel-term-and-custom-pads-2611.md#channel-term-mechanism) (2026-11); [research/placement/README](research/placement/README.md); [code place/crowded.py](../haslam/src/haslam/place/crowded.py) Three helps for crowded boards (results: explore-2611 crowded-placement
 - crowded boards: [research/placement/crowded-headers-2611#how-this-was-found](research/placement/crowded-headers-2611.md#how-this-was-found) (2026-11)
-- crystal: [rules/crystals-clocks#crystal-placement-and-scoring-rules](topics/rules/crystals-clocks.md#crystal-placement-and-scoring-rules); [physics/rule-genealogy-si-emi-rf#rf-and-crystals-rfrulesrfmd-crystals-clocksrulescrystals-clocksmd](topics/physics/rule-genealogy-si-emi-rf.md#rf-and-crystals-rfrulesrfmd-crystals-clocksrulescrystals-clocksmd); [research/routing/haslam-critical-copper#idea-and-how-it-works](research/routing/haslam-critical-copper.md#idea-and-how-it-works) (partial, 2026-10); [llm/function-to-recipe-mapping#quilter-physics-constraint-engine](topics/llm/function-to-recipe-mapping.md#quilter-physics-constraint-engine); [ideas/inventory-rules-hs-emi#interface-packs](ideas/inventory-rules-hs-emi.md#interface-packs); [ideas/inventory-rules-power#method-constraints-checkers](ideas/inventory-rules-power.md#method-constraints-checkers)
+- crystal: [rules/crystals-clocks#crystal-placement-and-scoring-rules](topics/rules/crystals-clocks.md#crystal-placement-and-scoring-rules); [physics/rule-genealogy-si-emi-rf#rf-and-crystals-rfrulesrfmd-crystals-clocksrulescrystals-clocksmd](topics/physics/rule-genealogy-si-emi-rf.md#rf-and-crystals-rfrulesrfmd-crystals-clocksrulescrystals-clocksmd); [research/routing/haslam-critical-copper#idea-and-how-it-works](research/routing/haslam-critical-copper.md#idea-and-how-it-works) (partial, 2026-10); [llm/function-to-recipe-mapping#quilter-physics-constraint-engine](topics/llm/function-to-recipe-mapping.md#quilter-physics-constraint-engine); [data/parts-library#commands](topics/data/parts-library.md#commands); [ideas/inventory-rules-hs-emi#interface-packs](ideas/inventory-rules-hs-emi.md#interface-packs); [ideas/inventory-rules-power#method-constraints-checkers](ideas/inventory-rules-power.md#method-constraints-checkers); [code parts/crystal.py](../haslam/src/haslam/parts/crystal.py) Use a record of a quartz crystal or a ceramic resonator (classes `crystal` and `resonator`) in a Pierce ...
 - crystal C_L: [research/physics/component-priors](research/physics/component-priors.md) (undecided, 2026-11)
 - crystal injection: [physics/worked-thought-experiments](topics/physics/worked-thought-experiments.md)
+- crystal list: [data/parts-index](topics/data/parts-index.md)
 - crystal pulling: [research/placement/haslam-physics-terms#idea-and-how-it-works](research/placement/haslam-physics-terms.md#idea-and-how-it-works) (worked, 2026-10); [physics/place-terms](topics/physics/place-terms.md); [routing/critical-net-routing](topics/routing/critical-net-routing.md)
 - crystal_ground_no_plane: [research/physics/component-priors#crystal-ground-scheme](research/physics/component-priors.md#crystal-ground-scheme) (undecided, 2026-11)
 - crystals: [landscape/quilter#circuit-comprehension-heuristics-auto-then-confirmed](topics/landscape/quilter.md#circuit-comprehension-heuristics-auto-then-confirmed)
@@ -1361,7 +1369,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - current-density hotspot J-MAX: [ideas/physics-first/critics](ideas/physics-first/critics.md)
 - current-sense comparator: [physics/victim-pickup](topics/physics/victim-pickup.md)
 - current-sized net class: [research/routing/power-net-necking-2611](research/routing/power-net-necking-2611.md) (2026-11); [research/routing/power-net-track-width](research/routing/power-net-track-width.md)
-- curve methods: [data/parts-library#passive-parts-and-diodes](topics/data/parts-library.md#passive-parts-and-diodes)
+- curve methods: [data/parts-library#equal-table-values](topics/data/parts-library.md#equal-table-values)
 - custom rules: [kicad/drc-rule-language-reference#check-every-rules-file-before-use](topics/kicad/drc-rule-language-reference.md#check-every-rules-file-before-use)
 - CustomRule proto: [kicad/ipc-api-10-vs-11](topics/kicad/ipc-api-10-vs-11.md)
 - CustomRule protobuf: [architecture/constraint-ir](topics/architecture/constraint-ir.md)
@@ -1614,7 +1622,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - digests: [INDEX#digests](INDEX.md#digests)
 - DigiKey API: [synthesis/part-selection-and-verification](topics/synthesis/part-selection-and-verification.md)
 - DigiKey v4: [llm/part-layout-card#open-questions](topics/llm/part-layout-card.md#open-questions)
-- digitized curve: [workflow/adding-parts](topics/workflow/adding-parts.md)
+- digitized curve: [workflow/adding-parts#generators](topics/workflow/adding-parts.md#generators)
 - Dijkstra: [solvers/benchmarks#g-pathfinder-prototype](topics/solvers/benchmarks.md#g-pathfinder-prototype)
 - Dilworth bus layers: [routing/bga-routing-survey](topics/routing/bga-routing-survey.md)
 - dimensionless group: [ideas/physics-first/rule-replacements#a-rule-records-and-regime-machinery](ideas/physics-first/rule-replacements.md#a-rule-records-and-regime-machinery)
@@ -1832,6 +1840,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - electro-thermal stability: [research/physics/first-principles-lenses#idea-and-how-it-works](research/physics/first-principles-lenses.md#idea-and-how-it-works) (partial, 2026-10)
 - electro-thermal stability g: [physics/lens-th](topics/physics/lens-th.md)
 - electrode rows: [physics/suite-physics-results](topics/physics/suite-physics-results.md)
+- electrolytic capacitor list: [data/parts-index](topics/data/parts-index.md)
 - electrolytic life: [rules/thermal#thermal-placement](topics/rules/thermal.md#thermal-placement)
 - electrometer: [rules/precision-sensing#ultra-low-current-electrometer](topics/rules/precision-sensing.md#ultra-low-current-electrometer)
 - electromigration: [ideas/physics-first/lens-th#f-irreversible-damage](ideas/physics-first/lens-th.md#f-irreversible-damage)
@@ -2172,6 +2181,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Feranec: [rules/placement-methodology#placement-methodology-rules](topics/rules/placement-methodology.md#placement-methodology-rules); [workflow/sub-workflows-power-bga-ddr#bga--cpu--memory-feranec](topics/workflow/sub-workflows-power-bga-ddr.md#bga--cpu--memory-feranec)
 - Feranec 50 h / 200 h: [workflow/expert-state-machine](topics/workflow/expert-state-machine.md)
 - ferrite bead: [rules/decoupling-pdn#mlcc-and-ferrite-bead-components](topics/rules/decoupling-pdn.md#mlcc-and-ferrite-bead-components)
+- ferrite bead list: [data/parts-index](topics/data/parts-index.md)
 - fet_on_resistance: [research/physics/external-fet-power-path#3-the-evaluator](research/physics/external-fet-power-path.md#3-the-evaluator) (2026-12)
 - fetch: [verification/harness#pipeline-stages](topics/verification/harness.md#pipeline-stages); [data/local-board-corpus#getting-the-corpus](topics/data/local-board-corpus.md#getting-the-corpus); [code fetch.py](../bench/src/haslambench/fetch.py) Fetch manifest boards at their pinned commit into a local cache
 - FEXT: [physics/fields-si-emi#4-crosstalk-from-field-overlap](topics/physics/fields-si-emi.md#4-crosstalk-from-field-overlap); [rules/si-fundamentals#crosstalk](topics/rules/si-fundamentals.md#crosstalk); [ideas/physics-first/si-emi-rf#c-crosstalk](ideas/physics-first/si-emi-rf.md#c-crosstalk)
@@ -2381,6 +2391,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - functional evaluator: [physics/functional-evaluation](topics/physics/functional-evaluation.md)
 - functional segmentation: [ideas/physics-first/lens-cd#b-jobs-verbs-and-explanations](ideas/physics-first/lens-cd.md#b-jobs-verbs-and-explanations)
 - FunSearch: [solvers/llm-evolved-heuristics#systems](topics/solvers/llm-evolved-heuristics.md#systems)
+- fuse: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/fuse.py](../haslam/src/haslam/parts/fuse.py) Use a record of a fuse that opens once (class `fuse`). python -m haslam.parts.fuse MPN --i 1.2 (--pulse 20 ...
 - fuse hold current: [research/routing/power-net-track-width#w112-a-current-for-every-power-net-widthgate-coverage-2026-12-03](research/routing/power-net-track-width.md#w112-a-current-for-every-power-net-widthgate-coverage-2026-12-03)
 - fuse neck: [ideas/physics-first/power#c-corners-curves-and-pulses](ideas/physics-first/power.md#c-corners-curves-and-pulses)
 - FUSE_V: [research/physics/external-fet-power-path#3-the-evaluator](research/physics/external-fet-power-path.md#3-the-evaluator) (2026-12)
@@ -2421,7 +2432,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - gate driver: [rules/power/gate-drive-bootstrap#gate-drive-evidence-by-source](topics/rules/power/gate-drive-bootstrap.md#gate-drive-evidence-by-source)
 - gate loop: [physics/pdn-and-commutation#6-gate-loops-and-common-source-inductance](topics/physics/pdn-and-commutation.md#6-gate-loops-and-common-source-inductance)
 - gate.sh skipped: [ux/agent-tooling-reliability-patterns](topics/ux/agent-tooling-reliability-patterns.md)
-- gate_driver: [data/parts-library#commands](topics/data/parts-library.md#commands); [workflow/adding-parts#generators](topics/workflow/adding-parts.md#generators); [code parts/gate_driver.py](../haslam/src/haslam/parts/gate_driver.py) Use a gate driver record (class `gate_driver`) in a simulation
+- gate_driver: [data/parts-library#board-records](topics/data/parts-library.md#board-records); [workflow/adding-parts#generators](topics/workflow/adding-parts.md#generators); [code parts/gate_driver.py](../haslam/src/haslam/parts/gate_driver.py) Use a gate driver record (class `gate_driver`) in a simulation
 - gates: [workflow/brief-to-board#s-stages-commands-and-outputs](topics/workflow/brief-to-board.md#s-stages-commands-and-outputs)
 - gateway: [routing/diff-pair-routing#tool-support](topics/routing/diff-pair-routing.md#tool-support)
 - Gato513: [ux/field-reports#long-form-tool-builder-logs](topics/ux/field-reports.md#long-form-tool-builder-logs)
@@ -2958,6 +2969,8 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - IEC 60664-1: [rules/isolation-creepage#spacing-method](topics/rules/isolation-creepage.md#spacing-method)
 - IEC 62368-1: [rules/isolation-creepage#spacing-method](topics/rules/isolation-creepage.md#spacing-method)
 - IEEE 1801: [architecture/intent-interchange#where-intent-lives-in-industry](topics/architecture/intent-interchange.md#where-intent-lives-in-industry)
+- igbt: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/igbt.py](../haslam/src/haslam/parts/igbt.py) Use an IGBT record (class `igbt`): conduction and switching loss of one switch and its diode in a ...
+- IGBT list: [data/parts-index](topics/data/parts-index.md)
 - ignored_checks: [architecture/hazards#the-recheck-haslamsrchaslamboard_hazardspy](topics/architecture/hazards.md#the-recheck-haslamsrchaslamboard_hazardspy)
 - IIS: [routing/routing-infeasibility-certificates#certificates-in-the-literature-and-in-tools](topics/routing/routing-infeasibility-certificates.md#certificates-in-the-literature-and-in-tools)
 - illegal after repair: [research/joint/window-outcomes-2611#how-windows-end](research/joint/window-outcomes-2611.md#how-windows-end) (did not work, 2026-11); [research/joint/window-choice-2611#the-evidence-these-answer](research/joint/window-choice-2611.md#the-evidence-these-answer) (undecided, 2026-11)
@@ -3035,6 +3048,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - input contract: [landscape/commercial-architecture-patterns#shared-division-of-labour](topics/landscape/commercial-architecture-patterns.md#shared-division-of-labour)
 - input_errors: [research/routing/haslam-closing-open-connections#what-worked](research/routing/haslam-closing-open-connections.md#what-worked) (worked, 2026-11)
 - input_short: [architecture/feasibility-check#the-checks](topics/architecture/feasibility-check.md#the-checks)
+- inrush_limiter: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/inrush_limiter.py](../haslam/src/haslam/parts/inrush_limiter.py) Use a record of an NTC inrush current limiter (class `inrush_limiter`). python -m haslam.parts.inrush_limiter ...
 - Ins: [physics/rule-basis-set#why-these-twelve-and-not-others](topics/physics/rule-basis-set.md#why-these-twelve-and-not-others)
 - insertFanoutMicroNeckdown: [routing/freerouting-constraint-bridge#freerouting-250-behaviour-the-translation-relies-on](topics/routing/freerouting-constraint-bridge.md#freerouting-250-behaviour-the-translation-relies-on)
 - inside-corner crowding r^(−1/3): [physics/power-copper](topics/physics/power-copper.md)
@@ -3189,6 +3203,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - jc_value: [research/joint/jc-extensions#learned-value-of-partial-boards](research/joint/jc-extensions.md#learned-value-of-partial-boards) (did not work, 2026-10)
 - jc_x: [research/joint/jc-extensions#exact-physics-maps-t2](research/joint/jc-extensions.md#exact-physics-maps-t2) (did not work, 2026-10)
 - JEP30 PartModel: [llm/part-layout-card#part-data-sources](topics/llm/part-layout-card.md#part-data-sources)
+- jfet: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/jfet.py](../haslam/src/haslam/parts/jfet.py) Use a JFET record (class `jfet`): its operating point with a source resistor, over the spread of the type
 - jit: [STATE#environment-variables](STATE.md#environment-variables); [research/math-audit-2612#not-checked](research/math-audit-2612.md#not-checked) (2026-12); [code physics/jit.py](../haslam/src/haslam/physics/jit.py) Hot kernels of the place terms, written once and run either interpreted or JIT-compiled
 - jit.py: [research/placement/haslam-physics-terms#idea-and-how-it-works](research/placement/haslam-physics-terms.md#idea-and-how-it-works) (worked, 2026-10)
 - JITX: [landscape/commercial-incumbents-and-startups#startups-and-code-first-tools](topics/landscape/commercial-incumbents-and-startups.md#startups-and-code-first-tools); [synthesis/schematic-generation-landscape#code-first-tools-and-commercial-generators](topics/synthesis/schematic-generation-landscape.md#code-first-tools-and-commercial-generators)
@@ -3525,7 +3540,9 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - least-slack τ: [research/physics/domain-models](research/physics/domain-models.md) (partial, 2026-10)
 - leave-project-out: [architecture/power-stage-human-parity#2-the-parity-principle](topics/architecture/power-stage-human-parity.md#2-the-parity-principle)
 - LEB: [physics/victim-pickup#3-priors-and-their-sources](topics/physics/victim-pickup.md#3-priors-and-their-sources)
+- led: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/led.py](../haslam/src/haslam/parts/led.py) Use a record of a light-emitting diode (class `led`): the load of an LED driver
 - LED driver: [rules/power/led-drivers#led-driver-rules](topics/rules/power/led-drivers.md#led-driver-rules)
+- LED list: [data/parts-index](topics/data/parts-index.md)
 - LED matrix: [research/joint/board-studies-2611#the-boards](research/joint/board-studies-2611.md#the-boards) (worked, 2026-11); [research/placement/array-macros-2611](research/placement/array-macros-2611.md) (did not work, 2026-11)
 - LED-01: [rules/power/led-drivers#led-driver-rules](topics/rules/power/led-drivers.md#led-driver-rules)
 - LED-02: [rules/power/led-drivers#led-driver-rules](topics/rules/power/led-drivers.md#led-driver-rules)
@@ -3683,6 +3700,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - longest common interval: [routing/escape-routing#simultaneous-and-bus-aware-escape](topics/routing/escape-routing.md#simultaneous-and-bus-aware-escape)
 - looks right: [verification/looks-right-metrics#convention-score-rules](topics/verification/looks-right-metrics.md#convention-score-rules)
 - looks-right metrics: [digests/practice-evaluation](digests/practice-evaluation.md); [ideas/inventory-practice-evaluation](ideas/inventory-practice-evaluation.md)
+- lookuptable: [code parts/lookuptable.py](../haslam/src/haslam/parts/lookuptable.py) Which board records may name a part, without reading or compiling the others
 - loop: [STATE#switches-loop](STATE.md#switches-loop); [physics/physics-ir#derivation-from-the-schematic-what-code-drafts](topics/physics/physics-ir.md#derivation-from-the-schematic-what-code-drafts); [physics/vocabulary#why-net-trace-via-and-pour-are-not-enough](topics/physics/vocabulary.md#why-net-trace-via-and-pour-are-not-enough); [physics/functional-evaluation#3-checks](topics/physics/functional-evaluation.md#3-checks); [research/physics-coverage-2612](research/physics-coverage-2612.md) (2026-12); [research/joint/haslam-joint-loop#idea-and-how-it-works](research/joint/haslam-joint-loop.md#idea-and-how-it-works) (worked, 2026-10); [research/physics/converter-synthesis#m16f-evolve-routed-neighborhoods](research/physics/converter-synthesis.md#m16f-evolve-routed-neighborhoods); [code elastic/loop.py](../haslam/src/haslam/elastic/loop.py) The elastic loop: seed, then plan <-> relax in small steps until the plan fits, then draw <-> relax; [code joint/loop.py](../haslam/src/haslam/joint/loop.py) The joint loop: place, route, read what routing says, repair locally, keep what is better
 - loop area: [llm/function-to-recipe-mapping#kicad-happy-emc-rule-checker](topics/llm/function-to-recipe-mapping.md#kicad-happy-emc-rule-checker)
 - loop area tiers: [rules/power/hot-loops](topics/rules/power/hot-loops.md)
@@ -4269,6 +4287,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - NSGA-II: [solvers/metaheuristics-and-qd#libraries](topics/solvers/metaheuristics-and-qd.md#libraries)
 - NShort: [verification/quality-metrics#published-metric-definitions](topics/verification/quality-metrics.md#published-metric-definitions)
 - NSLW: [placement/llm-guided-placement#methods-and-results](topics/placement/llm-guided-placement.md#methods-and-results)
+- ntc: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/ntc.py](../haslam/src/haslam/parts/ntc.py) Use a record of an NTC thermistor that measures a temperature (class `ntc`). python -m haslam.parts.ntc MPN ...
 - NTU: [placement/pcb-placers-2022-2026#methods-and-results](topics/placement/pcb-placers-2022-2026.md#methods-and-results)
 - nugget: [physics/lens-in#3-resolution-fidelity-follows-convergence-when-the-evaluator-has-a-nugget](topics/physics/lens-in.md#3-resolution-fidelity-follows-convergence-when-the-evaluator-has-a-nugget); [research/physics/first-principles-lenses#idea-and-how-it-works](research/physics/first-principles-lenses.md#idea-and-how-it-works) (partial, 2026-10); [ideas/physics-first/lens-in#c-proxies-fidelity-and-selection](ideas/physics-first/lens-in.md#c-proxies-fidelity-and-selection)
 - null baseline: [landscape/kicad-ai-tools-and-mcp-servers#independent-hands-on-test-devbisme](topics/landscape/kicad-ai-tools-and-mcp-servers.md#independent-hands-on-test-devbisme)
@@ -4589,7 +4608,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - partlib: [research/physics/converter-parts-library#open-questions](research/physics/converter-parts-library.md#open-questions); [data/parts-library](topics/data/parts-library.md)
 - parts index: [data/parts-index](topics/data/parts-index.md); [research/physics/converter-parts-index](research/physics/converter-parts-index.md)
 - parts library: [data/parts-library](topics/data/parts-library.md); [research/physics/converter-parts-library](research/physics/converter-parts-library.md)
-- parts.json: [data/parts-library#board-records](topics/data/parts-library.md#board-records)
+- parts.json: [data/parts-library#a-sheet-that-prints-only-a-maximum](topics/data/parts-library.md#a-sheet-that-prints-only-a-maximum)
 - Paschen: [research/physics/domain-models#thermal-hv-manufacturing-thermal-physicstopicsphysicsthermal-physicsmd-hv-and-manufacturing-physicstopicsphysicshv-and-manufacturing-physicsmd](research/physics/domain-models.md#thermal-hv-manufacturing-thermal-physicstopicsphysicsthermal-physicsmd-hv-and-manufacturing-physicstopicsphysicshv-and-manufacturing-physicsmd) (partial, 2026-10); [ideas/physics-first/thermal-hv-mfg#c-high-voltage-insulation](ideas/physics-first/thermal-hv-mfg.md#c-high-voltage-insulation)
 - Paschen minimum ~327 V: [physics/hv-and-manufacturing-physics](topics/physics/hv-and-manufacturing-physics.md)
 - pass_transistor: [research/physics/external-fet-power-path](research/physics/external-fet-power-path.md) (2026-12)
@@ -4736,8 +4755,11 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Phil's Lab #85: [workflow/expert-state-machine#review-gates-iteration-checkpoints](topics/workflow/expert-state-machine.md#review-gates-iteration-checkpoints)
 - Phil's Lab review order: [workflow/delegation-and-expert-review](topics/workflow/delegation-and-expert-review.md)
 - philosophy: [physics/README](topics/physics/README.md)
+- photo: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/photo.py](../haslam/src/haslam/parts/photo.py) Use a record of a photodiode or a phototransistor (classes `photodiode` and `phototransistor`) under a light, ...
 - photodiode: [rules/precision-sensing#photodiode-tia-high-speed](topics/rules/precision-sensing.md#photodiode-tia-high-speed)
+- photodiode list: [data/parts-index](topics/data/parts-index.md)
 - photonics curvy A*: [routing/cross-domain-routing-transplants](topics/routing/cross-domain-routing-transplants.md)
+- phototransistor list: [data/parts-index](topics/data/parts-index.md)
 - PHY: [rules/interfaces/ethernet#ethernet-rules-table](topics/rules/interfaces/ethernet.md#ethernet-rules-table)
 - Phys: [research/joint/physics-objective#physics-in-the-objective-pnrphysicspy-pnrmethods_physpy](research/joint/physics-objective.md#physics-in-the-objective-pnrphysicspy-pnrmethods_physpy) (worked, 2026-10)
 - phys-tiebreak: [research/dead-ends-2611d#8-physics-chooses-among-equal-rank-boards---alt-from-the-clean-board-select-physics](research/dead-ends-2611d.md#8-physics-chooses-among-equal-rank-boards---alt-from-the-clean-board-select-physics) (2026-11)
@@ -4972,6 +4994,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - PolarFire: [rules/interfaces/ddr#ddr4-ti-am62xam62lx-rules](topics/rules/interfaces/ddr.md#ddr4-ti-am62xam62lx-rules)
 - polarfire-som: [research/joint/board-studies-2611#the-boards](research/joint/board-studies-2611.md#the-boards) (worked, 2026-11)
 - polarity: [data/parts-library#record-layout](topics/data/parts-library.md#record-layout)
+- polarity dots: [data/parts-library](topics/data/parts-library.md)
 - polarization identity: [physics/foundations-derivations#d3-self-versus-interaction-t3](topics/physics/foundations-derivations.md#d3-self-versus-interaction-t3)
 - polarization tensor: [research/physics/first-principles-lenses#idea-and-how-it-works](research/physics/first-principles-lenses.md#idea-and-how-it-works) (partial, 2026-10); [physics/lens-cd#use-in-haslam](topics/physics/lens-cd.md#use-in-haslam); [physics/lens-vp#use-in-haslam](topics/physics/lens-vp.md#use-in-haslam); [physics/solver-ladder#6-caching-and-incremental-re-extraction](topics/physics/solver-ladder.md#6-caching-and-incremental-re-extraction); [ideas/physics-first/lens-sy#b-duality-cuts-and-bridges](ideas/physics-first/lens-sy.md#b-duality-cuts-and-bridges)
 - polish-ab: [research/placement/pair-swaps-margin-2611](research/placement/pair-swaps-margin-2611.md) (2026-11)
@@ -5577,6 +5600,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - reseed: [research/second-router-2612#which-router-experiment-router-trial-2026-12-2427](research/second-router-2612.md#which-router-experiment-router-trial-2026-12-2427) (2026-12)
 - reservations: [architecture/hybrid-architecture-options#option-a--intent-compiler-on-a-staged-engine-pipeline](topics/architecture/hybrid-architecture-options.md#option-a--intent-compiler-on-a-staged-engine-pipeline)
 - reserve_thermals: [STATE#switches-bridge](STATE.md#switches-bridge)
+- resettable_fuse: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/resettable_fuse.py](../haslam/src/haslam/parts/resettable_fuse.py) Use a record of a resettable fuse, a polymer PTC (class `resettable_fuse`). python -m ...
 - residual risk: [ux/design-rationale-and-intent-record#intent-capture-mechanisms-in-eda-systems](topics/ux/design-rationale-and-intent-record.md#intent-capture-mechanisms-in-eda-systems)
 - residual surrogate: [ideas/physics-first/simulation#f-surrogates-and-learning](ideas/physics-first/simulation.md#f-surrogates-and-learning)
 - residual variant: [routing/routing-infeasibility-certificates#the-ladder-for-a-bga-region](topics/routing/routing-infeasibility-certificates.md#the-ladder-for-a-bga-region)
@@ -5584,6 +5608,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - resolve: [architecture/brief-assumptions#the-rule](topics/architecture/brief-assumptions.md#the-rule); [code circuit/resolve.py](../haslam/src/haslam/circuit/resolve.py) Every circuit value the stages read, resolved once in the brief, with the ones the board does not state ...
 - resolving power: [verification/dev-eval-protocol#evaluation-protocol](topics/verification/dev-eval-protocol.md#evaluation-protocol)
 - resonance method: [research/physics/anchors-2611](research/physics/anchors-2611.md) (worked, 2026-11)
+- resonator list: [data/parts-index](topics/data/parts-index.md)
 - resource node: [routing/bga-routing-survey#1-the-exact-single-layer-escape-network-yanwong](topics/routing/bga-routing-survey.md#1-the-exact-single-layer-escape-network-yanwong)
 - resource sharing: [routing/routing-cross-domain-and-math#3-global-routing-ideas](topics/routing/routing-cross-domain-and-math.md#3-global-routing-ideas)
 - resources: [code stage/resources.py](../haslam/src/haslam/stage/resources.py) What a power stage takes from the rest of the board, in mm^2 per copper layer (PST15 resource account). A ...
@@ -6026,6 +6051,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - sense port: [ideas/physics-first/language#a-atoms-and-grammar](ideas/physics-first/language.md#a-atoms-and-grammar)
 - sense-loop M: [ideas/physics-first/critics#c-power-and-pdn-critics](ideas/physics-first/critics.md#c-power-and-pdn-critics)
 - SENSE-M: [physics/physics-critics-catalog#c-power-pdn-and-commutation](topics/physics/physics-critics-catalog.md#c-power-pdn-and-commutation)
+- sense_resistor: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/sense_resistor.py](../haslam/src/haslam/parts/sense_resistor.py) Use a record of a current-sense resistor (class `sense_resistor`). python -m haslam.parts.sense_resistor MPN ...
 - SENSE±: [rules/power/current-sense-kelvin#kelvin-evidence-by-source](topics/rules/power/current-sense-kelvin.md#kelvin-evidence-by-source)
 - Sensitivity: [physics/vocabulary#atoms](topics/physics/vocabulary.md#atoms)
 - sensitivity card: [physics/physics-graph#operators](topics/physics/physics-graph.md#operators)
@@ -6566,6 +6592,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - supernodal Cholesky: [architecture/physics-engine-design#results](topics/architecture/physics-engine-design.md#results); [research/placement/haslam-exact-physics-before-routing#idea-and-how-it-works](research/placement/haslam-exact-physics-before-routing.md#idea-and-how-it-works) (did not work, 2026-10)
 - superposition: [physics/thermal-physics#placement-scoring-by-superposition](topics/physics/thermal-physics.md#placement-scoring-by-superposition)
 - SuperSpeed: [rules/interfaces/usb3-usb4-typec#sources](topics/rules/interfaces/usb3-usb4-typec.md#sources)
+- supervisor: [data/parts-library#commands](topics/data/parts-library.md#commands); [code parts/supervisor.py](../haslam/src/haslam/parts/supervisor.py) Use a record of a supply-voltage supervisor or reset chip (class `supervisor`): does it reset, and when does ...
 - supply probe: [research/physics/pdn-screener](research/physics/pdn-screener.md) (2026-11)
 - SURF: [routing/topological-routing#surf](topics/routing/topological-routing.md#surf)
 - SURF cut test: [digests/algorithms](digests/algorithms.md)
@@ -6823,7 +6850,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Tindie: [ux/field-reports#end-to-end-case-studies](topics/ux/field-reports.md#end-to-end-case-studies)
 - tinycomputers: [ux/field-reports#end-to-end-case-studies](topics/ux/field-reports.md#end-to-end-case-studies)
 - tj calc convention: [workflow/brief-to-board](topics/workflow/brief-to-board.md)
-- tj_limit_C: [data/parts-library#board-records](topics/data/parts-library.md#board-records)
+- tj_limit_C: [data/parts-library#a-sheet-that-prints-only-a-maximum](topics/data/parts-library.md#a-sheet-that-prints-only-a-maximum)
 - TLP: [research/physics/converter-parts-library#esd-and-surge-protectors](research/physics/converter-parts-library.md#esd-and-surge-protectors)
 - TM: [ideas/physics-first/thermal-hv-mfg#a-the-board-as-a-heat-spreader](ideas/physics-first/thermal-hv-mfg.md#a-the-board-as-a-heat-spreader); [ideas/physics-first/README#start-here-30-ideas-in-build-order](ideas/physics-first/README.md#start-here-30-ideas-in-build-order)
 - tm_clock: [STATE#switches-bridge](STATE.md#switches-bridge)
@@ -6908,7 +6935,9 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - transfers: [physics/cross-workstream-synthesis#4-transfers-learned-in-one-place-needed-in-another](topics/physics/cross-workstream-synthesis.md#4-transfers-learned-in-one-place-needed-in-another)
 - transform: [research/math-audit-2612#found-not-fixed](research/math-audit-2612.md#found-not-fixed) (2026-12); [architecture/month-plan#contract-1-the-board-model-haslamboardmodel](topics/architecture/month-plan.md#contract-1-the-board-model-haslamboardmodel); [kicad/mcp-tool-surface-spec](topics/kicad/mcp-tool-surface-spec.md); [code board/transform.py](../haslam/src/haslam/board/transform.py) Footprint transforms with KiCad's conventions (the one transform module). KiCad's board frame is y-down
 - transformations: [research/joint/untested-ideas#transformations-from-the-transformation-notes](research/joint/untested-ideas.md#transformations-from-the-transformation-notes) (untested idea, 2026-10)
+- transformer: [data/parts-library#record-layout](topics/data/parts-library.md#record-layout)
 - transformer belly: [rules/power/flyback-offline#pi-an-72-flyback-layout-rules](topics/rules/power/flyback-offline.md#pi-an-72-flyback-layout-rules)
+- transformer list: [data/parts-index](topics/data/parts-index.md)
 - TransformTextToPolySet: [research/placement/haslam-board-model#idea-and-how-it-works](research/placement/haslam-board-model.md#idea-and-how-it-works) (worked, 2026-10)
 - transimpedance: [rules/precision-sensing#ultra-low-current-electrometer](topics/rules/precision-sensing.md#ultra-low-current-electrometer)
 - translate: [research/dead-ends-2611c#12-freerouting-layer-directions-and-widest-span-first-net-order](research/dead-ends-2611c.md#12-freerouting-layer-directions-and-widest-span-first-net-order) (2026-11); [kicad/specctra-freerouting-integration#wrapper-tool-route_with_freerouting](topics/kicad/specctra-freerouting-integration.md#wrapper-tool-route_with_freerouting); [routing/freerouting-constraint-bridge#pipeline](topics/routing/freerouting-constraint-bridge.md#pipeline); [code route/translate.py](../haslam/src/haslam/route/translate.py) Write a routing plan (haslam.route.constraints) into KiCad's Specctra DSN, and prepare Freerouting's session ...
@@ -7320,6 +7349,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Wiedemann–Franz: [physics/lens-th](topics/physics/lens-th.md); [ideas/physics-first/lens-th#c-heat-paths-are-electrical-elements](ideas/physics-first/lens-th.md#c-heat-paths-are-electrical-elements)
 - Williams AN47: [rules/placement-methodology](topics/rules/placement-methodology.md)
 - winding_R: [research/physics/evaluator-audit-2611](research/physics/evaluator-audit-2611.md) (2026-12)
+- windings: [data/parts-library#record-layout](topics/data/parts-library.md#record-layout); [code parts/windings.py](../haslam/src/haslam/parts/windings.py) Use a part with several windings on one core (classes `coupled_inductor`, `transformer`, ...
 - Windkessel: [ideas/physics-first/cross-domain-fields-and-computation#j-biology](ideas/physics-first/cross-domain-fields-and-computation.md#j-biology)
 - window: [architecture/physics-engine-design#performance](topics/architecture/physics-engine-design.md#performance)
 - window cap reverted: [research/physics/hot-loop-evaluation-runs](research/physics/hot-loop-evaluation-runs.md) (2026-11)

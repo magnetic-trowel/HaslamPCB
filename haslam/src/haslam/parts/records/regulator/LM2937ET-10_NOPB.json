@@ -70,9 +70,15 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 35.5,
    "cond": "NDE, case top; 1 at the tab",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "NDE, at the tab",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
@@ -159,7 +165,8 @@
    "cond": "max over temperature",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2937ES-10/NOPB"
   },
   "dropout_max_vs_current": {
    "x": "iout_A",
@@ -177,7 +184,8 @@
    "cond": "max over temperature",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2937ES-10/NOPB"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -195,7 +203,8 @@
    "cond": "0.005: VIN VOUT + 2 V to 26 V, max over temperature; 0.5: VIN VOUT + 5 V, max over temperature",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2937ES-10/NOPB"
   },
   "ground_current_max_vs_current": {
    "x": "iout_A",
@@ -213,15 +222,24 @@
    "cond": "0.005: VIN VOUT + 2 V to 26 V, max over temperature; 0.5: VIN VOUT + 5 V, max over temperature",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2937ES-10/NOPB"
   },
   "esr_max_vs_current": {
    "x": "iout_A",
    "y": "esr_ohm",
    "points": [
     [
-     0,
+     0.0,
      8.3
+    ],
+    [
+     0.01607,
+     5.984
+    ],
+    [
+     0.02857,
+     4.64
     ],
     [
      0.05,
@@ -236,7 +254,8 @@
    "src": "ds",
    "loc": "p. 14 Figure 19 ESR limits",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "LM2937ES-10/NOPB"
   }
  },
  "package": {

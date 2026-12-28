@@ -10,6 +10,10 @@
   {
    "mpn": "TPS62148RGXR",
    "note": "this record"
+  },
+  {
+   "mpn": "TPS62147RGXR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -32,6 +36,14 @@
   }
  ],
  "params": {
+  "clock_range_kHz": {
+   "min": 1250.0,
+   "max": 2500.0,
+   "cond": "the two settings of the FSEL pin",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
   "vin_V": {
    "min": 3.0,
    "max": 17.0,
@@ -99,25 +111,25 @@
   },
   "theta_ja_K_W": {
    "typ": 38.4,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 2.0,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 7.6,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 3.2,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
@@ -219,7 +231,7 @@
   },
   "current_limit_negative_A": {
    "typ": 1.5,
-   "cond": "forced PWM",
+   "cond": "magnitude, current sinking into the low side, forced PWM",
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
@@ -236,14 +248,6 @@
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
-  "clock_range_kHz": {
-   "min": 1250.0,
-   "max": 2500.0,
-   "cond": "the two settings of the FSEL pin",
-   "src": "ds",
-   "loc": "p. 3 text",
-   "method": "text"
-  },
   "on_time_min_ns": {
    "typ": 50.0,
    "cond": "minimum on time",
@@ -258,6 +262,13 @@
    "loc": "p. 13 text",
    "method": "text"
   },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
   "clock_kHz": {
    "typ": 2500,
    "cond": "FSEL high; 1250 kHz with FSEL low; PWM operation",
@@ -265,6 +276,12 @@
    "loc": "p. 3 FSEL pin; p. 12 text",
    "method": "text",
    "note": "nominal: the on time is V_OUT/V_IN x 400 ns (800 ns); no tolerance in the data sheet"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   },
   "model_current_limit_A": {
    "typ": 3.6,

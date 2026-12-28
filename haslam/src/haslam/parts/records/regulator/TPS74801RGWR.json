@@ -172,6 +172,12 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
+  "theta_jc_top_K_W": {
+   "typ": 31.0,
+   "cond": "RGW, case top, new chip",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
   "dropout_mV": {
    "typ": 50.0,
    "max": 165.0,
@@ -250,7 +256,8 @@
    "cond": "1000: IN to OUT, 1.5 A, VIN 1.8 V, VOUT 1.5 V; 300000: as above",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS74801DRCR"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",
@@ -316,7 +323,8 @@
    "cond": "dropout table of the model, constant outside it, typical",
    "src": "model",
    "loc": "TPS74801_TRANS.lib: the DROP table",
-   "method": "model"
+   "method": "model",
+   "same_as": "TPS74801DRCR"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
@@ -362,7 +370,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "TPS74801_TRANS.lib: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "TPS74801DRCR"
   }
  },
  "equations": {

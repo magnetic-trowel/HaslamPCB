@@ -38,6 +38,42 @@
   {
    "mpn": "LM2576T-ADJ/NOPB",
    "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVS-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVS-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVT-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVS-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVT-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVS-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVT-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576HVT-15/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2576T-15/NOPB",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -109,19 +145,11 @@
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 0.4,
-   "cond": "TO-263",
+   "cond": "TO-263, case bottom",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
-  },
-  "reference_V": {
-   "min": 1.193,
-   "typ": 1.23,
-   "max": 1.267,
-   "cond": "adjustable version, VIN 8 to 40 V, load 0.5 to 3 A, TJ 25 C; 1.18 to 1.28 V over temperature",
-   "src": "ds",
-   "loc": "p. 6 Specifications"
   },
   "clock_kHz": {
    "min": 47.0,
@@ -170,6 +198,18 @@
    "src": "ds",
    "loc": "p. 7 Specifications"
   },
+  "on_off_high_V": {
+   "min": 2.4,
+   "cond": "pin high: regulator off; limit over temperature, 2.2 min at 25 C; threshold 1.4 V typ",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_off_low_V": {
+   "max": 0.8,
+   "cond": "pin low: regulator on; limit over temperature, 1 max at 25 C; threshold 1.2 V typ",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
   "output_V": {
    "min": 3.168,
    "typ": 3.3,
@@ -177,6 +217,12 @@
    "cond": "VIN 6 to 40 V, load 0.5 to 3 A, TJ 25 C; 3.135 to 3.465 V over temperature",
    "src": "ds",
    "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "output (switch) to ground, steady state; the sheet prints no upper limit",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   },
   "model_current_limit_A": {
    "typ": 5.8,
@@ -227,8 +273,8 @@
    "src": "ds",
    "loc": "p. 6 oscillator frequency",
    "method": "table",
-   "check": "52 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 5288 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "52 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 5288 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "Adjustable version: V_OUT = 1.23 V*(1 + R2/R1) (R1 from FEEDBACK to ground, 1 to 5 kohm; R2 from V_OUT). Fixed versions: FEEDBACK goes to V_OUT",
@@ -257,6 +303,10 @@
   {
    "key": "vin_V.min",
    "reason": "depends on the output version; see the condition"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.23 V"
   },
   {
    "key": "stock",

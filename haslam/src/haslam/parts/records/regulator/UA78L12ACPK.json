@@ -42,7 +42,7 @@
   "tj_max_C": {
    "min": -40.0,
    "max": 125.0,
-   "cond": "new chip; the legacy C and AC parts start at 0 C",
+   "cond": "operating junction temperature; new chip; the legacy C and AC parts start at 0 C",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
   },
@@ -52,9 +52,15 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 88.1,
    "cond": "PK, case top; 7.7 at the bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.7,
+   "cond": "PK, case bottom",
    "src": "ds",
    "loc": "p. 5 thermal data"
   },

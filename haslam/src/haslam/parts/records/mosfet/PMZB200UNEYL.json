@@ -93,10 +93,10 @@
    "src": "ds",
    "loc": "p. 3 ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55.0,
    "max": 150.0,
-   "cond": "junction temperature",
+   "cond": "junction temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 3 ratings"
   },
@@ -299,7 +299,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 8, \"Fig. 12. Normalized drain-source on-state resistance as a function of junction temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -310,16 +310,16 @@
      164.3
     ],
     [
-     0.44,
-     136.8
+     0.4204,
+     138.3
     ],
     [
-     0.702,
-     121.8
+     0.6589,
+     123.8
     ],
     [
-     0.9802,
-     113.0
+     1.23,
+     109.1
     ],
     [
      1.288,
@@ -330,8 +330,12 @@
      101.3
     ],
     [
-     4.43,
-     96.22
+     4.368,
+     96.32
+    ],
+    [
+     4.922,
+     95.45
     ],
     [
      12.53,
@@ -346,7 +350,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 8, \"Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 15 V reads 89.1 against 89 typ in the table"
   },
   "capacitance_vs_vds": {
@@ -358,40 +362,52 @@
      90.36
     ],
     [
+     0.3404,
+     70.19
+    ],
+    [
      0.3488,
      69.27
     ],
     [
-     0.4889,
-     57.07
+     0.4762,
+     57.96
     ],
     [
-     0.702,
-     44.71
+     0.5391,
+     53.78
     ],
     [
-     0.8281,
-     39.64
+     0.6589,
+     46.83
     ],
     [
-     1.071,
-     33.71
+     0.8057,
+     40.43
     ],
     [
-     1.412,
-     29.16
+     0.9802,
+     35.48
     ],
     [
-     1.826,
-     25.77
+     1.048,
+     34.14
     ],
     [
-     2.225,
-     23.49
+     1.349,
+     29.85
     ],
     [
-     3.201,
-     20.16
+     2.097,
+     24.13
+    ],
+    [
+     2.181,
+     23.7
+    ],
+    [
+     3.138,
+     20.33
     ],
     [
      4.43,
@@ -402,12 +418,12 @@
      15.77
     ],
     [
-     7.351,
-     14.28
-    ],
-    [
      9.122,
      13.11
+    ],
+    [
+     10.81,
+     12.27
     ],
     [
      13.34,
@@ -418,10 +434,6 @@
      10.1
     ],
     [
-     23.44,
-     9.233
-    ],
-    [
      29.67,
      8.589
     ]
@@ -430,7 +442,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 8, \"Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 15 V reads 10.8 against 11 typ in the table"
   },
   "crss_vs_vds": {
@@ -442,20 +454,36 @@
      83.75
     ],
     [
-     0.3488,
-     63.57
+     0.2736,
+     72.59
     ],
     [
-     0.4889,
-     51.93
+     0.3657,
+     61.82
     ],
     [
-     0.702,
-     40.04
+     0.3928,
+     59.29
+    ],
+    [
+     0.501,
+     51.12
+    ],
+    [
+     0.5391,
+     48.76
+    ],
+    [
+     0.6873,
+     40.71
     ],
     [
      0.8281,
      35.2
+    ],
+    [
+     0.9802,
+     31.27
     ],
     [
      1.071,
@@ -470,8 +498,12 @@
      22.26
     ],
     [
-     2.225,
-     20.17
+     2.097,
+     20.75
+    ],
+    [
+     2.286,
+     19.91
     ],
     [
      3.324,
@@ -486,24 +518,20 @@
      12.87
     ],
     [
-     7.883,
-     11.52
-    ],
-    [
      9.614,
      10.6
+    ],
+    [
+     11.29,
+     9.917
     ],
     [
      13.75,
      9.148
     ],
     [
-     18.62,
-     8.114
-    ],
-    [
-     24.08,
-     7.398
+     18.33,
+     8.161
     ],
     [
      29.67,
@@ -514,7 +542,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 8, \"Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 15 V reads 8.83 against 9 typ in the table"
   },
   "gate_charge": {
@@ -542,7 +570,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 9, \"Fig. 15. Gate-source voltage as a function of gate charge\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 4.5 V reads 1.57 against 1.6 typ in the table"
   },
   "rds_on_vs_vgs_25C": {
@@ -556,10 +584,6 @@
     [
      1.717,
      1404.0
-    ],
-    [
-     1.724,
-     1115.0
     ],
     [
      1.728,
@@ -614,10 +638,6 @@
      211.7
     ],
     [
-     3.2,
-     204.7
-    ],
-    [
      4.987,
      201.1
     ]
@@ -626,7 +646,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 7, \"Fig. 10. Drain-source on-state resistance as a function of gate-source voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 4.5 V reads 202 against 210 typ in the table (table at ID 1.4 A)"
   },
   "rds_on_vs_vgs_150C": {
@@ -640,10 +660,6 @@
     [
      1.719,
      1424.0
-    ],
-    [
-     1.726,
-     1196.0
     ],
     [
      1.729,
@@ -698,16 +714,8 @@
      365.1
     ],
     [
-     2.286,
-     353.3
-    ],
-    [
      2.53,
      345.0
-    ],
-    [
-     3.34,
-     335.2
     ],
     [
      4.987,
@@ -718,7 +726,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 7, \"Fig. 10. Drain-source on-state resistance as a function of gate-source voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "body_diode_150C": {
    "x": "vsd_V",
@@ -731,10 +739,6 @@
     [
      0.2713,
      0.0114
-    ],
-    [
-     0.3292,
-     0.02173
     ],
     [
      0.3805,
@@ -777,10 +781,6 @@
      1.539
     ],
     [
-     1.065,
-     2.597
-    ],
-    [
      1.139,
      2.995
     ]
@@ -789,7 +789,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 9, \"Fig. 17. Source current as a function of source-drain voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -848,10 +848,6 @@
      1.676
     ],
     [
-     1.036,
-     1.999
-    ],
-    [
      1.176,
      2.995
     ]
@@ -860,7 +856,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 9, \"Fig. 17. Source current as a function of source-drain voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 0.7 A reads 0.816 against 0.86 typ in the table"
   }
  },
@@ -885,7 +881,21 @@
   {
    "key": "spice_model",
    "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
- "notes": []
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_2V5_mohm",
+    "rds_on_vs_vgs_25C"
+   ],
+   "says": "rds_on_2V5_mohm: at 2.5 V the curve rds_on_vs_vgs_25C (ID 1.5 A) reads 210 mohm, the table gives 240 typ (VGS 2.5 V, ID 1.2 A, TJ 25 C; -12%): the figure and the table disagree.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
 }

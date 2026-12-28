@@ -118,6 +118,85 @@ def output_charge(record,volts):
     return q,e,basis
 
 
+def recovery_points(record):
+    """[(di/dt in A/us, junction temperature in C, charge in C)] the sheet prints: typical, else maximum; None where the condition
+    does not say."""
+    out = []
+    for k,p in record['params'].items():
+        if re.fullmatch(r'qrr(_\w+)?_nC',k) and ('typ' in p or 'max' in p):
+            cond = p.get('cond','').replace('µ','u').replace('μ','u').replace('°','')
+            slope = re.search(r'd[iI]\w* ?/ ?dt ?=? ?-?([\d.]+) A/u?s',cond)
+            temp = re.search(r'(-?\d+) ?C\b',cond)
+            out.append((slope and float(slope[1]),temp and float(temp[1]),p.get('typ',p.get('max'))*1e-9))
+    return out
+
+
+def _named(points):
+    return ', '.join(f'{q*1e9:g} nC'+(f' at {s:g} A/us' if s else '')+(f' and {t:g} C' if t else '') for s,t,q in points)
+
+
+def _between(points,x,what):
+    """(charge, note or None) at x from [(x, charge)], of the nearest point where x lies outside them."""
+    points = sorted(points)
+    lo,hi = points[0],points[-1]
+    if lo[0]<=x<=hi[0]:
+        return float(np.interp(x,*zip(*points))),None
+    q = lo if x<lo[0] else hi
+    return q[1],f'no printed charge at {x:g} {what}: the nearest, at {q[0]:g} {what}, is used'
+
+
+def recovery_charge(record,volts,slope_A_us=None,tj_C=None):
+    """(charge in C or None, notes): what the reverse recovery of a synchronous switch adds to its output charge.
+
+    Of the charges the sheet prints: between two current slopes, or two junction temperatures, one that is known is interpolated;
+    outside them the nearest printed charge is taken, never an extrapolation. An unknown slope takes the highest printed charge
+    of the temperature used, an unknown junction temperature the coolest printed one. The notes say so and name the other charges.
+
+    A record whose sheet says that Qrr includes the charge of the output capacitance carries `qrr_includes_qoss_ratio` (the share
+    of Qoss inside Qrr); that Qoss, at the voltage of the measurement, is taken off, never below zero. Other records count in full."""
+    points,notes = recovery_points(record),[]
+    if not points:
+        return None,notes
+    temps = {}
+    for s,t,q in points:
+        temps.setdefault(t,[]).append((s,q))
+    def at_slope(t):
+        g = temps[t]
+        if slope_A_us is not None and all(s for s,_ in g):
+            q,note = _between(g,slope_A_us,'A/us')
+            if note:
+                notes.append(note)
+            return q
+        top = max(g,key=lambda x:x[1])
+        if len(g)>1:
+            notes.append(f'current slope not known: the highest printed charge, {_named([(top[0],t,top[1])])}, is used; the sheet also prints '+
+                         _named([(s,t,q) for s,q in g if (s,q)!=top]))
+        elif slope_A_us is not None:
+            notes.append('the sheet does not say at which current slope it measured')
+        return top[1]
+    known = sorted(t for t in temps if t is not None)
+    if tj_C is not None and known and None not in temps:
+        around = [max((t for t in known if t<=tj_C),default=known[0]),min((t for t in known if t>=tj_C),default=known[-1])]
+        q,note = _between([(t,at_slope(t)) for t in dict.fromkeys(around)],tj_C,'C')
+        if note:
+            notes.append(note)
+    else:
+        t = None if None in temps else known[0]
+        q = at_slope(t)
+        others = [(s,u,x) for s,u,x in points if u!=t]
+        notes.append(('junction temperature not known: the charge is that '+(f'at {t:g} C' if t is not None else 'of the sheet, which names no temperature') if tj_C is None else
+                      'the sheet names no temperature for its charge')+('; the sheet also prints '+_named(others) if others else ''))
+    share = record['params'].get('qrr_includes_qoss_ratio')
+    if share:
+        inside = output_charge(record,condition(record['params']['qrr_nC'],'VR') or volts) or output_charge(record,volts)
+        if inside:
+            inside = share['typ']*inside[0]
+            if q<inside:
+                notes.append(f'Qrr {q*1e9:.3g} nC is less than the Qoss {inside*1e9:.3g} nC that it includes: counted as 0')
+            q = max(q-inside,0.)
+    return q,notes
+
+
 def switch(record,position,rail_V,drive_V):
     """One switch between its higher and lower node. rail_V = (lowest, highest) blocking voltage."""
     require(record.get('class')=='mosfet' and not check(record),'invalid MOSFET record')
@@ -126,7 +205,8 @@ def switch(record,position,rail_V,drive_V):
     require(kind=='N' or high,f'{mpn}: a P-channel low-side switch needs a gate voltage below ground')
     # Pulling a P gate to ground gives at most the rail; an N gate has its own supply.
     vgs = drive_V if kind=='N' else min(drive_V,rail_V[0])
-    limit = p['vgs_max_V']['max']
+    limit = p['vgs_max_V'].get('max')
+    require(limit is not None,f'{mpn}: the gate is driven by a current, its record gives no highest gate voltage')
     require(vgs<=limit,f'{mpn}: gate drive {vgs:g} V above its {limit:g} V rating')
     vds = p['vds_max_V'].get('max',p['vds_max_V'].get('min',p['vds_max_V'].get('typ')))
     require(rail_V[1]<vds,f'{mpn}: {rail_V[1]:g} V rail against a {vds:g} V rating')
@@ -150,19 +230,23 @@ def external(card,fets,drive_V,vin,vout):
     return dict(card,switches=parts,ron_typ_ohm=[s['ron_ohm'] for s in parts])
 
 
-def switching_loss(card,mode,vin,vout,fs):
-    """(W, terms the records cannot price, terms priced from a maker's model) for the half bridges that switch in `mode`.
+def switching_loss(card,mode,vin,vout,fs,slope_A_us=None,tj_C=None):
+    """(W, terms the records cannot price, terms priced from a maker's model, notes on the printed charges used) for the half
+    bridges that switch in `mode`.
 
     Per period a hard-switched half bridge at V, with positive inductor current, loses the control
-    switch's Eoss, Qoss*V - Eoss and Qrr*V of the synchronous one, and Qg*drive of each gate. The
-    control switch is the input high side when bucking and the output low side when boosting."""
+    switch's Eoss, Qoss*V - Eoss and Qrr*V of the synchronous one (Qrr without a Qoss
+    that the sheet says is in it: `recovery_charge`), and Qg*drive of each gate. The
+    control switch is the input high side when bucking and the output low side when boosting.
+    The overlap of voltage and current in the control switch is not priced and always listed.
+    slope_A_us, tj_C: current slope at turn-on and junction temperature of the synchronous switch, where known."""
     s = {x['position']:x for x in card['switches']}
     pairs = []
     if mode in ('buck','crossing'):
         pairs.append(('in_high','in_low',vin))
     if mode in ('boost','crossing'):
         pairs.append(('out_low','out_high',vout) if 'out_low' in s else ('low','high',vout))
-    energy,unpriced,modelled = 0.,[],[]
+    energy,unpriced,modelled,notes = 0.,[],[],[]
     def add(value,name,what,basis=''):
         nonlocal energy
         if value is None:
@@ -179,10 +263,11 @@ def switching_loss(card,mode,vin,vout,fs):
                 add(q and q[0]*drive,n,'gate charge',q[1] if q else '')
         c = output_charge(s[control]['record'],v)
         add(c and c[1],control,'output charge',c[2] if c else '')
+        add(None,control,'overlap of voltage and current')
         if sync in s:
             c = output_charge(s[sync]['record'],v)
             add(c and c[0]*v-c[1],sync,'output charge',c[2] if c else '')
-            q = s[sync]['record']['params'].get('qrr_nC',{})
-            q = q.get('typ',q.get('max'))
-            add(None if q is None else q*1e-9*v,sync,'reverse recovery')
-    return energy*fs,unpriced,modelled
+            q,said = recovery_charge(s[sync]['record'],v,slope_A_us,tj_C)
+            notes += [f"{s[sync]['mpn']} reverse recovery: {n}" for n in said]
+            add(None if q is None else q*v,sync,'reverse recovery')
+    return energy*fs,unpriced,modelled,notes

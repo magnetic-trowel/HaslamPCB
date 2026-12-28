@@ -4,7 +4,7 @@
  "manufacturer": "Espressif Systems",
  "class": "mcu",
  "status": "board record",
- "match": "(?i)^ESP32\\b",
+ "match": "(?i)^ESP32(?![-_ #]?[SCHP][0-9])(?![0-9])",
  "library": "esp32.pdf",
  "sources": [
   {
@@ -14,6 +14,14 @@
    "revision": "Version 5.3",
    "retrieved": "2026-11-17",
    "sha256": "a7917e6b47528c9dcab06837a49d452e582751335797db879f1cf2d17cd29adf"
+  },
+  {
+   "id": "ds2",
+   "kind": "datasheet",
+   "url": "https://espressif.com/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf",
+   "revision": "Version 2.1",
+   "retrieved": "2026-11-17",
+   "sha256": "4c7a345d1c1bfec34c38665639e39a7f43b79a35a12f6adcc2c7c0f83850f8b8"
   }
  ],
  "params": {
@@ -39,12 +47,23 @@
    "loc": "p. 52, Table 5-4. Current Consumption Depending on RF Modes"
   },
   "supply_max_A": {
-   "max": 0.24,
-   "cond": "Highest listed: Transmit 802.11b DSSS 1 Mbps, POUT=+19.5 dBm, 50% duty cycle; the datasheet gives this in its Typ column (11g @+16 dBm: 190 mA; 11n MCS7 @+14 dBm: 180 mA; BT/BLE TX 0 dBm: 130 mA)",
-   "src": "ds",
-   "loc": "p. 52, Table 5-4. Current Consumption Depending on RF Modes"
+   "typ": 0.379,
+   "cond": "Wi-Fi transmission, 802.11b 1 Mbps, peak: 379 mA, as the ESP32-WROOM-32E data sheet prints it for a module with the same chip",
+   "src": "ds2",
+   "loc": "ESP32-WROOM-32E data sheet p. 29, Table 16: Current Consumption Depending on RF Modes"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The chip sheet prints transmission only at a 50 % duty cycle: 802.11b 1 Mbps @19.5 dBm 240 mA, 802.11g 190 mA, 802.11n 180 mA (p. 52, Table 5-4). The peak within a packet is that of the ESP32-WROOM-32E sheet; the ESP32-PICO-D4 sheet prints 370 mA for the same chip.",
+   "used": "receiving as nominal, the transmit peak as the high end."
+  }
+ ],
  "notes": [
   "Series datasheet; no junction-to-ambient thermal resistance is given. Internal LDO for VDD_SDIO: max 40 mA at 1.8 V (page 51 note)."
  ]

@@ -388,10 +388,10 @@
    "src": "ds",
    "loc": "p.1, PDSM"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "junction and storage temperature range",
+   "cond": "junction temperature and storage temperature range, maximum ratings",
    "src": "ds",
    "loc": "p.1, TJ, TSTG"
   },
@@ -515,7 +515,7 @@
    "src": "ds",
    "loc": "p.3 Figure 4: On-Resistance vs. Junction Temperature",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "lower trace (the 4.5 V label arrow comes from below)"
+   "note": "lower trace (the 4.5 V label arrow comes from below); the sheet of AONS66406 (for ID 20 A) prints the same drawing; at most one of these conditions belongs to it"
   },
   "rds_on_vs_temperature_10V": {
    "x": "temperature_C",
@@ -1095,80 +1095,208 @@
      1e-05
     ],
     [
-     0.187976,
-     3e-05
+     0.1525,
+     1.049e-05
     ],
     [
-     0.228944,
-     0.0001
+     0.1588,
+     1.264e-05
     ],
     [
-     0.266959,
-     0.0003
+     0.1664,
+     1.584e-05
     ],
     [
-     0.308975,
-     0.000999
+     0.1754,
+     2.072e-05
     ],
     [
-     0.345989,
-     0.002999
+     0.1863,
+     2.861e-05
     ],
     [
-     0.387957,
-     0.010002
+     0.1929,
+     3.471e-05
     ],
     [
-     0.425948,
-     0.02998
+     0.2014,
+     4.463e-05
     ],
     [
-     0.467964,
-     0.09996
+     0.2101,
+     5.763e-05
     ],
     [
-     0.491949,
-     0.19986
+     0.2205,
+     7.817e-05
     ],
     [
-     0.507003,
-     0.299743
+     0.2272,
+     9.522e-05
     ],
     [
-     0.553949,
-     0.999395
+     0.2354,
+     0.0001206
     ],
     [
-     0.583961,
-     1.998201
+     0.2448,
+     0.0001583
     ],
     [
-     0.603944,
-     2.999245
+     0.2556,
+     0.0002167
     ],
     [
-     0.618974,
-     4.000062
+     0.262,
+     0.0002602
     ],
     [
-     0.62993,
-     4.997441
+     0.2703,
+     0.0003305
     ],
     [
-     0.640958,
-     5.996723
+     0.279,
+     0.0004242
     ],
     [
-     0.649962,
-     6.9927
+     0.2916,
+     0.0006065
     ],
     [
-     0.657941,
-     7.997767
+     0.2987,
+     0.0007433
     ],
     [
-     0.665992,
-     8.993659
+     0.3056,
+     0.0009065
+    ],
+    [
+     0.3138,
+     0.001151
+    ],
+    [
+     0.3244,
+     0.001583
+    ],
+    [
+     0.3319,
+     0.00198
+    ],
+    [
+     0.3395,
+     0.002485
+    ],
+    [
+     0.3493,
+     0.003305
+    ],
+    [
+     0.3597,
+     0.004461
+    ],
+    [
+     0.3669,
+     0.005472
+    ],
+    [
+     0.374,
+     0.006714
+    ],
+    [
+     0.3828,
+     0.008636
+    ],
+    [
+     0.3944,
+     0.01206
+    ],
+    [
+     0.4007,
+     0.01447
+    ],
+    [
+     0.4085,
+     0.0181
+    ],
+    [
+     0.4178,
+     0.02373
+    ],
+    [
+     0.4294,
+     0.03309
+    ],
+    [
+     0.4366,
+     0.04066
+    ],
+    [
+     0.444,
+     0.05038
+    ],
+    [
+     0.4533,
+     0.0657
+    ],
+    [
+     0.4635,
+     0.08798
+    ],
+    [
+     0.477,
+     0.1299
+    ],
+    [
+     0.4857,
+     0.167
+    ],
+    [
+     0.4984,
+     0.2388
+    ],
+    [
+     0.5132,
+     0.3525
+    ],
+    [
+     0.523,
+     0.4538
+    ],
+    [
+     0.5328,
+     0.5849
+    ],
+    [
+     0.5467,
+     0.8319
+    ],
+    [
+     0.5555,
+     1.037
+    ],
+    [
+     0.5669,
+     1.361
+    ],
+    [
+     0.5808,
+     1.862
+    ],
+    [
+     0.6018,
+     2.869
+    ],
+    [
+     0.622,
+     4.245
+    ],
+    [
+     0.6434,
+     6.238
+    ],
+    [
+     0.6715,
+     9.817
     ],
     [
      0.672923,
@@ -1179,7 +1307,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.3 Figure 6: Body-Diode Characteristics (log IS 1e-5 to 10 A)",
-   "uncertainty": "trace vertices on the log current axis; about ±0.005 V"
+   "uncertainty": "line read from the vector drawing (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.7 % of the frame height; straight lines between the points stay within 2 % of the value"
   },
   "gate_charge": {
    "x": "gate_charge_nC",
@@ -1901,6 +2029,10 @@
   {
    "key": "qrr_vs_di_dt",
    "reason": "Qrr and trr only at the single tabulated condition."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "ambiguities": [

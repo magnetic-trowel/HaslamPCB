@@ -124,9 +124,9 @@
    "src": "ds",
    "loc": "p. 3 Maximum ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150.0,
-   "cond": "",
+   "cond": "junction temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 3 Maximum ratings"
   },
@@ -260,44 +260,56 @@
      0.5764
     ],
     [
-     0.000314,
-     0.6056
+     0.000165,
+     0.5892
+    ],
+    [
+     0.0002534,
+     0.6001
+    ],
+    [
+     0.0005405,
+     0.6204
+    ],
+    [
+     0.0009302,
+     0.6351
     ],
     [
      0.001,
      0.6371
     ],
     [
-     0.001834,
-     0.6551
+     0.001535,
+     0.6498
     ],
     [
-     0.002553,
-     0.6652
-    ],
-    [
-     0.003507,
-     0.6742
-    ],
-    [
-     0.00475,
-     0.6843
+     0.003046,
+     0.6702
     ],
     [
      0.006257,
      0.6933
     ],
     [
+     0.00908,
+     0.7045
+    ],
+    [
      0.01264,
      0.7169
+    ],
+    [
+     0.01666,
+     0.7281
     ],
     [
      0.01993,
      0.7371
     ],
     [
-     0.02774,
-     0.7539
+     0.02255,
+     0.7427
     ],
     [
      0.04025,
@@ -308,7 +320,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 7 Fig 5",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "ft_vs_ic": {
    "x": "ic_A",
@@ -319,20 +331,32 @@
      224.5
     ],
     [
-     0.04816,
-     178.0
+     0.0487,
+     175.4
+    ],
+    [
+     0.05035,
+     167.8
     ],
     [
      0.05751,
      137.9
     ],
     [
+     0.05812,
+     135.1
+    ],
+    [
+     0.06065,
+     122.2
+    ],
+    [
      0.06436,
      103.0
     ],
     [
-     0.06753,
-     90.03
+     0.06795,
+     88.46
     ],
     [
      0.07248,
@@ -343,8 +367,16 @@
      59.25
     ],
     [
-     0.0825,
-     50.86
+     0.08002,
+     55.16
+    ],
+    [
+     0.08291,
+     50.24
+    ],
+    [
+     0.08749,
+     43.61
     ],
     [
      0.09497,
@@ -355,7 +387,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 7 Fig 6",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   }
  },
  "models": [],
@@ -387,6 +419,10 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": []

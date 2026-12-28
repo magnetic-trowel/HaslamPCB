@@ -96,10 +96,10 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 0.36,
    "typ": 0.4,
-   "cond": "load of 1 ohm",
+   "cond": "into a load of 1 ohm",
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
@@ -118,7 +118,7 @@
   },
   "theta_jc_K_W": {
    "typ": 25.0,
-   "cond": "SOT-23-5",
+   "cond": "junction to case, SOT-23-5, face not stated",
    "src": "ds",
    "loc": "p. 3 thermal data"
   },
@@ -178,15 +178,32 @@
    "cond": "10 mA, 1 uF; printed as a negative gain",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "RT9193-15GB"
   },
   "esr_max_vs_current": {
    "x": "iout_A",
    "y": "esr_ohm",
    "points": [
     [
-     0,
-     100
+     0.0,
+     100.0
+    ],
+    [
+     0.0125,
+     55.52
+    ],
+    [
+     0.02115,
+     36.94
+    ],
+    [
+     0.03365,
+     20.51
+    ],
+    [
+     0.04327,
+     13.04
     ],
     [
      0.05,
@@ -209,7 +226,8 @@
    "src": "ds",
    "loc": "p. 8 Figure 1 region of stable COUT ESR vs. load current",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "RT9193-15GB"
   },
   "esr_min_vs_current": {
    "x": "iout_A",
@@ -228,7 +246,8 @@
    "src": "ds",
    "loc": "p. 8 Figure 1 region of stable COUT ESR vs. load current",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "RT9193-15GB"
   }
  },
  "notes": [
@@ -266,6 +285,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only current_short_A"
   }
  ]
 }

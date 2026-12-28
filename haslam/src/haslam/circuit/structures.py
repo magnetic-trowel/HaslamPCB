@@ -41,7 +41,7 @@ from .roles import (_rail_sources, by_record, cells_flag, control_pin, internal_
                     unnamed)
 from .roles import diode_side as diode_side
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
-                    cap_class)
+                    cap_class, part_number_text)
 
 CTRL_PIN = re.compile(r'^(N?PG|PGOOD|POK|MODE\w*|SYNC\w*|SS\w*|TR|TRK|RT\w*|ILIM\w*|COMP|SEL\w*|CFG\w*|PS|FSW|FREQ|CTRL|'
                       r'DIS|N?SLEEP|N?FAULT|STAT\w*)$', re.I)
@@ -712,7 +712,7 @@ def _excite(b: _B, ctrl, L, V_, kind, external=False, vin_V=None, vout_V=None):
     from haslam.excite.beliefs import lookup
     basis = []
     text = b.nl.parts[ctrl].text() if ctrl else ''
-    tab = lookup(text) if ctrl else {}
+    tab = lookup(text, value=part_number_text(b.nl.parts[ctrl])) if ctrl else {}
     sub = b.r.parts[ctrl].subtype if ctrl else None
     row = table_row(text) if ctrl else None
     f_sw, f_src = (tab['f_sw_Hz'][0], 'parts library') if 'f_sw_Hz' in tab else (row[1], row[5]) if row else (None, None)
@@ -767,7 +767,7 @@ def _excite(b: _B, ctrl, L, V_, kind, external=False, vin_V=None, vout_V=None):
     V_abs = None
     if ctrl:
         vm = tab.get('v_sw_max_V')
-        va = limits(text).get('vin_abs') if kind == 'buck' else None
+        va = limits(text, part_number_text(b.nl.parts[ctrl])).get('vin_abs') if kind == 'buck' else None
         if vm:
             V_abs = vm[1]
             basis.append(f"V_abs = {V_abs:g} V, the switch's rating ({vm[3][:80]})")
@@ -988,7 +988,7 @@ def _converter(b: _B, L, lpart, swn, other):
     sb, eb, sbo, ebo = 0.0, [], 0.0, []
     # what the part is, by its data sheet's title in the parts library, else by its maker's number series
     txt = b.nl.parts[ctrl].text() if ctrl else ''
-    tops = limits(txt).get('topologies') or frozenset()
+    tops = (limits(txt, part_number_text(b.nl.parts[ctrl])) if ctrl else {}).get('topologies') or frozenset()
     by_sheet = bool(tops) and ('buck' in tops) != ('boost' in tops) and 'buck-boost' not in tops
     is_boost, is_buck = ('boost' in tops, 'buck' in tops) if by_sheet else (bool(BOOST_PART.search(txt)), bool(BUCK_PART.search(txt)))
     # a pin without a name is taken for the input, and a divider on one for the feedback, because of the nets they sit

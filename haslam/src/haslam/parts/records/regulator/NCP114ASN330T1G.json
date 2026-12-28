@@ -94,9 +94,15 @@
   "tj_max_C": {
    "min": -40.0,
    "max": 85.0,
-   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "cond": "range of the electrical characteristics; the power equation of the sheet takes 85 C as the limit",
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 maximum ratings"
   },
   "theta_ja_K_W": {
    "typ": 236.0,
@@ -174,20 +180,16 @@
      81.32
     ],
     [
-     0.00328,
-     60.25
+     0.005226,
+     45.42
     ],
     [
-     0.00547,
-     43.84
+     0.008103,
+     29.49
     ],
     [
-     0.00762,
-     31.67
-    ],
-    [
-     0.009794,
-     22.97
+     0.01004,
+     22.2
     ],
     [
      0.01205,
@@ -198,28 +200,16 @@
      12.74
     ],
     [
-     0.01708,
-     9.967
-    ],
-    [
-     0.01996,
-     8.168
+     0.01756,
+     9.642
     ],
     [
      0.02313,
      7.046
     ],
     [
-     0.02648,
-     6.359
-    ],
-    [
      0.03,
      5.943
-    ],
-    [
-     0.0595,
-     4.587
     ],
     [
      0.07528,
@@ -230,16 +220,8 @@
      3.122
     ],
     [
-     0.1525,
-     2.656
-    ],
-    [
      0.19,
      2.39
-    ],
-    [
-     0.26,
-     2.192
     ],
     [
      0.3,
@@ -250,7 +232,8 @@
    "src": "ds",
    "loc": "p. 9 Fig. 28 output capacitor ESR vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.4 % of the axis range"
+   "uncertainty": "vector figure; within about 0.7 % of the axis range",
+   "same_as": "NCP114AMX120TCG"
   }
  },
  "notes": [

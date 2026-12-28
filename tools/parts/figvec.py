@@ -15,10 +15,34 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
+from functools import lru_cache
 
 FIT_TOL = 0.004     # largest label-to-grid residual accepted, fraction of the axis
 RIBBON = 1.7                  # widest stroke, in points, that a filled outline is taken for
 NUM = re.compile(r'[-–−]?\d+(?:\.\d+)?(?:E[-+–−]?\d+)?|[-–−]?\.\d+')
+
+
+@lru_cache(maxsize=16)
+def _tool(*command):
+    """Output of a poppler tool, kept: one page is read in several ways."""
+    return subprocess.run([*command],check=True,capture_output=True).stdout.decode()
+
+
+def outline(d,steps=8):
+    """The corners of one piece of a path's d (without its M): straight lines, and Beziers drawn out in chords. Their control points lie off the line and are no corners."""
+    out = []
+    for op,nums in re.findall(r'([LC]?)([^LCZ]*)',d):
+        v = [float(t) for t in re.findall(r'-?[\d.]+',nums)]
+        p = list(zip(v[::2],v[1::2]))
+        if op!='C':
+            out += p
+            continue
+        for b,c,e in zip(p[::3],p[1::3],p[2::3]):
+            a = out[-1]
+            for t in (k/steps for k in range(1,steps+1)):
+                w = (1-t)**3,3*t*(1-t)**2,3*t*t*(1-t),t**3
+                out.append(tuple(sum(f*q[i] for f,q in zip(w,(a,b,c,e))) for i in (0,1)))
+    return out
 
 
 def _paths(svg,rules=False,ribbons=False,steps=8):
@@ -27,7 +51,7 @@ def _paths(svg,rules=False,ribbons=False,steps=8):
     rules adds the filled paths that are nothing but thin boxes: grid lines drawn as filled rectangles.
 
     ribbons adds the filled paths that are long and thin, as centre lines (_ribbon): curves drawn as
-    the filled outline of their stroke.
+    the filled outline of their stroke. ribbons = 'centre' reads them without their square ends.
 
     steps is the number of chords a Bezier piece is drawn out in.
 
@@ -81,7 +105,7 @@ def _paths(svg,rules=False,ribbons=False,steps=8):
             if style['fill'].strip() in ('white','#fff','#ffffff') or style['fill'].count('100%')==3:
                 continue
             thin = lambda l:_thin(l if l[0]==l[-1] else [*l,l[0]]) if rules else l      # a grid line keeps its direction; a fill closes every outline
-            pts = [q for l in pts if (q := thin(l) if len(thin(l))==2 else _ribbon(l))]
+            pts = [q for l in pts if (q := thin(l) if len(thin(l))==2 else _ribbon(l,ribbons=='centre'))]
             style['stroke'],style['stroke-width'] = style['fill'],str(RIBBON)
         elif filled:
             pts = [_thin(l if l[0]==l[-1] else [*l,l[0]]) for l in pts]      # a fill closes every outline
@@ -95,7 +119,7 @@ def _paths(svg,rules=False,ribbons=False,steps=8):
 def _words(pdf,page):
     """Words with their centre and left and right edges, in the drawing's coordinates: pdftotext
     measures from the media box, pdftocairo from the crop box."""
-    run = lambda *c:subprocess.run([*c],check=True,capture_output=True).stdout.decode()
+    run = _tool
     box = {k:[float(v) for v in vs.split()] for k,vs in re.findall(r'(MediaBox|CropBox):(.*)',run('pdfinfo','-box','-f',str(page),'-l',str(page),pdf))}
     dx,dy = box['CropBox'][0]-box['MediaBox'][0],box['MediaBox'][3]-box['CropBox'][3]
     out = run('pdftotext','-bbox','-f',str(page),'-l',str(page),pdf,'-')
@@ -134,11 +158,14 @@ def _thin(l):
     return l
 
 
-def _ribbon(l):
+def _ribbon(l,centre=False):
     """The centre line of a closed outline that is long and thin, whatever its direction; None for any other shape.
 
     The two ends are the pair of vertices furthest apart; the two edges between them are averaged at equal
-    fractions of their length."""
+    fractions of their length. That pair is two diagonal corners, so the line starts and ends half a width
+    beside the middle: nothing on a long curve, a zigzag where a curve is a chain of short pieces. centre = True
+    draws a piece of four corners between the middles of its short sides, and leaves out the square ends of any
+    other (one width along either side) and the slivers that fill the joints."""
     ring = [p for k,p in enumerate(l) if k==0 or p!=l[k-1]]
     if len(ring)<4 or math.dist(ring[0],ring[-1])>RIBBON:
         return None
@@ -149,27 +176,43 @@ def _ribbon(l):
         return None
     area = abs(sum(ring[k-1][0]*ring[k][1]-ring[k][0]*ring[k-1][1] for k in range(n)))/2
     half = sum(math.dist(ring[k-1],ring[k]) for k in range(n))/2
-    if area>RIBBON*half or area*3>half*half:
+    if centre and n==4:                            # one straight piece: from the middle of one short side to that of the other
+        a,b,c,d = ring if math.dist(ring[0],ring[1])+math.dist(ring[2],ring[3])<math.dist(ring[1],ring[2])+math.dist(ring[3],ring[0]) else [*ring[1:],ring[0]]
+        (x0,y0),(x1,y1) = [[(u+v)/2 for u,v in zip(*q)] for q in ((a,b),(c,d))]
+        long = math.dist((x0,y0),(x1,y1))
+        steps = max(1,round(long/2))
+        return [(x0+(x1-x0)*k/steps,y0+(y1-y0)*k/steps) for k in range(steps+1)] if long>1.2*area/max(long,1e-9) and area<=RIBBON*long else None
+    if area>RIBBON*half or area*3>half*half or centre and n==3:
         return None
-    a,b = max(((i,j) for i in range(n) for j in range(i)),key=lambda ij:math.dist(ring[ij[0]],ring[ij[1]]))
     walk = lambda a,b:[ring[(a+k)%n] for k in range((b-a)%n+1)]
-    sides = []
-    for side in (walk(a,b),walk(b,a)[::-1]):
-        run = [0.]
-        for p,q in zip(side,side[1:]):
-            run.append(run[-1]+math.dist(p,q))
-        sides.append((side,run))
-    out = []
     steps = max(1,round(half/2))
-    for k in range(steps+1):
-        at = []
-        for side,run in sides:
-            want = run[-1]*k/steps
-            j = next((j for j in range(1,len(run)) if run[j]>=want-1e-9),len(run)-1)
-            t = (want-run[j-1])/(run[j]-run[j-1]) if run[j]>run[j-1] else 0
-            at.append([side[j-1][i]+t*(side[j][i]-side[j-1][i]) for i in (0,1)])
-        out.append(tuple((u+v)/2 for u,v in zip(*at)))
-    return out
+    end = (half-math.sqrt(max(0,half*half-4*area)))/2/half if centre else 0          # the width of a box of this area and girth, as a fraction of a side
+    if end>.25:
+        return None
+
+    def edges(a,b):
+        """The two edges between the ends a and b, each at steps+1 equal fractions of its length."""
+        for side in (walk(a,b),walk(b,a)[::-1]):
+            run,at,j = [0.],[],1
+            for p,q in zip(side,side[1:]):
+                run.append(run[-1]+math.dist(p,q))
+            for k in range(steps+1):
+                want = run[-1]*(end+(1-2*end)*k/steps)
+                while j<len(run)-1 and run[j]<want-1e-9:
+                    j += 1
+                t = (want-run[j-1])/(run[j]-run[j-1]) if run[j]>run[j-1] else 0
+                at.append([side[j-1][i]+t*(side[j][i]-side[j-1][i]) for i in (0,1)])
+            yield at
+    apart = lambda pair:max(math.dist(p,q) for p,q in zip(*pair))
+    a,b = max(((i,j) for i in range(n) for j in range(i)),key=lambda ij:math.dist(ring[ij[0]],ring[ij[1]]))
+    best = list(edges(a,b))
+    if apart(best)>3*RIBBON:                    # the line turns back at an end (below the axis, where the sheet clips it): the vertices furthest apart are not its ends
+        run = [0.]
+        for k in range(n):
+            run.append(run[-1]+math.dist(ring[k],ring[(k+1)%n]))
+        across = lambda i:min(range(n),key=lambda j:abs((run[j]-run[i])%run[n]-half))
+        best = min([best,*(list(edges(i,across(i))) for i in range(n))],key=apart)
+    return [tuple((u+v)/2 for u,v in zip(p,q)) for p,q in zip(*best)]
 
 
 def _centre(l):
@@ -350,7 +393,7 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
     filled outlines, piece by piece (figcurves.chains joins them). dashes = True joins the pieces of a dashed grid first."""
     if ribbons:
         strokes = RIBBON
-    svg = subprocess.run(['pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-'],check=True,capture_output=True).stdout.decode()
+    svg = _tool('pdftocairo','-svg','-f',str(page),'-l',str(page),pdf,'-')
     words = list(_words(pdf,page))
     groups = defaultdict(list)
     for g,col,w,ls in _paths(svg,rules,ribbons):
@@ -422,6 +465,26 @@ def figures(pdf,page,tol=FIT_TOL,crossing=False,ends=None,strokes=None,rules=Fal
                 fig['traces'].append(dict(colour=col,width=round(w,2),points=pts))
         out.append(fig)
     return sorted(out,key=lambda f:(round(f['frame'][1]/40),f['frame'][0]))
+
+
+GATE = re.compile(r'V\s*_?\s*\(?GS|gate.{0,12}(?:source|drive|voltage)',re.I)
+DRAIN = re.compile(r'\b[I|l]\s*_?\s*\(?DS?\b|drain.{0,10}current|\bAmp(?:ere)?s?\b|[(\[/,]\s*A\s*[)\]]?(?!\w)',re.I)
+
+
+def quantity(title):
+    """What a printed axis title of an on-resistance figure names: 'gate voltage', 'drain current', or None where it says neither or both."""
+    v,i = GATE.search(title),DRAIN.search(title)
+    return 'gate voltage' if v and not i else 'drain current' if i and not v else None
+
+
+def x_title(pdf,page,frame):
+    """The words printed under the numbers of a figure's horizontal axis, nearest line first ('' where the text layer has none)."""
+    x0,_,x1,y1 = frame
+    rows = {}
+    for x,y,t,_,_ in sorted(_words(pdf,page)):
+        if x0-10<x<x1+10 and y1<y<y1+30 and not NUM.fullmatch(t.rstrip('%')):
+            rows.setdefault(next((k for k in rows if abs(k-y)<4),y),[]).append(t)
+    return next((t for _,ws in sorted(rows.items()) if quantity(t := ' '.join(ws))),' '.join(t for _,ws in sorted(rows.items()) for t in ws))
 
 
 def sample(points,xs,logx=False,logy=False):

@@ -103,7 +103,7 @@
    "loc": "p. 18 application information",
    "method": "computed"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150.0,
    "cond": "absolute maximum",
    "src": "ds",
@@ -226,40 +226,64 @@
      83.17
     ],
     [
-     30.12,
-     83.01
+     21.33,
+     83.17
     ],
     [
-     254.1,
-     76.5
+     69.19,
+     81.86
     ],
     [
-     465.2,
-     71.92
+     168.0,
+     78.91
     ],
     [
-     1037.0,
-     65.39
+     408.6,
+     72.9
     ],
     [
-     2604.0,
-     57.63
+     839.9,
+     67.11
     ],
     [
-     6802.0,
-     49.38
+     1512.0,
+     62.22
     ],
     [
-     17090.0,
-     41.35
+     2297.0,
+     58.69
     ],
     [
-     38200.0,
-     34.26
+     4672.0,
+     52.61
     ],
     [
-     70170.0,
-     28.83
+     7671.0,
+     48.33
+    ],
+    [
+     11450.0,
+     44.84
+    ],
+    [
+     16420.0,
+     41.7
+    ],
+    [
+     27690.0,
+     37.09
+    ],
+    [
+     41220.0,
+     33.58
+    ],
+    [
+     58030.0,
+     30.53
+    ],
+    [
+     78420.0,
+     27.82
     ],
     [
      97950.0,
@@ -270,7 +294,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 9 Figure 6-7",
-   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 1.0% of the value; reading error about 0.5 % of full scale"
   },
   "dropout_vs_current": {
    "x": "current_mA",
@@ -332,6 +356,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

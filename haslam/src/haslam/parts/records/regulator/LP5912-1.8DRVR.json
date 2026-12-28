@@ -101,9 +101,15 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 93.7,
    "cond": "DRV, case top; 11.2 at the pad",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.2,
+   "cond": "DRV, at the pad",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
@@ -278,6 +284,10 @@
      154.7
     ],
     [
+     0.09999,
+     180.1
+    ],
+    [
      0.4986,
      376.1
     ]
@@ -286,7 +296,7 @@
    "src": "ds",
    "loc": "p. 11 Fig. 19 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -313,7 +323,7 @@
    "src": "ds",
    "loc": "p. 15 Fig. 44 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "psrr_table_vs_frequency": {
    "x": "frequency_Hz",
@@ -354,36 +364,28 @@
      74.97
     ],
     [
-     18.96,
-     77.67
+     20.03,
+     78.1
     ],
     [
-     25.54,
-     79.91
+     27.3,
+     80.31
     ],
     [
      38.75,
      81.71
     ],
     [
-     58.97,
-     83.38
-    ],
-    [
      64.14,
      83.72
     ],
     [
-     73.18,
-     83.65
-    ],
-    [
-     87.65,
-     84.08
-    ],
-    [
      155.1,
      84.27
+    ],
+    [
+     438.1,
+     82.53
     ],
     [
      1011.0,
@@ -418,68 +420,100 @@
      61.68
     ],
     [
-     14010.0,
-     59.69
+     13760.0,
+     59.79
     ],
     [
      19090.0,
      58.07
     ],
     [
+     25010.0,
+     56.87
+    ],
+    [
      30890.0,
      55.47
+    ],
+    [
+     41350.0,
+     52.13
     ],
     [
      52120.0,
      48.89
     ],
     [
-     71190.0,
-     44.82
+     72330.0,
+     44.6
     ],
     [
      100500.0,
      40.08
     ],
     [
-     135100.0,
-     35.88
+     139500.0,
+     35.4
     ],
     [
-     162100.0,
-     33.55
+     170600.0,
+     32.91
     ],
     [
-     184800.0,
-     32.0
+     193900.0,
+     31.49
     ],
     [
-     233100.0,
-     30.0
+     221500.0,
+     30.37
     ],
     [
-     302700.0,
-     28.55
+     253100.0,
+     29.43
     ],
     [
-     396000.0,
-     27.67
+     313300.0,
+     28.41
     ],
     [
-     614300.0,
-     27.17
+     380800.0,
+     27.75
     ],
     [
-     839100.0,
-     27.71
+     504500.0,
+     27.25
+    ],
+    [
+     646600.0,
+     27.18
+    ],
+    [
+     794600.0,
+     27.54
+    ],
+    [
+     912800.0,
+     28.06
     ],
     [
      1207000.0,
      29.76
     ],
     [
+     1560000.0,
+     32.22
+    ],
+    [
+     1818000.0,
+     33.95
+    ],
+    [
      1935000.0,
      34.89
+    ],
+    [
+     2368000.0,
+     37.1
     ],
     [
      2730000.0,
@@ -494,39 +528,59 @@
      42.69
     ],
     [
-     3870000.0,
-     42.73
+     3952000.0,
+     42.63
     ],
     [
-     4180000.0,
-     42.2
+     4337000.0,
+     41.72
     ],
     [
-     4564000.0,
-     40.73
+     4718000.0,
+     39.96
+    ],
+    [
+     5271000.0,
+     36.72
+    ],
+    [
+     5595000.0,
+     35.14
     ],
     [
      6238000.0,
      31.7
     ],
     [
-     7192000.0,
-     26.08
+     6660000.0,
+     29.27
+    ],
+    [
+     7318000.0,
+     25.44
     ],
     [
      7766000.0,
      23.56
     ],
     [
-     8358000.0,
-     21.54
+     8207000.0,
+     21.98
     ],
     [
-     8659000.0,
-     20.92
+     8511000.0,
+     21.19
+    ],
+    [
+     8798000.0,
+     20.71
     ],
     [
      9250000.0,
+     20.4
+    ],
+    [
+     9398000.0,
      20.4
     ],
     [
@@ -538,7 +592,7 @@
    "src": "ds",
    "loc": "p. 11 Fig. 22 PSRR vs. frequency",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",
@@ -713,7 +767,7 @@
  ],
  "notes": [
   "The printed line regulation, 0.8 %/V, does not fit the printed tolerance: over the input span of the tolerance row it alone would use more than the 2 or 3 %. Treat it as an upper bound.",
-  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 80, figure 84.12; 1000: table 75, figure 78.85; 10000: table 65, figure 61.87; 100000: table 40, figure 40.15. The figure curve is used between them.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 80, figure 84; 1000: table 75, figure 78.87; 10000: table 65, figure 61.87; 100000: table 40, figure 40.15. The figure curve is used between them.",
   "Ripple rejection at 1000 Hz: data sheet 75.0 dB, maker's model 79.0 dB."
  ]
 }

@@ -134,9 +134,9 @@
    "loc": "p. 18 electrical characteristics table",
    "note": "maximum; the sheet gives no typical value"
   },
-  "current_limit_A": {
+  "current_short_peak_A": {
    "typ": 2.2,
-   "cond": "peak, TJ 25 C; folds back with the input voltage",
+   "cond": "short circuit peak current (Iscp), TJ 25 C; falls with the input voltage",
    "src": "ds",
    "loc": "p. 18 electrical characteristics table"
   },
@@ -167,7 +167,7 @@
   },
   "theta_jc_K_W": {
    "typ": 5.0,
-   "cond": "TO-220",
+   "cond": "junction to case, TO-220",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
@@ -235,6 +235,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only current_short_peak_A"
   }
  ]
 }

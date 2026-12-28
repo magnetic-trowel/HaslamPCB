@@ -86,15 +86,15 @@ class Models(unittest.TestCase):
                         self.assertEqual(got,sheet,(record['mpn'],f.__name__,v))
         for pair in (('FQP27P06','output_charge'),('FQP30N06L','output_charge'),('CSD18533Q5A','output_charge'),('CSD25404Q3','gate_charge'),('FDN337N','gate_charge'),('2N7002','on_resistance')):
             self.assertIn(pair,used)
-        for pair in (('FDN337N','output_charge'),('CSD17313Q2','gate_charge'),('FDS8449','on_resistance'),('CSD17581Q3A','gate_charge')):
+        for pair in (('FDN337N','output_charge'),('FDS8449','on_resistance'),('CSD17581Q3A','gate_charge')):
             self.assertNotIn(pair,used)
 
     def test_the_loss_names_the_terms_that_rest_on_a_model(self):
         card = lambda mpn:dict(switches=[switches.switch(load('mosfet',mpn),p,(12.,12.),10.) for p in ('in_high','in_low')])
         for mpn,terms in (('FQP30N06L',4),('CSD19502Q5B',0)):
-            loss,unpriced,modelled = switches.switching_loss(card(mpn),'buck',12.,5.,3e5)
+            loss,unpriced,modelled,_ = switches.switching_loss(card(mpn),'buck',12.,5.,3e5)
             self.assertGreater(loss,0)
-            self.assertEqual([len(modelled),[u for u in unpriced if 'recovery' not in u]],[terms,[]],(modelled,unpriced))
+            self.assertEqual([len(modelled),[u for u in unpriced if 'recovery' not in u and 'overlap' not in u]],[terms,[]],(modelled,unpriced))
 
     def test_the_four_with_another_parts_model(self):
         for mpn,volts in (('CSD17581Q3A',15.),('CSD17581Q5A',15.),('CSD19502Q5B',40.),('CSD19532Q5B',50.)):

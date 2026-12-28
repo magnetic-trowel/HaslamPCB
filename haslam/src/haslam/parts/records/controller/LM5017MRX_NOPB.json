@@ -191,27 +191,39 @@
   },
   "theta_ja_K_W": {
    "typ": 41.1,
-   "cond": "DDA, JEDEC board",
+   "cond": "DDA, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 37.3,
-   "cond": "DDA, JEDEC board",
+   "cond": "DDA, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 30.6,
-   "cond": "DDA, JEDEC board",
+   "cond": "DDA, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 2.4,
-   "cond": "DDA, JEDEC board",
+   "cond": "DDA, board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "cond": "SW to RTN; -5 V for 100 ns; the upper limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   },
   "model_reference_V": {
    "typ": 1.225,
@@ -306,7 +318,7 @@
    "6": "VCC",
    "7": "BST",
    "8": "SW",
-   "9": "EP"
+   "9": "RTN (exposed pad)"
   },
   "lands_mm": [
    [

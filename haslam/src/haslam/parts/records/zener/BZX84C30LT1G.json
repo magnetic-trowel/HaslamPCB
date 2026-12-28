@@ -108,10 +108,10 @@
    "src": "ds",
    "loc": "p. 2 thermal characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -65.0,
    "max": 150.0,
-   "cond": "junction and storage",
+   "cond": "junction and storage temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 2 ratings"
   },
@@ -290,7 +290,8 @@
    "loc": "p. 5 figure 4 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "BZX84B10LT1G"
   }
  },
  "package": {
@@ -339,6 +340,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "ambiguities": [

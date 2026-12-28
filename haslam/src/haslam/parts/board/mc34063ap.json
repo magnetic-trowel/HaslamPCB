@@ -4,7 +4,7 @@
  "manufacturer": "Texas Instruments",
  "class": "controller",
  "status": "board record",
- "match": "(?i)^MC34063AP",
+ "match": "(?i)^MC34063A(?![0-9])",
  "library": "mc34063ap.pdf",
  "sources": [
   {
@@ -63,6 +63,16 @@
    "loc": "p. 4, Absolute Maximum Ratings"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "theta_ja_K_W: this record holds typ 85 (P (PDIP) 8 pins); the full record of MC34063ADR2G holds typ 160 (the SOIC package of another maker).",
+   "used": "the value of the package its condition names; the full record of the ordered part is exact."
+  }
+ ],
  "notes": [
   "Bipolar Darlington switch, no RDS(on): VCE(sat) 1.0 typ / 1.3 max V Darlington at 1 A, 0.45/0.7 V non-Darlington (page 5). Comparator threshold 1.25 V (page 5). Application circuits (text extraction renders micro as 'm'): step-up 12 V to 28 V/175 mA: L 170 uH, CT 1500 pF, RSC 0.22 ohm, CO 330 uF, 1N5819 (page 13); step-down 25 V to 5 V/500 mA: L 220 uH, CT 470 pF, RSC 0.33 ohm (page 15); inverting: L 88 uH, CT 1500 pF, RSC 0.24 ohm, CO 1000 uF (page 9); input: 1000 uF decoupling recommended (page 17); 100 uF input in the example circuits. Only theta_ja is given for the package."
  ]

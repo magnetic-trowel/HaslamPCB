@@ -105,9 +105,15 @@
   "tj_max_C": {
    "min": -40.0,
    "max": 125.0,
-   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "cond": "range of the electrical characteristics; the power equation of the sheet takes 125 C as the limit",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 maximum ratings"
   },
   "theta_ja_K_W": {
    "typ": 218.0,
@@ -190,7 +196,8 @@
    "cond": "20 mA",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "NCP161ASN180T1G"
   },
   "esr_max_vs_current": {
    "x": "iout_A",
@@ -201,52 +208,32 @@
      22.0
     ],
     [
-     0.00353,
-     17.86
+     0.005195,
+     15.42
     ],
     [
-     0.006028,
-     14.32
+     0.008288,
+     11.71
     ],
     [
-     0.008571,
-     11.42
+     0.01326,
+     7.577
     ],
     [
-     0.0111,
-     9.129
-    ],
-    [
-     0.01357,
-     7.377
-    ],
-    [
-     0.01592,
-     6.074
-    ],
-    [
-     0.0181,
-     5.137
+     0.01685,
+     5.653
     ],
     [
      0.02004,
      4.496
     ],
     [
-     0.02228,
-     4.109
-    ],
-    [
-     0.02508,
-     3.858
+     0.02436,
+     3.913
     ],
     [
      0.03199,
      3.519
-    ],
-    [
-     0.0434,
-     3.217
     ],
     [
      0.05888,
@@ -257,16 +244,8 @@
      2.483
     ],
     [
-     0.135,
-     2.347
-    ],
-    [
      0.198,
      2.183
-    ],
-    [
-     0.314,
-     1.978
     ],
     [
      0.4501,
@@ -277,7 +256,8 @@
    "src": "ds",
    "loc": "p. 11 Fig. 36 stability vs. ESR",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP161ASN180T1G"
   }
  },
  "package": {

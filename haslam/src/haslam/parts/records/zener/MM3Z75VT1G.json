@@ -30,43 +30,50 @@
    "max": 79.0,
    "cond": "2 mA, junction in thermal equilibrium",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZX84-C75"
   },
   "vz_at_mA": {
    "typ": 2.0,
    "cond": "test current of vz_V and zz_ohm",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZX84-C75"
   },
   "zz_ohm": {
    "max": 255.0,
    "cond": "2 mA, 1 kHz",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZX84-C75"
   },
   "zzk_ohm": {
    "max": 500.0,
    "cond": "0.5 mA, 1 kHz",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZX84-C75"
   },
   "zzk_at_mA": {
    "typ": 0.5,
    "cond": "test current of zzk_ohm",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZX84-C75"
   },
   "ir_uA": {
    "max": 0.05,
    "cond": "VR 52.5 V, 25 C",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZX84-C75"
   },
   "ir_at_V": {
    "typ": 52.5,
    "cond": "test voltage of ir_uA",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZX84-C75"
   },
   "tempco_mV_K": {
    "min": 73.4,
@@ -105,10 +112,10 @@
    "src": "ds",
    "loc": "p. 1 thermal characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -65.0,
    "max": 150.0,
-   "cond": "junction and storage",
+   "cond": "junction and storage temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 1 ratings"
   }
@@ -224,7 +231,8 @@
    "loc": "p. 3 figure 2 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "MM3Z10VT1G"
   }
  },
  "package": {
@@ -269,6 +277,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

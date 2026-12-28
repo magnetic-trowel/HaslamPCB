@@ -39,6 +39,15 @@ def within(record,what,value,key,unit):
         raise ValueError(f"{record['mpn']}: {what} of {value:g} {unit} is refused, the record allows {says} {unit} ({key})")
 
 
+def beyond(record,key,value,curve,at):
+    """The ValueError for a current that neither the curve nor the table value of key covers: it says what the record does hold. curve: its name in the record, or None."""
+    points = record['curves'][curve]['points'] if curve else None
+    has = [f"{curve} runs from {points[0][0]:g} to {points[-1][0]:g} A" if points else 'no curve of it']
+    if key in record['params'] and at in record['params']:
+        has.append(f"{key} is given at {record['params'][at]['typ']:g} A ({at})")
+    return ValueError(f"{record['mpn']}: the record gives no {key} at {value:g} A: {', '.join(has)}")
+
+
 def tj_limit(record,named=False):
     """The highest junction temperature the record names: the operating limit, else the absolute maximum, else the thermal shutdown.
 

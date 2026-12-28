@@ -62,19 +62,19 @@
   },
   "theta_ja_K_W": {
    "typ": 231.2,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 61.8,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 78.8,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -150,6 +150,13 @@
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.5,
+   "cond": "L",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
   "output_V": {
    "min": 4.82,
    "typ": 5.0,
@@ -189,7 +196,7 @@
    "set_by": "none"
   },
   "output_setting": {
-   "expr": "TPS61220: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "expr": "TPS61220: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground). Fixed versions: FB goes to V_OUT",
    "src": "ds",
    "loc": "feedback voltage, p. 4",
    "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 1008 kohm (computed)"

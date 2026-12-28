@@ -66,12 +66,13 @@ def test_check_facts_takes_the_core_keys():
 
 
 def _i2c_switch_board(tmp_path):
+    """U1 is an I2C switch without a part record: a recorded one takes its supply current from the record, not the class prior."""
     nets = ["+3V3", "GND", "SDA"]
     j1 = [_pad("1", 0, 1, "+3V3"), _pad("2", 1, 2, "GND")]
     u1 = [_pad("1", 0, 1, "+3V3", "VCC", "power_in"), _pad("2", 1, 2, "GND", "GND", "power_in"),
           _pad("3", 2, 3, "SDA", "SDA", "bidirectional")]
     return _board(tmp_path, nets, [_fp("J1", "Conn_01x02", "Connector:Conn_01x02", 5, j1, 1),
-                                   _fp("U1", "TCA9548A", "Interface_Expansion:TCA9548A", 20, u1, 2)])
+                                   _fp("U1", "PCA9999X", "Interface_Expansion:PCA9999X", 20, u1, 2)])
 
 
 def test_core_false_removes_the_core_source(tmp_path):

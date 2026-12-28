@@ -144,7 +144,7 @@
   },
   "output_current_A": {
    "typ": 1.2,
-   "cond": "peak output current (Features); maximum recommended load 1 A when duty cycle exceeds 35 % (p. 7)",
+   "cond": "peak output current (Features); maximum recommended load 1 A when duty cycle exceeds 35 % (p. 7); not the rated output current",
    "src": "ds",
    "loc": "p. 1 Features; p. 7 Selecting the Inductor",
    "method": "text"
@@ -280,7 +280,7 @@
    "loc": "p. 6 Figure 1 Functional Block Diagram",
    "method": "text"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150,
    "cond": "absolute maximum junction temperature; no operating TJ range is published (ambient -40 to +85 C)",
    "src": "ds",
@@ -301,7 +301,7 @@
   },
   "theta_jc_K_W": {
    "typ": 110,
-   "cond": "TSOT23-6 (and SOT23-6), JESD51-7 4-layer PCB (Note 4)",
+   "cond": "TSOT23-6 (and SOT23-6), JESD51-7 4-layer PCB (Note 4); face not stated",
    "src": "ds",
    "loc": "p. 2 Thermal Resistance"
   },
@@ -840,7 +840,7 @@
   },
   {
    "key": "tj_operating_C",
-   "reason": "Only an ambient range (-40 to +85 C) and the 150 C absolute maximum are given; tj_max_C uses the absolute maximum."
+   "reason": "Only an ambient range (-40 to +85 C) and the 150 C absolute maximum are given; tj_abs_max_C uses the absolute maximum."
   },
   {
    "key": "error_amp_gm_uS",
@@ -849,6 +849,10 @@
   {
    "key": "spice_model",
    "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": [

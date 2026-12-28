@@ -94,19 +94,19 @@
   },
   "theta_ja_K_W": {
    "typ": 220.0,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 125.0,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 36.0,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -193,6 +193,18 @@
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "SW to ground, DC; the upper limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
   "model_reference_V": {
    "typ": 0.5,
    "cond": "reference",
@@ -227,8 +239,8 @@
    "expr": "Fixed 1 MHz clock in PWM; pulses are skipped in power save mode",
    "src": "ds",
    "loc": "p. 5 oscillator",
-   "check": "1000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 360 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "1000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 360 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "TPS62200: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground); the fixed versions connect FB to the output",

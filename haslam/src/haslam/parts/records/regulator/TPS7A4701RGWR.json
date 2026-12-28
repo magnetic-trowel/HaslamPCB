@@ -66,9 +66,15 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 27.0,
    "cond": "RGW, case top; 1.7 to the thermal pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.7,
+   "cond": "RGW, at the pad",
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
@@ -156,7 +162,8 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A4700RGWR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -167,28 +174,40 @@
      698.5
     ],
     [
-     0.01,
-     944.7
+     0.003433,
+     821.1
+    ],
+    [
+     0.00872,
+     927.9
     ],
     [
      0.025,
      1052.0
     ],
     [
-     0.04999,
-     1258.0
+     0.04493,
+     1224.0
     ],
     [
      0.07499,
      1395.0
     ],
     [
-     0.09998,
-     1584.0
+     0.1491,
+     1884.0
     ],
     [
      0.2,
      2139.0
+    ],
+    [
+     0.3793,
+     3068.0
+    ],
+    [
+     0.6,
+     4137.0
     ],
     [
      0.9999,
@@ -199,7 +218,8 @@
    "src": "ds",
    "loc": "p. 8 Fig. 5-7 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.6 % of the axis range",
+   "same_as": "TPS7A4700RGWR"
   }
  },
  "equations": {

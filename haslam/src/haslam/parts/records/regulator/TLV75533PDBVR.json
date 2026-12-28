@@ -115,7 +115,7 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 118.4,
    "cond": "DBV, case top",
    "src": "ds",
@@ -236,7 +236,8 @@
    "cond": "50 mA, VIN = VOUT + 1 V",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TLV75512PDBVR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -263,6 +264,10 @@
      281.0
     ],
     [
+     0.02507,
+     300.3
+    ],
+    [
      0.03003,
      317.0
     ],
@@ -287,8 +292,8 @@
      538.8
     ],
     [
-     0.3,
-     617.4
+     0.25,
+     579.2
     ],
     [
      0.4986,
@@ -299,7 +304,8 @@
    "src": "ds",
    "loc": "p. 9 Fig. 5-17 ground pin current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TLV75512PDBVR"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -310,12 +316,36 @@
      2.461
     ],
     [
+     0.002989,
+     6.648
+    ],
+    [
+     0.005038,
+     11.67
+    ],
+    [
+     0.009009,
+     21.76
+    ],
+    [
      0.01105,
      26.5
     ],
     [
+     0.01304,
+     27.06
+    ],
+    [
+     0.03002,
+     29.33
+    ],
+    [
      0.04,
      30.59
+    ],
+    [
+     0.05003,
+     31.39
     ],
     [
      0.1,
@@ -326,6 +356,10 @@
      60.56
     ],
     [
+     0.3,
+     89.38
+    ],
+    [
      0.4986,
      147.7
     ]
@@ -334,7 +368,7 @@
    "src": "ds",
    "loc": "p. 9 Fig. 5-13 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",

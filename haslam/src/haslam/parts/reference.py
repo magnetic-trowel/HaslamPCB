@@ -165,6 +165,10 @@ def stable(record,cload_uF,i_mA=None,vka=None):
         if not pts[0][0]<cload_uF<pts[-1][0]:
             why.append(f'{cload_uF:g} uF is outside the unstable region at {v:g} V')
             continue
+        if any(a<cload_uF<b for a,b in C[name].get('undrawn',[])):          # the limit is above the frame of the figure
+            why.append(f'more than the {max(q[1] for q in pts):.3g} mA of the figure needed at {v:g} V')
+            worst = False
+            continue
         need = partlib.interpolate(record,name,cload_uF)
         why.append(f'{need:.3g} mA needed at {v:g} V')
         worst = worst and i_mA>need

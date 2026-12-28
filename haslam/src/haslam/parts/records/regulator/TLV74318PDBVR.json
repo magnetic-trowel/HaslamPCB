@@ -113,7 +113,7 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 151.5,
    "cond": "DBV, case top",
    "src": "ds",
@@ -238,7 +238,8 @@
    "cond": "VOUT 1.8 V, 300 mA",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TLV74312PDBVR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -249,10 +250,6 @@
      31.97
     ],
     [
-     0.0009963,
-     31.87
-    ],
-    [
      0.01,
      32.18
     ],
@@ -261,16 +258,8 @@
      33.57
     ],
     [
-     0.05001,
-     35.14
-    ],
-    [
      0.1,
      39.46
-    ],
-    [
-     0.15,
-     44.13
     ],
     [
      0.2,
@@ -285,7 +274,8 @@
    "src": "ds",
    "loc": "p. 10 Fig. 14 ground pin current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TLV74312PDBVR"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -294,6 +284,18 @@
     [
      0.0007607,
      1.23
+    ],
+    [
+     0.0009981,
+     1.343
+    ],
+    [
+     0.009988,
+     7.283
+    ],
+    [
+     0.02999,
+     20.28
     ],
     [
      0.25,
@@ -308,7 +310,7 @@
    "src": "ds",
    "loc": "p. 9 Fig. 9 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",

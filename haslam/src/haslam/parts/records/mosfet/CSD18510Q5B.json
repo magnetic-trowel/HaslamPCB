@@ -352,14 +352,14 @@
    "max": 0.8,
    "cond": "device on a 1 in2 2-oz Cu pad on a 1.5 x 1.5 in, 0.06 in FR4 board; specified by design",
    "src": "ds",
-   "loc": "5.2 Thermal Information"
+   "loc": "5.2 Thermal Information, p. 3"
   },
   "theta_ja_K_W": {
    "typ": 40,
    "max": 50.0,
    "cond": "1 in2 (6.45 cm2) 2-oz Cu pad on 0.06 in FR4; typ from Absolute Maximum Ratings note 1, max from 5.2",
    "src": "ds",
-   "loc": "5.2 Thermal Information; Absolute Maximum Ratings note 1, p. 1"
+   "loc": "5.2 Thermal Information, p. 3; Absolute Maximum Ratings note 1, p. 1"
   },
   "theta_ja_min_pad_K_W": {
    "max": 125.0,
@@ -375,7 +375,7 @@
    "method": "digitized"
   },
   "qoss_fig5_nC": {
-   "typ": 35.5,
+   "typ": 35.4,
    "cond": "integral of the Figure 5 Coss curve from 0 to 20 V (EC: 35 nC)",
    "src": "ds",
    "loc": "Figure 5, p. 5",
@@ -459,28 +459,28 @@
    "loc": "CSD18510Q5B.lib run in ngspice (spicefet.py)"
   },
   "vgs_th_model_V": {
-   "typ": 1.75,
+   "typ": 1.538,
    "cond": "VGS = VDS, ID 250 uA, 25 C",
    "method": "model",
    "src": "model",
    "loc": "CSD18510Q5B.lib run in ngspice (spicefet.py)"
   },
   "qoss_model_nC": {
-   "typ": 47.63,
+   "typ": 47.73,
    "cond": "VDS 0 to 20 V, VGS 0 V, integral of the simulated Coss",
    "method": "model",
    "src": "model",
    "loc": "CSD18510Q5B.lib run in ngspice (spicefet.py)"
   },
   "qg_10V_model_nC": {
-   "typ": 129.3,
+   "typ": 129.8,
    "cond": "VDS 20 V, ID 32 A, VGS 0 to 10 V",
    "method": "model",
    "src": "model",
    "loc": "CSD18510Q5B.lib run in ngspice (spicefet.py)"
   },
   "qg_model_nC": {
-   "typ": 65.11,
+   "typ": 65.58,
    "cond": "VDS 20 V, ID 32 A, VGS 0 to 4.5 V",
    "method": "model",
    "src": "model",
@@ -521,7 +521,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 8, p. 6",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "rds_on_vs_temperature_vgs10V": {
    "x": "temperature_C",
@@ -556,7 +556,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 8, p. 6",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "capacitance_vs_vds": {
    "x": "vds_V",
@@ -567,8 +567,8 @@
      8893.0
     ],
     [
-     0.4998,
-     7203.0
+     0.5499,
+     7018.0
     ],
     [
      1.0,
@@ -579,8 +579,8 @@
      4424.0
     ],
     [
-     2.004,
-     3616.0
+     1.689,
+     4102.0
     ],
     [
      2.504,
@@ -595,120 +595,36 @@
      2228.0
     ],
     [
-     4.0,
-     1988.0
+     4.25,
+     1896.0
     ],
     [
      4.5,
      1809.0
     ],
     [
-     5.001,
-     1676.0
-    ],
-    [
      5.504,
      1573.0
-    ],
-    [
-     6.004,
-     1492.0
-    ],
-    [
-     6.5,
-     1424.0
     ],
     [
      7.0,
      1368.0
     ],
     [
-     7.501,
-     1321.0
-    ],
-    [
      8.0,
      1277.0
-    ],
-    [
-     8.497,
-     1239.0
     ],
     [
      8.997,
      1205.0
     ],
     [
-     9.5,
-     1176.0
-    ],
-    [
-     10.0,
-     1149.0
-    ],
-    [
-     10.5,
-     1124.0
-    ],
-    [
-     11.0,
-     1100.0
-    ],
-    [
-     11.5,
-     1079.0
-    ],
-    [
-     12.0,
-     1060.0
-    ],
-    [
-     12.5,
-     1038.0
-    ],
-    [
      13.0,
      1018.0
     ],
     [
-     13.5,
-     1001.0
-    ],
-    [
-     14.0,
-     986.6
-    ],
-    [
-     14.5,
-     974.2
-    ],
-    [
-     15.0,
-     961.2
-    ],
-    [
-     15.5,
-     950.1
-    ],
-    [
-     16.0,
-     939.2
-    ],
-    [
-     16.5,
-     930.0
-    ],
-    [
-     17.0,
-     920.2
-    ],
-    [
-     17.5,
-     911.5
-    ],
-    [
-     18.0,
-     903.5
+     13.25,
+     1009.0
     ],
     [
      18.5,
@@ -719,168 +635,12 @@
      886.2
     ],
     [
-     19.5,
-     880.3
-    ],
-    [
-     20.0,
-     872.6
-    ],
-    [
-     20.5,
-     865.9
-    ],
-    [
-     21.0,
-     860.1
-    ],
-    [
-     21.5,
-     853.5
-    ],
-    [
-     22.0,
-     848.4
-    ],
-    [
-     22.5,
-     842.7
-    ],
-    [
-     23.0,
-     838.0
-    ],
-    [
      23.49,
      833.0
     ],
     [
-     24.0,
-     828.3
-    ],
-    [
-     24.5,
-     823.6
-    ],
-    [
-     25.0,
-     818.7
-    ],
-    [
-     25.5,
-     813.9
-    ],
-    [
-     26.0,
-     810.1
-    ],
-    [
-     26.5,
-     805.3
-    ],
-    [
-     26.99,
-     802.2
-    ],
-    [
-     27.5,
-     798.3
-    ],
-    [
      28.0,
      793.8
-    ],
-    [
-     28.5,
-     790.7
-    ],
-    [
-     29.0,
-     786.9
-    ],
-    [
-     29.5,
-     783.8
-    ],
-    [
-     29.99,
-     781.6
-    ],
-    [
-     30.49,
-     777.8
-    ],
-    [
-     31.0,
-     774.8
-    ],
-    [
-     31.5,
-     771.1
-    ],
-    [
-     32.0,
-     769.0
-    ],
-    [
-     32.5,
-     765.8
-    ],
-    [
-     33.0,
-     763.6
-    ],
-    [
-     33.49,
-     759.9
-    ],
-    [
-     33.99,
-     757.8
-    ],
-    [
-     34.49,
-     755.6
-    ],
-    [
-     35.0,
-     751.9
-    ],
-    [
-     35.5,
-     749.8
-    ],
-    [
-     36.0,
-     747.6
-    ],
-    [
-     36.5,
-     745.5
-    ],
-    [
-     36.99,
-     743.2
-    ],
-    [
-     37.49,
-     741.1
-    ],
-    [
-     38.0,
-     739.0
-    ],
-    [
-     38.5,
-     736.9
-    ],
-    [
-     39.0,
-     734.7
-    ],
-    [
-     39.5,
-     732.6
     ],
     [
      39.89,
@@ -891,7 +651,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 5, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-1 % of value on the log axis",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 20 V the curve reads 873 pF vs EC typ 832; the printed trace starts at 0.10 V"
   },
   "ciss_vs_vds": {
@@ -903,320 +663,16 @@
      10280.0
     ],
     [
-     0.4998,
-     9993.0
-    ],
-    [
-     1.0,
-     9710.0
-    ],
-    [
-     1.5,
-     9505.0
-    ],
-    [
      2.004,
      9378.0
-    ],
-    [
-     2.504,
-     9298.0
-    ],
-    [
-     3.0,
-     9236.0
-    ],
-    [
-     3.501,
-     9189.0
-    ],
-    [
-     4.0,
-     9155.0
-    ],
-    [
-     4.5,
-     9127.0
     ],
     [
      5.001,
      9081.0
     ],
     [
-     5.504,
-     9057.0
-    ],
-    [
      6.004,
      9029.0
-    ],
-    [
-     6.5,
-     9020.0
-    ],
-    [
-     7.0,
-     8996.0
-    ],
-    [
-     7.501,
-     8969.0
-    ],
-    [
-     8.0,
-     8942.0
-    ],
-    [
-     8.497,
-     8929.0
-    ],
-    [
-     8.997,
-     8902.0
-    ],
-    [
-     9.5,
-     8873.0
-    ],
-    [
-     10.0,
-     8864.0
-    ],
-    [
-     10.5,
-     8842.0
-    ],
-    [
-     11.0,
-     8824.0
-    ],
-    [
-     11.5,
-     8797.0
-    ],
-    [
-     12.0,
-     8774.0
-    ],
-    [
-     12.5,
-     8765.0
-    ],
-    [
-     13.0,
-     8738.0
-    ],
-    [
-     13.5,
-     8712.0
-    ],
-    [
-     14.0,
-     8689.0
-    ],
-    [
-     14.5,
-     8671.0
-    ],
-    [
-     15.0,
-     8644.0
-    ],
-    [
-     15.5,
-     8636.0
-    ],
-    [
-     16.0,
-     8623.0
-    ],
-    [
-     16.5,
-     8597.0
-    ],
-    [
-     17.0,
-     8587.0
-    ],
-    [
-     17.5,
-     8569.0
-    ],
-    [
-     18.0,
-     8548.0
-    ],
-    [
-     18.5,
-     8539.0
-    ],
-    [
-     19.0,
-     8522.0
-    ],
-    [
-     19.5,
-     8496.0
-    ],
-    [
-     20.0,
-     8487.0
-    ],
-    [
-     20.5,
-     8474.0
-    ],
-    [
-     21.0,
-     8465.0
-    ],
-    [
-     21.5,
-     8439.0
-    ],
-    [
-     22.0,
-     8422.0
-    ],
-    [
-     22.5,
-     8413.0
-    ],
-    [
-     23.0,
-     8400.0
-    ],
-    [
-     23.49,
-     8391.0
-    ],
-    [
-     24.0,
-     8374.0
-    ],
-    [
-     24.5,
-     8366.0
-    ],
-    [
-     25.0,
-     8349.0
-    ],
-    [
-     25.5,
-     8328.0
-    ],
-    [
-     26.0,
-     8320.0
-    ],
-    [
-     26.5,
-     8301.0
-    ],
-    [
-     26.99,
-     8293.0
-    ],
-    [
-     27.5,
-     8276.0
-    ],
-    [
-     28.0,
-     8272.0
-    ],
-    [
-     28.5,
-     8256.0
-    ],
-    [
-     29.0,
-     8247.0
-    ],
-    [
-     29.5,
-     8230.0
-    ],
-    [
-     29.99,
-     8222.0
-    ],
-    [
-     30.49,
-     8205.0
-    ],
-    [
-     31.0,
-     8200.0
-    ],
-    [
-     31.5,
-     8184.0
-    ],
-    [
-     32.0,
-     8175.0
-    ],
-    [
-     32.5,
-     8175.0
-    ],
-    [
-     33.0,
-     8159.0
-    ],
-    [
-     33.49,
-     8150.0
-    ],
-    [
-     33.99,
-     8134.0
-    ],
-    [
-     34.49,
-     8129.0
-    ],
-    [
-     35.0,
-     8112.0
-    ],
-    [
-     35.5,
-     8104.0
-    ],
-    [
-     36.0,
-     8104.0
-    ],
-    [
-     36.5,
-     8088.0
-    ],
-    [
-     36.99,
-     8079.0
-    ],
-    [
-     37.49,
-     8066.0
-    ],
-    [
-     38.0,
-     8058.0
-    ],
-    [
-     38.5,
-     8058.0
-    ],
-    [
-     39.0,
-     8042.0
-    ],
-    [
-     39.5,
-     8033.0
     ],
     [
      39.89,
@@ -1227,7 +683,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 5, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-1 % of value on the log axis",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 20 V the curve reads 8.49e+03 pF vs EC typ 8770; the printed trace starts at 0.10 V"
   },
   "crss_vs_vds": {
@@ -1243,8 +699,12 @@
      1676.0
     ],
     [
-     1.0,
-     1288.0
+     0.9503,
+     1323.0
+    ],
+    [
+     1.333,
+     1093.0
     ],
     [
      1.5,
@@ -1259,16 +719,16 @@
      701.5
     ],
     [
+     2.703,
+     667.1
+    ],
+    [
      3.0,
      618.7
     ],
     [
      3.501,
      562.8
-    ],
-    [
-     4.0,
-     524.9
     ],
     [
      4.5,
@@ -1279,280 +739,20 @@
      481.2
     ],
     [
-     5.504,
-     468.3
-    ],
-    [
      6.004,
      458.0
     ],
     [
-     6.5,
-     451.0
-    ],
-    [
-     7.0,
-     444.5
-    ],
-    [
-     7.501,
-     439.4
-    ],
-    [
-     8.0,
-     434.7
-    ],
-    [
-     8.497,
-     431.0
-    ],
-    [
-     8.997,
-     428.0
-    ],
-    [
-     9.5,
-     425.6
-    ],
-    [
-     10.0,
-     423.2
-    ],
-    [
-     10.5,
-     421.1
-    ],
-    [
-     11.0,
-     419.5
-    ],
-    [
-     11.5,
-     418.3
+     7.125,
+     443.3
     ],
     [
      12.0,
      417.4
     ],
     [
-     12.5,
-     419.9
-    ],
-    [
-     13.0,
-     424.7
-    ],
-    [
      13.5,
      428.0
-    ],
-    [
-     14.0,
-     427.2
-    ],
-    [
-     14.5,
-     426.0
-    ],
-    [
-     15.0,
-     425.6
-    ],
-    [
-     15.5,
-     424.7
-    ],
-    [
-     16.0,
-     424.4
-    ],
-    [
-     16.5,
-     423.5
-    ],
-    [
-     17.0,
-     423.5
-    ],
-    [
-     17.5,
-     423.2
-    ],
-    [
-     18.0,
-     422.3
-    ],
-    [
-     18.5,
-     421.9
-    ],
-    [
-     19.0,
-     421.9
-    ],
-    [
-     19.5,
-     421.1
-    ],
-    [
-     20.0,
-     420.7
-    ],
-    [
-     20.5,
-     420.7
-    ],
-    [
-     21.0,
-     419.9
-    ],
-    [
-     21.5,
-     419.9
-    ],
-    [
-     22.0,
-     419.5
-    ],
-    [
-     22.5,
-     418.6
-    ],
-    [
-     23.0,
-     418.6
-    ],
-    [
-     23.49,
-     418.3
-    ],
-    [
-     24.0,
-     418.3
-    ],
-    [
-     24.5,
-     417.4
-    ],
-    [
-     25.0,
-     417.0
-    ],
-    [
-     25.5,
-     417.0
-    ],
-    [
-     26.0,
-     416.2
-    ],
-    [
-     26.5,
-     415.8
-    ],
-    [
-     26.99,
-     415.8
-    ],
-    [
-     27.5,
-     415.1
-    ],
-    [
-     28.0,
-     414.6
-    ],
-    [
-     28.5,
-     414.6
-    ],
-    [
-     29.0,
-     413.8
-    ],
-    [
-     29.5,
-     413.5
-    ],
-    [
-     29.99,
-     413.5
-    ],
-    [
-     30.49,
-     412.6
-    ],
-    [
-     31.0,
-     412.3
-    ],
-    [
-     31.5,
-     412.3
-    ],
-    [
-     32.0,
-     411.4
-    ],
-    [
-     32.5,
-     411.0
-    ],
-    [
-     33.0,
-     410.3
-    ],
-    [
-     33.49,
-     410.3
-    ],
-    [
-     33.99,
-     409.8
-    ],
-    [
-     34.49,
-     409.1
-    ],
-    [
-     35.0,
-     409.1
-    ],
-    [
-     35.5,
-     408.7
-    ],
-    [
-     36.0,
-     407.8
-    ],
-    [
-     36.5,
-     407.8
-    ],
-    [
-     36.99,
-     407.4
-    ],
-    [
-     37.49,
-     406.7
-    ],
-    [
-     38.0,
-     406.7
-    ],
-    [
-     38.5,
-     406.3
-    ],
-    [
-     39.0,
-     406.3
-    ],
-    [
-     39.5,
-     405.5
     ],
     [
      39.89,
@@ -1563,7 +763,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 5, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-1 % of value on the log axis",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 20 V the curve reads 421 pF vs EC typ 424; the printed trace starts at 0.10 V"
   },
   "gate_charge": {
@@ -1575,184 +775,28 @@
      0.1063
     ],
     [
-     0.5002,
-     0.1204
-    ],
-    [
-     0.7494,
-     0.1315
-    ],
-    [
-     0.9985,
-     0.1497
-    ],
-    [
-     1.499,
-     0.1901
-    ],
-    [
-     1.997,
-     0.2317
-    ],
-    [
-     2.795,
-     0.3014
-    ],
-    [
      3.791,
      0.4019
-    ],
-    [
-     4.79,
-     0.5216
-    ],
-    [
-     6.287,
-     0.7
-    ],
-    [
-     7.0,
-     0.8002
-    ],
-    [
-     8.497,
-     0.9996
-    ],
-    [
-     9.994,
-     1.202
-    ],
-    [
-     11.49,
-     1.401
-    ],
-    [
-     12.49,
-     1.5
     ],
     [
      15.79,
      1.901
     ],
     [
-     20.0,
-     2.299
-    ],
-    [
      20.5,
      2.341
-    ],
-    [
-     21.0,
-     2.371
-    ],
-    [
-     21.5,
-     2.411
-    ],
-    [
-     22.0,
-     2.44
-    ],
-    [
-     22.5,
-     2.461
-    ],
-    [
-     23.0,
-     2.49
-    ],
-    [
-     23.49,
-     2.511
     ],
     [
      25.99,
      2.601
     ],
     [
-     31.01,
-     2.751
-    ],
-    [
-     33.0,
-     2.801
-    ],
-    [
-     36.5,
-     2.9
-    ],
-    [
-     39.5,
-     3.001
-    ],
-    [
-     40.0,
-     3.02
-    ],
-    [
-     40.5,
-     3.041
-    ],
-    [
      41.0,
      3.059
     ],
     [
-     41.5,
-     3.091
-    ],
-    [
-     42.0,
-     3.12
-    ],
-    [
-     42.5,
-     3.141
-    ],
-    [
-     43.0,
-     3.17
-    ],
-    [
-     43.5,
-     3.211
-    ],
-    [
-     43.99,
-     3.24
-    ],
-    [
-     44.49,
-     3.281
-    ],
-    [
      44.99,
      3.311
-    ],
-    [
-     45.49,
-     3.352
-    ],
-    [
-     47.3,
-     3.501
-    ],
-    [
-     58.49,
-     4.5
-    ],
-    [
-     74.81,
-     6.0
-    ],
-    [
-     86.0,
-     7.0
-    ],
-    [
-     97.0,
-     8.0
     ],
     [
      119.1,
@@ -1763,7 +807,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 4, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "58.5 nC at 4.5 V (EC 58 typ); the trace ends at 9.96 V, 119 nC (EC 118 typ at 10 V)"
   },
   "rds_on_vs_vgs_25C": {
@@ -1799,10 +843,6 @@
      1.582
     ],
     [
-     3.901,
-     1.477
-    ],
-    [
      4.0,
      1.401
     ],
@@ -1819,56 +859,12 @@
      0.9365
     ],
     [
-     7.002,
-     0.8864
-    ],
-    [
      7.998,
      0.855
     ],
     [
-     9.0,
-     0.8321
-    ],
-    [
-     10.0,
-     0.8237
-    ],
-    [
      11.0,
      0.8064
-    ],
-    [
-     12.0,
-     0.8056
-    ],
-    [
-     13.0,
-     0.7931
-    ],
-    [
-     14.0,
-     0.7896
-    ],
-    [
-     15.0,
-     0.7868
-    ],
-    [
-     16.0,
-     0.7812
-    ],
-    [
-     17.0,
-     0.7784
-    ],
-    [
-     18.0,
-     0.7743
-    ],
-    [
-     19.0,
-     0.7749
     ],
     [
      19.94,
@@ -1879,7 +875,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 7, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "4.5 V reads 1.15 mohm vs EC typ 1.2; 10 V reads 0.824 mohm vs EC typ 0.79"
   },
   "rds_on_vs_vgs_125C": {
@@ -1915,20 +911,8 @@
      2.327
     ],
     [
-     3.602,
-     2.207
-    ],
-    [
-     3.701,
-     2.105
-    ],
-    [
      3.8,
      2.015
-    ],
-    [
-     3.901,
-     1.959
     ],
     [
      4.0,
@@ -1947,56 +931,12 @@
      1.486
     ],
     [
-     7.002,
-     1.421
-    ],
-    [
      7.998,
      1.384
     ],
     [
-     9.0,
-     1.357
-    ],
-    [
-     10.0,
-     1.337
-    ],
-    [
-     11.0,
-     1.324
-    ],
-    [
-     12.0,
-     1.313
-    ],
-    [
-     13.0,
-     1.303
-    ],
-    [
      14.0,
      1.293
-    ],
-    [
-     15.0,
-     1.287
-    ],
-    [
-     16.0,
-     1.28
-    ],
-    [
-     17.0,
-     1.277
-    ],
-    [
-     18.0,
-     1.272
-    ],
-    [
-     19.0,
-     1.268
     ],
     [
      19.94,
@@ -2007,7 +947,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 7, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "threshold_vs_temperature": {
    "x": "temperature_C",
@@ -2042,7 +982,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 6, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -2053,84 +993,124 @@
      0.0001053
     ],
     [
-     0.4489,
-     0.001002
+     0.3979,
+     0.0001634
     ],
     [
-     0.511,
-     0.01002
+     0.4134,
+     0.0002831
     ],
     [
-     0.574,
-     0.09999
+     0.4257,
+     0.0004393
     ],
     [
-     0.6189,
-     0.5
+     0.4412,
+     0.0007611
+    ],
+    [
+     0.4519,
+     0.001118
+    ],
+    [
+     0.4681,
+     0.002043
+    ],
+    [
+     0.48,
+     0.003167
+    ],
+    [
+     0.4947,
+     0.00548
+    ],
+    [
+     0.5051,
+     0.008044
+    ],
+    [
+     0.5215,
+     0.0147
+    ],
+    [
+     0.5335,
+     0.02278
+    ],
+    [
+     0.5485,
+     0.0394
+    ],
+    [
+     0.5605,
+     0.06107
+    ],
+    [
+     0.577,
+     0.1113
+    ],
+    [
+     0.589,
+     0.171
+    ],
+    [
+     0.604,
+     0.2924
+    ],
+    [
+     0.6159,
+     0.4491
+    ],
+    [
+     0.6306,
+     0.7659
     ],
     [
      0.6379,
      0.9998
     ],
     [
+     0.6427,
+     1.173
+    ],
+    [
      0.6589,
      2.0
     ],
     [
-     0.6711,
-     3.002
-    ],
-    [
-     0.68,
-     4.0
+     0.6725,
+     3.149
     ],
     [
      0.687,
      5.002
     ],
     [
-     0.693,
-     6.004
+     0.6885,
+     5.235
+    ],
+    [
+     0.6996,
+     7.269
     ],
     [
      0.703,
      7.998
     ],
     [
-     0.7119,
-     10.0
-    ],
-    [
-     0.728,
-     15.01
-    ],
-    [
-     0.74,
-     20.01
+     0.7199,
+     12.25
     ],
     [
      0.75,
      24.99
     ],
     [
-     0.756,
-     30.03
-    ],
-    [
      0.7679,
      40.01
     ],
     [
-     0.778,
-     49.97
-    ],
-    [
-     0.789,
-     60.06
-    ],
-    [
-     0.803,
-     80.0
+     0.7863,
+     57.36
     ],
     [
      0.8154,
@@ -2141,7 +1121,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 9, p. 6",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.003 V",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 32 A the curve reads 0.76 V vs EC typ 0.8"
   },
   "body_diode_125C": {
@@ -2153,44 +1133,100 @@
      0.0001053
     ],
     [
-     0.199,
-     0.001002
+     0.1346,
+     0.0001634
     ],
     [
-     0.2801,
-     0.01002
+     0.1541,
+     0.0002831
+    ],
+    [
+     0.1697,
+     0.0004393
+    ],
+    [
+     0.1892,
+     0.0007611
+    ],
+    [
+     0.2028,
+     0.001118
+    ],
+    [
+     0.2241,
+     0.002043
+    ],
+    [
+     0.2395,
+     0.003167
+    ],
+    [
+     0.2588,
+     0.00548
+    ],
+    [
+     0.2743,
+     0.008497
+    ],
+    [
+     0.2936,
+     0.0147
+    ],
+    [
+     0.309,
+     0.02278
+    ],
+    [
+     0.3283,
+     0.0394
+    ],
+    [
+     0.3437,
+     0.06107
     ],
     [
      0.361,
      0.09999
     ],
     [
-     0.4189,
-     0.5
+     0.3649,
+     0.1113
     ],
     [
-     0.4441,
-     0.9998
+     0.3803,
+     0.171
     ],
     [
-     0.4701,
-     2.0
+     0.3996,
+     0.2924
+    ],
+    [
+     0.4151,
+     0.4491
+    ],
+    [
+     0.4344,
+     0.7659
+    ],
+    [
+     0.4501,
+     1.173
+    ],
+    [
+     0.472,
+     2.104
     ],
     [
      0.4859,
      3.002
     ],
     [
-     0.498,
-     4.0
+     0.49,
+     3.304
     ],
     [
-     0.507,
-     5.002
-    ],
-    [
-     0.5149,
-     6.004
+     0.511,
+     5.48
     ],
     [
      0.529,
@@ -2201,32 +1237,20 @@
      10.0
     ],
     [
-     0.561,
-     15.01
-    ],
-    [
-     0.577,
-     20.01
+     0.5531,
+     12.89
     ],
     [
      0.5899,
      24.99
     ],
     [
-     0.6,
-     30.03
-    ],
-    [
      0.6159,
      40.01
     ],
     [
-     0.63,
-     49.97
-    ],
-    [
-     0.6419,
-     60.06
+     0.6216,
+     43.73
     ],
     [
      0.663,
@@ -2241,7 +1265,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 9, p. 6",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.003 V"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "transfer_25C": {
    "x": "vgs_V",
@@ -2250,10 +1274,6 @@
     [
      2.136,
      0.7607
-    ],
-    [
-     2.176,
-     1.007
     ],
     [
      2.27,
@@ -2288,10 +1308,6 @@
      120.0
     ],
     [
-     3.173,
-     140.0
-    ],
-    [
      3.225,
      160.0
     ],
@@ -2308,7 +1324,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 3, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "drain_current_vs_case_temperature": {
    "x": "case_temperature_C",
@@ -2339,7 +1355,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 12, p. 6",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "rds_on_vs_vgs_model_25C": {
    "x": "vgs_V",
@@ -2810,83 +1826,83 @@
     ],
     [
      1.0,
-     9931.0
+     9938.0
     ],
     [
      1.5,
-     9764.0
+     9772.0
     ],
     [
      2.0,
-     9642.0
+     9649.0
     ],
     [
      3.0,
-     9474.0
+     9481.0
     ],
     [
      4.0,
-     9363.0
+     9370.0
     ],
     [
      5.0,
-     9284.0
+     9291.0
     ],
     [
      6.0,
-     9225.0
+     9232.0
     ],
     [
      8.0,
-     9142.0
+     9148.0
     ],
     [
      10.0,
-     9087.0
+     9091.0
     ],
     [
      12.55,
-     9037.0
+     9041.0
     ],
     [
      15.09,
-     9003.0
+     9006.0
     ],
     [
      17.64,
-     8976.0
+     8979.0
     ],
     [
      20.18,
-     8956.0
+     8958.0
     ],
     [
      22.73,
-     8940.0
+     8942.0
     ],
     [
      25.27,
-     8926.0
+     8928.0
     ],
     [
      27.82,
-     8915.0
+     8916.0
     ],
     [
      30.36,
-     8905.0
+     8907.0
     ],
     [
      32.91,
-     8897.0
+     8898.0
     ],
     [
      35.45,
-     8890.0
+     8891.0
     ],
     [
      38.0,
-     8884.0
+     8885.0
     ]
    ],
    "cond": "VGS 0 V, 100 kHz, 25 C",
@@ -2910,91 +1926,91 @@
     ],
     [
      0.25,
-     8274.0
+     8276.0
     ],
     [
      0.5,
-     7178.0
+     7182.0
     ],
     [
      1.0,
-     5753.0
+     5759.0
     ],
     [
      1.5,
-     4860.0
+     4867.0
     ],
     [
      2.0,
-     4244.0
+     4252.0
     ],
     [
      3.0,
-     3446.0
+     3454.0
     ],
     [
      4.0,
-     2948.0
+     2955.0
     ],
     [
      5.0,
-     2606.0
+     2612.0
     ],
     [
      6.0,
-     2355.0
+     2361.0
     ],
     [
      8.0,
-     2012.0
+     2018.0
     ],
     [
      10.0,
-     1787.0
+     1792.0
     ],
     [
      12.55,
-     1592.0
+     1596.0
     ],
     [
      15.09,
-     1455.0
+     1458.0
     ],
     [
      17.64,
-     1354.0
+     1356.0
     ],
     [
      20.18,
-     1275.0
+     1278.0
     ],
     [
      22.73,
-     1213.0
+     1215.0
     ],
     [
      25.27,
-     1162.0
+     1164.0
     ],
     [
      27.82,
-     1120.0
+     1121.0
     ],
     [
      30.36,
-     1084.0
+     1085.0
     ],
     [
      32.91,
-     1053.0
+     1054.0
     ],
     [
      35.45,
-     1027.0
+     1028.0
     ],
     [
      38.0,
-     1003.0
+     1004.0
     ]
    ],
    "cond": "VGS 0 V, 100 kHz, 25 C",
@@ -3018,97 +2034,98 @@
     ],
     [
      0.25,
-     1978.0
+     1979.0
     ],
     [
      0.5,
-     1807.0
+     1811.0
     ],
     [
      1.0,
-     1563.0
+     1569.0
     ],
     [
      1.5,
-     1396.0
+     1403.0
     ],
     [
      2.0,
-     1273.0
+     1281.0
     ],
     [
      3.0,
-     1105.0
+     1113.0
     ],
     [
      4.0,
-     994.5
+     1002.0
     ],
     [
      5.0,
-     915.8
+     922.5
     ],
     [
      6.0,
-     856.8
+     863.0
     ],
     [
      8.0,
-     773.9
+     779.2
     ],
     [
      10.0,
-     718.2
+     722.8
     ],
     [
      12.55,
-     668.9
+     672.8
     ],
     [
      15.09,
-     634.0
+     637.2
     ],
     [
      17.64,
-     607.8
+     610.5
     ],
     [
      20.18,
-     587.4
+     589.7
     ],
     [
      22.73,
-     571.0
+     573.0
     ],
     [
      25.27,
-     557.6
+     559.4
     ],
     [
      27.82,
-     546.4
+     547.9
     ],
     [
      30.36,
-     536.9
+     538.2
     ],
     [
      32.91,
-     528.7
+     529.9
     ],
     [
      35.45,
-     521.6
+     522.7
     ],
     [
      38.0,
-     515.3
+     516.3
     ]
    ],
    "cond": "VGS 0 V, 100 kHz, 25 C",
    "method": "model",
    "src": "model",
    "loc": "CSD18510Q5B.lib run in ngspice (spicefet.py)",
+   "uncertainty": "the simulated value depends on the gmin of the simulation, here 1e-12: by up to +4.2% with 1e-11 and -0.7% with 1e-13; more than 2 % between 0.5 and 5 V",
    "table_check": {
     "result": "contradicts",
     "rows": [
@@ -3122,167 +2139,167 @@
    "points": [
     [
      0.0,
-     0.0002217
+     2.005e-12
     ],
     [
-     2.478,
-     0.2568
+     2.764,
+     0.275
     ],
     [
-     4.602,
-     0.5074
+     4.888,
+     0.5262
     ],
     [
-     6.726,
-     0.7665
+     6.776,
+     0.7565
     ],
     [
-     8.614,
-     1.004
+     8.9,
+     1.023
     ],
     [
-     10.74,
-     1.278
+     10.79,
+     1.267
     ],
     [
-     12.63,
-     1.529
+     12.68,
+     1.518
     ],
     [
-     14.28,
-     1.753
+     14.56,
+     1.774
     ],
     [
-     16.17,
-     2.016
+     16.22,
+     2.004
     ],
     [
-     17.82,
-     2.255
+     18.1,
+     2.278
     ],
     [
-     23.01,
-     2.506
+     23.06,
+     2.503
     ],
     [
-     36.22,
-     2.753
+     36.51,
+     2.752
     ],
     [
-     47.32,
-     3.007
+     47.84,
+     3.014
     ],
     [
-     50.38,
-     3.259
+     50.91,
+     3.266
     ],
     [
-     53.45,
-     3.514
+     53.74,
+     3.501
     ],
     [
-     56.28,
-     3.752
+     56.81,
+     3.758
     ],
     [
-     59.35,
-     4.011
+     59.88,
+     4.017
     ],
     [
-     62.18,
-     4.251
+     62.71,
+     4.257
     ],
     [
-     65.25,
-     4.512
+     65.78,
+     4.517
     ],
     [
-     68.08,
-     4.754
+     68.61,
+     4.758
     ],
     [
-     71.15,
-     5.015
+     71.68,
+     5.019
     ],
     [
-     73.98,
-     5.257
+     74.51,
+     5.261
     ],
     [
-     77.05,
-     5.52
+     77.34,
+     5.502
     ],
     [
-     79.88,
-     5.762
+     80.41,
+     5.765
     ],
     [
-     82.72,
-     6.004
+     83.24,
+     6.007
     ],
     [
-     85.78,
-     6.267
+     86.31,
+     6.269
     ],
     [
-     88.62,
-     6.51
+     89.14,
+     6.511
     ],
     [
-     91.45,
-     6.752
+     91.97,
+     6.753
     ],
     [
-     94.52,
-     7.015
+     95.04,
+     7.016
     ],
     [
-     97.35,
-     7.258
+     97.87,
+     7.259
     ],
     [
-     100.2,
+     100.7,
      7.501
     ],
     [
-     103.2,
+     103.8,
      7.764
     ],
     [
-     106.1,
-     8.008
+     106.6,
+     8.007
     ],
     [
-     108.9,
-     8.251
+     109.4,
+     8.25
     ],
     [
-     112.0,
-     8.514
+     112.5,
+     8.513
     ],
     [
-     114.8,
-     8.758
+     115.3,
+     8.756
     ],
     [
-     117.6,
-     9.001
+     118.4,
+     9.02
     ],
     [
-     120.7,
-     9.265
+     121.2,
+     9.263
     ],
     [
-     123.5,
-     9.508
+     124.1,
+     9.507
     ],
     [
-     126.4,
-     9.752
+     127.1,
+     9.77
     ],
     [
-     129.4,
-     10.02
+     130.0,
+     10.01
     ]
    ],
    "cond": "VDS 20 V, ID 32 A, 25 C",
@@ -3359,10 +2376,26 @@
   {
    "kind": "model",
    "keys": [
+    "qoss_nC"
+   ],
+   "says": "CSD18510Q5B.lib: the simulated model and the data sheet disagree on typical values: qoss_nC 47.73 against 35 (+36%). The solver uses the data sheet.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
+    "qrr_nC"
+   ],
+   "says": "The PSpice body diode has TT 3 ns, i.e. about 96 nC of stored charge at 32 A, against the EC Qrr of 31 nC: the model and the data sheet disagree, and a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
     "coss_vs_vds_model",
     "coss_pF"
    ],
-   "says": "coss_vs_vds_model, run from the maker's model, contradicts the data sheet: at VDS 20 V the curve reads 1281 pF against coss_pF typ 832 pF of the sheet (+54%; 5.1 Electrical Characteristics, p. 3).",
+   "says": "coss_vs_vds_model, run from the maker's model, contradicts the data sheet: at VDS 20 V the curve reads 1284 pF against coss_pF typ 832 pF of the sheet (+54%; 5.1 Electrical Characteristics, p. 3).",
    "used": "the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table."
   },
   {
@@ -3371,7 +2404,7 @@
     "crss_vs_vds_model",
     "crss_pF"
    ],
-   "says": "crss_vs_vds_model, run from the maker's model, contradicts the data sheet: at VDS 20 V the curve reads 588.8 pF against crss_pF typ 424 pF of the sheet (+39%; 5.1 Electrical Characteristics, p. 3).",
+   "says": "crss_vs_vds_model, run from the maker's model, contradicts the data sheet: at VDS 20 V the curve reads 591.2 pF against crss_pF typ 424 pF of the sheet (+39%; 5.1 Electrical Characteristics, p. 3).",
    "used": "the data sheet: its table, and its own figure where the record holds one. This curve of the model is kept for comparison only; no evaluator reads a curve that contradicts the table."
   },
   {
@@ -3381,13 +2414,10 @@
     "qoss_model_nC"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "qoss_nC: the data sheet gives typ 35 (VDS 20 V, VGS 0 V; 5.1 Electrical Characteristics, p. 3), the maker's model typ 47.63 (VDS 0 to 20 V, VGS 0 V, integral of the simulated Coss)."
+   "says": "qoss_nC: the data sheet gives typ 35 (VDS 20 V, VGS 0 V; 5.1 Electrical Characteristics, p. 3), the maker's model typ 47.73 (VDS 0 to 20 V, VGS 0 V, integral of the simulated Coss)."
   }
  ],
  "notes": [
-  "The PSpice body diode has TT 3 ns, i.e. about 96 nC of stored charge at 32 A, against the EC Qrr of 31 nC: a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
-  "The PSpice gate resistance is 1.5 ohm; the EC table gives 0.9 ohm typ / 1.8 max.",
-  "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
-  "CSD18510Q5B.lib: the simulated model misses the data sheet typical values: qoss_nC 47.63 against 35 (+36%). Both are kept; the solver uses the data sheet."
+  "Avalanche energy recorded as eas_J because mJ is not a schema unit token."
  ]
 }

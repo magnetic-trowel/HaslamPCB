@@ -31,43 +31,50 @@
    "cond": "2 mA, 25 C, tolerance sub-row of the type",
    "src": "ds",
    "loc": "p. 7 electrical characteristics",
-   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation"
+   "note": "the table prints the minimum and maximum only; the typical value is the voltage of the type designation",
+   "same_as": "BZX384-C36"
   },
   "vz_at_mA": {
    "typ": 2.0,
    "cond": "test current of vz_V and zz_ohm",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics"
+   "loc": "p. 7 electrical characteristics",
+   "same_as": "BZX384-C36"
   },
   "zz_ohm": {
    "max": 90.0,
    "cond": "2 mA",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics"
+   "loc": "p. 7 electrical characteristics",
+   "same_as": "BZX384-C36"
   },
   "zzk_ohm": {
    "max": 350.0,
    "cond": "0.5 mA",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics"
+   "loc": "p. 7 electrical characteristics",
+   "same_as": "BZX384-C36"
   },
   "zzk_at_mA": {
    "typ": 0.5,
    "cond": "test current of zzk_ohm",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics"
+   "loc": "p. 7 electrical characteristics",
+   "same_as": "BZX384-C36"
   },
   "ir_uA": {
    "max": 0.05,
    "cond": "VR 25.2 V, 25 C",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics"
+   "loc": "p. 7 electrical characteristics",
+   "same_as": "BZX384-C36"
   },
   "ir_at_V": {
    "typ": 25.2,
    "cond": "test voltage of ir_uA",
    "src": "ds",
-   "loc": "p. 7 electrical characteristics"
+   "loc": "p. 7 electrical characteristics",
+   "same_as": "BZX384-C36"
   },
   "tempco_mV_K": {
    "min": 30.4,
@@ -106,9 +113,9 @@
    "src": "ds",
    "loc": "p. 4 thermal characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150.0,
-   "cond": "junction temperature",
+   "cond": "junction temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 4 ratings"
   },
@@ -194,7 +201,8 @@
    "loc": "p. 10 Fig. 10",
    "method": "digitized",
    "uncertainty": "about 0.3 V, half the width of the drawn line or 0.5 % of the axis",
-   "note": "At the test current of 2 mA the figure reads 36.22 V, +0.6 % from the nominal 36 V."
+   "note": "At the test current of 2 mA the figure reads 36.22 V, +0.6 % from the nominal 36 V.",
+   "same_as": "BZT52H-C36"
   }
  },
  "package": {
@@ -251,6 +259,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

@@ -33,6 +33,7 @@ GRADING = (1/3,.6)              # M and VJ of ST's and ProTek's published models
 STEEPEST = .9                   # largest M that is fitted: SPICE accepts less than 1
 SHARPEST = .1                   # smallest emission coefficient of a breakdown: ngspice fails on steeper ones beside a steering diode
 NO_CAPACITANCE = 'no capacitance: the record has none because the sheet publishes none, and CJO = 0 stands for unknown, not for 0 pF; do not judge the load on a signal by this model'
+RELTOL = 1e-3                   # ngspice's default relative tolerance
 BENT = .03                      # a straight line that misses a point of its curve by more is replaced or its error stated
 RECOMBINATION = 2.              # emission coefficient of a junction whose current is all recombination and generation: the upper limit
 
@@ -87,12 +88,14 @@ def _knee(record,points,rs,n,drop,assumed):
         return None
     whole = points
     points = [q for q in points if q[0]>ib] or points[-1:]          # one at the test current restates the breakdown voltage
-    which = 'typ' if 'typ' in vbr else 'min' if at(ib)<least+beside else 'max'
+    which = 'typ' if 'typ' in vbr else 'min' if at(ib)<least+beside or 'max' not in vbr else 'max'
     if not fits and 'min' in vbr and min(v for _,v in points)<=vbr[which]+beside:
         which = 'min'                   # of what the table allows, the value that leaves the most of the clamping curve above it
     vb = at(ib) if fits else vbr[which]+beside
     logs = lambda i,scale:scale*VT*math.log(i/ib)+drop(i,scale)-drop(ib,scale)
-    above = [q for q in points if q[1]-vb>logs(q[0],SHARPEST)]
+    # Newton steps in the breakdown exponential are one emission voltage each; when that is below ngspice's relative tolerance it stops short of the solution
+    sharp = min(max(SHARPEST,1.3*RELTOL*vb/VT),1.)
+    above = [q for q in points if q[1]-vb>logs(q[0],sharp)]
     if fits and above!=points:          # it bends below its own beginning: no table can follow that
         _bent('clamping voltage',whole,rs,1+n,assumed)
         return None
@@ -117,6 +120,12 @@ def _knee(record,points,rs,n,drop,assumed):
         text += f'. The curve lies below the breakdown voltage and the drop of the junctions up to {points[len(points)-len(above)-1][0]:g} A, as the part snaps back, which the model does not: below {i:g} A it clamps too high, by {model-v1:.2g} V at {i1:g} A'
     assumed.append(text)
     return vb-drop(ib,scale),ib,scale,table
+
+
+def other_way(record):
+    """The record of a part that clamps both ways as its pins look the other way round: the limits printed for that way, where there are any."""
+    p = record['params']
+    return {**record,'params':p|{k:p[f"{k.rsplit('_',1)[0]}_negative_{k.rsplit('_',1)[1]}"] for k in ('vbr_V','vrwm_V','ir_uA') if f"{k.rsplit('_',1)[0]}_negative_{k.rsplit('_',1)[1]}" in p}}
 
 
 def _beside(k,a,b,table):
@@ -271,17 +280,22 @@ def subckt(record):
         assumed.append(f'each junction leaks {fwd*1e9:.2g} nA (N = {n:.3g}), from its forward voltage and the leakage of the record')
         v1,rs = _line(points,1+n)
         bv,ib,scale = v1-rs*i1-n*VT*math.log(i1/fwd+1),i1,1.
-        knee = None if behind else _knee(record,points,rs,n,lambda i,scale:n*VT*math.log(i/fwd+1),assumed)
+        knee = _knee(record,points,rs,n,lambda i,scale:n*VT*math.log(i/fwd+1),assumed)
         if knee:
             (bv,ib,scale,table) = knee
+        if knee and not behind:
             table[:0],rs = [[-i,-v] for i,v in table[:0:-1]],0.
         c,vj,m = _capacitance(record,True,assumed,lambda v:_share(v,fwd,n) if behind else _share(v,fwd,n,bv,ib))
         if behind:              # the two ways differ in resistance: one branch each, and the capacitance beside them
             (i2,_),(v2,rs2) = behind['points'][0],_line(behind['points'],1+n)
-            _bent('clamping voltage',points,rs,1+n,assumed)
-            _bent('clamping voltage the other way',behind['points'],rs2,1+n,assumed)
-            card('clamp',IS=fwd,N=n,RS=rs,BV=bv,IBV=i1,NBV=1)
-            card('back',IS=fwd,N=n,RS=rs2,BV=v2-rs2*i2-n*VT*math.log(i2/fwd+1),IBV=i2,NBV=1)
+            said = []
+            knee2 = _knee(other_way(record),behind['points'],rs2,n,lambda i,scale:n*VT*math.log(i/fwd+1),said)
+            assumed += [f'the other way: {x}' for x in said]
+            (bv2,ib2,scale2,table2) = knee2 or (v2-rs2*i2-n*VT*math.log(i2/fwd+1),i2,1.,None)
+            for way in filter(None,(knee,knee2)):       # the breakdown voltage is that at the test current: nothing beside it up to there
+                way[3].insert(1,[way[1],0.])
+            card('clamp',IS=fwd,N=n,RS=0. if knee else rs,BV=bv,IBV=ib,NBV=scale)
+            card('back',IS=fwd,N=n,RS=0. if knee2 else rs2,BV=bv2,IBV=ib2,NBV=scale2)
             card('block',IS=fwd,N=n)
             card('junction',IS=fwd,N=n,CJO=c,VJ=vj,M=m)
         else:
@@ -296,7 +310,8 @@ def subckt(record):
             body.append(f"D{k} p{a} p{b} {'low' if a==top['reference'] else 'high'}")
         else:
             if behind:
-                body += [f'D{k}a p{a} m{k} block',f'D{k}b p{b} m{k} clamp',f'D{k}c p{b} n{k} block',f'D{k}d p{a} n{k} back',f'D{k}e j{k} p{a} junction',f'D{k}f j{k} p{b} junction']
+                body += [f'D{k}a p{a} m{k} block',f'D{k}b p{b} {"q" if knee else "m"}{k} clamp',*(_beside(k,f'm{k}',f'q{k}',table) if knee else ()),
+                    f'D{k}c p{b} n{k} block',f'D{k}d p{a} {"r" if knee2 else "n"}{k} back',*(_beside(f'{k}r',f'n{k}',f'r{k}',table2) if knee2 else ()),f'D{k}e j{k} p{a} junction',f'D{k}f j{k} p{b} junction']
             else:
                 body += [f'D{k}a m{k} p{a} clamp',f'D{k}b {"q" if knee else "m"}{k} p{b} clamp',*(_beside(k,f'm{k}',f'q{k}',table) if knee else ())]
     pins = record['package']['pins']

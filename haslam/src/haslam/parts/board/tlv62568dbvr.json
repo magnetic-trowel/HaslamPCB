@@ -29,7 +29,7 @@
    "src": "ds",
    "loc": "p. 4, 6.4 Thermal Information"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 141.4,
    "cond": "RthetaJC(top), DBV",
    "src": "ds",
@@ -57,7 +57,7 @@
   },
   "iout_max_A": {
    "max": 1,
-   "cond": "output current; high-side FET current limit 1.5 A typ (page 5)",
+   "cond": "output current; high-side FET current limit 1.5 A min (page 5)",
    "src": "ds",
    "loc": "p. 4, 6.3 Recommended Operating Conditions"
   },
@@ -102,6 +102,14 @@
    ],
    "says": "theta_jb_K_W: this record holds typ 44.5 (RthetaJB, DBV (psiJB 43.9)); the full record of TLV62568DRLR holds typ 31.1 (JEDEC board).",
    "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_jc_top_K_W"
+   ],
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact.",
+   "says": "theta_jc_top_K_W: this record holds typ 141.4 (RthetaJC(top), DBV); the full record of TLV62568DRLR holds typ 45.7 (SOT-563-6 (DRL0006A))."
   }
  ],
  "notes": [

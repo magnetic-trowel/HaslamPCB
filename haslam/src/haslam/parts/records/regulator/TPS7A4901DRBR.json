@@ -107,9 +107,15 @@
    "src": "ds",
    "loc": "p. 6 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 55.3,
    "cond": "DRB, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.0,
+   "cond": "DRB, bottom",
    "src": "ds",
    "loc": "p. 6 thermal data"
   },
@@ -211,7 +217,8 @@
    "cond": "0.1: input at 95 % of the output; 0.15: input at 95 % of the output, max -40 to 125 C",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A4901DGNR"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -230,12 +237,24 @@
      61.7
     ],
     [
+     0.002966,
+     69.75
+    ],
+    [
      0.003997,
      76.45
     ],
     [
+     0.005029,
+     81.82
+    ],
+    [
      0.005913,
      87.19
+    ],
+    [
+     0.006948,
+     91.89
     ],
     [
      0.01004,
@@ -266,7 +285,8 @@
    "src": "ds",
    "loc": "p. 8 Figure 9 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7A4901DGNR"
   },
   "ground_current_table_vs_current": {
    "x": "iout_A",
@@ -284,7 +304,8 @@
    "cond": "0: max -40 to 125 C; 0.1: typ 25 C",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A4901DGNR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -319,7 +340,8 @@
    "src": "ds",
    "loc": "p. 7 Figure 5 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7A4901DGNR"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",
@@ -353,7 +375,8 @@
    "cond": "dropout table of the model, constant outside it, typical",
    "src": "model",
    "loc": "TPS7A4901_TRANS.LIB: the DROP table",
-   "method": "model"
+   "method": "model",
+   "same_as": "TPS7A4901DGNR"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
@@ -399,7 +422,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "TPS7A4901_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "TPS7A4901DGNR"
   }
  },
  "equations": {

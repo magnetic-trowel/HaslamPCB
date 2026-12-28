@@ -783,10 +783,10 @@ def test_a_charger_with_no_rail_load_still_charges_its_battery():
     assert all(cv["cell:c"]["I_A"] == 0.3 and "I_q_A" not in cv["cell:c"] for cv in cvs)
 
 
-def _board_plan(intent, dnp=False, rev=False):
+def _board_plan(intent, dnp=False, rev=False, led=None):
     """A board fed by connector J1 on VIN (no source part; with `rev`, through a reverse-polarity P-FET Q2 from
     VRAW), LDO U1 VIN -> 3V3, P-FET Q1 3V3 -> 3V3_SW, an MCU U2 on 3V3 and a sensor header J2 on 3V3_SW
-    (do-not-populate when `dnp`), through haslam.excite.dc.plan."""
+    (do-not-populate when `dnp`), and with `led` a supplied LED D9 of that value on 3V3, through haslam.excite.dc.plan."""
     from types import SimpleNamespace as NS
     pads = {"J1": [("1", "VIN", "passive", ""), ("2", "GND", "passive", "")],
             "U1": [("1", "VIN", "power_in", "VIN"), ("2", "3V3", "power_out", "VOUT"), ("3", "GND", "power_in", "GND")],
@@ -799,10 +799,15 @@ def _board_plan(intent, dnp=False, rev=False):
         pads["J1"] = [("1", "VRAW", "passive", ""), ("2", "GND", "passive", "")]
         pads["Q2"] = [("1", "GATE", "", "G"), ("2", "VIN", "", "D"), ("3", "VRAW", "", "S")]
         kind["Q2"] = ("transistor", "pmos")
+    if led:
+        pads["D9"] = [("1", "3V3", "power_in", "VDD"), ("3", "GND", "power_in", "VSS")]
+        kind["D9"] = ("led", None)
     fps = [NS(ref=r, uuid=f"u{r}", attrs=["dnp"] if dnp and r == "J2" else [], value="X", lib_id="", fields={},
               pads=[NS(number=n, net=net, pintype=pt, pinfunction=fn, drill=0.0) for n, net, pt, fn in pp]) for r, pp in pads.items()]
     board = NS(footprints=fps)
     parts = {f"u{r}": dict(ref=r, kind=k, subtype=s, **({"dnp": True} if dnp and r == "J2" else {})) for r, (k, s) in kind.items()}
+    if led:
+        parts["uD9"].update(value=led, lib_id="LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm")
     brief = dict(parts=parts, nets={"VIN": dict(role="rail", volts=5.0), "3V3": dict(role="rail", volts=3.3,
                                                                                    source=dict(part="uU1")),
                                     "3V3_SW": dict(role="rail", volts=3.3), "GND": dict(role="ground"), "EN": {}},
@@ -950,7 +955,7 @@ def test_a_cells_loads_draw_their_own_currents_not_its_output_shared_out():
 def test_a_part_table_supply_current_is_a_loads_current():
     orig = DC.lookup_part
     try:
-        DC.lookup_part = lambda text: {"I_supply_A": (5e-5, 3e-5, 8e-5, "a datasheet")}
+        DC.lookup_part = lambda text, value=None: {"I_supply_A": (5e-5, 3e-5, 8e-5, "a datasheet")}
         pl = _cell_board_plan()
     finally:
         DC.lookup_part = orig

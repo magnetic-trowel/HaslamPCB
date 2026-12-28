@@ -34,6 +34,12 @@
    "src": "ds",
    "loc": "p. 32, Power Dissipation (Reference Value)"
   },
+  "theta_jc_top_K_W": {
+   "typ": 44.0,
+   "cond": "case top",
+   "src": "ds",
+   "loc": "p. 32, Power Dissipation (Reference Value)"
+  },
   "vin_max_V": {
    "max": 36,
    "cond": "operating supply voltage 3.5 to 36 V (initial startup over 3.9 V); abs max -0.3 to +42 V",
@@ -49,10 +55,11 @@
    "loc": "p. 6, Electrical Characteristics"
   },
   "current_limit_A": {
-   "max": 1.25,
-   "cond": "output switch current ISW10 for BD90610EFJ-C (includes DC output current and ripple current), a switch current limit rating; OCP limit ISWLIMIT10 min 1.25 A, typ 2.20 A (page 6)",
+   "min": 1.25,
+   "typ": 2.2,
+   "cond": "BD90610EFJ-C over-current protection ISWLIMIT10 of the output switch; the recommended output switch current, ripple included, is at most 1.25 A (page 5)",
    "src": "ds",
-   "loc": "p. 5, Recommended Operating Conditions"
+   "loc": "p. 6, Electrical Characteristics"
   },
   "quiescent_uA": {
    "typ": 2200.0,

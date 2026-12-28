@@ -47,7 +47,9 @@ cd ../.. && pytest haslam/tests/test_parts_library.py
 python3 tools/docs/subjects.py
 ```
 
-Commit generator entry, records and index together.
+`index` prints the index page and writes `haslam/src/haslam/parts/lookup.json`, the table through which a board record is found; a test fails while it is out of date.
+
+Commit generator entry, records, index and lookup table together.
 
 ## Generators
 
@@ -62,7 +64,7 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_bourns.py`, `partgen_bourns_series.py`, `partgen_chilisin.py` | Bourns SRP, SRN and SRR and Chilisin MHCC/MHCI inductors from their tables, L and temperature rise against current from the sheets' panels (`bourns_figures.py`), SRR1260 core loss from its flux figure and K-factor |
 | `partgen_yuden.py` | Taiyo Yuden NR / NRS / NRH / NRV inductors from the catalogue table |
 | `partgen_regulator.py` | linear regulators from data-sheet tables, vector figures and the LDO models of TI |
-| `partgen_bjt.py` | bipolar transistors of onsemi, JSCJ and Diodes Incorporated from data-sheet tables, vector figures and the maker's models |
+| `partgen_bjt.py` | bipolar transistors of onsemi and JSCJ from data-sheet tables, vector figures and the maker's models |
 | `partgen_protection.py` | ESD and surge protectors of Vishay, ST, TI, onsemi, Nexperia and ProTek from data-sheet tables and vector figures |
 | `partgen_zener.py` | Zener diodes of onsemi and Diodes Incorporated from data-sheet tables and vector figures |
 | `partgen_charger.py` | linear lithium chargers from declared data-sheet rows, each number checked against its page |
@@ -72,6 +74,9 @@ In `tools/parts`; each reads cached downloads only.
 | `partgen_picture_inductor.py` | inductors whose graphs are colour pictures (cjiang FXL, Abracon AOTA) |
 | `partgen_ti_switcher.py` | TI switching converters from declared data-sheet rows and readable PSpice models |
 | `partgen_nexfet.py` | TI NexFET MOSFETs from data-sheet tables, vector figures and models |
+| `figread.py`, `diode_order.py` | not generators: thinning of transistor curves within the reading accuracy of the figure, and which temperature a diode curve belongs to |
+| `curvecheck.py` | not a generator: digitized curves of diodes, Zener diodes and protection parts that step onto a neighbour, turn back or have exchanged ends; `partgen_diode_series.py` refuses a record with such a curve unless its entry says under `drawn` why the figure is like that; the generators write that reason into the note of the curve ("As drawn: ..."), and a find explained there is listed with `--all` only |
+| `equalfigures.py` | run last for regulators, load switches and chargers: marks the curves that several records take from one figure or table (`same_as`) |
 | `modelcheck.py` | compares curves run from a maker's model with the table of the sheet, at the table's own conditions; writes the outcome into the curve (`table_check`), and a difference beyond 25 % into the ambiguities (`--write`); a curve that contradicts the table, or could not be compared, is not used |
 | `modelterms.py` | finds model files with a proprietary licence notice and lists their hashes; `--records` takes their values out |
 | `partgen_vishay_diode.py` | Vishay diodes from data sheets and models |
@@ -97,4 +102,10 @@ In `tools/parts`; each reads cached downloads only.
 | land pattern mirrored or written y up | pin numbers run counterclockwise in the top view (y down); where they do not, look at the top view of the pin-out and at the board layout and follow the drawing |
 | maximum stored as `typ`, or any value under the wrong limit | the simulation is pessimistic without saying so; `check_columns.py` finds most of them |
 | two parts of one family with different data (clock, pin order, package) sharing a record | one record per orderable part; `variants` only for codes with the same facts |
+| too few points kept on a steep curve | wrong between the points: a reader that is linear in the axis and one that is linear in the logarithm must both stay within the reading accuracy of the digitised curve (`figcurves.dense`, `figread.fewer`) |
+| labels of two diode curves swapped | at low current the forward voltage falls with temperature; `figread.misplaced` refuses the record |
+| micro or ohm sign lost from the text layer | impossible conditions (threshold at 250 A, "A/ s", a gate resistance in W); `library.check` refuses them |
+| a recovery charge that by the sheet's words includes the output charge (SiC, GaN) | counted twice in a loss sum; record `qrr_includes_qoss_ratio` (1), which `switches.recovery_charge` takes off |
+| a recovery charge printed at a second current slope or junction temperature | the first row stays `qrr_nC`; each further one gets its own key, `qrr_4000A_us_nC` or `qrr_175C_nC`, with slope and temperature in its condition, which `switches.recovery_charge` reads |
+| the battery or raw input of a driver with its own regulator under `supply_V` | that key feeds the output stage: the raw input is `regulator_input_V` |
 | dual parts: rating of the package taken for one transistor | say `per transistor` or `package` in `cond` |

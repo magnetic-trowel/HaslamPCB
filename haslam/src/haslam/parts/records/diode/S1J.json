@@ -95,7 +95,8 @@
    "max": 1.1,
    "cond": "IF 1.0 A",
    "src": "ds",
-   "loc": "p. 2 Electrical characteristics"
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "S1M"
   },
   "trr_ns": {
    "typ": 1800.0,
@@ -107,13 +108,15 @@
    "max": 1.0,
    "cond": "rated VR, TA 25 C",
    "src": "ds",
-   "loc": "p. 2 Electrical characteristics"
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "S1M"
   },
   "ir_125C_uA": {
    "max": 50.0,
    "cond": "rated VR, TA 125 C",
    "src": "ds",
-   "loc": "p. 2 Electrical characteristics"
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "S1M"
   },
   "cj_pF": {
    "typ": 6.6,
@@ -122,22 +125,22 @@
    "loc": "p. 2 Electrical characteristics"
   },
   "qc_nC": {
-   "typ": 0.364,
+   "typ": 0.359,
    "cond": "junction charge, integral of the typical capacitance curve from 0 to 60.3 V",
    "src": "ds",
    "loc": "p. 3 Figure 5",
    "method": "computed"
   },
   "vf_knee_fit_V": {
-   "typ": 0.8178,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 28.8 mV",
+   "typ": 0.8175,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 28.5 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.1-1 A",
    "method": "fit"
   },
   "rd_fit_ohm": {
-   "typ": 0.1697,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 28.8 mV",
+   "typ": 0.1689,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 28.5 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 0.1-1 A",
    "method": "fit"
@@ -153,52 +156,84 @@
      0.69
     ],
     [
-     0.03081,
-     0.7421
+     0.01604,
+     0.7119
     ],
     [
-     0.08412,
-     0.7953
+     0.02478,
+     0.732
     ],
     [
-     0.2045,
-     0.8502
+     0.05277,
+     0.7706
     ],
     [
-     0.4048,
-     0.8987
+     0.1005,
+     0.8063
     ],
     [
-     0.7642,
-     0.9487
+     0.1539,
+     0.8326
     ],
     [
-     1.318,
-     0.9972
+     0.2448,
+     0.863
     ],
     [
-     2.104,
-     1.051
+     0.3263,
+     0.8834
     ],
     [
-     2.828,
-     1.09
+     0.4662,
+     0.9098
     ],
     [
-     3.725,
-     1.13
+     0.6183,
+     0.932
     ],
     [
-     4.801,
-     1.172
+     1.022,
+     0.9746
     ],
     [
-     8.752,
-     1.304
+     1.696,
+     1.026
     ],
     [
-     11.13,
-     1.399
+     2.48,
+     1.073
+    ],
+    [
+     3.296,
+     1.112
+    ],
+    [
+     5.314,
+     1.191
+    ],
+    [
+     10.05,
+     1.351
+    ],
+    [
+     12.74,
+     1.466
+    ],
+    [
+     15.61,
+     1.566
+    ],
+    [
+     17.69,
+     1.628
+    ],
+    [
+     19.87,
+     1.685
+    ],
+    [
+     22.31,
+     1.743
     ],
     [
      25.05,
@@ -209,7 +244,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 2",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "S1M"
   },
   "ir_vs_vr": {
    "x": "vr_V",
@@ -220,20 +256,32 @@
      0.004454
     ],
     [
-     480.1,
-     0.06996
+     166.9,
+     0.006365
     ],
     [
-     496.6,
-     0.07602
+     226.9,
+     0.01007
     ],
     [
-     527.9,
-     0.0844
+     263.5,
+     0.01333
     ],
     [
-     557.3,
-     0.08884
+     310.2,
+     0.01906
+    ],
+    [
+     376.8,
+     0.03173
+    ],
+    [
+     420.1,
+     0.04421
+    ],
+    [
+     512.6,
+     0.08077
     ],
     [
      600.0,
@@ -255,24 +303,16 @@
      0.1001
     ],
     [
-     360.0,
-     0.2981
+     216.8,
+     0.1554
     ],
     [
-     384.4,
-     0.3273
+     283.4,
+     0.2104
     ],
     [
      435.8,
      0.3786
-    ],
-    [
-     507.5,
-     0.4356
-    ],
-    [
-     553.1,
-     0.4565
     ],
     [
      600.0,
@@ -294,24 +334,12 @@
      0.699
     ],
     [
-     202.3,
-     0.9111
-    ],
-    [
      242.4,
      1.001
     ],
     [
      416.6,
      1.318
-    ],
-    [
-     473.4,
-     1.462
-    ],
-    [
-     534.7,
-     1.665
     ],
     [
      600.0,
@@ -333,28 +361,64 @@
      22.94
     ],
     [
-     0.04878,
-     18.04
+     0.02961,
+     20.64
     ],
     [
-     0.1334,
-     14.16
+     0.0423,
+     18.75
     ],
     [
-     0.4217,
-     11.14
+     0.06987,
+     16.55
     ],
     [
-     1.483,
-     8.88
+     0.1115,
+     14.79
+    ],
+    [
+     0.154,
+     13.75
+    ],
+    [
+     0.3051,
+     11.92
+    ],
+    [
+     0.4869,
+     10.86
+    ],
+    [
+     0.7768,
+     9.979
+    ],
+    [
+     1.153,
+     9.292
+    ],
+    [
+     2.05,
+     8.414
+    ],
+    [
+     3.394,
+     7.738
     ],
     [
      5.042,
      7.245
     ],
     [
+     10.39,
+     6.484
+    ],
+    [
      17.24,
      6.0
+    ],
+    [
+     28.86,
+     5.591
     ],
     [
      60.28,
@@ -365,7 +429,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3 Figure 5",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "S1M"
   },
   "ifsm_vs_cycles": {
    "x": "cycles_count",
@@ -380,36 +445,60 @@
      27.42
     ],
     [
-     1.75,
-     25.17
+     1.653,
+     25.64
     ],
     [
-     2.301,
-     23.1
+     2.007,
+     24.14
     ],
     [
-     3.948,
-     19.44
+     2.455,
+     22.65
+    ],
+    [
+     2.981,
+     21.29
+    ],
+    [
+     3.811,
+     19.67
     ],
     [
      5.264,
      17.78
     ],
     [
+     7.126,
+     16.3
+    ],
+    [
      9.368,
      15.08
+    ],
+    [
+     12.39,
+     13.95
     ],
     [
      16.46,
      12.91
     ],
     [
-     29.41,
-     11.09
+     21.96,
+     11.96
     ],
     [
-     39.5,
-     10.31
+     27.84,
+     11.25
+    ],
+    [
+     42.36,
+     10.15
+    ],
+    [
+     64.52,
+     9.219
     ],
     [
      98.0,
@@ -431,15 +520,24 @@
   },
   {
    "key": "qrr_nC",
-   "reason": "Only a recovery time in a small-signal test is published, no charge."
+   "reason": "Only a recovery time is published, no charge."
   },
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
   }
  ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_pF"
+   ],
+   "says": "cj_pF: the typical curve reads 7.56, the table 6.6 typical (+14%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
  "notes": [
-  "M7, M4 and similar names are other makers' marks for the same class of part; this record is onsemi's S1 series only.",
-  "cj_pF: the typical curve reads 7.72, the table 6.6 typical (+17%). Both are kept."
+  "M7, M4 and similar names are other makers' marks for the same class of part; this record is onsemi's S1 series only."
  ]
 }

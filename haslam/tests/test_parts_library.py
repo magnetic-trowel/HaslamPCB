@@ -82,6 +82,15 @@ class PartLib(unittest.TestCase):
         r['package']['pins'] = {'1':'A','2':'A'}
         self.assertEqual(partlib.check(r),[])
 
+    def test_lands_of_two_nets_do_not_overlap(self):
+        r = fix(example())
+        r['package'].update(lands_mm=[[1,-1.,0,1.,1.],[2,1.,0,1.,1.],['EP',0,0,.9,1.6]],pins={'1':'A','2':'B','EP':'C'})
+        self.assertEqual(partlib.check(r),[])
+        r['package']['lands_mm'][2][3:] = [1.6,.9]                             # turned by 90 degrees
+        self.assertTrue(any('overlap' in b for b in partlib.check(r)))
+        r['package']['pins'] = {'1':'C','2':'C','EP':'C (exposed pad)'}
+        self.assertEqual(partlib.check(r),[])
+
     def test_what_sets_the_clock(self):
         by = lambda expr: partlib.clock_setter(dict(equations=dict(clock_setting=dict(expr=expr))))
         self.assertEqual([by(x) for x in ('Fixed internal oscillator; no setting pin','R_RT (kohm) = 48000/f_SW(kHz)','C_T = 4e-5*t_on','No clock: hysteretic','sent single pulses')],
@@ -132,6 +141,15 @@ class PartLib(unittest.TestCase):
             r['curves'] = {'rds_on_vs_temperature':dict(curve,cond=cond)}
             self.assertEqual(not any('must state VGS' in p for p in partlib.check(r)),ok,cond)
 
+    def test_a_condition_with_a_lost_unit_is_refused(self):
+        why = partlib.condition_problem
+        for key,cond in (('vgs_th_V','VGS = VDS, ID 30 A'),('bvdss_V','VGS 0 V, ID 10 A'),('qrr_nC','IF 8.5 A, di/dt 100 A/ s'),('trr_ns','di/dt 100 A/s'),
+                         ('eas_J','IAS 4.8 A, RG 25 W, starting TJ 25 C'),('td_on_ns','VGS 4.5 V, RGEN 6'),('tr_ns','RG 2.5, ID 25 A'),('idm_A','TA 25 C, tp 10 s')):
+            self.assertIsNotNone(why(key,cond),cond)
+        for key,cond in (('vgs_th_V','VGS = VDS, ID 0.25 A'),('vgs_th_V','ID 250 uA'),('qrr_nC','di/dt 100 A/us'),('trr_ns','di/dt 100 A/s (as printed)'),('rds_on_mohm','VGS 10 V, ID 30 A'),
+                         ('eas_J','RG 25 ohm'),('td_on_ns','RGEN 6 ohm, ID 1 A'),('id_A','TA 25 C, t <= 10 s'),('idm_A','tp 0.3 s'),('rg_model_ohm','RGG (data sheet RG 1.3 typ / 2.6 max ohm)')):
+            self.assertIsNone(why(key,cond),cond)
+
     def test_a_gap_names_the_related_fact(self):
         r = fix(example())
         r['params']['theta_jl_K_W'] = dict(typ=30,cond='',src='ds',loc='table')
@@ -153,8 +171,37 @@ class PartLib(unittest.TestCase):
         curve = dict(fact,x='dc_bias_V',y='capacitance_change_pct',points=[[0,0],[5,-40]],method='vendor-data')
         r['curves'] = dict(capacitance_vs_dc_bias=curve)
         self.assertTrue(any('capacitance_uF' in b for b in partlib.check(r)))
-        curve['y'] = 'capacitance_uF'
+        curve.update(y='capacitance_uF',points=[[0,10.],[5,6.]])
         self.assertFalse(any('capacitance_uF' in b for b in partlib.check(r)))
+
+    def test_impossible_curve_values(self):
+        """What a failed simulation leaves behind: resistance, capacitance or a temperature ratio of zero or below."""
+        r = fix(example())
+        def bad(x,y,points,key='any_curve'):
+            r['curves'] = {key:dict(x=x,y=y,points=points,cond='',src='ds',loc='t',method='model')}
+            return any('always above zero' in b for b in partlib.check(r))
+        for x,y,points in [('vgs_V','rds_on_mohm',[[4,3.],[5,-.1]]),('frequency_Hz','esr_mohm',[[1e3,-5.],[1e4,2.]]),('vds_V','crss_pF',[[0,90.],[5,0]]),
+                           ('tj_C','rds_on_ratio',[[-50,-36.2],[25,1.]]),('if_mA','ctr_ratio',[[1,0.],[5,1.]]),('load_A','esr_ohm',[[0,0.],[1,2.]])]:
+            self.assertTrue(bad(x,y,points),(x,y))
+            self.assertFalse(bad(x,y,[[q[0],1.] for q in points]),(x,y))
+        for x,y,points in [('capacitance_uF','time_ms',[[0,1.],[5,2.]]),('frequency_Hz','reactance_ohm',[[1e3,-5.],[1e6,2.]]),
+                           ('ta_C','resistance_change_ohm',[[-40,-1.],[85,1.]]),('ta_C','leakage_ratio',[[-40,0.],[85,1.]])]:
+            self.assertFalse(bad(x,y,points),(x,y))
+        self.assertFalse(bad('load_A','esr_ohm',[[0,0.],[1,2.]],'esr_min_vs_current'))
+        self.assertTrue(bad('load_A','esr_ohm',[[0,-1.],[1,2.]],'esr_min_vs_current'))
+
+    def test_undrawn(self):
+        """The part of a curve the figure does not show: only on curves whose reader knows it, and no crash on malformed points."""
+        r = fix(example())
+        def problems(name,points,gap=[[1.,2.]]):
+            r['curves'] = {name:dict(x='capacitance_uF',y='current_mA',points=points,cond='',src='ds',loc='t',method='model',undrawn=gap,note='above the frame')}
+            return ' '.join(partlib.check(r))
+        good,name = [[.5,3.],[1.,9.],[2.,9.],[3.,1.]],'stable_current_vs_load_vka_vref'
+        self.assertNotIn('undrawn',problems(name,good))
+        self.assertIn('whose reader knows it',problems('gate_charge',good))
+        self.assertIn('neighbouring points',problems(name,good,[[.5,2.]]))
+        for points in None,[[1,'a'],3],[[1.,None],[2.,3.]],[3],'ab',[]:
+            self.assertIn('two finite',problems(name,points))
 
     def test_stock(self):
         base = fix(example())
@@ -197,6 +244,35 @@ class PartLib(unittest.TestCase):
                 ('3-40 V input bipolar DC-DC converter control circuit, buck/boost/inverting','async buck/boost/inverting')):
             self.assertEqual(partlib.topology(summary),kind,summary)
 
+    def test_capacitor_technology_sets_the_required_facts(self):
+        r = fix(example())
+        r['class'] = 'capacitor'
+        del r['loss_model']
+        ceramic = partlib.missing(r)
+        self.assertIn('capacitance_vs_dc_bias',ceramic)
+        self.assertNotIn('leakage_current_uA',ceramic)
+        r['technology'] = 'aluminium electrolytic'
+        self.assertTrue(any('anode' in b for b in partlib.check(r)))           # a polar part says which pin is which
+        r['package']['pins'] = {'1':'anode (+)','2':'cathode (-)'}
+        self.assertEqual(partlib.check(r),[])
+        self.assertNotIn('capacitance_vs_dc_bias',partlib.missing(r))
+        fact = dict(max=1.,cond='',src='ds',loc='t')
+        r['params'].update({k:dict(fact) for k in partlib.POLAR if k not in ('esr_100kHz_mohm','ripple_current_A')})
+        self.assertEqual(partlib.missing(r),['esr_100kHz_mohm','ripple_current_A'])
+        r['params'].update(impedance_100kHz_mohm=dict(fact),ripple_current_120Hz_85C_A=dict(fact),ripple_current_100kHz_105C_A=dict(fact,max=2.))
+        self.assertEqual(partlib.missing(r),[])
+        self.assertEqual(sorted(partlib.rated_ripple(r)),[(120,85,1.),(100000,105,2.)])
+        r['technology'] = 'aluminium polymer'                                  # only a wet electrolytic may give |Z| for its ESR
+        self.assertEqual(partlib.missing(r),['esr_100kHz_mohm'])
+        for bad in ('ceramic','film'):
+            self.assertTrue(partlib.check(dict(r,technology=bad)))
+        self.assertTrue(partlib.check(dict(r,**{'class':'inductor'})))
+        r['technology'] = 'niobium oxide'                                      # polar like tantalum
+        self.assertEqual(partlib.missing(r),['esr_100kHz_mohm'])
+        film = dict(r,technology='film polypropylene',package=dict(r['package'],pins={'1':'lead 1','2':'lead 2'}))
+        self.assertEqual(partlib.check(film),[])                               # a film capacitor has no polarity
+        self.assertEqual(partlib.missing(film),['dv_dt_V_us','esr_100kHz_mohm','esl_nH'])
+
     def test_duplicate_keys_and_nan_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)/'x.json'
@@ -208,13 +284,14 @@ class PartLib(unittest.TestCase):
     def test_esl_agrees_with_the_self_resonance(self):
         # Im Z/w just above resonance still holds -1/(w^2 C) and is far below the series inductance. Tantalum and polymer
         # parts are left out: their C falls with frequency and their |Z| minimum is not the zero of Im Z.
+        # Film parts have no such pair of curves: test_esl_of_film_parts_fits_their_length.
         def slope(name,rec,f):
             return partlib.interpolate(rec,name,f,logx=True,logy=True)
         checked = 0
         for path in sorted((partlib.ROOT/'capacitor').glob('*.json')):
             r = partlib.load(path)
             p = r['params']
-            if 'esl_nH' not in p or re.search('tantalum|polymer|alumin',r['family']+r['summary'],re.I):
+            if 'esl_nH' not in p or re.search('tantalum|polymer|alumin',r['family']+r['summary'],re.I) or r.get('technology','').startswith('film '):
                 continue
             srf = p.get('srf_model_MHz',p.get('srf_MHz'))['typ']*1e6
             f = max(.3*srf,r['curves']['impedance_vs_frequency']['points'][0][0])
@@ -225,12 +302,31 @@ class PartLib(unittest.TestCase):
             checked += 1
         self.assertGreater(checked,100)
 
+    def foreign(self,record,says,keys):
+        """Each of these names of another class is refused in the record."""
+        for key in keys:
+            x = deepcopy(record)
+            x['params'][key] = dict(typ=1.,cond='25 C',src='ds',loc='p. 1',method='table')
+            self.assertTrue(any(f'params.{key}: {says}' in b for b in partlib.check(x)),key)
+
     def test_repository_records(self):
         for path,rec in partlib.records().items():
             with self.subTest(path=path.name):
                 self.assertEqual(partlib.check(rec,path),[])
                 self.assertEqual(partlib.missing(rec),[])
 
+    def test_leds_of_several_chips(self):
+        part = lambda chips,pins,**params:{'class':'led','chips':chips,'package':{'pins':pins},'params':{k:{'typ':2.} for k in params}}
+        self.assertEqual(partlib.led_problems(part({'red':['1','2'],'green':['2','1']},{'1':'A_RED/K_GREEN','2':'A_GREEN/K_RED'},red_vf_V=1,green_vf_V=1)),[])
+        two = {'red_1':['1','2'],'red_2':['3','4']},{'1':'A1','2':'K1','3':'A2','4':'K2'}
+        self.assertEqual(partlib.led_problems(part(*two,red_1_vf_V=1,red_2_vf_V=1)),[])
+        self.assertTrue(partlib.led_problems(part(*two,red_vf_V=1)))
+        self.assertTrue(any('ifp_max_mA' in x for x in partlib.led_problems(part(*two,red_2_ifsm_A=1))))
+        self.assertTrue(partlib.led_problems(part({'red':['1','2'],'green':['2','1']},{'1':'A_RED','2':'K'})))
+        lit = {f'{c}_{k}' for c in ('red','white') for k in partlib.REQUIRED['led']}|{'intensity_mcd'}
+        rgbw = part({'red':['1','2'],'white':['3','2']},{'1':'A','2':'K','3':'A'})
+        self.assertEqual(partlib.led_missing(rgbw,lit|{'white_cct_K','red_wavelength_nm'}),[])
+        self.assertEqual(partlib.led_missing(rgbw,lit|{'red_wavelength_nm'}),['wavelength_nm'])
 
 def test_a_marked_model_file_gives_no_values():
     """A model file with a proprietary notice is linked, never a source of values."""

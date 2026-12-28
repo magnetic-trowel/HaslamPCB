@@ -31,11 +31,17 @@
   },
   "theta_jc_K_W": {
    "typ": 35,
-   "cond": "SOT26 (Type A1)",
+   "cond": "junction to case, SOT26 (Type A1), face not stated",
    "src": "ds",
    "loc": "p. 4, Thermal Resistance"
   },
   "vin_max_V": {
+   "max": 5.5,
+   "cond": "input voltage 3 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
    "max": 6.0,
    "cond": "abs max on IN; recommended 3.0 to 5.5 V",
    "src": "ds",
@@ -56,6 +62,17 @@
    "loc": "p. 5, Electrical Characteristics"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W",
+    "theta_jc_K_W"
+   ],
+   "says": "this record holds the SOT26 values, 120 and 35 K/W; the full records of the FDZ-7 parts hold those of the DFN package, 95 and 25 K/W.",
+   "used": "the value of the package its condition names; the full record of the ordered part is exact."
+  }
+ ],
  "notes": [
   "Current limit is adjustable (125 mA to 2665 mA via RLIM, p1). Current-limit table rows (p5) are set by RLIM and were not recorded; use the RLIM relation in the datasheet. Load switch, not a regulator: V_out follows V_in minus Rds*I."
  ]

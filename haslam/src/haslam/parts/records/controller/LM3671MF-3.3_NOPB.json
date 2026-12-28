@@ -14,6 +14,70 @@
   {
    "mpn": "LM3671MF-ADJ/NOPB",
    "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-1.2/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-1.25/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-1.375/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-1.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-1.6/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-1.875/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671MF-2.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671TL-1.2/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671TL-1.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671TL-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671TL-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671TL-2.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671TL-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3671TL-ADJ/NOPB",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -63,25 +127,25 @@
   },
   "theta_jc_top_K_W": {
    "typ": 116.6,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 26.8,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
   "psi_jt_K_W": {
    "typ": 13.3,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
   "psi_jb_K_W": {
    "typ": 26.3,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
@@ -153,6 +217,25 @@
    "cond": "disengages at 130 C",
    "src": "ds",
    "loc": "p. 6 Specifications"
+  },
+  "output_V": {
+   "typ": 3.3,
+   "cond": "nominal, from the part number; +/-4 % in PWM over -40 to 125 C (p. 6)",
+   "src": "ds",
+   "loc": "p. 26 text",
+   "method": "text"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.2,
+   "cond": "SW above VIN, DC; printed as VIN + 0.2 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.2,
+   "cond": "SW, relative to GND; the upper limit is VIN + 0.2 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   }
  },
  "equations": {
@@ -161,8 +244,8 @@
    "src": "ds",
    "loc": "p. 6 oscillator frequency",
    "method": "table",
-   "check": "2000 kHz, V_IN 5 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 330 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "2000 kHz, V_IN 5 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 330 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "Adjustable version: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground). Fixed versions: FB goes to V_OUT, the divider is inside",

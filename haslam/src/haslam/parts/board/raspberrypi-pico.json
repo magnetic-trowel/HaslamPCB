@@ -4,7 +4,7 @@
  "manufacturer": "Raspberry Pi",
  "class": "module",
  "status": "board record",
- "match": "(?i)^Raspberry ?Pi[_ ]Pico\\b",
+ "match": "(?i)(?<!W )R(aspberry.?)?Pi.?Pico(?!.?[W2])",
  "library": "pico.pdf",
  "sources": [
   {
@@ -25,8 +25,9 @@
   },
   "supply_V": {
    "min": 1.8,
+   "typ": 5.0,
    "max": 5.5,
-   "cond": "VSYS; VBUS 5 V +/-10%",
+   "cond": "VSYS range 1.8-5.5 V; VBUS 5 V +/-10%; on-board SMPS makes 3.3 V, keep 3V3 pin load under 300 mA",
    "src": "ds",
    "loc": "p. 12, 2.3 Recommended operating conditions"
   },

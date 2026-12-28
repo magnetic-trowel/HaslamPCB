@@ -100,9 +100,15 @@
   "tj_max_C": {
    "min": -40.0,
    "max": 125.0,
-   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "cond": "operating limit of the text, also the range of the electrical characteristics",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 maximum ratings"
   },
   "cout_min_uF": {
    "min": 1.0,
@@ -190,7 +196,8 @@
    "cond": "10 mA, VIN = VOUT + 2 V",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table; p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "NCP730ASN330T1G"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -208,7 +215,8 @@
    "cond": "0: VIN up to 38 V; 0.15: TJ -40 to 125 C",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "NCP730BMT330TBG"
   },
   "ground_current_max_vs_current": {
    "x": "iout_A",
@@ -226,7 +234,8 @@
    "cond": "0: VIN up to 38 V; 0.15: TJ -40 to 125 C",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "NCP730BMT330TBG"
   }
  },
  "notes": [

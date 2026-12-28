@@ -374,10 +374,10 @@
    "src": "ds",
    "loc": "p.1, PDSM"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "junction and storage temperature range",
+   "cond": "junction temperature and storage temperature range, maximum ratings",
    "src": "ds",
    "loc": "p.1, TJ, TSTG"
   },
@@ -501,7 +501,8 @@
    "src": "ds",
    "loc": "p.3 Figure 4: On-Resistance vs. Junction Temperature",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "lower trace (the 4.5 V label arrow comes from below)"
+   "note": "lower trace (the 4.5 V label arrow comes from below); the sheet of AONR66406 (for ID 18 A) prints the same drawing; at most one of these conditions belongs to it",
+   "same_as": "AONR66406"
   },
   "rds_on_vs_temperature_10V": {
    "x": "temperature_C",
@@ -537,7 +538,8 @@
    "src": "ds",
    "loc": "p.3 Figure 4: On-Resistance vs. Junction Temperature",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "upper trace (the 10 V label arrow comes from above); EC 10 V: 7.5/5.0 = 1.50 at 125 °C (typ), 9.1/6.1 = 1.49 (max)"
+   "note": "upper trace (the 10 V label arrow comes from above); EC 10 V: 7.5/5.0 = 1.50 at 125 °C (typ), 9.1/6.1 = 1.49 (max)",
+   "same_as": "AONR66406"
   },
   "rds_on_vs_id_4V5": {
    "x": "id_A",
@@ -668,7 +670,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.3 Figure 3: On-Resistance vs. Drain Current and Gate Voltage",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "same_as": "AONR66406"
   },
   "rds_on_vs_id_10V": {
    "x": "id_A",
@@ -799,7 +802,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.3 Figure 3: On-Resistance vs. Drain Current and Gate Voltage",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "same_as": "AONR66406"
   },
   "rds_on_vs_vgs_25C": {
    "x": "vgs_V",
@@ -887,7 +891,8 @@
    "src": "ds",
    "loc": "p.3 Figure 5: On-Resistance vs. Gate-Source Voltage",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "trace points outside the frame omitted"
+   "note": "trace points outside the frame omitted",
+   "same_as": "AONR66406"
   },
   "rds_on_vs_vgs_125C": {
    "x": "vgs_V",
@@ -975,7 +980,8 @@
    "src": "ds",
    "loc": "p.3 Figure 5: On-Resistance vs. Gate-Source Voltage",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "trace points outside the frame omitted"
+   "note": "trace points outside the frame omitted",
+   "same_as": "AONR66406"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -1070,7 +1076,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.3 Figure 6: Body-Diode Characteristics (log IS 1e-5 to 10 A)",
-   "uncertainty": "trace vertices on the log current axis; about ±0.005 V"
+   "uncertainty": "trace vertices on the log current axis; about ±0.005 V",
+   "same_as": "AONR66406"
   },
   "body_diode_125C": {
    "x": "vsd_V",
@@ -1081,80 +1088,208 @@
      1e-05
     ],
     [
-     0.18799,
-     3e-05
+     0.1511,
+     1.001e-05
     ],
     [
-     0.229026,
-     0.0001
+     0.1575,
+     1.208e-05
     ],
     [
-     0.267027,
-     0.0003
+     0.1651,
+     1.517e-05
     ],
     [
-     0.309034,
-     0.001
+     0.1741,
+     1.984e-05
     ],
     [
-     0.345992,
-     0.003001
+     0.1849,
+     2.734e-05
     ],
     [
-     0.388,
-     0.009998
+     0.1914,
+     3.311e-05
     ],
     [
-     0.426001,
-     0.029999
+     0.1999,
+     4.249e-05
     ],
     [
-     0.468008,
-     0.1
+     0.2085,
+     5.483e-05
     ],
     [
-     0.491999,
-     0.199995
+     0.219,
+     7.445e-05
     ],
     [
-     0.507029,
-     0.299934
+     0.2258,
+     9.08e-05
     ],
     [
-     0.553991,
-     0.999796
+     0.234,
+     0.0001153
     ],
     [
-     0.584003,
-     1.999538
+     0.2434,
+     0.0001516
     ],
     [
-     0.603987,
-     2.999948
+     0.2543,
+     0.0002074
     ],
     [
-     0.619017,
-     4.000597
+     0.2606,
+     0.0002489
     ],
     [
-     0.629993,
-     5.000136
+     0.2688,
+     0.0003152
     ],
     [
-     0.64104,
-     5.999733
+     0.2792,
+     0.0004247
     ],
     [
-     0.650001,
-     6.999454
+     0.2899,
+     0.0005769
     ],
     [
-     0.65799,
-     8.000976
+     0.2971,
+     0.0007074
     ],
     [
-     0.666003,
-     9.001524
+     0.3041,
+     0.0008646
+    ],
+    [
+     0.3123,
+     0.0011
+    ],
+    [
+     0.3231,
+     0.001515
+    ],
+    [
+     0.3306,
+     0.001895
+    ],
+    [
+     0.3381,
+     0.002377
+    ],
+    [
+     0.3477,
+     0.003152
+    ],
+    [
+     0.3581,
+     0.004245
+    ],
+    [
+     0.3652,
+     0.005205
+    ],
+    [
+     0.3724,
+     0.006388
+    ],
+    [
+     0.3812,
+     0.008221
+    ],
+    [
+     0.393,
+     0.01152
+    ],
+    [
+     0.3993,
+     0.01384
+    ],
+    [
+     0.4071,
+     0.01732
+    ],
+    [
+     0.4164,
+     0.02268
+    ],
+    [
+     0.4278,
+     0.03153
+    ],
+    [
+     0.4349,
+     0.03865
+    ],
+    [
+     0.4423,
+     0.04782
+    ],
+    [
+     0.4516,
+     0.06241
+    ],
+    [
+     0.462,
+     0.08405
+    ],
+    [
+     0.4756,
+     0.124
+    ],
+    [
+     0.4845,
+     0.161
+    ],
+    [
+     0.4969,
+     0.229
+    ],
+    [
+     0.5115,
+     0.3366
+    ],
+    [
+     0.5211,
+     0.4308
+    ],
+    [
+     0.5313,
+     0.5611
+    ],
+    [
+     0.5448,
+     0.7917
+    ],
+    [
+     0.5541,
+     0.9992
+    ],
+    [
+     0.565,
+     1.299
+    ],
+    [
+     0.5793,
+     1.798
+    ],
+    [
+     0.5997,
+     2.749
+    ],
+    [
+     0.6206,
+     4.124
+    ],
+    [
+     0.6423,
+     6.12
+    ],
+    [
+     0.6717,
+     9.828
     ],
     [
      0.67302,
@@ -1165,7 +1300,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.3 Figure 6: Body-Diode Characteristics (log IS 1e-5 to 10 A)",
-   "uncertainty": "trace vertices on the log current axis; about ±0.005 V"
+   "uncertainty": "line read from the vector drawing (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.7 % of the frame height; straight lines between the points stay within 2 % of the value",
+   "same_as": "AONR66406"
   },
   "gate_charge": {
    "x": "gate_charge_nC",
@@ -1336,7 +1472,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.4 Figure 7: Gate-Charge Characteristics; sampled from the trace at fixed charge steps",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "same_as": "AONR66406"
   },
   "capacitance_vs_vds": {
    "x": "vds_V",
@@ -1507,7 +1644,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.4 Figure 8: Capacitance Characteristics (linear 0–2000 pF, 0–40 V), Coss trace",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "same_as": "AONR66406"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -1887,6 +2025,10 @@
   {
    "key": "qrr_vs_di_dt",
    "reason": "Qrr and trr only at the single tabulated condition."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "ambiguities": [

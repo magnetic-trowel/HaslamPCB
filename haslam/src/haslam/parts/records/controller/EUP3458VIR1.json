@@ -76,7 +76,7 @@
    "src": "ds",
    "loc": "Absolute Maximum Ratings p. 4"
   },
-  "sw_abs_min_V": {
+  "sw_abs_max_V": {
    "min": -1,
    "cond": "switch voltage lower limit; upper limit VIN + 0.3 V",
    "src": "ds",
@@ -206,7 +206,7 @@
    "src": "ds",
    "loc": "Electrical Characteristics p. 4"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150,
    "cond": "absolute maximum junction temperature; no recommended operating TJ range is published (operating ambient -40 to 85 C)",
    "src": "ds",
@@ -549,7 +549,11 @@
   },
   {
    "key": "tj_operating_range",
-   "reason": "Only the 150 C absolute maximum and a -40 to 85 C operating (ambient) range are published; tj_max_C holds the absolute maximum."
+   "reason": "Only the 150 C absolute maximum and a -40 to 85 C operating (ambient) range are published; tj_abs_max_C holds the absolute maximum."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "ambiguities": [

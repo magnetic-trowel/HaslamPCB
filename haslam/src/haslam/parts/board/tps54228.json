@@ -4,7 +4,7 @@
  "manufacturer": "Texas Instruments",
  "class": "controller",
  "status": "board record",
- "match": "(?i)^TPS54228(?!\\d)",
+ "match": "(?i)^TPS54228(?!\\d|DRC)",
  "library": "tps54228.pdf",
  "sources": [
   {
@@ -30,8 +30,14 @@
    "loc": "p. 5, 6.4 Thermal Information"
   },
   "theta_jc_K_W": {
+   "typ": 8.5,
+   "cond": "RthetaJC(bot), DDA",
+   "src": "ds",
+   "loc": "p. 5, 6.4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
    "typ": 54.8,
-   "cond": "RthetaJC(top), DDA; RthetaJC(bot) 8.5 C/W",
+   "cond": "RthetaJC(top), DDA",
    "src": "ds",
    "loc": "p. 5, 6.4 Thermal Information"
   },

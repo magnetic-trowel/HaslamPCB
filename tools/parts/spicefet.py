@@ -24,7 +24,11 @@ import subprocess
 import sys
 import numpy as np
 
-OPTIONS = '.options gmin=1e-14 abstol=1e-12 reltol=1e-5 itl1=500 itl2=500'
+# gmin decides where the floating node between two diodes of some models settles, and with it their capacitance. 1e-12 is the
+# default of PSpice, for which these models are written. A value counts only where a run with another gmin and other tolerances agrees.
+OPTIONS = '.options gmin=1e-12 abstol=1e-12 reltol=1e-5 itl1=500 itl2=500'
+OTHERS = '.options gmin=1e-11 abstol=1e-13 reltol=1e-6 itl1=500 itl2=500','.options gmin=1e-13 abstol=1e-12 reltol=1e-5 itl1=500 itl2=500'
+BREAKDOWN = 250e-6   # A, the drain current at which data sheets define V(BR)DSS: from there on a capacitance means nothing
 
 
 def _voltage_capacitors(text):
@@ -62,6 +66,54 @@ def _ohmic(text):
     return re.sub(r'(?im)^(m\w*)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)[ \t]+(\w+)(.*)$',card,text)
 
 
+def shared(x,y,at):
+    """The value at `at` of samples some of which are failed operating points; nan where it cannot be told.
+
+    Samples on one smooth curve, however steep, are taken as they are. Otherwise the value is on the straight line (y
+    logarithmic) that more than half of them share within 0.2 %."""
+    x,y = np.asarray(x,float),np.log(np.maximum(y,1e-18))
+    if np.abs(np.diff(y,2)).max()<.01:
+        return float(np.exp(np.interp(at,x,y)))
+    lines = [np.abs(y-y[i]-(y[j]-y[i])/(x[j]-x[i])*(x-x[i]))<.002 for i in range(len(x)) for j in range(i+1,len(x)) if x[j]-x[i]>.3*np.ptp(x)]
+    on = max(lines,key=np.sum)
+    return float(np.exp(np.polyfit(x[on]-at,y[on],1)[1])) if on.sum()>len(x)/2 else float('nan')
+
+
+def _median(tables):
+    """The median of each place of some tables, without the nan in them."""
+    t = np.array(tables)
+    return np.array([[np.median(q) if len(q := t[:,i,j][~np.isnan(t[:,i,j])]) else np.nan for j in range(t.shape[2])] for i in range(t.shape[1])])
+
+
+def gmin_said(x,off,unit='V'):
+    """What a curve says of its dependence on gmin, '' where no other gmin moves a point by more than 2 %. off: a row per point, a column per OTHERS."""
+    off = np.asarray(off,float)
+    beyond = [a for a,q in zip(x,off) if np.nanmax(np.abs(q),initial=0)>.02]
+    if not beyond:
+        return ''
+    says = []
+    for k,o in enumerate(OTHERS):
+        q = off[:,k][~np.isnan(off[:,k])]
+        if len(q):
+            says.append(f"{q[np.abs(q).argmax()]:+.1%} with {re.search('1e-[0-9]+',o)[0]}")
+    where = f'at {beyond[0]:.4g} {unit}' if len(beyond)==1 else f'between {beyond[0]:.4g} and {beyond[-1]:.4g} {unit}'
+    return f"the simulated value depends on the gmin of the simulation, here {re.search('1e-[0-9]+',OPTIONS)[0]}: by up to "+' and '.join(says)+f'; more than 2 % {where}'
+
+
+def gmin_used(options,others):
+    """What a curve run with other options than OPTIONS says of it, '' with those. others: {options: by what share the charge differs there, None where
+    ngspice did not finish the run}; the run stands in the curve because one of them agrees."""
+    if options==OPTIONS:
+        return ''
+    named = lambda o: re.search('1e-[0-9]+',o)[0]+(', which the other model curves use,' if o==OPTIONS else '')
+    failed = [named(o) for o,q in others.items() if q is None]
+    off = {o:q[np.abs(q).argmax()] for o,q in others.items() if q is not None}
+    says = ['ngspice does not finish this run with '+' or with '.join(failed).rstrip(',')] if failed else []
+    says += [f'with {named(o)} the charge differs by up to {q:+.1%}' for o,q in off.items() if abs(q)>=.02]
+    says += ['with '+' and '.join(named(o) for o,q in off.items() if abs(q)<.02)+' the charge agrees within 2 %']
+    return f"run with a gmin of {named(options)}: {'; '.join(says)}"
+
+
 class UnreadableModel(RuntimeError):
     """A model ngspice cannot run at all."""
 
@@ -87,9 +139,9 @@ class Fet:
         heat = '\nBtj tj 0 V=temper' if 'T' in self.pins else ''
         return 'X1 '+' '.join('tj' if p=='T' else node['S' if p=='K' else p] for p in self.pins)+' '+self.name+heat
 
-    def run(self,cards,control,temperature=25.,timeout=120):
+    def run(self,cards,control,temperature=25.,timeout=120,options=None):
         """Run one deck and return the columns `wrdata out.txt` saved."""
-        deck = '\n'.join(['fet','.include fet.lib',f'.temp {temperature}',OPTIONS,*cards,
+        deck = '\n'.join(['fet','.include fet.lib',f'.temp {temperature}',options or OPTIONS,*cards,
                           '.control','set wr_singlescale','set numdgt=12',*control,'quit','.endc','.end',''])
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -107,112 +159,178 @@ class Fet:
             return np.loadtxt(out,ndmin=2).T
 
     def on_resistance(self,vgs,current,temperature=25.):
-        """VDS/ID in ohm at a forced drain current (VGS swept downward from the largest)."""
-        s,out = self.sign,[]
-        for v in vgs:
-            try:
-                r = self.run([self.instance(D='d',G='g',S='0'),f'Vg g 0 {s*v}',f'Id 0 d {s*current}'],
-                             ['op','wrdata out.txt v(d)'],temperature,timeout=20)
-                if s*r[-1][-1]>10:
-                    raise RuntimeError('avalanche')
-                out.append(s*r[-1][-1]/current)
-            except RuntimeError:                       # no operating point with a forced current, or one in avalanche: read the V(I) curve instead
-                out.append(self._swept(1,v,current,temperature)/current)
-        return np.array(out)
+        """VDS/ID in ohm at a drain current, each gate voltage on its own."""
+        return np.array([self._drop(1,v,current,temperature)/current for v in vgs])
 
     def threshold(self,current=250e-6,temperature=25.):
         """VGS with gate tied to drain at the data-sheet threshold current."""
-        r = self.run([self.instance(D='d',G='d',S='0'),f'Id 0 d {self.sign*current}'],
-                     ['op','wrdata out.txt v(d)'],temperature)
-        forced = self.sign*r[-1][-1]
-        # Some models settle at a false point where the channel is off; the sweep shows where the current really crosses for good.
-        r = self.run([self.instance(D='d',G='d',S='0'),'Vd d 0 0'],[f'dc Vd 0 {self.sign*10} {self.sign*.01}','wrdata out.txt i(vd)'],temperature)
-        v,i = np.abs(r[0]),-self.sign*r[-1]
-        below = np.flatnonzero(i<current)
-        if len(below) and below[-1]+1<len(v):
+        # Some models settle at a false point where the channel is off, and in some a sweep turns on up to a tenth late or early. So the value
+        # is that of one operating point, where the same voltage forced with other options carries the current and a sweep turns on near it.
+        s,fet = self.sign,self.instance(D='d',G='d',S='0')
+        def point(source,save,options):
+            try:
+                return s*self.run([fet,source],['op',f'wrdata out.txt {save}'],temperature,timeout=30,options=options)[-1][-1]
+            except RuntimeError:
+                return float('nan')
+        def swept(options):
+            try:
+                r = self.run([fet,'Vd d 0 0'],[f'dc Vd 0 {s*10} {s*.01}','wrdata out.txt i(vd)'],temperature,timeout=60,options=options)
+            except RuntimeError:
+                return float('nan')
+            v,i = np.abs(r[0]),-s*r[-1]
+            below = np.flatnonzero(i<current)
+            if not len(below) or below[-1]+1==len(v):       # the sweep often stops early
+                return float('nan')
             k = below[-1]+1
-            swept = float(np.interp(current,i[k-1:k+1],v[k-1:k+1]))
-            if abs(forced/swept-1)>.1:
-                return swept
-        return forced
+            return float(np.interp(current,i[k-1:k+1],v[k-1:k+1]))
+        every = OPTIONS,*OTHERS
+        for options in every:
+            v = point(f'Id 0 d {s*current}','v(d)',options)
+            if v==v and any(abs(-point(f'Vd d 0 {s*v}','i(vd)',o)/current-1)<.03 for o in every if o!=options) and any(abs(swept(o)/v-1)<.15 for o in every):
+                return v
+        return float('nan')
 
     def body_diode(self,currents,temperature=25.):
-        """VSD in V, gate tied to source, current forced source to drain."""
-        s,out = self.sign,[]
-        for i in currents:
-            try:
-                r = self.run([self.instance(D='d',G='0',S='0'),f'Id 0 d {-s*i}'],['op','wrdata out.txt v(d)'],temperature,timeout=20)
-                if -s*r[-1][-1]>10:
-                    raise RuntimeError('false operating point')
-                out.append(-s*r[-1][-1])
-            except RuntimeError:
-                out.append(self._swept(-1,0.,i,temperature))
-        return np.array(out)
+        """VSD in V, gate tied to source."""
+        return np.array([self._drop(-1,0.,i,temperature) for i in currents])
 
-    def _swept(self,way,vgs,current,temperature):
-        """|VDS| at a drain current, from a sweep of the drain voltage away from zero; way -1 is the body diode. nan where 10 V do not reach the current."""
+    def _drop(self,way,vgs,current,temperature):
+        """|VDS| at a drain current; way -1 is the body diode.
+
+        Every way of solving settles at a false voltage in some models, a few percent to thousands of percent off, at
+        scattered biases, and a single operating point is often a percent off. So a value counts only where another way of
+        solving, with other options, agrees within 0.2 %: the current swept up from zero, the voltage swept up from zero, one
+        operating point at the full current, and last that voltage forced. nan where none do."""
+        s,found = self.sign*way,[]
+        fet = self.instance(D='d',G='g',S='0')
+        def forced(control,options):
+            return s*self.run([fet,f'Vg g 0 {self.sign*vgs}',f'Id 0 d {s*current}'],[control,'wrdata out.txt v(d)'],temperature,timeout=20,options=options)[-1][-1]
+        ways = (lambda o: forced(f'dc Id 0 {s*current} {s*current/200}',o)),(lambda o: self._swept(way,vgs,current,temperature,o)),(lambda o: forced('op',o))
+        def carries(v,options):
+            """Whether this voltage, forced, carries the current."""
+            try:
+                i = -s*self.run([fet,f'Vg g 0 {self.sign*vgs}',f'Vd d 0 {s*v}'],['op','wrdata out.txt i(vd)'],temperature,timeout=20,options=options)[-1][-1]
+            except (RuntimeError,IndexError):
+                return False
+            return abs(i/current-1)<.002
+        for k,options in ((0,OPTIONS),(1,OTHERS[0]),(0,OTHERS[0]),(1,OPTIONS),(2,OPTIONS),(2,OTHERS[0])):
+            try:
+                v = ways[k](options)
+            except (RuntimeError,IndexError):
+                continue
+            if 0<v<=10:                                # above 10 V: avalanche
+                for u,j,used in found:
+                    if j!=k and used!=options and abs(v/u-1)<.002:
+                        return u
+                found.append((v,k,options))
+        return next((v for v,_,used in found if carries(v,OTHERS[0] if used==OPTIONS else OPTIONS)),float('nan'))
+
+    def _swept(self,way,vgs,current,temperature,options=None):
+        """|VDS| at a drain current, from a sweep of the drain voltage away from zero; way -1 is the body diode. nan where 10 V do not reach the current, or where the model carries it
+        at zero volt (no transistor does: ngspice settled at a false point)."""
         s = self.sign
         for top in (.1,1.,3.,10.):
             r = self.run([self.instance(D='d',G='g',S='0'),f'Vg g 0 {s*vgs}','Vd d 0 0'],
-                         [f'dc Vd 0 {s*way*top} {s*way*top/400}','wrdata out.txt i(vd)'],temperature)
+                         [f'dc Vd 0 {s*way*top} {s*way*top/400}','wrdata out.txt i(vd)'],temperature,options=options)
             v,i = np.abs(r[0]),np.maximum.accumulate(-s*way*r[-1])
+            if i[0]>=current:
+                return float('nan')
             if i[-1]>=current:
                 k = int(np.argmax(i>=current))
                 return float(np.interp(current,i[k-1:k+1],v[k-1:k+1]))
         return float('nan')
 
-    def capacitances(self,vds,frequency=1e5):
-        """(Ciss, Coss, Crss) in F at VGS = 0 for each drain bias."""
-        w,rows = 2*np.pi*frequency,[]
-        def small_signal(v,ac_d,ac_g):
-            return self.run([self.instance(D='d',G='g',S='0'),f'Vd d 0 dc {self.sign*v} ac {ac_d}',
-                             f'Vg g 0 dc 0 ac {ac_g}'],
-                            [f'ac lin 1 {frequency} {frequency}','wrdata out.txt i(vd) i(vg)'],timeout=20)
-        def at(v,nudges=(0,1e-3,-1e-3,5e-3,None)):
-            got = []
-            for ac_d,ac_g in ((1,0),(0,1)):
-                for nudge in nudges:                        # a few biases have no operating point; next to them there is one
+    def _admittances(self,v,options=None,frequency=1e5):
+        """(Ciss, Coss, Crss) in F, with their signs, and the DC drain current in A at one drain bias, VGS = 0."""
+        w,got = 2*np.pi*frequency,[]
+        for ac_d,ac_g in ((1,0),(0,1)):
+            r = self.run([self.instance(D='d',G='g',S='0'),f'Vd d 0 dc {self.sign*v} ac {ac_d}',f'Vg g 0 dc 0 ac {ac_g}'],
+                         ['op',f'ac lin 1 {frequency} {frequency}','wrdata out.txt i(vd) i(vg) op1.i(vd)'],timeout=20,options=options)
+            if len(r)!=6:
+                raise RuntimeError(f'{self.name}: ngspice stopped before the small-signal run')
+            got.append([float(q[-1]) for q in r])
+        (_,_,d,_,g,i),(_,_,_,_,gate,_) = got                # imaginary parts of the currents into the two sources
+        return np.array([-gate,-d,g])/w,abs(i)
+
+    def _capacitance(self,v,nudges=(0,1e-3,-1e-3,5e-3)):
+        """(Ciss, Coss, Crss) at one drain bias. nan where they have the wrong sign, where the drain conducts, or where neither a higher nor a lower gmin gives
+        the same within 5 %; `self.spread[v]` is by what share each of the OTHERS differs; `self.conducting` collects the biases where it conducts, `self.negative` tells of a wrong sign."""
+        for nudge in nudges:                                # a few biases have no operating point; next to them there is one
+            try:
+                c,i = self._admittances(v+nudge)
+                break
+            except RuntimeError:
+                continue
+        else:
+            return (float('nan'),)*3
+        if i>BREAKDOWN:
+            self.conducting.append(v)
+            return (float('nan'),)*3
+        if min(c)<=0:
+            self.negative = True
+        else:
+            off = np.full((len(OTHERS),3),np.nan)
+            for k,options in enumerate(OTHERS):
+                for n in dict.fromkeys((nudge,*nudges)):
                     try:
-                        r = small_signal(v+(nudge or 0),ac_d,ac_g)
+                        off[k] = self._admittances(v+n,options)[0]/c-1
                         break
                     except RuntimeError:
-                        if nudge==nudges[-1]:
-                            raise
-                got.append((abs(r[2][-1])/w,abs(r[4][-1])/w))       # imaginary parts of the two currents
-            (coss,crss),(_,ciss) = got
-            return ciss,coss,crss
-        lost = 0
-        for v in vds:
-            try:
-                rows.append(at(v))
-            except RuntimeError:                            # no operating point at or next to this bias: the point is left out
-                lost += 1
-                if lost>3:
-                    raise
-                rows.append((float('nan'),)*3)
-        # A few biases settle at a false point: a value off the line through its neighbours is
-        # measured again beside it, and the median counts. A real step in the curve stays.
-        for k in range(1,len(rows)-1):
-            a,b,c = (np.log(np.maximum(rows[j],1e-18)) for j in (k-1,k,k+1))
-            part = (vds[k]-vds[k-1])/(vds[k+1]-vds[k-1])
-            if np.abs(b-a-(c-a)*part).max()>.05:
-                beside = [rows[k]]
-                for nudge in (2e-3,-2e-3,5e-3,-5e-3):
-                    try:
-                        beside.append(at(vds[k]+nudge,(0,)))
-                    except RuntimeError:
                         pass
-                beside = np.array(beside)
-                if np.ptp(np.log(np.maximum(beside,1e-18)),axis=0).max()>.02:
-                    rows[k] = tuple(np.median(beside,axis=0))
+            self.spread[v] = off
+            if (np.abs(off).max(axis=1)<.05).any():         # false for nan
+                return tuple(c)
+        return (float('nan'),)*3
+
+    def capacitances(self,vds):
+        """(Ciss, Coss, Crss) in F at VGS = 0 for each drain bias, nan where the model gives no believable one. `self.conducting` is where the
+        drain carries more than BREAKDOWN, `self.above_zero` tells that the values at 0 V are those just above it.
+        `self.spread` tells how far each value moves with gmin."""
+        self.conducting,self.above_zero,self.negative,self.spread = [],False,False,{}
+        rows = [self._capacitance(v) for v in vds]
+        # A few biases settle at a false point. Where a value is missing, off the line through its neighbours, or has only one, the
+        # same is measured at 25 biases within 1.5 % of it, and `shared` takes the value most of them have. A real step in the curve stays.
+        first = list(rows)
+        for k in range(len(rows)):
+            if not vds[k] or vds[k] in self.conducting:
+                continue
+            if 0<k<len(rows)-1:
+                a,b,c = (np.log(first[j]) for j in (k-1,k,k+1))
+                if np.abs(b-a-(c-a)*(vds[k]-vds[k-1])/(vds[k+1]-vds[k-1])).max()<=.02:     # false for nan too
+                    continue
+            near = [(v,q) for v in vds[k]*np.linspace(.985,1.015,25) if (q := self._capacitance(v,(0,)))[0]==q[0]]
+            if near:
+                self.spread[vds[k]] = _median([self.spread[v] for v,_ in near])
+            rows[k] = (float('nan'),)*3
+            if len(near)>12:
+                x,ys = np.array([v for v,_ in near]),np.array([y for _,y in near]).T
+                rows[k] = tuple(shared(x,y,vds[k]) for y in ys)
+                if any(q!=q for q in rows[k]):
+                    rows[k] = (float('nan'),)*3
+        self.conducting = sorted(v for v in vds if v in self.conducting)
+        for v in vds:                                       # one failed operating point of a neighbour is no dependence on gmin
+            if v and v in self.spread and np.nanmax(np.abs(self.spread[v]),initial=0)>.05:
+                for w in v*np.array([.992,.996,1.004,1.008]):
+                    self._capacitance(w,(0,))
+                self.spread[v] = _median([self.spread[w] for w in v*np.array([.992,.996,1.,1.004,1.008]) if w in self.spread])
+        # Some models switch a capacitance at exactly 0 V: the value just above counts there. In a few it is still on the way at 1 mV.
+        if len(rows) and not vds[0]:
+            above = self._capacitance(1e-3)
+            if not np.abs(np.log(np.array(above)/rows[0])).max()<=.02:
+                rows[0],self.above_zero = above,True
+                self.spread[vds[0]] = self.spread.get(1e-3,np.full((len(OTHERS),3),np.nan))
+            if not np.abs(np.log(np.array(self._capacitance(1e-2))/rows[0])).max()<=.05:
+                rows[0],self.above_zero = (float('nan'),)*3,False
         out = np.array(rows).T
         # Where every point nearby is false the median is false too: Crss jumps up and comes back
         # below its last value. nan there; a rise that stays (superjunction) is the model's own.
-        crss,last = out[2],1 if len(rows)>1 and rows[0][2]<.5*rows[1][2] else 0
+        crss,last = out[2],0
         for k in range(last+1,len(rows)):
-            if crss[k]>1.05*crss[last] and (crss[k+1:]<=crss[last]).any():
+            if crss[last]!=crss[last]:
+                last = k
+            elif crss[k]>1.05*crss[last] and (crss[k+1:]<=crss[last]).any():
                 out[:,k] = np.nan
-            else:
+            elif crss[k]==crss[k]:
                 last = k
         # Coss only falls with the drain voltage: a value under half of the next one is false.
         for k in range(1,len(rows)-1):
@@ -220,11 +338,34 @@ class Fet:
                 out[:,k] = np.nan
         return out
 
-    def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9,hold=False):
-        """(charge in C, VGS in V): constant gate current, clamped inductive load at vds.
+    def gate_charge(self,vds,current,vmax,ig=1e-3,charge=400e-9):
+        """(charge in C, VGS in V): constant gate current, clamped inductive load at vds. The first run that another one, with a
+        different gmin, follows within 2 % on the way up. A run that jumps counts as failed: ngspice gave up on a time step there.
+        `self.charge_spread` is then (VGS, by what share the charge differs in each of the OTHERS, nan where that run failed),
+        `self.charge_gmin` what the curve says when the run is not the one with the gmin of all other curves."""
+        at,runs,tried,why = vmax*np.array([.25,.5,.75,1.]),[],[],None
+        for options in (OPTIONS,*OTHERS,OPTIONS.replace('1e-12','1e-10',1)):
+            if len(runs)>len(OTHERS):
+                break
+            tried.append(options)
+            try:
+                q,v = self._gate_charge(vds,current,vmax,ig,charge,options)
+                if np.diff(v).max()>.1*vmax:
+                    raise RuntimeError(f'{self.name}: the run jumps over the gate plateau')
+                runs.append((options,np.interp(at,np.maximum.accumulate(v),q),(q,v)))
+            except RuntimeError as e:
+                why = why or e
+        for k,(options,y,first) in enumerate(runs):
+            if any(np.abs(other/y-1).max()<.02 for _,other,_ in runs[k+1:]):
+                by = {o:other/y-1 for o,other,_ in runs if o!=options}
+                self.charge_spread = at,np.array([by.get(o,np.full(len(at),0. if o==options else np.nan)) for o in OTHERS]).T
+                self.charge_gmin = gmin_used(options,{o:by.get(o) for o in tried if o!=options})
+                return first
+        raise RuntimeError(f'{self.name}: the gate charge depends on the smallest conductance (gmin) of the simulation') if len(runs)>1 else why
 
-        A floating gate has no bias of its own and some models settle it above zero. Then the run is
-        repeated with the gate held at 0 V until the current starts."""
+    def _gate_charge(self,vds,current,vmax,ig,charge,options=None,hold=False):
+        """One run. A floating gate has no bias of its own, and gmin or some models lift it above zero. Then the run is repeated with
+        the gate held at 0 V until the current starts."""
         s,end = self.sign,charge/ig
         # Scaled tolerances: the vendor tables multiply 1e15-sized gains, which stall tighter ones.
         r = self.run([self.instance(D='d',G='g',S='0'),f'Ig 0 g pwl(0 0 {end/1000} {s*ig})',f'Vdd vdd 0 {s*vds}',
@@ -232,14 +373,35 @@ class Fet:
                       '.model clamp d(is=1e-6 n=.3 rs=1m)','Rg g 0 1e9',
                       *(['Vhold hold 0 pwl(0 1 '+f'{end/2000} 1 {end/1000} 0)','Shold g 0 hold 0 shold','.model shold sw(vt=.5 vh=0 ron=.1 roff=1e12)'] if hold else []),
                       '.options method=gear reltol=1e-3 abstol=1e-6 vntol=1e-4 chgtol=1e-12'],
-                     [f'tran {end/2000} {end} 0 {end/2000}','wrdata out.txt v(g)'])
+                     [f'tran {end/2000} {end} 0 {end/2000}','wrdata out.txt v(g)'],options=options)
         t,v = r[0],s*r[-1]
-        if not hold and v[0]>.02*vmax:
-            return self.gate_charge(vds,current,vmax,ig,charge,True)
+        if not hold and v[0]>1e-3*vmax:
+            return self._gate_charge(vds,current,vmax,ig,charge,options,True)
         if v.max()<vmax:
             raise RuntimeError(f'{self.name}: gate charge run ended at {t[-1]*ig*1e9:.3g} nC, {v[-1]:.3g} V')
         stop = int(np.argmax(v>=vmax))
         return t[:stop+1]*ig,v[:stop+1]
+
+
+def charge_of(x,c):
+    """Integral of a capacitance over its bias; nan where more than a tenth of the points are missing, or two in a row, or one at an end."""
+    gone = c!=c
+    if gone.mean()>.1 or gone[0] or gone[-1] or (gone[1:]&gone[:-1]).any():
+        return float('nan')
+    x,c = x[~gone],c[~gone]
+    return float(np.sum((c[1:]+c[:-1])*np.diff(x))/2)
+
+
+def capacitance_notes(fet,vds,crss,where):
+    """What the last run of `fet.capacitances(vds)` left out or took elsewhere."""
+    notes,gone = [],[v for v,c in zip(vds,crss) if c!=c and v not in fet.conducting]
+    if fet.above_zero and crss[0]==crss[0]:
+        notes.append(f'{where}: the model capacitances at 0 V are taken at 1 mV, just above it, because the model gives none or other ones at exactly 0 V.')
+    if fet.conducting:
+        notes.append(f'{where}: the model breaks down below its rating: its drain carries more than {BREAKDOWN*1e6:g} uA from {fet.conducting[0]:.4g} V on, so no model capacitance is recorded there.')
+    if gone:
+        notes.append(f'{where}: no believable model capacitance at '+', '.join(f'{v:.4g}' for v in gone)+' V, so none is recorded there.')
+    return notes
 
 
 def measure(record,fet,src,where):
@@ -302,25 +464,36 @@ def measure(record,fet,src,where):
     rating = rating.get('max',rating.get('min',rating.get('typ')))
     vds = sorted({0.,.25,.5,1.,1.5,2.,3.,4.,5.,6.,8.,*np.linspace(10,.95*rating,12),*(range(12,60,4) if rating>200 else ())} if rating>10 else np.linspace(0,.95*rating,16))
     ciss,coss,crss = fet.capacitances(vds)*1e12
-    if crss[0]<.5*crss[1]:                                  # an ideal switch inside the model, off at exactly 0 V
-        vds,ciss,coss,crss = vds[1:],ciss[1:],coss[1:],crss[1:]
+    if np.isnan(crss).all():
+        notes.append(f'{where}: the model gives no believable capacitances'+(' (some are negative)' if fet.negative else '')+', so none is recorded, and no switching charge was taken from it. Do not use it for switching loss.')
+        return params,curves,notes+disagreements(p,params,where)
+    notes += capacitance_notes(fet,vds,crss,where)
     if np.nanmin(coss)<.01*np.nanmin(ciss) and np.nanmax(coss)<.05*np.nanmax(ciss):
         notes.append(f'{where}: the model has no usable output or reverse capacitance (Coss {np.nanmax(coss):.2g} pF against Ciss '
                      f'{np.nanmax(ciss):.4g} pF), so no switching charge was taken from it. Do not use it for switching loss.')
-        return params,curves,notes
+        return params,curves,notes+disagreements(p,params,where)
     over = [v for v,a,b in zip(vds,coss,crss) if v>=1 and b>1.1*a]
     if over:
         notes.append(f'{where}: the reverse capacitance of the model is larger than its output capacitance from {over[0]:.4g} V on, which no real transistor '
                      'shows (Coss contains Crss). Use the data sheet capacitances for switching loss.')
-    for name,y in (('ciss',ciss),('coss',coss),('crss',crss)):
+    for n,(name,y) in enumerate((('ciss',ciss),('coss',coss),('crss',crss))):
         curve(f'{name}_vs_vds_model','vds_V',name+'_pF',vds,y,'VGS 0 V, 100 kHz, 25 C')
+        kept = [v for v,c in zip(vds,y) if c==c]
+        said = gmin_said(kept,[fet.spread[v][:,n] for v in kept])
+        if said:
+            curves[f'{name}_vs_vds_model']['uncertainty'] = said
     v = condition(p.get('qoss_nC',{}),'V_?D[SD]')
     if v:
         # A superjunction Coss falls a hundredfold within the first tens of volts.
         x = np.linspace(0,v,41) if v<=100 else np.unique(np.concatenate([v*np.linspace(0,1,51)**2,np.linspace(10,60,26)]))
         c = fet.capacitances(x)[1]
-        x,c = x[c==c],c[c==c]
-        param('qoss_model_nC',float(np.sum((c[1:]+c[:-1])*np.diff(x))/2)*1e9,f'VDS 0 to {v:g} V, VGS 0 V, integral of the simulated Coss')
+        if c[0]!=c[0]:                                      # nothing believable at 0 V itself
+            x[0],c[0] = 1e-2,fet._capacitance(1e-2)[1]
+        q = charge_of(x,c)
+        if q==q:
+            param('qoss_model_nC',q*1e9,f'VDS 0 to {v:g} V, VGS 0 V, integral of the simulated Coss')
+        else:
+            notes.append(f'{where}: too much of the simulated Coss below {v:g} V is missing, so no output charge is recorded.')
     q = p.get('qg_10V_nC',p.get('qg_nC',{}))
     v,i = condition(q,'V_?D[SD]'),condition(q,'I_?DS?') or current
     if v:
@@ -338,12 +511,15 @@ def measure(record,fet,src,where):
                          'charge slowly beside the gate), so the simulated gate charge was taken at 100 mA.')
         g = condition(q,'VGS') or max(rated)
         got = float(np.interp(g,V,Q))/(charge/4)
-        if at and abs(got-1)>.4 or np.diff(V).max()>.1*full:   # the run jumps over the plateau
-            notes = [n for n in notes if '1 mA gate current' not in n]+[f'{where}: ngspice gives no credible gate charge with this model (the run '
-                     f'jumps over the gate plateau and gives {got:.0%} of the rated charge), so none is recorded.']
+        if at and abs(got-1)>.4:
+            notes = [n for n in notes if '1 mA gate current' not in n]+[f'{where}: ngspice gives no credible gate charge with this model (at '
+                     f'100 mA it gives {got:.0%} of the rated charge), so none is recorded.']
             return params,curves,notes+disagreements(p,params,where)
         pick = np.unique(np.searchsorted(V,np.linspace(0,full,41)).clip(0,len(V)-1))
         curve('gate_charge_model','gate_charge_nC','vgs_V',Q[pick]*1e9,V[pick],f'VDS {v:g} V, ID {i:g} A, 25 C{at}')
+        said = fet.charge_gmin or gmin_said(*fet.charge_spread)
+        if said:
+            curves['gate_charge_model']['uncertainty'] = said
         named = condition(p['qg_nC'],'VGS') or min(rated)
         for g in {named,*rated}:
             param(('qg_model_nC' if g==named else 'qg_'+(f'{g:g}V' if g%1==0 else f'{g:g}'.replace('.','V'))+'_model_nC'),1e9*float(np.interp(g,V,Q)),f'VDS {v:g} V, ID {i:g} A, VGS 0 to {g:g} V{at}')
@@ -360,7 +536,7 @@ def disagreements(rated,params,where,limit=modelcheck.LIMIT):
             out.append(f"{k.replace('_model','')} {v['typ']:g} against limits of "+' and '.join(f'{limits[n]:g} {n}' for n in ('min','max') if n in limits))
         if r and abs(v['typ']/r-1)>limit:
             out.append(f"{k.replace('_model','')} {v['typ']:g} against {r:g} ({v['typ']/r-1:+.0%})")
-    return [f'{where}: the simulated model misses the data sheet '+('' if any('limits' in o for o in out) else 'typical ')+'values: '+', '.join(out)+'. Both are kept; the solver uses the data sheet.'] if out else []
+    return [f'{where}: the simulated model and the data sheet disagree on '+('' if any('limits' in o for o in out) else 'typical ')+'values: '+', '.join(out)+'. The solver uses the data sheet.'] if out else []
 
 
 def store(path,lib,name,pins='DGS'):
@@ -377,6 +553,8 @@ def store(path,lib,name,pins='DGS'):
     record['params'].update(params)
     record['curves'].update(curves)
     record['notes'] = [n for n in record.get('notes',[]) if n not in notes and not n.startswith(f'{Path(lib).name}: the simulated')]+notes
+    record['ambiguities'] = [q for q in record.get('ambiguities',[]) if not q['says'].startswith(f'{Path(lib).name}: the simulated')]   # annotate moves the note there
+    record = partlib.annotate(record)
     record = modelcheck.state(record)
     if partlib.check(record,path):
         raise ValueError(partlib.check(record,path))

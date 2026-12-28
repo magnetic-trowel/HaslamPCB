@@ -3,6 +3,7 @@
 """How long a MOSFET takes to switch an inductive load's current, from its record and its gate driver's.
 
     commutate(fet, driver, amps, ...)    # Edges(off, on, overlap, voltage, known, basis); fet and driver are haslam.part/1 records or None
+    over([Edges, ...], names)            # the same for a name that fits several MOSFETs
 
 At turn-off the drain voltage rises first, with the gate at its plateau, and then the current falls while the gate goes from the plateau
 to the threshold. At turn-on the same two parts run the other way round. With R the resistance in the gate's path:
@@ -24,7 +25,7 @@ charge read as a typical one gives such a plateau. Q2 holds at the sheet's test 
 V_plateau - V_th goes with I in a short channel (velocity saturation) and with its square root in a long one (the square law). These two
 limits are part of the interval, their geometric mean the typical value. Qgd is taken as printed, at the sheet's drain voltage.
 
-L_s is the sheet's or the maker's model's. Else it is a range by package: the makers' models for a leadless one, LEADED_LS for one with leads.
+L_s is the sheet's, or for a leadless package the maker's model's. Else it is a range by package: the makers' models for a leadless one, LEADED_LS for one with leads.
 
 A sheet's rise and fall times are no such times. They are taken with a RESISTIVE load, where voltage and current move together, both from
 10 % to 90 %, and the gate moves Qgd and Q2. The current's own part is t / 0.8 x Q2 / (Q2 + Qgd), at the gate drive the sheet names, and the
@@ -91,18 +92,23 @@ def _mosfets():
 
 @lru_cache(maxsize=1)
 def leadless_ls():
-    """(typ, lo, hi) in H of the source inductance in the makers' models, which exist for leadless packages only."""
-    v = [r['params']['ls_model_nH']['typ']*1e-9 for r in _mosfets() if 'ls_model_nH' in r['params']]
+    """(typ, lo, hi) in H of the source inductance in the makers' models of leadless packages."""
+    v = [r['params']['ls_model_nH']['typ']*1e-9 for r in _mosfets() if 'ls_model_nH' in r['params'] and leadless(r)]
     return float(np.median(v)),min(v),max(v)
 
 
+def leadless(record):
+    return bool(LEADLESS.search((record.get('package') or {}).get('name') or ''))
+
+
 def source_inductance(record):
-    """((typ, lo, hi) in H, how it is known or None where the record gives it)."""
-    said = next((v for k in ('ls_nH','ls_model_nH') if (v := _any(record,k))),None)
+    """((typ, lo, hi) in H, how it is known or None where the record gives it). A model's value counts for a leadless package only: one
+    maker's models of TO-220 and TO-263 parts mostly carry the 0.47 nH of its leadless ones, a tenth of what sheets give for the leads."""
+    said = _any(record,'ls_nH') or leadless(record) and _any(record,'ls_model_nH')
     if said:
         return (said*1e-9,)*3,None
     name = (record.get('package') or {}).get('name') or ''
-    if LEADLESS.search(name):
+    if leadless(record):
         return leadless_ls(),'source inductance as in the makers\' models of leadless packages'
     lo,hi = LEADED_LS
     how = f'source inductance {lo*1e9:g}-{hi*1e9:g} nH, the range of packages with leads'
@@ -297,6 +303,14 @@ def commutate(fet,driver,amps,ohm=None,n=1,volts=None):
     lo,mid,hi = np.quantile(rows,(SHARE[0],.5,SHARE[1]),axis=0)
     return _edges(None,(lo,hi),False,f"no gate charge of the switch is known: {100*SHARE[0]:.0f}-{100*SHARE[1]:.0f} % of the library's {len(rows)} MOSFETs at {amps:.3g} A, "+
                   (f"driven by {driver['mpn'] if out else f'the median gate drive of the library'}{r_said}" if drive else "each from its sheet's rise and fall times and gate drive"),mid)
+
+
+def over(edges,names):
+    """The Edges of a switch whose name fits several records: the median of their typical times, the least and the largest."""
+    if len(edges)==1:
+        return edges[0]
+    join = lambda k:Time(float(np.median([e[k].typ for e in edges])),min(e[k].lo for e in edges),max(e[k].hi for e in edges))
+    return Edges(*map(join,range(4)),all(e.known for e in edges),f"AMBIGUOUS (variant): the board text names a family, not one part; the median and the range over {', '.join(names)}. "+edges[0].basis)
 
 
 def _edges(typ,spread,known,basis,mid=None):

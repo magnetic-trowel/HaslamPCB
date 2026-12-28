@@ -93,10 +93,10 @@
    "src": "ds",
    "loc": "p. 1 ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55.0,
    "max": 150.0,
-   "cond": "junction and storage temperature",
+   "cond": "junction temperature and storage temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 1 ratings"
   },
@@ -259,7 +259,7 @@
    "loc": "p. 2 electrical characteristics"
   },
   "qoss_nC": {
-   "typ": 3.53,
+   "typ": 3.52,
    "cond": "VDS 16 V, VGS 0 V; not tabulated",
    "method": "computed",
    "src": "ds",
@@ -283,10 +283,6 @@
      0.7493
     ],
     [
-     -34.94,
-     0.8072
-    ],
-    [
      -1.758,
      0.9101
     ],
@@ -295,16 +291,8 @@
      1.058
     ],
     [
-     70.88,
-     1.167
-    ],
-    [
      98.09,
      1.272
-    ],
-    [
-     129.4,
-     1.403
     ],
     [
      150.1,
@@ -315,7 +303,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Fig 4. Normalized On-Resistance Vs. Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "IRLML6244(Hottech)"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -324,10 +313,6 @@
     [
      1.0,
      966.6
-    ],
-    [
-     1.306,
-     919.4
     ],
     [
      2.002,
@@ -342,10 +327,6 @@
      783.5
     ],
     [
-     8.721,
-     739.6
-    ],
-    [
      16.06,
      701.9
     ]
@@ -354,8 +335,9 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 16 V reads 702 against 700 typ in the table"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 16 V reads 702 against 700 typ in the table",
+   "same_as": "IRLML6244(Hottech)"
   },
   "capacitance_vs_vds": {
    "x": "vds_V",
@@ -374,28 +356,16 @@
      328.3
     ],
     [
-     2.413,
-     303.1
-    ],
-    [
      3.602,
      258.2
-    ],
-    [
-     5.412,
-     220.1
     ],
     [
      7.211,
      193.3
     ],
     [
-     9.999,
-     168.0
-    ],
-    [
-     13.15,
-     149.0
+     10.91,
+     162.2
     ],
     [
      16.06,
@@ -406,8 +376,9 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 16 V reads 138 against 140 typ in the table"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 16 V reads 138 against 140 typ in the table",
+   "same_as": "IRLML6244(Hottech)"
   },
   "crss_vs_vds": {
    "x": "vds_V",
@@ -418,10 +389,6 @@
      315.4
     ],
     [
-     1.306,
-     274.2
-    ],
-    [
      1.503,
      260.9
     ],
@@ -430,36 +397,20 @@
      226.8
     ],
     [
-     2.413,
-     201.1
+     2.575,
+     196.6
     ],
     [
-     2.703,
-     193.3
-    ],
-    [
-     3.602,
-     171.4
-    ],
-    [
-     4.4,
-     158.2
+     4.332,
+     159.3
     ],
     [
      5.902,
      141.8
     ],
     [
-     7.211,
-     130.9
-    ],
-    [
-     9.999,
-     116.1
-    ],
-    [
-     11.89,
-     108.2
+     10.91,
+     112.1
     ],
     [
      16.06,
@@ -470,8 +421,9 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 5. Typical Capacitance Vs. Drain-to-Source Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 16 V reads 97.1 against 98 typ in the table"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 16 V reads 97.1 against 98 typ in the table",
+   "same_as": "IRLML6244(Hottech)"
   },
   "body_diode_150C": {
    "x": "vsd_V",
@@ -482,52 +434,20 @@
      0.09876
     ],
     [
-     0.4015,
-     0.103
-    ],
-    [
-     0.4029,
-     0.1083
-    ],
-    [
      0.4058,
      0.1128
-    ],
-    [
-     0.4087,
-     0.1234
-    ],
-    [
-     0.4116,
-     0.1297
-    ],
-    [
-     0.4145,
-     0.142
     ],
     [
      0.4174,
      0.1478
     ],
     [
-     0.4319,
-     0.2056
-    ],
-    [
      0.4348,
      0.225
     ],
     [
-     0.4377,
-     0.2342
-    ],
-    [
      0.442,
      0.2563
-    ],
-    [
-     0.4558,
-     0.3403
     ],
     [
      0.4594,
@@ -538,48 +458,68 @@
      0.3902
     ],
     [
+     0.4768,
+     0.5196
+    ],
+    [
      0.4855,
      0.6123
     ],
     [
-     0.5073,
-     0.8957
+     0.4948,
+     0.7207
+    ],
+    [
+     0.5184,
+     1.072
     ],
     [
      0.5264,
      1.218
     ],
     [
-     0.5465,
-     1.657
+     0.5536,
+     1.835
     ],
     [
-     0.5679,
-     2.251
+     0.5782,
+     2.582
     ],
     [
      0.5907,
      3.043
     ],
     [
-     0.6152,
-     4.085
+     0.6107,
+     3.872
     ],
     [
      0.6417,
      5.431
     ],
     [
+     0.6617,
+     6.573
+    ],
+    [
      0.6703,
      7.133
     ],
     [
-     0.7015,
-     9.23
+     0.7087,
+     9.737
     ],
     [
-     0.8942,
-     24.38
+     0.7435,
+     12.46
+    ],
+    [
+     0.8304,
+     19.36
+    ],
+    [
+     0.9159,
+     25.88
     ],
     [
      1.067,
@@ -590,7 +530,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 7. Typical Source-Drain Diode Forward Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "IRLML6244(Hottech)"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -601,16 +542,40 @@
      0.09876
     ],
     [
+     0.5454,
+     0.1484
+    ],
+    [
      0.5538,
      0.1948
+    ],
+    [
+     0.5566,
+     0.211
+    ],
+    [
+     0.5658,
+     0.2756
     ],
     [
      0.5778,
      0.3899
     ],
     [
+     0.5821,
+     0.4354
+    ],
+    [
+     0.6003,
+     0.6957
+    ],
+    [
      0.6046,
      0.7767
+    ],
+    [
+     0.6179,
+     1.049
     ],
     [
      0.6348,
@@ -625,36 +590,36 @@
      2.285
     ],
     [
-     0.6783,
-     3.259
+     0.6768,
+     3.194
+    ],
+    [
+     0.6928,
+     3.825
     ],
     [
      0.7217,
      4.864
     ],
     [
-     0.7335,
-     5.49
-    ],
-    [
-     0.7623,
-     7.48
+     0.7739,
+     8.186
     ],
     [
      0.8275,
      11.28
     ],
     [
-     0.8638,
-     13.91
-    ],
-    [
-     0.8841,
-     15.85
+     0.8768,
+     15.23
     ],
     [
      0.9449,
      20.77
+    ],
+    [
+     1.006,
+     26.94
     ],
     [
      1.08,
@@ -665,7 +630,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig 7. Typical Source-Drain Diode Forward Voltage\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "IRLML6244(Hottech)"
   }
  },
  "models": [],
@@ -689,6 +655,10 @@
   {
    "key": "spice_model",
    "reason": "The sheet names no SPICE model and none was fetched (robots.txt closes *.spi and *.zip)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": []

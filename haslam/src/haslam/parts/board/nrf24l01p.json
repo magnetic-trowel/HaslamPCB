@@ -4,7 +4,7 @@
  "manufacturer": "Nordic Semiconductor",
  "class": "module",
  "status": "board record",
- "match": "(?i)^nRF24L01P?",
+ "match": "(?i)nRF24L01(?![0-9])",
  "library": "nrf24l01p.pdf",
  "sources": [
   {
@@ -38,10 +38,10 @@
    "loc": "p. 14, Power consumption"
   },
   "supply_max_A": {
-   "max": 0.0135,
-   "cond": "Highest stated active current: RX at 2 Mbps (TX at 0 dBm is 11.3 mA); values are typical, no maximum column is given",
+   "typ": 0.0135,
+   "cond": "RX at 2 Mbps air data rate (highest stated active current), VDD=3 V; TX at 0 dBm is 11.3 mA; only typical values are printed",
    "src": "ds",
-   "loc": "p. 14, Power consumption"
+   "loc": "p. 14, Electrical specification"
   }
  },
  "notes": [

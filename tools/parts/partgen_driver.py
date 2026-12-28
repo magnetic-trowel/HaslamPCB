@@ -515,7 +515,7 @@ F['ti/lm5113-q1'] = dict(maker='Texas Instruments',family='Texas Instruments LM5
 F['ti/lmg1205'] = dict(maker='Texas Instruments',family='Texas Instruments LMG1205, half-bridge driver for GaN transistors',summary='1.2 A source / 5 A sink half-bridge driver with split outputs for enhancement-mode GaN transistors, 100 V boot, 5 V supply, on-chip bootstrap diode',
  rows=gan(4,4,6,7,dict(o=7,vol='0.1',rd='3.6',vf='0.9',iq='0.09/0.12',ihb='0.10/0.12',leak='0.1/8',hs='80',toff='33.5/50',ton='35/50',clamp='boot_clamp_V|6|4.5/5/5.25|1|the on-chip clamp limits HB to HS to protect the gate of the upper transistor\n'))+'\n'+theta(4,'YFX','76.8','0.6','12.0'),
  calc={**off27(3.8,.2,3.2,.2,6),**SUPPLY5},gaps=dict(dead_time_ns=NODEAD),
- parts={'LMG1205YFXR':dict(pins='A1=LOL A2=VSS A3=VDD A4=LI B1=LOH B4=HI C1=HS C4=VDD D1=HOL D2=HOH D3=HB D4=HS',pkg=dict(name='DSBGA-12 (YFX0012)',body_mm=[1.73,1.88,.675],loc='p. 24 YFX0012 land pattern',numbers='0.4 0.225',
+ parts={'LMG1205YFXR':dict(pins='A1=LOL A2=VSS A3=VDD A4=LI B1=LOH B4=HI C1=HS C4=VDD D1=HOL D2=HOH D3=HB D4=HS',pkg=dict(name='DSBGA-12 (YFX0012)',body_mm=[1.88,1.73,.675],loc='p. 24 YFX0012 land pattern',numbers='0.4 0.225',
   lands_mm=[[r+c,rowgen.sig((int(c)-2.5)*.4,4),rowgen.sig(('ABCD'.index(r)-1.5)*.4,4),.225,.225] for r,c in ('A1','A2','A3','A4','B1','B4','C1','C4','D1','D2','D3','D4')]))})
 F['ti/ucc27710'] = dict(maker='Texas Instruments',family='Texas Instruments UCC2771x, 600 V half-bridge driver',summary='0.5 A source / 1.0 A sink half-bridge driver with interlock and dead time, 600 V, for an external bootstrap diode, TTL inputs',
  rows=F['ti/ucc27712']['rows']+"""

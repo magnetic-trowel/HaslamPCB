@@ -92,6 +92,31 @@ def test_a_capacitance_needs_a_curve_or_a_point_with_its_voltage():
     assert np.interp(15.0, *m["coss_main"]) == pytest.approx(500e-12, rel=0.01) and "abrupt junction" in basis
 
 
+def test_a_name_that_fits_several_mosfets_takes_the_middle_ring(monkeypatch):
+    lib = {n: _fet(n, qrr=q) for n, q in (("QX1800A", 15), ("QX1800B", 30), ("QX1800C", 90), ("QX1800D", None))}
+    monkeypatch.setattr(PA.part_records, "alike", lambda text, kinds, use: tuple(r for n, r in lib.items() if n.startswith(text) and use(r)))
+    monkeypatch.setattr(PA.part_records, "record", lambda text, *a: DRIVER if text == "D" else lib.get(text))
+    monkeypatch.setattr(PA, "_drive", lambda *a: ("D", (0.0, 0.0), None))
+    at = dict(V=12.0, L=0.0, I_on=5.0, I_off=5.0, didt=1e9, t_off=5e-9)
+    fets = lambda high, low: dict(main=("Q1", high, ("Q1",)), sync=("Q2", low, ("Q2",)))      # noqa: E731
+    est = PA.ring_estimate(None, {}, {}, fets("QX1800", "QX1800"), "", False, at)
+    assert est["missing"] == [] and "3 pairs of records" in est["basis"] and "main QX1800B, synchronous QX1800B" in est["basis"]
+    assert est["model"]["tau_s"] == ring.model(lib["QX1800B"], lib["QX1800B"], DRIVER)[0]["tau_s"]
+    est = PA.ring_estimate(None, {}, {}, fets("QX1800A", "QX1800"), "", False, at)
+    assert "main QX1800A, synchronous QX1800B" in est["basis"]
+    one = PA.ring_estimate(None, {}, {}, fets("QX1800A", "QX1800D"), "", False, at)
+    assert one["model"] is None and one["edge"] == "record" and "QX1800D: recovery charge Q_rr" in one["missing"]
+    assert PA.ring_estimate(None, {}, {}, fets("NONE", "QX1800A"), "", False, at)["missing"] == ["a record of the main switch"]
+
+
+def test_a_model_of_a_package_with_leads_says_nothing_of_its_drain_inductance():
+    more = dict(ls_nH=None, ld_nH=None, ls_model_nH=0.47, ld_model_nH=0.05)
+    leaded, son = (dict(_fet(**more), package=dict(name=n)) for n in ("TO-220", "SON"))
+    assert ring.model(son, son, DRIVER)[0]["L_main_H"] == pytest.approx(0.52e-9)
+    m, basis = ring.model(leaded, leaded, DRIVER)
+    assert m["L_main_H"] == commutation.source_inductance(leaded)[0][0] and "drain inductance not published" in basis
+
+
 # ------------------------------------------------------------------------------------ in the evaluator
 HB = dict(high="CSD18540Q5B", low="CSD18540Q5B")
 PADS = {"Q1.4": ("G1", "G"), "Q1.5": ("VIN", "D"), "Q1.1": ("SW", "S"), "Q2.4": ("G2", "G"), "Q2.5": ("SW", "D"), "Q2.1": ("GND", "S"),

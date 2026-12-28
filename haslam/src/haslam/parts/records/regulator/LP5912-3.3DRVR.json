@@ -101,9 +101,15 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 93.7,
    "cond": "DRV, case top; 11.2 at the pad",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.2,
+   "cond": "DRV, at the pad",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
@@ -229,7 +235,8 @@
    "cond": "TJ -40 to 125 C",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LP5912-1.8DRVR"
   },
   "ground_current_table_vs_current": {
    "x": "iout_A",
@@ -247,7 +254,8 @@
    "cond": "TJ -40 to 125 C",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LP5912-1.8DRVR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -278,6 +286,10 @@
      154.7
     ],
     [
+     0.09999,
+     180.1
+    ],
+    [
      0.4986,
      376.1
     ]
@@ -286,7 +298,8 @@
    "src": "ds",
    "loc": "p. 11 Fig. 19 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "LP5912-1.8DRVR"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -313,7 +326,7 @@
    "src": "ds",
    "loc": "p. 15 Fig. 45 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "psrr_table_vs_frequency": {
    "x": "frequency_Hz",
@@ -339,7 +352,8 @@
    "cond": "20 mA",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LP5912-1.8DRVR"
   },
   "psrr_vs_frequency": {
    "x": "frequency_Hz",
@@ -350,16 +364,12 @@
      85.47
     ],
     [
-     13.02,
-     87.21
-    ],
-    [
      14.43,
      87.67
     ],
     [
-     16.12,
-     87.6
+     16.42,
+     87.65
     ],
     [
      22.8,
@@ -372,10 +382,6 @@
     [
      37.18,
      89.39
-    ],
-    [
-     40.2,
-     88.91
     ],
     [
      47.0,
@@ -410,6 +416,10 @@
      87.54
     ],
     [
+     360.0,
+     85.23
+    ],
+    [
      469.2,
      83.66
     ],
@@ -422,28 +432,28 @@
      78.43
     ],
     [
-     1381.0,
-     76.04
+     1403.0,
+     75.91
     ],
     [
      1917.0,
      73.39
     ],
     [
-     2305.0,
-     71.96
+     2663.0,
+     70.73
     ],
     [
-     3643.0,
-     68.2
+     3764.0,
+     67.93
     ],
     [
      5131.0,
      65.5
     ],
     [
-     6605.0,
-     63.71
+     7031.0,
+     63.25
     ],
     [
      10270.0,
@@ -454,60 +464,128 @@
      59.94
     ],
     [
+     21030.0,
+     59.37
+    ],
+    [
      24570.0,
      58.68
+    ],
+    [
+     29770.0,
+     56.66
     ],
     [
      37540.0,
      53.11
     ],
     [
-     52120.0,
-     48.41
+     50430.0,
+     48.88
     ],
     [
      72330.0,
      44.06
     ],
     [
-     97190.0,
-     39.99
+     82660.0,
+     42.39
+    ],
+    [
+     100500.0,
+     39.5
+    ],
+    [
+     114900.0,
+     37.69
     ],
     [
      139500.0,
      34.71
     ],
     [
+     165100.0,
+     32.56
+    ],
+    [
+     184800.0,
+     31.19
+    ],
+    [
      193900.0,
      30.67
     ],
     [
-     264700.0,
-     28.45
+     221500.0,
+     29.58
     ],
     [
-     357200.0,
-     27.49
+     244800.0,
+     28.89
     ],
     [
-     528500.0,
+     274900.0,
+     28.28
+    ],
+    [
+     329600.0,
+     27.67
+    ],
+    [
+     373900.0,
+     27.38
+    ],
+    [
+     473600.0,
+     27.06
+    ],
+    [
+     604400.0,
      26.98
     ],
     [
-     809200.0,
-     27.42
+     711100.0,
+     27.15
     ],
     [
-     1248000.0,
-     29.57
+     869400.0,
+     27.66
+    ],
+    [
+     1083000.0,
+     28.64
+    ],
+    [
+     1268000.0,
+     29.69
+    ],
+    [
+     1676000.0,
+     32.37
+    ],
+    [
+     1846000.0,
+     33.7
     ],
     [
      2087000.0,
      35.25
     ],
     [
+     2286000.0,
+     35.69
+    ],
+    [
+     2443000.0,
+     36.38
+    ],
+    [
      2569000.0,
      36.65
+    ],
+    [
+     2730000.0,
+     37.65
     ],
     [
      3568000.0,
@@ -518,28 +596,44 @@
      41.93
     ],
     [
-     4180000.0,
-     41.96
+     4256000.0,
+     41.9
     ],
     [
      4564000.0,
      41.26
     ],
     [
-     4953000.0,
-     39.72
+     4875000.0,
+     40.08
+    ],
+    [
+     5595000.0,
+     36.47
     ],
     [
      6131000.0,
      33.58
     ],
     [
+     6660000.0,
+     30.42
+    ],
+    [
      7318000.0,
      26.18
     ],
     [
-     8060000.0,
-     22.86
+     7766000.0,
+     24.08
+    ],
+    [
+     8207000.0,
+     22.32
+    ],
+    [
+     8511000.0,
+     21.48
     ],
     [
      8798000.0,
@@ -550,6 +644,10 @@
      20.83
     ],
     [
+     9398000.0,
+     20.92
+    ],
+    [
      9626000.0,
      21.29
     ]
@@ -558,7 +656,7 @@
    "src": "ds",
    "loc": "p. 11 Fig. 24 PSRR vs. frequency",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",

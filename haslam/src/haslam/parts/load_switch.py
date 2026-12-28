@@ -80,6 +80,10 @@ def highest(record,tj):
         return low,[]
     if len(at)==1 and not wide:
         k,why = shape(record,tj,t0)
+        h = hot(record)
+        if k is None and h:                                                 # the straight line between the resistances of 25 C and of the hot row
+            line = lambda t:1+(h[1]-1)*(t-25)/(h[0]-25)
+            k,why = line(tj)/line(t0),['the maximum rises linearly, like the resistance to rds_on_hot_mohm']
         return (low*k,why) if k is not None else (low,['no temperature dependence in the record'])
     if over and tj<=t1:
         return top,[]

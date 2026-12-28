@@ -275,7 +275,7 @@ def test_a_type_number_that_many_makers_use_is_no_known_part():
     assert (lo, hi) == (min(a[0], b[0]), max(a[2], b[2])) and "of that type" in src
     assert lookup("SS34", 1., "Vishay")["vf_V"][:3] == pytest.approx((b[1], b[0], b[2])) and "AMBIGUOUS" not in lookup("SS34", 1., "Vishay")["vf_V"][3]
     for text in ("SS34-E3/57T", "1N5819HW-7-F", "BAT46WJ,115", "PMEG4030ER,115"):            # an ordering code
-        assert "AMBIGUOUS" not in lookup(text, .5)["vf_V"][3]
+        assert not re.search(r"AMBIGUOUS \((maker|variant)", lookup(text, .5)["vf_V"][3])       # BAT46WJ's own figure and table differ
 
 
 @pytest.mark.parametrize("text, maker", [("LL4148", "Vishay"), ("SM4007", "MDD"), ("S1G", "onsemi"), ("BAT165", "Infineon"), ("BAT20J", "STMicroelectronics"),

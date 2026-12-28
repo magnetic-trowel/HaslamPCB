@@ -162,27 +162,17 @@
    "src": "ds",
    "loc": "p. 7 Specifications"
   },
-  "en_low_V": {
-   "min": 0.6,
-   "typ": 1.3,
-   "cond": "ON/OFF low = regulator on; limit over temperature",
+  "on_off_high_V": {
+   "min": 2.0,
+   "cond": "pin high: regulator off; limit over temperature; threshold 1.3 V typ",
    "src": "ds",
    "loc": "p. 7 Specifications"
   },
-  "en_high_V": {
-   "typ": 1.3,
-   "max": 2.0,
-   "cond": "ON/OFF high = regulator off; limit over temperature",
+  "on_off_low_V": {
+   "max": 0.6,
+   "cond": "pin low: regulator on; limit over temperature; threshold 1.3 V typ",
    "src": "ds",
    "loc": "p. 7 Specifications"
-  },
-  "reference_V": {
-   "min": 1.193,
-   "typ": 1.23,
-   "max": 1.267,
-   "cond": "adjustable version, VIN 4.5 to 40 V, TJ 25 C; 1.18 to 1.28 V over temperature",
-   "src": "ds",
-   "loc": "p. 6 Specifications"
   },
   "output_V": {
    "min": 4.8,
@@ -191,6 +181,12 @@
    "cond": "VIN 7 to 40 V, load 0.2 to 3 A, TJ 25 C; 4.75 to 5.25 V over temperature",
    "src": "ds",
    "loc": "p. 6 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "output (switch) to ground, steady state; the sheet prints no upper limit",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
   },
   "model_current_limit_A": {
    "typ": 4.55,
@@ -262,8 +258,8 @@
    "src": "ds",
    "loc": "p. 7 oscillator frequency",
    "method": "table",
-   "check": "150 kHz, V_IN 12 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 2778 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "150 kHz, V_IN 12 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 2778 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "Adjustable version: V_OUT = 1.23 V*(1 + R2/R1) (R1 from FEEDBACK to ground, about 1 kohm; R2 from V_OUT). Fixed versions: FEEDBACK goes to V_OUT",
@@ -288,6 +284,10 @@
   {
    "key": "on_time_min_ns",
    "reason": "the sheet gives a minimum duty of 0 % and no minimum on time"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.23 V"
   },
   {
    "key": "stock",
