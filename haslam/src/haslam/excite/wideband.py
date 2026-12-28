@@ -127,6 +127,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     from haslam.intent.facts import name_parts
     from .beliefs import corners, n_points
     from .circuit import lump_all, lump_into
+    from haslam.parts import ring as ring_form
     from .evaluate import _dc_harms, ledger_for
     t0 = time.time()
     b = load(path)
@@ -137,7 +138,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     srcs = S.add_all(bd, brief, intent=intent)
     obs = O.observers(bd, brief, srcs)
     P, ledger = ledger_for(bd, brief, srcs, intent)
-    O.rate_overshoot(obs, P)
+    O.rate_overshoot(obs, P, records=True)
     obs = O.rate_victims(obs, P, ledger, bd, brief, srcs, intent)
     dcp = DC.plan(b, brief, bd, P, srcs, intent)
     for p in dcp.params:
@@ -275,7 +276,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                         key = round(f / 1e3)                     # harmonics of different sources: by kHz
                         d[key] = d.get(key, 0.0) + v             # unknown phases: amplitudes add
                     continue
-                bound = HA.overshoot_bound(val, o.bound) if o.kind == "overshoot" else o.bound
+                bound = o.bound
                 pk = float(r["peak"][k])
                 rxv = O.rx_at(o, s.name, cps[s.name][c])
                 if rxv is not None:
@@ -283,7 +284,8 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                     bound, f_rx = rxv
                     if f_rx:
                         pk = RX.filtered_peak(r["V"][k], r["f"], f_rx, r["wave"].shape[1])
-                u = pk / bound if bound else 0.0
+                # its own loop's waveform against the switch's rating, as the evaluator's estimate (harm.price)
+                u = HA.rating_u(val, pk) if o.kind == "overshoot" else pk / bound if bound else 0.0
                 U.setdefault((o.name, s.name), [0.0] * ncp)[c] = u
                 if o.kind == "overshoot":
                     ring.setdefault(s.name, [None] * ncp)[c] = (val, float(r["peak"][k]))
@@ -332,9 +334,9 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
             log(f"wideband: voltage-edge pickup on {edge_rows} victim pairs: {cpx.report(F)}")
     harms = []
     for (oname, sname), us in U.items():
-        for c in range(ncp):
-            tot[c] += HA.phi(us[c])
         o = next((x for x in obs if x.name == oname), None)
+        for c in range(ncp):
+            tot[c] += HA.price(o.kind if o else "radiated", us[c])
         kind, basis = (o.kind, o.basis) if o else ("radiated", "the board's loop radiation (its magnetic dipole moment) "
                                                    "at 10 m against CISPR 32 class B; cables apart")
         harms.append(dict(observer=oname, source=sname, kind=kind, u=us[0], u_lo=min(us), u_hi=max(us),
@@ -379,15 +381,15 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     for sname, per in ring.items():
         s = next(x for x in srcs if x.name == sname)
         got = [x for x in per if x is not None]
-        h = HA.overshoot_hazard(sname, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r})
-                                + [s.meta.get("sw") or s.a], [v for v, _ in got], [p for _, p in got],
-                                where=" (switch-node waveform peak over every harmonic to f_max)",
-                                    bus_known=PA.bus_known(P[sname]))
-        if h:
-            hazards.append(h)
-        h = HA.supply_hazard(sname, sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r}), [v for v, _ in got], PA.bus_known(P[sname]))
-        if h:
-            hazards.append(h)
+        known, objects = PA.bus_known(P[sname]), sorted({r for r in (O._ref(s.pa), O._ref(s.pb)) if r})
+        vals = [v for v, _ in got]
+        if not known:
+            vals = HA.at_bus(vals, min(abs(P[sname]["V"].lo), abs(P[sname]["V"].hi)))
+        # this model's waveform is the copper's answer to a trapezoid of the switch current: the simple estimate, with every harmonic
+        h = HA.overshoot_hazard(sname, objects + [s.meta.get("sw") or s.a], vals, [p for _, p in got],
+                                where=" (switch-node waveform peak over every harmonic to f_max)", bus_known=known,
+                                estimate=ring_form.simple_basis((s.meta.get("ring") or {}).get("edge", "integrated")))
+        hazards += [x for x in (h, HA.supply_hazard(sname, objects, [v for v, _ in got], known)) if x]
     result = dict(harmonic_W=harmonic_W,coupling_elements=n_cm,
                 solved_rows=dict(dc=len(dc_rows),thermal=len(thermal_rows)),board=path, pitch=pitch, seconds=round(time.time() - t0, 1), seed=seed, f_max=f_max,
                 model=dict(order=int(model.V.shape[1]), snapshots=model.freqs, estimated_error=est,

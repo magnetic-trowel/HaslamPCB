@@ -5675,6 +5675,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - right-angle bend: [rules/myths-and-contested](topics/rules/myths-and-contested.md)
 - rigid template: [rules/placement-methodology#order-of-operations](topics/rules/placement-methodology.md#order-of-operations)
 - rigid_step: [code stage/rigid_step.py](../haslam/src/haslam/stage/rigid_step.py) Translate a routed specialist and stretch its incident host segments
+- ring: [rules/power/hot-loops#hot-loop-principle](topics/rules/power/hot-loops.md#hot-loop-principle); [code parts/ring.py](../haslam/src/haslam/parts/ring.py) How far a half bridge of two MOSFETs rings above its bus, from their records and what drives the main switch
 - ring cut: [routing/bga-routing-ranked-ideas](topics/routing/bga-routing-ranked-ideas.md)
 - ring term: [ideas/physics-first/lens-th#a-where-every-joule-goes](ideas/physics-first/lens-th.md#a-where-every-joule-goes)
 - rip level items/nets/free: [research/routing/haslam-repair-loop](research/routing/haslam-repair-loop.md) (worked, 2026-10)

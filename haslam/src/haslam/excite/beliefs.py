@@ -155,9 +155,9 @@ def intent_value(intent, section, key, name):
 EXTRA_POINTS = 5
 # parameters whose low end is the harmful one when nothing measures the direction: an efficiency (more input
 # current and loss), a cooling coefficient (heat stays), a commutation or edge time (faster edges ring and radiate
-# more). Every other parameter does more harm at its high end (a current, a voltage, a theta, an on-resistance, an
+# more), a voltage rating. Every other parameter does more harm at its high end (a current, a voltage, a theta, an on-resistance, an
 # ambient). corners(score=...) measures the direction instead
-LOW_IS_WORSE = ("eta", "h_W_m2K", "G_W_K", "t_i_s", "t_v_s")
+LOW_IS_WORSE = ("eta", "h_W_m2K", "G_W_K", "t_i_s", "t_v_s", "V_max_V", "V_abs_per_bus")
 
 
 def n_points(n_corners):
@@ -185,7 +185,7 @@ def charge_time(capacitance, voltage, current):
     return capacitance * abs(voltage) / max(current, 1e-9)
 
 
-def corners(params, n=16, seed=0, score=None):
+def corners(params, n=16, seed=0, score=None, limit=None):
     """Sample points over the parameters' intervals, a list of {(subject, name): value} of length n_points(n):
 
     0           the typical point;
@@ -196,6 +196,11 @@ def corners(params, n=16, seed=0, score=None):
     n+3, n+4    the benign and the adverse vertex: each parameter at the end that does the band less (more) harm.
                 The direction is measured one parameter at a time from the typical point when `score` (point ->
                 the band's harm, larger is worse) is given, else LOW_IS_WORSE.
+                limit (point -> how much of a limit is used, larger is worse) is for a harm that costs nothing up to its limit
+                (haslam.excite.harm.price's overshoot): there `score` does not move, although the harm comes nearer. Two adverse
+                vertices are then tried: each parameter by `limit`, or by `score`, with the other where the first does not
+                move. The one of higher score is taken, `limit`'s when equal: where one corner cannot be the worst of
+                both, it is the worst of the band's total.
 
     Why the adverse vertex: the worst of n random samples over k parameters is a random variable (the chance that
     one sample has every parameter in its harmful fifth is 0.2^k per sample), so the robust and worst totals moved
@@ -230,14 +235,25 @@ def corners(params, n=16, seed=0, score=None):
         pts.append({(p.subject, p.name): _at(p, cols[(p.subject, p.name)][i]) for p in ps})
     pts.append({(p.subject, p.name): p.lo for p in ps})
     pts.append({(p.subject, p.name): p.hi for p in ps})
-    worse_hi = {}
-    for p in ps:
-        k = (p.subject, p.name)
-        if score is not None and p.hi != p.lo:
-            s_lo, s_hi = score(resolve({**typ, k: p.lo})), score(resolve({**typ, k: p.hi}))
-            worse_hi[k] = s_hi >= s_lo
-        else:
+    def vertex(worse_hi, adverse=True):
+        return {(p.subject, p.name): (p.hi if worse_hi[p.subject, p.name] == adverse else p.lo) for p in ps}
+
+    def directions(*by):
+        worse_hi = {}
+        for p in ps:
+            k = (p.subject, p.name)
             worse_hi[k] = p.name not in LOW_IS_WORSE
-    pts.append({(p.subject, p.name): (p.lo if worse_hi[(p.subject, p.name)] else p.hi) for p in ps})
-    pts.append({(p.subject, p.name): (p.hi if worse_hi[(p.subject, p.name)] else p.lo) for p in ps})
+            if by and p.hi != p.lo:
+                for f in by:
+                    lo, hi = f(resolve({**typ, k: p.lo})), f(resolve({**typ, k: p.hi}))
+                    worse_hi[k] = hi >= lo
+                    if not math.isclose(lo, hi, rel_tol=1e-9):
+                        break
+        return worse_hi
+
+    if score is not None and limit is not None:
+        worse_hi = max((directions(limit, score), directions(score, limit)), key=lambda w: score(resolve(vertex(w))))
+    else:
+        worse_hi = directions(*([score] if score is not None else []))
+    pts += [vertex(worse_hi, False), vertex(worse_hi)]
     return [resolve(pt) for pt in pts]

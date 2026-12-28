@@ -5,8 +5,8 @@
     python -m haslam.stage.rankstage BOARD.kicad_pcb [--drc drc.json] --score-out OUT.json
 
 OUT.json: {"score": [hard, open, watts], "cells": {...}}, lower better element by element:
-- hard: stage limits beyond the part's rating at the worst corner (overshoot above V_abs itself, i.e. its u above
-  1/0.85 of the derated line; junction temperature above the part's class rating);
+- hard: stage limits beyond the part's rating at the worst corner (bus and overshoot above V_abs itself, u above 1, or the hot loop open;
+  junction temperature above the part's class rating);
 - open: commutation cells whose hot loop does not close (they cannot be priced);
 - watts: layout watts of all closed cells at the typical point (haslam.stage.terms.cost_W).
 This is the score `tools/haslamres/restart.py --rank-score` takes (branch plx/rank-physics: attempts of equal KiCad
@@ -17,8 +17,6 @@ import json
 import sys
 
 from haslam.stage import terms as T
-
-OVERSHOOT_ABS_U = 1 / 0.85     # u is overshoot over the 0.85 x V_abs line; above this the peak passes V_abs itself
 
 
 def score(path, drc=None, log=lambda *a: None):
@@ -32,7 +30,9 @@ def score(path, drc=None, log=lambda *a: None):
         v = T.full_view(ev, cid)
         u = T.limit_u(v)
         c = T.cost_W(v)
-        h = int(u.get("overshoot", 0.0) > OVERSHOOT_ABS_U) + int(u.get("temp.junction", 0.0) > 1.0)
+        # an open loop's switch rings to its breakdown: at the rating by its cap (u = 1), and past what it may see
+        ring = u.get(T.RATING, 0.0) > 1.0 or (v.get("cell_row") or {}).get("state") == "open"
+        h = int(ring) + int(u.get("temp.junction", 0.0) > 1.0)
         hard += h
         if c is None:
             opened += 1

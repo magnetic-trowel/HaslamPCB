@@ -84,8 +84,9 @@ def test_the_evaluator_prices_an_inverting_cells_hot_loop(board, monkeypatch):
     obs = {o["id"]: o for o in ev["observations"] if o["scope"].get("source") == f"cell:{CELL}"}
     assert ev["open_cells"] == [] and {"overshoot.peak", "loss.loop", "loss.loop_ac"} <= set(obs)
     assert min(obs["loss.loop"]["values"]) > 0 and min(obs["loss.loop_ac"]["values"]) > 0
-    # the switch stands off V_in + |V_out| = 17 V: its overshoot bound is that bus's
-    assert obs["overshoot.peak"]["reference"]["value"] == pytest.approx(CR.overshoot_limits(17.0)[0])
+    # the switch stands off V_in + |V_out| = 17 V: the ring's room is from there to the rating its record gives
+    assert obs["overshoot.peak"]["reference"]["value"] == pytest.approx(CR.overshoot_limits(17.0, obs["overshoot.peak"]["ring"]["V_abs"])[1])
+    assert obs["overshoot.peak"]["ring"]["V_abs_source"] == "part_table"
 
 
 def test_an_inverting_cells_bus_and_duty():
@@ -319,7 +320,7 @@ def test_an_inverting_bucks_bus_and_duty_are_a_bucks(tmp_path, monkeypatch):
 
 def test_the_evaluator_prices_an_inverting_bucks_hot_loop(tmp_path, monkeypatch):
     """The inverting buck on the routed hot-loop board (its loop the buck's: C1, U1's input and ground pins): its
-    observations are emitted, the losses positive, the overshoot bound at its V_in bus."""
+    observations are emitted, the losses positive, the overshoot's room from its V_in bus to the rating."""
     import critical_fixtures as CF
     from hotloop_fixtures import plane_fills, write_hotloop_board
     from haslam.excite.evaluate import evaluate
@@ -331,7 +332,7 @@ def test_the_evaluator_prices_an_inverting_bucks_hot_loop(tmp_path, monkeypatch)
     ev = evaluate(str(p), pitch=0.25, fills=plane_fills(), log=lambda *a: None, dc=False, cell_pitch=0.125)
     obs = {o["id"]: o for o in ev["observations"] if o["scope"].get("source") == f"cell:{CELL}"}
     assert ev["open_cells"] == [] and min(obs["loss.loop"]["values"]) > 0 and min(obs["loss.loop_ac"]["values"]) > 0
-    assert obs["overshoot.peak"]["reference"]["value"] == pytest.approx(CR.overshoot_limits(12.0)[0])
+    assert obs["overshoot.peak"]["reference"]["value"] == pytest.approx(CR.overshoot_limits(12.0)[1])
 
 
 def test_the_evaluator_and_the_dc_band_take_a_dual_rail_ics_negative_half(tmp_path, monkeypatch):

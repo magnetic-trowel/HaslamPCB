@@ -350,8 +350,7 @@ def test_an_open_cell_on_a_negative_bus_loses_its_throughputs_magnitude(V):
         assert QT.check(by[k]) is by[k]
     ov = by["overshoot.peak"]["values"]
     assert ov == [CR.overshoot_limits(abs(v["V_V"]))[1] for v in vals]
-    assert by["overshoot.peak"]["u"] == [x / HA.overshoot_bound(dict(v, V_V=abs(v["V_V"])), o.bound)
-                                         for x, v in zip(ov, vals)]
+    assert by["overshoot.peak"]["u"] == [pytest.approx(HA.rating_u(v, x)) for x, v in zip(ov, vals)] == [pytest.approx(1.0)] * 2     # at its rating
 
 
 def test_a_negative_bus_is_rated_and_bounded_as_its_magnitude():
@@ -375,6 +374,9 @@ def test_a_negative_bus_is_rated_and_bounded_as_its_magnitude():
         assert (u_n, p_n) == (u_p, p_p)
         h_n = HA.overshoot_hazard("cell:x", ["U1"], [val], [30.0])
         h_p = HA.overshoot_hazard("cell:x", ["U1"], [dict(val, V_V=12.0)], [30.0])
+        if not extra:
+            assert h_n is h_p is None                # an assumed rating finds nothing
+            continue
         # the same severity, code and limits; the peak keeps the bus's sign (the ring runs away from ground)
         assert h_n is not None and h_n["code"] == h_p["code"] and h_n["severity"] == h_p["severity"]
         assert h_n["evidence"]["V_abs"] == h_p["evidence"]["V_abs"] and h_n["evidence"]["peak_V"] == -42.0

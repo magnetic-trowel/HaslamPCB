@@ -105,7 +105,7 @@ COPPER_KNOBS = {"margin": (0.5, 2.0), "sw_scale": (1.0, 2.5), "n_vias": (2, 16),
                 # a band around the switch node free of other stage pours (0 = off, else its width in mm)
                 "rule_no_gnd_under_ind": (0, 1), "rule_sw_band_mm": (0.0, 2.0)}
 EMISSION = ("cable_cm", "supply")
-OTHER = ("overshoot", "pickup", "temp.junction")
+OTHER = ("overshoot.rating", "overshoot", "pickup", "temp.junction")
 OBJECTIVES = ("watts", "emission", "resources", "limits")   # the study's default objectives
 KNOWN_OBJECTIVES = OBJECTIVES + ("margin",)                # "margin": the binding limit against the yardstick (parity study)
 UNKNOWN = 1e3           # an objective not known at a trial's fidelity: never preferred

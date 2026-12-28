@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Shared criteria: switch-node overshoot and cable common mode (docs/research/physics/component-priors.md)."""
 import math
+from types import SimpleNamespace
 
 import pytest
 
@@ -55,14 +56,18 @@ def test_overshoot_limits_derate_the_rating():
     assert va == 16.0 and not known and ok == pytest.approx(1.6)
 
 
-def test_overshoot_hazard_blocks_past_a_known_abs_max():
-    assert CR.overshoot_hazard("cell:U1", ["U1"], 12.0, 10.0, 30.0) is None
-    h = CR.overshoot_hazard("cell:U1", ["U1"], 12.0, 15.0, 30.0)
-    assert h["severity"] == "warn" and h["code"] == "overshoot_over_derating"
-    h = CR.overshoot_hazard("cell:U1", ["U1"], 12.0, 19.0, 30.0)
-    assert h["severity"] == "block" and h["code"] == "overshoot_over_abs_max" and h["evidence"]["peak_V"] == 31.0
-    h = CR.overshoot_hazard("cell:U1", ["U1"], 12.0, 5.0)                 # past the prior's 16 V: may be rated higher
-    assert h["severity"] == "warn" and h["evidence"]["V_abs_source"] == "prior"
+def test_a_ring_past_a_known_rating_warns_and_never_blocks():
+    haz = lambda v, r, top=None, va=30.0, **k: CR.ring_hazard("cell:U1", ["U1"], (v, v), (r, top or r), va, "simple estimate", **k)      # noqa: E731
+    assert haz(12.0, 15.0) is None                                          # 0.9 of the rating: no finding
+    for v in (12.0, 24.0, 400.0):
+        h = haz(v, 1000.0)
+        assert h["severity"] == "warn" and h["code"] == "overshoot_over_abs_max"
+    h = haz(12.0, 9.0, 21.0, settle="measure it")
+    assert (h["evidence"]["share_typ"], h["evidence"]["share_top"], h["evidence"]["peak_V"]) == (0.7, 1.1, 21.0)
+    for said in ("0.70 x", "1.10 x", "30 V rating", "the bus is known", "simple estimate", "To settle it: measure it"):
+        assert said in h["message"]
+    assert "lowest of the assumed range" in haz(12.0, 19.0, bus_known=False)["message"]
+    assert haz(12.0, 1000.0, va=None) is None                               # an assumed rating finds nothing
     assert {"code", "severity", "category", "message", "objects", "evidence", "fix"} <= set(h)
 
 
@@ -80,9 +85,9 @@ def test_evaluator_bound_is_the_placers_criterion():
 
 
 def test_overshoot_hazard_over_corners_keeps_the_worst():
-    vals = [{"V_V": 12.0, "V_max_V": 30.0}, {"V_V": 13.2, "V_max_V": 30.0}]
+    vals = [{"V_V": 12.0, "V_max_V": 30.0}, {"V_V": 13.2, "V_max_V": 30.0}]          # 26 V, 30.2 V
     h = HA.overshoot_hazard("c", ["U1"], vals, [14.0, 17.0])
-    assert h["severity"] == "block" and h["evidence"]["corners_over"] == 2
+    assert h["severity"] == "warn" and h["evidence"]["corners_over"] == 1
 
 
 def test_shared_overshoot_switch(monkeypatch):
@@ -152,11 +157,86 @@ def test_the_facts_switch_rating_rates_the_overshoot():
     O.rate_overshoot([o], P)
     assert o.bound == pytest.approx(0.85 * 27.5 - 18.0) and o.src_class == "intent"
     assert "27.5 V, the switch's rating" in o.basis and "parts.U1.v_sw_max_V" in o.basis
-    # without facts: the prior stays (and a part-table rating leaves the reference as it was)
+    # a rating from the parts library: the evaluators name it (records), the router's reference stays the prior's
+    P[s.name]["V_max"] = SimpleNamespace(typ=9.0, source="part_table", basis="U1's record")
+    P[s.name]["V"] = SimpleNamespace(typ=7.2)
+    for records in (False, True):
+        r = O.Observer("o", "overshoot", "SW", "GND", None, None, 1.0, "prior basis", "prior", dict(source=s.name))
+        O.rate_overshoot([r], P, records=records)
+        if records:
+            assert r.bound == pytest.approx(9 - 7.2) and "rating of 9 V (recorded: U1's record)" in r.basis and "no cost up to" in r.basis and "prior" not in r.basis
+        else:
+            assert (r.bound, r.basis) == (1.0, "prior basis")
+    # without facts: the prior stays
     P3, _ = _buck_ledger({})
     o3 = O.Observer("o", "overshoot", "SW", "GND", None, None, 1.0, "prior basis", "prior", dict(source=s.name))
     O.rate_overshoot([o3], P3)
     assert "V_max" not in P3[s.name] and (o3.bound, o3.basis, o3.src_class) == (1.0, "prior basis", "prior")
+
+
+def test_only_the_peak_above_the_switchs_rating_costs():
+    at = dict(V_V=12.0, V_max_V=30.0)
+    cost = lambda ring, **k: HA.price("overshoot", HA.rating_u(dict(at, **k), ring))      # noqa: E731
+    for ring in (0.0, 13.5, 17.9, 18.0):                                    # 13.5 V: the old line, 0.85 of the rating; 18 V: the rating itself
+        assert cost(ring) == 0.0
+    assert HA.rating_u(at, 18.0) == 1.0
+    # above it: the excess as a share of the rating, with the slope and the barrier every exceeded limit has
+    assert cost(18.03) == pytest.approx(0.001 + 4e-6)
+    assert cost(24.0) == pytest.approx(0.2 + 4 * 0.2 ** 2) == pytest.approx(HA.phi(1.2) - HA.phi(1.0))
+    assert cost(18.0, V_V=-12.0) == 0.0 and cost(24.0, V_V=-12.0) == pytest.approx(cost(24.0))       # a negative bus: magnitudes
+    # a bus past the rating is the parts' fault: the ring alone counts, so a layout is charged what it can change
+    assert cost(0.0, V_V=33.0) == 0.0 and cost(3.0, V_V=33.0) == pytest.approx(0.1 + 0.04) == pytest.approx(cost(3.0, V_V=60.0))
+    # every other limit as before
+    assert HA.price("supply", 0.4) == 0.4 and HA.price("victim", 2.0) == HA.phi(2.0)
+
+
+@pytest.mark.parametrize("rating", ["recorded", "assumed"])
+def test_the_adverse_corner_is_the_overshoots_worst_although_it_costs_nothing_yet(rating):
+    """Below the rating the price does not move; the share does, and it steers (haslam.excite.beliefs.corners: limit)."""
+    import itertools
+    from haslam.excite.beliefs import Param, corners
+    p = lambda n, *t: Param("c", n, *t, "", "prior", "")      # noqa: E731
+    ps = [p("V_V", 12, 10, 14), p("I_A", 3, 1.5, 5), p("D", .4, .4, .4), p("t_i_s", 4e-9, 2e-9, 8e-9)]
+    ps.append(p("V_max_V", 20, 18, 22) if rating == "recorded" else p("V_abs_per_bus", 20 / 12, 1.2, 6))
+    share = lambda pt: (lambda v: HA.rating_u(v, HA.ring_volts(None, 0j, 5e-9, v)[0]))({k[1]: x for k, x in pt.items()})      # noqa: E731
+    cost = lambda pt: HA.price("overshoot", share(pt))      # noqa: E731
+    pts = corners(ps, score=cost, limit=share)
+    u = [share(q) for q in pts]
+    box = max(share({("c", q.name): x for q, x in zip(ps, c)}) for c in itertools.product(*[(q.lo, q.hi) for q in ps]))
+    assert 0.75 < u[0] < 0.85 and u[-1] == max(u) == pytest.approx(box) and u[-1] > 1 and u[-2] == min(u)
+    # steered by the price alone, the corner is one that costs less
+    assert share(corners(ps, score=cost)[-1]) < u[-1]
+    # a call without a score: the lower rating is the worse one
+    q = {k[1]: x for k, x in corners(ps)[-1].items()}
+    assert q.get("V_max_V", 18) == 18 and q.get("V_abs_per_bus", 1.2) == 1.2
+
+
+def test_where_one_corner_cannot_serve_two_harms_the_costlier_one_has_it():
+    from haslam.excite.beliefs import Param, corners
+    p = lambda n, *t: Param("c", n, *t, "", "prior", "")      # noqa: E731
+    ps = [p("V_V", 12, 5, 20), p("I_A", 1, 1, 2)]
+    share = lambda pt: pt["c", "V_V"] / 18      # noqa: E731
+    for weight, V in ((0.01, 20), (5.0, 5)):                    # a pair that is worse at a low bus: cheaper, dearer than the excess at 20 V
+        score = lambda pt: HA.price("overshoot", share(pt)) + weight * pt["c", "I_A"] / pt["c", "V_V"]      # noqa: E731, B023
+        pts = corners(ps, score=score, limit=share)
+        assert pts[-1] == {("c", "V_V"): V, ("c", "I_A"): 2} and score(pts[-1]) == max(map(score, pts))
+
+
+def test_an_assumed_rating_follows_the_bus_over_its_interval():
+    from haslam.excite.params import RATING_PER_BUS
+    P, s = _buck_ledger({})
+    q = P[s.name]["V_abs_per_bus"]
+    V = P[s.name]["V"].typ
+    assert q.source == "prior" and q.typ * V == pytest.approx(CR.v_abs_prior(V)) and (q.lo, q.hi) == RATING_PER_BUS
+    assert "v_sw_max_V" in q.basis and "V_abs_per_bus" not in _buck_ledger({"cells": {"cell:buck:U1": {"v_sw_max_V": 27.5}}})[0][s.name]
+    for k in (q.lo, q.typ, q.hi):                                           # at every corner the switch stands the bus it is on
+        for v in (P[s.name]["V"].lo, V, P[s.name]["V"].hi):
+            val = dict(V_V=v, V_abs_per_bus=k)
+            assert HA.v_abs_at(val) == pytest.approx(k * v) and HA.price("overshoot", HA.rating_u(val, 0.0)) == 0.0
+    # the reference says assumed, and from what
+    o = O.Observer("o", "overshoot", "SW", "GND", None, None, 1.0, "", "prior", dict(source=s.name))
+    O.rate_overshoot([o], P, records=True)
+    assert "(assumed: no part of the cell has a rating on record" in o.basis and o.bound == pytest.approx(CR.v_abs_prior(V) - V) and o.src_class == "prior"
 
 
 def test_a_stated_rating_always_sets_the_budget(monkeypatch):

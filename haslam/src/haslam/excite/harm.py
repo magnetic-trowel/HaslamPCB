@@ -38,9 +38,8 @@ def peak(Zf, Le, I, D, ti, I_off=None):
 def ring_edge(val, L_loop):
     """The current edge (s) that rings a cell's hot loop at one point of its intervals: the turn-off (t_i_s), or the turn-on (t_on_s, known for
     a switch outside its controller) where that is faster. While the current rises at turn-on, the loop and the switch share the bus voltage,
-    so its slope is at most V / L_loop: L I / t <= V. That bounds the slope, NOT the ring. The ring follows when the other switch lets go of
-    the node: the loop then rings with that switch's C_oss and carries its reverse recovery current. Neither is counted here, and the
-    ring can exceed the bus voltage: TI SLYT465 measures 18 V at the node on an 8 V bus. So this edge can read far too low."""
+    so its slope is at most V / L_loop: L I / t <= V. That bounds the slope, NOT the ring, which haslam.parts.ring estimates: L I / t at this
+    edge reads low (haslam.parts.ring.COMPARED)."""
     if "t_on_s" not in val or not val.get("V_V"):
         return val["t_i_s"]
     return min(val["t_i_s"], max(val["t_on_s"], abs(L_loop) * abs(val.get("I_pk_A", val["I_A"])) / abs(val["V_V"])))
@@ -86,62 +85,74 @@ def overshoot_bound(val, default, legacy=None):
     return CR.overshoot_limits(QT.Magnitude.bound(val["V_V"]), val.get("V_max_V"))[0]     # the bus's magnitude
 
 
-def overshoot_hazard(cell, objects, vals, volts, where="", bus_known=True):
-    """The worst hazard (haslam.physics.criteria.overshoot_hazard) of a cell's overshoot over the corners of
-    its intervals: vals[c] its parameters ({name: value}, V_V the bus, V_max_V the switch's rating when
-    known), volts[c] the ring above the bus. bus_known: False when the bus voltage is assumed (a warning at most). None when every corner stays within the derated line."""
-    worst, key = None, None
-    for val, v in zip(vals, volts):
-        if "V_V" not in val:
-            continue
-        # no layout keeps the derated line there, and supply_hazard says so; a ring that takes a known bus past the rating itself still counts
-        if no_headroom(val) and (not bus_known or abs(val["V_V"]) >= val["V_max_V"] or abs(val["V_V"]) + v <= val["V_max_V"]):
-            continue
-        h = CR.overshoot_hazard(cell, objects, val["V_V"], v, val.get("V_max_V"), where=where, bus_known=bus_known)
-        if h is None:
-            continue
-        k = ({"block": 2, "warn": 1}[h["severity"]], h["evidence"]["peak_V"] - h["evidence"]["V_abs"])
-        if key is None or k > key:
-            worst, key = h, k
-    if worst is not None:
-        worst["evidence"]["corners_over"] = sum(
-            1 for val, v in zip(vals, volts) if "V_V" in val
-            and v > CR.overshoot_limits(val["V_V"], val.get("V_max_V"))[0])
-        worst["evidence"]["corners"] = len(vals)
-    return worst
+def ring_volts(est, Zf, Le, val, R=None):
+    """(peak above the bus in V, its fundamental part, haslam.parts.ring.ring's result or None) of a cell's own loop at one point. est: the
+    cell's ring estimate (haslam.excite.params.ring_estimate). With its numbers the ring is haslam.parts.ring's; without them it is the simple
+    L I / t at the faster edge (ring_edge). t_off_s: the turn-off edge, where the evaluator has already put the faster one into t_i_s."""
+    off = val.get("t_off_s", val["t_i_s"])
+    m = (est or {}).get("model")
+    if not m or not val.get("V_V"):
+        V, vf, _ = peak(Zf, Le, val["I_A"], val.get("D", 0.5), ring_edge(dict(val, t_i_s=off), Le), val.get("I_pk_A"))
+        return V, vf, None
+    from haslam.parts import ring as RG
+    I = abs(val["I_A"])
+    top = abs(val.get("I_pk_A", I))
+    vf = peak(Zf, 0.0, I, val.get("D", 0.5), off)[1]
+    r = RG.ring(m, val["V_V"], Le, 2 * I - top, top, I / val.get("t_on_s", off), off, max(complex(Zf).real, 0.0) if R is None else R)
+    return vf + r["volts"], vf, r
 
 
-def no_headroom(val):
-    """Whether a point's bus alone reaches the derated line of the part's own rating, so that no overshoot at all is allowed."""
-    return bool(val.get("V_max_V")) and abs(val.get("V_V", 0.0)) >= CR.OVERSHOOT_DERATE * val["V_max_V"]
+def shares(vals, volts):
+    """(typical, top) share of the switch's rating that bus and ring take together, or None without a known rating. The first point is the
+    typical one."""
+    s = [(abs(v["V_V"]) + r) / v["V_max_V"] for v, r in zip(vals, volts) if v.get("V_max_V") and "V_V" in v]
+    return (s[0], max(s)) if s and len(s) == len(vals) else None
+
+
+def at_bus(vals, volts):
+    """The points with the bus at one voltage (V), the rest as they are."""
+    return [dict(v, V_V=math.copysign(abs(volts), v.get("V_V", 1.0))) for v in vals]
+
+
+def overshoot_hazard(cell, objects, vals, volts, where="", bus_known=True, estimate="", settle=""):
+    """haslam.physics.criteria.ring_hazard of a cell's ring over the points of its intervals (the first is the typical one). vals[c] its
+    parameters (V_V the bus, V_max_V the switch's rating when known), volts[c] the ring above the bus. bus_known False: the bus is
+    assumed, and vals and volts are at its lowest voltage (at_bus). Points whose bus alone reaches the rating are supply_hazard's."""
+    s = shares(vals, volts)
+    pts = [(v, r) for v, r in zip(vals, volts) if s and abs(v["V_V"]) < v["V_max_V"]]
+    if not pts:
+        return None
+    first, top = (vals[0], volts[0]), max(pts, key=lambda p: (abs(p[0]["V_V"]) + p[1]) / p[0]["V_max_V"])
+    over = sum(1 for v, r in pts if abs(v["V_V"]) + r > v["V_max_V"])
+    return CR.ring_hazard(cell, objects, (first[0]["V_V"], top[0]["V_V"]), (first[1], top[1]), top[0]["V_max_V"], estimate, where, bus_known,
+                          settle, dict(corners_over=over, corners=len(vals)))
 
 
 def supply_hazard(cell, objects, vals, bus_known=True, holds_to=None):
-    """The hazard (haslam.physics.criteria.bus_hazard) of the points at which the bus leaves no overshoot, at the highest of them; None
-    when there is none."""
-    over = [v for v in vals if no_headroom(v)]
-    if not over:
+    """The hazard (haslam.physics.criteria.bus_hazard) of a known bus that reaches the known rating by itself, at its highest point; None
+    for an assumed bus, which says nothing about the design."""
+    over = [v for v in vals if v.get("V_max_V") and abs(v.get("V_V", 0.0)) >= v["V_max_V"]]
+    if not over or not bus_known:
         return None
     top = max(over, key=lambda v: abs(v["V_V"]) / v["V_max_V"])
-    h = CR.bus_hazard(cell, objects, top["V_V"], top["V_max_V"], bus_known, holds_to)
+    h = CR.bus_hazard(cell, objects, top["V_V"], top["V_max_V"], holds_to)
     h["evidence"].update(corners_over=len(over), corners=len(vals))
     return h
 
 
-def bus_limit(Zf, Le, val, L_loop=None):
-    """The highest bus voltage (V) at which a cell's peak stays within its derated rating with this layout's ring, the other values of the point
-    kept; None without a rating. L_loop: ring_edge's (default Le). The estimated ring grows with the bus only where
-    the bus limits the turn-on's slope (ring_edge); the real one grows with it at every turn-on, so this voltage can be too high."""
+def bus_limit(Zf, Le, val, est=None):
+    """The highest bus voltage (V) at which a cell's estimated peak stays within its rating with this layout's ring, the other values of the
+    point kept; None without a rating. est: ring_volts'."""
     if not val.get("V_max_V"):
         return None
-    line, lo = CR.OVERSHOOT_DERATE * val["V_max_V"], 0.0
-    hi = line
+    lo, hi = 0.0, float(val["V_max_V"])
 
     def peak_at(V):
-        return V + peak(Zf, Le, val["I_A"], val.get("D", 0.5), ring_edge(dict(val, V_V=V), Le if L_loop is None else L_loop), val.get("I_pk_A"))[0]
-    if peak_at(1e-6) > line:
+        return V + ring_volts(est, Zf, Le, dict(val, V_V=V))[0]
+    if peak_at(1e-6) > hi:
         return 0.0
-    for _ in range(50):
+    line = hi
+    for _ in range(40):
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if peak_at(mid) <= line else (lo, mid)
     return lo
@@ -175,6 +186,35 @@ def phi(u):
     drop, the load's ground nearer the return than the source's, is no credit)."""
     u = max(u, 0.0)
     return u if u <= 1 else u + 4 * (u - 1) ** 2
+
+
+def price(kind, u):
+    """The margin price of u for an observer kind or observation id. A switch's u is the share of its rating that bus and ring take
+    (rating_u). Using the rating harms nothing, so what phi charges for a full limit is taken off: 0 up to the rating, then phi's own slope and
+    barrier of the excess."""
+    return phi(max(u, 1.0)) - phi(1.0) if kind == "overshoot" else phi(u)
+
+
+def on_rating(ob):
+    """Whether a stored observation's u is a share of the switch's rating (rating_u). Evaluations from before that scale have no `u_scale`:
+    their overshoot's u is the ring over the headroom to 0.85 of the rating, priced as every limit (phi) and not to be compared with a share."""
+    return ob.get("u_scale") == "rating"
+
+
+def v_abs_at(val):
+    """The voltage (V) a cell's switches stand at one point: their rating V_max_V, else the assumed multiple V_abs_per_bus of the bus
+    (haslam.excite.params.cell), else the prior rating above the bus (haslam.physics.criteria.v_abs_prior)."""
+    vb = QT.Magnitude.bound(val.get("V_V", 0.0))
+    if val.get("V_max_V"):
+        return float(val["V_max_V"])
+    return val["V_abs_per_bus"] * vb if val.get("V_abs_per_bus") and vb else CR.v_abs_prior(max(vb, 1e-3))
+
+
+def rating_u(val, ring):
+    """Bus and ring as a share of the switch's rating at one point; 1 is the rating itself. A bus past the rating is the parts' fault,
+    not the layout's (supply_hazard says so): what counts above 1 is at most the ring."""
+    va = v_abs_at(val)
+    return min(QT.Magnitude.bound(val.get("V_V", 0.0)) + ring, va + ring) / va
 
 
 # the design objective is the mean total over the worst fifth of the corners (a conditional value at
