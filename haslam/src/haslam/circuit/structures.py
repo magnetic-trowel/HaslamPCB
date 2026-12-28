@@ -850,11 +850,11 @@ def _floating_output(b: _B, ctrl, swn, other, diode):
     """Low-side buck with a sensed high-side shunt and a differential load.
 
     Its commutating devices look exactly like an asynchronous boost. Distinguish
-    them by tracing both halves of the load circuit, independently of net names.
+    them by tracing both halves of the load circuit, independently of net names. A pad without a name counts by where it sits.
     """
     rect, bus = diode
     pins = list(b.nl.parts[ctrl].active_pins())
-    feed = [p for p in pins if p.net == bus and IN_PIN.match(p.fn)]
+    feed = [p for p in pins if p.net == bus and (unnamed(p) or IN_PIN.match(p.fn))]
     if (not feed or other in b.g or b.nl.parts[rect].dnp or not b.caps_on(bus)
             or not any(p.net in b.g for p in pins) or any(p.net == other for p in pins)):
         return None
@@ -871,8 +871,8 @@ def _floating_output(b: _B, ctrl, swn, other, diode):
             taps[out].add(p.ref)
     candidates = []
     for out, shunts in sorted(taps.items()):
-        sense = [p for p in pins if p.net == out and re.fullmatch(
-            r'(?:I?SET|CS|ISENSE|SENSE|SNS|VSENSE|FB|ISNS)(?:N|P|[+-])?\d*', p.fn, re.I)]
+        sense = [p for p in pins if p.net == out and (unnamed(p) or re.fullmatch(
+            r'(?:I?SET|CS|ISENSE|SENSE|SNS|VSENSE|FB|ISNS)(?:N|P|[+-])?\d*', p.fn, re.I))]
         if not sense:
             continue
         across = {p.ref for p in b.nl.pins(other)
