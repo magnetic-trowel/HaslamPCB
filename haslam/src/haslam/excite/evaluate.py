@@ -282,7 +282,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     from haslam.circuit.roles import cells_inverting
     brief = brief or B.build(b, facts=intent or None, inverting=cells_inverting(True))   # the same facts as the physics
     brief, intent = S.resolved_legs(brief, intent)
-    bd = M.build(b, brief)
+    bd = M.build(b, brief, intent)
     passives = passive_evidence(bd)
     bd.radios = dict((intent or {}).get("radios") or {})        # the operating facts' radios
     added = [apply_edit(bd, b, e) for e in [f"add:{a}" for a in add_parts] + [f"remove:{r}" for r in remove_parts]
@@ -312,7 +312,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     from haslam.physics.coverage import host_plan, finish
     plan = host_plan(b, brief, intent or {}, srcs, obs, dcp, n_points(n_corners),
                      diagnostic=bool(scope or sources is not None or not dc or not cells or not cell_skin))
-    for p in (dcp.params if dcp else []):
+    for p in (dcp.params + dcp.volt_params if dcp else []):
         ledger.add(p)
     key = "Ja" if lumped else "J"
     # the two bands of each aggressor
@@ -442,6 +442,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if lumped:
         lcu = _edge_loops(bd, bm, base, tpad, srcs, bands, solved, cell_names, log)
     notes = ([pitch_note] if pitch_note else []) + list(mesh_notes) + ([rules["note"]] if rules.get("note") else [])
+    # a fact on the id a controller's channels share (haslam.circuit.cellid) speaks for each of them: said, never taken for one channel
+    notes += [f"facts.{x['what']}: read for every channel of that controller ({', '.join(x['cells'])}); state a channel's own on its id"
+              for x in (brief.get("facts") or {}).get("shared") or []]
     if stack_text:
         notes.append(stack_text)
         bd.assumptions.append(stack_text)
@@ -839,7 +842,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             row["external_port"] = True
     result = dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp) + M.inductance_questions(bd),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
                 bands={k: v for k, v in bands.items()}, rings=rings,
@@ -993,6 +996,8 @@ def apply_edit(bd, b, spec):
             raise ValueError(f"series {spec}: resistance '{f[1]}' unread")
         z0 = e.z
         e.z = (lambda z0, R: (lambda w: z0(w) + R + 1j * w * 0.5e-9))(z0, R)
+        if e.par.get("R"):                  # a new dict: a what-if's copy of the element shares the old one (haslam.intent.advise)
+            e.par = dict(e.par, R=tuple(x + R for x in e.par["R"]), R_basis=f"{e.par['R_basis']}; {R:g} ohm in series by the edit {spec}")
         return dict(series=f[0], ohm=R, edit=spec)
     if op == "value":
         if e.kind == "C":
@@ -1006,7 +1011,10 @@ def apply_edit(bd, b, spec):
         R = V.resistance(f[1])
         if R is None:
             raise ValueError(f"value {spec}: '{f[1]}' unread for {e.kind or 'part'} {f[0]}")
-        e.z = M._rl(max(R, 1e-4), 0.5e-9)
+        R = max(R, M.R_MIN)
+        e.z = M._rl(R, 0.5e-9)
+        if e.par.get("R"):
+            e.par = dict(e.par, R=(R,) * 3, R_source="intent", R_basis=f"the edit {spec}")
         return dict(value=f[0], ohm=R, edit=spec)
     if op == "move":
         pa, pb = f[1], f[2]

@@ -1,0 +1,69 @@
+{
+ "domain": "families",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf",
+   "what": "3 V class white emitter: 164-180 lm min at 350 mA, about 2.87 V at 1 A and 85 C, 2 A maximum"
+  },
+  {
+   "url": "https://www.bikeforums.net/electronics-lighting-gadgets/968110-led-lights-vs-cateye-micro-wireless-computer.html",
+   "what": "search result: riders report LED lights disturbing wireless cycle computers, often in flash or low modes"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "led-high-power",
+  "thermal",
+  "emi-source",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The power LED, its only heat path, a switching driver and a USB-C charger share a 48 x 34 mm upright board whose centre is taken by the lens and boss, with a cell that ends close to the LED forward voltage.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 3.0-4.2 V cell; about 2.9 V LED",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "LED centred on the front with a low-resistance copper and via path to the 18 mm boss area on the back, which is free of parts and flat",
+  "LED driver regulates current across 3.0-4.2 V with LED voltage near 2.9 V: buck with very low dropout or buck-boost, with defined step-down when empty",
+  "USB-C sink terminations on both CC pins and input current limited to what the source advertises; charging near 1.25 A",
+  "Cell protection for over/under-voltage and short circuit, and thermistor-gated charging",
+  "Dimming without visible flicker and with a contained, filtered switching loop and LED current path",
+  "Always-on drain below about 57 uA in total, including protection, divider and MCU sleep",
+  "USB-C centred on the bottom edge, side-pressed button in the middle of the top edge, indicator at the right-hand end",
+  "Programming access and LED or board temperature sensing for fold-back"
+ ],
+ "traps": [
+  "Plain buck or linear driver that loses regulation while the cell still holds charge",
+  "Hot parts or connectors placed on the boss contact area or inside the lens circle",
+  "PWM dimming the full LED current at a low frequency, which radiates and flickers",
+  "Battery divider or charger quiescent current that empties the cell in storage"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "LED part and drive current",
+  "driver topology and switching frequency",
+  "linear or switching charger",
+  "dimming method",
+  "MCU, indicator style, board material and layer count"
+ ],
+ "arithmetic": [
+  "LED: 400 lm at about 0.95 A x 2.87 V = 2.7 W (172 lm at 350 mA scaled with droop)",
+  "Run time: 5 Ah x 3.6 V = 18 Wh x 0.9 usable = 16.2 Wh; 2.7 W / 0.9 = 3.0 W; 5.4 h against 4.5 h asked",
+  "Charge: 1.25 A gives 4 h constant current plus taper, about 5 h; peak 4.2 V x 1.25 A / 0.9 = 5.8 W, 1.2 A at 5 V",
+  "Heat: about 1.7 W in LED + 0.3 W driver = 2.0 W; case 0.026 m2 at 10 W/m2K = 3.9 K/W, so 8 K rise parked: 38 C, no dimming needed",
+  "Shelf: 5 % of 5 Ah over 4380 h = 57 uA average budget",
+  "USB with light on and charging: 3.0 W + 5.8 W = 8.8 W, about 1.8 A at 5 V, inside a 3 A source"
+ ],
+ "family": "bike-light-charger",
+ "slug": "bike-light-charger-v0",
+ "idea_id": "bike-light-charger-v0",
+ "title": "Bicycle headlight board with USB-C charging",
+ "summary": "400 lm single-LED bike headlight board with one 21700 cell and 5 V USB-C charging.",
+ "changed": "base",
+ "expected_effect": [],
+ "should_not_change": []
+}

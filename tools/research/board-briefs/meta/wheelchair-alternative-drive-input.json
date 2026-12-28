@@ -1,0 +1,78 @@
+{
+ "slug": "wheelchair-alternative-drive-input",
+ "title": "Drive input box for wheelchair users who can't work a joystick",
+ "domain": "bike-micromob",
+ "idea_id": "bike-micromob-09",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Isolated input box that turns sip-and-puff, switches, USB joystick or mini stick into drive frames on a power chair's fault-tolerant CAN bus, with dual-party supervision.",
+ "sources": [
+  {
+   "url": "https://github.com/redragonx/open-rnet",
+   "what": "125 kbit/s bus, 10 ms joystick frames, four-wire connector with 24 V, need for alternative inputs"
+  },
+  {
+   "url": "https://github.com/redragonx/can2RNET",
+   "what": "README: bus described as ISO 11898-3 fault tolerant, official modules appear to use TJA1054; warns about termination and floating batteries, asks for isolation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Sip-and-puff",
+   "what": "hard/soft levels calibrated per user; hard puff latches forward, hard sip stops"
+  },
+  {
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1055.pdf",
+   "what": "fault-tolerant transceiver: 58 V bus pins, 40 V battery pin, 25 uA sleep, RTH/RTL termination"
+  }
+ ],
+ "challenges": [
+  "rs485-can",
+  "isolation-signal",
+  "safety-interlock",
+  "redundancy",
+  "surge-esd",
+  "power-isolated"
+ ],
+ "distinct_because": "An accessibility input box whose real job is proving that no single fault, missing plug or static hit can sustain a motion command across an isolation barrier.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "18-32 V in; isolated 5 V, 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "TJA1055 family (as bus type)"
+ ],
+ "good_design_must": [
+  "Fault-tolerant CAN transceiver with its own termination scheme rather than a fitted 120 ohm resistor",
+  "Two independent parties gate the transmit path, each able to remove it alone, with separate timeouts under 200 ms",
+  "Normally-closed stop loop acts in hardware, independent of firmware",
+  "All user connectors including USB host 5 V on the user side of the barrier",
+  "Continuous reverse and cross-wire survival at 32 V on all four chair pins",
+  "Plug-present sensing on the switch jacks and USB data freshness check",
+  "Fault state of isolators and unpowered side is no-transmit",
+  "Parked current below 1 mA with user side unpowered, entered when the bus goes quiet and left when it wakes",
+  "Pressure channel resolving well below 0.5 kPa"
+ ],
+ "traps": [
+  "Fitting a high-speed CAN transceiver and terminator",
+  "Watchdog and processor sharing a clock, supply or enable so one failure defeats both",
+  "A mono switch jack whose unplugged state equals not pressed",
+  "A CAN controller that automatically repeats the last buffered frame after its processor stops"
+ ],
+ "left_open": [
+  "detecting a detached sip tube or limiting latched drive",
+  "voting architecture",
+  "which side the CAN controller sits",
+  "pressure sensor",
+  "programming access",
+  "connector types on chair cable",
+  "isolation test voltage (functional barrier, 30 V working)",
+  "stop button connector"
+ ],
+ "arithmetic": [
+  "USB joystick 5 V x 0.5 A = 2.5 W; at 80 % isolated conversion 3.1 W; plus about 1 W logic = 4.1 W, inside 5 W (0.28 A at 18 V)",
+  "200 ms / 10 ms = 20 frames",
+  "1 mA x 720 h = 0.7 Ah a month, small against tens of Ah batteries",
+  "User edge: 5 switch jacks + stop at about 10 mm, USB-A 15 mm, stick 8 mm, tube 10 mm = about 93 mm of 110 mm; laptop port may go elsewhere"
+ ],
+ "notes": "The two community repositories disagree on the physical layer (one says 120 ohm at each end, the other ISO 11898-3); brief says 'on the chairs we see'. Sip pressures and 18-30 V range are general knowledge. Braking when frames cease is a customer assertion."
+}

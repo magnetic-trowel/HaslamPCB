@@ -1,0 +1,60 @@
+{
+ "slug": "wiring-loom-break-finder",
+ "title": "Handheld finder for broken wires in van looms",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-23",
+ "length_band": "short",
+ "summary": "Pocket AAA-powered phase-sensitive capacitance meter that converts wire capacitance to distance-to-break and survives live vehicle circuits.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/05/04/tdr-for-auto-diagnostics-done-on-the-cheap/",
+   "what": "Opened: need for a cheap harness break finder, 4/8 kHz sine method, claimed 1 cm resolution, short cables a problem; commenters point out it measures capacitance and needs per-loom calibration"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "automotive-transient",
+  "low-noise-analog",
+  "display-interface",
+  "surge-esd"
+ ],
+ "distinct_because": "Picofarad resolution behind a metre of lead must coexist with an input that tolerates 30 V continuous and 100 V spikes.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "1.8-3.2 V from 2x AAA; one regulated analog/logic rail",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Cancel lead capacitance with a driven guard or virtual-ground current measurement, not by subtraction alone",
+  "Separate capacitive from resistive current (synchronous detection or equivalent)",
+  "Limit fault current at 30 V continuous within part ratings, with low and stable clamp capacitance",
+  "Detect a live wire before applying or trusting the test signal",
+  "Tell a wire that continues to chassis or a load (low resistance, or capacitance far above 800 pF) from 100 kohm of damp leakage",
+  "Keep excitation below 0.3 V peak at the clip in all states",
+  "Cover about 20 to 800 pF without clipping while resolving about 1 pF at the low end",
+  "Work down to about 1.8 V battery with microamp-level off current"
+ ],
+ "traps": [
+  "Ordinary TVS across the input adding hundreds of drifting picofarads",
+  "Guard driver unstable into lead capacitance or left unprotected against a live clip",
+  "Fault current pumping up the small battery rail through clamp diodes",
+  "Treating damp leakage as capacitance"
+ ],
+ "left_open": [
+  "excitation waveform, frequency and detector type",
+  "MCU and display type",
+  "lead construction and connector",
+  "rail topology",
+  "board outline"
+ ],
+ "arithmetic": [
+  "100 pF/m: 0.2-8 m = 20-800 pF; 1 cm = 1 pF",
+  "At 10 kHz and 0.3 V peak, 1 pF passes 19 nA and 800 pF passes 15 uA, about 58 dB span",
+  "At 10 kHz, 500 pF is 32 kohm, comparable with 100 kohm leakage, so phase separation is needed",
+  "Both-end method: distance = L*C1/(C1+C2)",
+  "2x AAA about 1000 mAh; at 30 mA gives about 33 h of use; 5 uA off draw is 44 mAh per year"
+ ],
+ "notes": "100 pF/m is an engineering typical, not sourced. Estimated parts put this at M rather than the idea's S."
+}

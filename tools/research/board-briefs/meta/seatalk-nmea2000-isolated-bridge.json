@@ -1,0 +1,76 @@
+{
+ "domain": "marine-rv",
+ "idea_id": "marine-rv-04",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Galvanically isolated inline translator between the 12 V wired-OR SeaTalk 1 bus and NMEA 2000, guaranteed to release the old bus on any failure.",
+ "sources": [
+  {
+   "url": "http://www.thomasknauf.de/rap/seatalk1.htm",
+   "what": "Opened: +12 V idle, 4800 baud, 11-bit characters, pull-up in each device, wired OR, collision handling"
+  },
+  {
+   "url": "https://github.com/AK-Homberger/Seatalk-Autopilot-Remote-Control",
+   "what": "README opened: SeaTalk interface with 74LS07, 0.81 W in the linear regulator"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/NMEA_2000",
+   "what": "Opened: bus structure, 6 m drop limit, termination"
+  },
+  {
+   "url": "https://www8.garmin.com/manuals/webhelp/GUID-1415AAD0-FE63-42A6-8F8D-DB713D616122/EN-US/GUID-9C47C97C-88A2-4EC6-9846-9B6937C3ACA7.html",
+   "what": "Search result: 1 LEN = 50 mA, devices operate at 9-16 V"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "rs485-can",
+  "level-shifting",
+  "automotive-transient",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 12 V wired-OR bus with collision readback must be released in hardware under every fault, across an isolation barrier in a 25 mm tube.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "9-16 V from NMEA 2000; 12 V from SeaTalk; local 5 V/3.3 V",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "NMEA 2000 Micro-C 5-pin male connector"
+ ],
+ "good_design_must": [
+  "Galvanic barrier covering supply, ground and data with no shared copper between networks",
+  "Open-drain/collector SeaTalk driver that defaults off with either supply absent and during reset",
+  "Hardware timeout that releases the line a few ms after a stuck low, longer than 2.1 ms",
+  "Receiver threshold well inside the 0-12 V swing with hysteresis and filtering suited to 4800 baud",
+  "Own transmission read back through the receiver",
+  "NMEA 2000 draw at or below 50 mA at 9 V",
+  "Transient, reverse and overvoltage protection on both 12 V feeds and data lines",
+  "No 120 ohm termination fitted on the drop",
+  "Programming access before potting"
+ ],
+ "traps": [
+  "Release that depends on running firmware",
+  "Driver whose gate or isolator output floats on when one side is unpowered",
+  "Fitting a bus terminator in a drop device",
+  "Powering the old side from the new one and breaking isolation or the current budget"
+ ],
+ "left_open": [
+  "which side the processor sits on",
+  "isolated converter or powering each side from its own bus",
+  "isolator type",
+  "microcontroller",
+  "short-circuit protection of the data driver to 12 V",
+  "whether the SeaTalk end is a cable tail, terminal or pads",
+  "board length",
+  "indicators"
+ ],
+ "arithmetic": [
+  "Longest legal low: start + 8 data + command bit = 10 bits / 4800 = 2.08 ms",
+  "1 LEN = 50 mA; at 9 V = 0.45 W, enough for about 60 mW MCU plus CAN transceiver at 5 V, 20-70 mA peak dominant but low duty",
+  "25 mm tube: board about 20-22 mm wide; an SOIC-16 wide isolated transceiver is 10.3 mm"
+ ],
+ "notes": "40 mA pull-up figure is a customer allowance, not from a SeaTalk specification. Isolated CAN transceivers (ISO1042 family) have JLCPCB stock. Micro-C connector may be panel or cable mounted by hand.",
+ "slug": "seatalk-nmea2000-isolated-bridge",
+ "title": "Inline bridge between a SeaTalk 1 autopilot and an NMEA 2000 plotter"
+}

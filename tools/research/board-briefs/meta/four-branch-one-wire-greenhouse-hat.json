@@ -1,0 +1,69 @@
+{
+ "slug": "four-branch-one-wire-greenhouse-hat",
+ "title": "Raspberry Pi HAT for four long strings of greenhouse sensors",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "HAT+ with four independent 1-Wire branches, each with active pull-up, current-limited 5 V, fault reporting and surge protection for 50 m of cable and ten probes.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.abelectronics.co.uk/forums/thread/119/getting-inconsistent-results-on-1-wire-pi-plus",
+   "what": "24 sensors on 65 m worked, ten more sensors and 15 m more cable failed; active pull-up advised beyond 10 m"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf",
+   "what": "1.5 mA maximum active current, 4 mA sink at 0.4 V, read data valid 15 us, 750 ms conversion"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "HAT+ rules: STANDBY with 5 V only, ID EEPROM with 3.9k pull-ups, ID pins reserved, 15-16 mm spacers for the cooler, mounting"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "surge-esd",
+  "level-shifting",
+  "harsh-environment"
+ ],
+ "distinct_because": "Four capacitive open-drain buses need fast edges from weak sinkers, and each must fail alone and be named.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi header; 5 V 1-Wire branches",
+ "max_current_A": 0.4,
+ "named_parts": [
+  "DS18B20 (off-board)",
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "A separate 1-Wire master or channel per branch, so a stuck data line stops only that branch",
+  "Active or controlled pull-up that brings about 2.5 nF plus probes high within a few microseconds without exceeding 4 mA static sink",
+  "Self-recovering 5 V current limit per branch with a fault flag, low enough that four shorts together do not disturb the Pi",
+  "Distinct detection of 5 V short, data short and missing probes",
+  "Surge clamps at the terminals whose capacitance is small beside the cable, with series impedance before the master",
+  "No path from 5 V branches into unpowered 3.3 V rails or GPIO in STANDBY",
+  "HAT+ compliant EEPROM on the ID pins with 3.9k pull-ups and nothing else there",
+  "Addressable control over I2C or similar, leaving most GPIO free"
+ ],
+ "traps": [
+  "Switching four branches onto one master with a multiplexer that a shorted branch still loads",
+  "A plain resistor pull-up: 4.7k with 2.5 nF has a time constant near 12 us",
+  "Large surge parts adding more nanofarads to the bus",
+  "Polyfuse with a hold current so high that the Pi supply droops before it trips"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-pi-hat-comms-av-20",
+ "left_open": [
+  "1-Wire master type and bus to the Pi",
+  "pull-up method",
+  "current limit value and device",
+  "surge protection scheme",
+  "terminal type and spacer height"
+ ],
+ "arithmetic": [
+  "10 x 1.5 mA = 15 mA per branch, 60 mA in total",
+  "50 m Cat5 loop about 9.4 ohm; 15 mA drops at most 0.14 V",
+  "50 m x 50 pF/m = 2.5 nF; with 4.7k tau = 11.8 us; the least resistor for 4 mA is (5-0.4)/4 mA = 1.15k, tau 2.9 us, about 3.5 us to 3.5 V before probes and clamps are added, so passive is marginal",
+  "Forty probes: 0.75 s conversion plus about 15 ms each to address and read = under 2 s even in sequence",
+  "Four branches limited near 100 mA each: 0.4 A worst case from the Pi 5 V pins"
+ ]
+}

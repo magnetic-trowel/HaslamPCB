@@ -1,0 +1,80 @@
+{
+ "domain": "src-hackaday",
+ "idea_id": "src-hackaday-01",
+ "length_band": "terse",
+ "summary": "Tool-bag 13.56 MHz generator for Curie-point induction irons, fed by USB-C PD or a 20-28 V battery.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/frank26080115/Hot-Wand",
+   "what": "README opened: F connector and 13.56 MHz handpieces, 20 V 5 A buck feeding the RF stage, 50-80 W expected, 65 W charger works but degraded, fan, hand-wound inductors"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/projects/13-56-mhz-rf-source-for-metcal-iron/",
+   "what": "Opened: 80-100 W peak into about 50 ohm, simulated 12 ohm hot tip, conflicting VSWR measurements, constant-voltage versus constant-current behaviour"
+  },
+  {
+   "url": "https://hackaday.com/2026/11/07/building-a-homemade-induction-soldering-iron/",
+   "what": "Opened: two DIY irons, 13.56 MHz with F connector, XT30 and USB-PD"
+  },
+  {
+   "url": "https://eleccelerator.com/hot-wand-the-rf-soldering-iron/",
+   "what": "Refused a direct fetch; known through the idea notes only: battery inrush sparks, back-feed protection, marginal passive cooling"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "usb-pd",
+  "power-buck",
+  "emi-source",
+  "thermal",
+  "hot-swap"
+ ],
+ "distinct_because": "A tens-of-watts tuned HF power stage must tolerate an undefined, temperature-switching load while a current-limited PD source and a battery share the same input.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "20 V USB PD or 20-28 V battery; adjustable RF stage rail; 12 V or 5 V gate drive; 3.3 V logic",
+ "max_current_A": 5,
+ "named_parts": [
+  "XT30",
+  "F connector",
+  "USB-C"
+ ],
+ "good_design_must": [
+  "Back-to-back blocking on both inputs with controlled turn-on for the battery",
+  "RF stage supply with current or power limit tied to the negotiated PD contract",
+  "Crystal-derived 13.56 MHz and a gate drive suited to it",
+  "Output network and MOSFET voltage margin that survive open and short, with detection that reduces drive",
+  "Reduction of drive when a hot tip lowers the impedance",
+  "Low-pass filtering that puts harmonics 40 dB down into 50 ohm, and a 50 ohm path to the F connector",
+  "Tank inductors placed away from PD controller, feedback nodes and each other, with heat path to case or fan",
+  "Low-loss C0G/RF capacitors rated for the circulating current"
+ ],
+ "traps": [
+  "Class E stage designed only for 50 ohm",
+  "Constant-voltage drive that raises power as the tip gets hot",
+  "Large input capacitance directly on the USB or XT30 input",
+  "X7R capacitors in the tank"
+ ],
+ "left_open": [
+  "power stage class and transistor type",
+  "regulator topology",
+  "PD controller",
+  "microcontroller or none",
+  "load sensing method",
+  "source priority when both are connected",
+  "coil construction"
+ ],
+ "arithmetic": [
+  "Assume 90 % regulator and 80 % RF stage: 72 % overall",
+  "Battery: 60 / 0.72 = 83 W, 4.2 A at 20 V",
+  "Charger: 20 V x 3 A = 60 W without a 5 A cable; x 0.72 = 43 W, so about 40 W",
+  "60 W into 50 ohm: 55 V rms, 1.1 A rms, 77 V peak",
+  "Waste at 60 W out: about 23 W, hence case and fan",
+  "40 W and 60 W are measured at the F connector into 50 ohm; handpiece loss is not in the budget"
+ ],
+ "notes": "Tip impedance is quoted as uncertain on purpose. Coils are hand-wound and the F connector is hand soldered. XT30 parts are in stock at JLCPCB.",
+ "slug": "curie-iron-rf-generator-portable",
+ "title": "Portable 13.56 MHz generator for Curie-point soldering irons"
+}

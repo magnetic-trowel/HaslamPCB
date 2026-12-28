@@ -1,0 +1,72 @@
+{
+ "slug": "see-through-matrix-party-glasses",
+ "title": "See-through LED glasses where the board is the frame",
+ "domain": "wearables",
+ "summary": "Spectacle-shaped slotted PCB with about 260 white LEDs on 3 mm slats, driven flicker-free from a power bank within a face-safe heat limit.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2021/06/18/led-matrix-glasses-built-with-the-help-of-graph-paper/",
+   "what": "Hand-wired matrix glasses, epoxy behind against light in the eyes; commenter reports good vision with a 3 mm row gap and warns of direct light"
+  },
+  {
+   "url": "https://mitxela.com/projects/fluid-pendant",
+   "what": "Small LED matrix lessons: via count, driver resistance and brightness"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "matrix-routing",
+  "odd-outline",
+  "thermal",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "The matrix wiring, supply and heat all have to pass along 3 mm slats between see-through slots, next to skin and eyes.",
+ "size_class": "XL",
+ "est_parts": 320,
+ "est_layers": 4,
+ "voltages": "4.4-5.25 V USB; 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Scan split and feed points planned so no column or row wire has to cross a slot",
+  "Constant-current drive with enough headroom for white LEDs at 4.4 V in, including row switch and slat copper drop",
+  "Ghosting suppressed (row discharge or blanking)",
+  "Driver clock supports above 1 kHz full-frame refresh with 16 levels",
+  "Hardware total-current limit under 500 mA that does not reset the MCU",
+  "Minimum load above 100 mA in dark frames, counted in the heat budget",
+  "Opaque board: black mask and copper behind LEDs, nothing lit at the rear",
+  "USB CC terminations if USB-C, ESD and hot-plug protection, cable strain relief to the board",
+  "Rounded outline, inside radii that a router can cut, slats supported against flex",
+  "Temperature or time-based cutoff independent of firmware, since a sustained draw just under the 500 mA limit exceeds the skin limit"
+ ],
+ "traps": [
+  "Sizing for 6 W because the power bank can supply it",
+  "Resistor-limited LEDs that change brightness with position",
+  "Slat ends and slot corners cracking LED joints",
+  "Power bank auto-off during dark passages",
+  "Light passing through bare FR-4 to the eye"
+ ],
+ "left_open": [
+  "driver chips and scan ratio",
+  "MCU",
+  "USB socket or captive cable",
+  "uprights and board thickness",
+  "layer count",
+  "LED size",
+  "how the minimum load is made"
+ ],
+ "arithmetic": [
+  "8 rows x (3+3) mm = 48 mm; 8 x 36 = 288 less nose = about 260",
+  "300 mA x 5 V = 1.5 W; about 100 cm2 total two-sided area x 10 W/m2K = 0.1 W/K, so 15 K rise, 40 C in a 25 C room; 6 W from the idea would be 60 K",
+  "All 260 on: under 1.15 mA average each. Text at 25 % lit, 65 LEDs: 4 mA average each = 260 mA",
+  "At 1:8 scan, 4 mA average = 32 mA pulses",
+  "1 kHz x 8 scans x 16 levels = 128 kHz greyscale step rate, 7.8 us per step",
+  "500 mA in 3 m loop of 28 AWG at 0.21 ohm/m = 0.32 V; 5.0 - 0.32 - connector and source tolerance gives the 4.4 V low end",
+  "100 mA minimum x 5 V = 0.5 W, inside 1.5 W",
+  "Sustained 500 mA x 5 V = 2.5 W, about 25 K rise at 0.1 W/K: 50 C in a 25 C room, over the 43 C limit, so the current cap alone is not enough"
+ ],
+ "length_band": "medium",
+ "idea_id": "wearables-24"
+}

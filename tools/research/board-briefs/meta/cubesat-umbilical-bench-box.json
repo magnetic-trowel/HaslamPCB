@@ -1,0 +1,65 @@
+{
+ "slug": "cubesat-umbilical-bench-box",
+ "title": "Umbilical box for our student satellite",
+ "domain": "space-highalt",
+ "summary": "Isolated ground-support box that powers and charges a 2S CubeSat through its umbilical, bridges USB to UART, CAN and SWD, and logs pack current from 0.1 uA to 2 A without disturbing the bus.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://static1.squarespace.com/static/5418c831e4b0fa4ecac1bacd/t/62193b7fc9e72e0053f00910/1645820809779/CDS+REV14_1+2022-02-09.pdf",
+   "what": "CubeSat Design Specification 14.1: umbilical and remove-before-flight pin inside the access port, battery protection during charging, inhibit rules"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "isolation-signal",
+  "precision-adc",
+  "battery-charging",
+  "usb-fs",
+  "safety-interlock"
+ ],
+ "distinct_because": "A seven-decade series ammeter that must not dip the bus on a sudden load step sits in an isolated domain with a charger and logic links, all of which must neither leak into the reading nor back-feed a dead satellite.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "24 V in; isolated 6.0-8.4 V adjustable plus headroom rail, analog and logic rails; USB 5 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Galvanic barrier across power, USB or serial data with clear spacing, with the satellite ground separate from both the laptop and the adapter",
+  "Autoranging shunt with a fast hardware bypass that limits burden to 100 mV on a microsecond load step",
+  "Pack-to-bus switch that blocks both directions and is off without power",
+  "Supply output blocked so its reverse leakage is well under 0.1 uA when off",
+  "Independent per-cell overvoltage trip and stop button that open the power path without the processor",
+  "Remote sensing at the pack with safe behaviour if a sense wire opens",
+  "Signal drivers powered or gated from the satellite's 3.3 V reference, with leakage under 1 uA into an off satellite, including CAN and SWD",
+  "Protection devices on pack and bus pins chosen for leakage, or placed where the meter does not count them",
+  "High-impedance nodes guarded and kept away from the isolated converter's switching currents",
+  "Charging refused on thermistor out of range"
+ ],
+ "traps": [
+  "Burden glitch: firmware range switching is far too slow for a microsecond load step",
+  "TVS, dividers or the idle supply output add microamps that look like inhibit leakage",
+  "Idle-high UART or debug lines power the satellite through its protection diodes",
+  "Common-mode current from the isolated converter returns through the microamp measurement"
+ ],
+ "length_band": "long",
+ "left_open": [
+  "ammeter topology and number of ranges",
+  "which side of the barrier the processor sits on",
+  "isolated converter topology",
+  "how the cell trip is made",
+  "USB class arrangement",
+  "D-sub pin allocation",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Range: 2 A / 0.1 uA = 2e7, about 7.3 decades, so more than one shunt range is needed",
+  "100 mV at 2 A = 50 mohm total for switch, shunt and copper in the box, measured at the D-sub so the club's cable is excluded",
+  "Cable: 6 m round trip of 0.5 mm2 is about 0.2 ohm, 0.4 V at 2 A, so the supply needs about 9 V and remote sense",
+  "Power: 9 V x 2 A = 18 W; with about 80 % through isolation and regulation, 23 W or about 1 A from 24 V, inside 60 W",
+  "0.5 % of 8.4 V = 42 mV, 21 mV per cell, clear of the 4.3 V trip",
+  "Log: 1000 samples/s x 8 bytes = 64 kbit/s; two UARTs at 921.6k plus CAN at 1 Mbit/s total about 3 Mbit/s one way, workable on USB full speed"
+ ],
+ "idea_id": "space-highalt-22"
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "eight-string-combiner-shunt-monitor",
+ "title": "String current monitor for a 1000 V rooftop combiner box",
+ "domain": "solar-power",
+ "summary": "Shunt-based monitor for eight 15 A strings on the live positive bar of a 1000 V array, with bus voltage, arrester status and isolated Modbus.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://leviton.com/content/dam/leviton/lighting-controls/controls/brands/obvius/discontinued-products/Datasheet-A89DC-08B.pdf",
+   "what": "Read: eight-string Hall monitor, +/-50 A, 1 % of full scale (0.5 A), 24 V 382 mA, RS-485 isolated"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-01590",
+   "what": "Read: isolated high-side current sensing for combiner boxes, sub 1 %, 1200 V limited by the DC/DC transformer; grounded or ungrounded arrays"
+  },
+  {
+   "url": "https://fimer.com/sites/default/files/910.400.236GB%20REV00%20Combiner%20boxes%20string%20%20monitoring%201000V%20datasheet.pdf",
+   "what": "Read: commercial 1000 V string monitor, +/-25 A Hall sensing, 0.5 % of full scale, dry-contact input"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "isolation-signal",
+  "precision-adc",
+  "high-current",
+  "power-isolated"
+ ],
+ "distinct_because": "Eight microvolt-accurate shunts share one live 1000 V bar that also merges 120 A, so precision, bus heat and a reinforced barrier with isolated power meet on one board.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "1000 V DC array; 18-30 V in; isolated low-voltage rails",
+ "max_current_A": 150,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced creepage and clearance for 1000 V DC with pollution degree and material group stated (IEC 60664-1, group IIIa: about 32 mm at PD3, which dust and condensation imply; about 20 mm only if coating or sealing justifies PD2; less only with a better material group)",
+  "Isolators and transformer whose own package creepage and working-voltage rating meet the same barrier",
+  "Kelvin sensing on low-tempco shunts with offset of a few tens of microvolts or less",
+  "Common averaging window for all eight channels, with rejection of mains and inverter ripple",
+  "Divider for bus voltage built from several resistors in series with adequate voltage rating",
+  "Shunts and inputs that withstand about 100 A reverse until the fuse opens",
+  "120 A path sized for 75 C air, with added copper if needed",
+  "Isolated supply budget within the 3 W at 18-30 V, RS-485 with surge protection and fail-safe biasing"
+ ],
+ "traps": [
+  "8 mm SOIC isolators assumed adequate for reinforced 1000 V DC",
+  "Shunt taps that include bus copper drop, so one string's reading depends on the others",
+  "Treating the arrester contact as part of the high-voltage side",
+  "Unidirectional sensing that saturates or is destroyed on reverse current"
+ ],
+ "length_band": "medium",
+ "idea_id": "solar-power-04",
+ "left_open": [
+  "Shunt value",
+  "ADC arrangement and which side the MCU is on",
+  "Isolated power topology",
+  "Bus voltage measured on hot or low side",
+  "Copper bar or heavier foil",
+  "Connector types",
+  "How address and baud rate are set"
+ ],
+ "arithmetic": [
+  "8 x 15 A = 120 A; 8 x 19 A = 152 A",
+  "0.5 W at 15 A allows 2.2 mohm; 1 mohm burns 0.23 W and gives 15 mV",
+  "1 % at 3 A = 30 mA = 30 uV on 1 mohm",
+  "5 % loss on a 10 A string = 0.5 A, equal to the Hall monitor's error",
+  "Seven strings x 15 A = 105 A into a shorted string",
+  "Creepage at 1000 V, group IIIa: basic 10 mm at PD2, 16 mm at PD3; doubled for reinforced = 20 and 32 mm",
+  "24 V 3 W = 125 mA; at 18 V 167 mA"
+ ]
+}

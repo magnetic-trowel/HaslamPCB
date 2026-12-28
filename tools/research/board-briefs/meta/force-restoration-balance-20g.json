@@ -1,0 +1,76 @@
+{
+ "slug": "force-restoration-balance-20g",
+ "title": "Controller for a 20 g force-restoration balance",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-07",
+ "summary": "Optical null sensing, linear bipolar coil drive and ppm-level coil current measurement for a 20 g x 0.1 mg teaching-lab balance.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://industrialmonitordirect.com/blogs/knowledgebase/diy-01-mg-precision-scale-electromagnetic-force-restoration",
+   "what": "DIY balance: 110 ohm coil, 45 mA, 10 ohm shunt, magnet about 0.1 %/C, 100 ug from 0.5 C gradient, no PWM; several sums inconsistent (45 mA x 110 ohm leaves no headroom on its 5 V supply)"
+  },
+  {
+   "url": "https://hackaday.com/2016/09/30/diy-watt-balance-redefines-your-kilograms-from-scratch",
+   "what": "DIY coil balance with shadow sensor; readers raise temperature, nearby metal and local gravity"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1412.1699",
+   "what": "Tabletop watt balance with NdFeB ring magnets, coils and shadow sensor; about 1 % at gram level"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2007.09571",
+   "what": "Search result: shadow sensor about 0.5 nm/rtHz at 1 Hz, LED intensity noise dominant at low frequency"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "photodiode",
+  "low-noise-analog",
+  "thermal",
+  "sensor-placement",
+  "inductive-load"
+ ],
+ "distinct_because": "The board is itself part of the mechanism: an optical slot sensor, a bipolar coil servo and a 5 ppm current measurement share a chamber where their own heat disturbs the weighing.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "12 V in (survives 24 V and reversal); analogue and 3.3 V rails",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil driver is linear, bipolar, free of crossover dead band and stable into 110 ohm / 5 mH, giving +/-45 mA with a warm coil (about 5.6 V plus sense drop)",
+  "Current sense resistor is low-tempco, Kelvin connected, with self-heating times tempco below about 5 ppm from zero to full current",
+  "Two detectors or an equivalent ratio scheme cancel LED intensity drift, and room light and 100 Hz flicker are rejected",
+  "LED and detectors face each other across the vane slot in a workable package, at a stated beam height above the board with the matching vane edge or window described, symmetric and away from the driver and regulators",
+  "Current ADC and its reference resolve 0.22 uA in a 44 mA span, with averaging to fit 3 s settling",
+  "Magnet thermistor channel resolves 1-2 mK with low, constant self-heating",
+  "Loop bandwidth 10-15 Hz with attenuation at 90 Hz; actuator quantisation does not cause limit cycling",
+  "Input tolerates 24 V and reversal; total dissipation in the chamber under 1 W"
+ ],
+ "traps": [
+  "PWM or class-D coil drive, or a class-B stage with crossover at mid-scale (10 g)",
+  "Single photodiode against a fixed threshold, so LED ageing moves the null",
+  "A 16-bit DAC driving the coil directly: 90 mA/65536 = 1.4 uA, or 6 digits per step",
+  "USB ground current flowing through the sense resistor's return"
+ ],
+ "arithmetic": [
+  "10 g x 9.81 = 98 mN; /4.5 N/A = 21.8 mA each way; 0.1 mg = 0.98 uN = 0.22 uA",
+  "0.22 uA / 43.6 mA = 5 ppm = 1 in 200,000",
+  "Coil heat: (21.8 mA)^2 x 110 = 52 mW, against 209 mW for an unbiased 43.6 mA design",
+  "45 mA x 125 ohm (warm) = 5.6 V, inside a 12 V supply with bridge or split rails",
+  "Null shift: 5 N/m x 0.2 um = 1 uN = 0.1 mg",
+  "Magnet: 0.1 %/C x 20 g span = 20 mg/C; +/-10 mg/C at the ends; 2 mK = 0.04 mg over the span",
+  "Free resonance: sqrt(5 N/m / 0.056 kg)/2pi = 1.5 Hz, credible for a small lever",
+  "Sense resistor: current is zero at 10 g and +/-21.8 mA at the ends, so its heating is equal at empty and full; 10 ppm x 10 g = 0.1 mg at either end, and a two-point calibration hides part of it, leaving a cubic residue between"
+ ],
+ "length_band": "long",
+ "left_open": [
+  "analogue or digital loop",
+  "detector arrangement and vane shape",
+  "current-sense part and ADC",
+  "coil driver topology",
+  "processor",
+  "USB isolation or other grounding scheme"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "hybrid-motor-stand-recorder",
+ "title": "Test stand data box, needed before our spring firing",
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-16",
+ "length_band": "short",
+ "summary": "Synchronous thrust, pressure and temperature recorder for a student hybrid motor stand, with six valve outputs and a hardware stop chain.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://psas.pdx.edu/",
+   "what": "University group building liquid engines and an open minimal test stand"
+  },
+  {
+   "url": "https://github.com/waterloo-rocketry",
+   "what": "Student team with separate remote launch control and data tools"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1278.pdf",
+   "what": "Eight-channel simultaneous delta-sigma ADC class: up to 144 kS/s, bandwidth 0.49 x data rate"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "inductive-load",
+  "isolation-signal",
+  "safety-interlock",
+  "ethernet"
+ ],
+ "distinct_because": "10 uV bridge data must stay clean while the same board switches 6 A of solenoids and a software-free stop chain controls them.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "24 V in; 10 V excitation; 5 V sensors; 3.3 V logic",
+ "max_current_A": 7,
+ "named_parts": [],
+ "good_design_must": [
+  "Ratiometric or remotely sensed six-wire bridge measurement, not a fixed 10 V assumed at the cell",
+  "Simultaneous-sampling ADC for thrust and all four pressures with anti-alias filtering and a common clock",
+  "Thermocouple inputs isolated or otherwise tolerant of several volts between stand and box, with cold-junction sensing at the terminals",
+  "Fused or current-limited high-side valve outputs with fast flyback energy handling and open/short diagnostics per channel",
+  "Stop loop directly removes valve power through hardware, latched, fail-safe on wire break; independent hardware timeouts for link and processor; loop input protected for a 90 m outdoor cable",
+  "Separate power filtering so the logger and front end ride through valve transients and stay alive after a stop",
+  "RAM buffering larger than a 250 ms card stall at full rate",
+  "Current-limited 5 V supply for each transducer cable"
+ ],
+ "traps": [
+  "Valve return current flowing through the analogue reference",
+  "Plain freewheel diodes that slow valve closing",
+  "Stop button read only by the processor",
+  "Tying grounded thermocouples to the bridge ground"
+ ],
+ "left_open": [
+  "ADC and amplifier",
+  "isolation boundary",
+  "processor and Ethernet PHY",
+  "valve driver type and clamp voltage",
+  "stop chain implementation",
+  "connector pin counts",
+  "board size",
+  "where the deliberate reset is made"
+ ],
+ "arithmetic": [
+  "2 mV/V x 10 V = 20 mV; 0.05 % = 10 uV",
+  "10 V / 350 ohm = 28.6 mA; 40 m loop of 24 AWG at 0.084 ohm/m = 3.4 ohm, about 1 % error without sense wires",
+  "Data: 5 channels x 10 kS/s x 3 bytes = 150 kB/s; 250 ms stall = 38 kB plus margin; 10 min = 90 MB",
+  "10 kS/s gives 4.9 kHz usable at 0.49 x rate, above 3 kHz",
+  "Valves 6 x 1 A = 6 A = 144 W of a 240 W supply",
+  "90 m is inside the 100 m copper Ethernet limit",
+  "Noise: 350 ohm is 2.4 nV/rtHz, 0.13 uV RMS in 3 kHz; amplifier noise and valve coupling, not the bridge, set the 10 uV limit"
+ ]
+}

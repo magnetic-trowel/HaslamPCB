@@ -1,0 +1,63 @@
+{
+ "slug": "valve-portable-90v-battery-pack",
+ "title": "90 V and 1.5 V battery replacement for valve portables",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-03",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Cell-powered 90 V and 1.5 V supply for battery valve radios that wakes on the radio's own switch and is inaudible to an AM receiver centimetres away.",
+ "sources": [
+  {
+   "url": "https://www.dos4ever.com/battery/battery.html",
+   "what": "Opened: build log; 10 mA anode load, 470 ohm bias resistor giving 4.7 V, five NiMH cells, rattle from fast edges in a 50 Hz inverter, ripple audibility tests, auto on/off concept, shock from charged capacitor"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Battery_(vacuum_tube)",
+   "what": "Opened: 90 V was a typical B battery voltage for valve equipment"
+  }
+ ],
+ "challenges": [
+  "emi-sensitive",
+  "battery-ultra-low-power",
+  "power-boost",
+  "power-isolated",
+  "high-voltage"
+ ],
+ "distinct_because": "Topology and frequency are chosen by what a 150 kHz-1.6 MHz receiver centimetres away can hear, while two outputs with unequal negatives must both detect an external switch from sleep.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "5-7.25 V in; 90 V, 1.45 V out",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "HT negative galvanically separate from LT negative and the cells (or an equivalent that tolerates several volts between them)",
+  "Controlled slow switching edges and a frequency plan that considers LW, MW and the 455 kHz IF, with filtering on input and both outputs",
+  "LT rail hard-limited below 1.6 V in start-up, load removal and single regulator fault or transient",
+  "Wake detection from switch closure on either output with total sleep draw at or below 20 uA",
+  "Sleep terminals at only a few volts and active discharge of HT storage within 5 s",
+  "HT current limit around 25 mA that survives a continuous short",
+  "Reverse-cell protection and undervoltage cutoff near 5 V",
+  "HT capacitors and spacing rated for well over 90 V"
+ ],
+ "traps": [
+  "Commoning HT- and LT-, which shorts the radio's grid bias",
+  "Generic boost converter at hundreds of kHz with harmonics across the dial",
+  "Assuming a low switching frequency is quiet without slowing the edges",
+  "A bleed resistor across HT that ruins wake sensing or sleep current"
+ ],
+ "left_open": [
+  "low-frequency transformer inverter or slew-controlled higher-frequency converter",
+  "filament buck or linear regulation",
+  "wake sensing method",
+  "MCU or discrete logic",
+  "shielding"
+ ],
+ "arithmetic": [
+  "90 V x 10 mA = 0.90 W; 1.45 V x 125 mA = 0.18 W; total 1.08 W",
+  "5 x 1.2 V x 4.5 Ah = 27 Wh, 90 % usable 24.3 Wh; 12 h allows 2.0 W input, so 54 % overall efficiency suffices; 260 mA at 70 %",
+  "470 ohm x 10 mA = 4.7 V bias",
+  "20 uA for a year = 0.18 Ah, far below cell self-discharge",
+  "25 mA short from a 90 V source limited at low output voltage; stored energy at 47 uF = 0.19 J"
+ ]
+}

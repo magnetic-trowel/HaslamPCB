@@ -1,0 +1,64 @@
+{
+ "slug": "garage-gate-battery-weekly-test",
+ "title": "Garage gate backup that tests its own battery",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-10",
+ "length_band": "terse",
+ "summary": "12 V gate-opener backup with temperature-compensated float charging, gapless changeover and a weekly loaded battery test.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://batteryuniversity.com/article/bu-403-charging-lead-acid",
+   "what": "Opened: float 2.25-2.30 V/cell, -3 mV/cell/K, sealed types less tolerant of overcharge"
+  },
+  {
+   "url": "https://www.power-sonic.com/product/ps-1270/",
+   "what": "Opened: 12 V 7 Ah AGM; float 13.50-13.80 V at 20 C with -18 mV/C, initial charging current 2.1 A, internal resistance 33 mohm"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "redundancy",
+  "thermal",
+  "inductive-load"
+ ],
+ "distinct_because": "The backup must prove its battery under real load on a schedule, dumping the heat safely, while staying ready to carry the gate at any instant.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "15 V in; 10.8-14.2 V battery; 3.3 or 5 V logic",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Low-drop changeover that takes 3 A from the battery with no break and does not let the 15 V adapter flow uncontrolled into the battery",
+  "Float voltage near 13.65 V at 20 C with -18 mV/K, sensed at or near battery temperature and not beside the test load",
+  "Charge current limited so that gate plus charging stays under 5 A and charging under 2.1 A",
+  "Test load rated for its pulse energy or steady power, with a firm time limit and protection if its switch or firmware sticks",
+  "Test ends at once when mains fails or the gate draws current",
+  "True low-voltage disconnect with microamp-level residual drain and no oscillation as the battery recovers",
+  "Reverse-battery protection and a fuse in the battery path"
+ ],
+ "traps": [
+  "Testing the battery by switching the adapter away from the gate, so a dead battery drops the gate",
+  "Judging the battery from its open-circuit or float voltage",
+  "Temperature sensor heated by the test resistor or charger, lowering the float voltage",
+  "Cut-off at 10.8 V that leaves the electronics discharging the battery for weeks"
+ ],
+ "left_open": [
+  "linear or switching charger",
+  "resistor, transistor or other test load, and duration",
+  "pass/fail criterion",
+  "microcontroller choice",
+  "whether to use an absorption stage",
+  "fuse type",
+  "whether the gate gets adapter voltage directly"
+ ],
+ "arithmetic": [
+  "3 A x 12 V = 36 W during test; 60 s would be about 2.2 kJ",
+  "3 A gate + 0.7 A charge = 3.7 A, below the 5 A adapter",
+  "Float 13.65 V at 20 C: 14.01 V at 0 C, 13.29 V at 40 C; a 15 V adapter at -5 % is 14.25 V, so the charger needs under about 0.24 V drop at the low float current",
+  "Linear charging from 15 V into 11 V at 0.7 A = 2.8 W",
+  "At 3 A from 7 Ah: roughly 1.5-2 h of continuous movement, far more in real use",
+  "10.8 V cut-off leaves 0.3 V for wiring and switch above the opener's 10.5 V"
+ ]
+}

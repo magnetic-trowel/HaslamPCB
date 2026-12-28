@@ -1,0 +1,71 @@
+{
+ "slug": "quadrant-fine-sun-sensor",
+ "title": "Fine sun sensor head, 20 mm square",
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-05",
+ "length_band": "terse",
+ "summary": "CubeSat sun sensor head digitising four quadrant photocurrents to about 0.1 percent of total and answering over RS-485.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/",
+   "what": "Opened. Sun sensor survey: commercial digital units of 3 to 5 g and under 15 mW claim 0.1 to 0.15 degree over about +/-55 degrees"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/s5980_etc_kpin1012e.pdf",
+   "what": "Opened. S5980: 5 x 5 mm in 4 segments, 8.8 x 10.6 mm package, -40 to +100 C, dark current 2 nA max at 10 V reverse, 1.15 times per C"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "precision-adc",
+  "sensor-placement",
+  "mechanical-constraint",
+  "fine-pitch",
+  "harsh-environment"
+ ],
+ "distinct_because": "A ratio of four microamp currents must hold to 0.1 percent of total over temperature while the diode position is itself part of the optics.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3.3 V +/-5 % in; quiet analog supply and reference on board",
+ "max_current_A": 0.06,
+ "named_parts": [
+  "Hamamatsu S5980"
+ ],
+ "good_design_must": [
+  "Quadrants held at or very near zero bias, or leakage otherwise removed",
+  "Four matched channels with low-tempco gain resistors and full scale above 60 uA",
+  "Simultaneous sampling or a common hold of all four channels",
+  "Diode active centre at the centroid of the mounting hole pattern, so that thermal expansion of board and window plate cancels",
+  "Front face free of parts taller than the diode, connector on the back",
+  "RS-485 driver enabled only while replying so average stays under 30 mW",
+  "No wet electrolytics; low-outgassing connector and materials",
+  "Board temperature measured near the diode"
+ ],
+ "traps": [
+  "Reverse-biasing the diode for speed",
+  "Placing the package body centre rather than the active area without checking the offset",
+  "Continuously enabled RS-485 driver breaking the power budget",
+  "Single ended rail leaving no headroom at zero current"
+ ],
+ "left_open": [
+  "amplifier and ADC architecture",
+  "MCU",
+  "connector and pinout",
+  "mounting hole size and pattern",
+  "baud rate and protocol",
+  "termination location",
+  "radiation approach (not stated by customer)"
+ ],
+ "arithmetic": [
+  "Window 2.5 x 2.5 mm x 1360 W/m2 = 8.5 mW; about 0.4 A/W gives 3.4 mA, about 5 % filter gives 170 uA total, 40 uA each",
+  "Spot shift 0.7 mm x tan 0.1 deg = 1.2 um",
+  "Ratio slope 0.7/1.25 x pi/180 = 0.0098 per degree, so 0.1 deg = 0.1 % of 160 uA = 160 nA",
+  "55 deg: shift 1.0 mm, spot edge at 2.25 mm, still inside the 2.5 mm half-width",
+  "Range over field: about 9 % x 0.5 x 0.57 x 160 = 4 uA low; about 55 uA at mid-angle",
+  "Dark current at 80 C: 1.15^55 = 2180; 0.3 nA typ gives 0.65 uA, 2 nA max gives 4.4 uA at 10 V reverse",
+  "Reply of 20 bytes at 115200 = 1.7 ms x 20 Hz = 3.5 % duty; about 110 mW driving 60 ohm averages 4 mW"
+ ],
+ "notes": "The idea's unfiltered pinhole and 5 to 100 uA range did not match a full window; a filtered window was specified. S5980 has no JLCPCB stock, so it is customer supplied and hand or consigned fitted. 0.4 A/W solar-averaged responsivity is an engineering estimate."
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "six-servo-esp32-carrier-stall-proof",
+ "title": "ESP32 carrier that shrugs off jammed servos",
+ "domain": "easy-small-hosts",
+ "summary": "Socketed ESP32-DevKitC carrier with a 6 V 6 A servo rail, separate logic feed and safe coexistence of battery and USB.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+   "what": "one and only one supply option; 38-pin header; pins tied to the SPI flash"
+  },
+  {
+   "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+   "what": "25.40 mm between header rows, 27.94 mm board width"
+  },
+  {
+   "url": "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf",
+   "what": "USB VBUS reaches the 5 V pin through a series Schottky (BAT760)"
+  },
+  {
+   "url": "https://www.towerpro.com.tw/product/mg996r/",
+   "what": "4.8-6.6 V, 1400 mA stall current"
+  },
+  {
+   "url": "https://forum.arduino.cc/t/esp32-dev-module-rebooting-while-using-mx1508/1401065",
+   "what": "user with ESP32 resets when motors and a servo share the supply"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "inductive-load",
+  "thermal",
+  "level-shifting"
+ ],
+ "distinct_because": "Three supply states (battery, USB, both) meet a servo rail that may be overloaded on purpose while a plug-in module stays up.",
+ "size_class": "M",
+ "est_parts": 62,
+ "est_layers": 2,
+ "voltages": "7-15 V in; 6 V servo; 5 V logic; 3.3 V from the DevKit",
+ "max_current_A": 8.4,
+ "named_parts": [
+  "ESP32-DevKitC V4"
+ ],
+ "good_design_must": [
+  "Logic converter fed from ahead of the servo converter, with holdup or a blocking element against battery dips",
+  "5 V feed blocks reverse current when only USB is present, and USB cannot reach the servo rail",
+  "Servo converter stays in regulation from 7 V to 6 V at 6 A, with a defined current limit",
+  "Reverse battery protection rated for the full input current",
+  "Servo buffers with defined low state during boot and no flash or strapping pin misuse",
+  "Copper and package handle about 4 W loss without a fan",
+  "Correct 25.4 mm socket spacing with USB and buttons reachable and antenna end kept clear of copper"
+ ],
+ "traps": [
+  "Single converter for both loads",
+  "Converter with too much dropout for 6 V from 7 V",
+  "Feeding the 5 V pin directly in parallel with USB",
+  "Routing servo return current through the DevKit socket ground"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-small-hosts-01",
+ "left_open": [
+  "pin choice",
+  "5 V ORing method",
+  "overload behaviour of the servo rail (limit, foldback, retry)",
+  "board size",
+  "battery connector and fuse"
+ ],
+ "arithmetic": [
+  "6 x 1.4 A = 8.4 A stalled against 6 A continuous",
+  "6 V x 6 A = 36 W; at 90 % input 40 W, 4 W loss; 5.7 A from 7 V",
+  "Overload 6 V x 8.4 A = 50 W, about 8 A from 7 V",
+  "Logic 5 V x 0.6 A = 3 W, 0.5 A from 7 V",
+  "Duty 6/7 = 86 % before drops"
+ ]
+}

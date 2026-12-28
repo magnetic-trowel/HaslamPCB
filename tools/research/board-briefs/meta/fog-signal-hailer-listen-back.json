@@ -1,0 +1,76 @@
+{
+ "slug": "fog-signal-hailer-listen-back",
+ "title": "Fog signal and loudhailer that listens through its own horn",
+ "domain": "marine-rv",
+ "summary": "A 10-32 V boat instrument that sounds timed fog signals and speech at 30 W through a mast horn, then uses that horn as a sub-millivolt microphone.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/33/83.35",
+   "what": "restricted-visibility patterns: one prolonged, two prolonged about 2 s apart, one prolonged plus two short, at most 2 minutes apart"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/33/83.32",
+   "what": "prolonged blast 4 to 6 s, short blast about 1 s"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/33/86.01",
+   "what": "whistle fundamental 250-700 Hz for vessels under 75 m"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/33/83.33",
+   "what": "vessels under 12 m need only an efficient sound means; manual sounding must remain possible where automatic equipment is fitted"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "low-noise-analog",
+  "power-boost",
+  "emi-sensitive",
+  "long-cable",
+  "automotive-transient"
+ ],
+ "distinct_because": "One unshielded pair is alternately a 44 V peak-to-peak bridge output and a sub-millivolt microphone input, with a 200 ms silent handover.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "10-32 V in; amplifier rail about 24-32 V; 5 V, 3.3 V",
+ "max_current_A": 8,
+ "named_parts": [],
+ "length_band": "medium",
+ "idea_id": "marine-rv-23",
+ "good_design_must": [
+  "Amplifier rail high enough for 22 V peak at the horn plus losses over 10-32 V, including 20-24 V input",
+  "Output stage and converter rated for 32 V operation plus the clamped transient level",
+  "Isolation of the preamp in transmit that is fail-safe unpowered and in reset, backed by input clamping",
+  "Bridge truly silent or disconnected in listen, with converter noise kept out by filtering, frequency choice or stopping it",
+  "Differential, RF-filtered listening input for a long unshielded pair next to a 25 W VHF feed",
+  "Input bulk capacitance and inductor sized for current pulsating at twice the tone frequency at 10 V",
+  "Short to ground, short to supply and across-load protection, plus DC detection on the horn",
+  "Horn button path that overrides the timer"
+ ],
+ "traps": [
+  "Assuming a grounded horn wire when the amplifier output is a bridge",
+  "Leaving the class-D output filter or its snubbers loading and injecting noise into the listening input",
+  "Boost only just able to deliver average power, sagging at tone peaks from 10 V",
+  "Relay or solid-state switch opened before the horn current has decayed"
+ ],
+ "left_open": [
+  "relay or solid-state changeover",
+  "converter topology and whether it stops in listen",
+  "amplifier type",
+  "controller or logic for tones and timing",
+  "AGC method",
+  "connector types",
+  "how the owner sets the repeat interval and tone pitch"
+ ],
+ "arithmetic": [
+  "sqrt(30 W x 8 ohm) = 15.5 V rms, 21.9 V peak, 44 V peak-to-peak; 2.7 A peak",
+  "At 10 V: 30 W / 0.8 = 37.5 W, 3.75 A average, pulsating to about 7.5 A at twice the tone frequency",
+  "Listen level: shout 90 dB SPL at 1 m gives 56 dB at 50 m = 4e-7 W/m2; 0.03 m2 horn mouth at 20 percent efficiency = 2.4 nW available; open-circuit V = sqrt(4 x 2.4e-9 x 8) = 0.28 mV",
+  "20 log(21.9 V / 0.28 mV) = 98 dB",
+  "2 uV over 3.1 kHz = 36 nV/rtHz; horn thermal noise about 20 nV rms, so it is achievable",
+  "0.28 mV over 2 uV = 43 dB signal to noise",
+  "Echo at 200 ms = 34 m range; sailing pattern is 7 s of tone per 120 s, 2.2 W average at 37.5 W"
+ ]
+}

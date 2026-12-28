@@ -1,0 +1,69 @@
+{
+ "slug": "solar-immersion-heater-matcher",
+ "title": "Box to run an ordinary immersion heater straight from solar panels",
+ "domain": "solar-power",
+ "idea_id": "solar-power-11",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "1.9 kW PV-direct maximum-power matcher for an 18 ohm immersion element with independent single-fault-tolerant DC cutoff.",
+ "sources": [
+  {
+   "url": "https://www.mdpi.com/1996-1073/18/4/792",
+   "what": "Opened: 470 W modules at 42.69 V and 11.1 A feeding an 18 ohm element directly; losses against true maximum-power operation"
+  },
+  {
+   "url": "https://www.hackster.io/stevetearle/loadmaster-xp-a-smart-pv-mppt-solar-hot-water-controller-4a813f",
+   "what": "From the idea notes, search result summary only: DC through AC-rated thermostats arcs and welds contacts"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-buckboost",
+  "thermal",
+  "creepage",
+  "safety-interlock",
+  "redundancy"
+ ],
+ "distinct_because": "A fixed resistor load makes the converter ratio follow sunlight, and a shorted switch feeds the tank directly, so an independent DC break that really interrupts 225 V is as important as the converter.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "0-225 V DC in; about 30-185 V DC out; low-voltage control rails",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Power devices and capacitors rated with margin above 225 V plus switching overshoot (400 V class or better)",
+  "Continuous MPPT from 50 W to 1.9 kW across 16-20 ohm loads, stable during rapid cloud",
+  "Independent hardware overtemperature path with a break element rated for 225 V DC, 12 A or a justified blow or trip scheme for a current-limited source",
+  "Cutoff works with the main switch shorted and fails safe on open sensor",
+  "Normal shutdown removes current electronically before contacts open",
+  "Thermostat loop low energy, isolated or insulated from PV potential",
+  "Insulation-to-earth monitoring of both floating poles",
+  "Loss budget within 76 W at full power (96 %), with insulated devices heatsinked to the case at 40 C ambient",
+  "Isolation of touchable control circuitry, with creepage for 225 V DC working voltage"
+ ],
+ "traps": [
+  "Relying on a fuse: a PV string gives only about 12 A into a short, so a normally rated fuse never blows",
+  "An AC-rated relay as the DC break",
+  "Sharing one sensor, processor or supply between regulation and overtemperature cutoff",
+  "Assuming the element resistance matches the array under cloud"
+ ],
+ "left_open": [
+  "buck-only against buck-boost",
+  "switching frequency and device technology",
+  "DC break technology and reset method",
+  "leakage detection method",
+  "microcontroller and display",
+  "board size",
+  "leakage trip threshold and case size"
+ ],
+ "arithmetic": [
+  "4 x 42.7 V = 171 V; x 11.1 A = 1.9 kW; matched load 15.4 ohm",
+  "At 1.9 kW 18 ohm needs 185 V, 10.3 A: slight boost; at 500 W, 95 V: buck",
+  "Step-down only at full sun: 18 ohm load line meets the module curve near 178 V, 9.9 A, about 1.76 kW, roughly 93 % of maximum (estimate)",
+  "At 3 A string current unmatched 18 ohm gives 54 V and 162 W against roughly 510 W available",
+  "Open circuit about 51 V per module (typical, not in source) x 4 = 204 V, +9.5 % at -10 C = 223 V",
+  "96 % of 1.9 kW leaves 76 W maximum loss",
+  "20 ohm element at 1.9 kW needs 195 V, 9.7 A; 16 ohm needs 174 V, 10.9 A. 76 W with about 35 K case rise needs about 0.46 K/W, a large finned case but passive"
+ ]
+}

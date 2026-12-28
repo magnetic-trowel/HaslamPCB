@@ -1,0 +1,71 @@
+{
+ "slug": "pressure-pitch-electrolarynx-driver",
+ "title": "Hand-held voice buzzer with a squeeze-for-pitch button",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-11",
+ "length_band": "medium",
+ "summary": "Handheld electrolarynx board driving an impact transducer with shaped amp-level pulses whose rate follows thumb force, from one 14500 cell.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrolarynx",
+   "what": "Monotone buzz, telephone callers taking the user for a computer, history of pressure-button pitch control"
+  },
+  {
+   "url": "https://patents.google.com/patent/US10154899",
+   "what": "Transducer pitch ranges of voices, 9 V battery supply, audible low-battery warning, microcontroller pulse generation"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "power-boost",
+  "mixed-signal",
+  "battery-charging",
+  "odd-outline",
+  "safety-interlock"
+ ],
+ "distinct_because": "A pulsed impact load of amps from a tiny cell shares a 22 mm wide board with a force reading whose error is heard as pitch warble, and release must stop it in hardware.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 8-10 V or so pulse reservoir; 3.3 V logic",
+ "max_current_A": 2,
+ "named_parts": [
+  "14500 Li-ion cell"
+ ],
+ "good_design_must": [
+  "Raise the pulse supply above 2 A x 4 ohm plus drops (about 9 V or more) and deliver pulses from local storage, so cell current is averaged and limited",
+  "Force measurement ratiometric or on a separately filtered rail, and sampled synchronously away from the kick",
+  "Hardware path from release of the button to drive disable that does not pass through firmware",
+  "Independent hardware limit on pulse duration or average coil current",
+  "Controlled decay or active braking of the coil with energy returned or clamped within ratings",
+  "Power-path charging for a small 14500 cell with a suitable charge current, protection against deep discharge and correct USB-C sink termination; charging blocked when the cell is below about 0 °C, since the device is used at -5 °C and can be plugged in there",
+  "Standby in the microamp range with the button touch waking the board fast enough for a 10 ms start",
+  "22 mm wide layout with coil, plunger sensor and USB placed where the body needs them and tall reservoir parts under 6 mm"
+ ],
+ "traps": [
+  "Driving straight from the cell: 4.2 V into 4 ohm gives about 1 A at best",
+  "Treating it as an audio amplifier load",
+  "Reservoir recharge current drawn in one gulp so the cell sags in time with the pitch",
+  "Relying on a firmware watchdog alone to silence it"
+ ],
+ "arithmetic": [
+  "2 A x 4 ohm = 8 V; L/R = 75 us, so current settles well within a 0.5 ms pulse",
+  "Normal: 0.5 ms x 110 Hz x 1.5^2 x 4 = 0.50 W; loudest 1 ms x 120 Hz x 2^2 x 4 = 1.92 W",
+  "2.5 h x (0.50/0.75 + 0.1 W) = 1.9 Wh against 0.8 Ah x 3.6 V = 2.9 Wh, about 65 %",
+  "Loudest from cell: 1.92/0.75 = 2.6 W, 0.8 A at 3.3 V, about 1C average",
+  "2 A x 1 ms = 2 mC: about 2000 uF for 1 V sag, or less with more headroom",
+  "Three months at 20 uA = 43 mAh, about 5 %",
+  "32 mm bore: a 14 mm cell on the bottom reaches 2 mm below the axis; a 22 mm board fits at up to 11.6 mm above the axis"
+ ],
+ "left_open": [
+  "Force sensor type",
+  "Pulse supply voltage and storage",
+  "Drive topology",
+  "Processor",
+  "Loudness control style",
+  "Charge current",
+  "Charging below freezing and how cell temperature is sensed"
+ ],
+ "notes": "Coil data are plausible design figures, not from a published transducer datasheet. Off-board: coil, cell, holder."
+}

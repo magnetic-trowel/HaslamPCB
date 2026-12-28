@@ -1,0 +1,77 @@
+{
+ "slug": "downhill-bike-suspension-brake-logger",
+ "title": "Suspension and brake logger for a downhill bike",
+ "domain": "bike-micromob",
+ "idea_id": "bike-micromob-05",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Battery-powered ten-channel simultaneous logger for MTB fork/shock travel, brake pressure and axle acceleration, to microSD with USB mass-storage offload.",
+ "sources": [
+  {
+   "url": "https://github.com/sghctoma/sst",
+   "what": "Opened README: open MTB suspension telemetry on a Pico W, rotary encoders, need for spring/damping/balance analysis"
+  },
+  {
+   "url": "https://github.com/sghctoma/sst/wiki/02-Data-Acquisition-Unit",
+   "what": "Opened: microSD storage, card also exposed over USB, card speed problems, lithium cell and charger; travel only, no brakes or acceleration"
+  },
+  {
+   "url": "https://www.pinkbike.com/news/byb-telemetry-releases-updated-and-expanded-suspension-tuning-system.html",
+   "what": "Search result, not opened: commercial MTB telemetry raised its sampling rate to 1000 Hz"
+  },
+  {
+   "url": "https://www.vitalmtb.com/comment/49860",
+   "what": "Search result, not opened: race data work used in-line brake pressure sensors alongside suspension sensors"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "mixed-signal",
+  "long-cable",
+  "surge-esd",
+  "battery-charging",
+  "harsh-environment"
+ ],
+ "distinct_because": "Mixed 5 V and 3.3 V ratiometric sensors on exposed, shortable, ESD-prone leads must be sampled together to about 14 bits while an SD card pulses the same single-cell supply.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell, 5 V USB; 5 V sensor rail, 3.3 V analog and digital",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "All ten channels share one conversion trigger or synchronised converters, skew under 10 us",
+  "References derived from, or measured against, the actual 5 V and 3.3 V sensor supplies so readings are ratiometric",
+  "5 V sensor rail generated from the cell with its ripple kept out of the fork channel",
+  "Each sensor supply individually current-limited or fused and every signal line clamped and series-limited",
+  "Anti-alias filtering suited to 2 kS/s on every channel (oversampling converter or active filter)",
+  "RAM buffer for at least 250 ms, about 10 kB, plus hold-up energy or journalled writes for power blinks",
+  "SD supply decoupled/isolated from analog rails",
+  "Charger about 400-500 mA, with low battery drain when off"
+ ],
+ "traps": [
+  "Using a fixed reference with ratiometric sensors",
+  "Multiplexed MCU ADC giving skew and about 11 real bits",
+  "One shared 5 V sensor rail that a chafed lead collapses",
+  "ESD clamps dumping into a rail nothing can sink"
+ ],
+ "left_open": [
+  "ADC family and count",
+  "MCU",
+  "battery and sensor connector series",
+  "5 V boost topology and clean-up",
+  "power-loss strategy",
+  "how supply faults are limited",
+  "anti-alias corner and transition band",
+  "USB full or high speed"
+ ],
+ "arithmetic": [
+  "10 ch x 2 B x 2 kS/s = 40 kB/s; 600 s = 24 MB per run, about 30-40 s over full-speed USB; six hours is 864 MB, about 15-20 min at full speed, so high speed is a designer's choice",
+  "250 ms stall x 40 kB/s = 10 kB RAM",
+  "4 m/s x 100 us = 0.4 mm; 10 us = 0.04 mm",
+  "10 um rms of 200 mm = 1:20000, 14.3 bits rms, 250 uV on 5 V",
+  "Pots 2 x 5 V/5 k = 2 mA, transducers 20 mA: 22 mA at 5 V = 110 mW, about 35 mA from cell after boost; pods 10 mA + MCU 40 + ADC 10 + SD average 20 = 80 mA; total about 115 mA x 6 h = 690 mAh of 1200 mAh",
+  "1200 mAh at 450 mA with taper is about 3 h",
+  "Fork speed, brake and landing values are engineering estimates, not sourced"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "teaching-flash-retina-recorder",
+ "title": "Flash stimulator and retinal response recorder for a teaching lab",
+ "domain": "health-assistive",
+ "summary": "USB-powered isolated two-eye ERG recorder combined with a hardware-limited 1 A flash LED driver.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9192408/",
+   "what": "ISCEV full-field ERG standard: flash up to 5 ms, 0.3-300 Hz, flash intervals, 5 kohm electrodes, offset handling, 20 ms baseline, isolation"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+   "what": "Noise 0.40 uVrms at 2 kSPS gain 24; data rates"
+  },
+  {
+   "url": "https://www.nature.com/articles/eye199336.pdf",
+   "what": "Search result only: skin electrode b-wave roughly 10-12 % of the largest corneal electrode"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electroretinography",
+   "what": "Electrode types and response components"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "fast-pulse",
+  "isolation-signal",
+  "ground-partition",
+  "led-high-power",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The interferer is the board's own ampere pulse, phase-locked to the microvolt response so averaging cannot remove it.",
+ "size_class": "M",
+ "est_parts": 118,
+ "est_layers": 4,
+ "voltages": "5 V USB; about 12-15 V LED store; isolated 5 V/3.3 V analog",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "ADS1299-class (preference only)"
+ ],
+ "good_design_must": [
+  "Electrode section on its own isolated supply and data isolator, with creepage kept clear of the LED drive and USB",
+  "Hardware one-shot (passes 5 ms, ends before 6 ms) and 10 % average limit, both independent of the MCU",
+  "Flash energy from a local reservoir with recharge limited to the 500 mA USB budget",
+  "LED current out and back in adjacent conductors with small loop area",
+  "Series resistance on every electrode including the common, limiting single-fault current to 50 uA",
+  "DC-coupled or fast-recovery input tolerating 300 mV offset at the selected gain",
+  "Flash onset timestamped in the converter's sample clock domain",
+  "Isolated converter ripple out of the 0.3-300 Hz band, or synchronised"
+ ],
+ "traps": [
+  "Reservoir recharge synchronous with the flash shifting isolated rails during the response",
+  "Isolation-barrier capacitance carrying LED edges into high-impedance mismatched electrodes",
+  "PGA gain of 24 with 4.5 V reference allows only 187 mV, less than the 300 mV offset",
+  "Meeting the 50 uA fault limit with 100 kohm in every signal lead: two of them add 1.0 uVrms in 300 Hz and use up the noise budget; most of the resistance belongs in the common lead"
+ ],
+ "length_band": "medium",
+ "idea_id": "health-assistive-21",
+ "left_open": [
+  "ADC and gain",
+  "isolated supply topology",
+  "boost and reservoir for the flash",
+  "linear or switched LED regulation",
+  "MCU"
+ ],
+ "arithmetic": [
+  "Full pulse 12 V x 1 A x 5 ms = 60 mJ; at 2/s = 0.12 W",
+  "Flicker: a third of full strength, 20 mJ x 30 Hz = 0.6 W; background 0.45 W; total near 1.05 W before losses, inside 2.5 W USB",
+  "Noise: 0.4-0.66 uVrms ADC and 2 x 20 kohm over 300 Hz = 0.44 uVrms give 0.6-0.8 uVrms; /sqrt(50) = about 0.1 uV",
+  "ADS1299 full scale 4.5 V/12 = 375 mV clears 300 mV offset; gain 12 at 2 kSPS is 0.46 uVrms",
+  "50 averages at 2/s = 25 s",
+  "50 pF barrier at 230 V 50 Hz = 3.6 uA",
+  "Dome check: 10 cd s/m2 in 5 ms = 2000 cd/m2, 6300 lm/m2 over a 0.5 m2 sphere with 15 % loss = about 470 lm, within a 12 W white LED",
+  "Flicker averages 30 Hz x 5 ms / 3 = 5 % of full output, half the 10 % hardware limit; 6 ms cutoff leaves 20 % timer tolerance above a 5 ms flash",
+  "Acceptance test at 200 averages: even 1 uVrms / sqrt(200) = 0.07 uVrms, peak over about 640 samples near 0.25 uV, so the 0.5 uV limit tests flash leakage and not random noise (50 averages would have left almost no margin); 200 at 2/s takes 100 s"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "ultrasonic-water-register-15-year",
+ "title": "Ultrasonic register for village water meters, one cell for 15 years",
+ "domain": "energy-harvest",
+ "idea_id": "energy-harvest-12",
+ "length_band": "short",
+ "summary": "Potted transit-time ultrasonic water meter register with 50 ps zero stability, LoRaWAN uplink and 15-year life on one LiSOCl2 C cell.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tdc7200.pdf",
+   "what": "Opened: 55 ps LSB, 35 ps sigma, 0.5 uA at 2 SPS; reference clock effect on spread"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tdc1000.pdf",
+   "what": "Opened: ultrasonic front end 1.8 uA at 2 SPS, 50 ps rms stop jitter, 2.7-5.5 V; up/downstream swap procedure"
+  },
+  {
+   "url": "https://www.jauch.com/blog/en/?p=1423",
+   "what": "Opened: LiSOCl2 passivation, voltage delay, 1 %/year loss, 30 uA continuous advised for an AA-size cell"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "clock-jitter",
+  "rf-subghz",
+  "low-noise-analog",
+  "harsh-environment",
+  "mixed-signal"
+ ],
+ "distinct_because": "Direction-to-direction delay symmetry of tens of picoseconds must be held for 15 years beside a radio pulse the passivated cell cannot supply.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 4,
+ "voltages": "3.6 V LiSOCl2 (about 3.0 V at end of life); regulated 3.0 V or lower as needed",
+ "max_current_A": 0.06,
+ "named_parts": [],
+ "good_design_must": [
+  "Use the same transmit and receive circuitry for both directions, or otherwise cancel delay mismatch, with symmetric transducer networks and switches",
+  "Time with tens-of-picosecond single-shot resolution and average; crystal reference with start-up energy budgeted",
+  "Feed radio bursts from a low-leakage reservoir charged through a current limit from the cell",
+  "Sum sleep, measurement, reservoir leakage, regulator quiescent and radio energy to below 35 uA average",
+  "Never measure during radio transmission or reservoir-induced supply movement",
+  "50 ohm RF path with harmonic filter/matching and a coax connection or solder termination suited to potting",
+  "Programming pads reachable before potting, magnetic sensor of sub-microamp draw, non-volatile totals"
+ ],
+ "traps": [
+  "Separate transmit/receive channels per transducer whose delays drift apart",
+  "Supercapacitor leakage larger than the whole load",
+  "Battery wired straight to the radio, browning out after months of light load",
+  "Matching network tuned in air and shifted by potting compound"
+ ],
+ "left_open": [
+  "processor and radio integration",
+  "TDC chip versus ADC correlation",
+  "measurement rate",
+  "reservoir type",
+  "regulator topology",
+  "board outline",
+  "how the installation check reports its result (light through the potting, or radio)"
+ ],
+ "arithmetic": [
+  "Area 1.767 cm2; 2 L/h = 0.556 mL/s = 3.14 mm/s; dt = 2Lv/c^2 = 2*0.1*0.00314/1480^2 = 287 ps near 20 degC; 315 ps in 2 degC water (c about 1412 m/s)",
+  "2500 L/h = 3.93 m/s; dt = 359 ns, below one 1 us carrier period; one-way time 0.1/1480 = 67.6 us",
+  "50 ps zero = 0.35 L/h; 5 % at 20 L/h = 143 ps, so the zero budget fits",
+  "35 uA * 131,500 h = 4.6 Ah; plus about 15 % self-discharge (1.2 Ah) = 5.8 of 8 Ah",
+  "50 mA * 2 s = 0.1 C per day = 1.2 uA average; 0.1 C with 0.5 V droop needs about 0.2 F, less if airtime is shorter or the cell shares",
+  "TDC7200 + TDC1000 at 2 SPS about 2.3 uA before transducer drive, clock and MCU"
+ ],
+ "notes": "Idea corrected: a true drip (about 0.2 L/h) gives only about 30 ps, so the target is a 2 L/h trickle. Cell and antenna are hand fitted."
+}

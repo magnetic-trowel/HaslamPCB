@@ -1,0 +1,81 @@
+{
+ "slug": "pixel-data-cat5-sender-receiver",
+ "title": "Addressable-LED data over 50 m of CAT5, one small board for both ends",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-01",
+ "length_band": "medium",
+ "summary": "Thumb-sized board, strapped as sender or receiver, that carries two WS2812B-type data lines as differential pairs over 50 m of CAT5 between separately powered ends.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://wled.discourse.group/t/what-can-i-do-against-flickering-caused-by-2m-data-cable/8183",
+   "what": "flicker with 2 m of data cable; slow I2C-type level shifters advised against"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",
+   "what": "0.4 and 0.8 us high times with 150 ns tolerance, input high 0.7 VDD, input maximum VDD + 0.5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/thvd1450.pdf",
+   "what": "50 Mbps RS-485 transceiver: 3.5 ns driver and receiver pulse skew, 2 V input high level, open/short/idle failsafe, short-circuit current limit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Category_5_cable",
+   "what": "100 ohm impedance, DC loop resistance up to 0.188 ohm/m, propagation at 0.64 c"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-pixel-shifter/overview",
+   "what": "existing 3.3 to 5 V pixel level shifter board"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "level-shifting",
+  "surge-esd",
+  "rs485-can",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "Pulse width carries the data, so edge symmetry, the idle state on a dead cable and safe behaviour when the role is set wrongly decide the design, not bit rate.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "5 V in at sender; 4.5-13 V in at receiver; 5 V logic out",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "WS2812B-type pixels",
+  "RJ45 / CAT5"
+ ],
+ "good_design_must": [
+  "Differential pairs matched to 100 ohm cable and terminated at the receiving end",
+  "Combined pulse-width change of driver, cable, receiver and output buffer under 50 ns",
+  "Idle, open and unpowered-sender states give a low output, allowing for transceivers whose failsafe output is high",
+  "Sender input accepts 3.3 V logic and draws no harmful current from a controller when unpowered",
+  "Wrong role setting leaves no strong 5 V output driving a 3.3 V controller pin and survives driver contention on the cable",
+  "Ground reference path limited so that it cannot carry LED return current, while the common-mode range still covers a few volts of shift",
+  "Receiver supply works from 4.5 V to 13 V without exceeding the strip's own logic supply",
+  "Surge and ESD protection at the RJ45 with capacitance that does not upset 800 kbit/s pulses"
+ ],
+ "traps": [
+  "Using the receiver's failsafe-high output uninverted, so a dead cable holds the pixel data high (sending the data inverted turns the same failsafe into a low)",
+  "Tying both supply grounds together through one thin cable conductor",
+  "Slew-limited 500 kbit/s transceivers or MOSFET I2C shifters that distort pulse widths",
+  "Role strap changes the transceiver but leaves the output buffer fighting the controller"
+ ],
+ "left_open": [
+  "transceiver type and whether to isolate",
+  "role selector: switch, header or solder link",
+  "use of the spare cable pairs",
+  "receiver regulator approach at low input",
+  "protection parts and enclosure details",
+  "activity indicator circuit"
+ ],
+ "arithmetic": [
+  "Delay 50 m / (0.64 x 3e8) = 260 ns",
+  "Example transceiver skew 3.5 + 3.5 ns plus a few ns of buffer, well under 50 ns",
+  "Loop resistance 50 x 0.188 = 9.4 ohm; against a 100 ohm termination the received level falls about 9 %",
+  "Sender: two drivers at about 2-3 V into 100 ohm = 20-30 mA each plus quiescent and LEDs, under 100 mA of the 150 mA",
+  "Receiver at about 30 mA: linear drop from 13 V to 5 V = 0.24 W, acceptable",
+  "Pixel input high at 5 V supply = 3.5 V, so a 3.3 V output would not do"
+ ]
+}

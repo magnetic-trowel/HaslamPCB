@@ -1,0 +1,69 @@
+{
+ "slug": "wood-stove-teg-power-controller",
+ "title": "Power controller for a two-module thermoelectric wood stove",
+ "domain": "energy-harvest",
+ "idea_id": "energy-harvest-09",
+ "length_band": "medium",
+ "summary": "Batteryless-start tracking converter for two mismatched thermoelectric modules on a stove, feeding a supervised heatsink fan first, then USB and a LiFePO4 cell.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://tecteg.com/wp-content/uploads/2014/09/SpecTEG1-12611-6.0TEG-POWERGENERATOR-new.pdf",
+   "what": "56 mm module data: 8.4 V open circuit, 1.2 ohm, 4.2 V, 3.4 A, 14.6 W at 300/30 C"
+  },
+  {
+   "url": "https://solar.lowtechmagazine.com/2020/05/thermoelectric-stoves-ditch-the-solar-panels/",
+   "what": "measured stove outputs of 4-8 W per module, 1 W fan, module overheating when cooling is lost"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/reviews/wood-fired-camp-stove-that-generates-electricity",
+   "what": "5-10 h phone charge complaint and the wish for a supervisor that drops loads when the fan stops"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "power-boost",
+  "high-current",
+  "battery-charging",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "The converter's own source is kept alive by one of its loads, so start-up and fan-fault handling must work from a collapsing low-voltage, ohm-level source.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "0-8.4 V per module (16.8 V if in series); 12 V fan, 5 V USB, 3.2 V LiFePO4, logic rail",
+ "max_current_A": 7,
+ "named_parts": [],
+ "good_design_must": [
+  "Start with the cell absent at 2.5 V open circuit (about 1.25 V loaded) per module, or choose series connection to double it",
+  "Soft-start or voltage-ramp the fan so its start-up power stays below the available source power",
+  "Track each module or justify the mismatch loss of the series or parallel choice",
+  "Rate inputs for 16.8 V open circuit if in series, with load-dump, reverse-polarity and hot-disconnect protection of low drop",
+  "Shed USB and charging in hardware or by watchdog-backed logic on fan stall or overtemperature; limit USB current to the source power available rather than letting the input collapse",
+  "Block LiFePO4 charging below 0 C and above the cell's upper charge limit (typically 45-55 C) using a cell temperature sensor, with undervoltage cut-off and fuse",
+  "Account for total series resistance per module and keep it at or below about 50 milliohm",
+  "Hot-plate sensor and its input suit 300 C (thermocouple or platinum type, not an ordinary NTC)"
+ ],
+ "traps": [
+  "Series Schottky for reverse protection wastes about 10 % of a 4.2 V source",
+  "Boost controller that needs 2.5 V loaded to start, so the stove never bootstraps without a battery",
+  "Fan inrush collapses the source and the controller hiccups forever",
+  "Fault response in firmware only, powered from the rail that is failing"
+ ],
+ "left_open": [
+  "module connection topology",
+  "converter and tracking method",
+  "where the storage bus sits",
+  "microcontroller",
+  "buzzer type and temperature sensor type"
+ ],
+ "arithmetic": [
+  "170 K versus 270 K: Voc 8.4*170/270 = 5.3 V; P = 14.6*(170/270)^2 = 5.8 W per module, 11.6 W for two",
+  "Start: 2*2.5^2/(4*1.2) = 2.6 W; at 80 % gives 2.1 W versus fan running 12*0.15 = 1.8 W and 4.8 W starting",
+  "Loss: 3.4^2*0.05 = 0.58 W = 4 % of 14.6 W",
+  "Typical budget: 11.6*0.85 = 9.9 W, less 1.8 W fan leaves 8.1 W, just above USB 7.5 W",
+  "Worst short-circuit current 8.4/1.2 = 7 A per module",
+  "50 uA * 6 months (4380 h) = 0.22 Ah of a 3 Ah cell"
+ ]
+}

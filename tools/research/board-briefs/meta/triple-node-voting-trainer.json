@@ -1,0 +1,68 @@
+{
+ "slug": "triple-node-voting-trainer",
+ "title": "Triple-redundant voting trainer for a dependable-systems lab",
+ "domain": "mcu-devboards",
+ "summary": "Teaching board with three hot-pluggable Pico nodes, triplicated hardware voting, fault injection and one servo that must not twitch.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Triple_modular_redundancy",
+   "what": "Majority voting, voter as weak link, triplicated voters"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "what": "40-pin 2.54 mm board, VSYS 1.8-5.5 V, on-board crystal and regulator, USB"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "hot-swap",
+  "safety-interlock",
+  "isolation-signal",
+  "motor-drive",
+  "through-hole"
+ ],
+ "distinct_because": "The task is hunting single points of failure and hidden coupling through unpowered I/O, not computing.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "2 x 12 V in; 6 V servo; three separate 5 V or lower node rails; voter logic supply",
+ "max_current_A": 3,
+ "named_parts": [
+  "Raspberry Pi Pico (three, socketed)"
+ ],
+ "good_design_must": [
+  "Independent current-limited supply per node, fed from both adapters",
+  "Adapter inputs OR-ed with reverse blocking so a shorted input does not pull down the other",
+  "All node-to-node and node-to-voter lines tolerate an unpowered or absent node, with defined levels when absent",
+  "Knob signal buffered or separated per node",
+  "Voters triplicated with redundant supply, and a final stage that masks one stuck voter without a runt pulse",
+  "Servo supply able to deliver 2.5 A and isolated by limiting from logic supplies",
+  "Babble injected in hardware so that it cannot damage or contend with a live output",
+  "USB on a node cannot backfeed the board supply",
+  "Remaining single points labelled on silkscreen"
+ ],
+ "traps": [
+  "One regulator or reset supervisor shared by all voters",
+  "Voter inputs floating when a node is pulled",
+  "Live output clamped through a dead node's protection diodes",
+  "Final OR gate that itself defeats the triplicated vote"
+ ],
+ "length_band": "short",
+ "idea_id": "mcu-devboards-09",
+ "left_open": [
+  "final voted-to-single output method",
+  "supply OR-ing method",
+  "inter-node link",
+  "voter supply arrangement",
+  "board size",
+  "what 'remove its supply' does while a USB cable still powers that node",
+  "adapter and servo connectors"
+ ],
+ "arithmetic": [
+  "1 ms per about 90 degrees: 5 µs is about 0.45 degree",
+  "50 ppm crystal over 20 ms = 1 µs, so resynchronising each frame permits a few µs alignment",
+  "Median of three pulses becomes the shorter or longer of two when a node is lost, so alignment sets the allowed change",
+  "Servo 6 V x 2.5 A = 15 W, /0.88 = 17 W; nodes and logic about 2 W; 19 W at 12 V = 1.6 A, within one 2 A adapter"
+ ]
+}

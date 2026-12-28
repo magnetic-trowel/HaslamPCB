@@ -1,0 +1,83 @@
+{
+ "slug": "student-600w-totem-pole-pfc",
+ "title": "600 W totem-pole PFC stage for a control laboratory",
+ "domain": "mains-offline",
+ "idea_id": "mains-offline-06",
+ "length_band": "short",
+ "summary": "Universal-input 600 W, 390 V CCM totem-pole PFC teaching board with a controlCARD socket, hardware protection against student firmware and isolated BNC waveform outputs.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-010062",
+   "what": "1 kW GaN CCM totem-pole PFC, over 98.8 % peak efficiency, C2000 control"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tidue54b/tidue54b.pdf",
+   "what": "Causes of positive and negative zero-crossing current spikes in totem-pole PFC and the soft-start sequence; 100 kHz, F280049 control (SiC, 6.6 kW)"
+  },
+  {
+   "url": "https://www.ti.com/tool/TMDSCNCD280049C",
+   "what": "controlCARD is the 180-pin HSEC type with isolated on-board XDS100v2"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmg3422r050.pdf",
+   "what": "600 V 50 mohm GaN FET with driver, 20-150 V/ns slew, overcurrent protection: shows a suitable part exists"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/IEC_61000-3-2",
+   "what": "Scope of the harmonic current standard"
+  }
+ ],
+ "challenges": [
+  "power-pfc",
+  "gate-drive",
+  "mains-isolation",
+  "high-voltage",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "A hard-switched GaN mains stage that must tolerate wrong firmware and expose live waveforms safely to students.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "90-264 VAC in; 390 VDC bus; isolated 12 V, 5 V, 3.3 V auxiliaries",
+ "max_current_A": 18,
+ "named_parts": [
+  "TMS320F280049C controlCARD (180-pin HSEC)"
+ ],
+ "good_design_must": [
+  "Hardware trips for inductor current in both polarities and for bus overvoltage, latched and independent of the CPU, plus gate interlock with enforced dead time on both the fast and the line-frequency leg",
+  "Bus capacitors with voltage margin above the trip level",
+  "GaN half bridge with local HV decoupling and low loop inductance; drivers/isolators with high common-mode transient immunity",
+  "Current sensor filtered and blanked without losing zero-crossing fidelity, sited away from the switch node",
+  "Reinforced isolation barrier covering BNCs, USB and any safe-side control, at least about 8 mm creepage at 264 VAC with the bus voltage considered",
+  "Inrush limiter with bypass that re-arms after a brown-out",
+  "Passive bus discharge and a lamp fed directly from the bus",
+  "Fuse, MOV, X-capacitor discharge and EMI filter at the inlet",
+  "Thermal path for about 30 W loss at 90 V full load"
+ ],
+ "traps": [
+  "Relying on the controlCARD USB isolator as the safety barrier",
+  "Protection that the student can disable in firmware",
+  "Bypass relay or FET still closed when mains returns after a dip",
+  "A switch-node test loop that adds inductance to the commutation path"
+ ],
+ "left_open": [
+  "control ground referenced to the live side or the safe side",
+  "switching frequency and inductor",
+  "GaN device",
+  "current sensing technology and isolation amplifiers",
+  "auxiliary supply",
+  "bus capacitance",
+  "cooling",
+  "board outline"
+ ],
+ "arithmetic": [
+  "600 W / 0.95 / 90 V = 7.0 A rms, 9.9 A peak; with ripple about 12 A, so a trip near 18 A",
+  "Loss at 97.5 % = 15 W; at 95 % (90 V) = 32 W",
+  "With 470 uF: ripple = 600/(2 pi 50 x 470e-6 x 390) = 10 V peak to peak; stored energy 36 J",
+  "390 to 60 V is 1.87 time constants: 30 s with 470 uF needs 34 kohm or less, 4.5 W continuous if passive, so a self-powered active discharge may be better",
+  "Distortion target of 5 % above half load is looser than the 2 % claimed in the idea notes for a 1 kW reference",
+  "JLCPCB check: LMG3422R030 had 45 and LMG3522R030 28 in stock; the controlCARD is customer supplied"
+ ]
+}

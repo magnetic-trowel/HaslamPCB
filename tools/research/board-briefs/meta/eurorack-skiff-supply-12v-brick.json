@@ -1,0 +1,70 @@
+{
+ "slug": "eurorack-skiff-supply-12v-brick",
+ "title": "Eurorack skiff supply fed by a 12 V brick",
+ "domain": "easy-power-split-isolated",
+ "summary": "Non-isolated triple supply making regulated +12 V, -12 V and +5 V for a small Eurorack case from a 12 V 5 A brick that may sit above or below 12 V.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.doepfer.de/a100_man/a100t_e.htm",
+   "what": "opened: A-100 bus connectors, coloured wire marks -12 V, reversed polarity destroys the module; Doepfer supplies rated 650 mA to 2 A"
+  },
+  {
+   "url": "https://learn.adafruit.com/usb-to-eurorack-power-supply/overview",
+   "what": "opened: DIY USB supply for one module at a time; 10-pin header layout and -12 V marking"
+  },
+  {
+   "url": "https://modulargrid.net/e/seismic-industries-psu2",
+   "what": "idea file search extract, not reopened: small supply giving +12 V 0.7 A and -12 V 0.4 A"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "audio-analog",
+  "low-noise-analog",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The +12 V output lies inside the input tolerance band, so it needs its own up-down conversion next to an inverting rail, unlike a midpoint splitter on a 24 V brick or a protected distribution bus.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "11.2-12.8 V in (19 V and reverse survivable); +12 V, -12 V, +5 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "+12 V regulated by a stage that works with input above, at and below 12 V, without a disturbance when it changes mode",
+  "Inverting stage switch and diode rated for input plus output voltage (about 25 V, more in a 19 V event) and for peak current well above 1 A",
+  "Input path, jack, switch and protection sized for about 3 A; reverse polarity and 19 V survived",
+  "Rails sequenced so all rise and fall together, starting into 500 uF per rail without tripping",
+  "A short on any rail is limited or shut down with a safe fault dissipation and recovers by itself or at the switch; the other rails may drop too",
+  "LC post-filter or equal for under 10 mV p-p, stable with added module capacitance",
+  "Converters synchronised or placed far enough apart in frequency that beats fall outside the audio band; no audible burst mode at light load",
+  "Header pinout correct for the 16-pin Eurorack standard with shroud key and -12 V marking",
+  "About 5 W spread in board copper with a 40 C ambient"
+ ],
+ "traps": [
+  "Passing the brick straight to +12 V",
+  "Using a plain buck, which drops out below about 12.5 V",
+  "Light-load pulse skipping in the audio band",
+  "Barrel jack or panel switch rated below the input current"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-power-split-isolated-05",
+ "left_open": [
+  "topology of each rail",
+  "source of the 5 V rail",
+  "latched or self-recovering fault response",
+  "filtering",
+  "synchronised or independent clocks",
+  "overvoltage method"
+ ],
+ "arithmetic": [
+  "12 + 12 + 2.5 = 26.5 W out",
+  "26.5 / 0.85 = 31.2 W in, 4.7 W of heat; 2.6 A at 12 V and 2.8 A at 11.2 V",
+  "Brick 60 W, so about 2x margin",
+  "12 V +/-5 % gives 11.4-12.6 V; lead drop and brick spread extend this to 11.2-12.8 V",
+  "500 uF charged to 12 V in 10 ms takes 0.6 A",
+  "84 HP x 5.08 mm = 427 mm, so a 100 mm board fits a 60 HP (305 mm) case"
+ ]
+}

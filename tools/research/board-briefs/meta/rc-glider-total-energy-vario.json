@@ -1,0 +1,78 @@
+{
+ "slug": "rc-glider-total-energy-vario",
+ "title": "Climb-rate sensor for our club's thermal gliders",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-04",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Slim telemetry sensor that computes total-energy climb rate from pitot and static pressure in an RC glider pod.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Variometer",
+   "what": "Opened: total-energy theory and the \"stick thermal\" problem"
+  },
+  {
+   "url": "https://ardupilot.org/plane/docs/airspeed.html",
+   "what": "Opened: many airspeed sensors are light sensitive; digital ones are steadier over temperature"
+  },
+  {
+   "url": "https://www.amsys-sensor.com/downloads/data/MS5611-01BA03-AMSYS-datasheet.pdf",
+   "what": "Opened: 0.012 mbar RMS at OSR 4096, 10 cm altitude resolution, 1.4 mA peak"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/iNavFlight/inav/master/docs/Telemetry.md",
+   "what": "Opened: S.Port is inverted, half-duplex, 57600 baud"
+  },
+  {
+   "url": "https://github.com/har-in-air/ESP32_IMU_BARO_GPS_VARIO",
+   "what": "From the idea notes, not reopened: comparable vario samples baro at 50 Hz with an IMU"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "sensor-placement",
+  "thermal-isolation",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Two pressures must agree to about a pascal in a pod where air, light and heat all imitate the signal, and the absolute sensor needs plumbed static air.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "4-8.4 V in; 3.3 V",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "FrSky S.Port telemetry interface"
+ ],
+ "good_design_must": [
+  "Absolute sensor fed from the static hose through a sealed, manufacturable cap or manifold, not vented to the pod",
+  "Differential range of at least 750 Pa plus margin, with noise well below 1 Pa so it adds little to the barometer's",
+  "Absolute sensor noise about 1 Pa RMS or better at 50 Hz or faster",
+  "Both sensors shaded from light and away from regulator and MCU heat",
+  "Low-noise regulated sensor supply that rides through 4 V servo dips",
+  "S.Port single-wire inverted half-duplex driven at 3.3 V levels and tolerant of misplugging",
+  "Hoses at one end and servo lead at the other, within 22 x 60 x 12 mm",
+  "USB and receiver power can both be present without back-feeding"
+ ],
+ "traps": [
+  "Barometer open to the pod so airspeed changes read as height",
+  "Sensor beside the regulator, warming for minutes after power-up",
+  "Sampling the two pressures at different times or with different filter lag, so fast pull-ups do not cancel",
+  "Popular 500 Pa differential sensor, which saturates at about 29 m/s"
+ ],
+ "left_open": [
+  "sensor types (barometer plus differential, or two absolute sensors)",
+  "static plumbing to the height sensor",
+  "IMU fusion",
+  "MCU",
+  "sensitivity and filter settings in setup over USB"
+ ],
+ "arithmetic": [
+  "1.225 x 9.81 = 12.0 Pa per metre; 0.1 m = 1.2 Pa",
+  "q = 0.5 x 1.225 x 35^2 = 750 Pa; at 6 m/s 22 Pa",
+  "V^2/2g = q/(rho g), so 1 Pa of either pressure is 0.083 m",
+  "Slope noise with 1.2 Pa RMS at 50 Hz over 1 s: 0.1 m x sqrt(12/50)/1 s = 0.049 m/s, so 0.1 m/s is about 2 sigma before an IMU helps",
+  "5 % of q leaking into static for 12 to 20 m/s is 7.8 Pa = 0.65 m false height",
+  "50 mA x 6 h = 300 mAh over a long afternoon",
+  "Adding 1 Pa of independent differential noise gives 1.56 Pa = 0.13 m and 0.064 m/s, only 1.6 sigma; 0.3 Pa gives 0.05 m/s; 500 Pa is reached at 28.6 m/s"
+ ]
+}

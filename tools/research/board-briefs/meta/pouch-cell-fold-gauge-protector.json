@@ -1,0 +1,73 @@
+{
+ "slug": "pouch-cell-fold-gauge-protector",
+ "title": "Protector and fuel gauge for the fold of a 250 mAh pouch cell",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-18",
+ "length_band": "terse",
+ "summary": "18 x 4 mm battery strip that welds to a 250 mAh pouch cell and combines autonomous protection with an accurate I2C fuel gauge.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq27z746.pdf",
+   "what": "integrated gauge and protector: mode currents, 1.69 x 2.57 mm 15-ball 0.5 mm pitch package, 3.7 uV current LSB and offset, 1-20 mohm sense range, trip voltage ranges"
+  },
+  {
+   "url": "https://hackaday.com/2026/11/02/solar-light-shows-why-replacing-nimh-with-li-ion-is-dangerous/",
+   "what": "what happens to a lithium cell charged with no protection"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "BGA pad, track and minimum board size limits"
+  }
+ ],
+ "challenges": [
+  "fine-pitch",
+  "battery-ultra-low-power",
+  "precision-adc",
+  "mechanical-constraint",
+  "sensor-placement"
+ ],
+ "distinct_because": "Main current, a microvolt sense connection and weld heat all share a strip 4 mm wide, and the small cell makes gauge offset, not range, the limit.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 4,
+ "voltages": "2.8-4.3 V cell; 1.8 V I2C",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Sense resistor sized for the small cell (around 10-20 mohm), not the 1 mohm of phone packs",
+  "Four-terminal sensing with no main-current copper inside the sensed span, low-tempco resistor",
+  "Back-to-back FETs whose voltage, resistance and current suit a 1 A trip and hard short",
+  "Hardware protection thresholds that act without I2C traffic, with overcharge trip tolerance staying below 4.30 V",
+  "Temperature sensor thermally coupled to the cell and away from the FETs",
+  "Weld tabs with solder area and distance that protect neighbouring joints; fragile chip-scale and ceramic parts away from them",
+  "I2C lines that are ESD protected and do not back-power a switched-off host",
+  "Access to program gauge and protection settings before or after welding"
+ ],
+ "traps": [
+  "Copying a 1 mohm reference design: a few microvolts of offset become milliamps",
+  "Measuring across solder joints or shared copper, whose 0.39 %/K tempco appears as gain drift",
+  "A protector that disconnects but leaves the gauge drawing 20 uA from an empty cell",
+  "Temperature sensor beside a warm FET instead of the cell",
+  "Leaving an integrated gauge at its stock overvoltage trip (4.525 V on the BQ27Z746) instead of setting it under 4.30 V"
+ ],
+ "left_open": [
+  "single integrated chip or separate protector and gauge",
+  "high-side or low-side switching",
+  "metal tab type, tab spacing and order of welding",
+  "lead: wires or flex tail",
+  "programming method and wake-up after storage",
+  "layer count and via style"
+ ],
+ "arithmetic": [
+  "250 mAh / 10 mA = 25 h; 5 % is 12.5 mAh, or 0.5 mA constant error",
+  "Datasheet offset 2.6 LSB max x 3.7 uV = 9.6 uV: 9.6 mA at 1 mohm but 0.48 mA at 20 mohm",
+  "400 mA x 20 mohm = 8 mV and 3.2 mW; 1 A trip = 20 mV, inside the 4-100 mV trip range",
+  "1 oz copper is about 0.5 mohm per square: one shared square adds 2.5 % to 20 mohm",
+  "5 uA x 8760 h = 44 mAh per year, 18 % of the cell; 20 uA = 175 mAh",
+  "Path budget 100 mohm: 20 sense + about 40 FETs + about 40 tabs, copper and lead; 40 mV drop at 400 mA",
+  "BQ27Z746YAHR: 9181 in stock at JLCPCB; its 1.7 mm width fits across a 4 mm strip; not fixed by the brief",
+  "18 x 4 mm is above the 3 x 3 mm fabrication minimum but needs a panel for assembly",
+  "BQ27Z746 datasheet: 20 uA sleep and 5 uA shelf are typical figures, shutdown 0.2 typical and 1 uA maximum"
+ ]
+}

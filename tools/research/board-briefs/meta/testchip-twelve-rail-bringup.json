@@ -1,0 +1,53 @@
+{
+ "slug": "testchip-twelve-rail-bringup",
+ "title": "Twelve-rail bring-up supply for test chips and FPGA prototypes",
+ "domain": "gap-power-dense",
+ "summary": "One 12 V-fed board giving twelve independently sequenced, margined and current-monitored rails, including a 30 A sub-volt core, for university test-chip bring-up.",
+ "audience": "lab",
+ "sources": [
+  {"url": "https://www.ti.com/lit/ds/symlink/ucd90120a.pdf", "what": "Sequencer capability and limits: 13 monitored inputs, 12 sequenced rails, closed-loop margining on 10, non-volatile fault and peak logs up to 12 entries, 12-bit ADC on a 2.5 V reference, 400 us to sample all rails, 610 uV LSB and +/-5 LSB total unadjusted error"},
+  {"url": "https://www.ti.com/product/UCD90120A", "what": "Product page: channel counts, PMBus interface, VQFN-64 9x9 package"}
+ ],
+ "challenges": ["power-multiphase", "power-buck", "high-current", "low-noise-analog", "dense-connector-pinout", "mixed-signal"],
+ "distinct_because": "The quiet rails and the 30 A sub-volt core leave through the same connector and share one 12 V input, so microvolt-class PLL supplies must ignore a 10 A core load step happening centimetres away.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 6,
+ "voltages": "12 V in; core 0.6-1.1 V, four rails 1.0-3.6 V, seven rails 0.5-5 V",
+ "max_current_A": 30,
+ "named_parts": [],
+ "good_design_must": [
+  "True remote sense on the core with a sense return that does not develop the drop it is cancelling, since 1 % of 0.8 V is 8 mV and 0.27 milliohm at 30 A",
+  "Hold the core within 5 % through a 10 A step and back inside 1 % within 50 us; share the 30 A between phases, with an input path and brick connector rated for roughly 8 A plus the step",
+  "Independent enable with programmable delay per rail and a reverse-order shutdown executed in hardware, not over USB",
+  "Non-volatile first-fault recording that names the rail and its reading, distinguishing undervoltage, overcurrent and failure to reach regulation in time",
+  "Per-rail current telemetry accurate to a few per cent of that rail's own range, not of the board's range",
+  "Keep PLL-rail noise at or below 30 uV RMS from 10 Hz to 100 kHz with the core stepping 10 A, including the ripple path through the shared 12 V input",
+  "Treat sequencer ADC readings as fault-window data only, and derive core regulation from a proper reference",
+  "Tolerate an absent, shorted or hot-plugged prototype card and a hardware off input honoured without firmware"
+ ],
+ "traps": [
+  "Using the sequencer's 12-bit, 610 uV-LSB ADC as the accuracy path for a 0.8 V rail specified to 1 %",
+  "Routing the twelve remote-sense pairs and the quiet-rail outputs through the switching section to reach the common connector",
+  "Starving the connector of return pins so 30 A shares its ground with sense references",
+  "Shutting down all rails at once on a fault, back-biasing the chip through its IO rails"
+ ],
+ "length_band": "long",
+ "idea_id": "gap-power-dense-23",
+ "left_open": [
+  "Converter topology, switching frequency and phase count for the core",
+  "Which intermediate rail feeds the quiet rails and how they are post-regulated",
+  "Current-sense placement and method (shunt, DCR, integrated)",
+  "How fast each fault class must act (short circuit versus slow window drift) and how the fast paths are split between converters and sequencer",
+  "Connector family and the power/sense/ground pin ratio, and whether the core gets its own connector",
+  "Whether a dedicated sequencer part or MCU-plus-supervisors implements sequencing"
+ ],
+ "arithmetic": [
+  "Core 30 A at 0.8 V = 24 W; stated board total ~80 W, so at 12 V and ~90 % conversion the input is ~7.4 A, rounded to 8 A plus transient headroom",
+  "Core step: 5 % of 0.8 V = 40 mV for 10 A, a 4 milliohm output impedance (3 milliohm at 0.6 V); 10 A/us through 1 nH of connector adds 10 mV",
+  "1 % of 0.8 V = 8 mV; 8 mV / 30 A = 0.27 milliohm, below the resistance of ordinary copper runs, so remote sense is required",
+  "Sequencer ADC: 2.5 V / 4096 = 610 uV LSB, +/-5 LSB = ~3 mV plus 0.5 % reference tolerance, i.e. ~7 mV worst case on a 0.8 V rail - fine as a fault window, useless as a 1 % reference; closed-loop margining covers only 10 of its rails",
+  "At 85 % efficiency the core dissipates ~4 W on board; four mid rails at 6 A and 90 % add a few watts more, consistent with no heatsink above 15 mm with airflow",
+  "Mid rails 4 x up to 6 A and seven rails up to 0.5 A: 4 x 3.6 V x 6 A = 86 W if all maxed, so the 80 W board total implies the rails are not all at full current simultaneously - the brief states per-rail maxima, and the designer sizes the shared input to the stated 80 W"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "hob-control-strip-touch-slider",
+ "title": "Replacement touch strip for an old four-zone induction hob",
+ "domain": "appliances-kitchen",
+ "idea_id": "appliances-kitchen-02",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Ten-key and slider capacitive touch strip with LED digits behind 4 mm glass-ceramic, beside live induction coils, that fails to off when wet.",
+ "sources": [
+  {
+   "url": "https://ww1.microchip.com/downloads/en/AppNotes/01478A.pdf",
+   "what": "Opened: differential capacitive touch acquisition; signal judged by SNR against noise and environmental drift"
+  },
+  {
+   "url": "https://www.ti.com/product/FDC1004",
+   "what": "Opened: capacitance converter with shield drivers, -40 to 125 C, 3-3.6 V, +/-15 pF range"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Induction_cooking",
+   "what": "Opened: typical cooktop drive 25-50 kHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Glass-ceramic",
+   "what": "Opened: cooktop glass-ceramic is nearly transparent in infrared, visible transmission depends on colouring; low heat conduction"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "emi-sensitive",
+  "sensor-placement",
+  "led-matrix",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "Sub-picofarad electrodes share a thin flat board with switched LED digits under glass, next to a coil whose electric field injects more charge than a finger, and a wet panel must end in off.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "5 V in; 3.3 V likely",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Electrodes couple to the glass without an air gap although LEDs and other parts have height (parts on the rear, reverse-mount LEDs through holes, or a spacer that carries the electrode up)",
+  "Guard or driven shield around and behind electrodes; no large grounded copper right behind them that swamps the signal",
+  "Wet or covered panel distinguished from a finger, for example by mutual plus self capacitance or guard electrode",
+  "LED digit lines kept off the electrodes and touch sampling synchronised with display multiplexing",
+  "Rejects 20-50 kHz pickup: series resistance and filtering at the sense inputs, sampling or averaging that does not alias coil frequency",
+  "Heating-allowed line needs active drive and defaults to stop on reset, crash or power loss, without fighting the power board's own pull-down",
+  "All parts, including LEDs and MCU, rated for 85 C ambient plus self-heating",
+  "Total current under 300 mA with all segments lit; 5 V logic levels on the serial link"
+ ],
+ "traps": [
+  "LEDs or a connector on the glass side that hold the electrodes off the glass",
+  "Ground fill directly behind the electrodes",
+  "LED holes or segment traces cutting through electrodes and moving their capacitance when lit",
+  "GPIO that floats high and permits heating during reset"
+ ],
+ "left_open": [
+  "touch method and controller",
+  "electrode shapes and guard",
+  "digits from discrete LEDs or modules, and light barriers",
+  "watchdog method for the heating line",
+  "header style and exit direction for the flat cable, pin order",
+  "how the strip is held against the glass"
+ ],
+ "arithmetic": [
+  "Finger on a 12 x 12 mm key: 8.85e-12 x 7 x 144e-6 / 4e-3 = 2.2 pF ideal plate to fingertip; the real change after body return and fringing is a few tenths of a pF",
+  "Coil coupling: 0.01 pF x 600 V = 6 pC; finger 0.3 pF x 3.3 V = 1 pC, so the coil can exceed a touch",
+  "Air gap 0.5 mm equals 0.5 x 7 = 3.5 mm of glass, nearly doubling the effective thickness",
+  "Display 6 x 7 = 42 segments; multiplexed 1:6 at 20 mA peak x 7 = 140 mA, leaving 160 mA for logic",
+  "10 keys at 20 mm pitch plus 70 mm slider = 270 mm in one row, inside 290 mm; digits above in the 45 mm width",
+  "Cable: 5 V, ground, TX, RX, heating-allowed = 5 wires, sixth for a second ground; 15 mm depth takes board plus a low or right-angle header"
+ ]
+}

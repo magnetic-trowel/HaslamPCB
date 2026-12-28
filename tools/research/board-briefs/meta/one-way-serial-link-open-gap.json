@@ -1,0 +1,74 @@
+{
+ "slug": "one-way-serial-link-open-gap",
+ "title": "One-way serial link with a visible gap",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-24",
+ "length_band": "long",
+ "summary": "RS-422/RS-232 to RS-422/RS-232 one-way link in which light over a bare 12 mm gap is the only thing joining two separately powered halves.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://docs.broadcom.com/doc/AV02-1501EN",
+   "what": "Plastic fibre link family: 660 nm, 5 MBd class, 30-80 ns typical pulse width distortion depending on received power, 50-140 ns delay"
+  },
+  {
+   "url": "https://homepage.divms.uiowa.edu/~jones/voting/diode/RS232tech.pdf",
+   "what": "Search result, not opened: RS-232 data diode in two electrically isolated halves, no reverse channel"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Unidirectional_network",
+   "what": "Use of data diodes for industrial and serial links"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/trs3122e.pdf",
+   "what": "RS-232 transceiver specified to 1000 kbps, showing the full rate is practical over short cable"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "creepage",
+  "ground-partition",
+  "long-cable",
+  "surge-esd",
+  "industrial-24v"
+ ],
+ "distinct_because": "The guarantee must be visible in the geometry, and a raw UART link with no clock recovery must still separate a quiet sender from a dead one under ambient light.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "two separate 18-32 V in; 5 V and/or 3.3 V each side",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "12 mm copper-free and component-free strip on all layers, crossed only by one light path",
+  "Controller receive pin and logger transmit pin unconnected at the connectors",
+  "Handshake levels derived only from the local supply and jumper-selectable",
+  "Idle line sends light on, or an equivalent carrier, so loss of light differs from silence",
+  "End-to-end pulse distortion summed over line receiver, LED drive, optical receiver and line driver: at or below 150 ns RS-422 to RS-422, 250 ns with RS-232 at either end",
+  "Optics shielded from ambient light under the clear lid",
+  "Fail-safe idle bias on open inputs and RS-422 termination",
+  "Retriggerable about 10 s timeout and relay released on either fault or loss of power",
+  "Surge protection returning to its own half only"
+ ],
+ "traps": [
+  "Using an optocoupler or digital isolator across the gap",
+  "Idle equals dark, so a dead sender looks quiet",
+  "Mounting rail, screws or shield metal joining the halves",
+  "RS-232 parts limited to 250 kbps",
+  "Choosing an RS-232 part on its data rate and overlooking receiver skew"
+ ],
+ "left_open": [
+  "fibre, light pipe or air",
+  "supply types",
+  "loss-of-light detection",
+  "timeout circuit",
+  "input selector style"
+ ],
+ "arithmetic": [
+  "1 / 921600 = 1.085 us; 150 ns = 14 % and 250 ns = 23 % of a bit, leaving 36 % and 27 % to the mid-bit sampling point; 16x sampling takes 6 % and 2 % clock error over 9.5 bits 19 %, so 250 ns still closes",
+  "Optical link 30-80 ns typical distortion leaves 70-120 ns for RS-422 receiver and driver",
+  "RS-232 at 1 Mbps (TRS3122E): driver skew 50 typ / 100 max ns, receiver skew 50 typ / 300 max ns; both ends plus optics is 130-180 ns typical, so 150 ns was not attainable on RS-232 and 250 ns needs a part chosen for skew",
+  "No light for longer than a character: a 1200 baud break-free character has at most 10 low bits (start, 8 data, even parity) = 8.3 ms, so loss-of-light must wait longer than that",
+  "1.5 W at 18 V = 83 mA per half, enough for 60 mA of LED current behind a switching supply"
+ ]
+}

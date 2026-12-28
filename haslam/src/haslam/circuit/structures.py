@@ -32,6 +32,7 @@ import math
 import re
 from collections import defaultdict
 
+from . import cellid
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
@@ -311,11 +312,8 @@ def commutation_cells(b: _B) -> list:
             c = _module_cell(b, ref)
             if c:
                 cells.append(c)
-    seen = set()
+    cellid.distinguish(cells)
     for c in cells:
-        if c['id'] in seen:             # a PMIC with several converters: every cell its own id, the first keeps the plain one
-            c['id'] = f"{c['id']}:{c.get('inductor') or c.get('sw') or len(seen)}"
-        seen.add(c['id'])
         _cell_members(b, c)
     return cells
 

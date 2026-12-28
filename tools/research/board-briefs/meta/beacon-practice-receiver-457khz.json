@@ -1,0 +1,66 @@
+{
+ "slug": "beacon-practice-receiver-457khz",
+ "title": "Three-antenna 457 kHz receiver for avalanche search training",
+ "domain": "bike-micromob",
+ "idea_id": "bike-micromob-15",
+ "length_band": "medium",
+ "summary": "Handheld three-axis 457 kHz magnetic receiver that displays and logs each ferrite antenna for avalanche search teaching.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Avalanche_transceiver",
+   "what": "457 kHz +/-80 Hz, 1000 +/-300 ms keying, -20 to +45 C, directional behaviour"
+  },
+  {
+   "url": "https://www.etsi.org/deliver/etsi_en/300700_300799/30071801/02.01.01_60/en_30071801v020101p.pdf",
+   "what": "EN 300 718-1: on time at least 70 ms, off at least 400 ms, transmitted field 0.5 to 2.23 uA/m at 10 m, receiver indication at 80 nA/m"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "emi-sensitive",
+  "mixed-signal",
+  "sensor-placement",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Three mutually coupled ferrite rods must resolve femtotesla fields at 457 kHz on the same small board as a display, SD card, audio amplifier and converters.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; low-noise analogue and 3.3 V rails",
+ "max_current_A": 1.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Three matched channels with simultaneous sampling and a common clock, passing at least 457 kHz +/-80 Hz with amplitude and phase intact",
+  "Low-noise preamp matched to the tuned rod, input noise compatible with about 10 fT in the pulse bandwidth",
+  "More than 114 dB of total range by switched gain, attenuation or antenna damping plus converter range, with the gain state available to software",
+  "Every converter, clock and class-D frequency planned so no harmonic lands near 457 kHz, or that function is linear",
+  "No closed copper loops or large copper areas under the rods; rods orthogonal and away from inductors, speaker magnet and battery can",
+  "Average current below 170 mA with charger and protection suited to one Li-ion cell; charging inhibited below 0 C",
+  "Test-signal injection per channel, normally off and not radiating",
+  "Visible training-only marking on the silkscreen"
+ ],
+ "traps": [
+  "A 450-460 kHz superhet IF or a 228 kHz-class switching clock puts a harmonic or LO in band",
+  "High-Q rods detune with temperature and with each other, so phase and direction drift",
+  "Gain control in only the later stages while the first amplifier is already clipped at 0.5 m",
+  "Narrowing hardware bandwidth to one beacon and losing others at the edges of +/-80 Hz"
+ ],
+ "left_open": [
+  "superhet, direct conversion or direct sampling",
+  "rod size, Q and winding",
+  "converter and processor",
+  "linear or switched supplies",
+  "enclosure sealing at jack and USB"
+ ],
+ "arithmetic": [
+  "EN 300 718 field 0.5-2.23 uA/m at 10 m; divide by 64 for 40 m: 7.8-35 nA/m; 10 nA/m x mu0 = 12.6 fT",
+  "40 m to 0.5 m: 80^3 = 512000 = 114 dB; strong/weak beacon adds 13 dB",
+  "Field at 0.5 m about 4-18 mA/m by cube law",
+  "3 Ah x 0.6 / 10 h = 180 mA, 170 mA with margin",
+  "Log: 3 ch x 2 x 4 B x 500/s = 12 kB/s, 432 MB in 10 h",
+  "Rod noise estimate (8 x 50 mm rod, mu_eff 25, 50 turns, Q 100): about 0.9 fT/rtHz, 4 fT in 20 Hz, so 13 fT is about 10 dB SNR: tight but possible; shorter upright rod is worse",
+  "40 m is ten times weaker than the 80 nA/m the standard demands of receivers; hence best alignment and healthy transmitter"
+ ]
+}

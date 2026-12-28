@@ -1,0 +1,85 @@
+{
+ "domain": "families",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf",
+   "what": "3 V class white emitter: 164-180 lm min at 350 mA, about 2.87 V at 1 A and 85 C, 2 A maximum"
+  },
+  {
+   "url": "https://www.bikeforums.net/electronics-lighting-gadgets/968110-led-lights-vs-cateye-micro-wireless-computer.html",
+   "what": "search result: riders report LED lights disturbing wireless cycle computers, often in flash or low modes"
+  },
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XHP50.2.pdf",
+   "what": "5 mm class emitter in 3/6/12 V versions: 1200-1290 lm min at 6 V 1.4 A, typical 5.6 V at that current"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "led-high-power",
+  "thermal",
+  "emi-source",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "About 8 W of heat and 4 A from one cell in a small case whose only heat path is an 18 mm boss under the LED.",
+ "size_class": "M",
+ "est_parts": 62,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.0-4.2 V cell; 3, 6 or 12 V LED by choice",
+ "max_current_A": 4.2,
+ "named_parts": [],
+ "good_design_must": [
+  "LED centred on the front with a very low-resistance path (filled vias, heavy copper or metal core) sized for about 7 W into the flat, part-free 18 mm boss area",
+  "Driver and cell path rated for about 4 A at 3.0 V, regulating the chosen 3, 6 or 12 V emitter, with defined step-down when empty",
+  "USB-C sink terminations on both CC pins and input current limited to what the source advertises; charging near 1.25 A",
+  "Cell protection for over/under-voltage and short circuit, and thermistor-gated charging",
+  "Dimming without visible flicker and with a contained, filtered switching loop and LED current path",
+  "Always-on drain below about 57 uA in total, including protection, divider and MCU sleep",
+  "USB-C centred on the bottom edge, side-pressed button in the middle of the top edge, indicator at the right-hand end",
+  "Programming access, and LED temperature sensing with smooth fold-back that is really needed when parked"
+ ],
+ "traps": [
+  "Scaling LED current without checking cell sag, inductor saturation and lead losses at 4 A",
+  "Ordinary thermal vias copied from a 3 W design, or parts on the boss contact area",
+  "PWM dimming the full LED current at a low frequency, which radiates and flickers",
+  "Battery divider or charger quiescent current that empties the cell in storage"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "LED part and drive current",
+  "driver topology and switching frequency",
+  "linear or switching charger",
+  "dimming method",
+  "MCU, indicator style, board material and layer count"
+ ],
+ "arithmetic": [
+  "LED: 1600 lm at about 1.85 A x 5.9 V = 11 W (1200-1290 lm at 1.4 A, 6 V version)",
+  "Run time: 16.2 Wh / (11 W / 0.9 = 12.2 W) = 1.3 h against 1 h asked",
+  "Cell current: 12.2 W / 3.0 V = 4.1 A at the end of discharge, within common 5 Ah 21700 ratings",
+  "Charge: 1.25 A gives 4 h constant current plus taper, about 5 h; peak 4.2 V x 1.25 A / 0.9 = 5.8 W, 1.2 A at 5 V",
+  "Heat: about 7 W in LED + 1.2 W driver = 8.2 W x 3.9 K/W = 32 K parked: 62 C at 30 C, so fold-back acts; riding at about 25 W/m2K the rise is 13 K, 43 C, full output holds",
+  "Light on while charging: 12.2 W leaves under 3 W of a 15 W source, allowed by 'whatever is left over'",
+  "Shelf: 5 % of 5 Ah over 4380 h = 57 uA average budget"
+ ],
+ "family": "bike-light-charger",
+ "slug": "bike-light-charger-v2",
+ "idea_id": "bike-light-charger-v2",
+ "summary": "1600 lm bike headlight board in the same small case, one 21700 cell and 5 V USB-C charging.",
+ "changed": "400 lm becomes 1600 lm in the same case. Follows: run time 4.5 h to 1 h; parked fold-back, already allowed in the text, is now actually needed",
+ "expected_effect": [
+  "Larger emitter (5 mm class) and probably a boost driver or a multi-ampere buck",
+  "About 4 A cell path: larger inductor, switches, connector and copper",
+  "Much stronger thermal path: dense filled vias, more or heavier copper, possibly 4 layers or a metal-core insert",
+  "Temperature fold-back becomes a working control loop"
+ ],
+ "should_not_change": [
+  "LED centre position and lens circle",
+  "48 x 34 mm outline and boss area",
+  "USB-C in the middle of the bottom edge",
+  "button and indicator positions",
+  "charger rating and USB-C input"
+ ],
+ "title": "Bicycle headlight board with USB-C charging"
+}

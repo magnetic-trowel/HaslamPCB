@@ -1,0 +1,75 @@
+{
+ "slug": "motor-shaft-spark-counter",
+ "title": "Handheld counter for bearing sparks on inverter-driven motors",
+ "domain": "src-field-engineers",
+ "idea_id": "src-field-engineers-10",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Battery handheld that measures motor shaft voltage through a brush and counts fast bearing discharges while rejecting slower drive-switching steps.",
+ "sources": [
+  {
+   "url": "https://www.fluke.com/en-th/learn/blog/motors-drives-pumps-compressors/motor-shaft-voltage-measurement",
+   "what": "Opened: 1-2 V on sine supply, 8-15 V on drives; events below the microsecond range; event counting per second and before/after comparison on an expensive analyser"
+  },
+  {
+   "url": "https://est-aegis.com/bearing-protection-bearing-currents.php?ID=index1b",
+   "what": "Opened: discharges look like near-vertical returns to baseline and may occur tens of thousands of times per second"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Shaft_voltage",
+   "what": "Opened: damage mechanism, capacitive coupling from fast switching, countermeasures"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "high-impedance",
+  "emi-sensitive",
+  "surge-esd",
+  "mixed-signal"
+ ],
+ "distinct_because": "Events must be classified by slope and end level, not amplitude, on a floating input surrounded by drive edges of the same size.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "2 x AA, 1.8-3.2 V; boosted analogue rails; +/-60 V signal, +/-250 V withstand",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Frequency-compensated high-voltage-rated divider with total input capacitance at or below 20 pF including protection",
+  "Low-capacitance clamp after enough series impedance for +/-250 V and static",
+  "Front end with about 35 MHz or more bandwidth so tens-of-ns edges stay distinct from 100 ns steps",
+  "Discrimination on slope together with drop size and return near zero, both polarities, with adjustable threshold and speed limit",
+  "Blanking so ringing counts once while still counting 50,000 per second, by hardware counter",
+  "Peak capture of both polarities accurate for 1 us peaks",
+  "Scope output that swings +/-6 V, keeps spark edges visible and stays stable into a BNC cable; boost converter noise kept out of the comparator and scope output",
+  "Built-in generator with a fast and a slow test edge injected ahead of the discriminator",
+  "Average power low enough for 10 h on two AA cells"
+ ],
+ "traps": [
+  "Amplitude-only threshold that counts every drive edge",
+  "Heavy TVS at the input that adds hundreds of pF",
+  "MCU ADC sampling or interrupts expected to catch ns events",
+  "Uncompensated divider that distorts edge speed"
+ ],
+ "left_open": [
+  "discriminator architecture",
+  "MCU and display",
+  "rail generation",
+  "brush and clip socket type",
+  "blanking time",
+  "how the test edges are made",
+  "exact bandwidth of the scope output"
+ ],
+ "notes": [
+  "Drive step and discharge times are stated as the customer's experience; the only published bound opened was 'below the microsecond range'.",
+  "The idea said probe capacitance could hide discharges; with the much larger motor capacitance in parallel, 20 pF is a sound limit rather than a critical one."
+ ],
+ "arithmetic": [
+  "60 V through 10:1 = 6 V at the scope output, so the buffer needs about +/-6.5 V rails",
+  "Bandwidth for 10 ns edges: 0.35/10 ns = 35 MHz",
+  "50,000 per second = 20 us average spacing; blanking of 1-2 us loses under 10 %",
+  "2 AA about 2 x 1.2 V x 2 Ah = 4.8 Wh; 10 h allows about 480 mW, near 400 mW after conversion",
+  "1 Mohm at 60 V = 60 uA; 250 V = 63 mW in the divider",
+  "1 Mohm with 20 pF: RC 20 us, so the divider must be capacitively compensated"
+ ]
+}

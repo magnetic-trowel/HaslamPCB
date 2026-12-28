@@ -1,0 +1,68 @@
+{
+ "slug": "hoist-regen-supercap-buffer",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-22",
+ "length_band": "medium",
+ "summary": "In-line bidirectional converter that stores 400 W hoist braking energy in a 10 F, 30 V supercapacitor bank and returns it on the next lift, with an independent brake-resistor fallback.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://github.com/owntech-foundation/TWIST",
+   "what": "Open bidirectional 300 W converter: 12-72 V low side, 10-100 V high side, 8 A per channel, 200 kHz interleaved; shows the scale is practical"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Split-pi_topology",
+   "what": "Background on inherently bidirectional converters and regenerative braking"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "power-multiphase",
+  "high-current",
+  "motor-drive",
+  "hot-swap",
+  "thermal"
+ ],
+ "distinct_because": "Converter must reverse full power within a fraction of a millisecond from noisy bus measurements alone, into storage that starts at 0 V and is itself a large fault source.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "48 V bus (46-54 V working), 0-30 V bank, internal gate and logic rails",
+ "max_current_A": 27,
+ "named_parts": [],
+ "good_design_must": [
+  "Provide a real bank disconnect (or back-to-back blocking) so a bus below bank voltage cannot be fed through the converter's body diodes",
+  "Control inductor current directly and in both directions, with a loop fast enough to reverse from about 300 W out to 400 W in within roughly 0.5 ms",
+  "Drive the brake resistor from an independent hardware comparator with a threshold between the converter's regulation point and 54 V",
+  "Limit charge into a 0 V bank by current control or a dedicated precharge path, cap supply draw at 2 A in that mode, and pause or reduce charging while a lift loads the supply",
+  "Size inductors, sensing and copper for 27 A at a 15 V bank, plus ripple",
+  "Sense supply current separately from bus current and prevent reverse flow into the supply",
+  "Disconnect the bank from the bus within 20 ms of the emergency stop opening and latch until reset, with the brake resistor still working; a path that does not rely on firmware is preferred",
+  "Limit the bank to 30 V in hardware as well as in the control loop"
+ ],
+ "traps": [
+  "Synchronous half-bridge body diode ties the bank to a dead or shorted bus",
+  "Heavy filtering of the 20 kHz ripple makes the response later than the 0.8 ms available",
+  "Firmware-only brake resistor control",
+  "Converter loss concentrated in one phase at low bank voltage"
+ ],
+ "left_open": [
+  "phase count, switching frequency and topology",
+  "analog, digital or controller-IC current loop",
+  "how supply back-feed is blocked",
+  "reset method after emergency stop",
+  "configuration and programming interface, if a processor is used"
+ ],
+ "arithmetic": [
+  "Bank: 0.5 x 10 F x (30^2 - 15^2) = 3375 J",
+  "Descent: 150 kg x 9.81 x 0.357 m/s = 525 W mechanical; at about 75 % = 394 W electrical, 7 s = 2.76 kJ; x 0.93 = 2.56 kJ stored, fits",
+  "Lift: 525 / 0.75 = 700 W; supply 8 A x 48 V = 384 W; bank supplies 316 W x 7 s = 2.21 kJ, / 0.93 = 2.38 kJ, below the 2.56 kJ stored",
+  "Bank current: 400 W / 15 V = 26.7 A",
+  "Reversal: (316 + 400) W / 48 V = 14.9 A; / 2 mF = 7.5 V/ms; 48 to 54 V in 0.8 ms (pitch said tens of microseconds, relaxed)",
+  "Resistor: 54^2 / 6.8 = 429 W, 7.9 A; exceeds 400 W",
+  "Flat bank to 15 V: 1125 J at up to 96 W is about 13 s with losses; to 30 V, 4500 J is about 50 s; under 2 min",
+  "Lift with a flat bank: 700 W / 48 V = 14.6 A, so adding 2 A of charging would exceed the 15 A supply; charging must yield",
+  "Efficiency 93 % at 300 W is about 21-23 W lost while running, roughly 25 % duty"
+ ],
+ "title": "Energy catcher for a 48 volt lab hoist"
+}

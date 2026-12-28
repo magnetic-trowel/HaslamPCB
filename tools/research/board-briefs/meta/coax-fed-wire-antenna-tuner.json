@@ -1,0 +1,74 @@
+{
+ "slug": "coax-fed-wire-antenna-tuner",
+ "title": "Remote wire-antenna tuner, 100 W, powered through its coax",
+ "domain": "rf-transmit",
+ "idea_id": "rf-transmit-08",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Weatherproof 100 W, 80-10 m remote tuner with bistable relay-switched matching, powered and commanded over its coax and passive once tuned.",
+ "sources": [
+  {
+   "url": "https://manualmachine.com/ldg/rt100/20977903-operation-manual",
+   "what": "Search result only: 100 W remote tuner, latching relays, 12 V 500 mA through a built-in bias tee, 30 W digital limit, 4-800 ohm range"
+  },
+  {
+   "url": "https://www.dxengineering.com/part/chameleon-antenna/urt-1t/8244409",
+   "what": "Search result only: 125 W remote tuner with latching relays, 500 mA or less over coax"
+  },
+  {
+   "url": "https://www.qsl.net/a/ab4oj/atu/main.html",
+   "what": "Opened: L/pi-network couplers at the wire feedpoint give a wider matching range than T-network types"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-voltage",
+  "creepage",
+  "inductive-load",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "One relay-switched network must handle both 1 kV peak and 3 A RMS, have only picofarads of stray, and carry full power with its electronics off.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 2,
+ "voltages": "11-14 V over coax; 5 V or 3.3 V logic; about 1 kV peak RF at the wire",
+ "max_current_A": 3.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Bistable relays with contact and coil isolation suited to over 1 kV peak and 3.2 A RMS RF",
+  "Coils pulsed a few at a time from stored energy so coax current stays under 500 mA; drive suited to coil polarity",
+  "High-voltage capacitors (C0G, series strings where needed) rated for RF current as well as voltage",
+  "Inductors spread out or orthogonal, high Q, with self-resonance above their used band",
+  "Bias tee choke without resonances in 3.5-29.7 MHz and DC blocking rated for the RF current",
+  "Detector and logic pins survive 100 W with no supply and do not get powered through clamps",
+  "Forward-power check in the relay move decision",
+  "Static bleed and a spark gap or similar at the wire stud, with wide creepage and slots or coating against condensation",
+  "Few open contacts hanging on the high-impedance node"
+ ],
+ "traps": [
+  "Signal-class latching relays chosen for size",
+  "Unpowered MCU inputs rectifying RF",
+  "X7R capacitors in the matching network",
+  "Firing all coils together and collapsing the coax supply",
+  "Bypass state dependent on power being present"
+ ],
+ "left_open": [
+  "network topology and switching of the capacitor side",
+  "number of steps",
+  "frequency measurement and memory of settings",
+  "how a brief interruption is told from a real power-off",
+  "relay part: few high-voltage latching relays are stocked in depth for assembly, so hand fitting may be needed"
+ ],
+ "arithmetic": [
+  "100 W in 2500 ohm = 500 V RMS, 707 V peak; with series X = R the voltage is sqrt(100 x 5000) = 707 V RMS, 1.0 kV peak",
+  "100 W in 10 ohm = 3.16 A RMS",
+  "3.5 MHz, 50 to 2500 ohm: Q = 7, XL = 350 ohm = 15.9 uH, XC = 357 ohm = 127 pF; 10 ohm: Q = 2, 25 ohm = 1.8 nF on the coax side",
+  "14.2 MHz, 2500 ohm: 31 pF; 28.5 MHz, 1000 ohm: Q = 4.36, 229 ohm = 24 pF and 1.2 uH",
+  "Loss at Q = 4.4 (1000 ohm) with inductor Q of 150 = 2.9 % = 0.13 dB, inside 0.5 dB with relay and choke losses",
+  "40 W continuous at 0.5 dB (11 %) = 4.4 W heat in the sealed box",
+  "300 trial steps x 20 ms = 6 s, inside 10 s; one 400 mW coil pulse = about 35 mA at 12 V",
+  "30 m of thin 50 ohm coax is roughly 1.5-2 ohm loop: up to 1 V drop at 500 mA, so about 10 V at the box from an 11 V supply",
+  "45 C air plus roughly 15-25 K from sun on a sealed box and a few K from 4.4 W of loss = 65-75 C inside, within 85 C relays and capacitors; 60 C air would not have been"
+ ]
+}

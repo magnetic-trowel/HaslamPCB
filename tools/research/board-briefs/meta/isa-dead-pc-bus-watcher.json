@@ -1,0 +1,69 @@
+{
+ "slug": "isa-dead-pc-bus-watcher",
+ "title": "ISA slot card that shows what a dead PC is doing",
+ "domain": "logic-debug",
+ "summary": "USB-powered isolated 16-bit ISA card that shows POST codes, rails, clock and reset, and captures bus cycles and stuck lines on dead vintage PCs.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Industry_Standard_Architecture",
+   "what": "62 and 98 contact slots, 4.77 to 8 MHz clocks, supply rails, 8/16-bit compatibility"
+  },
+  {
+   "url": "https://pinouts.ru/Slots/ISA_pinout.shtml",
+   "what": "98-pin contact list used for the signal count"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power-on_self-test",
+   "what": "POST codes and port 80h cards"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "level-shifting",
+  "backplane",
+  "odd-outline",
+  "isolation-signal",
+  "matrix-routing"
+ ],
+ "distinct_because": "It must be alive while its host slot is dead, observing about 88 5 V lines without loading or back-powering any of them.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5 V USB in, isolated 5 V or 3.3 V, logic core rail; senses +/-5 V and +/-12 V, up to 16 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "No connection that lets USB power reach the slot rails or signals; bus buffers specified for partial power-down",
+  "5 V tolerant inputs, about one buffer load per line, with series damping or clamps that do not clamp into an unpowered rail",
+  "All of it runs within 2.5 W USB input including isolated converter losses",
+  "USB data and power both cross the isolation barrier, no copper bridging it",
+  "Rail sensing accepts negative rails and faults to 16 V and works with any rail missing",
+  "Logic with enough I/O or registered multiplexing to capture about 50 channels per cycle and scan all 88",
+  "Edge connector of 62 + 36 fingers on a 1.6 mm bevelled board, clear underside of the extension for 8-bit slots",
+  "Logic configured from its own memory so the first POST write is caught"
+ ],
+ "traps": [
+  "Input protection diodes feeding the dead chipset",
+  "Referencing the logic to slot +5 V",
+  "Treating it as only 40 signals and running out of FPGA pins",
+  "Isolating data but sharing ground through the USB shield"
+ ],
+ "left_open": [
+  "FPGA or CPLD type",
+  "display type",
+  "USB bridge and isolation method",
+  "how stuck lines are told from idle ones",
+  "POST address selection",
+  "USB connector position and whether to fit a slot bracket"
+ ],
+ "arithmetic": [
+  "62 contacts minus 8 power/ground = 54; 36 minus 2 = 34; 88 signals",
+  "Two 83 ns clocks per shortest cycle at 12 MHz: 6 M cycles/s; at 8 bytes each 48 MB/s, so capture to memory rather than stream",
+  "4096 cycles x 8 bytes = 32 KB, well under a second over full-speed USB",
+  "5 V x 0.5 A = 2.5 W; about 2 W after an 80 % isolated converter"
+ ],
+ "notes": "ADuM3160 class full-speed isolators and 74LVC16245A buffers were in stock at JLCPCB; iCE40HX4K was nearly out, so no logic part is named.",
+ "length_band": "short",
+ "idea_id": "logic-debug-19"
+}

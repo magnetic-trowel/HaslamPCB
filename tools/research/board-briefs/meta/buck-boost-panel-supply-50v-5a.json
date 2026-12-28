@@ -1,0 +1,78 @@
+{
+ "slug": "buck-boost-panel-supply-50v-5a",
+ "title": "Panel supply that goes above and below its input, 0-50 V at 5 A",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-15",
+ "length_band": "terse",
+ "summary": "Front-panel CV/CC bench supply module with a four-switch buck-boost stage, 12-55 V in, 0-50 V 0-5 A out, limited by a 10 A input.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://joy-it.net/files/files/Produkte/JT-DPS5005/JT-DPS5005-Manual.pdf",
+   "what": "DPS5005: 6-55 V in, 0-50 V, 0-5 A, input must be 1.1x output, cutout 39 x 71 mm, 42 x 45 x 80 mm body, 1.44 inch display"
+  },
+  {
+   "url": "https://github.com/kanflo/opendps",
+   "what": "open firmware for these modules; shows users want their own firmware and logging"
+  },
+  {
+   "url": "https://johan.kanflo.com/hacking-the-dps5005/",
+   "what": "module architecture: STM32 with DAC setpoint, ADC readback, SPI TFT"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5176.pdf",
+   "what": "four-switch controller range 4.2-55 V in, 0.8-55 V out, optional average current loop"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "mixed-signal",
+  "precision-adc",
+  "thermal",
+  "mechanical-constraint",
+  "isolation-signal"
+ ],
+ "distinct_because": "A lab-style adjustable output from 0 V must be held through the buck/boost crossover while an input-current limit, not the setpoint, bounds power, all within a panel cutout.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "12-55 V in; 0-50 V out; gate-drive rail, 5 V, 3.3 V",
+ "max_current_A": 10,
+ "named_parts": [
+  "STM32G4"
+ ],
+ "good_design_must": [
+  "Four-switch (or equivalent) stage with FETs and capacitors rated for 55 V plus hot-plug ringing, i.e. 80 V class switches",
+  "Output adjustable to 0 V: the feedback has an injected or offset setpoint instead of stopping at a controller's 0.8 V reference",
+  "Input current limit near 10 A, settable lower for small bricks, independent of the output CC loop",
+  "Output disconnect that blocks current from an external battery with the input absent, and enable that ramps from a discharged output through the CC loop",
+  "Isolated USB data and no shared ground from USB shield to supply negative",
+  "Kelvin current sensing and an ADC/reference adequate for 5 mV in 50 V (14 bits effective or better), kept clear of the 10 A bridge",
+  "Reverse input protection rated for 10 A",
+  "Remote sense that is safe with the sense leads open"
+ ],
+ "traps": [
+  "Using a 60 V absolute-maximum controller directly on a hot-plugged 55 V input: ringing overshoots it",
+  "Relying on a controller with a 0.8 V minimum output and calling it 0 V",
+  "Large output capacitance after the current sense, which dumps into the load before CC can act",
+  "Output body diode feeding a connected battery back into the bridge"
+ ],
+ "left_open": [
+  "switching frequency and inductor",
+  "analog or digital CV/CC loops",
+  "switch-on ramp and discharge method",
+  "sense-lead compensation range and open-sense fallback",
+  "low-voltage mode of operation (pulse skipping or linear post-stage)",
+  "display mounting: a cabled or plugged module",
+  "behaviour with an output battery connected backwards"
+ ],
+ "arithmetic": [
+  "12 V x 10 A x 0.92 = 110 W",
+  "250 W / 0.93 / 27 V = 9.96 A, just inside the 10 A input limit",
+  "At 93-95 % efficiency 250 W out loses 13-19 W, so airflow is needed in a 71 x 39 x 100 mm tunnel",
+  "Readback allowance is 55 mV at 50 V but 5 mV near zero on the same range: 1 part in 10000, about 13.3 bits; 5 mA / 5 A = 1 in 1000",
+  "100 uF at 30 V stores 45 mJ, enough to destroy a small LED: the output must start discharged and capacitance must be modest",
+  "JLCPCB lookup: LM5176PWPR 3851 in stock, LT8390EFE 834; neither is fixed by the brief",
+  "A 19 V, 65 W laptop brick gives 3.4 A, so a fixed 10 A input limit would collapse it"
+ ]
+}

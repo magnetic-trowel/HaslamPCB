@@ -20,7 +20,7 @@ brief = build(load('board.kicad_pcb'))   # JSON-ready dict, schema 'haslam.brief
 |---|---|
 | `nets` | name → role (ground, rail, switch_node, clock, high_speed, analog, rf, reset, boot, signal, no_connect), subrole, `volts` + `volts_belief`, `source` {kind, `part` uuid, `ref`, `path`}, evidence |
 | `parts` | footprint uuid → `ref`, kind, subtype, role, `external`, `P_W`, confidence, evidence |
-| `structures` | `id`, `kind`, `confidence`, `evidence`, `priority`; members by footprint uuid, `members_ref` maps back |
+| `structures` | `id`, `kind`, `confidence`, `evidence`, `priority`; members by footprint uuid, `members_ref` maps back. A commutation cell's `id` is its own: `cell:<kind>:<controller>`, and `cell:<kind>:<controller>@<inductor>` for channels of one controller that would share it (`haslam.circuit.cellid`) |
 | `diff_pairs`, `placement_order`, `summary` | pairs with a Zdiff budget, `kicad_pair` and a `_P`/`_N` `rename_proposal`; structure ids by priority; counts, runtime |
 
 | Structure kind | Fields a placer/router reads |

@@ -1,0 +1,67 @@
+{
+ "slug": "halogen-microscope-led-heart",
+ "title": "LED heart for an old 6 V halogen microscope",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-16",
+ "length_band": "terse",
+ "summary": "Constant-current 1 A white LED driver with ripple-free 100:1 analogue dimming, fed from a microscope's existing 6 V AC lamp winding.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Halogen_lamp",
+   "what": "Opened: halogen lamps used as microscope stage illuminators"
+  },
+  {
+   "url": "https://www.ti.com/document-viewer/lit/html/SLVAFQ9/GUID-72FE7151-91BF-497E-9FC6-10D103DD0FCF",
+   "what": "Opened: analogue dimming avoids the flicker cameras record with PWM dimming"
+  },
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XPG2.pdf",
+   "what": "Opened: typical forward voltage about 2.9 V at 1 A for a white power LED of this class"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "thermal",
+  "mechanical-constraint",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Headroom at the ripple valley of a rectified 6 V AC winding, combined with true-current 100:1 dimming that a camera cannot see.",
+ "size_class": "S",
+ "est_parts": 25,
+ "est_layers": 2,
+ "voltages": "5.4-7.2 V AC in, about 5-10 V DC after rectifier; about 3 V LED",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Low-drop rectifier and enough reservoir that the valley at 5.4 V AC and 1 A stays above LED voltage plus regulator dropout",
+  "Continuous current regulation, no PWM of the LED, with ripple under 1 % at 10 mA as well as at 1 A",
+  "Sense voltage and amplifier offset chosen so 10 mA is well defined, not lost in offset",
+  "Several watts of loss conducted to the metal base through an insulated interface, not left in the board",
+  "Reservoir rated for ripple current near 1.6 A rms and for unloaded peaks above 10 V",
+  "Fails dim or limited when the potentiometer wire opens",
+  "No overshoot at switch-on or when the LED is reconnected"
+ ],
+ "traps": [
+  "Silicon bridge and ordinary regulator that drop out every half cycle at low mains",
+  "PWM dimming input of a common LED driver chip",
+  "Op-amp offset or output that cannot reach low enough, so 1 % turns off or jumps",
+  "Undersized reservoir capacitor ripple rating"
+ ],
+ "left_open": [
+  "linear or switching current source",
+  "reservoir size and number of capacitors",
+  "knob taper",
+  "how the board is thermally tied to the base",
+  "connectors for LED, knob and winding",
+  "input fuse"
+ ],
+ "arithmetic": [
+  "Simulated Schottky bridge (0.8 V total), 0.25 ohm source, 4700 uF, 1 A, 50 Hz: valley 4.85 V at 5.4 V AC, 5.65 V at 6 V, 7.3 V at 7.2 V; winding current about 1.9 A rms, peaks 4-5 A, below the bulb's 3.3 A rms",
+  "Linear source at 6 V AC: mean 6.4 V, so (6.4-3.0) x 1 A = 3.4 W, plus bridge 0.8 W and LED 3 W = 7.2 W, against 20 W for the bulb",
+  "At 7.2 V AC: mean 8.0 V, 5.0 W in a linear source; total 8.8 W",
+  "Base rise 20 K at 8.8 W needs 2.3 K/W, plausible for a cast microscope base; a switching source lowers it to about 5 W",
+  "1 % of 1 A = 10 mA; with a 0.1 ohm sense that is 1 mV, so offset matters",
+  "7.2 V AC unloaded peak 10.2 V; max_current is the approximate peak rectifier charging current"
+ ]
+}

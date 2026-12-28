@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL072",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TL072(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl072.pdf",
+   "revision": "SLOS080W, September 1978, revised July 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "e884f5ddb351d5652c811182d05e696dc57f101c3c7a40b63f23d072e3b9136a"
+  }
+ ],
+ "params": {
+  "gain_bandwidth_MHz": {
+   "min": 3,
+   "max": 5.25,
+   "cond": "typical gain-bandwidth product; no spread given here: 3 or 5.25 MHz by package and version",
+   "src": "ds",
+   "loc": "p. 15, Electrical Characteristics"
+  }
+ }
+}

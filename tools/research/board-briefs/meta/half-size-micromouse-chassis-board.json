@@ -1,0 +1,73 @@
+{
+ "slug": "half-size-micromouse-chassis-board",
+ "title": "Half-size maze mouse, circuit board as the frame",
+ "domain": "robotics",
+ "summary": "Sub-5 g circuit board that is also the chassis of a half-size micromouse, with two drive motors, suction fan, wheel encoders, gyro and pulsed infrared wall sensing from one small cell.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://ukmars.org/contests/micromouse/",
+   "what": "Opened. Half-size contest: same rules, everything half as big"
+  },
+  {
+   "url": "https://micromouseonline.com/micromouse-book/sensors/",
+   "what": "Opened. Full-size maze 180 mm cells, 50 mm walls, 12 mm thick, white sides, infrared-absorbing floor; halve for this class"
+  },
+  {
+   "url": "https://hackaday.com/tag/micromouse/",
+   "what": "Opened. 7 m/s and 6 g with suction fans, 30 x 32 mm PCB-built mice, sensors on upright PCB blades slotted into the main board"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "mechanical-constraint",
+  "photodiode",
+  "motor-drive",
+  "sensor-placement",
+  "mixed-signal"
+ ],
+ "distinct_because": "The board is the vehicle frame with a mass budget, and pulsed optical readings share one sagging cell with three brushed motors.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; regulated logic and sensor rail at or below 3.0 V, or boosted",
+ "max_current_A": 3,
+ "named_parts": [
+  "STM32"
+ ],
+ "good_design_must": [
+  "Outline at most 38 mm wide with wheel slots and a fan opening of about 20 mm, thin board (0.8 mm class) and an estimated mass under 5 g including soldered parts, without motors and cell",
+  "Logic and sensor rail stays regulated at 3.0 V cell voltage: low rail or buck-boost, with holdup isolated from motor transients",
+  "Emitter pulse energy taken from a local reservoir, one emitter at a time, with on/off sampling synchronised to the ADC and motor PWM",
+  "Emitter and receiver pairs at the front edges, aimed ahead and at 45 degrees, optically shielded from each other",
+  "Magnetic encoders positioned relative to the wheel magnets and away from the motor magnets and high-current paths",
+  "Two H-bridges good for 1 A at 3.0 V and a low-side fan switch with freewheel diode",
+  "Fan opening, wheel slots, two motors and cell all fit the outline together without leaving the frame weak"
+ ],
+ "traps": [
+  "3.3 V linear regulator that drops out when the cell dips to 3.0 V",
+  "Fan or motor chopping landing on the photodiode sample",
+  "Weight added by thick board or tall connectors",
+  "Encoder reading stray field from the motors"
+ ],
+ "length_band": "terse",
+ "idea_id": "robotics-15",
+ "left_open": [
+  "exact outline and motor positions",
+  "how encoder chips face the wheel magnets (edge-on reading or snap-off uprights)",
+  "emitter and receiver types",
+  "rail voltage and regulator type",
+  "STM32 variant",
+  "flash pulse current",
+  "reverse-plug protection",
+  "cell voltage monitoring, which the customer did not ask for but needs"
+ ],
+ "arithmetic": [
+  "Mass: motors 2 x 1.7 g, fan motor and rotor 1.7 g, 120 mAh cell 3.3 g, wheels, gears and mounts 4 g, board 5 g = 17.4 g (component masses are engineering estimates)",
+  "Bare board 38 x 55 x 0.8 mm = 1.67 cm3 x 1.85 g/cm3 = 3.1 g before slots, leaving about 2 g for parts, solder and copper",
+  "Peak current 1 + 1 + 0.7 + about 0.2 A = 2.9 A = 24C from 120 mAh; at about 0.2 ohm cell and lead resistance a 0.6 V dip, 3.6 V to 3.0 V",
+  "3 m/s x 1 ms = 3 mm per scan",
+  "Four emitters x (off + on sample) in 1 ms leaves 125 us per sample, ample for tens-of-microsecond flashes"
+ ],
+ "notes": "Deliberately light on electronics vocabulary. Hand-fitted motors and battery plug."
+}

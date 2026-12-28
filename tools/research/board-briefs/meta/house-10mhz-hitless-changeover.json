@@ -1,0 +1,72 @@
+{
+ "slug": "house-10mhz-hitless-changeover",
+ "title": "Hitless changeover for two house 10 MHz references",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-02",
+ "length_band": "terse",
+ "summary": "Dual-input 10 MHz and PPS reference switch that holds output phase within 1 ns through a source failure and passes signal when unpowered.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmk05318b.pdf",
+   "what": "read: synchroniser hitless switching of ±50 ps for frequency-locked inputs, holdover, and no hitless 1 PPS switching because PPS is accepted on one input only"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Holdover_in_synchronization_applications",
+   "what": "idea notes: role and quality of holdover"
+  },
+  {
+   "url": "https://hackaday.com/2025/12/29/how-wind-nearly-took-down-boulder-ntp/",
+   "what": "idea notes: a real reference outage"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "clock-jitter",
+  "rf-hf",
+  "low-noise-analog",
+  "mixed-signal"
+ ],
+ "distinct_because": "The output must keep its own phase while the source under it is swapped for one at arbitrary phase, with 80 dB isolation and a passive power-off path.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "two 12 V in; low-noise 5 V and 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Local oscillator quiet and stable enough to carry the output through detection and switching",
+  "Measures and stores the phase offset of the new source rather than slewing to it",
+  "Independent level and phase or frequency monitoring of both inputs",
+  "Isolation of 80 dB or more A to B including relays, supplies and shared logic",
+  "PPS output regenerated from the output 10 MHz",
+  "Latching relays giving a passive 50 ohm path for both 10 MHz and PPS",
+  "Diode-OR or equivalent for two supplies with alarm on loss of either"
+ ],
+ "traps": [
+  "Using a mux or relay in the live path without a flywheel oscillator",
+  "Loop bandwidth so wide that the dying source drags the output before failure is declared",
+  "Bypass relay contacts shorting the A to B isolation",
+  "Assuming a network synchroniser handles hitless PPS on both inputs",
+  "Two inputs that drift apart do not say which one is wrong: without the local oscillator as a third opinion, automatic mode may pick the bad source"
+ ],
+ "left_open": [
+  "analog loop, digital loop or synchroniser IC",
+  "oscillator grade",
+  "failure thresholds and detection time",
+  "whether the stored offset is later slewed out",
+  "whether automatic mode returns to the original source",
+  "input and output connectors",
+  "enclosure and size",
+  "controller",
+  "which incoming PPS the output PPS is first aligned to, and how it is realigned"
+ ],
+ "arithmetic": [
+  "Period 100 ns, so worst uncontrolled phase jump is ±50 ns",
+  "1 ns in a 1 s detection gap allows a 1 part in 10⁹ oscillator offset; 0.1 s allows 1 in 10⁸",
+  "Sources 1e-10 apart drift 0.1 ns in 1 s",
+  "-80 dB leakage = 1e-4 rad = 1.6 ps at 10 MHz",
+  "2e-12 at 1 s corresponds to about 2 ps of phase",
+  "+13 dBm in 50 ohm = 1.0 V rms, 20 mW; 2 V PPS into 50 ohm = 40 mA"
+ ]
+}

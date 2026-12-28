@@ -1,0 +1,75 @@
+{
+ "slug": "sfp-plus-coax-fixture",
+ "title": "SFP+ module on SMAs, with USB readout",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-18",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Bench fixture bringing one SFP+ module's 10 Gbit/s pairs to SMAs, with USB memory and diagnostics access, transmitter control and a clean, metered, hot-plug-safe 3.3 V supply.",
+ "sources": [
+  {
+   "url": "https://members.snia.org/document/dl/25891",
+   "what": "opened: SFF-8431: 3.14-3.46 V per supply, 400 mA instantaneous and 330 mA sustained hot-plug current per pin, 1.0/1.5 W power levels, host noise under 25 mV RMS 10 Hz-10 MHz, module compliance board"
+  },
+  {
+   "url": "https://members.snia.org/document/dl/25916",
+   "what": "opened: SFF-8472 diagnostics and control registers"
+  },
+  {
+   "url": "https://hackaday.com/2021/02/13/experiment-with-sfp-modules-with-this-handy-breakout/",
+   "what": "opened: need: sending other signals over fibre and reading module memory"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable",
+   "what": "opened: pin functions, 0xA0 memory map, diagnostic accuracy"
+  }
+ ],
+ "challenges": [
+  "fine-pitch",
+  "clock-jitter",
+  "hot-swap",
+  "usb-fs",
+  "mechanical-constraint",
+  "rf-microwave"
+ ],
+ "distinct_because": "The board is a measurement reference: split differential launches at 10 Gbit/s sit beside a USB-limited supply that must meter, filter and survive hot-plug within a 0.32 V window.",
+ "size_class": "M",
+ "est_parts": 62,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V module (two metered feeds), 3.3 V logic",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "50 ohm single-ended SMA launches merging into 100 ohm differential pairs without impedance steps, matched within 3 ps including the split",
+  "Cage connector pads and SMA launch pads compensated for excess capacitance",
+  "Through line with the same launches and length as the signal paths",
+  "Separate metered feeds and filters for the transmit and receive supply pins, with 3.14-3.46 V met after shunt and filter drop",
+  "Stored energy or current limiting so 2 x 400 mA hot-plug does not collapse 5 V or reset the microcontroller",
+  "Transmit-disable held in the off state by hardware at power-up",
+  "Physical switch that blocks memory writes whatever the host script sends, while reads still work (an I2C read must first write the offset, and the module has no write-protect pin, so simply blocking all bus writes breaks reads)",
+  "No redundant DC blocking added in series, since SFP+ modules carry their own"
+ ],
+ "traps": [
+  "Coupled pair fanned out unequally to well-spaced SMAs, adding skew",
+  "Shunt and ferrite drop pushing the module supply under 3.14 V",
+  "Bus pull-ups or status lines powering an unplugged or unpowered module",
+  "Large bulk capacitance directly on USB exceeding inrush limits"
+ ],
+ "left_open": [
+  "microcontroller",
+  "supply topology",
+  "current-sense method",
+  "how writes are blocked in hardware",
+  "SMA type and spacing",
+  "board size and placement",
+  "how a noisy 10 Hz-10 MHz supply is filtered",
+  "rate-select handling"
+ ],
+ "arithmetic": [
+  "10.3125 Gbit/s NRZ has its fundamental at 5.16 GHz",
+  "1.5 W / 3.3 V = 455 mA; through a 3.6 V buck at 90 % then linear: 455 mA x 3.6 / 0.9 / 5 = 364 mA from USB, plus about 40 mA logic = 404 mA, under 500 mA",
+  "Hot plug 2 x 400 mA x 3.3 V = 2.6 W, about 0.59 A from 5 V, so storage, staging or limiting is needed",
+  "FR-4 at 5 GHz about 0.3 dB/cm: 35 mm is 1.05 dB plus launches and pads, within 1.5 dB",
+  "3 ps is about 0.5 mm of microstrip"
+ ]
+}

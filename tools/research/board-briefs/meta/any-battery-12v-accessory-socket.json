@@ -1,0 +1,72 @@
+{
+ "slug": "any-battery-12v-accessory-socket",
+ "title": "One 12 V accessory socket for every cart, tractor and forklift",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-12",
+ "length_band": "short",
+ "summary": "Sealed box giving 12 V at 2 A from any vehicle battery between 10 and 66 V, following a 12 V battery down, with key-switch enable and no settings.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.trojanbattery.com/resources/battery-maintenance",
+   "what": "Opened: 2.45 V/cell absorption and 2.70 V/cell equalisation for flooded cells, so 64.8 V for a 48 V pack; this raised the idea's 60 V limit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Automobile_auxiliary_power_outlet",
+   "what": "Opened: 12 V outlet conventions, 10-20 A fusing, socket use"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Opened: load dump up to 120 V for 400 ms, typically clamped to 40 V in 12 V vehicles"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5013.pdf",
+   "what": "Opened: 6-100 V, 3.5 A step-down, 0.25 ohm typical switch, 50 ns minimum off time for nearly 100 % duty, 4.2 A peak limit, 3.1 uA typical shutdown current; shows one ordinary part covers the range"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "automotive-transient",
+  "surge-esd",
+  "high-voltage",
+  "thermal"
+ ],
+ "distinct_because": "A plain step-down has to survive hot-plugging on a 66 V pack and still run almost straight through from a 12 V battery, with a second barrier so a failed switch never puts the pack on the socket.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "10-66 V in; 12 V out (follows a low 12 V battery)",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Step-down converter and input parts rated for 66 V working plus hot-plug spikes; 100 V class parts",
+  "Spike clamp does not conduct at 66 V and clamps below the converter rating",
+  "Runs at very high duty so the socket stays within 1.5 V of a 12 V battery at 2 A",
+  "Reverse connection survives, by blocking or by blowing the external fuse safely",
+  "Independent overvoltage barrier between a shorted switch and the socket",
+  "Key input tolerates full pack voltage and off current is below 100 uA including dividers",
+  "Short-circuit limit that recovers by itself",
+  "Copper spreads about 3 W in a sealed box; mounting holes isolated from the circuit"
+ ],
+ "traps": [
+  "Choosing 60 V parts because the pack is called 48 V",
+  "Ceramic input capacitors ringing to nearly twice pack voltage on connection",
+  "Converter with a limited maximum duty, or a series diode too many, that loses several volts on a 12 V battery",
+  "Adding a boost stage the customer does not need"
+ ],
+ "left_open": [
+  "converter part and switching frequency",
+  "form of spike and reverse protection",
+  "overvoltage barrier",
+  "input fuse rating, to be stated by the designer",
+  "unclamped load dump from an old tractor alternator is not mentioned; a good design states its limit"
+ ],
+ "arithmetic": [
+  "24 x 2.70 V = 64.8 V equalising a 48 V pack; 66 V working range",
+  "12 V x 2 A = 24 W; at 48 V and 90 % 26.7 W in, 0.56 A, 2.7 W heat",
+  "48 V loss estimate: catch diode 0.75 V x 2 A x 0.75 = 1.1 W, switch about 0.9 W, inductor 0.3 W, rest 0.3 W: about 2.6 W",
+  "12 V battery: 2 A x (0.25 to 0.45 ohm hot switch + 0.05 ohm inductor) = 0.6-1.0 V drop, inside 1.5 V; 1.2-2 W heat",
+  "Box 100 x 60 x 35 mm has 0.0232 m2; 3 W at about 10 W/m2K gives roughly 13 K surface rise over 45 C",
+  "100 uA x 6 months (4380 h) = 0.44 Ah; 66 V across 660 k is 100 uA, so dividers matter"
+ ]
+}

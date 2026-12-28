@@ -1,0 +1,73 @@
+{
+ "slug": "dcf77-phase-time-server",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-17",
+ "length_band": "medium",
+ "summary": "PoE-powered wall-box NTP server that correlates the DCF77 phase code from an on-board ferrite rod.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/DCF77",
+   "what": "Phase code: 512 chips, +/-15.6 degrees, 120 cycles per chip; AM accuracy; PTB PM spread of 2 to 22 us"
+  },
+  {
+   "url": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/reach-of-dcf77.html",
+   "what": "Field strength above 1 mV/m within 500 km, about 100 uV/m near 2000 km"
+  },
+  {
+   "url": "https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-phase-modulation.html",
+   "what": "Purpose and form of the phase modulation"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "poe",
+  "ethernet",
+  "emi-sensitive",
+  "sensor-placement"
+ ],
+ "distinct_because": "A magnetic antenna resonant at 77.5 kHz sits on the same board as an isolated PoE converter running at light load, and its bandwidth and delay stability set the timing.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "37-57 V PoE in; isolated 3.3 V or 5 V; quiet analog rail",
+ "max_current_A": 0.7,
+ "named_parts": [
+  "STM32H5 with Ethernet (STM32H563 stocked at JLCPCB)"
+ ],
+ "good_design_must": [
+  "Keep the PoE converter, Ethernet magnetics and digital section at the far end of the board from the rod and orient magnetics to minimise coupling",
+  "Use a converter that stays in fixed-frequency operation at about 1 W and plan its frequency and beat products around 77.5 kHz",
+  "Hold loaded antenna bandwidth near 1.3 kHz or more (Q about 60 or less) or equalise in software",
+  "Leave no closed copper loop around the rod or directly under it",
+  "Provide electronic tuning (switched capacitors or varactor) with some way to inject or measure",
+  "Derive ADC sampling, timekeeping and Ethernet timestamps from one TCXO-class reference",
+  "Meet 802.3af class 1 signature and 1500 V isolation",
+  "Hold the slave-clock output open during reset"
+ ],
+ "traps": [
+  "Burst-mode converter noise in the 77.5 kHz band",
+  "High-Q antenna that smears chips and shifts delay with temperature",
+  "Shield or ground plane acting as a shorted turn around the rod",
+  "RJ45 shield or remote rod cable defeating PoE isolation"
+ ],
+ "left_open": [
+  "rod winding and tuning method",
+  "internal or external ADC and sampling scheme",
+  "PoE converter topology and frequency",
+  "oscillator grade",
+  "programming connector",
+  "PoE isolation and its rating implied by 802.3af only",
+  "remote rod selection method"
+ ],
+ "arithmetic": [
+  "Chip = 120 / 77500 = 1.548 ms, 646 chips/s, main lobe +/-646 Hz; 77500 / 1292 = Q 60",
+  "Rod effective height about 2 pi N A u / lambda = 2 pi x 100 x 7.85e-5 x 50 / 3868 = 0.64 mm; at 100 uV/m about 64 nV, times Q 50 about 3 uV; at 1 mV/m about 32 uV",
+  "Resonator group delay at Q 50 = 2Q/w = 205 us, so detuning drift matters against 100 us",
+  "Hold: 20 ms / 86400 s = 0.23 ppm, feasible for a disciplined TCXO over +/-5 C",
+  "Path delay 1000 km = 3.3 ms, so distance must be entered; 100 us corresponds to 30 km",
+  "Power: MCU about 0.4 W, PHY about 0.3 W, display and front end about 0.1 W, 80 % conversion gives about 1 W, below 3.84 W"
+ ],
+ "title": "DCF77 phase-modulation time server, PoE, internal ferrite rod"
+}

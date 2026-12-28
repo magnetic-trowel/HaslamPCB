@@ -1,0 +1,66 @@
+{
+ "slug": "pinball-sixteen-coil-node",
+ "title": "Sixteen-coil pinball driver that cannot leave a coil on",
+ "domain": "retro-gaming",
+ "idea_id": "retro-gaming-03",
+ "length_band": "short",
+ "summary": "Under-playfield driver for sixteen 12 A pinball solenoids with pulse and hold, hardware on-time limits and an upstream cut-off that covers a shorted output transistor.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://missionpinball.org/latest/mechs/coils/",
+   "what": "1-300 ohm coil range, 48 or 70 V supplies, diode practice, warning that a missing common ground locks coils on and burns boards"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "high-current",
+  "safety-interlock",
+  "gate-drive",
+  "rs485-can",
+  "thermal"
+ ],
+ "distinct_because": "Protection must assume the output transistor itself is the failed part, and must tell a legitimate endless hold from a fault using hardware alone.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "48-70 V coils (80 V max); 12 V logic feed; 5 V and 3.3 V logic",
+ "max_current_A": 38,
+ "named_parts": [],
+ "good_design_must": [
+  "Upstream high-side cut-off per board or per group, able to interrupt and withstand the fault current",
+  "Hardware detection of a channel conducting while commanded off, independent of the MCU",
+  "Per-channel full-power time limit in hardware that still permits a reduced-duty hold",
+  "Outputs default off through power-up, reset, brown-out and missing ground link",
+  "Recirculation or clamp path rated for repeated coil energy, with fast enough decay for flippers",
+  "Bulk capacitance or a clamp so returned energy cannot lift the coil rail past device ratings",
+  "FET voltage rating with margin above 80 V plus clamp voltage",
+  "Coil return copper and connectors sized for 36 A pulses, kept away from switch inputs and RS-485",
+  "Fault reporting per channel over the bus"
+ ],
+ "traps": [
+  "Watchdog that only turns off the gate of an already shorted transistor",
+  "Simple on-time limiter that also drops a legitimately held flipper",
+  "Freewheel path that depends on a tie-back wire to the coil supply",
+  "Gate drive supply that rises after the coil supply and leaves FETs half on"
+ ],
+ "left_open": [
+  "MCU",
+  "number of cut-off groups",
+  "coil current sensing method",
+  "fast or slow decay per output",
+  "connector types",
+  "fuse arrangement",
+  "board size",
+  "hold duty control"
+ ],
+ "arithmetic": [
+  "48 V / 4 ohm = 12 A, 576 W; 100 ms = 58 J; 30 ms = 17 J",
+  "70 V supply with the 12 A limit means coils of 5.8 ohm or more",
+  "Hold 1 A in 4 ohm = 4 W, about 8 % duty at 48 V with freewheeling",
+  "Three coils x 12 A + 2 held x 1 A = 38 A peak at the coils",
+  "10 mohm FET at 12 A = 1.4 W during the pulse only",
+  "A 20-byte frame at 1 Mbit/s 8N1 = 0.2 ms, so bus time is not the latency limit",
+  "Turn-off energy at 12 A for an assumed 5-10 mH winding = 0.36-0.72 J; at 5 shots a second 1.8-3.6 W per busy coil"
+ ]
+}

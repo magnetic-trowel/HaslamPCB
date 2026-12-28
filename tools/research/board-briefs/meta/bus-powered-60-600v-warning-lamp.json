@@ -1,0 +1,63 @@
+{
+ "slug": "bus-powered-60-600v-warning-lamp",
+ "title": "A warning lamp that lives off the 60 to 600 V it warns about",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-03",
+ "length_band": "medium",
+ "summary": "Software-free red voltage indicator powered only from the 60-600 V DC bus it watches, in a small sealed housing on a race-car battery container.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://formulastudent.de/fileadmin/user_upload/all/2024/rules/FS-Rules_2024_v1.1.pdf",
+   "what": "EV 5.4.8-5.4.10: red LED visible in sunlight above 60 V or half maximum voltage, hard-wired, supplied directly and only by the high voltage; EV 4.3.6 spacing to low voltage; EV 3.2 fuse interrupt and voltage ratings"
+  },
+  {
+   "url": "https://www.eurocircuits.com/student-projects/fesb-racing-battery-monitoring-safety/",
+   "what": "student team naming the 5-500 V supply range as the main challenge, solved with a linear constant-current chip"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "A lamp whose only supply is the hazard itself over a 10:1 range, so heat, series voltage sharing and safe failure decide a design of about thirty parts.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "60-600 V DC, 750 V spikes, -600 V survival",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Stay under 2 W at 600 V, shown by calculation, with heat spread over several parts or avoided by conversion",
+  "Fuse or fusible element rated for at least 600 V DC with adequate breaking capacity, first in the circuit",
+  "Series elements rated above 750 V or with forced static and transient voltage sharing",
+  "Reverse blocking for 600 V",
+  "LEDs in long series strings, with redundancy so that one open LED does not darken the lamp",
+  "Clean threshold: full light at 60 V, dark below 40 V, no hiccup from a 10 mA source rising slowly",
+  "Creepage sized for 600 V in a polluted, damp housing between bus poles and across each dropping element, and to the mounting screws",
+  "Resistors in the high-voltage path within their voltage rating as well as their power rating"
+ ],
+ "traps": [
+  "5 mA linear regulator: 3 W in one small package in a sealed box",
+  "One 1206 resistor asked to stand 600 V",
+  "Switching converter that latches or hiccups on a current-limited bench supply",
+  "Glass fuse with only a 250 V AC rating"
+ ],
+ "left_open": [
+  "linear, segmented string or switching supply",
+  "LED count and optics",
+  "threshold circuit",
+  "fuse type",
+  "board size and mounting"
+ ],
+ "arithmetic": [
+  "5 mA x 600 V = 3.0 W; 2 W / 600 V = 3.3 mA",
+  "20 red LEDs in series x 2.0 V = 40 V, so 3 mA gives 120 mW of LED power at 60 V and leaves 20 V for regulation",
+  "At 600 V a linear design at 3 mA draws 1.8 W, 1.68 W of it outside the LEDs",
+  "30 degree half-angle cone = 0.84 sr; 3 cd x 0.84 = 2.5 lm, within reach of 120 mW at 40 lm/W or better, less hot derating",
+  "Housing about 230 cm2 x 9 W/m2K = 0.21 W/K, so 2 W warms the wall about 10 K and the inside air perhaps 25 K above 60 C ambient",
+  "FESB's chip (RM9003B) showed zero stock at JLCPCB, so no chip is named; 600 V depletion MOSFETs such as BSS126 were in stock but need sharing or a stack for 750 V"
+ ]
+}

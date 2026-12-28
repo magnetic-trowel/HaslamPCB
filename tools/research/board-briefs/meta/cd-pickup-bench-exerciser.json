@@ -1,0 +1,82 @@
+{
+ "slug": "cd-pickup-bench-exerciser",
+ "title": "Bench exerciser for KSS-213 CD pickups",
+ "domain": "wildcards",
+ "idea_id": "wildcards-12",
+ "length_band": "short",
+ "summary": "Bench driver for KSS-213/KSM-213 CD mechanisms: safe laser power loop, focus sweep and lock, motor drive, and RF and servo signals to a scope.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://elektrotanya.com/sites/default/files/forum/2010/12/KSS213C_LASER_HEAD_SM_%5BET%5D.pdf",
+   "what": "Opened: KSM-213CCM specification: connectors, coil 7 ohm and 200 mA, focus 1.6 mm/V, 10.5 um S-curve, motor limits and starting current, RF 1.0 V p-p, 7.5 ns jitter, LD 2 V reverse, surge warning; both connector pinouts (Fig. 4), laser drive (Fig. 5), test-circuit gains (Fig. 6)"
+  },
+  {
+   "url": "https://repairfaq.org/REPAIR/F_cdfaq9.html",
+   "what": "Opened: laser diode threshold and operating currents, how narrow the safe margin is"
+  },
+  {
+   "url": "https://hackaday.com/2026/02/01/fixing-sony-and-philips-doomed-cd-i-console/",
+   "what": "Opened: laser suspected, stuck turntable was the fault"
+  },
+  {
+   "url": "https://www.manualslib.com/manual/1272982/Aiwa-Xr-Em70.html?page=39",
+   "what": "Search result: label current +/-10 % check, 37.2 mA example"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Compact_Disc_player",
+   "what": "Opened: eye pattern, focus seek, 200-500 rpm"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "inductive-load",
+  "flex-interface",
+  "motor-drive",
+  "surge-esd"
+ ],
+ "distinct_because": "A fragile laser with fail-safe optical power control shares a flex and board with coil and brush-motor drives and a timing-critical RF sum, and needs a real focus servo to be useful.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12 V in; 5 V and mid-supply reference for the pickup; coil and motor supplies",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "Sony KSS-213 pickup / KSM-213 deck (off-board)"
+ ],
+ "good_design_must": [
+  "Implement the laser current ceiling separately from the light servo, effective in well under a microsecond with no overshoot",
+  "Fail to low current with the monitor photodiode open, on brownout, and on live unplugging, and clamp reverse voltage and static at the laser line",
+  "Kill the laser by lid switch in hardware, without firmware",
+  "Match the 16-way 1 mm FFC and 6-way JST PH pinouts, contact side included",
+  "Sum A+B+C+D with matched paths and flat group delay beyond 2 MHz, driving a BNC cable",
+  "Form focus error as (A+C)-(B+D) and tracking error as E-F about the reference, with a sweep-then-lock focus loop",
+  "Limit coil current below 200 mA and motor voltages to 6 V and 3 V",
+  "Keep motor and coil return currents out of the laser and reference grounds"
+ ],
+ "traps": [
+  "Relying on the optical feedback loop as the only limit",
+  "Large capacitor at the laser terminal that dumps charge into a reconnected laser",
+  "Focus sweep only, giving a millisecond glimpse of RF",
+  "Reversed FFC contact order"
+ ],
+ "left_open": [
+  "Analog or digital focus servo",
+  "Laser driver and shorting method",
+  "Linear or switching coil drive",
+  "Current display",
+  "Coil supply scheme",
+  "Laser wiring to the on-pickup trimmer",
+  "Which way up the flex enters (contact side)"
+ ],
+ "arithmetic": [
+  "Channel bit 1/4.3218 MHz = 231.4 ns; 3T fundamental 720 kHz, 11T 196 kHz; 3T to 11T is nine lengths",
+  "Focus +/-1 mm / 1.6 mm/V = 0.63 V, /7 ohm = 90 mA, inside 200 mA; at the 1.0 mm/V low limit 1 V and 143 mA",
+  "Sweep +/-1 mm at 1 Hz triangle = 4 mm/s: 10.5 um passes in 2.6 ms, so focus lock is needed",
+  "Label 37.2 mA +10 % = 40.9 mA: 1 mA display resolution separates good from worn",
+  "Current: coils 0.4 A max, spindle start 0.29 A at 2 V, sled about 0.3 A, laser and logic 0.2 A: about 1.2 A if linear from 12 V, inside 1.5 A",
+  "2 ns added in quadrature to 7.5 ns gives 7.8 ns",
+  "RF level: the maker's test circuit has gain 22k/10k = 2.2 per segment before a sum of about unity gain, and specifies 1.0 V p-p there, so the raw sum is about 0.45 V p-p"
+ ]
+}

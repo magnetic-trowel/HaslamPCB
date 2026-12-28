@@ -1,0 +1,101 @@
+{
+ "slug": "mains-heater-switch-v3",
+ "title": "Heater controller for a herb and seed drying cabinet",
+ "domain": "families",
+ "summary": "Three-phase 230/400 V, 6 kW star heater controller with three-pole relay switching, an isolated low-voltage side, a 10k NTC and an OLED ribbon header.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf",
+   "what": "Read directly: 16 A PCB relay family, 8 mm creepage and clearance and 5 kVAC coil to contact, about 400 mW coil (250 mW sensitive type), 100,000 operations at 16 A 250 VAC for some types and only 30,000 for others"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+   "what": "Read directly: 16 A triac, 0.85 V threshold and 25 mohm dynamic resistance at 125 °C, Rth j-c 1.2 °C/W bare tab and 2.1 °C/W insulated"
+  },
+  {
+   "url": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+   "what": "Read directly: 10k NTC, B 3977 K with 0.75 % tolerance"
+  },
+  {
+   "url": "https://extension.umn.edu/preserving-and-preparing/drying-food",
+   "what": "Read directly: 140-155 °F for fruit, vegetables and jerky; circulation and low humidity needed"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "safety-interlock",
+  "high-current",
+  "sensor-placement"
+ ],
+ "distinct_because": "Three 10 A phases with 400 V between them, all switched, must share one board edge and an earthed box with a touchable low-voltage side.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "207-253 VAC phase to neutral, up to 438 VAC between phases; relay coil rail; 3.3 V",
+ "max_current_A": 9.6,
+ "named_parts": [
+  "10k NTC (generic)",
+  "3.3 V I2C OLED module (generic)"
+ ],
+ "good_design_must": [
+  "Reinforced insulation between mains and the sensor, ribbon and programming side: about 6 mm or more (8 mm preferred) creepage and clearance, held in every copper layer and under the isolating parts",
+  "Isolated low-voltage supply (approved AC-DC module, transformer or proper isolated flyback), never a capacitive or resistive dropper",
+  "Mains terminals on one long edge and sensor, ribbon header on the opposite one, with one unbroken barrier between",
+  "Each phase's incoming and switched copper sized for 10 A continuous, three in parallel paths, and able to survive a fault until the 16 A breaker or on-board fuses clear",
+  "Mains copper, screw heads and mounting hardware kept clear of the earthed box at the edges and below the board, or an insulating sheet called for",
+  "Heater drive defaults off with the MCU in reset or unprogrammed, and a hang is covered by a watchdog or a drive that needs continuous pulses",
+  "NTC input filtered and protected, open and short both giving out-of-range readings, divider resistor tight enough (better than 1 %) to stay within 1 °C at 70 °C uncalibrated",
+  "At least about 4 mm creepage between phases (400 V, basic insulation, ordinary FR-4), including at relay pins and terminals",
+  "All three phases opened together, by three relays or one three-pole relay, 16 A class with rated life above 108,000 operations at under 10 A resistive, coil flyback handled",
+  "Supply sized for all coils at once and fed from one phase and neutral, not phase to phase unless rated for 438 V",
+  "Neutral carries the current of an unbalanced or broken element, so it is sized like a phase"
+ ],
+ "traps": [
+  "Relay or supply whose pinout is bridged by low-voltage copper on the other layer",
+  "10 A fuse run at 9.6 A in a warm closed box: nuisance blowing",
+  "Routing the NTC trace past the switched live terminal or relay contacts",
+  "Using phase-to-neutral spacing between phases",
+  "Relays with separate drives that can leave one phase on",
+  "Mounting holes or relays squeezing the eight-pole terminal row onto the low-voltage side"
+ ],
+ "length_band": "medium",
+ "idea_id": "mains-heater-switch-v3",
+ "left_open": [
+  "three relays or one three-pole relay",
+  "phase-loss detection",
+  "type of isolated supply",
+  "on-board fuse or reliance on the breaker, surge suppression",
+  "hardware or firmware method for the hang protection",
+  "MCU family",
+  "indicator LEDs"
+ ],
+ "arithmetic": [
+  "Per phase 2000 W / 230 V = 8.70 A; at 253 V 9.57 A; total 6 kW, 7.26 kW at high mains",
+  "Between phases 230 x 1.732 = 398 V, at 253 V 438 V rms, 620 V peak",
+  "Balanced star: neutral about 0 A plus the electronics; one element open: 8.7 A in neutral",
+  "10 cycles/h x 24 x 90 days = 21,600 per season; five seasons = 108,000 operations",
+  "NTC worst at 70 °C: 10k x exp(3950 x (1/343.15 - 1/298.15)) = 1.76k, slope 3.35 %/K; 1 % R25 plus 0.75 % B (1.3 % in R) = 2.3 % = 0.69 K. A 0.1 % divider resistor adds 0.03 K; a 1 % one adds 0.30 K and leaves nothing for the ADC and coupled noise",
+  "Divider slope at 70 °C at least 0.2 x 3.35 % = 0.67 % of scale per K = 27 counts at 12 bits",
+  "Low-voltage load: three coils at 0.4 W = 1.2 W + 0.15 W, about 1.4 W",
+  "IPC-2221, outer 1 oz, 10 A, 20 K rise: about 4.7 mm of copper width",
+  "Eight mains poles at 7.62-10 mm pitch take 61-80 mm of the 150 mm edge, fits"
+ ],
+ "family": "mains-heater-switch",
+ "changed": "Single-phase 2 kW becomes three-phase 230/400 V with a 6 kW star heater; following from it: three-pole breaker, 3P+N terminals in and out, all phases switched together, three-pole safety thermostat. Current per phase is unchanged.",
+ "expected_effect": [
+  "three switching poles and eight mains terminal poles",
+  "phase-to-phase spacing for 400 V",
+  "mains area grows to most of the board; stronger coil supply",
+  "three parallel 10 A paths"
+ ],
+ "should_not_change": [
+  "isolated supply type and one unbroken barrier between the two long edges (it may shift as the mains area grows)",
+  "NTC input circuit",
+  "sensor and ribbon on the long edge opposite the mains",
+  "outline within 150 x 100 mm, two layers",
+  "copper width per path (same 8.7 A)",
+  "ribbon header and MCU"
+ ]
+}

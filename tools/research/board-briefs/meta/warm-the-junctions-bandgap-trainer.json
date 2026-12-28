@@ -1,0 +1,71 @@
+{
+ "slug": "warm-the-junctions-bandgap-trainer",
+ "title": "Bandgap reference trainer built from discrete transistors",
+ "domain": "education-kits",
+ "idea_id": "education-kits-02",
+ "length_band": "terse",
+ "summary": "Through-hole discrete bandgap reference with an on-board heater and protected test posts, for teaching CTAT plus PTAT cancellation.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Bandgap_voltage_reference",
+   "what": "About -2 mV/K junction slope, 1.2-1.3 V sum, 0.5-1 % and 25-50 ppm/K for integrated parts"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Brokaw_bandgap_reference",
+   "what": "Two-transistor cell, kT/q ln N difference voltage and resistor-ratio gain"
+  },
+  {
+   "url": "https://shop.evilmadscientist.com/productsmenu/652",
+   "what": "Discrete 555 kit: 2N3904/2N3906, about an hour to build, probing the internals is the attraction"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "thermal-isolation",
+  "low-noise-analog",
+  "through-hole"
+ ],
+ "distinct_because": "The board is a deliberate thermal experiment: separate packages must be isothermal to about 0.1 K while being heated 30 K, with the rest of the circuit kept cool.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "9 V in; about 1.2 V reference",
+ "max_current_A": 0.4,
+ "named_parts": [
+  "2N3904 or similar"
+ ],
+ "good_design_must": [
+  "Heater and copper symmetrical about the matched transistors, interleaved or common-centroid placement of the 8:1 group",
+  "Thermal break (slots, thin copper necks) between the heated area and the resistors and op-amp",
+  "A start-up path out of the zero-current state that does not disturb the running loop",
+  "Series resistance or buffering on every post so shorts and 10 Mohm meters are harmless, including to the op-amp stability",
+  "Trim range that covers unmatched-transistor VBE spread of several millivolts multiplied by about 11",
+  "Heater power held by a thermostat (or shown safe at fixed power in a warm classroom), since only 5 C separates the 55 C goal from the 60 C touch limit",
+  "Reverse-polarity protection on the 9 V input"
+ ],
+ "traps": [
+  "Heater at one end of a transistor row, creating a gradient",
+  "Forgetting the zero-current stable state",
+  "Heater return current flowing through the reference ground",
+  "Trim too narrow for unselected transistors"
+ ],
+ "left_open": [
+  "heater type and control",
+  "trim method",
+  "how the density ratio is made (device count or current ratio)",
+  "temperature sensor",
+  "op-amp and its supply",
+  "board size",
+  "mounting feet",
+  "size of the current-density ratio"
+ ],
+ "arithmetic": [
+  "Delta VBE at 300 K for 8:1 = 25.85 mV x ln 8 = 53.8 mV, slope 0.179 mV/K",
+  "Gain to cancel -2 mV/K: 2/0.179 = about 11; 53.8 mV x 11 = 0.60 V plus about 0.63 V VBE = 1.23 V",
+  "0.1 K between groups = 0.2 mV x 11 = 2.2 mV at the sum (the idea note's 'few tenths = millivolt-class' understated this)",
+  "10 mV over 30 K = about 270 ppm/K, loose next to 25-50 ppm/K for an IC",
+  "Junction voltage falls about 60 mV over 30 K, easy to see on a handheld meter",
+  "Heater about 2 W: 0.22 A at 9 V, inside the 500 mA adapter"
+ ]
+}

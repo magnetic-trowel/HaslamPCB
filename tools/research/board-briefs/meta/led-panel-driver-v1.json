@@ -1,0 +1,103 @@
+{
+ "slug": "led-panel-driver-v1",
+ "title": "Constant-current strobe driver for a machine-vision light bar",
+ "domain": "families",
+ "summary": "24 V strobe driver giving 4 A, 20-200 us LED pulses with 2 us edges from stored energy, with hardware pulse and duty limits.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://qualitymag.com/articles/96210-the-importance-of-lighting-control",
+   "what": "why constant-current control beats voltage drive for vision lights; PWM dimming interacting with microsecond exposures; long cables spoiling pulse edges; overdrive needing controlled duty"
+  },
+  {
+   "url": "https://vision-systems.com/home/article/16739383/when-to-invest-in-led-strobe-controllers",
+   "what": "continuous versus strobed operation, heat, and overdriving at short duty with an example 250 us exposure"
+  },
+  {
+   "url": "https://ti.com/lit/pdf/sszt704",
+   "what": "machine-vision LED control design targets: 200 mA to 2.4 A, 40 W pulse power, strobe with isolated trigger, 15 W input power limit"
+  },
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XML2.pdf",
+   "what": "high-power white emitter forward voltage: 2.72 typ / 3.15 max V at 0.7 A, 2.84 V typ at 1.5 A, 3.02 V typ at 3 A, 3 A maximum continuous"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92515.pdf",
+   "what": "a 2 A buck LED driver with analog dimming aimed at machine vision, so the 24 V base is buildable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92692-q1.pdf",
+   "what": "an LED controller supporting step-up/down topologies with analog dimming, LED current sense and open-drain fault, so the overlapping-input case is buildable"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "led-high-power",
+  "industrial-24v",
+  "emi-source",
+  "safety-interlock",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "60 W pulses with 2 us edges through a 1 m cable must come from on-board storage while the supply sees no more than 0.3 A.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "21-27 V in; 12-15 V LED string at 4 A; 0-10 V and 10-30 V signals",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Supplies the 4 A pulse from local storage and limits input current to 0.3 A, including the first charge after plug-in",
+  "Senses LED current so that either bar wire shorted to the supply return leaves no uncontrolled current path",
+  "Sets pulse amplitude from the 0-10 V signal, with accuracy kept at 10 % (400 mA)",
+  "Reads the 0-10 V signal differentially or otherwise rejects 0.3 V between the signal common and the power return",
+  "Current regulator does not wind up with the bar open, so a re-plugged bar sees no spike",
+  "Leaves enough voltage headroom at the end of a 200 us pulse to drive cable inductance and hold regulation",
+  "Pass device stays inside its safe operating area for 250 us at 4 A, including a shorted bar",
+  "Power and signal connectors on one 40 mm end, bar connector on the other, slot strips clear and parts under 15 mm",
+  "Pulse width and duty are limited in hardware independent of the trigger",
+  "Trigger path delays repeat to 0.1 us at both edges, so a 20 us pulse carries the same light within 1 %"
+ ],
+ "traps": [
+  "Using an ordinary buck whose inductor and loop cannot slew 4 A in 2 us",
+  "Low-side-only sensing that a bar return wire touching the frame bypasses",
+  "Storage too small, so current droops late in a 200 us pulse when the supply is at 21 V",
+  "Slow or saturating input coupler that stretches 20 us pulses and adds jitter"
+ ],
+ "length_band": "medium",
+ "idea_id": "led-panel-driver-v1",
+ "left_open": [
+  "pulse regulator topology",
+  "storage size and voltage",
+  "charging circuit",
+  "limiter implementation",
+  "signal common handling",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Peak LED power 15 V x 4 A = 60 W; energy 60 W x 200 us = 12 mJ",
+  "Duty 200 us x 100 Hz = 2 %; average LED current 0.08 A",
+  "Charge 4 A x 200 us = 0.8 mC; replaced in 9.8 ms needs 0.082 A, and 0.12 A at the 3 % limit, both under 0.3 A",
+  "Droop with 330 uF: 0.8 mC / 330 uF = 2.4 V; 21 - 2.4 - 15 - 0.2 (cable) = 3.4 V left for regulator",
+  "Edge: cable about 0.7 uH x 4 A / 2 us = 1.4 V, available at the start of the pulse",
+  "Linear regulator worst case (27 - 12) x 4 = 60 W for 200 us, 1.2 W average at 2 %",
+  "Emitter about 3.1 V typ extrapolated at 4 A x 4 = 12.4 V; its continuous maximum is 3 A, so a stuck trigger is destructive",
+  "Timing: 0.1 us at each edge is at most 0.2 us in 20 us = 1 % of the light",
+  "Supply return drop 0.12 ohm x 0.3 A = 0.04 V, inside the 0.3 V common difference"
+ ],
+ "family": "led-panel-driver",
+ "changed": "DC drive at 1.6 A becomes 4 A strobe pulses of 20-200 us at up to 100 Hz; string voltage at that current (12-15 V), edges and flatness, trigger instead of enable, hardware pulse/duty limit and a 0.3 A supply limit in place of the efficiency target follow from it",
+ "expected_effect": [
+  "Bulk energy storage appears, with a limited-current charging path from the input",
+  "A fast switched or linear pulsed current regulator replaces the plain buck current source",
+  "Low-inductance pulse loop from storage through regulator to the bar connector",
+  "Hardware one-shot and duty limiter added",
+  "Average heat falls; transient power in the pass device becomes the limit"
+ ],
+ "should_not_change": [
+  "Board outline, slots, connector ends",
+  "0-10 V proportional control and common handling",
+  "24 V input range",
+  "Two-layer goal",
+  "Fault output"
+ ]
+}

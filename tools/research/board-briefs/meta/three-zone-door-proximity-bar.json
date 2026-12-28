@@ -1,0 +1,68 @@
+{
+ "slug": "three-zone-door-proximity-bar",
+ "title": "Three-zone optical proximity bar for powered doors and gates",
+ "domain": "imaging-sensing",
+ "summary": "Sunlight-tolerant three-zone time-of-flight presence bar with isolated contact and RS-485.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opt3101.pdf",
+   "what": "10 MHz modulation, 3 transmitters, 200 nA full scale, 200 uA max ambient, 6 pF max photodiode capacitance, 173 mA driver, crosstalk calibration, 4 kHz sub-frames"
+  },
+  {
+   "url": "https://www.ti.com/product/OPT3101",
+   "what": "Part is listed ACTIVE"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "emi-sensitive",
+  "emi-source",
+  "sensor-placement",
+  "industrial-24v",
+  "harsh-environment"
+ ],
+ "distinct_because": "Synchronous leakage from the 100 mA emitter loops into a nanoamp photodiode input cannot be filtered and appears as a false object, on a 25 mm wide board.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "10-30 V in; emitter supply about 3.3-5 V; 3.3 V, 1.8 V",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Keep emitter drive loops small and physically and electrically separate from the photodiode input, with their own local supply decoupling",
+  "Photodiode capacitance within the chosen front end's limit (6 pF for OPT3101)",
+  "Provide for an optical barrier between emitters and photodiode up to the window",
+  "Ambient range set for full sun, with narrow-band or daylight-filtered optics",
+  "Time all three zones within 100 ms",
+  "Isolated contact driven so power loss, reset or front-end fault leaves it open",
+  "Protect the 10-30 V input and RS-485 against surge, reverse polarity and motor transients",
+  "Non-volatile storage for trip distances and crosstalk calibration, and access to calibrate"
+ ],
+ "traps": [
+  "Large-area photodiode for more light, exceeding the input capacitance limit",
+  "Buck converter ripple on the emitter rail near the modulation frequency or its aliases",
+  "Calling out crosstalk calibration as the cure while leakage drifts with temperature and dirt"
+ ],
+ "length_band": "terse",
+ "idea_id": "imaging-sensing-10",
+ "left_open": [
+  "time-of-flight front end (OPT3101 is one that fits)",
+  "number of photodiodes",
+  "emitter wavelength, beam angle and optics",
+  "MCU",
+  "connector type",
+  "whether the RS-485 side is isolated",
+  "RS-485 protocol, baud rate, addressing and termination"
+ ],
+ "arithmetic": [
+  "Three zones at 10 Hz = 30 measurements/s, the rate used in the OPT3101 datasheet example",
+  "Datasheet example: 12.6 pA noise at 31 samples/s in strong ambient; 300 pA into the front end gives 10 cm sigma",
+  "Dark coat (5 %) at 2 m, 70 mW emitter, 5 mm2 effective lens: 0.07 x 0.05 x 5e-6 / (pi x 4) = 1.4 nW, about 0.7 nA at 0.5 A/W, 0.29 nA after the datasheet's 0.42 input split: about 10 cm sigma, enough to detect; at 1 m four times the signal, 2.6 cm",
+  "A bare 1 mm2 die would give a fifth of that, so a lens, more light or more than one photodiode is needed",
+  "Black at 5 % and white at 80 % differ 16:1 in signal at 1 m, so fixed crosstalk pulls the coat reading far more than the wall",
+  "100 mA drive versus 1 nA echo = 160 dB",
+  "Cable: supply 2, RS-485 pair 2, contact 2 = 6 cores",
+  "Input power about 1 W, 0.1 A at 10 V"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "six-flashbulb-firing-box",
+ "domain": "imaging-sensing",
+ "idea_id": "imaging-sensing-20",
+ "length_band": "terse",
+ "summary": "9 V battery box that checks and fires six vintage flashbulbs, either from a sync contact or timed after releasing a modern camera.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Flash_synchronization",
+   "what": "class M bulbs peak 20 ms after ignition, class F about 5 ms, early-closing sync contacts"
+  },
+  {
+   "url": "https://www.polytechforum.com/rockets/flash-bulb-firing-current-characterization-54927-.htm",
+   "what": "no published no-fire current; claims of 50 mA firing and one owner's test at about 220 mA; aged bulbs can have a good filament and still fail"
+  },
+  {
+   "url": "https://graflex.org/helpboard/viewtopic.php?p=13530",
+   "what": "battery-capacitor flashguns fired more reliably than two- or three-cell guns, and why the capacitor is there"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "fast-pulse",
+  "long-cable",
+  "through-hole"
+ ],
+ "distinct_because": "The same two wires must carry amps to fire a bulb and a check current that stays harmless after any one part fails.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 2,
+ "voltages": "9 V battery (6.5-9.6 V)",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Check current at or below 1 mA per bulb with any single part shorted, for example two series resistors from a supply that cannot bypass them",
+  "Store the firing charge in a capacitor and limit or separate each bulb's current so one shorted bulb or lead does not starve the rest",
+  "Arm switch physically breaks the firing path and bleeds the capacitor when off",
+  "A sync contact already closed at arming must not fire; one closure gives one shot despite bounce",
+  "Fire-switch gates held off through power-up, arming and battery sag",
+  "Release output isolated from the firing circuit",
+  "Release-to-fire delay stable as the battery sags"
+ ],
+ "traps": [
+  "Check current that relies on one resistor or on a transistor being off",
+  "Six bulbs simply in parallel, so the first to short takes all the charge",
+  "Firing pulse sags the battery and resets or retriggers the timer",
+  "Assuming a fixed delay after an X-sync contact helps, when the light needs to start before the shutter opens"
+ ],
+ "left_open": [
+  "capacitor voltage and size, and whether to boost",
+  "timer method",
+  "fire switch type",
+  "what each check lamp does with a missing bulb",
+  "second-shot recharge time",
+  "warning that a good filament does not prove a good bulb",
+  "whether to flag a shorted lead before firing (not asked for)",
+  "how long the release contact stays closed"
+ ],
+ "arithmetic": [
+  "6 bulbs x 1 A x 3 ms = 18 mC; 4700 uF sags 3.8 V, 10,000 uF 1.8 V",
+  "5 m of 0.5 mm2 pair is about 0.36 ohm, 0.36 V at 1 A",
+  "Recharging 4700 uF to 7 V takes 33 mC, under 2 s at 20 mA",
+  "1 mA is 1/50 of the lowest firing current anyone quotes",
+  "M bulbs need about 20 ms lead, so fire at shutter lag minus 20 ms; 10-200 ms covers lags of 30-220 ms",
+  "Bulb about 2 ohm (1.75 ohm quoted for an AG-1): 1 mA gives about 2 mV, against 0.4 mV for a shorted 5 m lead, so the lamp is asked to prove continuity only",
+  "1 A x (2 + 0.36) ohm = 2.4 V per channel, within what a 6.5 V battery and capacitor can give after sag and limiter drop"
+ ],
+ "title": "Six-way flashbulb firing box"
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "torn-filter-bag-charge-alarm",
+ "title": "Torn-bag alarm for a dust collector returning air to the shop",
+ "domain": "workshop-tools",
+ "idea_id": "workshop-tools-14",
+ "length_band": "short",
+ "audience": "industrial",
+ "summary": "Duct-mounted triboelectric dust monitor that resolves 10 pA on an exposed probe, learns the filter-cleaning pattern and drops a fail-safe relay on a torn bag.",
+ "sources": [
+  {
+   "url": "https://www3.epa.gov/ttnemc01/cem/tribo.pdf",
+   "what": "Opened, EPA bag leak detection guidance: currents as low as 1e-13 A, insulator bridging gives false alarms, 5 s response, delay before alarm, probe placement"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/40/63.548",
+   "what": "Opened: bag leak detectors must give relative dust loading and alarm on an increase over a preset level"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Baghouse",
+   "what": "Opened: pulse-jet cleaning and opacity as the indirect indicator"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "surge-esd",
+  "harsh-environment",
+  "industrial-24v",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A picoamp input is wired to an exposed metal probe that collects kilovolt discharges, mains pickup and conductive grime, unlike a shielded laboratory electrometer.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "18-30 V in; low-noise analogue rail(s), 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Input bias and protection leakage well below 10 pA at 50 C",
+  "Guarding at input potential around the probe node and its protection, with coating or clean-gap strategy",
+  "Series impedance and low-leakage clamps that survive repeated discharge",
+  "Passive filtering before the amplifier so mains and drive pickup neither saturates nor rectifies",
+  "Four-decade span by ranging or adequate ADC resolution, bipolar",
+  "Self-test current injected without a leaky switch on the input node, plus a leakage check",
+  "Defined discharge path for the rod when unpowered",
+  "Relay energised in the healthy state, and 24 V input protected against coil transients and reversal"
+ ],
+ "traps": [
+  "Standard TVS at the input, leaking nanoamps",
+  "Gain so high that mains pickup clips and the average shifts",
+  "Amplifier offset driving current through a dirty insulator",
+  "Relay or converter noise coupled into the probe node"
+ ],
+ "left_open": [
+  "amplifier and feedback arrangement",
+  "ranging method",
+  "self-test method",
+  "processor",
+  "how thresholds derive from the learned level",
+  "board outline and probe stud fixing"
+ ],
+ "arithmetic": [
+  "100 nA / 10 pA = 10,000 to 1 (80 dB)",
+  "10 mV / 1 Gohm = 10 pA",
+  "1 Gohm feedback thermal noise about 4 fA/rtHz, far below 10 pA at 0.1 Hz bandwidth; 10 pA gives 10 mV, but 100 nA would need 100 V, so a single 1 Gohm range cannot span it",
+  "With 20 Mohm, 100 nA = 2 V and 10 pA = 200 uV, resolvable with a 16-bit or better converter and averaging",
+  "230 V at 50 Hz through 1 pF = 72 nA, thousands of times the 10 pA floor",
+  "5 s averaging plus 30 s persistence = alarm within a minute"
+ ]
+}

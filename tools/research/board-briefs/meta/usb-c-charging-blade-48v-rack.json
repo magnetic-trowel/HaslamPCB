@@ -1,0 +1,79 @@
+{
+ "slug": "usb-c-charging-blade-48v-rack",
+ "title": "Two-port 100 W USB-C charging card for a 48 V subrack",
+ "domain": "usb-pd-power",
+ "summary": "Live-swappable 3U Eurocard with two independent 100 W USB-C PD source ports from a shared 48 V bus and CAN power allocation.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/01/10/usb-c-power-supply-pushes-almost-2-kw/",
+   "what": "24-port PD array; a reader hosted 40 hikers with two 15 A outlets"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5066i.pdf",
+   "what": "48 V hot-swap controller class: 10 to 80 V with power limiting and telemetry"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DIN_41612",
+   "what": "backplane connector family used with Eurocards"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Eurocard_(printed_circuit_board)",
+   "what": "standard 100 x 160 mm card format (pitch figures are from general knowledge)"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "power-buck",
+  "hot-swap",
+  "backplane",
+  "thermal",
+  "rs485-can"
+ ],
+ "distinct_because": "Live insertion on a stiff shared 48 V bus and per-port power reallocation must leave the partner port and nineteen neighbouring cards undisturbed, in a 20 mm slot.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "44-54 V in; 5/9/15/20 V out; 5 V VCONN; 3.3 V logic",
+ "max_current_A": 5,
+ "named_parts": [
+  "DIN 41612 family connector"
+ ],
+ "good_design_must": [
+  "Hot-swap stage with inrush below 5 A, switch kept in its safe operating area at 54 V start-up and into a short, latched off after a fault",
+  "Ground mates first and enable depends on full insertion; CAN transceiver does not disturb the bus unpowered or during insertion",
+  "Input clamp suited to 54 V maximum bus and the ring from unplugging at 4.5 A, below the ratings of downstream parts",
+  "Two independent converters and PD contracts, so a limit change or fault on one port leaves the other running",
+  "E-marker read with VCONN before offering 5 A; output switch with zero volts at an empty socket and discharge after detach",
+  "CC and data pins protected against shorts to 20 V and static",
+  "Heat sources spread in the airflow, under 13 mm tall, away from the front sockets, with thermal derating by lower power offers",
+  "Slot address from the backplane; 60 W per port fallback after 10 s of controller silence; CAN bootloader; no fixed CAN terminator on every card"
+ ],
+ "traps": [
+  "Bulk capacitors placed ahead of the hot-swap switch, arcing at the contacts",
+  "A 60 V part chosen without checking bus transients at 54 V",
+  "Shared converter or shared PD budget logic making both ports renegotiate",
+  "Tall inductors and electrolytics that do not fit a 20.32 mm pitch"
+ ],
+ "length_band": "long",
+ "idea_id": "usb-pd-power-07",
+ "left_open": [
+  "converter topology and frequency",
+  "PD controller and MCU",
+  "backplane pinout and contact set",
+  "hot-swap controller and current-sense method",
+  "whether PPS is offered",
+  "response to a user short: retry policy",
+  "port limit before the controller first speaks (60 W is the safe reading)",
+  "how a latched card fault is cleared (pulling the card is enough)"
+ ],
+ "arithmetic": [
+  "2 x 120 V x 15 A x 0.8 = 2.88 kW; x 0.92 supply x 0.95 card = 2.52 kW, 63 W per port for 40",
+  "200 W / 0.95 = 210.5 W in, 10.5 W heat; 4.4 A at 48 V, 4.8 A at 44 V",
+  "Fallback 40 x 60 W = 2.4 kW out, 2.53 kW bus, 2.75 kW at the wall, below 2.88 kW",
+  "20 cards x 4 HP = 80 HP of an 84 HP subrack, leaving 4 HP for the controller",
+  "Air per slot about 100 mm x 160 mm deep x 18 mm: 0.16 x 0.018 x 1 m/s = 2.9 L/s, about 3 K rise per 10.5 W",
+  "Buck duty: 5/54 = 9 % to 20/44 = 45 %",
+  "DIN 41612 signal contacts about 2 A each, so several in parallel for 4.8 A; connector is through-hole and may need hand assembly"
+ ]
+}

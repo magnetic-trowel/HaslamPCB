@@ -1,0 +1,69 @@
+{
+ "slug": "torsion-wire-delay-line-store",
+ "title": "Drive and read board for a 1960s torsion-wire memory",
+ "domain": "retro-computing",
+ "summary": "Recirculating store that drives a salvaged magnetostrictive torsion-wire delay line and recovers millivolt pulses with drift-tracking timing.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/friden/calculator/130/Final_Engineering_Report_on_the_130_Electronic_Calculator_Magnetorestrictive_Delay_Line_Jun1964.pdf",
+   "what": "4.95 ms, 47 ft Ni-Span C wire; 180-turn 17 uH (unit garbled in scan) and 350-turn 64 uH coils; 25 mV minimum output; 5:1 dynamic signal to noise; music wire lacks constant modulus"
+  },
+  {
+   "url": "https://www.oldcalculatormuseum.com/friden130.html",
+   "what": "calculator context, 4.95 ms delay, 666/333 kHz clock"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Delay-line_memory",
+   "what": "magnetostrictive torsion principle; clock adjusted to ambient temperature as a historic remedy"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "fast-pulse",
+  "mixed-signal",
+  "clock-jitter",
+  "ground-partition"
+ ],
+ "distinct_because": "Transmit and receive ends of one acoustic line meet at the same board edge, so inductive launch feedthrough is indistinguishable from data and timing must track a drifting 5 ms delay.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "12 V in; 5 V and 3.3 V, quiet analog rail",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Drive the inductive launch coil with controlled amplitude and width and a defined flyback path from an adequate voltage",
+  "Give the receiver differential input, damping and at least 36 dB of adjustable gain with bandwidth suited to microsecond pulses",
+  "Use an adjustable slicing threshold",
+  "Accept a line whose delay differs from 4.95 ms by many bits, and track its drift, for example by a line-locked clock or elastic retiming from recovered sync",
+  "Separate launch and pickup current paths and connectors physically and electrically",
+  "Make stored data truly depend on the wire rather than a RAM refresh",
+  "Provide buffered scope points that do not load the pickup"
+ ],
+ "traps": [
+  "Fixed crystal timing with no tracking: 20 K on music wire moves several bits",
+  "Launch return current sharing the pickup reference",
+  "Assuming microvolt signals and designing gain that saturates on 25 mV, or the reverse",
+  "Silently masking errors by refreshing from the microcontroller"
+ ],
+ "length_band": "short",
+ "idea_id": "retro-computing-22",
+ "left_open": [
+  "retimer in microcontroller peripherals or in logic",
+  "tracking method",
+  "line code",
+  "microcontroller",
+  "gain control manual or digital",
+  "connector type"
+ ],
+ "arithmetic": [
+  "4.95 ms x 500 kbit/s = 2475 bits; 64 x 38 = 2432, leaving 43 for sync",
+  "47 ft = 14.3 m; 14.3 m / 4.95 ms = 2.9 km/s",
+  "17 uH x 150 mA / 0.5 us = 5.1 V plus about 20-30 ohm x 150 mA = 3 to 4.5 V, under 10 V, fits a 12 V supply",
+  "Music wire drift estimated from shear-modulus tempco about -250 ppm/K plus expansion: about 110 to 140 ppm/K x 5 ms = 0.55 to 0.7 us/K = 0.28 to 0.35 bit/K at 2 us per bit; 20 K = about 6 bits",
+  "0.5 to 30 mV = 36 dB range",
+  "One hour = 1.8e9 bit passes, so error rate below about 5e-10",
+  "The idea assumed tens to hundreds of microvolts; the 1964 report gives 25 mV minimum, so the brief was corrected. The 150 mA launch limit and home-made line level are estimates, hence adjustability"
+ ]
+}

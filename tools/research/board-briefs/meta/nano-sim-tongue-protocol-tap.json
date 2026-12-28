@@ -1,0 +1,74 @@
+{
+ "slug": "nano-sim-tongue-protocol-tap",
+ "title": "Nano-SIM shaped tap for watching a modem talk to its card",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-02",
+ "length_band": "short",
+ "summary": "A 0.6 mm PCB whose nano-SIM tongue replaces the card and passes it through to a real card socket while a USB analyser listens passively.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.etsi.org/deliver/etsi_ts/102200_102299/102221/15.00.00_60/ts_102221v150000p.pdf",
+   "what": "4FF 12.3 x 8.8 mm, 0.67 +0.03/-0.07 mm; 60 mA class C and 50 mA class B maximum; clock 1-5 MHz; 30 pF loads; 1.62-1.98 V class C"
+  },
+  {
+   "url": "https://github.com/osmocom/simtrace2",
+   "what": "existing SIM tracing firmware and its functions"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SIM_card",
+   "what": "card formats and voltage classes"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "0.6 mm FR4 offered; thickness tolerance +/-0.1 mm below 1.0 mm"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "mechanical-constraint",
+  "level-shifting",
+  "usb-fs",
+  "surge-esd",
+  "fine-pitch"
+ ],
+ "distinct_because": "The PCB itself is the mating card, so one thickness and bare tongue govern a board that also needs USB-C and must be electrically invisible when unpowered.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 4,
+ "voltages": "1.8 V or 3 V card supply from modem; 5 V USB; 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Nominal 0.6 mm board, ENIG or hard gold contacts at the ETSI C1-C3, C5-C7 positions, chamfered corner; neck leaves the short edge opposite the chamfer",
+  "No components, tented bumps or connector tails on the tongue or first 5 mm of neck",
+  "Uninterrupted copper path for all card signals from tongue to socket",
+  "Listen-only buffers with inputs referenced to the measured card supply (or suitable thresholds) and specified partial-power-down leakage",
+  "Receiver clocked from the card clock with programmable clocks-per-bit, plus DMA or buffering",
+  "Card supply conductor and contacts under 0.5 ohm",
+  "Sub-picofarad-class ESD parts referenced to ground, not clamping to an unpowered rail",
+  "USB-C part suitable for 0.6 mm board, both CC pull-downs, mechanical anchoring"
+ ],
+ "traps": [
+  "Using 1.6 mm board, or adding soldermask and silkscreen height without checking the total",
+  "Bidirectional auto-direction shifters whose pull-ups load or drive the data line",
+  "ESD diodes or MCU pins feeding the card supply through clamp diodes",
+  "A fixed-baud UART"
+ ],
+ "left_open": [
+  "MCU",
+  "buffer type and reference",
+  "outline outside the neck",
+  "timestamp resolution",
+  "card supply measurement method",
+  "debug connector"
+ ],
+ "arithmetic": [
+  "5 MHz / 8 clocks per bit (F=512, D=64) = 625 kbit/s; far below USB full speed",
+  "30 mV / 60 mA = 0.5 ohm total path",
+  "1.8 V supply minimum 1.62 V, so 30 mV uses 17 % of the 180 mV tolerance",
+  "Capacitance: about 5 pF copper + 2 pF socket + 0.5-1 pF ESD + 3-4 pF buffer = 11-12 pF",
+  "0.6 +/-0.1 mm gives 0.5-0.7 mm against 0.60-0.70 mm: shim needed at the low end"
+ ],
+ "notes": "Chamfered-end-first insertion is a plausible customer fact; holders differ. JLCPCB lists 0.6 mm FR4, but the page does not say for which layer counts: confirm for 4 layers, else use 2."
+}

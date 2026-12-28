@@ -1,0 +1,68 @@
+{
+ "slug": "pencil-barrel-iepe-charge-adapter",
+ "title": "In-line charge-to-IEPE adapter for vibration work",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-03",
+ "length_band": "terse",
+ "summary": "Barrel-sized charge amplifier powered by the 2-10 mA IEPE loop, 1 mV/pC from 1 Hz to 10 kHz, for ordinary single-ended charge accelerometers.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Integrated_Electronics_Piezo-Electric",
+   "what": "opened: 2-20 mA supply, 4 mA common, 8-12 V bias, 24-30 V compliance, about 100 ohm output, cables of hundreds of metres"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Charge_amplifier",
+   "what": "opened: gain set by feedback capacitor, low corner set by feedback resistor and capacitor, offset drift"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "low-noise-analog",
+  "long-cable",
+  "odd-outline",
+  "surge-esd"
+ ],
+ "distinct_because": "A single-ended 1 Hz charge node of over 100 megohm must stay clean on a 9 mm strip whose amplifier starts and runs from a 2 mA loop; an existing hot-sensor converter is differential, low-resistance and starts at 3 Hz.",
+ "size_class": "S",
+ "est_parts": 24,
+ "est_layers": 2,
+ "voltages": "24 V compliance source; 9-12 V bias on the signal wire",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Charge amplifier with feedback capacitor near 1 nF of a stable, low-absorption dielectric and tolerance of 1 % or better",
+  "Feedback resistance of roughly 160 megohm or an equivalent network with its noise accounted for",
+  "Input device with picoamp gate current at 60 C and enough loop gain that 1 nF at the input changes gain by well under 2 %",
+  "Whole circuit runs on under 2 mA with the remaining loop current shunted by the output stage",
+  "Guarding, spacing or solder-mask relief around the charge node and a board that can be cleaned",
+  "Input protection with leakage far below the feedback current, able to absorb a large charge pulse",
+  "Bias point that stays at 9-12 V from 2 to 10 mA and over temperature",
+  "Barrel used as shield and return with a low-impedance connection at both ends"
+ ],
+ "traps": [
+  "Ordinary clamp diodes whose leakage at 60 C upsets the bias through the large feedback resistor",
+  "X7R feedback capacitor that is itself microphonic",
+  "Quiescent current above 2 mA, so the bias never comes up",
+  "Bias set by a JFET pinch-off voltage with wide part spread"
+ ],
+ "left_open": [
+  "discrete JFET or op-amp input",
+  "single feedback resistor or T network",
+  "input protection method",
+  "polarity of the output",
+  "one- or two-sided assembly",
+  "how the connectors attach to the board",
+  "behaviour at full swing with less than 4 mA into long cable"
+ ],
+ "arithmetic": [
+  "1 mV/pC means 1 nF feedback; 1 Hz corner needs 1 / (2 pi x 1 Hz x 1 nF) = 159 megohm",
+  "Bias 12 V + 5 V peak = 17 V, below 24 V minus source dropout; 9 V - 5 V = 4 V minimum for the amplifier to work on",
+  "50 m x 100 pF/m = 5 nF; 5 V peak at 10 kHz slews 0.314 V/us, 1.6 mA, leaves 2.4 mA for the circuit at 4 mA",
+  "Dissipation in the barrel: 4 mA x 12 V = 48 mW, 10 mA x 12 V = 120 mW",
+  "Feedback resistor noise totals sqrt(kT/C) = 2 uV on 1 nF, so 20 uV leaves room for the input device and low-frequency noise",
+  "A sensor of 100 pC/g dropped to 500 g delivers 50 nC, 50 V on the feedback capacitor if unclamped",
+  "10-32 jack is not in the JLCPCB catalogue search and will be hand fitted"
+ ]
+}

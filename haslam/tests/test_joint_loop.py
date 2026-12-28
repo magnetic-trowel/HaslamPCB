@@ -601,6 +601,65 @@ def test_link_repair_runs_after_the_power_copper_in_its_own_budget_and_is_judged
     assert not [c for c in st3.calls if c[0] == "link_repair"]
 
 
+class TwoRouters(LinkStages):
+    """LinkStages with a second router that leaves `after` open (None: it raises); `why`: why it cannot run."""
+
+    def __init__(self, after=(), why=None, **kw):
+        super().__init__(outcome="none", **kw)
+        self.after, self.why = after, why
+
+    def second_router_missing(self, name):
+        return self.why
+
+    def second_route(self, lay, it, seed, time_s, router):
+        self.calls.append(("second_route", it, time_s, router))
+        if self.after is None:
+            raise RuntimeError("no board")
+        new = copy.deepcopy(lay)
+        new.broken, new.tag = set(self.after), "second"
+        return new
+
+
+def test_a_board_left_open_goes_to_the_second_router_and_the_better_board_stays():
+    st = TwoRouters(broken=("R1", "R2"))
+    rep = _run(st, max_iters=0, finish=False)
+    kinds = [c[0] for c in st.calls]
+    assert kinds[-3:] == ["second_route", "power_copper", "link_repair"]     # after our tries, before the added copper
+    assert st.calls[-3][3] == "trouting" and st.final.tag == "second"
+    assert rep["second_router"]["kept"] and rep["second_router"]["before"][0] == 2 and rep["second_router"]["after"][0] == 0
+    # no better, or it fails: our board stays, and the report says what happened
+    for after in (("R1", "R2", "R3"), None):
+        st = TwoRouters(after=after, broken=("R1", "R2"))
+        rep = _run(st, max_iters=0, finish=False)
+        assert st.final.tag == "placed" and rep["second_router"]["kept"] is False
+        assert (rep["second_router"]["after"] is None) == (after is None)
+
+
+def test_the_second_router_is_not_asked_when_it_is_not_needed_not_installed_or_off():
+    for kw, opts in (({"broken": ()}, {}), ({"broken": ("R1",)}, dict(second_router=""))):
+        st = TwoRouters(**kw)
+        rep = _run(st, max_iters=0, finish=False, **opts)
+        assert not [c for c in st.calls if c[0] == "second_route"] and "second_router" not in rep
+    st = TwoRouters(broken=("R1",), why="trouting is not installed")
+    rep = _run(st, max_iters=0, finish=False)
+    assert not [c for c in st.calls if c[0] == "second_route"]
+    assert rep["second_router"] == dict(router="trouting", skipped="trouting is not installed")     # said, not silent
+
+
+def test_the_second_router_runs_only_in_wall_time_our_own_stages_left(tmp_path, monkeypatch):
+    from haslam import budget
+    from haslam.route import bridge
+    (tmp_path / "in.kicad_pcb").write_text("(kicad_pcb)\n")
+    monkeypatch.setattr(bridge, "finish_wall_need", lambda board, need, mark: lambda: 500.0)
+    for room, runs in ((499.0, False), (501.0, True)):
+        monkeypatch.setattr(budget, "room", lambda: room)
+        st = TwoRouters(broken=("R1",))
+        st.input = str(tmp_path / "in.kicad_pcb")
+        rep = _run(st, max_iters=0, finish=False, final_power_copper=False)
+        assert bool([c for c in st.calls if c[0] == "second_route"]) is runs
+        assert runs or rep["second_router"]["skipped"] == "499 s of wall time left, about 500 s needed"
+
+
 def test_carry_pc_zones_appends_only_power_copper_pours(tmp_path):
     from haslam.joint.stages import carry_pc_zones
     src = tmp_path / "src.kicad_pcb"

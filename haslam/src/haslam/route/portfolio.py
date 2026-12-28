@@ -91,12 +91,12 @@ def _rank(rep, base=None):
 
 
 def _input_errors(inp, wd, deadline):
-    """{type: count} of the input's own DRC errors (repair.input_errors, cached); {} when unknown."""
+    """{type: count} of the input's own DRC errors (repair.input_errors, cached); None when unknown."""
     try:
         from . import repair
         return repair.input_errors(inp, wd, deadline)
-    except Exception:  # no KiCad, unreadable input: every error counts, as before
-        return {}
+    except Exception:  # no KiCad, unreadable input: every error counts, and the report says null
+        return None
 
 
 def final_reserve(time_s, drc_s):
@@ -124,20 +124,20 @@ def run(inp, out, seed=0, time_s=1800.0, parallel=4, first_s=120.0, growth=2.0,
     running = {}            # Popen -> dict(k, seed, budget, out, report, t)
     done, k, wave_budget, best = [], 0, float(first_s), None
     launched_in_wave = 0
-    base, drc_s = None, FINAL_DRC_S   # the input's own errors (read when an attempt has errors)
+    base, asked, drc_s = None, False, FINAL_DRC_S   # the input's own errors (read when an attempt has errors)
 
     def deadline():
         """The attempts' end: the run's, less the final last mile's reserve."""
         return end - (final_reserve(time_s, drc_s) if final else 0.0)
 
     def rank(rep):
-        nonlocal base, drc_s
+        nonlocal base, asked, drc_s
         fin = _final(rep)
-        if base is None and fin is not None and int(fin["errors"]) > 0:
-            t = time.monotonic()
+        if not asked and fin is not None and int(fin["errors"]) > 0:
+            asked, t = True, time.monotonic()
             base = _input_errors(inp, wd, end)
             drc_s = max(drc_s, time.monotonic() - t)
-            log(f"[portfolio] input's own errors {base} ({time.monotonic() - t:.0f}s)")
+            log(f"[portfolio] input's own errors {'unknown' if base is None else base} ({time.monotonic() - t:.0f}s)")
         return _rank(rep, base)
 
     def launch():

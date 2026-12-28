@@ -1,0 +1,66 @@
+{
+ "slug": "t1-ethernet-inline-tap-copper-fallback",
+ "title": "Inline tap for 100BASE-T1 car Ethernet",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-08",
+ "length_band": "short",
+ "summary": "Inline 100BASE-T1 tap that forwards and timestamps both directions to a gigabit port and falls back to copper when unpowered.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://intrepidcs.com/products/automotive-ethernet-tools/",
+   "what": "Commercial automotive Ethernet active taps and media converters for 100BASE-T1 exist as a product class"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dp83tc812r-q1.pdf",
+   "what": "100BASE-T1 PHY: 66.667 MHz PAM3, RGMII latency TX 370-390 ns and RX 484-511 ns, supply currents, 200 uH common-mode choke, clock +/-100 ppm"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "fpga-bga",
+  "automotive-transient",
+  "emi-sensitive",
+  "redundancy",
+  "surge-esd"
+ ],
+ "distinct_because": "Two full-duplex single-pair links must switch between PHY termination and a clean 100 ohm copper bypass, on a cranking car supply.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 6,
+ "voltages": "6-35 V in; FPGA core, 1.8/2.5 V, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Bypass uses contacts closed with no power and driven open only by a healthy, watchdogged design",
+  "Bypass path and disconnected stubs keep 100 ohm differential impedance and balance; the PHYs are disconnected from the pair in bypass",
+  "Common-mode choke, AC coupling, common-mode termination and low-capacitance ESD per T1 port",
+  "Separate leader/follower strap for each T1 port, opposite to its ECU, set by hardware switch",
+  "Cut-through forwarding that keeps errored frames, with elastic buffering between clock domains up to 200 ppm apart",
+  "No path in hardware or logic from gigabit receive to T1 transmit",
+  "Input stage covers 6-35 V plus reverse polarity, and keeps rails up at 6 V",
+  "FPGA image recovery through JTAG or a golden image"
+ ],
+ "traps": [
+  "Setting both T1 ports to the same role regardless of the ECUs",
+  "Store-and-forward logic that drops bad frames or makes delay depend on length",
+  "Timestamping in different clock domains and losing the 100 ns agreement",
+  "Long relay stubs on the T1 pairs"
+ ],
+ "left_open": [
+  "FPGA",
+  "T1 and gigabit PHYs",
+  "T1 connector",
+  "bypass relay type",
+  "capture frame format",
+  "supply architecture",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Minimum frame: 84 byte times on the wire; 64 + about 30 wrapper + 20 overhead = 114 bytes on the gigabit side; 2 x 100 x 114/84 = 271 Mb/s",
+  "Delay: RX 0.51 + TX 0.39 = 0.90 us in PHYs, about 2 us left for cut-through logic (a 1518-byte frame alone is 121 us, so store-and-forward cannot meet it)",
+  "Commercial 10 ns accuracy claim relaxed: RX latency window is 27 ns, so 10 ns steps and 100 ns agreement",
+  "Power: 4 W / 0.85 / 6 V = 0.8 A while cranking",
+  "JLCPCB stock seen: DP83TC812R 374, TJA1101A 120, other T1 PHYs 0-50"
+ ]
+}

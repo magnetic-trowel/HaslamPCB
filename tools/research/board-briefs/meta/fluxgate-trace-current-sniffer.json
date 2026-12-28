@@ -1,0 +1,85 @@
+{
+ "slug": "fluxgate-trace-current-sniffer",
+ "idea_id": "probes-adapters-09",
+ "title": "Current sniffer pencil for finding the short on a dead board",
+ "domain": "probes-adapters",
+ "summary": "Handheld pencil that shows relative current and direction in a PCB trace, down to tens of milliamps, despite the Earth field.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv425.pdf",
+   "what": "Read directly: 8 uT max offset, 12.2 mA/mT, 17 nT rms 0.1-10 Hz, 1.4 uT hysteresis, 6-8 mA at 3.3 V, element 1.74 mm from edge and 0.4 mm from face, layout and nickel warnings"
+  },
+  {
+   "url": "https://hackaday.io/project/167634-drv425-fluxgate-magnetometer-based-current-probe",
+   "what": "Hobby version with ambient sensor; strong sensitivity to distance and angle"
+  },
+  {
+   "url": "https://web.eecs.utk.edu/~dcostine/ECE482/components/equipment/I-prober-manual.pdf",
+   "what": "Commercial positional probe: track-width scaling, Earth's field and magnetised parts shift the trace, tip insulation"
+  },
+  {
+   "url": "https://ti.com/lit/pdf/sloa237",
+   "what": "Search result: two-sensor differential arrangement cancels stray field"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "precision-adc",
+  "odd-outline",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "battery-charging"
+ ],
+ "distinct_because": "The board's own currents and nickel-bearing parts are the main error source, and sensor geometry on a narrow tongue sets sensitivity.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "Li-ion 3.0-4.2 V; 3.3 V; 5 V USB",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "DRV425"
+ ],
+ "good_design_must": [
+  "Cancel the Earth field with a second matched sensor (or equivalent), axes parallel and across the trace, one sensor at the very end of the tongue",
+  "Keep USB connector, battery, inductors, ferrites, buttons, piezo and display far from both sensors, toward the handle end",
+  "Route supply and return to each sensor as overlapping pairs so their fields cancel; few vias near sensors",
+  "Avoid nickel-gold finish and magnetisable passives near the sensors, or justify the choice (OSP/silver/HASL)",
+  "Sample the channels together (or cancel ahead of the converter) with >=15 effective bits over about +/-1 mT and a rate that suits the chosen AC frequency",
+  "If DRV425 is used: matched, low-tempco shunts that cover 3 A plus Earth field within the supply",
+  "Power-gate sensors, ADC and OLED so six months of storage costs a small part of the cell (about 10 uA or less), with automatic off; Li-ion charger at <=150 mA with protection",
+  "Tongue <=8 mm for 35 mm with no exposed copper at the nose",
+  "State nose orientation choice, axis direction and the AC-mode frequency to the customer"
+ ],
+ "traps": [
+  "Placing the sensor with its axis along the trace: zero signal",
+  "Using a magnetic buzzer or steel-can battery near the rear sensor",
+  "Ground return of the OLED or MCU flowing down the tongue",
+  "Assuming the element is at 1 mm when the edge-on package puts it at 2.4 mm",
+  "One sensor plus a ZERO button only: any tilt brings back up to 100 uT of Earth field"
+ ],
+ "arithmetic": [
+  "Edge-on: 1.74 + 0.3 board margin + 0.3 cap = 2.35 mm; 200/2.4 = 83 uT/A; 50 mA = 4.2 uT; 20 mA = 1.7 uT",
+  "Flat: 0.4 + 0.3 = 0.7 mm gives up to 285 uT/A for a narrow trace; 3 A = 0.86 mT, inside +/-1 mT even with Earth's 0.05 mT",
+  "1 degree at 50 uT = 0.87 uT = 10.5 mA edge-on; both signs of field = 21 mA total swing",
+  "Two 8 uT offsets = 16 uT worst = 190 mA equivalent: needs zeroing; drift 5 nT/K each over 10 K = 0.07 uT = 1 mA",
+  "Rear sensor at 25 mm more sees 7.3 uT/A, a 9 % loss",
+  "About +/-1 mT span / 0.1 uT = 20000 counts = 14.3 bits; 15+ effective wanted (designer derives this)",
+  "Load with two DRV425: sensors 12-16, OLED 15, MCU and ADC 10 = ~40 mA; 300 mAh x 0.85 / 40 = 6.4 h, five asked",
+  "Six months at 10 uA = 44 mAh, 15 % of 300 mAh: most of the charge remains",
+  "40 mA wander limit edge-on = 3.3 uT: allows nearly 2 degrees between axes (21 mA swing per degree)"
+ ],
+ "notes": "Idea corrected: at a real standoff 50 mA gives about 4 uT, not 10. Two layers are a wish; the 4-layer estimate assumes supply/return pairs down the tongue need it. DRV425RTJR is at JLC (C2153001, ~960 in stock). OLED module, pouch cell and piezo may be hand-fitted.",
+ "length_band": "long",
+ "left_open": [
+  "sensor count and differential scheme",
+  "sensor part (DRV425 is a known-good example)",
+  "tip sensor edge-on or flat",
+  "distance between sensors",
+  "converter and MCU",
+  "AC-mode frequency and demodulation",
+  "sounder type (a magnetic one would disturb the reading)",
+  "idle time before automatic off",
+  "two or four layers"
+ ]
+}

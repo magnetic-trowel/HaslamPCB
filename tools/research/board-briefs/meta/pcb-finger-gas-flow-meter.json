@@ -1,0 +1,71 @@
+{
+ "slug": "pcb-finger-gas-flow-meter",
+ "title": "Teaching-lab gas flow meter with the sensor etched into the board",
+ "domain": "src-odd-physics",
+ "summary": "Bench thermal mass flow meter for 0-20 SLPM air or nitrogen whose heater and thermometers are copper traces on a finger of the PCB, with 0-5 V, display and USB outputs.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://jsss.copernicus.org/articles/5/283/2016/jsss-5-283-2016.pdf",
+   "what": "Opened. PCB copper-trace flow sensor on 100 um FR-4: about 100 mW heater, 10 mA sense current, output saturates above 3 m/s at constant power, controlled temperature difference fixes it, parasitic conduction along the substrate"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mass_flow_sensor",
+   "what": "Opened. Hot-wire principle, 0-5 V output convention, need for a gas temperature reference"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "thermal-isolation",
+  "thermal",
+  "odd-outline",
+  "sensor-placement"
+ ],
+ "distinct_because": "The PCB copper is the transducer, so trace geometry, copper tolerance and heat conduction in the leads set the measurement range.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "12 V in; clean analog rail; heater rail; 3.3 V logic; 0-5 V output",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Heater and matched thermometer tracks drawn as real copper geometry with computed resistance, symmetric about the heater",
+  "Four-wire or ratiometric resistance readings with low, controlled sense current and offset/thermal-EMF cancellation",
+  "Heater controlled for temperature difference, or its power measured, so the reading stays monotonic to 20 L/min",
+  "Gas temperature reference independent of heater and warm electronics",
+  "Neck, slots and thin leads limiting conduction; regulator and display far from the finger",
+  "Independent hardware limit on heater power or temperature with zero flow or hung firmware",
+  "0-5 V output stage with headroom from a rail above 5 V, stable into a BNC cable",
+  "Ground handling between USB, logger and plug pack so loop current does not enter the bridge or the output"
+ ],
+ "traps": [
+  "Relying on constant heater power and losing slope above 3 m/s",
+  "Output op amp on a 5 V rail that cannot reach 5 V",
+  "Planes running into the finger and carrying the heat away",
+  "Computing track resistance as if one square millimetre could hold 5 ohms"
+ ],
+ "length_band": "short",
+ "idea_id": "src-odd-physics-22",
+ "left_open": [
+  "finger shape and board thickness",
+  "heater control scheme",
+  "ADC and excitation",
+  "layer count",
+  "processor and display",
+  "USB isolation or differential output",
+  "temperature compensation method"
+ ],
+ "arithmetic": [
+  "20 L/min = 333 cm3/s through 78.5 mm2 = 4.2 m/s",
+  "Dynamic pressure 0.5 x 1.2 x 4.2^2 = 11 Pa, well under 1 mbar (100 Pa)",
+  "0.1 mm track, 0.2 mm pitch, 10 x 8 mm patch: 400 mm = 4000 squares x 0.49 mohm = 2 ohm per 1 oz layer",
+  "2 ohm x 0.39 %/K = 7.8 mohm/K; at 10 mA 78 uV/K; 0.02 K resolution = 1.6 uV",
+  "Flat plate at 4.2 m/s, 5 mm long: Re 1400, Nu 22, h about 115 W/m2K; 60 mm2 (two sides) = 7 mW/K, so 40 K needs about 0.3 W",
+  "Lead conduction: one 0.2 mm x 35 um track, 10 mm long = 0.27 mW/K; FR-4 6 x 0.8 mm section = 0.14 mW/K: copper dominates",
+  "Time constant = 2.0 J/cm3K x thickness / 2h: 0.8 mm board gives about 7 s at full flow (h 115) and about 30 s near zero flow (h about 25); 0.4 mm halves both. So 20 s settling favours a thin board or closed-loop heating",
+  "0.1 L/min of 20 = 0.5 % resolution; 3 % = 0.6 L/min",
+  "Bore Reynolds number at 20 L/min = 4.2 x 0.01 / 1.5e-5 = 2800, in the laminar-turbulent transition, so expect some noise and a calibration kink near full scale: multi-point calibration and averaging"
+ ],
+ "notes": "Size raised from S to M for display, USB, heater loop and output stage. Argon was dropped because it needs its own calibration. The board thickness is one value for the whole PCB, so a thin finger means a thin board."
+}

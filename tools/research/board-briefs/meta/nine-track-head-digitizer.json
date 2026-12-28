@@ -1,0 +1,71 @@
+{
+ "slug": "nine-track-head-digitizer",
+ "title": "Raw nine-channel digitizer for half-inch computer tape heads",
+ "domain": "retro-computing",
+ "idea_id": "retro-computing-06",
+ "length_band": "terse",
+ "summary": "Nine matched head preamps and simultaneous converters streaming raw tape waveforms over high-speed USB.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/LenShustek/readtape",
+   "what": "Read: decoding from analogue captures, about 20 samples per cycle, 781 kS/s for 800 BPI at 50 ips, failed nine-channel ADC attempt"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nine-track_tape",
+   "what": "Read: 800 NRZI, 1600 PE (3200 flux transitions per inch), 6250 GCR; 2400 ft reels"
+  },
+  {
+   "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/kennedy/9000/Kennedy_Model_9000_192-9000-147_800-1600_45ips_Operation_and_Maintenance.pdf",
+   "what": "Read: head signals on the order of tens of millivolts, amplified to about 9 V peak to peak by nine identical preamps"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "high-speed-adc",
+  "usb-hs",
+  "mixed-signal",
+  "emi-sensitive",
+  "ground-partition"
+ ],
+ "distinct_because": "Nine floating inductive heads must be matched in gain and delay, sampled simultaneously and streamed gaplessly at 230 Mbit/s beside millivolt preamps.",
+ "size_class": "L",
+ "est_parts": 270,
+ "est_layers": 4,
+ "voltages": "12 V in; quiet analogue rails; 3.3 V and logic core rails",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Nine identical differential preamps with bias-current return paths for floating heads and good CMRR",
+  "Gain range near 40 dB switched together on all channels; matching from tight-tolerance parts or factory calibration",
+  "Identical anti-alias filters with tolerance chosen for 100 ns delay matching",
+  "Common sampling clock for all nine channels, using simultaneous-sampling converters",
+  "Buffer of at least 1.44 MB at 16 bit (external RAM), with overflow flag or sample counter",
+  "High-speed USB bridge with sustained payload above 29 MB/s",
+  "A stated answer to the earth loop: USB isolation, isolated supply or a differential front end tolerant of it",
+  "Preamp placement by the head connector, away from switching supplies and USB logic"
+ ],
+ "traps": [
+  "Multiplexed ADC adding track-to-track time offset",
+  "Relying on FPGA block RAM for the 50 ms buffer",
+  "Filter tolerance spending the whole delay budget",
+  "No DC bias path for floating windings"
+ ],
+ "left_open": [
+  "head connector (cable ends in loose pairs)",
+  "head loading (inductance unknown; should be adjustable)",
+  "ADC and FPGA parts",
+  "way of breaking the earth loop",
+  "gain steps",
+  "board size"
+ ],
+ "arithmetic": [
+  "1600 BPI PE: 3200 flux/in x 50 ips = 160 k flux/s = 80 kHz; x 20 = 1.6 MS/s",
+  "9 x 16 bit x 1.6 MS/s = 230.4 Mbit/s = 28.8 MB/s, under the roughly 40 MB/s practical USB 2.0 bulk rate; 12 bit packed is 173 Mbit/s",
+  "50 ms x 28.8 MB/s = 1.44 MB",
+  "2400 ft = 28,800 in / 50 ips = 576 s, about 16.6 GB per reel",
+  "10 uV over 200 kHz = 22 nV/rtHz; 2 mV p-p is 0.71 mV RMS, 37 dB SNR; a 50 mV p-p tape gives 65 dB, so the 12 real bits apply to the converter, not the whole chain",
+  "100 ns is 2.9 degrees at 80 kHz",
+  "JLCPCB check: FT232HL about 4700 in stock; AD7380-4 (quad, 4 MS/s, 16 bit) 35; AD7356 dual 334"
+ ]
+}

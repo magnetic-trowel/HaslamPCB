@@ -1,0 +1,72 @@
+{
+ "slug": "titanium-colour-anodising-supply",
+ "title": "Bench supply for colouring titanium, 0 to 120 V",
+ "domain": "workshop-tools",
+ "summary": "Isolated 0-120 V, 1.5 A, 150 W bench supply with ramps, clean current-to-voltage limit crossover and hardware foot-switch shutdown.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/05/14/anodizing-titanium-in-multiple-colors/",
+   "what": "Voltage sets oxide thickness and colour; electrode contamination lesson"
+  },
+  {
+   "url": "https://hackaday.com/2012/07/13/i-got-99-volts-and-my-anodizings-done/",
+   "what": "Chained 9 V batteries, green at 99 V"
+  },
+  {
+   "url": "https://hackaday.com/2022/07/02/an-anodiser-that-does-gradients/",
+   "what": "Comment asking for programmed voltage over time for titanium gradients"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "creepage",
+  "safety-interlock",
+  "precision-adc",
+  "thermal"
+ ],
+ "distinct_because": "The load moves from short to near-open on every part and permanently records any overshoot, so limit crossover and output stored charge dominate.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "24 V in; 0-120 V isolated output; low-voltage logic on each side",
+ "max_current_A": 8.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced isolation between output and input, case, USB and foot switch, with creepage for damp, contaminated conditions",
+  "Current and voltage loops with bumpless takeover (no integrator wind-up) and overshoot under 1 V",
+  "Output capacitance kept small or its discharge into the bath limited",
+  "Hardware enable from the foot switch acting without firmware, fail-safe with an open lead, plus active discharge",
+  "Independent hardware ceiling a little above 120 V",
+  "Stable regulation down to a few volts at 1.5 A and at almost no load",
+  "Hazard lamp powered or sensed from the output itself",
+  "Losses of about 20 W taken to the case wall with insulation intact"
+ ],
+ "traps": [
+  "Voltage loop wound up during current limit, giving an overshoot at the crossover",
+  "Large output electrolytic that dumps into the part on first contact",
+  "Foot switch read only by the microcontroller",
+  "Discharge resistor sized for the capacitor energy but left on against a live converter"
+ ],
+ "length_band": "short",
+ "idea_id": "workshop-tools-17",
+ "left_open": [
+  "converter topology",
+  "which side the controller is on",
+  "how set-point and readings cross the barrier",
+  "post-regulator or none",
+  "display type",
+  "board size",
+  "foot switch connector"
+ ],
+ "arithmetic": [
+  "150 W / 0.88 = 170 W in, 7.1 A at 24 V, 8.5 A at 20 V; brick supplies 240 W",
+  "1.5 A up to 100 V, 1.25 A at 120 V",
+  "Loss 20 W through the case at 88 % efficiency, for seconds to minutes per part",
+  "120 V in 0.5 V steps = 240 steps, 8 bits; 0.5 V accuracy is 0.4 % of range",
+  "5 mA in 1.5 A = 1 in 300",
+  "47 uF at 120 V holds 0.34 J; from 120 V to 30 V in 0.5 s needs time constant 0.36 s, 7.7 kohm, 1.9 W initial",
+  "Ramp 10 V/s covers the range in 12 s, 0.1 V/s in 20 min"
+ ]
+}

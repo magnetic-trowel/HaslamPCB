@@ -1,0 +1,65 @@
+{
+ "slug": "usb-c-replug-flip-box",
+ "title": "Scripted USB-C unplug and flip box",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-11",
+ "length_band": "terse",
+ "summary": "In-line USB-C box that opens each signal group and VBUS on command and reverses plug orientation while passing 10 Gbit/s and 100 W.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://acroname.com/sites/default/files/assets/s85-usb-c-switch_v1.5.pdf",
+   "what": "commercial switch: separately switched groups, passive version 11 dB at 5 GHz needing link budget analysis, 200-350 mohm VBUS path, flip works only with a special cable or a directly connected device"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/hd3ss3212.pdf",
+   "what": "example passive mux: 1.6 dB loss at 5 GHz, 8 GHz bandwidth"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1002a.pdf",
+   "what": "example 10 Gbit/s linear redriver for USB 3.2"
+  }
+ ],
+ "challenges": [
+  "usb-ss",
+  "usb-pd",
+  "hot-swap",
+  "high-current",
+  "fine-pitch"
+ ],
+ "distinct_because": "Must be transparent like a cable at 10 Gbit/s and 100 W while also breaking and crossing every contact on command, unlike a hub, dock or cable tester.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "5-20 V VBUS pass-through; 5 V control USB; 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "CC, the SuperSpeed lane and SBU crossed over on the plug side to mimic a flip, independent of which way the host cable is inserted",
+  "SuperSpeed channel loss budgeted at 5 GHz, with a linear redriver or a justified passive path, AC coupling and common-mode levels handled",
+  "Bidirectional-blocking VBUS switch rated above 20 V with margin, under 50 mohm total, with controlled turn-on",
+  "CC switches that pass Rp/Rd levels and PD signalling untouched and tolerate a short to 20 V VBUS",
+  "All switches default open with control power absent, VBUS held off by hardware",
+  "ESD protection with capacitance suited to 10 Gbit/s",
+  "90 ohm differential routing with matched, reference-continuous paths through connector and muxes"
+ ],
+ "traps": [
+  "Fitting a device-side socket and cable, which makes a flip impossible because only one CC wire is carried",
+  "CC analog switches that conduct through body diodes when unpowered so the box looks attached",
+  "Counting only mux loss and forgetting connector and board loss"
+ ],
+ "arithmetic": [
+  "20 V x 5 A = 100 W; 0.25 V/5 A = 50 mohm, 1.25 W",
+  "Two mux passes 2 x 1.6 = 3.2 dB plus roughly 2 dB of connectors and copper at 5 GHz = about 5 dB; a 0.5 m cable adds about 3 dB, so the total exceeds the 6 dB normally allowed for a 10 Gbit/s cable: redriver likely"
+ ],
+ "left_open": [
+  "passive or redriven path",
+  "MCU and command protocol",
+  "need for forced VBUS discharge",
+  "reverse power direction limit (plug carries no e-marker, so 3 A)",
+  "how the socket-side cable orientation is sensed without loading CC",
+  "ground and shield stay connected when open",
+  "enclosure and board size",
+  "monitoring of VBUS voltage and current"
+ ]
+}

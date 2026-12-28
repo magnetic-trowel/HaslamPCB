@@ -1,0 +1,94 @@
+{
+ "slug": "bench-dac-source-v1",
+ "domain": "families",
+ "audience": "lab",
+ "length_band": "medium",
+ "idea_id": "bench-dac-source-v1",
+ "family": "bench-dac-source",
+ "max_current_A": 1,
+ "named_parts": [
+  "STM32 family MCU"
+ ],
+ "voltages": "12 V in; isolated bipolar analog rails above +/-10 V (about +/-13 to 15 V); 3.3 V and isolated logic supply; USB 5 V sensed only",
+ "title": "Four-channel +/-10 V 20-bit USB voltage source, 1 ppm/degC",
+ "summary": "As a four-channel isolated-common bench source, but with 20-bit steps, 1 ppm/degC drift and 5 uV noise.",
+ "sources": [
+  {
+   "url": "https://www.thinksrs.com/products/sim928.html",
+   "what": "Commercial isolated bench voltage source: +/-20 V, millivolt resolution, 10 mA, short-circuit protected, floats to +/-40 V; shows the need for floating low-noise sources and the load class"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac11001a.pdf",
+   "what": "Single-channel 20-bit DAC: 4 LSB INL max, 7 nV/rtHz, 0.04 ppm/degC gain drift, unbuffered output with external +/-10 V references and 3 V rail headroom, 48-pin TQFP, 50 MHz SPI, settling 1 us class"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ref102.pdf",
+   "what": "10 V reference: 2.5 ppm/degC max, 5 uVpp 0.1-10 Hz, 11.4 V minimum supply; 5 ppm/degC total is reachable with a plain part like this, but it does not meet 1 ppm/degC"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "microvolt",
+  "power-isolated",
+  "thermal-isolation",
+  "ground-partition"
+ ],
+ "distinct_because": "At 19 uV per step, thermocouple voltages, reference drift and milliohms of shared return each cost whole LSBs.",
+ "size_class": "M",
+ "est_parts": 170,
+ "est_layers": 4,
+ "changed": "16-bit -> 20-bit precision class. Dependent numbers tightened so the bits mean something: accuracy 1 mV -> 100 uV, drift 50 -> 10 uV/degC (5 -> 1 ppm of 10 V), noise 50 -> 5 uV rms, crosstalk 100 -> 20 uV. Settling stays at 1 mV in 100 us.",
+ "expected_effect": [
+  "Four single-channel 20-bit DACs with external buffered +10 V and -10 V references with force/sense replace a 16-bit part",
+  "Reference moves to a 1 ppm/degC class (heated or selected) part, thermally isolated from the supply",
+  "Kelvin sensing at each BNC and separated load returns",
+  "Quieter rails: linear post-regulation, more filtering and distance from the converter",
+  "More parts and area, likely fuller use of the 160 mm length"
+ ],
+ "should_not_change": [
+  "Outline limit, BNC end and power/USB end",
+  "12 V input and data-only USB-C",
+  "isolation from computer and supply",
+  "0 V at power-up and reset",
+  "short-circuit protection",
+  "USB speed class and MCU class",
+  "single isolated domain",
+  "10 mA output class"
+ ],
+ "good_design_must": [
+  "Output common isolated from USB ground and 12 V return in both signal and power paths, with no copper, connector shell or mounting hardware bridging the gap",
+  "Bipolar analog rails with enough headroom for +/-10 V at the connector under 5 mA resistive load, post-filtered after the isolated converter",
+  "Reference and gain network that total no more than 1 ppm/degC, kept in a thermally quiet area away from converter, regulators and output stage heat",
+  "Reference buffered with force/sense against code-dependent DAC current, and load return of each channel kept out of reference and other channels' sense paths (under about 2 mohm shared)",
+  "Output amplifiers stable into 1 nF plus coax and current-limited for an indefinite short at any set voltage",
+  "Defined 0 V state through power-up, power-down and MCU reset, not dependent on firmware running",
+  "Shared hardware update strobe to all DAC channels",
+  "USB VBUS does not power the board or get back-fed; outputs hold with USB unplugged"
+ ],
+ "traps": [
+  "Isolated converter ripple and common-mode current through its transformer capacitance appearing on the coax",
+  "Return current of one channel flowing through copper shared with another channel's reference or sense point",
+  "Fitting a 20-bit DAC but keeping a 16-bit class reference and resistors",
+  "Temperature gradients across solder and connector junctions giving microvolts of drift"
+ ],
+ "left_open": [
+  "DAC count and type",
+  "reference",
+  "isolated supply topology",
+  "where the isolation barrier sits",
+  "output amplifier and current limit method",
+  "exact STM32 part",
+  "how zero is held during reset"
+ ],
+ "arithmetic": [
+  "20-bit LSB = 20 V/1048576 = 19.1 uV",
+  "Error budget at 10 V: 1 ppm/degC x 5 degC x 10 V = 50 uV, leaving 50 uV for linearity; 2 LSB INL = 38 uV, total 88 uV < 100 uV; 4 LSB INL parts (76 uV) need linearity calibration or better selection",
+  "Noise: 5 uV rms over 10 kHz = 50 nV/rtHz total; DAC 7 nV/rtHz gives 0.7 uV, so reference filtering and amplifiers dominate",
+  "Crosstalk: 20 uV for a 10 mA full-swing current change means under 2 mohm shared return",
+  "Load regulation at the BNC: 5 mA through 10 mohm unsensed = 50 uV, half the accuracy budget, so sensing must reach the connector",
+  "Settling kept at 1 mV in 100 us (9.9 time constants), compatible with filtering near 16 kHz bandwidth",
+  "Power: about 4 x 0.6 W channels + 0.5 W heated reference = 2.9 W, /0.7 = 4.1 W, plus 0.3 W logic, about 2 W extra at warm-up; under 7 W of 12 W (quiescents assumed)"
+ ],
+ "notes": "No DAC-precision tag exists; precision-adc is used for the precision converter section where tagged."
+}

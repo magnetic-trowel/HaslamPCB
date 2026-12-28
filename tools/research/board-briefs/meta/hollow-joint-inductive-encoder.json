@@ -1,0 +1,80 @@
+{
+ "slug": "hollow-joint-inductive-encoder",
+ "title": "Inductive absolute encoder ring for a hollow robot joint",
+ "domain": "robotics",
+ "summary": "Ring-shaped board whose printed windings read a copper target around a 28 mm bore and report absolute angle over BiSS-C.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/tiduff8",
+   "what": "Opened. 58 mm two-track 16/15-period inductive encoder, 16 mm hole, 0.04 deg after calibration, under 500 mW, 0.5 mm typical and 1.2 mm maximum gap, signal lost at 1.5 mm, six layers"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc5072-q1.pdf",
+   "what": "Opened. How excitation, target and sin/cos receive coils work; 2.4-5 MHz, 22 mA plus oscillator load"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-060040",
+   "what": "Opened. Robot-arm angle error target below 0.1 deg after calibration"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/BiSS_interface",
+   "what": "Opened. Two unidirectional lines, RS-422 up to 10 MHz, CRC"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "odd-outline",
+  "mixed-signal",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "rs485-can"
+ ],
+ "distinct_because": "The board copper is the transducer, so winding symmetry around a cable bore sets the accuracy and the electronics must hide in a thin outer ring.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 6,
+ "voltages": "5 V in; 3.3 V",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "BiSS-C interface"
+ ],
+ "good_design_must": [
+  "Real sin/cos receive windings and excitation winding drawn in copper with balanced crossovers and twisted or overlaid feeds",
+  "An absolute scheme such as two tracks with coprime periods, fitting between 28 mm bore and 66 mm target",
+  "No closed copper rings, fills or asymmetrical metal in the winding zone",
+  "Winding inductance and signal level designed with the aluminium plate 3 mm behind, by shielding layer or allowance",
+  "Synchronous detection or front end with sin and cos sampled together, and fixed latency",
+  "Electronics, connector and screws between 66 and 88 mm diameter, target side only, below 5 mm",
+  "Terminated RS-422 with ESD protection, BiSS CRC and error bit driven by signal amplitude checks",
+  "Dimensioned target pattern matched to the windings"
+ ],
+ "traps": [
+  "Choosing a front-end chip with no stock",
+  "Ground pour under or around the windings forming a shorted turn",
+  "A single many-period track with no way to be absolute at power-up",
+  "Tuning the coils in free air and losing signal beside the motor plate"
+ ],
+ "arithmetic": [
+  "Annulus bore 28 to 66 mm diameter = 19 mm radially, less edge clearance, against 21 mm in the 16/58 mm reference design; similar room at a larger radius",
+  "Electronics ring 66 to 88 mm = 11 mm radially, enough for TSSOP and QFN parts and M2.5 screws",
+  "60 rpm = 360 deg/s; 100 us of latency = 0.036 deg, so latency must be known; 16 periods gives 16 Hz",
+  "BiSS frame of about 45 bits at 2 MHz = 23 us, inside the 100 us poll period",
+  "0.01 deg = 1 part in 36000, so 16 bits or more of output",
+  "Supply estimate: two front ends 44 mA + coils up to 60 mA + MCU 20 mA + RS-422 25 mA = about 150 mA, under 200 mA",
+  "18 bits = 0.0014 deg per count, well below the 0.01 deg noise limit",
+  "Screws on an 82 mm circle: a 5 mm head spans 77 to 87 mm diameter, inside the 66-88 mm ring"
+ ],
+ "length_band": "short",
+ "idea_id": "robotics-09",
+ "left_open": [
+  "track and period scheme",
+  "front end: integrated or discrete",
+  "excitation frequency",
+  "MCU and BiSS slave implementation",
+  "layer count",
+  "calibration method",
+  "connector position around the ring"
+ ],
+ "notes": "Scout gap of 1-2 mm reduced to 0.7-1.3 mm because the TI reference loses signal at 1.5 mm. JLCPCB stock seen: LDC5072 1, IPS2200 17, NCV77320 0, so the brief leaves the front end open."
+}

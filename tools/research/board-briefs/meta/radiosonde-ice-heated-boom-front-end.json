@@ -1,0 +1,73 @@
+{
+ "slug": "radiosonde-ice-heated-boom-front-end",
+ "title": "Temperature and humidity front end for a reusable radiosonde",
+ "domain": "space-highalt",
+ "summary": "Front end resolving 50 fF and 77 milliohm changes on a flexible sensor boom at -80 C beside a chip heater and a 403 MHz transmitter.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Radiosonde",
+   "what": "what sondes measure, 403 MHz band, ground check that reconditions the humidity sensor"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/bazjo/RS41_Hardware/master/Vaisala_RS41/README.md",
+   "what": "production sonde analysis: flex boom, PT1000 wire, capacitive module with PT1000 and heater kept 5 K above ambient, on-board references"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/bazjo/RS41_Hardware/master/README.md",
+   "what": "index of sonde teardowns"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "precision-adc",
+  "flex-interface",
+  "emi-sensitive",
+  "harsh-environment",
+  "power-boost"
+ ],
+ "distinct_because": "Femtofarad and milliohm sensing share one wet flexible tail with a heater return and a strong UHF field, with references that themselves swing 70 C.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "2.2-3.6 V in; 3.3 V logic; heater about 2.83 V",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Heater supply reaches at least 2.83 V from a 2.2 V pack",
+  "Heater return separate from sensor returns, with a hardware timeout or default-off gate",
+  "Capacitance measured by a method insensitive to tail capacitance to ground, or guarded",
+  "Four-wire or equivalent platinum measurement with excitation low enough for thin air; the chip sensor range also covers the bake above 100 C (about 1400 ohm)",
+  "References bracket both ranges, with their temperature measured and corrected",
+  "UHF filtering on every boom line at the connector that does not swamp 50 fF resolution",
+  "Guarding and coating around the high-impedance capacitance node",
+  "3.3 V serial levels held over the full pack range"
+ ],
+ "traps": [
+  "Running the 40 ohm heater straight from the pack: only 121 mW at 2.2 V",
+  "Trusting a C0G reference uncorrected over 70 C",
+  "Large RF shunt capacitors whose drift hides the humidity signal",
+  "Exciting the wire at 1 mA"
+ ],
+ "left_open": [
+  "oscillator, charge or converter based measurement",
+  "processor",
+  "heater regulation",
+  "boom contact order",
+  "reference values",
+  "tracker and battery connectors",
+  "reference method"
+ ],
+ "arithmetic": [
+  "0.2 % x 0.25 pF/% = 50 fF",
+  "0.02 C x 3.85 ohm/C = 77 milliohm, 77 ppm of 1000 ohm",
+  "200 pF x 30 ppm/C x 70 C = 0.42 pF, about 1.4 to 2.1 % RH",
+  "40 ohm at 200 mW: 2.83 V, 71 mA; at 2.2 V directly only 121 mW; boosted at 88 % about 103 mA from the pack",
+  "3 h x (15 + 103 mA) = 354 mAh, small against AA lithium cells",
+  "Record of about 60 characters at 9600 baud takes 63 ms",
+  "Bake: 200 mW into an estimated 2 mW/K for a small chip in still air is roughly 100 K rise"
+ ],
+ "notes": "Sensor figures are the customer's own; the general arrangement matches the published RS41 analysis. Automotive or industrial grade parts at -40 C cover the -30 C board minimum.",
+ "length_band": "medium",
+ "idea_id": "space-highalt-10"
+}

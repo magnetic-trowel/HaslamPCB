@@ -1,0 +1,70 @@
+{
+ "slug": "museum-light-dose-tag",
+ "title": "Light-dose tag for loaned watercolours",
+ "domain": "src-small-business",
+ "idea_id": "src-small-business-16",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Card-size coin-cell logger of visible dose and picoamp-level UV content for museum loans, read by phone NFC through the case glass.",
+ "sources": [
+  {
+   "url": "https://www.canada.ca/en/conservation-institute/services/agents-deterioration/light.html",
+   "what": "Opened: 50 lux tradition for watercolours, 75 uW/lm UV limit, source UV values, 30,000 lux daylight, dose in Mlx h"
+  },
+  {
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6128/GUVA-S12SD%20%282%29.pdf",
+   "what": "Opened: a common GaN UV diode responds only 240-370 nm, 113 nA per mW/cm2, 1 nA max dark current at 1 V"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "photodiode",
+  "battery-ultra-low-power",
+  "nfc-rfid",
+  "high-impedance",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A picoamp UV measurement must reject far more visible light and share a 6 mm tag with a coin cell and an NFC loop.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3 V lithium coin cell, 2.0-3.2 V",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Average current from the cell below about 17 uA, with the picoamp amplifier power-gated and allowed to settle",
+  "UV detector covering up to 400 nm with strong visible blocking, not a UV-index diode that stops at 370 nm",
+  "Photodiode at zero bias, guarded low-leakage node and femtoamp to sub-picoamp input bias",
+  "Dark or offset reference for the UV channel",
+  "Visible channel with photopic response and 76 dB range, by gain or integration time switching",
+  "NFC loop tuned for phone coupling through about 16 mm, clear of the cell and copper planes",
+  "Non-volatile log readable from field power alone",
+  "Light apertures facing the same way as the NFC loop, flush in a thin cover"
+ ],
+ "traps": [
+  "GaN UV-index photodiode that is blind to window-filtered UV",
+  "Coin cell or ground plane behind the NFC loop",
+  "Leaving a milliamp-class electrometer amplifier on",
+  "Flux residue on the UV node"
+ ],
+ "left_open": [
+  "UV detector and filter",
+  "sampling interval",
+  "integrator or transimpedance amplifier",
+  "cell type and whether the cell sits in a board cutout",
+  "controller and NFC device",
+  "how the amplifier gets enough supply voltage from a falling cell",
+  "low-cell warning in the readout",
+  "calibration method",
+  "angular (cosine) response of the light apertures",
+  "how the phone sets the date and starts a new loan"
+ ],
+ "arithmetic": [
+  "14 months = about 10,200 h; 220 mAh cell at 80 % usable = 176 mAh, so 17 uA average",
+  "A 1.3 mA amplifier on for 2 s every 10 min averages 4.3 uA",
+  "50 lux x 75 uW/lm = 3.75 mW/m2; 1 mm2 at 0.1 A/W = 375 pA, 0.076 mm2 GaN at 113 nA per mW/cm2 = 42 pA",
+  "20 uW/lm at 50 lux = 1 mW/m2 = 100 pA for 1 mm2, 11 pA for the small diode",
+  "50 lux of white LED light at about 300 lm/W = 170 mW/m2, so visible leakage into UV must be well below 1/170 of it to stay inside 1 mW/m2",
+  "30,000 / 5 = 6000:1 = 76 dB; daily log 430 x 8 bytes = 3.4 KB, which fits the memory of a dual-interface NFC tag chip"
+ ]
+}

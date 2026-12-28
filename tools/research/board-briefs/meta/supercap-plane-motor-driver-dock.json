@@ -1,0 +1,63 @@
+{
+ "slug": "supercap-plane-motor-driver-dock",
+ "title": "Motor board and charging dock for a supercapacitor plane",
+ "domain": "easy-power-battery",
+ "size_class": "M",
+ "length_band": "short",
+ "idea_id": "easy-power-battery-24",
+ "est_layers": 2,
+ "summary": "Snap-apart board: a 1 g constant-voltage motor drive running a model plane from a 10 F supercapacitor, plus a two-AA charging dock that stops at 2.7 V.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/04/18/electric-wind-up-plane-uses-supercapacitors-for-free-flight-fun/",
+   "what": "single 10 F capacitor with micro motor gives 45 s of flight; comments on weight and motor current near 0.6 A for a 6 mm type"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "motor-drive",
+  "power-boost",
+  "odd-outline"
+ ],
+ "distinct_because": "A gram-limited constant-thrust drive from a source that falls almost 3:1, made on one panel with a dock that must charge above its own sagging battery voltage.",
+ "est_parts": 40,
+ "voltages": "1.0-2.7 V capacitor; 3.0 V motor; 2.0-3.2 V from two AA",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "10 F 2.7 V supercapacitor",
+  "6 mm coreless motor"
+ ],
+ "good_design_must": [
+  "Regulated 3.0 V motor drive working over 2.7 V down to 1.0 V input at about 80 % or better",
+  "Latched stop near 1 V so the recovering capacitor does not restart the motor",
+  "Flying half including populated copper and laminate shown to be 1 g or less, with a mass estimate",
+  "Charger that current-limits into 0 V and can finish at 2.7 V from cells sagging to 2.4 V",
+  "Charge cutoff accurate enough never to exceed 2.7 V, for example 2.65 V +/- 2 %",
+  "Soft start with a delay after leaving the dock and motor held off while docked",
+  "Stall current limited and survivable",
+  "Dock contacts protected against reversed placement"
+ ],
+ "traps": [
+  "Direct or linear charging that stalls below 2.7 V once the cells sag",
+  "Boost that hiccups at end of flight as the capacitor recovers",
+  "Assuming a boost disconnects its load when off: many pass input to output through the diode",
+  "Contacts, connector or thick laminate eating the mass budget"
+ ],
+ "left_open": [
+  "converter types",
+  "contact scheme between plane and dock",
+  "board thickness and snap-off method",
+  "how the board senses lift-off",
+  "charge current",
+  "full indication circuit"
+ ],
+ "arithmetic": [
+  "Full energy 0.5 x 10 x 2.7^2 = 36.5 J; above 1 V 0.5 x 10 x (7.29 - 1) = 31.4 J",
+  "Motor 3.0 V x 0.17 A = 0.51 W; at 80 % 0.64 W, so 31.4 J gives 49 s and an 8 F part (25.2 J) gives 39 s; the 35 s target needs 71 % overall with the worst part",
+  "Input current at 1 V: about 0.64 A, plus stall case",
+  "Charge 36.5 J in 60 s is 0.61 W average, about 0.8 W from the cells or 0.32 A at 2.4 V; 10 s from the original idea would need 2.7 A average and is unrealistic for AA cells",
+  "Mass: 3 cm2 of 0.8 mm FR4 is about 0.44 g, plus up to 0.19 g copper, leaving about 0.4 g for parts",
+  "Motor voltage, running current, stall current and plane mass are engineering estimates"
+ ]
+}

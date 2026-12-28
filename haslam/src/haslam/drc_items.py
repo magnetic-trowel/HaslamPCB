@@ -25,9 +25,11 @@ ENV_DEPENDENT = ("lib_footprint_issues", "lib_footprint_mismatch")
 # polarfire-som every repair round and ~150 restart attempts read 499 and chose blind.
 DRC_UNCONNECTED_CAP = 499
 UNCONNECTED_PY = ("import json, sys, pcbnew\n"
+                  f"sys.path.insert(0, {str(Path(__file__).resolve().parent / 'board' / 'kicad_scripts')!r})\n"
+                  "import zone_ties\n"
                   "b = pcbnew.LoadBoard(sys.argv[1]); zs = pcbnew.ZONES()\n"
                   "for i in range(b.GetAreaCount()): zs.append(pcbnew.Cast_to_ZONE(b.GetArea(i)))\n"
-                  "len(zs) and pcbnew.ZONE_FILLER(b).Fill(zs)\n"
+                  "len(zs) and zone_ties.fill(b, zs)\n"
                   "b.BuildConnectivity()\n"
                   "print(json.dumps(dict(unconnected=b.GetConnectivity().GetUnconnectedCount(False))))\n")
 

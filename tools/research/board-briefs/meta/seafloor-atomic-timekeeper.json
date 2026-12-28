@@ -1,0 +1,80 @@
+{
+ "slug": "seafloor-atomic-timekeeper",
+ "title": "Replacement clock board for a year-long seafloor seismometer",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-13",
+ "length_band": "medium",
+ "audience": "lab",
+ "summary": "Low-power carrier for a chip-scale atomic clock with dual lithium packs, crystal understudy, glitch-free outputs, hourly log and on-deck GPS comparison.",
+ "sources": [
+  {
+   "url": "https://components101.com/sites/default/files/2026-08/CSAC-SA65-Datasheet.pdf",
+   "what": "SA65 datasheet: 3.3 +/-0.1 V, under 120 mW, 140 mW warm-up, ageing, voltage, temperature and magnetic sensitivity, size"
+  },
+  {
+   "url": "https://web.whoi.edu/obslab/wp-content/uploads/sites/98/2017/10/Clocks-and-Timing-VerificationLEGAL.pdf",
+   "what": "search result only, page returned an error: seafloor timing need and clock power budget"
+  },
+  {
+   "url": "https://www.ipgp.fr/~crawford/2017_EuroOBS_workshop/Resources/Gardner_OBS_Timing_ATG_20150427.pdf",
+   "what": "search result only, could not be opened: field errors of 10-40 ms over a year"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Chip-scale_atomic_clock",
+   "what": "size and power of a commercial unit"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "redundancy",
+  "clock-jitter",
+  "harsh-environment",
+  "isolation-signal",
+  "precision-adc"
+ ],
+ "distinct_because": "A few tens of millivolts of slow supply drift over a year is a timing error, on a board with 30 mW for everything beyond the clock itself.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "two 8-11 V lithium packs; 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Microchip SA65"
+ ],
+ "good_design_must": [
+  "Clock supply stable to roughly 8 mV over a year, temperature and pack range, not merely within 0.1 V",
+  "Conversion efficiency near 88 % or better at about 40 mA out from 8-11 V",
+  "Pack ORing with negligible reverse leakage and no dip at the clock when a pack opens",
+  "Glitch-free clock changeover with alarm and missing-clock detection",
+  "Power-fail-safe nonvolatile records with sequence or checksum",
+  "Isolated deck interface that is unpowered at sea and cannot disturb clock, outputs or sync input",
+  "Sync to GPS only by button plus laptop confirmation",
+  "Magnetic parts and packs kept away from the clock, or their field accounted for"
+ ],
+ "traps": [
+  "Accepting a 3.3 V regulator that is in tolerance but drifts by tens of millivolts",
+  "Deck interface or divider leakage left powered for the year",
+  "Switching to a passivated fresh pack before it can hold voltage",
+  "Clock multiplexer that produces a runt pulse",
+  "Feeding the self-powered recorder through the clock outputs when either side is off"
+ ],
+ "left_open": [
+  "processor",
+  "crystal oscillator type and frequency",
+  "regulator arrangement",
+  "log memory type",
+  "phase comparison method",
+  "connectors",
+  "deck isolation method",
+  "pulse input connector"
+ ],
+ "arithmetic": [
+  "Idea asked for 1 ms; ageing of 1e-8 per year gives 0.5 x 1e-8 x 3.15e7 s = 158 ms uncorrected, so the goal is relaxed to 10 ms after drift correction",
+  "4e-10 x 3.15e7 s = 12.6 ms for 0.1 V",
+  "1 ms per year = 3.2e-11, equal to about 8 mV of supply change",
+  "Clock 120 mW / 0.88 = 136 mW, leaving about 14 mW at the packs for the rest within 150 mW",
+  "150 mW x 8760 h = 1314 Wh against 2 x 850 = 1700 Wh; one pack alone lasts 236 days",
+  "Hourly records: 8760 x 32 bytes = 280 kB",
+  "100 ns / 3600 s = 2.8e-11, near the clock's 1e-11 stability at 1000 s"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "curved-wall-hub75-led-tile-80mm",
+ "title": "80 mm LED tile, 32 x 32 pixels at 2.5 mm, for a curved wall",
+ "domain": "video-display",
+ "idea_id": "video-display-24",
+ "audience": "education",
+ "length_band": "long",
+ "summary": "Seamless 80 mm, 2.5 mm pitch RGB LED tile with HUB75 in and out, 1/16 scan, all drivers on the back, for a convex curved wall.",
+ "sources": [
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0333/6047/8343/files/5A-75B-Specification_V8.0.pdf",
+   "what": "receiver card: HUB75 pinout, up to 1/64 scan, 16 RGB groups, freeform displays"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ddffcd58699bf15d9ba6410791c48c05.pdf?productCode=C121618",
+   "what": "SM16206S 16-channel constant-current driver: 25 MHz, 1 V headroom, about 28 ns clock-to-data-out, +/-2.5 %"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9adac2b666a6fd7d74a84820d9450ffd.pdf?productCode=C404284",
+   "what": "typical dark-faced small RGB LED: forward voltages and intensity at 3-8 mA"
+  },
+  {
+   "url": "https://forums.pimoroni.com/t/interstate-75-w-ghosting/25554",
+   "what": "search result from the idea research, not opened: HUB75 ghosting reports"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "matrix-routing",
+  "double-sided",
+  "mechanical-constraint",
+  "thermal",
+  "emi-source"
+ ],
+ "distinct_because": "A frameless seamless tile: LEDs at half pitch from every edge, drivers and connectors confined behind the same 64 cm2, no through features on the front.",
+ "size_class": "XL",
+ "est_parts": 1180,
+ "est_layers": 4,
+ "voltages": "4.6-5.2 V in",
+ "max_current_A": 2.0,
+ "named_parts": [
+  "HUB75 connectors",
+  "Colorlight 5A-75B (external)"
+ ],
+ "good_design_must": [
+  "192 constant-current channels (12 sixteen-channel drivers) with column outputs grouped to suit the matrix",
+  "LED pitch exact, outer LED centres 1.25 mm from a board edge not over 80.0 mm including tolerance",
+  "Row switches rated for 0.5 A each with low, matched drop, plus active or resistive row discharge",
+  "Outputs blanked during row changes and pulled off with no controller connected",
+  "Clock, latch, OE and address buffered with matched delay, serial data re-timed by the drivers with setup and hold margin at the next tile, lines terminated or damped at the HUB75 output",
+  "Input thresholds valid for 3.3 V logic at a 5.2 V supply",
+  "Low-impedance 5 V distribution with bulk capacitance spread behind the rows, and reverse-polarity protection with small drop",
+  "Copper balanced on front and back, no plated holes in LED pads unless accepted, no fixings showing at the front"
+ ],
+ "traps": [
+  "Choosing 2.1 mm LEDs that leave 0.4 mm gaps, no room for vias and 0.2 mm to the board edge",
+  "5 V CMOS buffers with 3.5 V input threshold on 3.3 V signals",
+  "Tabs or V-cuts through the edge LED clearance",
+  "Through-hole HUB75 headers whose pins come out among the front LEDs; surface-mount ones are needed",
+  "Row-line voltage drop giving a left-to-right brightness gradient"
+ ],
+ "left_open": [
+  "LED type",
+  "driver type and channel current split between colours",
+  "row switch and discharge scheme",
+  "reverse protection method",
+  "panelisation",
+  "4 or 6 layers",
+  "fixings",
+  "buffer family"
+ ],
+ "arithmetic": [
+  "32 x 3 x 2 halves = 192 channels = 12 drivers; 32 rows = 16 pairs",
+  "1 A / 64 lit pixels = 15.6 mA per pixel for R+G+B, 0.5 A per row switch",
+  "At R 8, G 5, B 3 mA the sampled 2121 LED gives roughly 72 + 210 + 25 = 307 mcd; x 64 lit / 0.0064 m2 = 3070 cd/m2, so 1000 cd/m2 fits in 1 A even with much dimmer dark-faced 1515 LEDs",
+  "5 V x 1 A = 5 W over two faces of 0.0064 m2 at 10 W/m2K = 39 C rise; 30 C ambient gives 69 C, 6 K under the 75 C limit for hot spots; 1000 cd/m2 should need less than 1 A",
+  "8 tiles x 32 = 256 clocks at 20 MHz = 12.8 us per row slot",
+  "80 mm / 1500 mm = 3.06 degrees; at 18 mm depth the backs close by 0.96 mm per joint",
+  "26 x 1024 = 26,624 LEDs, plus 2,048 for the first two boards = 28,672 before placement losses, so 30,000 asked; JLCPCB stock seen: MHPA1515RGBDT 31.5k, XL-1615RGBC-RF 452k, MHPA2121URGBDT 16k (too few); SM16206S 13.5k",
+  "Vf blue up to about 3.4 V + 1 V driver = 4.4 V, leaving 0.2 V for the row switch at 4.6 V",
+  "60 euro per tile is the customer's target; LED and assembly pricing was not quoted"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "steel-panel-press-keypad",
+ "title": "Twelve-key keypad behind a solid stainless sheet",
+ "domain": "input-devices",
+ "summary": "Inductive touch-on-metal keypad: twelve printed coils sense micron deflection of an unbroken 0.5 mm stainless front, with RS-485 output and hot washdown rejection.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/an/snoa951/snoa951.pdf",
+   "what": "Opened. Deflection versus material and thickness, 10x signal-to-noise advice, coil size versus button size, spacer guidance, adjacent-button deflection, preference for higher sensor frequency with stainless"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc1614.pdf",
+   "what": "Downloaded; four-channel inductance-to-digital converter used as feasibility evidence"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "mechanical-constraint",
+  "industrial-24v",
+  "rs485-can",
+  "harsh-environment",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The sensing element is copper on the board measuring microns of movement in a sheet that heat and water jets move further than a finger does.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "10-30 V in; 3.3 V",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Twelve identical multi-turn coils centred on the 30 mm keys at 42 mm pitch, sized to roughly half to two thirds of the key opening",
+  "Sensor frequency in the MHz range so skin depth in 316 is well under 0.5 mm, with stable C0G resonator capacitors",
+  "Raw data for all twelve keys, plus board temperature or a reference channel, fast enough for baseline tracking and wash detection within 100 ms response",
+  "Neighbouring coils not excited simultaneously at close frequencies, or shown not to interact",
+  "Coil-side component height compatible with the chosen spacer; tall parts and terminals on the back",
+  "No ground copper under or around coils that forms shorted turns or swamps the coupling to the steel",
+  "10-30 V input with surge and reverse protection, switcher and LED dimming kept from disturbing coil readings",
+  "RS-485 with ESD/surge protection, address switches and switchable termination"
+ ],
+ "traps": [
+  "Absolute threshold per key: the nightly wash trips all twelve",
+  "Continuous copper plane directly behind the coils cancelling most of the signal",
+  "Assuming indicator LEDs can shine through the steel instead of the glass strip",
+  "Treating a 20 N hose jet as something a force threshold can reject"
+ ],
+ "length_band": "medium",
+ "idea_id": "input-devices-13",
+ "left_open": [
+  "sensing chip",
+  "MCU",
+  "coil geometry and layer count",
+  "spacer thickness",
+  "scan order",
+  "wash-detection method (all keys, temperature, pattern)",
+  "shielding behind the coils",
+  "isolation of RS-485 or not"
+ ],
+ "arithmetic": [
+  "Clamped plate, 30 mm dia, 0.5 mm 316 (193 GPa): 2.0 um per N at centre for a point load, so 5 N gives about 10 um",
+  "Thermal growth: 16 ppm/K x 280 mm x 60 K = 0.27 mm",
+  "Jet: 100 l/min through 12.5 mm nozzle is 13.6 m/s and 22.6 N",
+  "Skin depth in 316 (0.74 uohm m): 306 um at 2 MHz, 194 um at 5 MHz, 144 um at 9 MHz, below 0.5 mm",
+  "Six keys: 5 x 42 + 30 = 240 mm, fits the 260 mm board; two rows 42 + 30 = 72 mm plus the light strip, fits 110 mm (12 mm between key circles for the strip)",
+  "12 LEDs x 10 mA x 3.3 V = 0.4 W plus logic about 0.3 W, well under 3 W",
+  "Spacer guidance (within about 20 % of coil diameter): an 18 mm coil allows up to about 3.6 mm, so low LEDs fit on the coil side; a thinner spacer needs reverse-mount or side-lit parts"
+ ],
+ "notes": "Correction to the idea: LEDs cannot show through solid steel, so a bonded glass strip was added. LDC1614RGHR had about 4100 in stock at JLCPCB; not named in the brief. Hose figures are the usual IP66 test values, from general knowledge."
+}

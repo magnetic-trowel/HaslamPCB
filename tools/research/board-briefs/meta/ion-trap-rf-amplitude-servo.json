@@ -1,0 +1,75 @@
+{
+ "slug": "ion-trap-rf-amplitude-servo",
+ "title": "RF amplitude servo for an ion trap",
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-08",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "Resonator-mounted board that rectifies a 15-40 MHz capacitive pickup, compares it with a ppm-grade set-point and trims the RF drive to hold trap voltage to 10 ppm per hour.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/abs/1603.05492",
+   "what": "Opened paper: 17 MHz, 1:100 divider of 0.2/20 pF, Schottky rectifier, mixer as actuator, 38 dB amplifier, 30 kHz loop, 10 ppm at 200 s, 34 dB suppression, list of drift contributors"
+  },
+  {
+   "url": "https://github.com/sinara-hw/rf_detector",
+   "what": "Opened repository page: open RF detector for trapping-potential feedback, with a separate detector temperature-regulator sheet in the file list"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "microvolt",
+  "thermal-isolation",
+  "isolation-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "The detector is outside the correction of its own loop, so its ppm-level thermal drift, input capacitance and RF leakage become the trap voltage error.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "+/-15 V linear in; quiet analogue rails, precision reference; isolated 3.3 V logic from the Pi",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "Raspberry Pi (SPI host)"
+ ],
+ "good_design_must": [
+  "Compensated detector (matched pair, synchronous or similar) whose drift with its reference and set-point DAC stays below 10 ppm for a 1 C lab change",
+  "Low, stable input capacitance at the pickup SMA, with a DC return for the detector that does not load the 20 pF source",
+  "Set-point steps of 10 ppm or finer at the working amplitude (17 bits if the range is scaled to it, 19 bits if one 3 V range must also serve a 1 V pickup) with a reference and DAC of low temperature coefficient",
+  "Drive path physically and electrically separated and shielded from the detector, so leakage is far below the pickup",
+  "Adjustable integrating loop with unity gain of several kHz and allowance for the 35 kHz resonator pole",
+  "Latched loss-of-pickup detection that forces minimum RF, including at power-up and supply loss, with manual reset",
+  "Galvanic isolation of the SPI link, with no isolated-converter noise in the detector",
+  "50 ohm drive ports and an output limit near -6 dBm"
+ ],
+ "traps": [
+  "A single uncompensated Schottky rectifier, drifting by several hundred ppm per degree",
+  "A 16-bit set-point DAC, whose 15 ppm step is too coarse",
+  "Integrator wind-up to full drive when the pickup is unplugged",
+  "A loss-of-pickup latch that trips at every start, because the pickup is legitimately zero until the drive rises",
+  "Regulators or the gain element heating the detector, or drive RF reaching it over shared ground"
+ ],
+ "left_open": [
+  "detector type",
+  "gain element: mixer, multiplier or variable attenuator",
+  "temperature control or not",
+  "DAC and reference",
+  "isolation method",
+  "board outline and how it is supported on the SMA",
+  "form of the gain adjustment",
+  "loss-of-pickup threshold and start-up sequence",
+  "supply for the Pi side of the isolation",
+  "monitor buffer bandwidth"
+ ],
+ "arithmetic": [
+  "10 ppm of 2 V = 20 uV; 1-2 mV/C diode drift is 50-100 times that",
+  "Up to 300 V peak through a 1:100 divider = 3 V peak",
+  "Half linewidth 22 MHz/(2 x 300) = 37 kHz; 25-67 kHz over 15-40 MHz at the same Q",
+  "30 dB at 100 Hz with an integrating loop needs unity gain above about 3.2 kHz, a decade below the pole",
+  "10 ppm steps need at least 100000 codes: 16 bits = 15 ppm, 17 bits = 7.6 ppm of full scale; 10 ppm of 1 V on a 3 V range needs 300000 codes, 18.2 bits",
+  "-6 dBm + 38 dB = +32 dBm = 1.6 W into the resonator",
+  "10 ppm of 20 pF = 0.2 fF, so drift in input capacitance matters",
+  "AD5781 18-bit (138) and AD5791 20-bit (512) DACs and LTC6655 references were in stock at JLCPCB when checked"
+ ]
+}

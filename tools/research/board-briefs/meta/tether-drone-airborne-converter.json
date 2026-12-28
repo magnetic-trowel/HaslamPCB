@@ -1,0 +1,72 @@
+{
+ "slug": "tether-drone-airborne-converter",
+ "title": "Airborne power converter for a tethered drone, 400 V in, 48 V out",
+ "domain": "drones-aero",
+ "summary": "1 kW isolated 400 V to 48 V converter carried by a tethered drone, with battery take-over on tether loss.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ug/tidueg2c/tidueg2c.pdf",
+   "what": "Opened: resonant isolated stage, 380-600 V, 500 kHz nominal, 98 % peak at 6.6 kW; shows the efficiency target is reachable"
+  },
+  {
+   "url": "https://www.vicorpower.com/resource-library/articles/tethered-drones-for-unlimited-flight-time",
+   "what": "Opened: real tethered drone, 400 V to 48 V isolated airborne conversion, converter total under 200 g"
+  },
+  {
+   "url": "https://www.vicorpower.com/resource-library/articles/overcoming-tethered-uav-challenges",
+   "what": "Opened: tight payload limits for tether and airborne unit, need for safe landing on tether failure"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "high-current",
+  "creepage",
+  "thermal",
+  "emi-source"
+ ],
+ "distinct_because": "Kilowatt isolated conversion under a mass limit, fed through 10 ohm of cable, with a reserve battery whose full voltage sits above the regulated bus.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 6,
+ "voltages": "340-420 V in; 48 V bus (40-52 V); 40-50.4 V battery; 3.3 V logic; gate-drive bias",
+ "max_current_A": 29,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced creepage and clearance for 420 V working between tether side and 48 V side, including transformer, feedback and bias supply",
+  "A topology with soft switching or equivalent and synchronous rectification so loss is near 50 W at 1 kW",
+  "Actively controlled battery path that blocks conduction and charging at 50.4 V while the 48 V bus is healthy",
+  "Battery path that turns on in tens of microseconds, or enough bus capacitance to bridge its detection delay",
+  "Bus reverse blocking so a dead converter does not load the battery",
+  "Common-mode filtering on tether and outputs, low primary-to-secondary capacitance",
+  "Over-temperature derating or shutdown with the battery path still working",
+  "Inrush limiting and input undervoltage behaviour stable against a constant-power load on 10.6 ohm"
+ ],
+ "traps": [
+  "Plain diode OR-ing: a full 12S pack is above 48 V and would supply the bus continuously",
+  "Interwinding capacitance driving common-mode current into the 100 m tether, which then radiates into GPS",
+  "Assuming flight airflow while the converter is powered on the pad"
+ ],
+ "length_band": "terse",
+ "idea_id": "drones-aero-09",
+ "left_open": [
+  "topology and switching frequency",
+  "bus regulated or loosely regulated within 40-52 V",
+  "connector types (tether, bus and battery)",
+  "layer count and magnetics construction",
+  "heatsink form",
+  "whether the take-over latches until landing",
+  "housekeeping supply"
+ ],
+ "arithmetic": [
+  "Tether 100 m pair 22 AWG: 200 m x 0.053 ohm/m = 10.6 ohm",
+  "1 kW out at 95 %: 1053 W in; V^2-400V+10.6*1053=0 gives 370 V, 2.85 A, 86 W lost in tether",
+  "1.4 kW out: 1474 W in gives 356 V, 4.1 A; 340 V leaves margin",
+  "Bus 1000/48 = 20.8 A, 1400/48 = 29.2 A",
+  "Loss at 95 %: 1053-1000 = 53 W",
+  "Hold-up: 29 A for 50 us with 8 V allowed drop needs about 180 uF",
+  "12S: 12 x 4.2 = 50.4 V",
+  "Idea's 380 V nominal was replaced by the solved 370 V at 1 kW from 400 V ground supply"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "open-emr-pen-tablet",
+ "title": "Drawing tablet for battery-free pens, with the sensing grid printed in the board",
+ "domain": "input-devices",
+ "idea_id": "input-devices-06",
+ "length_band": "long",
+ "audience": "hobbyist",
+ "summary": "USB pen tablet whose PCB carries a 200 x 140 mm loop grid that pings and hears battery-free resonant pens near 555 kHz.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Graphics_tablet",
+   "what": "Opened: passive tablets alternate transmit and receive on the same wires; tip pressure or button changes the pen LC"
+  },
+  {
+   "url": "https://hackaday.com/2015/02/22/towards-a-reverse-engineering-of-samsungs-s-pen",
+   "what": "Opened: measured pen carrier about 550 to 560 kHz"
+  },
+  {
+   "url": "https://patents.google.com/patent/US11048399B2/en",
+   "what": "Opened: pen coil resonant in a band such as 500 kHz"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "microvolt",
+  "matrix-routing",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "usb-fs"
+ ],
+ "distinct_because": "The board is itself a plane-free sensing antenna array, and the same loops switch from milliamps out to microvolts in within microseconds.",
+ "size_class": "L",
+ "est_parts": 160,
+ "est_layers": 4,
+ "voltages": "5 V USB; analog and digital 3.3 V class rails",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "No planes or closed copper paths in or directly behind the active area; feed lines run so they enclose negligible area",
+  "Uniform overlapping X and Y loops extending past the active area enough for edge accuracy",
+  "Multiplexing that carries tens of mA in transmit with on-resistance low enough not to dominate received noise, and low coupling between unselected loops",
+  "Receiver blanking or clamping and loop damping so it settles in well under 50 us",
+  "No converter fundamental or harmonic in 500-600 kHz, or linear supplies, and filtered USB power",
+  "Transmit and sampling clocks from one crystal-derived timebase, giving about 20 Hz frequency resolution",
+  "All parts on the underside in one long-side strip, under 5 mm, inside 240 x 175 mm, with no connector tabs or header pins through the top face",
+  "USB-C sink resistors, ESD protection and a DFU/bootloader route"
+ ],
+ "traps": [
+  "Habitual ground fill under the grid acting as a shorted turn",
+  "550 kHz buck converter seen as a pen",
+  "Unselected loops left as closed resonant circuits that steal and re-radiate the field",
+  "Slow recovery of a high-gain amplifier after the drive burst"
+ ],
+ "left_open": [
+  "loop pitch, overlap and count",
+  "mux topology",
+  "drive amplitude and waveform",
+  "direct sampling or mix-down",
+  "MCU",
+  "supply scheme",
+  "2 or 4 layers",
+  "ferrite backing"
+ ],
+ "arithmetic": [
+  "Loops at 5 mm offset: 200/5 = 40 X, 140/5 = 28 Y, 68 total",
+  "Tracking: about 10 loops x 0.3 ms (100 us ping + 200 us listen) = 3 ms of the 5 ms report",
+  "Acquisition: 68 x 0.3 ms = 20 ms, inside 50 ms",
+  "Assumed pen Q near 90: tau = Q/(pi f) = 90/(pi x 555 kHz) = 52 us",
+  "Assumed 5 kHz pressure slide / 250 steps = 20 Hz. A 52 us decay gives a frequency error of about 1/(pi x tau x SNR) = 6100/SNR Hz per look (matched-filter SNR); with 10 looks averaged, 20 Hz needs SNR of about 100 (40 dB) per look",
+  "Loop 200 x 10 mm is roughly 0.5 uH, about 2 ohm at 555 kHz, so tens of mA are easy from 5 V within 500 mA",
+  "Per-loop stream: 10 loops x 200/s x 8 bytes = 16 kB/s, trivial for full-speed USB",
+  "Single loop of about 0.5 uH only rings near 555 kHz with about 160 nF across it, hence the tuned loops in the customer's story"
+ ],
+ "notes": "The customer pen behaviour (few kHz pressure slide, 50 us decay) is an engineering estimate, not from a source; only the 550-560 kHz band is sourced. Newer pens that encode pressure digitally are outside the request."
+}

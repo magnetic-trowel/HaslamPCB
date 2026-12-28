@@ -1,0 +1,73 @@
+{
+ "slug": "pi-hat-eight-analog-inputs-24v-proof",
+ "title": "Workshop analog HAT: eight inputs that survive 24 V",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "Raspberry Pi HAT+ with eight 0-10 V inputs at 0.2% accuracy that withstand a sustained 24 V miswire without disturbing neighbours or feeding the Pi.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://forums.pimoroni.com/t/automation-hat-analogue-in-spurious-reading/10749",
+   "what": "users report readings jumping between channels even with unused inputs grounded"
+  },
+  {
+   "url": "https://www.waveshare.com/wiki/High-Precision_AD_HAT",
+   "what": "10-channel 32-bit ADC HAT limited to 0-5 V or +/-2.5 V inputs"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "ID EEPROM rules, reserved ID pins, 3.3 V GPIO, and the STANDBY state with 5 V present and 3.3 V off"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+   "what": "example 4-channel converter: inputs must stay within its supply, gain drift up to 40 ppm/C, a few megohms input impedance"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "industrial-24v",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Seven channels must stay accurate while the eighth sits at 24 V, and live inputs must not back-feed an unpowered Pi.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi; inputs 0-10 V, faults to +24 V",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "Raspberry Pi 4 or 5 (host)"
+ ],
+ "good_design_must": [
+  "+24 V on any input stays inside the converter's input range or is held there by a clamp that does not lift the supply",
+  "A fault on one channel does not push a multiplexer input beyond its rails and corrupt the others",
+  "Each input presents at least 100 kohm, and the divider is buffered or has a capacitor so the multiplexer settles between channels",
+  "Reference and dividers have drift that fits 0.2% over 5-45 C after calibration",
+  "Safe with the panel live and the Pi off, or in STANDBY with only 5 V present",
+  "HAT+ ID EEPROM (16-bit addressed, 3.3 V, 3.9 kohm pull-ups) on the reserved ID pins with nothing else on them",
+  "Standard HAT outline with holes matching the Pi, terminals reachable on a free edge"
+ ],
+ "traps": [
+  "Clamp diodes to 3.3 V that back-power the Pi",
+  "Divider scaled so that 10 V nearly fills the converter, leaving 24 V far above its supply",
+  "High-impedance dividers straight into a multiplexed converter smear one channel into the next"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-pi-hat-comms-av-22",
+ "left_open": [
+  "converter, bus and reference",
+  "divider ratio and protection method",
+  "header pins",
+  "whether other HATs can stack on top",
+  "terminal pitch and family"
+ ],
+ "arithmetic": [
+  "24 V into 100 kohm is 0.24 mA and 6 mW, so the fault makes no heat",
+  "A 10:1 divider gives 1.0 V at full scale and 2.4 V at 24 V, inside a 3.3 V converter's range",
+  "0.2% of 10 V = 20 mV, or 2 mV after a 10:1 divider; a 16-bit converter on a 1.024 V range resolves 31 uV",
+  "Drift from a 25 C calibration over 20 C: 40 ppm/C worst converter gain = 0.08%, two 25 ppm/C divider resistors at worst opposite = up to 0.09%; total 0.17%, inside 0.2%, more comfortable with a matched divider",
+  "Pi off: each 10 V input can push at most about 10 V / 90 kohm = 0.11 mA, eight give 0.9 mA; a 24 V fault 0.27 mA. Small, but it must not lift the 3.3 V rail",
+  "8 channels x 1 per second = 8 conversions per second, 125 ms each",
+  "8 signals + 4 shared 0 V = 12 ways; at 3.5 mm pitch 42 mm, which fits the about 52 mm clear between the mounting holes (58 mm centres)",
+  "+24 V on a 0 V terminal shorts the panel supply through the shared 0 V; survival of that is not asked for"
+ ]
+}

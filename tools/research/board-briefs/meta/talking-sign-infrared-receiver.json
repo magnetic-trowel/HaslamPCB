@@ -1,0 +1,72 @@
+{
+ "slug": "talking-sign-infrared-receiver",
+ "title": "Handheld receiver for infrared talking signs, no microcontroller",
+ "domain": "src-accessibility-care",
+ "idea_id": "src-accessibility-care-02",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "All-analog two-AA handheld receiver for 25 kHz FM infrared talking signs that keeps working with 2 mA of sunlight photocurrent.",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US5973811",
+   "what": "Opened: single-channel talking-sign systems, 25 kHz subcarrier, 6 kHz bandwidth, 850-950 nm, 10-50 degree beams, sunlight defeating detection, shot-noise-limited goal"
+  },
+  {
+   "url": "https://ski.org/sktf-fall-1991/",
+   "what": "Search result only; site refused direct access. Lead for deviation and receiver front-end behaviour via the idea notes"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81521/bpw34.pdf",
+   "what": "Opened: 7.5 mm2 PIN diode, 50 uA at 1 mW/cm2 950 nm, 25-70 pF"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AA_battery",
+   "what": "Opened: alkaline AA 1700-2850 mAh, NiMH 600-2750 mAh"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "audio-analog",
+  "emi-sensitive",
+  "sensor-placement"
+ ],
+ "distinct_because": "The front end must cancel a DC photocurrent 100,000 times the signal near the shot-noise limit from a 1.9 V supply, next to a speaker driver.",
+ "size_class": "S",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "2 x AA, 1.9-3.2 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Front end stays linear from 0 to 2 mA DC photocurrent at 1.9 V supply",
+  "DC cancellation element whose noise is below the 25 pA/rtHz shot noise (degenerated current sink, resistor with enough drop, or inductor)",
+  "Ambient loop corner well below 25 kHz yet settling within 250 ms",
+  "Band-pass before the limiter, about 12 kHz wide around 25 kHz",
+  "Limiter and FM demodulator without mute, so noise rises gradually",
+  "Bridge or otherwise efficient speaker drive giving 100 mW into 8 ohm, zero drain with the button released",
+  "Supply decoupling between audio output and front end; photodiodes at the front edge facing out",
+  "Leaded or visible-lead packages, at most one trimmer, three test points"
+ ],
+ "traps": [
+  "A plain transimpedance stage that saturates in sun",
+  "Undegenerated transistor as current sink, doubling the shot noise power",
+  "A single-ended amplifier such as an LM386 that needs 4 V, or a bridge amplifier shorted by a jack with a grounded sleeve",
+  "Automatic squelch or signal-dependent mute"
+ ],
+ "left_open": [
+  "number and connection of photodiodes",
+  "DC cancelling method",
+  "PLL, quadrature or pulse-count demodulator",
+  "whether to boost the cells",
+  "speaker amplifier type",
+  "how the earphone jack is driven if the speaker output is a bridge, and whether both ears are fed"
+ ],
+ "arithmetic": [
+  "Sun: about 250 W/m2 in 780-1050 nm x 7.5 mm2 x 0.55 A/W = 1.0 mA per diode, so 2 mA for two",
+  "Shot noise of 2 mA = 25 pA/rtHz; Carson bandwidth 2 x (2.4 + 3) = 10.8 kHz gives 2.6 nA rms; 20 nA peak = 14.1 nA rms, CNR 14.6 dB, above the roughly 10 dB FM threshold with some margin",
+  "30 h per month x 50 mA = 1500 mAh, below the 1700 mAh low end for alkaline",
+  "100 mW in 8 ohm = 1.26 V peak, possible in bridge from 2.4-3 V",
+  "Signal and sun scale together with area: 15 mm2 (two 7.5 mm2 diodes) gives the stated 2 mA and 20 nA"
+ ]
+}

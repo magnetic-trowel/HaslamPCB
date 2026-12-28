@@ -1,0 +1,80 @@
+{
+ "slug": "handheld-nir-resin-identifier",
+ "title": "Handheld resin identifier for the sorting table",
+ "domain": "src-crowdfunding",
+ "idea_id": "src-crowdfunding-12",
+ "length_band": "short",
+ "audience": "industrial",
+ "summary": "Battery handheld that flashes eight near-infrared LEDs onto plastic and reads tens of nanoamps from an InGaAs photodiode to name the resin.",
+ "sources": [
+  {
+   "url": "https://plasticscanner.com/",
+   "what": "Opened: open discrete-NIR project paused; about 70 % of samples identified, parts hard to source"
+  },
+  {
+   "url": "https://plasticscanner.com/working-principle/",
+   "what": "Opened: InGaAs and discrete NIR principle; carbon-black plastics cannot be identified"
+  },
+  {
+   "url": "https://docs.plasticscanner.com/research",
+   "what": "Opened: front-end and LED characterisation studies, noise and accuracy work"
+  },
+  {
+   "url": "https://hackaday.com/2017/07/20/scio-pocket-molecular-scanner-teardown/",
+   "what": "Opened: user estimate of about 10 bits of reproducible information per scan from a pocket spectrometer"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/PET_bottle_recycling",
+   "what": "Opened: PVC and other polymers degrade recycled PET and must be sorted out"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "precision-adc",
+  "sensor-placement",
+  "battery-charging",
+  "double-sided"
+ ],
+ "distinct_because": "Reflectance ratios must repeat to 0.3 % while the light sources drift with their own heat and pulse hundreds of milliamps beside a nanoamp detector under strong ambient light.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "USB-C 5 V; single Li-ion cell 3.0-4.2 V; 3.3 V, quiet analog rail",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Regulated LED current independent of battery voltage, one LED at a time",
+  "Ambient light removed by dark or modulated sampling, with the front end not saturating at 100 times the signal",
+  "LED return current and switching edges kept out of the photodiode and amplifier",
+  "Temperature sensing at the LEDs",
+  "Low-leakage treatment of the photodiode input node",
+  "Optics on the underside in one compact window with button and display on the opposite face",
+  "Seating detection or a defined refusal criterion",
+  "Charging with protection and power path or defined behaviour on USB"
+ ],
+ "traps": [
+  "Gain set for the signal alone so daylight saturates the amplifier",
+  "An LED boost or charge converter running during sampling",
+  "Placing the regulator or charger where its heat reaches the LEDs unevenly",
+  "Tall parts beside the window that stop it seating"
+ ],
+ "left_open": [
+  "processor and ADC",
+  "ambient rejection method",
+  "LED drive topology and pulse timing",
+  "how seating is detected",
+  "dark current or temperature compensation of the detector",
+  "cell capacity and connector",
+  "exact LED wavelengths"
+ ],
+ "arithmetic": [
+  "Optical estimate: 5 mW LED x 1e-5 collected = 50 nW x about 1 A/W = 50 nA; ambient at 100 x = 5 uA",
+  "0.3 % of 50 nA = 150 pA; shot noise of 5 uA in 1 kHz = 40 pA rms, so averaging meets it",
+  "8 h at a scan per 10 s = 2880 scans; 0.2 A x 0.5 s total LED time = 0.1 C per scan = 80 mAh",
+  "Electronics and display 40 mA x 8 h = 320 mAh; total 400 mAh, so a cell of about 1 Ah has margin",
+  "1 Ah cell recharges overnight at 200 mA or more",
+  "NIR LED output typically falls about 0.5-1 % per K, so 0.3 % repeatability needs sub-kelvin tracking or compensation (typical figure, not from a source)"
+ ],
+ "notes": "JLCPCB lists NIR LEDs at 1200-1650 nm and InGaAs photodiodes but with zero stock, so the brief has the customer supply and hand-solder them. HDPE and PP are the hardest pair with eight wavelengths."
+}

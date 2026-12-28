@@ -1,0 +1,71 @@
+{
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-23",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Battery-powered 1-30 MHz fundamental crystal tester with automatic drive limiting, an activity light bar and a 50 ohm counter output, no microcontroller.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Crystal_oscillator",
+   "what": "drive level, load capacitance, overtone and spurious mode behaviour; fundamentals run to about 30 MHz"
+  },
+  {
+   "url": "https://abracon.com/Resonators/ABM8.pdf",
+   "what": "3.2 x 2.5 mm crystal: 100 uW maximum drive, 50 ohm maximum ESR at 20-30 MHz"
+  },
+  {
+   "url": "https://abracon.com/Resonators/ABLS.pdf",
+   "what": "HC-49 style crystal: 18 pF load, 1000 uW maximum drive, ESR rising to 180 ohm at 3.58 MHz"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "high-impedance",
+  "emi-sensitive",
+  "mixed-signal"
+ ],
+ "distinct_because": "One untuned oscillator must start a lossy, high-impedance 1 MHz crystal and still have gain at 30 MHz, limit drive for tiny 25 MHz parts, and stay silent with an empty socket.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "9 V battery; regulated analog rail",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Startup gain margin over roughly 1-30 MHz with crystal loss from tens to several hundred ohms",
+  "Level control settles crystal drive under 100 uW and does not motorboat",
+  "No oscillation with an empty socket or a dead crystal; parasitic VHF gain controlled",
+  "Light bar derived from the control effort or an equivalent activity measure, not only the levelled amplitude",
+  "Load near 20 pF including socket, pads and stray capacitance",
+  "Buffer isolates the oscillator from the BNC load and delivers 300 mVpp into 50 ohm",
+  "LED bar current does not modulate the oscillator",
+  "SMD pads use the crystal terminals only and tolerate the lid-ground pads"
+ ],
+ "traps": [
+  "Levelled amplitude makes every working crystal show the same bar",
+  "A logic-inverter oscillator overdrives small crystals and free-runs when empty",
+  "Long leads between HC-49 socket and SMD pads add stray load",
+  "RF detector lights up on LED or buffer noise"
+ ],
+ "left_open": [
+  "oscillator circuit",
+  "level control method",
+  "number of lights and thresholds",
+  "buffer",
+  "regulation and low-battery behaviour",
+  "board outline"
+ ],
+ "arithmetic": [
+  "100 uW in 50 ohm is 1.41 mA rms crystal current; at 25 MHz into 20 pF (318 ohm) that is about 0.45 V rms",
+  "At 1 MHz 20 pF is 8 kohm, so 100 uW in 500 ohm (0.45 mA rms) would be 3.6 V rms across the load: a lower level is natural there",
+  "Gain needed with 40 pF + 40 pF is about 4 R w^2 CL^2 (shunt capacitance ignored): 1 MHz, 500 ohm: 0.03 mS; 25 MHz, 50 ohm: 2 mS. The high end sets transconductance; the 1 MHz crystal instead looks like 1/(w^2 CL^2 R) = 127 kohm and is easily damped by bias or buffer loading",
+  "Control effort therefore varies with frequency as well as loss, so the bar compares crystals of similar frequency only",
+  "300 mVpp into 50 ohm is 6 mA peak to peak, 0.23 mW",
+  "550 mAh 9 V battery / 10 h = 55 mA ceiling; expected 25-40 mA",
+  "27 MHz third overtone / 3 = about 9 MHz",
+  "20 pF load, about 10-20 ppm/pF pulling: 3 pF error is 30-60 ppm, plus 30 ppm crystal tolerance, near the 100 ppm target",
+  "The several-hundred-ohm loss at 1 MHz is an engineering estimate extrapolated from the ABLS table"
+ ],
+ "slug": "salvaged-crystal-checker-light-bar",
+ "title": "Go/no-go checker for a drawer full of old crystals"
+}

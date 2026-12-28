@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL082",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TL082(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl082.pdf",
+   "revision": "SLOS081O, February 1977, revised September 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "f01c5b77693f2dfa67518adcb7d7afda77d37199571b54db089c031511fad3f6"
+  }
+ ],
+ "params": {
+  "gain_bandwidth_MHz": {
+   "min": 3,
+   "max": 5.25,
+   "cond": "typical gain-bandwidth product; no spread given here: 3 or 5.25 MHz by package and version",
+   "src": "ds",
+   "loc": "p. 14, Electrical Characteristics"
+  }
+ }
+}

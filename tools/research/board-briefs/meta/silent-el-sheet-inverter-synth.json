@@ -1,0 +1,69 @@
+{
+ "slug": "silent-el-sheet-inverter-synth",
+ "title": "Silent supply for a synthesizer's glowing display",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-24",
+ "length_band": "medium",
+ "summary": "Small 5 V powered inverter giving a soft-edged 100 Vrms, 400 Hz drive to an electroluminescent backlight without audible or conducted noise.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.adafruit.com/product/625",
+   "what": "Opened: 10 x 10 cm EL panel, 45 nF, 60-250 VAC, 50-5000 Hz, 0.14 mA/cm2 maximum at 110 V 400 Hz"
+  },
+  {
+   "url": "https://learn.adafruit.com/el-wire/overview",
+   "what": "Opened: EL drive of 60-120 Vrms at 400-2000 Hz; running brighter shortens life; simple inverters must not be run without the EL load"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Backlight",
+   "what": "Opened: EL panels were used as LCD backlights and need relatively high AC voltage from an inverter"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-boost",
+  "audio-analog",
+  "emi-sensitive",
+  "creepage",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The load is both a capacitor and a loudspeaker inside an audio instrument, so waveform corners and converter burst rate matter more than efficiency.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V in; about 150-160 V DC internal; 60-110 Vrms, 400 Hz out",
+ "max_current_A": 0.9,
+ "named_parts": [],
+ "good_design_must": [
+  "High-voltage supply regulated by feedback, so brightness setting does not depend on sheet capacitance",
+  "Slew-limited or near-sine output with no abrupt voltage steps into the sheet",
+  "Converter operating mode that stays above 20 kHz, or continuously quiet, across the trimmer range",
+  "Independent limit that keeps an open output below 200 V peak and current limiting for a shorted sheet",
+  "Input filtering so converter and 400/800 Hz current ripple stay off the shared 5 V",
+  "Bleed path that brings the high-voltage store to a safe level within a second",
+  "Spacing suited to 160 V DC inside and 320 V peak-to-peak between output wires, including to the chassis below",
+  "All parts under 12 mm on 45 x 30 mm, with quiet magnetics and capacitors that do not sing"
+ ],
+ "traps": [
+  "Pulse-skipping boost controller whose burst rate is audible",
+  "Class-II ceramic capacitors with 400 Hz ripple becoming their own loudspeaker",
+  "Square-wave bridge that meets the rms figure but buzzes",
+  "Resonant self-oscillating inverter that overvolts without the sheet and drifts as it ages"
+ ],
+ "left_open": [
+  "drive frequency within reason",
+  "sine, trapezoid or other soft waveform",
+  "boost, flyback or transformer output",
+  "sheet floating bridge drive or one side at ground",
+  "connector family"
+ ],
+ "arithmetic": [
+  "60 cm2 x 0.45 nF/cm2 = 27 nF; 2 pi x 400 x 27 nF x 100 V = 6.8 mA rms",
+  "Sine from a linear bridge on about 150 V: 0.9 x 6.8 mA = 6.1 mA average, 0.92 W; at 75 % efficiency 1.22 W or 245 mA from 5 V, under 300 mA",
+  "At 110 Vrms with 165 V supply: 7.5 x 0.9 x 0.165 = 1.11 W, 297 mA at 75 %: marginal, so a trapezoid (115-125 V supply), lower frequency or tracking supply is the sensible route",
+  "Trapezoid with 125 V plateau: 4 x C x V2 x f = 4 x 27n x 15625 x 400 = 0.68 W, about 180 mA from 5 V",
+  "110 Vrms sine is 156 V peak, below the 200 V limit",
+  "Boost from 5 V at up to 300 mA average gives inductor peaks approaching 0.9 A in discontinuous mode"
+ ]
+}

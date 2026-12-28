@@ -1,0 +1,68 @@
+{
+ "slug": "potted-hydrophone-plug-in-power-preamp",
+ "title": "Hydrophone preamp to pot at the wet end of 40 m of coax",
+ "domain": "audio-analog",
+ "summary": "Thumb-sized two-wire preamp potted beside a 10 nF piezo element, powered by recorder plug-in power over the signal core of a 40 m cable.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/jfe150.pdf",
+   "what": "Read: a suitable class of JFET: 2 nV/rtHz at 1 kHz and 3 nV/rtHz at 10 Hz at 100 uA, 1.8 fA/rtHz, 24 pF, 10 pA max gate current, VGS -0.7 to -1.3 V at 100 uA, 40 V breakdown; hydrophones named as a use"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "Read: plug-in power is a low-current 3-5 V unbalanced supply on the signal conductor; damage possible when such microphones meet 48 V through an adapter; 6.81 k phantom feed resistors"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "low-noise-analog",
+  "long-cable",
+  "harsh-environment",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "Signal and a 0.3 mA supply share one core, and cable capacitance, noise, headroom and infrasonic overload conflict on a non-repairable potted board.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "2.7 V behind 2.2 k or 5 V behind 6.8 k; must survive 48 V behind 6.8 k",
+ "max_current_A": 0.0005,
+ "named_parts": [],
+ "good_design_must": [
+  "Bias self-starts and keeps headroom on both recorder feeds across the input device spread, without trimming",
+  "Output impedance or feedback gives -3 dB at or above 40 kHz with 4 nF cable on the 6.8 k feed",
+  "Input resistance effectively above about 100 Mohm with bias part and clamp leakage included (30 Mohm only just passes with a lossless element)",
+  "Input node guarded or cleared of copper and residue paths, with cleaning before potting considered",
+  "100 mV of sub-hertz input does not saturate the first stage",
+  "Low-leakage clamp or gate protection for tens of volts from the element",
+  "Cable end clamps so that 48 V through 6.8 k (about 7 mA) and jack shorts are survivable",
+  "Fits 14 x 30 x 6 mm with element and cable pads at opposite ends, screen carried round the input"
+ ],
+ "traps": [
+  "Common-source stage using the recorder resistor as load: 6.8 k with 4 nF rolls off near 6 kHz",
+  "Using about 2 Mohm bias to block wave slap, which adds about 70 nV/rtHz at 20 Hz",
+  "Ordinary TVS or signal diode at the gate whose leakage shifts bias and adds noise",
+  "Relying on an op amp that needs more voltage or current than plug-in power leaves"
+ ],
+ "length_band": "short",
+ "idea_id": "audio-analog-17",
+ "left_open": [
+  "input device and topology",
+  "where infrasonic rejection happens",
+  "exact gain",
+  "protection method",
+  "screening method",
+  "maximum sound level and output swing"
+ ],
+ "arithmetic": [
+  "Available: 2.7 V - 0.3 mA x 2.2 k = 2.0 V; 5 V - 0.3 mA x 6.8 k = 3.0 V",
+  "Cable pole with current output: 1/(2 pi x 2.2 k x 4 nF) = 18 kHz; with 6.8 k 5.9 kHz",
+  "10 cm water = 1 kPa = 180 dB re 1 uPa; at -200 dB gives -20 dBV = 100 mV",
+  "Bias noise at 20 Hz (10 nF = 796 kohm): 2 M gives 72 nV/rtHz, 32 M gives 18 nV/rtHz, 1 G gives 3.2 nV/rtHz",
+  "8 Hz corner with 10 nF would need 2 Mohm",
+  "5 nV/rtHz referred to the element is about 34 dB re 1 uPa/rtHz, above calm-water noise at tens of kHz (the original idea of beating quiet water to 40 kHz does not hold and was dropped)",
+  "40 kHz, 0.1 V peak into 4 nF needs 0.1 mA peak, within a 0.3 mA budget",
+  "Element loss counts too: tan delta 0.02 gives 16 kohm series at 20 Hz = 16 nV/rtHz, so with 100 M bias (10 nV) and 4 nV amplifier the total is about 19 nV/rtHz, just inside 20"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "hot-shoe-high-voltage-flash-guard",
+ "title": "Hot-shoe guard for old high-voltage flashguns",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-01",
+ "length_band": "short",
+ "summary": "Battery-free hot-shoe sandwich that fires 24-400 V flashguns of either polarity while holding the camera contact below 5 V.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.botzilla.com/page/strobeVolts.html",
+   "what": "Opened: long list of measured trigger voltages, many 200-300 V, one at 356 V, several centre-negative; camera limits of 6 V and up"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hot_shoe",
+   "what": "Opened: ISO 10330 24 V figure, 6 V maker limit, polarity problem"
+  },
+  {
+   "url": "https://hackaday.com/2012/06/22/safe-sync-protects-your-camera-from-older-high-voltage-flash-modules/",
+   "what": "Opened: reader killed a camera with an old flash; wish for a small SMD version between flash and camera"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "energy-harvesting",
+  "mechanical-constraint",
+  "fast-pulse"
+ ],
+ "distinct_because": "A bipolar 400 V pulse switch must live on under 5 uA stolen from the load it switches, inside a hot-shoe footprint.",
+ "size_class": "S",
+ "est_parts": 25,
+ "est_layers": 2,
+ "voltages": "24-400 V either polarity at flash; under 5 V at camera",
+ "max_current_A": 30,
+ "named_parts": [],
+ "good_design_must": [
+  "Rate the switch and input parts for 400 V of both polarities with margin (600 V class)",
+  "Keep total drain including sensing, clamps and semiconductor leakage under about 5 uA",
+  "Ensure a single shorted switch or series part cannot put more than 5 V, 1 mA or reverse polarity on the camera contact",
+  "Recognise a closure with 1 V residual and ignore 1 uA open leakage",
+  "Resist false triggering from a 300 V step on insertion (dv/dt)",
+  "Store enough local charge to drive the switch hard for the capacitor dump",
+  "Provide high-voltage creepage around edges, holes and vias between the opposed shoe contacts and seal against contamination"
+ ],
+ "traps": [
+  "Megohm divider or zener bias that itself collapses the trigger voltage",
+  "Sensitive-gate thyristor that fires on insertion",
+  "Via or plated hole under the 400 V centre contact exposing it on the camera face",
+  "Single high-value resistor with inadequate voltage rating as the only barrier",
+  "Rectifying for either polarity while the metal shoes tie flash and camera grounds together, so one polarity is shorted or drives the camera contact negative",
+  "Bias resistor chosen at one voltage: over budget at 400 V or starved at 24 V"
+ ],
+ "left_open": [
+  "Thyristor, triac or MOSFET switch",
+  "Rectification method for polarity",
+  "Component side(s) and thickness split",
+  "Coating or potting",
+  "Behaviour below 24 V"
+ ],
+ "arithmetic": [
+  "5 uA through 1 Mohm drops 5 V, through 5 Mohm 25 V of a 200-300 V supply",
+  "At 24 V a 1 Mohm source can give at most 24 uA, so 5 uA leaves 19 V",
+  "0.1 uF at 300 V: 4.5 mJ, 30 uC; over 1-3 us that is 10-30 A",
+  "Local storage: 5 uA x 1 s = 5 uC, enough for 10 nF at 10 V (0.1 uC, 20 ms)",
+  "100 us delay is short beside a 1/250 s (4 ms) sync time",
+  "A plain resistor sized for 5 uA at 400 V (80 Mohm) passes only 0.3 uA at 24 V, less than the 1 uA camera leakage to be ignored, so the feed must be roughly constant-current over 24-400 V"
+ ],
+ "notes": "Trigger capacitance and source impedance are engineering estimates, not from a fetched page. Shoe hardware and spring contact are hand-fitted, not JLCPCB assembled."
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "fmc-lpc-socket-check-card",
+ "domain": "fpga-boards",
+ "title": "FMC LPC socket check card",
+ "summary": "Processor-free FMC LPC mezzanine that loops back every signal pair, returns clocks, checks four supplies and applies a timed load to prove a carrier socket is soldered.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.iamelectronic.com/knowledge/fmc/pinouts/fmc-lpc-pinout/",
+   "what": "full LPC pin matrix; supply limits: VADJ 2 A, 3P3V 3 A, 3P3VAUX 20 mA, 12P0V 1 A; clock directions; EEPROM and GA pins"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/FPGA_Mezzanine_Card",
+   "what": "69 mm width, about 76.5 mm depth, 160 contacts, 34 pairs"
+  }
+ ],
+ "challenges": [
+  "dense-connector-pinout",
+  "lvds",
+  "thermal",
+  "fine-pitch"
+ ],
+ "distinct_because": "The pairing of loopbacks is itself the design: it must follow connector geometry so every open and neighbour short is detectable, beside a 10 W pulsed load.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "12 V, 3.3 V, 3.3 V aux, 1.2-3.3 V adjustable, all from the carrier",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Mezzanine-side LPC connector and standard single-width outline and mounting holes",
+  "17 pair-to-pair loops, partners not physically adjacent, matched 100 ohm differential",
+  "Clock on CLK0, CLK1 and GBTCLK0 with a proper fan-out and termination scheme, not one LVDS output shared three ways; CLK0 and CLK1 outputs disabled, or held within the bank supply, when it is below 1.8 V",
+  "DP0 C2M to M2C AC-coupled loop; TDI to TDO loop; PRSNT grounded",
+  "Bank supply check that follows the chosen voltage by a selector or equivalent",
+  "Bank load near 0.5 A from 1.2 to 3.3 V, so not one fixed resistor",
+  "Hardware one-shot limits load time, with resistors or transistors rated for repeated pulses",
+  "Aux rail loaded well under 20 mA; lamps on the side visible when mated"
+ ],
+ "traps": [
+  "Looping P to its own N or to an adjacent contact, so a solder bridge passes",
+  "Pull-ups from fixed 3.3 V onto LA signals with the bank at 1.2 V",
+  "Load resistors against the connector or on the hidden side facing the carrier",
+  "Load timer that repeats while the button is held",
+  "Driving LVDS (highs near 1.4 V) into the user clock pins with the bank at 1.2 V"
+ ],
+ "length_band": "terse",
+ "idea_id": "fpga-boards-22",
+ "left_open": [
+  "pair mapping",
+  "clock frequency and fan-out",
+  "how the bank voltage window is selected",
+  "load circuit type and cooling between presses",
+  "treatment of power-good and ground contacts, which a parallel-connected ground net cannot test individually",
+  "lamp colours, and whether a dip under load is latched",
+  "transceiver lane rate, which the brief does not state"
+ ],
+ "arithmetic": [
+  "34 pairs / 2 = 17 loops",
+  "1 A x 3.3 V = 3.3 W; 0.5 A x 12 V = 6 W; 0.5 A x 3.3 V = 1.65 W; total 10.95 W, 21.9 J per 2 s press",
+  "A resistor drawing 0.5 A at 1.2 V would draw 1.38 A at 3.3 V",
+  "All loads below limits of 3 A, 1 A and 2 A",
+  "LPC mezzanine connector ASP-134604-01 is stocked at JLCPCB (C2830435, 405 pcs)",
+  "LVDS 1.2 V common mode + 0.175 V = about 1.4 V high, above a 1.2 V bank supply, so user clocks are only required at 1.8 V and up",
+  "Load at the lowest bank setting: 3.3 + 6 + 0.5 x 1.2 = 9.9 W, against 10.95 W at 3.3 V"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "two-pipe-fan-coil-thermostat",
+ "title": "Wall thermostat for 120 V two-pipe fan-coil units",
+ "domain": "home-automation",
+ "summary": "Line-voltage three-speed fan-coil thermostat with Wi-Fi whose room sensor must not read its own heat.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/04/24/a-smart-thermostat-for-120v-fan-coil-systems/",
+   "what": "Opened: need, builder's two-pipe explanation, trouble fitting the supply in the box"
+  },
+  {
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf",
+   "what": "Opened: 350 mA transmit peak, 82 mA receive, 13-28 mA modem sleep"
+  },
+  {
+   "url": "https://sensirion.com/media/documents/643F9C8E/63A5A436/Datasheet_SHTC3.pdf",
+   "what": "Opened: ±0.2 °C typical sensor accuracy"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "thermal-isolation",
+  "creepage",
+  "inductive-load",
+  "mechanical-constraint",
+  "rf-2g4"
+ ],
+ "distinct_because": "The accuracy target is set by the board's own watts in still air, while mains supply, interlocked motor switching and an antenna share the same small cover.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "120 VAC in; 5 V, 3.3 V",
+ "max_current_A": 4,
+ "named_parts": [
+  "ESP32-C3"
+ ],
+ "good_design_must": [
+  "Tap selection made exclusive by contact arrangement or hardware interlock, safe through reset and with break before make",
+  "Heat budget under 0.8 W with fan off and 1.6 W at 4 A, counting supply no-load loss, radio average, coil power, fuse, contacts and copper; latching or low-hold relays considered",
+  "Room sensor at the lower edge, thermally separated from the board and away from supply and relays",
+  "Pipe thermistor on the isolated side with reinforced insulation from mains, plus input protection for its lead",
+  "Reinforced creepage and clearance at 120 VAC held across the board, slots where needed",
+  "Fuse suited to motor starting current, surge suppression and contact protection",
+  "Relay contacts rated for 4 A motor load and about 110,000 operations",
+  "Antenna on the front, clear of copper and of the box opening"
+ ],
+ "traps": [
+  "One relay per tap with only firmware preventing overlap",
+  "Correcting self-heating with a fixed software offset",
+  "Pipe sensor referenced to a non-isolated supply",
+  "Resistive contact rating used for a motor"
+ ],
+ "length_band": "short",
+ "idea_id": "home-automation-23",
+ "left_open": [
+  "supply type",
+  "relay type and interlock scheme",
+  "sensor and how it is cut off from the board",
+  "antenna style",
+  "fuse and surge parts",
+  "display interface"
+ ],
+ "arithmetic": [
+  "C3 at about 30 mA average x 3.3 V = 0.1 W; supply loss 0.2-0.3 W; leaves room under 0.8 W",
+  "Three ordinary 0.4 W coils: one held adds 0.4 W, hence the interest in latching types",
+  "Contact and copper loss 4 A squared x 20 mohm = 0.32 W",
+  "30 starts/day x 365 x 10 = 110,000 operations",
+  "3.3 V peak load about 350 mA + display 30 mA = 1.3 W for milliseconds",
+  "At 4 A: 0.32 W contacts and copper + about 0.3 W in a 20 mohm fuse on top of 0.5-0.8 W idle, so 1.6 W is reachable with latching or low-hold relays"
+ ],
+ "notes": "4 A motor current, 3 °C error and box dimensions are engineering assumptions, not read on a page. Neutral is stated to be present because the unit feeds its own supply. Mains relays and supply module may need through-hole assembly."
+}

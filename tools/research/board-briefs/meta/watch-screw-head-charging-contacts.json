@@ -1,0 +1,69 @@
+{
+ "domain": "wearables",
+ "idea_id": "wearables-22",
+ "length_band": "short",
+ "summary": "Tiny charger behind reversible exposed watch contacts that must leak under 50 nA when no cable is attached.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/207451-atompunk-nipkow-display-wristwatch",
+   "what": "Opened: internal USB-C was finicky and space-hungry; gold-plated screw heads planned as magnetic charging contacts"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25100.pdf",
+   "what": "Opened: 10-250 mA linear charger, 75 nA maximum battery leakage, 4.45-6.45 V operating input"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25185.pdf",
+   "what": "Opened: 4 uA battery quiescent current, showing that a common charger misses the 1 uA limit"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "surge-esd",
+  "harsh-environment",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "thermal"
+ ],
+ "distinct_because": "The input contacts are touched by sweat, so reverse leakage of steering, charger and protection parts together is the main specification.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "4.75-5.25 V either polarity, survives +/-12 V; 3.0-4.2 V cell",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Use low-drop polarity steering so a 4.75 V input still reaches 4.2 V at the cell",
+  "Block current from cell to contacts in both polarities below 50 nA at 40 C",
+  "Derive cable detection from the cable side only",
+  "Use ESD protection that is bidirectional, tolerates 12 V and has nanoamp leakage at 5 V",
+  "Choose a charger with total cell drain under 1 uA and NTC cut-off",
+  "Make status outputs incapable of back-feeding the mainboard",
+  "Keep contact pads and cell nodes apart to limit surface leakage",
+  "Give the charger a heat path into the case back that holds 5 C at 135 mW, or cut current at low cell voltage"
+ ],
+ "traps": [
+  "Schottky bridge: too much drop and microamps of hot reverse leakage",
+  "Relying on MOSFET body diodes for blocking so cell voltage appears on a contact",
+  "A unidirectional 5 V TVS that conducts on reversed or 12 V cables",
+  "A pull-up from the cell on a detect line",
+  "Ignoring that mainboard bursts share the charger output and can delay charge termination"
+ ],
+ "left_open": [
+  "steering topology",
+  "charger part",
+  "contact mechanics",
+  "status output type"
+ ],
+ "arithmetic": [
+  "4.75 V - 4.2 V = 0.55 V for steering, charger dropout and contacts at 60 mA",
+  "(5.0 - 3.5) V x 60 mA = 90 mW typical. Worst case (5.25 - 3.0) V x 60 mA = 135 mW, so 5 C needs 37 K/W or better; a steel case of about 35 cm2 at 10 W/m2K is about 29 K/W, giving 3.9 C if the heat reaches the case",
+  "50 nA through an estimated 10 kohm sweat film = 0.5 mV, far under electrolysis voltage",
+  "1 uA x 8760 h = 8.8 mAh a year, 7 % of 120 mAh",
+  "60 mA / 120 mAh = 0.5 C"
+ ],
+ "notes": "Sweat resistance and case thermal resistance are estimates. BQ25100 variants had almost no JLCPCB stock (0-25), so the brief states requirements only.",
+ "slug": "watch-screw-head-charging-contacts",
+ "title": "Charging board for a watch with two exposed screw-head contacts"
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "type2-post-ebike-outlet",
+ "title": "Type 2 car charging post to e-bike charger outlet",
+ "domain": "bike-micromob",
+ "idea_id": "bike-micromob-14",
+ "length_band": "short",
+ "summary": "Pilot-signalling adapter that makes a Type 2 AC charging post energise a protected 230 V, 10 A outlet for e-bike chargers.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/03/05/ebike-charges-at-car-charging-stations/",
+   "what": "The need: a rider charging his bike from lamppost chargers, activation by the post's app as normal; commenters point out simple passive adapters and lack of outlets at posts"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SAE_J1772",
+   "what": "Pilot states and tolerances (+9±1 V with 2.74 k, +6±1 V with 882 ohm), duty cycle to current table, proximity coding 1.5 k = 13 A"
+  },
+  {
+   "url": "https://www.goingelectric.de/wiki/Typ2-Signalisierung-und-Steckercodierung/",
+   "what": "Type 2 plug coding resistors against cable rating; post may reduce the offered current accordingly"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "safety-interlock",
+  "isolation-signal",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "The board must negotiate for its own mains supply using only the pilot signal whose loading is itself the message.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "230 VAC; ±12 V pilot; isolated low-voltage control rail",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Present the correct vehicle-detected and ready loads through a diode with no mains, keeping any harvested current within the ±1 V state window",
+  "Use a local fuse or breaker rated for the 10 A outlet with enough breaking capacity, independent of firmware",
+  "Switch the outlet so L and N are both disconnected, or justify single-pole switching, with inrush-rated contacts",
+  "Provide reinforced clearance and creepage between mains and the PE-referenced pilot, button and LED circuits, suited to condensation",
+  "Measure load current and compare it with the PWM offer, opening the outlet on excess or lost pilot",
+  "Detect a weld on each switched pole (outlet-side voltage with the relay off, or a mechanically linked contact), and keep the result so no later session closes or requests charge on it",
+  "Carry protective earth straight through to the outlet with a fault-rated path, never switched",
+  "Open the outlet before withdrawing the ready load"
+ ],
+ "traps": [
+  "Powering the logic from the pilot so heavily that the post reads the wrong state",
+  "Treating the pilot common as isolated when it is protective earth and touchable",
+  "Relying on the post's 32 A breaker to protect a 10 A outlet",
+  "Assuming the pilot supplies average current: at 10 % duty it is positive only a tenth of the time"
+ ],
+ "arithmetic": [
+  "State B: 12 V behind 1 k, 9 V on the pilot, so 3 mA total; the 8-10 V window allows 4 to 2 mA, hence under 1 mA of slack before tolerances; the 3 mA itself may be harvested instead of burned in a resistor, averaging about 0.3 mA at 10 % duty",
+  "State C: 882 ohm gives 12*882/1882 = 5.6 V, inside 6±1 V (diode drop raises it)",
+  "Duty to current: 0.6 A per %: 10 % = 6 A, 16.7 % = 10 A",
+  "10 A at 230 V = 2.3 kW; a 5 mohm contact plus 5 mohm copper dissipates 1 W in a sealed box"
+ ],
+ "left_open": [
+  "Purely passive pilot network, pilot harvesting or a stored-energy scheme for start-up",
+  "Isolated housekeeping supply topology",
+  "Relay type, zero-cross timing or inrush limiting",
+  "How load current is sensed",
+  "How a weld found after the mains has gone is remembered or re-detected at the next plug-in",
+  "How the charge request stays withdrawn long enough for the post to release the plug once the mains supply is gone",
+  "Behaviour when the post offers only 6 A beyond not exceeding it"
+ ],
+ "notes": "Changed from a Type 2 inlet to a plug lead for untethered posts, which is lighter for a tourer; the 13 A coding is in the plug. IEC 61851-1 restricts adaptors, so a real product needs a compliance review. Mains relays, terminals and fuse holder may be hand-soldered THT."
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "car-computer-crank-through-supply",
+ "title": "5.1 V, 6 A car computer supply that rides through cranking",
+ "domain": "dcdc-converters",
+ "summary": "12 V vehicle to 5.1 V, 6 A supply that holds regulation through a 3.5 V crank dip, survives load dump, sleeps under 100 uA and stays quiet in the AM band.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5155-q1.pdf",
+   "what": "Boost controller class for start-stop use: runs to 1.5 V input when BIAS is at least 3.5 V, 100 kHz to 2.2 MHz, 2.6 uA shutdown, 480 uA operating"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Load dump up to 120 V for up to 400 ms unclamped, typically clamped to about 40 V in 12 V vehicles"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ISO_7637",
+   "what": "Vehicle supply-line transient standard"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Medium_wave",
+   "what": "AM broadcast band limits by region, 530 to about 1700 kHz"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "power-boost",
+  "power-buck",
+  "emi-sensitive",
+  "battery-ultra-low-power",
+  "thermal"
+ ],
+ "distinct_because": "A boost stage that must wake inside a 50 ms dip at about 10 A input, combined with a 100 uA parked budget and an AM antenna lead lying on the board.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "9-16 V in normal, 3.5 V crank, 26 V jump, 35 V and 90 V load dump, -14 V reverse; 5.1 V out; 3.3 V logic",
+ "max_current_A": 11,
+ "named_parts": [],
+ "good_design_must": [
+  "Boost stage (or buck-boost) rated for at least 10-11 A average input at 3.5 V plus ripple, with inductor saturation margin",
+  "Boost bias supply and all gate drive, including the reverse-protection FET, remain valid when the input is 3.5 V, and the boost takes over within the 5 ms fall",
+  "Load-dump path that keeps running at 35 V and blocks or disconnects at 90 V, not a small TVS alone",
+  "Sum of parked currents shown below 100 uA at 12.6 V, including the ideal-diode controller, dividers and TVS leakage",
+  "Switching frequency and spectrum chosen with fundamental and harmonics considered against 530-1710 kHz, plus conducted input filter that is damped and does not starve the boost",
+  "Ignition input protected to the same transients as the battery and ignored during crank dropout",
+  "Shutdown logic handles ignition returning at any moment in the two-minute wait",
+  "Heat path from power parts to the bracket side at 70 C ambient; isolation between bracket and live copper"
+ ],
+ "traps": [
+  "Choosing an ideal-diode or surge-stopper controller whose own quiescent current (80 uA to over 400 uA) spends the parked budget",
+  "Input filter inductor or fuse drop that turns a 3.5 V dip into less than the boost can start from",
+  "A roughly 400 kHz converter whose second to fourth harmonics land in the AM band",
+  "TVS sized for 35 V that is asked to absorb the 90 V, 1 ohm, 400 ms pulse"
+ ],
+ "length_band": "medium",
+ "idea_id": "dcdc-converters-23",
+ "left_open": [
+  "pre-boost plus buck or four-switch buck-boost",
+  "switching frequency strategy",
+  "surge stopper type",
+  "microcontroller or hardware supervisor",
+  "connector family"
+ ],
+ "arithmetic": [
+  "5.1 V x 6 A = 30.6 W; at 3.5 V and 85 % combined: 30.6/(3.5 x 0.85) = 10.3 A",
+  "At 6 V crank plateau and 88 %: 5.8 A for up to 10 s; at 9 V and 90 %: 3.8 A, comfortable for a 15 A fuse",
+  "100 uA x 720 h = 72 mAh per 30 days",
+  "Loss at 92 %: 2.7 W continuous into the bracket at 70 C",
+  "90 V, 1 ohm into a 40 V clamp would be about 50 A and 2 kW peak: a simple TVS is not enough for 400 ms, so disconnect",
+  "The crank, jump and load dump levels are customer-level requirements based on common practice, not copied from an opened ISO text"
+ ]
+}

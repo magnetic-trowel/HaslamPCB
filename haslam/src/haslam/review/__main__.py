@@ -1,0 +1,472 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Inspect a saved board, optionally solving explicitly loaded nets."""
+import argparse
+import json
+import math
+from pathlib import Path
+
+from .summary import compare_refinements, digest, present, read_json
+from . import __version__
+from .rule_inputs import RuleInputError
+
+
+def _design(board):
+    """Match electrical design, outline and process independently of the routed poses."""
+    from haslam.board.transform import flip_layer
+    parts = []
+    for f in board.footprints:
+        pads = []
+        for p in f.pads:
+            pad = p.to_dict()
+            for key in ("uuid", "x", "y"):
+                pad.pop(key)
+            if "haslam_pose_unknown" in f.attrs:
+                # Neutral snapshots without component poses use board coordinates.
+                for key in ("lx", "ly", "lrot"):
+                    pad.pop(key)
+            else:
+                for key in ("lx", "ly", "lrot"):
+                    pad[key] = round(pad[key], 8) or 0
+                if f.side == "B":
+                    pad["layers"] = [flip_layer(k, len(board.stackup.copper)) for k in pad["layers"]]
+            pad["layers"].sort()
+            pads.append(digest(pad))
+        parts.append(digest([f.ref, f.lib_id, f.value, sorted(f.attrs), sorted(pads),
+                             f.jumpers, f.net_ties]))
+    rules = board.rules.to_dict()
+    rules.pop("source")  # The sidecar basename changes when copying a board.
+    return digest([board.stackup.to_dict(), board.thickness, rules,
+                   sorted(g.normalize().wkb_hex for g in board.outline), sorted(parts),
+                   sorted((n, net.netclass) for n, net in board.nets.items() if net.pads)])
+
+
+def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False, tracks=False, widths=(), film=None,
+            fixed=(), compact=(), sections=False, probe_snapshot=None, taps=None):
+    from haslam.materials import VIA_PLATING_MM
+    from .dc import Snapshot
+    from .trade import preserved
+    board = path if isinstance(path, Snapshot) else Snapshot(path)
+    rows, resistance = {}, {}
+    if two_pad:
+        for net, pads in sorted(board.pads.items()):
+            if not net or net in loads or len(pads) != 2:
+                continue
+            a, b = sorted(p[0] for p in pads)
+            if a == b:
+                resistance[net] = {"error": "ambiguous terminal"}
+                continue
+            r = board.solve(net, {a: 1., b: -1.}, pitch=pitch)
+            resistance[net] = (r if "error" in r else
+                               dict(terminals=[a, b], resistance_ohm=r["drop_V"], fills=r["fills"]))
+    for net, injection in loads.items():
+        try:
+            row = rows[net] = board.solve(net, injection, pitch=pitch, field=field, film=film,
+                                          tracks=tracks or bool(widths), sections=sections)
+            if refine and "error" not in row:
+                fine = board.solve(net, injection, pitch=pitch/2, film=film)
+                if "error" in fine:
+                    row["refinement"] = fine
+                else:
+                    row["refinement"] = dict(pitch_mm=pitch/2, nodes=fine["nodes"],
+                                             mesh_sha256=fine["mesh_sha256"], sample_count=fine["sample_count"],
+                                             same_mesh=row["mesh_sha256"]==fine["mesh_sha256"],
+                                             denser=fine["sample_count"]>row["sample_count"],
+                                             drop_V=fine["drop_V"], loss_W=fine["loss_W"],
+                                             delta_V=fine["drop_V"]-row["drop_V"],
+                                             delta_W=fine["loss_W"]-row["loss_W"])
+                    if taps and net in taps:
+                        row["refinement"]["pad_V"] = {k:v for k,v in fine["pad_V"].items() if k in taps[net]}
+                        if fine.get("ideal_pad_groups"):
+                            row["refinement"]["ideal_pad_groups"] = fine["ideal_pad_groups"]
+                    if film is not None:
+                        row["refinement"].update(rise_K=fine["rise_K"], delta_K=fine["rise_K"]-row["rise_K"])
+            if widths and "error" not in row:
+                from .probe import widths as probe_widths
+                row["width_probe"] = probe_widths(probe_snapshot if probe_snapshot is not None else board,
+                                                  net, injection, row, widths, film=film,
+                                                  fixed=fixed, compact=compact)
+        except ValueError as exc:
+            rows[net] = {"error": str(exc)}
+    report = dict(schema="haslam.review.dc/1", board_sha256=board.saved.board_sha256,
+                design_sha256=_design(board.board), preserved_sha256=preserved(board, fixed),
+                fill_inputs_sha256=digest(board.saved.inputs),
+                solver_version=__version__, loads_sha256=digest(loads),
+                coverage="saved board only, no zone refill, schematic check or DRC",
+                assumptions=dict(copper_C=20, via_plating_mm=VIA_PLATING_MM,
+                                 effective_film_W_m2K=film,
+                                 thermal=("per-net steady copper and via spreading, fixed resistivity, "
+                                          "no background, component or mutual heating" if film else "off"),
+                                 pads="ideal component pads and plated pad barrels",
+                                 via_lands="sheet copper to the equipotential drill rim",
+                                 stackup=board.board.stackup.source,
+                                 copper_mm=board.thickness, copper_source=board.board.stackup.cu_source),
+                connectivity=board.connectivity, warnings=list(board.warnings),
+                zone_layers=[dict(id=r.zone, layer=r.layer, net=r.net, status=r.status)
+                             for r in board.saved.layers],
+                via_columns=["x_mm", "y_mm", "from_layer", "downward_A", "loss_W"],
+                two_pad=resistance, results=rows)
+    if board.saved.teardrops:
+        report["teardrops"] = board.saved.teardrops
+    return report
+
+
+def main(argv=None, *, session=None):
+    try:
+        return _main(argv, session=session)
+    except RuleInputError as exc:
+        print(json.dumps(exc.report(), allow_nan=False))
+        return 1
+
+
+def _main(argv=None, *, session=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    if session is None:
+        parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
+        parser.add_argument("--stage", type=Path, help="write only one variant into a new, empty directory")
+        parser.add_argument("--frontier", type=Path, help="compare named full reports on explicit physical axes")
+    parser.add_argument("--checks", type=Path, help="JSON with suggest, parts, preserve_nets, compact_nets, returns, loops or edits")
+    placement = parser.add_mutually_exclusive_group()
+    placement.add_argument("--plan", type=Path, help="placement JSON with move and paths, or requested poses to legalize")
+    placement.add_argument("--settle", type=Path, help="joint pre-route poses with fixed references and optional drive")
+    parser.add_argument("--refill-record", type=Path, help="trusted editor refill attestation for the candidate")
+    parser.add_argument("board", type=Path, nargs="?")
+    parser.add_argument("--report", type=Path, help="read a previous full JSON report without solving again")
+    views = parser.add_mutually_exclusive_group()
+    views.add_argument("--actions", action="store_true", help="compact measurements and screened editor actions")
+    views.add_argument("--next", action="store_true", help="one next step or blocking witness")
+    views.add_argument("--summary", action="store_true", help="show compact findings and evidence IDs")
+    views.add_argument("--evidence", help="expand one finding ID")
+    views.add_argument("--variant", help="expand a trial ID or use 'all' for a small table from --report")
+    views.add_argument("--netlist", action="store_true", help="compact schematic evidence for role confirmation")
+    parser.add_argument("--limit", type=int, help="rows, 0 for all (default 5, all changes in a comparison --next)")
+    parser.add_argument("--loads", type=Path, help='JSON by net, e.g. {"VIN":{"J1.1":1,"U1.3":-1}}')
+    parser.add_argument("--film", type=Path, help="effective W/(m² K) by copper layer in JSON for per-net rise")
+    parser.add_argument("--pitch", type=float, help="requested mesh pitch in mm (default 0.125)")
+    parser.add_argument("--field", action="store_true", help="include every triangle's center, density vector and loss")
+    parser.add_argument("--tracks", action="store_true", help="attribute loaded-net sheet loss to individual tracks")
+    parser.add_argument("--guide", choices=("rails","traces","experiments"),
+                        help="explain loaded paths, sample stroke currents or measure centered widening")
+    parser.add_argument("--assist", action="store_true", help="explain loss and propose separate copper trials")
+    parser.add_argument("--lands", action="store_true", help="screen two-land copper balance on saved fills")
+    parser.add_argument("--edit", type=Path, help="project an approximate copper edit onto available space")
+    parser.add_argument("--probe-width-mm", type=float, action="append", default=[],
+                        help="try widening one unlocked track per loaded net in memory (repeatable)")
+    parser.add_argument("--two-pad", action="store_true", help="also measure unloaded two-terminal nets in ohms")
+    parser.add_argument("--refine", action="store_true", help="one additional mesh for loaded nets or a baseline portfolio")
+    parser.add_argument("--before", type=Path, help="compare using the same loads and mesh settings")
+    parser.add_argument("--inspect", action="store_true", help="show pin, mechanical and role evidence")
+    parser.add_argument("--intent", type=Path, help="inspect scenarios and access. Pass one scenario's complete loads via --loads")
+    parser.add_argument("--copper", action="store_true", help="screen alternative connections on loaded nets")
+    parser.add_argument("--copper-limit", type=int, help="maximum additions to measure with --copper")
+    if session is None:
+        parser.add_argument("--portfolio", type=Path, help="remeasure matched layouts with mesh replay")
+    args = parser.parse_args(argv)
+    limit = 5 if args.limit is None else args.limit
+    if limit < 0:
+        parser.error("--limit must be nonnegative")
+
+    def read(path):
+        try:
+            return read_json(path)
+        except (OSError, ValueError) as exc:
+            parser.error(f"{path}: {exc}")
+
+    if args.copper_limit is not None and (not args.copper or args.copper_limit < 1):
+        parser.error("--copper-limit requires --copper and a positive integer")
+    def comparison_view(report):
+        from .trade import compact, decision, table
+        if args.next:
+            return decision(report,args.limit or 0)
+        return (table if args.summary else compact)(report,limit)
+
+    if getattr(args, "portfolio", None):
+        if any(k not in {"portfolio","actions","next","summary","limit","refine"} and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--portfolio accepts --next, --summary or --actions with a baseline and optional --limit or --refine")
+        from .portfolio import load
+        try:
+            result = load(args.portfolio,refine=args.refine)
+        except RuleInputError:
+            raise
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            parser.error(str(exc))
+        if result.get("schema")=="haslam.review.choices/1":
+            view = comparison_view(result) if args.actions or args.summary or args.next else result
+            print(json.dumps(view,allow_nan=False))
+            return int(bool(result["unresolved"]))
+        if args.actions or args.next or args.summary or args.limit!=parser.get_default("limit"):
+            parser.error("comparison views require a baseline")
+        print(json.dumps(result, allow_nan=False))
+        return int(bool(result["ranking"]["unresolved"]))
+    if getattr(args, "frontier", None):
+        if any(k != "frontier" and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--frontier must be used alone")
+        from .frontier import load
+        try:
+            ranking = load(args.frontier)
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(ranking, allow_nan=False))
+        return int(bool(ranking["unresolved"]))
+    if getattr(args, "batch", None):
+        if any(k != "batch" and v != parser.get_default(k) for k, v in vars(args).items()):
+            parser.error("--batch must be used alone")
+        from .session import batch
+        try:
+            return batch(read(args.batch))
+        except ValueError as exc:
+            parser.error(str(exc))
+    def output(report):
+        try:
+            if isinstance(report,dict) and report.get("schema")=="haslam.review.blocked/1":
+                print(json.dumps({k:report[k] for k in ("schema","section","file_type","reason","step")
+                                  if isinstance(report.get(k),str)},allow_nan=False))
+                return 1
+            if isinstance(report,dict) and report.get("schema")=="haslam.review.choices/1":
+                if not (args.summary or args.actions or args.next):
+                    parser.error("use --next for the choice, --summary for a table or --actions for details")
+                try:
+                    view = comparison_view(report)
+                except (KeyError,TypeError,IndexError,AttributeError) as exc:
+                    parser.error(f"invalid saved comparison: {exc}")
+                print(json.dumps(view,allow_nan=False))
+                return int(bool(report["unresolved"]))
+            if args.variant is not None:
+                from .assist import expand, options
+                view = options(report) if args.variant=="all" else expand(report, args.variant)
+            elif args.netlist:
+                from .assist import netlist
+                view = netlist(report)
+            elif args.next:
+                from .actions import next_step
+                view = next_step(report)
+            elif args.actions:
+                from .actions import compact
+                view = compact(report, limit)
+            else:
+                view = present(report, limit=limit, evidence=args.evidence) if args.summary or args.evidence else report
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(view, allow_nan=False))
+        return int(bool(report.get("intent_conflicts") or report.get("change",{}).get("intent_conflicts"))
+                   or bool(report.get("placement", {}).get("intent_blocked"))
+                   or any("error" in row for row in report["results"].values())
+                   or any("error" in row for rows in report.get("checks", {}).values() for row in rows.values()))
+
+    if args.variant is not None and not args.report:
+        parser.error("--variant requires a saved --report")
+    destination = getattr(args,"stage",None)
+    if destination:
+        if not (args.board and args.report and args.variant) or any(
+                k not in {"stage","board","report","variant"} and v!=parser.get_default(k)
+                for k,v in vars(args).items()):
+            parser.error("use BOARD --report FILE --variant ID --stage EMPTY_DIRECTORY")
+        from .dc import Snapshot
+        from .stage import stage
+        try:
+            result=stage(Snapshot(args.board), read(args.report), args.variant, destination)
+        except RuleInputError:
+            raise
+        except (KeyError, TypeError, ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result,allow_nan=False))
+        return 0
+    if args.report:
+        if (args.checks or args.refill_record or args.plan or args.intent or args.inspect or args.copper
+                or args.guide or args.assist or args.edit or args.settle or args.lands):
+            parser.error("check and refill inputs require a board")
+        if args.board or args.before or args.loads or args.film or args.field or args.tracks or args.two_pad or args.refine or args.pitch is not None or args.probe_width_mm:
+            parser.error("--report cannot be combined with board inputs or solver options")
+        if not (args.summary or args.evidence or args.actions or args.next or args.variant or args.netlist):
+            parser.error("choose --next, --summary, --actions, --variant, --netlist or --evidence for --report")
+        return output(read(args.report))
+    if not args.board:
+        parser.error("expected a board or --report")
+    if args.pitch is None:
+        args.pitch = .125
+    from .dc import Snapshot
+    loads = read(args.loads) if args.loads else {}
+    if not isinstance(loads, dict):
+        parser.error("expected a JSON object keyed by net")
+    if args.probe_width_mm and (not loads or any(not math.isfinite(w) or w <= 0 for w in args.probe_width_mm)):
+        parser.error("width probes require explicit loads and positive finite widths")
+    film = read(args.film) if args.film else None
+    if args.film and (not loads or not isinstance(film, dict) or not film):
+        parser.error("--film requires loads and a JSON object keyed by copper layer")
+    snapshot = session.snapshot if session else Snapshot
+    old_board = snapshot(args.before) if args.before else None
+    board = snapshot(args.board, previous=old_board.saved if old_board and not args.refill_record else None)
+    if args.refill_record:
+        refill = read(args.refill_record)
+        if (not isinstance(refill, dict) or refill.get("board_sha256") != board.saved.board_sha256
+                or refill.get("fill_inputs_sha256") != digest(board.saved.inputs)
+                or refill.get("refilled") is not True or not isinstance(refill.get("producer"), str)
+                or not refill["producer"].strip()):
+            parser.error("refill attestation must identify the editor, board and exact fill inputs")
+    fixed = switches = ()
+    taps = None
+    checks = {}
+    if args.checks:
+        from .checks import analyze, compact_nets, protected, sense_ports
+        checks = read(args.checks)
+        try:
+            fixed = protected(checks)
+            switches = compact_nets(checks)
+            taps = sense_ports(checks)
+        except ValueError as exc:
+            parser.error(str(exc))
+    inventory = None
+    if args.inspect or args.intent or args.netlist:
+        from .intent import inspect as inspect_intent
+        try:
+            request = read(args.intent) if args.intent else None
+            if args.intent and not isinstance(request,dict):
+                parser.error("--intent requires a JSON object")
+            inventory = inspect_intent(board, request, loads=loads if args.loads else None)
+        except ValueError as exc:
+            parser.error(str(exc))
+    guide = args.guide or ("traces" if args.assist or args.edit else None)
+    if (guide or args.copper) and not loads and inventory and inventory["scenarios"]:
+        parser.error("pass one complete --intent scenario's loads object via --loads")
+    if guide and not loads:
+        parser.error("guidance requires explicit loads, use --two-pad for resistance alone")
+    search = board
+    if args.intent:
+        from .access_guard import conflicts, declared, constrained, regions
+        if guide or args.copper or args.probe_width_mm:
+            search = constrained(board,regions(request))
+    report = inspect(board, loads, pitch=args.pitch, field=args.field, two_pad=args.two_pad, refine=args.refine,
+                     tracks=args.tracks, widths=args.probe_width_mm, film=film, fixed=fixed, compact=switches,
+                     sections=bool(guide),probe_snapshot=search,taps=taps)
+    if args.checks:
+        report["checks_sha256"] = digest(checks)
+        try:
+            report["checks"] = analyze(board, checks, args.pitch, args.refine,results=report["results"])
+        except ValueError as exc:
+            parser.error(str(exc))
+    if inventory is not None:
+        report["inspect"] = inventory
+    if args.intent:
+        report["intent"] = request
+        report["intent_conflicts"] = declared(inventory["preflight"])
+    if guide:
+        from .assist import build, intent
+        from .guide import analyze as guidance
+        try:
+            policy = intent(board, loads, checks)
+            report["guide"] = guidance(search,report,fixed=fixed,compact=policy["compact_nets"],
+                                       experiments=(limit or sum(len(a) for a in board._strokes.values()))
+                                       if guide=="experiments" else 0,film=film)
+            report["guide"].update(detail=guide,policy=policy)
+            if args.assist or args.edit:
+                proposal = read(args.edit) if args.edit else None
+                if args.edit and not isinstance(proposal, dict):
+                    parser.error("--edit requires an object with proposed edits")
+                report["assist"] = build(board, report, loads, policy, pitch=args.pitch,
+                                         edit=proposal, automatic=args.assist, loops=checks.get("loops"))
+        except ValueError as exc:
+            parser.error(str(exc))
+    if args.lands or args.assist or args.edit:
+        from .assist import lands
+        report["lands"] = lands(board)
+    if args.copper:
+        from .edits import propose
+        if not loads:
+            parser.error("--copper requires explicit loads")
+        try:
+            report["copper"] = propose(search, loads, pitch=args.pitch, film=film, fixed=fixed, compact=switches,
+                                       limit=args.copper_limit)
+            if args.intent:
+                report["warnings"].insert(0,"Raw --copper edits need separate access checks. Use --assist to stage.")
+        except ValueError as exc:
+            parser.error(str(exc))
+    if args.refill_record:
+        report["refill_evidence"] = dict(status="externally asserted, not authenticated", producer=refill["producer"])
+    if args.plan:
+        from .placement import plan
+        try:
+            report["placement"] = plan(board, read(args.plan), fixed)
+        except ValueError as exc:
+            parser.error(str(exc))
+    if args.settle:
+        from .assist import settle
+        try:
+            report["placement"] = settle(board, read(args.settle), loads, fixed)
+        except ValueError as exc:
+            parser.error(str(exc))
+    if args.intent and "placement" in report:
+        from .intent import screen_placement
+        screen_placement(board, request, report["placement"])
+    if "placement" in report:
+        report["placement"]["unrouted"] = not (
+            board.board.tracks or board.board.vias or board.board.zones or board.board.copper)
+    if args.before:
+        old = inspect(old_board, loads, pitch=args.pitch, two_pad=args.two_pad, refine=args.refine,
+                      film=film, fixed=fixed, taps=taps)
+        metrics = ("drop_V", "loss_W", "rise_K") if film else ("drop_V", "loss_W")
+        delta = report["change"] = dict(before_sha256=old["board_sha256"], results={})
+        if "lands" in report:
+            delta["previous_lands"] = lands(old_board)
+        changed_fixed = report["preserved_sha256"] != old["preserved_sha256"]
+        if changed_fixed:
+            from .access_guard import protected_changes
+            delta["protected_geometry_changed"] = True
+            delta["protected_changes"] = protected_changes(old_board,board,fixed)
+            report["warnings"].insert(0, "Protected geometry changed. Review fixed poses, copper, fills and keepouts.")
+        design_changed = changed_fixed or report["design_sha256"] != old["design_sha256"]
+        if args.intent:
+            try:
+                previous = conflicts(old_board,request,loads=loads if args.loads else None)
+            except ValueError as exc:
+                parser.error(str(exc))
+            if previous or report["intent_conflicts"]:
+                delta["intent_conflicts"] = dict(before=previous,after=report["intent_conflicts"])
+                report["warnings"].insert(0,"Declared constraints unresolved. Inspect --intent conflicts before comparing.")
+                design_changed = True
+        if design_changed:
+            delta.update(design_changed=True, before_design_sha256=old["design_sha256"])
+            report["warnings"].insert(0, "Design changed. Numerical comparisons unresolved.")
+        if args.checks:
+            delta["previous_checks"] = analyze(old_board, checks, args.pitch, args.refine,results=old["results"])
+        if not design_changed and (loads or args.checks):
+            from .neighbors import watch
+            old["checks"] = delta.get("previous_checks",{})
+            driven = set(loads) | set(switches)
+            pair = [watch(s,driven,r,()) for s,r in ((old_board,old),(board,report))]
+            if all(pair):
+                delta["neighbors"] = pair
+        a, b = set(old["connectivity"]["split_nets"]), set(report["connectivity"]["split_nets"])
+        delta["split_nets"] = dict(added=sorted(b-a), removed=sorted(a-b))
+        def contacts(result):
+            return {(r["layer"], *r["nets"]) for r in result["connectivity"]["possible_shorts"]}
+        a, b = contacts(old), contacts(report)
+        delta["possible_shorts"] = dict(added=sorted(b-a), removed=sorted(a-b))
+        def terminals(result):
+            return {net: sorted(k for g in groups for k in g)
+                    for net, groups in result["connectivity"]["terminal_groups"].items()}
+        ta, tb = terminals(old), terminals(report)
+        changed = delta["changed_terminals"] = sorted(n for n in ta.keys() | tb.keys() if ta.get(n) != tb.get(n))
+        delta["two_pad"] = {}
+        for net in old["two_pad"].keys() | report["two_pad"].keys():
+            prior, current = old["two_pad"].get(net, {}), report["two_pad"].get(net, {})
+            if design_changed or net in changed or "error" in prior or "error" in current or not prior or not current:
+                delta["two_pad"][net] = {"unresolved": True}
+            else:
+                delta["two_pad"][net] = dict(resistance_ohm=current["resistance_ohm"]-prior["resistance_ohm"],
+                                              requires_refill=bool(current["fills"] or prior["fills"]))
+        for net, row in report["results"].items():
+            prev = old["results"][net]
+            if design_changed or net in changed or "error" in row or "error" in prev:
+                change = dict(unresolved=True, before=prev.get("error"), after=row.get("error"))
+            else:
+                change = {k: row[k]-prev[k] for k in metrics}
+                if args.refine:
+                    compare_refinements(change, prev, row)
+                if row["fills"] or prev["fills"]:
+                    change["conditional"] = "verify pours with an editor refill"
+            delta["results"][net] = change
+    return output(report)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

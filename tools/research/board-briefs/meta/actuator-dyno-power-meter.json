@@ -1,0 +1,81 @@
+{
+ "slug": "actuator-dyno-power-meter",
+ "domain": "motor-bldc",
+ "summary": "Pass-through dyno instrument measuring PWM three-phase power, DC power, bridge torque and encoder speed in one time-aligned USB record.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://blog.mjbots.com/2020/08/19/initial-dynamometer-assembly/",
+   "what": "Opened. Small back-to-back actuator dyno with torque transducer, fixture controller and coupler"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-00913",
+   "what": "Opened. In-line shunt phase sensing at 48 V: common-mode transients are the main difficulty; 5 mohm, +/-16.5 A, 0.5 % uncalibrated, 0.1 % calibrated"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/amc0106m05.pdf",
+   "what": "Opened. Functionally isolated +/-50 mV modulator: 0.3 % gain error, 50 ppm/C, 150 V/ns, 21 MHz clock"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/amc1306m05.pdf",
+   "what": "Opened. Reinforced isolated +/-50 mV modulator, 0.2 % gain error, 40 ppm/C"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "precision-adc",
+  "microvolt",
+  "isolation-signal",
+  "mixed-signal",
+  "ground-partition"
+ ],
+ "distinct_because": "Real power at low power factor turns nanosecond-scale skew between isolated voltage and current channels into error, next to a microvolt bridge input.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "20-60 V measured bus, 75 V transient; 5 V USB or 12 V supply; isolated 5 V/3.3 V",
+ "max_current_A": 50,
+ "named_parts": [],
+ "good_design_must": [
+  "Copper, shunts and terminals that carry 35 A rms per phase and 40 A DC continuously, with Kelvin sensing",
+  "Voltage and current channels of each phase sampled from one clock with matched filters and matched analog delay, or a calibratable fixed delay",
+  "Bandwidth of several PWM harmonics so ripple power is included",
+  "Current sensing that rejects or floats on a 6 V/ns, 60 V common-mode swing",
+  "Ratiometric bridge ADC with low-drift front end, filtered input, away from the phase copper",
+  "Isolation between the power side and USB, with parts and dividers on the bus side rated clear of the 75 V regeneration peak (100 V class)",
+  "RS-422 receiver with termination and a timer latching speed in the same time base as power samples",
+  "Live-bus indicator powered from the bus side so it works without USB",
+  "Bus voltage and current measured to 0.5 % in the same record, so controller and motor losses separate"
+ ],
+ "traps": [
+  "Different RC filters on voltage and current channels",
+  "Relying on a multiplexed ADC with staggered conversions",
+  "Laptop ground tied to battery negative through USB",
+  "Shunt self-heating drift ignored at 35 A rms",
+  "Not noticing that 0.25 us of voltage-to-current skew at 1 kHz and PF 0.5 uses half the error allowance"
+ ],
+ "length_band": "short",
+ "idea_id": "motor-bldc-16",
+ "left_open": [
+  "shunt, isolated modulator, amplifier or magnetic sensing",
+  "isolation location",
+  "processor or small FPGA",
+  "filter bandwidth",
+  "terminal style",
+  "USB full speed or high speed",
+  "phase voltage reference point (bus negative or virtual neutral)"
+ ],
+ "arithmetic": [
+  "Power error from skew = tan(phi) x 2 pi f dt; at PF 0.5, 1 kHz, 0.25 us: 1.732 x 1.57 mrad = 0.27 %",
+  "Idea check: PF 0.3, 1 us: 3.18 x 6.28 mrad = 2.0 %",
+  "50 A peak = 35 A rms",
+  "A 1 mohm shunt: +/-50 mV at 50 A, 1.25 W at 35 A rms, 1.6 W at 40 A DC",
+  "60 V in 10 ns = 6 V/ns",
+  "Bridge 2 mV/V at 5 V = 10 mV; 0.2 % = 20 uV",
+  "10,000 rpm x 2048 lines / 60 = 341 kHz per channel, 1.37 M edges/s",
+  "1 kHz electrical = about 8,600 rpm with 7 pole pairs",
+  "1000 records/s x 64 bytes = 64 kB/s, within full-speed USB; 8 channels x 16 bit x 300 kS/s = 4.8 MB/s raw needs a buffered burst or high-speed USB"
+ ],
+ "notes": "AMC0106M05 had zero JLCPCB stock on 2026-12-25 and AMC1306M05DWV 90, so no sensing part is named. INA241A family (2875-3332 in stock) is a non-isolated alternative. Accuracy is limited to 10 A peak and up and PF 0.5 and up, which the idea did not state; without a floor 0.5 % of reading cannot be met.",
+ "title": "One-box torque, speed and power meter for the club's motor dyno"
+}

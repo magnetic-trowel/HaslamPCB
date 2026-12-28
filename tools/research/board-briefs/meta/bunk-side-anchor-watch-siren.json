@@ -1,0 +1,72 @@
+{
+ "slug": "bunk-side-anchor-watch-siren",
+ "title": "Stand-alone anchor watch with a siren, two weeks per charge",
+ "domain": "marine-rv",
+ "idea_id": "marine-rv-20",
+ "length_band": "long",
+ "summary": "Palm-size battery anchor alarm with satellite receiver, e-paper drift display and a 100 dB siren that must work from a cold, nearly empty single cell.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://open-boat-projects.org/en/gps-ankeralarm-mit-epaper-display-fuer-akkubetrieb/",
+   "what": "need (phones drain, Android stops apps), 36-53 mA measured average, 200x200 e-paper, knob, weighted drift counter"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf",
+   "what": "tracking current 7.5-10 mA at 3 V, about 5 mA in cyclic power save, 1 s hot start, 100 mA inrush"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "antenna-pcb",
+  "battery-ultra-low-power",
+  "power-boost",
+  "display-interface",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The loudest, highest-current event happens from a cold 10 % cell exactly when the weak-signal receiver must keep tracking, and silence is the forbidden failure.",
+ "size_class": "M",
+ "est_parts": 105,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 3.3 V logic; boosted siren rail about 12-30 V; e-paper about +/-20 V",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "u-blox MAX-M10S or similar",
+  "1.54 inch 200x200 24-way e-paper module",
+  "21700 cell"
+ ],
+ "good_design_must": [
+  "Siren boost sized for about 3 W from 3.0 V at the cell, with input current limited or shaped so the logic rail holds",
+  "Logic and receiver rail that rides through siren bursts (dropout margin or buck-boost)",
+  "Independent watchdog that starts the siren without the processor, and defaults to sounding",
+  "50 ohm antenna feed, internal antenna with proper ground and clearance, switch-over to external active antenna with current-limited bias",
+  "Switching supplies for siren and e-paper filtered and placed away from the antenna and RF input",
+  "Load-sharing charger so USB plugging never resets the watch",
+  "Average current below about 12 mA including converter losses, and off-state current in microamps",
+  "Sounder presence sensed electrically during self-test",
+  "ESD protection on USB, antenna socket and controls",
+  "Swappable cell: survives being put in backwards"
+ ],
+ "traps": [
+  "Siren burst browns out the GNSS receiver, which then raises a false lost-position alarm",
+  "Boost loses output at 10 % charge or trips the cell protection",
+  "Hang detection implemented in the same firmware that hangs",
+  "Boost or e-paper harmonics desensitise L1"
+ ],
+ "left_open": [
+  "processor",
+  "sounder type and bridge or transformer drive",
+  "antenna type",
+  "watchdog scheme",
+  "continuous or cycled receiver",
+  "external antenna connector"
+ ],
+ "arithmetic": [
+  "5000 mAh x 85 % / 336 h = 12.6 mA average",
+  "Receiver 7.5-10 mA continuous at 3 V, about 5 mA cyclic, leaves room for processor and display",
+  "10 % of 5000 mAh x 3.6 V = 1.8 Wh; siren 3 W at 50 % duty for 30 min = 0.75 Wh, 0.9 Wh at 85 % efficiency",
+  "3 W / 0.85 / 3.0 V = 1.2 A in bursts",
+  "5000 mAh at 1 A = about 5.5-6 h charge",
+  "Protected 21700 is about 22 mm diameter x 75 mm; beside a roughly 45 mm wide board it fits the 110 x 75 x 32 mm case"
+ ]
+}

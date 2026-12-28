@@ -1,0 +1,70 @@
+{
+ "slug": "silent-pp3-lithium-block",
+ "title": "Rechargeable 9 V block for a shortwave receiver",
+ "domain": "src-eevblog",
+ "summary": "PP3-size single-cell lithium battery with USB-C charging whose boosted 9 V output is quiet enough for a shortwave receiver centimetres away.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/renewable-energy/9v-rechargeable-batteries-and-dcdc-ripplenoise/",
+   "what": "Opened: 9 V Li-ion block makes a shortwave receiver unusable; added capacitor and LC filters tried, another user failed with several LC filters on a DCF77 clock; common-mode choke or LDO suggested"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nine-volt_battery",
+   "what": "Opened: PP3 envelope 48.5 x 26.5 x 17.5 mm"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61170.pdf",
+   "what": "Opened: typical fixed-frequency 1.2 MHz boost draws 2.3 mA switching at no load and skips cycles at light load, which shows the idle-drain versus noise conflict"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "battery-charging",
+  "emi-source",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The victim antenna is a few centimetres from the converter, so magnetic field and common-mode current matter more than output ripple, while idle current must be microamps without a switch.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell, 5 V USB; 9 V out (possibly about 9.5-10 V before a linear stage)",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Fixed-frequency, non-burst operation whenever the radio is drawing current, with a separate low-power idle state",
+  "Load detection that returns to quiet operation within 0.5 s and leaves under 30 uA cell drain including protection and dividers",
+  "Shielded low-stray-field inductor plus containment of the switching area, and filtering on both output conductors for common-mode as well as differential noise",
+  "Post filter and/or linear stage giving 10 uV per component in 9 kHz without breaking the loop stability",
+  "Cell protection for over-discharge, over-current and over-charge, and charging at about 0.5C or less",
+  "USB-C sink resistors on both CC pins and no back-feed from cell to USB",
+  "Board, snaps, USB connector and cell stacked inside 17.5 mm including case walls"
+ ],
+ "traps": [
+  "Choosing a low-quiescent-current boost that bursts at 30 mA",
+  "Unshielded or semi-shielded inductor facing the ferrite rod",
+  "Always-on forced PWM converter that empties the cell in days",
+  "Judging noise by oscilloscope ripple only"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-eevblog-04",
+ "left_open": [
+  "switching frequency",
+  "linear post-regulator or LC only",
+  "load detection method",
+  "shield can or not",
+  "LED indication of charging",
+  "behaviour at low cell voltage",
+  "case and snap mounting method"
+ ],
+ "arithmetic": [
+  "9 V x 100 mA = 0.9 W; at 78 % overall 1.15 W, 0.38 A from a 3.0 V cell",
+  "9 V x 30 mA = 0.27 W; at 75 % overall 0.36 W; 500 mAh x 3.7 V = 1.85 Wh, so 5.1 h",
+  "30 uA from 500 mAh = 16,700 h, about 1.9 years; 2.3 mA input current instead empties it in about 9 days",
+  "Charging 500 mAh at 0.5C (250 mA) takes about 2.5-2.8 h with taper",
+  "10 uV = 20 dBuV; from a 10 mV raw ripple component this is 60 dB of attenuation, feasible with two filter stages or LC plus a high-PSRR linear stage",
+  "Height: 17.5 - 2 x 1 mm walls - 8 mm cell = 7.5 mm for board and parts",
+  "Load detection: the radio draws at least 15 mA when on and nothing when off, so the wake threshold has a wide margin"
+ ]
+}

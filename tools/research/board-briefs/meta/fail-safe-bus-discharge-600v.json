@@ -1,0 +1,60 @@
+{
+ "slug": "fail-safe-bus-discharge-600v",
+ "title": "Fail-safe discharge board for a 600 V race car bus",
+ "domain": "src-student-teams",
+ "summary": "Normally-on DC-link discharge board: 550 uF from 600 V to under 60 V in 4 s, yet survives indefinite connection to a live 600 V pack.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://formulastudent.de/fileadmin/user_upload/all/2024/rules/FS-Rules_2024_v1.1.pdf",
+   "what": "EV 4.9 discharge circuit (permanent rating, three discharges in 15 s, fail-safe, no fuse), EV 6.1.5 (under 60 V in under 5 s, contactor delay up to 250 ms), EV 4.3.6 and Table 5 spacing, IC exemption removed"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "thermal",
+  "creepage",
+  "safety-interlock",
+  "isolation-signal"
+ ],
+ "distinct_because": "The same normally-on path must dump 100 J in seconds and then sit across a stiff 600 V source for hours, with no fuse and no external power.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "0-600 V DC bus; 9-15 V hold-off; bus-derived gate supply",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Discharge path on with no low-voltage supply; gate or trigger supply derived from the bus and effective to below 60 V; no single open or shorted part leaves the bus charged, or the exceptions are named",
+  "Reach under 60 V from 600 V with 550 uF in 4 s including turn-on delay, cold and hot",
+  "Fold back or self-limit on a stuck bus to a sustained power the sealed box can shed, without ever latching fully off",
+  "Absorb about 300 J in 15 s within resistor, thermistor or semiconductor pulse ratings, with DC safe-operating-area checked",
+  "Isolation parts meeting 12.7 mm surface, 9.5 mm slotted air or 4 mm coated spacing, with areas marked and the coating option declared",
+  "Resistor and semiconductor voltage ratings with margin above 600 V, series elements sharing voltage",
+  "Heat spread to the aluminium floor through bus-rated insulation, keeping hot parts off the laminate and away from isolators",
+  "Hold-off current under 100 mA at 9 V, clean release as the line collapses, and under 1 mA from the bus while held off, including the lamp, which must still light at about 50 V"
+ ],
+ "traps": [
+  "Single resistor under 4.1 kohm that burns 90-115 W on a stuck bus",
+  "Thermal cutout that opens the path and leaves the bus charged",
+  "Switching MOSFET used linearly outside its DC safe area",
+  "An 8 mm wide-body isolator assumed adequate without coating"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-student-teams-04",
+ "left_open": [
+  "thermistor, current-controlled or switched-resistor scheme",
+  "foldback power level and trigger",
+  "isolator type for the hold-off",
+  "coating versus slots",
+  "redundant paths",
+  "connector models"
+ ],
+ "arithmetic": [
+  "0.5 x 550 uF x 600^2 = 99 J; three in 15 s = 297 J, 20 W average over the 15 s",
+  "RC to 60 V is 2.303 RC: 4 s at 550 uF needs R < 3.16 kohm = 114 W at 600 V; 4.75 s at 500 uF needs R < 4.13 kohm = 87 W",
+  "Constant current alternative: 550 uF x 540 V / 4 s = 74 mA, 45 W peak",
+  "Peak resistive current 600 / 3160 = 0.19 A",
+  "600 V x 1 mA hold-off leakage = 0.6 W"
+ ]
+}

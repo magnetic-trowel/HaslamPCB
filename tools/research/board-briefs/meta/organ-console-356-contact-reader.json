@@ -1,0 +1,76 @@
+{
+ "slug": "organ-console-356-contact-reader",
+ "title": "Contact reader for a 1930s pipe organ console",
+ "domain": "src-niche-hobbies",
+ "summary": "Scans 356 tarnished organ contacts of either polarity every millisecond with pulsed 10 mA wetting and sends them over isolated RS-485, MIDI and USB.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://colinpykett.org.uk/the_evolution_of_electric_actions.htm",
+   "what": "silver contacts become unreliable below about 6 V once tarnished; damp churches and condensation; case of 5 V pistons failing beside a 15 V key action"
+  },
+  {
+   "url": "https://colinpykett.org.uk/console-building-hints-and-tips.htm",
+   "what": "silver wire contacts tarnish despite wiping; higher applied voltage of about 15 V cures dirty contacts"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electro-pneumatic_action",
+   "what": "how key contacts, cables and chest magnets are wired"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/MIDI",
+   "what": "31.25 kbit/s serial link with opto-isolated input"
+  }
+ ],
+ "challenges": [
+  "dense-connector-pinout",
+  "matrix-routing",
+  "long-cable",
+  "surge-esd",
+  "isolation-signal",
+  "inductive-load"
+ ],
+ "distinct_because": "Hundreds of individual long inputs need high-voltage pulsed wetting in either polarity while surviving undamped magnet kicks and misplugged cables, which rules out ordinary keyboard matrix scanning.",
+ "size_class": "XL",
+ "est_parts": 950,
+ "est_layers": 2,
+ "voltages": "10-17 V in; 5 V and 3.3 V logic; isolated 5 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Bank-switched wetting that supplies about 10 mA at the bus voltage in either polarity, with total draw under 1 A",
+  "Sampling after the line has settled, all 356 inputs within 1 ms",
+  "Every input rated for the supply at either polarity continuously, plus inductive clamp energy",
+  "Clamp current returned to the supply entry, not through input logic ground",
+  "Isolated RS-485 at 500 kbit/s and an isolated USB port",
+  "Input regulator that tolerates rectifier ripple, 10 to 17 V and spikes",
+  "Per-division polarity selection and indicator lights",
+  "Connectors and protection parts serviceable by hand, with note numbers in silkscreen and spare inputs",
+  "Moisture-tolerant input thresholds so a damp loom does not read as a closed contact"
+ ],
+ "traps": [
+  "Continuous pull-ups at 10 mA, giving 3.6 A and tens of watts",
+  "Logic-level 3.3 or 5 V sensing that tarnish defeats",
+  "A dead short through the polarity switch when a cable is misplugged",
+  "Assuming inputs can form a diode matrix without rewiring the keys"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-niche-hobbies-06",
+ "left_open": [
+  "processor and input expansion",
+  "scan grouping and pulse width",
+  "polarity selection method (jumper, switch or firmware)",
+  "connector family",
+  "RS-485 protocol",
+  "power protection scheme"
+ ],
+ "arithmetic": [
+  "4 x 61 + 32 + 80 = 356",
+  "356 x 10 mA = 3.56 A; x 14 V = 50 W",
+  "64 lines at once x 10 mA = 0.64 A, under the 1 A cap; six such groups per scan leave about 160 us each",
+  "RS-485: 356 bits = 45 bytes, plus about 5 overhead = 50 bytes x 10 bits / 500 kbit/s = 1.0 ms of each 2 ms",
+  "MIDI note = 3 bytes x 320 us = 0.96 ms, so large chords smear on DIN; hence RS-485 for the pipes",
+  "Old magnet at 15 V / 100 ohm = 150 mA, supplied by the bus bar not the board",
+  "Parts: about 380 inputs with spares at two or more parts each (series and clamp/divider), plus input registers, bank switches and connectors: 900 or more"
+ ]
+}
