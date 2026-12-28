@@ -1,0 +1,69 @@
+{
+ "slug": "moth-antenna-eag-headstage",
+ "title": "Headstage amplifier for moth antenna recordings",
+ "domain": "agriculture",
+ "idea_id": "agriculture-13",
+ "length_band": "terse",
+ "summary": "Battery-powered analog electroantennogram headstage with DC response, offset null, switched gain and an isolated puff trigger.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electroantennography",
+   "what": "Opened: technique, chlorided silver wires, use in pheromone screening"
+  },
+  {
+   "url": "https://www.ockenfels-syntech.com/",
+   "what": "Opened: specialist EAG supplier; notes users often fight electrostatic distortion"
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4692349&retmode=xml",
+   "what": "Opened (PMC4692349, moth EAG on robots): EAG order 1 mV, offset can exceed what the amplifier can null, about 2 h life of excised antennae, 0.1-500 Hz and gain 250 in a published interface"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "low-noise-analog",
+  "picoamp",
+  "emi-sensitive",
+  "isolation-signal"
+ ],
+ "distinct_because": "A megohm, drying source with offset 1000 times the smallest signal must be amplified at DC in deliberately humid air beside a solenoid.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "9 V battery (about 6-9.6 V); derived split or bipolar analog rails",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Input stage with bias current of about 1 pA or less at both inputs and very high input resistance, including any protection parts",
+  "Null the electrode offset before the high-gain stage, or keep first-stage gain low enough that 100 mV of offset plus drift does not saturate",
+  "Guard the input nodes at the common-mode or input potential and keep surface leakage paths controlled in humid air",
+  "Bandwidth of 100 Hz kept with a 20 Mohm source; since mains lies inside the band, reject it by differential input, high CMRR at high and unequal source impedance, guarding and shielding",
+  "Galvanic isolation (opto, reed or solid-state relay) for the 24 V, 20 mA puff trigger contact",
+  "Deliver +/-2.5 V over the whole battery discharge range with total drain near 12 mA or less",
+  "Input protection and overload recovery under 1 s, without leaky clamps on the input node"
+ ],
+ "traps": [
+  "ESD clamps or a bias resistor on the input whose leakage across 20 Mohm swamps 0.1 mV",
+  "Taking x500 in the first stage so a 100 mV electrode offset rails it",
+  "Letting input cable or protection capacitance roll off the 20 Mohm source below 100 Hz",
+  "A switching inverter for the negative rail coupling into the input"
+ ],
+ "left_open": [
+  "Rail generation from the 9 V battery",
+  "Two- or three-op-amp or monolithic input structure",
+  "Whether an additional notch is fitted",
+  "Input connector type and guarding method",
+  "Low-battery indication and power switch",
+  "How 50/60 Hz is kept out, since it lies inside the DC-100 Hz band"
+ ],
+ "arithmetic": [
+  "Thermal noise of 10 Mohm at 300 K is 0.407 uV/rtHz, 4.1 uV RMS in 100 Hz (5.1 uV with one-pole noise bandwidth of 157 Hz); leaves about 8.6-9.1 uV RMS for the amplifier inside 10 uV",
+  "5 mV x 500 = 2.5 V full scale; 0.1 mV x 500 = 50 mV",
+  "A 100 mV offset x 500 = 50 V, so the null must act before full gain",
+  "A 0.1 Hz high-pass (tau 1.6 s) would sag a 2 s response to about 29 %, hence DC coupling instead of the idea note's 0.1 Hz corner",
+  "20 Mohm with 80 pF gives 100 Hz, so stray input capacitance matters",
+  "9 V alkaline about 500 mAh / 40 h = 12.5 mA budget",
+  "1 pA x 20 Mohm = 20 uV. Source resistance, amplitude range and offset are engineering estimates; the opened paper supports order 1 mV"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "two-pitch-shortwave-receiver-supply",
+ "title": "5 V supply that steps out of the way of your radio",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-14",
+ "length_band": "terse",
+ "summary": "12 V to 5 V 1.5 A supply for a shortwave receiver with a switch between two fixed clock frequencies whose harmonics never coincide below 30 MHz.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+   "what": "Opened: 3.8-30 V 3 A buck, 200 kHz-2.2 MHz set by a resistor, about +/-10 % oscillator tolerance, pulse-skipping, forced-continuous (F) and spread-spectrum variants"
+  },
+  {
+   "url": "https://www.rtl-sdr.com/about-rtl-sdr/",
+   "what": "Opened: USB receivers and their tuning ranges, some reaching down into shortwave"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "emi-sensitive",
+  "emi-source",
+  "automotive-transient",
+  "rf-hf"
+ ],
+ "distinct_because": "The clock pair is a frequency-planning problem: the two harmonic combs must not meet across the whole band, and the clock must not skip at light load.",
+ "size_class": "M",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "10.5-15 V in with vehicle transients; 5 V out",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Clock pair with no near-coincident harmonics from 1.8 to 30 MHz, including clock tolerance, e.g. about 1.50 and 1.56 MHz",
+  "Fixed-frequency operation down to 0.2 A: forced-continuous part, not pulse skipping, and no spread spectrum",
+  "Clock changed without an output dropout or a floating frequency-setting pin during switch travel",
+  "Input and output filters effective from the fundamental to 30 MHz, damped, including common mode on the leads",
+  "Reverse-polarity protection and an input clamp matched to the converter rating",
+  "Output holds 4.8-5.2 V to 1.5 A at 10.5 V input"
+ ],
+ "traps": [
+  "Picking 1.0/1.1 MHz, or any pair with a low common multiple",
+  "Buying the spread-spectrum or pulse-skipping variant of a buck",
+  "Running the frequency-setting node out to a panel switch where it picks up noise and jitters the clock"
+ ],
+ "left_open": [
+  "the two frequencies",
+  "converter",
+  "filter arrangement and shielding",
+  "transient clamp",
+  "input connector family",
+  "board size"
+ ],
+ "arithmetic": [
+  "7.5 W / 0.87 (assumed, allowing for a clock near 1.5 MHz) = 8.6 W in: 0.72 A at 12 V, 0.82 A at 10.5 V; about 1.1 W of heat",
+  "1.0 x 11 = 1.1 x 10 = 11 MHz, so that pair fails",
+  "Pair f and f+d: no coincidence if n x d < f for all n up to 30 MHz/f, i.e. d < f^2/30 MHz; f = 1.5 MHz gives d < 75 kHz. With d = 60 kHz the shift is 120 kHz at n = 2 and 1.2 MHz at n = 20, still 300 kHz short of the next harmonic",
+  "Both clocks scale together with oscillator tolerance, so a 10 % absolute error keeps the ratio; 1.50/1.56 MHz recomputed at -10, 0 and +10 % stays at least 108 kHz clear from 1.8 to 30 MHz",
+  "10 uV into 50 ohm = -87 dBm"
+ ]
+}

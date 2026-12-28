@@ -1,0 +1,81 @@
+{
+ "slug": "concrete-scanner-vivaldi-array",
+ "title": "Radar board for a handheld rebar and pipe scanner",
+ "domain": "src-odd-physics",
+ "idea_id": "src-odd-physics-07",
+ "length_band": "medium",
+ "summary": "Stepped-frequency 2.5-6 GHz radar with five printed Vivaldi antennas on one board edge, for imaging rebar and voids in concrete to 150 mm.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.509",
+   "what": "Opened. Wall imaging limits: -51.3 dBm/MHz EIRP 1.99-3.1 GHz, -41.3 dBm/MHz 3.1-10.6 GHz, much lower at 0.96-1.99 GHz; transmitter must stop within 10 s of switch release"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.31",
+   "what": "Opened. Swept-frequency equipment is generally measured with the sweep stopped, hence a per-tone limit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vivaldi_antenna",
+   "what": "Opened. PCB construction, microstrip feed, wide bandwidth"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ground-penetrating_radar",
+   "what": "Opened. Usual frequency range and polarised waves"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "antenna-pcb",
+  "mixed-signal",
+  "emi-sensitive",
+  "odd-outline",
+  "precision-adc"
+ ],
+ "distinct_because": "Performance is set by on-board leakage and stability between switched printed antennas, not by sensitivity or data rate.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V in; 5 V, 3.3 V, 1.8 V class rails and quiet RF supplies",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Five Vivaldi elements with wideband feeds along the 310 mm edge, no copper or parts in their aperture, all planes shaped accordingly",
+  "Transmit-to-receive isolation through the switch network well above antenna coupling, using cascaded or absorptive switches with unused elements terminated",
+  "Feeds matched in length and loss, 50 ohm, with a stated laminate choice and loss estimate",
+  "Synthesizer covering 2.5-6 GHz with settling well under 100 us and a harmonic filtering or rejection plan",
+  "Coherent I/Q reception with DC offset and 1/f noise handled, ADC with roughly 80 dB or more usable range",
+  "Transmit level adjustable so that every tone, harmonics included, stays under -51.3 dBm EIRP below 3.1 GHz and -41.3 dBm above, with hardware trigger gating",
+  "RF sections shielded and separated from switching regulators, display and processor",
+  "Processor memory for a one metre scan and enough compute for the image",
+  "Power tree holding 4 W average from 6.0 V"
+ ],
+ "traps": [
+  "A single switch chip shared by transmit and receive, whose off isolation is worse than the wanted 60 dB",
+  "Reference planes running under the antenna flare",
+  "Local-oscillator feed-through mistaken for a target",
+  "Heat drift that defeats background subtraction"
+ ],
+ "left_open": [
+  "zero-IF or low-IF receiver",
+  "switch topology",
+  "synthesizer count",
+  "laminate and layers",
+  "processor and display interface",
+  "shield cans",
+  "ADC"
+ ],
+ "arithmetic": [
+  "Half wavelength at 2.5 GHz = 60 mm; five elements = 300 mm (2 GHz would need 375 mm)",
+  "Range resolution c / (2 x 3.5 GHz x sqrt 6) = 17.5 mm for relative permittivity 6",
+  "100 steps = 35 MHz spacing: unambiguous depth about 1.75 m in concrete",
+  "5 mm / 100 mm/s = 50 ms; 4 pairs x 100 steps = 400 points, 125 us each",
+  "Noise: -174 + 40 (10 kHz) + 10 dB NF = -124 dBm; echo about 85 dB below -45 dBm EIRP (mid-value of the two limits) = -130 dBm; coherent gain of 100 steps 20 dB gives about 14 dB SNR, before synthetic aperture gain along the scan",
+  "Echo estimate: 25-30 dB antenna coupling plus 50-60 dB = 75-90 dB below transmit (engineering estimate, not from a source)",
+  "18 Wh / 4 h = 4.5 W; 4 W leaves conversion margin; 4 W / 6.0 V = 0.67 A average",
+  "One metre: 200 positions x 400 points x 8 bytes = 640 kB",
+  "Echo delay from 150 mm at relative permittivity 6: 2 x 0.15 x 2.45 / 3e8 = 2.45 ns; from 50 mm 0.8 ns",
+  "Below 3.1 GHz the limit is 10 dB tighter: -51.3 - 85 = -136 dBm per step, about -12 dB SNR per step for 17 % of the steps, recovered by coherent and synthetic aperture gain"
+ ],
+ "notes": "Band start raised from 2 to 2.5 GHz so that the element row fits a handheld. Whether a stepped-tone device qualifies under the ultra-wideband rules is a certification question and is kept out of the brief. MAX2871-class synthesizers (23.5 MHz-6 GHz) are well stocked at JLCPCB; ADL5380 had 4 in stock and wideband multi-throw switches were scarce, so no RF chip is named and discrete mixers may be needed."
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "ninety-second-supercap-work-lamp",
+ "title": "Work lamp that charges in 90 seconds",
+ "domain": "energy-harvest",
+ "summary": "Handle-shaped work lamp board that charges two series 350 F cells at 10 to 12 A from a 24 V dock and runs a 3 W LED at constant brightness.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://data.electronshik.ru/z/Datasheet/B/BCAP0350E270T11.pdf",
+   "what": "350 F D cell: +20/-0 % tolerance, 2.7 V rated, 2.85 V surge, 3.2 mohm, 25 A continuous, -40 to +65 °C, 0.3 mA leakage, 33 mm diameter"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Supercapacitor",
+   "what": "LED flashlights charged in 90 s; balancing; ageing with heat"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "power-buck",
+  "power-buckboost",
+  "led-high-power",
+  "thermal",
+  "odd-outline"
+ ],
+ "distinct_because": "Bulk charging from zero volts at 10 to 12 A while equalising two mismatched cells within the same 90 seconds, in a sealed handle that also heats the cells.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "24 V dock; 0-5.4 V capacitor stack; about 3 V LED",
+ "max_current_A": 12,
+ "named_parts": [
+  "two 350 F 2.7 V D-size cells"
+ ],
+ "good_design_must": [
+  "Charger regulates current with the output at 0 V, without overcurrent hiccup or minimum on-time runaway",
+  "Per-cell voltage sensing that limits charge so that neither cell exceeds 2.7 V with 20 % mismatch",
+  "Balancing strong enough, or a taper, to bring both cells up in about 90 s; full indication based on both cells",
+  "LED current regulated with the supply above and below the LED voltage, 5.4 to 2.7 V",
+  "Dock input protected against reverse connection, bounce and hot-plug overshoot, and blocked from back-feeding the contacts",
+  "10 to 12 A path, including cell joints, sized for loss and repeated docking",
+  "Charger and LED heat led to the tube or ends and away from the cells, with temperature cut-back",
+  "Controlled shutdown near half voltage with a dim warning and low off-state drain"
+ ],
+ "traps": [
+  "Fixed bleed resistors, which need hours to balance",
+  "Charging to 5.4 V on total voltage only, putting the smaller cell near 2.95 V",
+  "A converter that cannot start into a discharged stack",
+  "Assuming a buck can hold a 3 V LED down to 2.7 V in"
+ ],
+ "length_band": "terse",
+ "idea_id": "energy-harvest-18",
+ "left_open": [
+  "balancing method",
+  "charger topology, controller and frequency",
+  "LED driver topology",
+  "with or without a microcontroller",
+  "contact design and reverse-polarity method",
+  "how heat leaves the tube",
+  "LED part and optics",
+  "how the lying cells are joined to the board: common D cells have pins on one end face"
+ ],
+ "arithmetic": [
+  "Two 350 F in series = 175 F; 175 x 5.4 V / 10 A = 94.5 s from zero, 47 s from 2.7 V",
+  "0.5 x 175 x (5.4² - 2.7²) = 1914 J; x 0.85 / 3 W = 542 s = 9.0 min, so 8 min has margin",
+  "End of charge 5.4 V x 10 A = 54 W; at 90 % 60 W, 2.5 A from 24 V, inside 4 A",
+  "Mismatch 350/420 F at 5.4 V total without balancing: 5.4 x 420/770 = 2.95 V on the small cell",
+  "Charge to divert: (420-350) x 2.7 V = 189 C, about 2 A if bypassed over 95 s, or about 1 A by transfer",
+  "Charger loss about 6 W for 90 s = 540 J per dock; cell loss 10² x 3.2 mohm = 0.32 W each",
+  "LED end of run: 3 W / 0.85 / 2.7 V = 1.3 A from the cells",
+  "50 mm bore: a 40 mm board sits 15 mm off centre, leaving room for 33 mm cells",
+  "JLCPCB does not normally fit D-size cells; they are hand soldered",
+  "A 420 F cell needs 420 x 2.7 = 1134 C: 113 s at 10 A, 94.5 s at 12 A; 12 A x 5.4 V / 0.9 = 72 W, 3 A from 24 V",
+  "Average heat with a dock every 10 min: about 1 W charger + 3.5 W lamp; about 0.035 m² of tube at 10 W/m²K gives roughly 13 K rise",
+  "Two cells end to end, 68.7 mm each with pins = 137 mm of the 200 mm"
+ ]
+}

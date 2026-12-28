@@ -1,0 +1,73 @@
+{
+ "slug": "uwb-corridor-listening-strip",
+ "title": "Eight-ear UWB strip for a care-home corridor",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-08",
+ "length_band": "medium",
+ "summary": "400 x 40 mm PoE strip with eight clock-coherent DW3000-family UWB receivers and printed antennas streaming full channel impulse responses at 100 pings/s over Ethernet.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://arxiv.org/html/2401.05410v1",
+   "what": "Multi-node UWB impulse-response sensing: 58 samples of 4 bytes covers about 15 m; about 8 ms per beacon because of SPI transfer"
+  },
+  {
+   "url": "https://iris.unitn.it/retrieve/dacd7e0a-a18f-4a81-82c2-d92095b193f1/UWB_bistatic_radar_sensor_across_channels_evaluation.pdf",
+   "what": "Separate transmitter and receiver used as a bistatic radar from commercial UWB modules; delay measured relative to the first path"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/43fb81298ea34a7c3613c2947bd4e739.pdf",
+   "what": "DW3000 datasheet: SPI to 36 MHz, SYNC input, 38.4 MHz external reference, reference phase-noise limits, RX 72 mA on channel 5"
+  }
+ ],
+ "challenges": [
+  "rf-uwb",
+  "antenna-pcb",
+  "clock-jitter",
+  "ethernet",
+  "poe",
+  "odd-outline"
+ ],
+ "distinct_because": "Eight separate UWB receivers must act as one phase-stable array along a 400 mm board and be drained in parallel, instead of one radio doing ranging.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 4,
+ "voltages": "PoE 37-57 V in; about 3.3 V and lower radio, clock and MCU rails",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "Qorvo DW3000 family"
+ ],
+ "good_design_must": [
+  "Feed one low-noise 38.4 MHz reference to all eight receivers through a low-additive-jitter fanout, AC coupled at a legal level",
+  "Distribute a common sync edge with defined timing against the reference so every timebase starts in the same cycle",
+  "Use at least two, preferably more, independent SPI buses with DMA so eight full records unload well inside 10 ms",
+  "Give all eight antennas the same geometry, orientation, feed length and ground surroundings, with a ground-backed or otherwise wall-tolerant pattern",
+  "Use an isolated 802.3af PD front end with signature, classification and surge protection",
+  "Keep converter noise and heat away from clock and radio rails, with low-noise post regulation",
+  "Use 50 ohm controlled feeds and the recommended RF grounding for the chosen package",
+  "Handle a receiver that misses the ping without stalling the other seven"
+ ],
+ "traps": [
+  "One shared SPI bus: eight full records need 10.8 ms at 36 MHz, longer than the ping interval",
+  "Daisy-chained clock or individual crystals, so relative phase wanders",
+  "Antennas designed for free space detuned by steel behind the wall, or end elements that differ from the rest",
+  "PoE converter warming one end of the board and drifting the clock branches"
+ ],
+ "left_open": [
+  "processor and Ethernet PHY",
+  "antenna type and spacing",
+  "clock source and fanout",
+  "number of SPI buses",
+  "PoE converter topology",
+  "radio package"
+ ],
+ "arithmetic": [
+  "10 deg at 6.5 GHz = 10/360/6.5e9 = 4.3 ps",
+  "About 1016 complex samples x 6 bytes = 6.1 kB (recalled from the chip family's user manual, which was not opened); x8 x100/s = 4.9 MB/s = 39 Mbit/s, fits 100BASE-TX",
+  "6.1 kB at 36 MHz = 1.35 ms per receiver; eight on one bus = 10.8 ms > 10 ms",
+  "8 x 72 mA = 0.58 A, about 1.9 W at 3.3 V; plus MCU, PHY and clocks about 1.5 W; about 4-4.5 W after conversion, inside 12.95 W",
+  "Transmitter kept off-board: a local one 0.2 m away would be some 50 dB above a person's echo at 5 m, whereas a far transmitter leaves roughly 13 dB",
+  "JLCPCB stock seen: DW3110 36, DW3210 (QFN) 35; four boards need 32",
+  "The 10 degree limit covers the board (clock tree, feeds, supplies, temperature gradient); the DW3000 datasheet gives no chip-to-chip phase drift, so the radios' own share must be measured"
+ ]
+}

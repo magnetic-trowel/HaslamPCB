@@ -27,7 +27,7 @@ CLASSES += ('gate_driver',)
 CLASSES += ('load_switch',)
 CLASSES += ('reference',)
 CLASSES += ('optocoupler',)
-BOARD_CLASSES = CLASSES+('driver','mcu','module')    # classes a board record may have
+BOARD_CLASSES = CLASSES+('driver','mcu','module','ic')    # classes a board record may have
 UNITS = {'V','kV','mV','uV','A','mA','uA','nA','ohm','mohm','kohm','Mohm','H','mH','uH','nH',
          'F','uF','nF','pF','Hz','kHz','MHz','GHz','s','ms','us','ns','C','K','K_W','W','mW',
          'J','uJ','nJ','C_W','nC','uC','pC','mm','mm2','um','g','pct','fraction','ratio',
@@ -44,7 +44,9 @@ SOURCE_KINDS = {'datasheet','model','web','characterization','application-note',
 DISTRIBUTORS = {'JLCPCB','LCSC','other'}
 STOCK_LIBRARIES = {'basic','preferred','extended','none'}
 TOP = {'schema','mpn','manufacturer','class','polarity','status','summary','family','variants','sources','package',
-       'params','curves','loss_model','equations','models','gaps','ambiguities','notes','stock','topology','match','library'}
+       'params','curves','loss_model','equations','models','gaps','ambiguities','notes','stock','topology','match','library','function'}
+# What an `ic` record's part does, where that is one of these
+FUNCTIONS = ('amplifier','logic','can','rs485','motor driver','memory','rtc','sensor','converter','usb or ethernet','port expander','led')
 # What an entry of `ambiguities` is about: the maker's model against its data sheet, a figure against a table, two places of the
 # documents, versions of the part that share a name, or a value that holds at another condition than the reader may expect
 AMBIGUITIES = ('model','figure','document','variant','condition')
@@ -421,6 +423,7 @@ def check(record,path=None):
     said = {(k,m) for a in doubts if isinstance(a,dict) and a.get('kind')=='model' for k in a.get('keys',[]) for m in a['keys']}
     for k,m in ([] if bad else model_pairs(record)):
         need((k,m) in said or not differs(params[k],params[m]),f'params.{m} lies outside params.{k}: say so in ambiguities (library.annotate writes the entry)')
+    need('function' not in record or kind in ('ic','driver') and record['function'] in FUNCTIONS,'function: one of '+', '.join(FUNCTIONS)+', of an ic or a driver only')
     need(set(record)<=TOP,'unknown top-level fields '+str(sorted(set(record)-TOP)))
     return bad
 

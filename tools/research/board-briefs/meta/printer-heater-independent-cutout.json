@@ -1,0 +1,78 @@
+{
+ "slug": "printer-heater-independent-cutout",
+ "title": "Separate heat cut-out for 3D printers left running overnight",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-21",
+ "length_band": "medium",
+ "summary": "Firmware-free latching over-temperature cut-out with two thermistor channels and a relay breaking a 24 V, 15 A heater feed.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Thermal_cutoff",
+   "what": "Opened: single-use fuses, thermal switches, and why manual reset is used where unattended restart is hazardous"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/MarlinFirmware/Marlin/bugfix-2.1.x/Marlin/src/module/thermistor/thermistor_5.h",
+   "what": "Opened: table for the common 100 k glass-bead thermistor with 4.7 k pull-up, marked top rating 300 C"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/MarlinFirmware/Marlin/bugfix-2.1.x/Marlin/Configuration.h",
+   "what": "Opened: firmware default limits of 275 C hot end and 150 C bed, 5 C minimum"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf",
+   "what": "Opened: PCB relay family with a high-capacity type rated 16 A at 24 VDC resistive, about 0.4 W coil; confirms feasibility"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "high-current",
+  "thermal",
+  "long-cable"
+ ],
+ "distinct_because": "Fail-safe reasoning on every part of a small analog circuit, with a broken sensor that resembles a cold one and contacts that may weld.",
+ "size_class": "S",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "24 V in; low-voltage analog rail",
+ "max_current_A": 15,
+ "named_parts": [],
+ "good_design_must": [
+  "Relay energised to run, so loss of supply or drive opens the feed",
+  "Contacts rated for at least 15 A at 24 VDC with margin at 50-60 C ambient",
+  "Separate over-temperature thresholds suited to about 94 ohm and about 2.3 kohm, not one shared divider",
+  "Open-lead threshold clear of about 250 kohm at 5 C, with leakage and input bias considered",
+  "Latch that powers up tripped, and a reset that cannot override a live fault or a held button",
+  "Second series break, or welded-contact detection at power-up that refuses to start and shows it",
+  "Filtering that ignores heater switching noise yet trips inside 2 s",
+  "Copper and terminals sized for 15 A continuous with under 30 C rise; relay within its rated carry current and ambient limit at 50 C plus local heating",
+  "Lights and reset button usable with the electronics box closed"
+ ],
+ "traps": [
+  "Relay rated 16 A at 250 VAC but far less at DC",
+  "Reset button that defeats the trip while held",
+  "Sensor supply or comparator failure that reads as normal",
+  "Weld detector fooled by charge remaining in the mainboard capacitors"
+ ],
+ "left_open": [
+  "one relay with weld check or two contacts in series",
+  "comparator and latch parts",
+  "fuse or none, and rating",
+  "inrush handling",
+  "threshold accuracy method",
+  "indicator layout",
+  "terminal type",
+  "lights and button at the board edge or on a lead"
+ ],
+ "arithmetic": [
+  "24 V x 15 A = 360 W",
+  "5 milliohm of contact, terminals and copper: 15^2 x 0.005 = 1.1 W, plus about 0.4 W per coil",
+  "From the table with 4.7 k: count 17 of 1024 gives about 79 ohm at 300 C; 20 gives about 94 ohm at 290 C; 37 gives about 176 ohm at 250 C; so +/-10 C at 290 is roughly +/-16 %",
+  "Bed: count 336 at 130 C gives about 2.3 kohm",
+  "Cold: count 1000 at 10 C gives about 196 kohm, 1010 at 0 C gives about 339 kohm; about 250 kohm at 5 C",
+  "1.5 m sensor leads add well under 1 ohm to 94 ohm, under 1 C",
+  "290 +/-10 C tops out at the bead's 300 C rating and clears 260 C by 20 C",
+  "The idea's 300 C trip was lowered to 290 C because 300 C is the bead's limit",
+  "Relay example: 16 A at 24 VDC, 0.4 W coil, 85 C maximum ambient, so 35 C of room above a 50 C box"
+ ]
+}

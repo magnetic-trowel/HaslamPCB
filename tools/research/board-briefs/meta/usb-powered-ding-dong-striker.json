@@ -1,0 +1,59 @@
+{
+ "slug": "usb-powered-ding-dong-striker",
+ "title": "Ring an old two-tone chime from a USB port",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-10",
+ "length_band": "terse",
+ "summary": "USB-C powered striker that stores a few joules and fires the two solenoids of an old mechanical door chime.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Doorbell",
+   "what": "Opened: plunger strikes one bar and the spring return strikes the other; separate rear-door terminal; 6 to 24 V transformers"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "inductive-load",
+  "long-cable",
+  "surge-esd"
+ ],
+ "distinct_because": "A 30 W pulse from a 2.5 W source: the job is current-limited charging, consistent strike energy and quick solenoid release.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in; roughly 20-25 V storage",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Input current limited below 500 mA in every state, including charging an empty store when the boost inductor and diode would otherwise pass current freely",
+  "USB-C sink resistors on both CC pins",
+  "Storage of about 3 J with acceptable voltage sag and low series resistance",
+  "Strike inhibited until the store is charged, with the second request remembered",
+  "Hardware limit on coil on-time that holds with a stuck button or stalled logic",
+  "Coil turn-off clamped at a raised voltage for quick current decay, within the switch rating",
+  "Button inputs filtered and protected for 15 m of wire beside mains",
+  "Coil switches held off during power-up and power-down"
+ ],
+ "traps": [
+  "Boost converter passing uncontrolled inrush into thousands of microfarads through its diode",
+  "Plain freewheel diode across the coil slowing the release",
+  "High-impedance button inputs that ring from coupled mains transients",
+  "Capacitor voltage rating with no margin"
+ ],
+ "left_open": [
+  "storage voltage and capacitance",
+  "charging circuit",
+  "timing by logic or microcontroller",
+  "input filtering",
+  "strike-length adjustment",
+  "indicator",
+  "board size"
+ ],
+ "arithmetic": [
+  "16 V / 8 ohm = 2 A; 32 W x 60 ms = 1.9 J",
+  "12 mF at 22 V holds 2.9 J; into 8 ohm for 60 ms (time constant 96 ms) it delivers about 2.1 J, first current 2.75 A, falling to about 11.8 V",
+  "Refill 2.1 J / 0.8 = 2.6 J from 5 V x 0.45 A = 2.25 W: about 1.2 s, inside 2 s",
+  "First charge 2.9 / 0.8 / 2.25 = 1.6 s"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "crank-dip-filler-dashcam-cb",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-02",
+ "length_band": "short",
+ "summary": "In-line 12 V box that passes the battery straight through and boosts to at least 9 V at 2 A only while the engine cranks.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.electronicdesign.com/markets/automotive/article/21123115/easy-cost-effective-pre-booster-for-automotive-cold-crank-conditions",
+   "what": "cold crank can take the battery to about 3 V; a pre-booster is needed only for a tiny share of the time, so it should cost little loss or EMI otherwise"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5150-q1.pdf",
+   "what": "an automotive boost controller with a 15 uA standby and automatic wake-up at a set output voltage shows the idle-current and handover goals are realistic"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "automotive-transient",
+  "high-current",
+  "surge-esd",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The converter is idle almost always, so the design is about a low-loss silent pass path and a clean handover both ways, not about regulated output.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "12 V vehicle battery in (3-16 V, 26 V jump, 35 V clamped dump); output follows battery, 9 V minimum in crank",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Pass path drop at most 0.15 V at 2 A including reverse protection, so MOSFETs rather than a series diode",
+  "Pass path blocks current from boosted output back to the battery, including through a body diode",
+  "Boost inductor, switch and current limit sized for over 4 A average input at 5 V plus ripple",
+  "Boost starts early enough, or output capacitance is large enough, that the output stays above 9 V during a 12 to 5 V fall in 5 ms",
+  "Hysteresis or a minimum boost time to stop chattering",
+  "Converter fully static when passing through; total idle current below 100 uA",
+  "Reverse battery blocked; parts rated for 35 V dump plus clamped spikes",
+  "Control supply still works at 5 V input and recovers from 3 V without latching"
+ ],
+ "traps": [
+  "Boosting through a diode that then stays in the pass path and wastes over 1 W",
+  "Pass MOSFET body diode feeding the boosted output back into the battery",
+  "Waking the converter only after the output has already dropped below 9 V",
+  "Divider and surge-protection leakage using up the 100 uA"
+ ],
+ "left_open": [
+  "dip detection method",
+  "boost controller and frequency",
+  "whether pass and boost paths share parts",
+  "enclosure and board length",
+  "battery threshold for boosting"
+ ],
+ "arithmetic": [
+  "9 V x 2 A = 18 W; at 5 V and 88% input is 20.5 W, 4.1 A; loss about 2.5 W for up to 10 s, 25 J",
+  "At 6 V input: 3.4 A",
+  "0.15 V x 2 A = 0.3 W in pass-through, 75 mohm total",
+  "12 to 5 V in 5 ms is 1.4 V/ms; from a 10 V detection point there is about 0.7 ms before 9 V",
+  "100 uA is 0.88 Ah a year",
+  "5 A fuse carries 4.1 A for 10 s"
+ ],
+ "title": "Crank dip filler for a dashcam or CB radio"
+}

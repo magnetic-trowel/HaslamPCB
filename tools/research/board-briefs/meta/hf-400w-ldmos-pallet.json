@@ -1,0 +1,74 @@
+{
+ "slug": "hf-400w-ldmos-pallet",
+ "title": "400 W amplifier pallet for the HF bands and 6 metres",
+ "domain": "rf-transmit",
+ "idea_id": "rf-transmit-01",
+ "length_band": "short",
+ "summary": "Push-pull MRF300 RF pallet, 1 W in and 400 W out from 1.8 to 54 MHz on 48 V, hardened against the gate and imbalance failures of kit amplifiers.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://pa0nhc.nl/A600/problems.htm",
+   "what": "Opened. Failure list, +17 V gate pulse at supply switch-on, 400 W at 48 V x 15 A = 56 %, 0.9 A idle for linearity, 1 W drive"
+  },
+  {
+   "url": "https://qrpblog.com/2019/12/a600-v2-0-amplifier-module-changes-and-improvements/",
+   "what": "Opened. All-top parts, continuous bottom ground on the heatsink, limited bias range, sensor port"
+  },
+  {
+   "url": "https://www.farnell.com/datasheets/2645212.pdf",
+   "what": "Opened. MRF300AN/BN datasheet: gate -6/+10 V, 0.55 C/W, 175 C junction, 133 V drain, threshold 1.7-2.7 V, 27 dB gain at 27 MHz, source on tab"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-current",
+  "thermal",
+  "mechanical-constraint",
+  "emi-source"
+ ],
+ "distinct_because": "Broadband balanced low-impedance RF at 15 A with more than 300 W of heat, where survival of the gates matters more than peak power.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "48 V; on-board low-voltage bias and sensor supply",
+ "max_current_A": 17,
+ "named_parts": [
+  "MRF300AN",
+  "MRF300BN"
+ ],
+ "good_design_must": [
+  "Gates clamped or biased so supply switch-on and a 5 W drive burst stay inside -6/+10 V",
+  "Bias range limited so no trimmer position overdrives idle, temperature compensated from the heatsink, off by default when the transmit line is open",
+  "Output transformer ratio giving about 5-6 ohm drain to drain, with core and winding flux checked at 1.8 MHz",
+  "Drain feed that forces balance and does not saturate at 15 A",
+  "Gate damping and feedback for flat gain and no VHF oscillation",
+  "Tabs bolted directly to the heatsink with low-inductance source connection and unbroken bottom ground in contact with the sink",
+  "Capacitors in the RF path rated for RF current and voltage",
+  "Sensor outputs filtered against strong RF and limited to 0-5 V"
+ ],
+ "traps": [
+  "Assuming 0.55 C/W leaves room for an insulating pad",
+  "Bias regulator dumping a pulse through the feed resistors when 48 V appears",
+  "Common-mode output choke with too little impedance at 1.8 MHz",
+  "Underside parts or tall solder joints that stop the board sitting flat"
+ ],
+ "left_open": [
+  "transformer types and ratios",
+  "feedback and gain levelling",
+  "bias supply from 48 V",
+  "drive limiter method",
+  "current sensing method",
+  "linearity target figure",
+  "connector types",
+  "over-temperature action, which belongs to the control box"
+ ],
+ "arithmetic": [
+  "48 V x 15 A = 720 W; 400/720 = 56 %; heat 320 W, 160 W per device",
+  "160 W x 0.55 C/W = 88 C rise; case at 85 C gives 173 C junction, just under 175 C",
+  "1 W to 400 W = 26 dB; device gain about 27-28 dB at 27-40 MHz, so little is left for transformer loss, damping and feedback; 2 W allowed on 6 m = 23 dB, where gain is lowest",
+  "A 1:9 transformer: 5.6 ohm drain to drain, 2 x 43^2 / 5.6 = 660 W ceiling, so 400 W is backed off; 1:4 gives about 300 W with 43 V swing",
+  "Idle 2 x 0.9 A x 48 V = 86 W while keyed"
+ ],
+ "notes": "MRF300AN/BN show zero stock at JLCPCB and one distributor listing reported last-time-buy, so the customer supplies and fits them. The 85 C case limit follows from the arithmetic and is tight; good designs should say so. Ferrites are hand wound."
+}

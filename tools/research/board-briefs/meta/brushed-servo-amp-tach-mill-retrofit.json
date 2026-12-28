@@ -1,0 +1,75 @@
+{
+ "slug": "brushed-servo-amp-tach-mill-retrofit",
+ "title": "Single-axis analog servo amplifier for an old CNC mill",
+ "domain": "motor-stepper-dc",
+ "idea_id": "motor-stepper-dc-24",
+ "length_band": "medium",
+ "summary": "Isolated-control analog velocity servo amplifier, 90 V 12 A continuous 25 A peak, for brushed DC axes with tach feedback.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.geckodrive.com/support/returned-energy-dump/",
+   "what": "opened: returned energy raises the bus and destroys drives near maximum voltage; one published dump circuit"
+  },
+  {
+   "url": "https://www.geckodrive.com/support/electromechanical-e-stop/",
+   "what": "opened: contactor and bus resistor brake the motor and discharge the capacitor in about half a second"
+  },
+  {
+   "url": "https://www.a-m-c.com/product/30a8/",
+   "what": "opened: a classic analog brushed servo drive now listed as discontinued"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-voltage",
+  "gate-drive",
+  "isolation-signal",
+  "low-noise-analog",
+  "safety-interlock"
+ ],
+ "distinct_because": "Millivolt creep accuracy from a tach must be carried across insulation beside a 120 V four-quadrant bridge, with analog-only loss-of-feedback detection.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "90-135 V DC bus, clamped at or below 160 V; +/-10 V command; isolated analog and gate supplies",
+ "max_current_A": 25,
+ "named_parts": [],
+ "good_design_must": [
+  "Four-quadrant H-bridge with devices rated well above the 160 V clamp level (200 V class) and shoot-through protection",
+  "Nested current and velocity loops in analog, with peak current time-limited to 2 s then folded back to 12 A",
+  "Fast hardware protection for output short circuit, separate from the average limit",
+  "Brake chopper with hysteresis sized for about 14 A at 160 V and overvoltage shutdown if the resistor is absent",
+  "Reinforced-class insulation and creepage between bus side and trim pots, command, tach and relay",
+  "Total tach-referred offset drift well below 3.5 mV over 40 C, with the isolation element inside a loop where its offset does not matter or a low-drift type",
+  "Tach loss, short and reversal detected against motor voltage or current within 50 ms",
+  "Bridge held off through supply ramp-up, brown-out and enable loss",
+  "Creepage chosen for a 160 V working voltage in an oily (pollution degree 3) cabinet"
+ ],
+ "traps": [
+  "Isolation amplifier offset in the velocity path makes the axis creep",
+  "Tach-loss check that only looks for zero volts, tripping at rest or missing a short",
+  "Relying on the cabinet capacitor to absorb regenerated energy",
+  "Bootstrap gate supply that collapses at long 100 % duty or at standstill start"
+ ],
+ "left_open": [
+  "where the isolation barrier sits and what crosses it",
+  "current sensing method",
+  "modulation scheme",
+  "tach-fault detection method",
+  "control supply topology",
+  "fault reset",
+  "brake resistor value"
+ ],
+ "arithmetic": [
+  "Kt about 90 V / 209 rad/s = 0.43 Nm/A; 25 A gives 10.7 Nm",
+  "Assumed inertia 0.01 kg m2 at 209 rad/s: 219 J; stop takes about 0.2 s at 25 A",
+  "Assumed 10 mF from 120 to 160 V: 0.5 x 0.01 x (25600-14400) = 56 J, about a quarter",
+  "Peak returned power 90 V x 25 A = 2.25 kW, 14 A at 160 V",
+  "7 V/1000 rpm x 0.5 rpm = 3.5 mV",
+  "Runaway: 10.7/0.01 = 1070 rad/s2 x 50 ms = 54 rad/s = 510 rpm",
+  "Bridge conduction at 12 A through two devices of 20 mohm hot: 5.8 W; switching roughly 3-6 W; suits a plate without a fan",
+  "Tach range 3-20 V/1000 rpm at 2000 rpm: 6-40 V full speed",
+  "At the 3 V/1000 rpm end 0.5 rpm is only 1.5 mV, so the lowest-output tach sets the drift target"
+ ]
+}

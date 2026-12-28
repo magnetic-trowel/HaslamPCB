@@ -1,0 +1,64 @@
+{
+ "slug": "pool-target-magnet-ring-light",
+ "title": "Magnet-triggered ring light for underwater robot practice",
+ "domain": "src-student-teams",
+ "summary": "Round board with 16 addressable LEDs around a 3-axis magnetometer, powered and reporting over a 30 m cable, that goes dark when a robot holds a magnet at its centre.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://robonation.gitbook.io/robosub-resources/section-3-autonomy-challenge/3.2-task-descriptions/build-guide-underwater-magnetically-activated-light",
+   "what": "Existing module stack: 16 WS2812B, TLV493D, ESP32-C3, thermistor, 125 x 125 x 75 mm box, sensor 5-13 mm from the cover, 0.5 s hold, 1.5 mT threshold tests, competition unit powered from shore"
+  },
+  {
+   "url": "https://www.infineon.com/dgdl/Infineon-TLV493D-A1B6-DataSheet-v01_10-EN.pdf?fileId=5546d462525dbac40152a6b85c760e80",
+   "what": "Offset up to +/-1 mT, offset drift up to +/-1 mT, noise 0.1 mT rms, 2.8-3.5 V supply"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "odd-outline",
+  "long-cable",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "The trigger level is smaller than the sensor's worst-case zero error, so nearby magnetic parts, heat and height around one central sensor decide whether the board works.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "24 V in; 5 V, 3.3 V",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "WS2812B",
+  "TLV493D",
+  "ESP32-C3 module"
+ ],
+ "good_design_must": [
+  "A stated way to separate the magnet from sensor zero error and drift (tracked baseline, temperature correction or similar) that neither self-triggers nor absorbs a magnet held for 0.5 s",
+  "Magnetometer at the ring centre on the lid side, with inductor, connectors, steel hardware and module kept away or on the back",
+  "5 V supply good for about 1 A from 24 V after cable drop, with input protection for hot-plugging a 30 m cable",
+  "LED data level valid for 5 V WS2812B from a 3.3 V microcontroller",
+  "Magnetometer supply inside 2.8-3.5 V, with a way to reset or power-cycle it",
+  "RS-485 with surge protection and termination provision",
+  "Temperature sensing that lets firmware shut off the LEDs, and access to a programming port"
+ ],
+ "traps": [
+  "Assuming LED current is the main magnetic error while a buck inductor or steel screw sits beside the sensor",
+  "Tall connector or module on the lid side, which prevents the 5 mm sensor distance",
+  "Driving 5 V WS2812B data directly from 3.3 V"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-student-teams-19",
+ "left_open": [
+  "cable connector",
+  "programming port type",
+  "supply topology",
+  "board mounting",
+  "how the sensor zero is tracked",
+  "whether RS-485 is terminated on the board"
+ ],
+ "arithmetic": [
+  "Single colour: 16 x up to 20 mA = 0.32 A at 5 V = 1.6 W; full white 16 x 60 mA = 0.96 A = 4.8 W",
+  "Cable: about 2.4 W at 24 V = 0.1 A; 60 m of 0.22 mm2 loop is about 5 ohm, 0.5 V drop; full white about 0.26 A, 1.3 V drop",
+  "LED field check: 0.96 A in a 30 mm radius loop gives about 20 uT, 1.3 % of the 1.5 mT threshold, so the idea's claim that LED current masks the trigger does not hold; the sensor's 1 mT offset plus 1 mT drift does"
+ ]
+}

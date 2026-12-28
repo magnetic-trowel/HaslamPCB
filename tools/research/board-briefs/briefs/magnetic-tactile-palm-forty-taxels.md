@@ -1,0 +1,15 @@
+# Magnetic touch-sensing palm for a robot hand
+
+A robot hand should notice that an object is about to slip before it drops it. For that we use skins, 2 to 3 mm sheets of silicone loaded with magnetised powder. When something presses or drags on the skin, the field beneath it changes, and an array of three-axis magnetometers under it tells us where and how. Published boards of this type have five sensors and cover a fingertip. We need a palm.
+
+The instrument is one flat board with forty sensors in an 8 by 5 grid, 8 mm between centres in both directions. We have been using the Melexis MLX90393 and our models are trained on its behaviour, so please keep it. The skin lies directly on the sensors and is changed weekly by a student with no tools beyond a hex key. That face must therefore carry the sensors and nothing taller than them; ideally nothing else at all. Everything else goes on the back, where we have 6 mm of depth. The outline may extend up to 6 mm beyond the outer sensor centres on three sides, and up to 20 mm on the wrist side, where the cable leaves and the electronics can spread out. Fixing screws may go in those margins.
+
+All forty sensors should be read at 250 complete frames per second, three axes each, with the readings in a frame taken within 1 ms of each other or at a fixed, known offset. Slip appears as small, fast differences between neighbouring sensors. We also want each sensor's temperature about once a second, because their offsets wander as the board warms up. Data should leave the board within 5 ms of being measured.
+
+The hand already has a CAN-FD bus (1 Mbit/s, 5 Mbit/s data) and a 5 V supply, both on one thin four-wire cable about 1 m long. The supply sags to 4.5 V when the fingers close, and it's shared with their motor drivers. The palm may draw up to 300 mA. It is one of several nodes and may or may not be the last on the bus. A USB port on the back, for bench work and firmware loading, would help.
+
+The difficulty is that this board can feel itself. By my estimate 100 mA flowing 2 mm from a sensor makes about 10 microtesla, above the sensor's own noise, and the magnetometers draw about 3 mA each only while they convert. A supply current that changes with the measurement pattern will look exactly like touch. I would like the board's own activity to contribute less than 1 microtesla of varying field at any sensor. A steady offset is harmless; we subtract it. The same thought applies to anything on the back that contains iron or nickel, or a magnetic core, since it will be sitting under a magnetised skin.
+
+The hand also turns in the Earth's field, about 50 microtesla, and the finger motors add their own. I would welcome a way to estimate that background separately from touch, provided it does not enlarge the palm.
+
+One bus shared by all forty would be far too slow; how you divide and address them is open, as are the processor and the supplies. We do the calibration and the learning on the robot's computer; the board only has to deliver clean, timed, raw data.

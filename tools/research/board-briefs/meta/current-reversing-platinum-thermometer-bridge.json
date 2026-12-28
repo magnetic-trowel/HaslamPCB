@@ -1,0 +1,76 @@
+{
+ "slug": "current-reversing-platinum-thermometer-bridge",
+ "title": "Four-channel platinum thermometer bridge for a bath calibration bench",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-05",
+ "length_band": "long",
+ "summary": "Four-channel DC resistance-ratio bridge for 25 and 100 ohm platinum probes with current reversal, constant self-heating on every channel and isolated USB.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.fluke.com/en-us/learn/blog/calibration/ac-versus-dc-truth",
+   "what": "Read: probe EMF typically under 10 uV, 25 uW Joule heating at 1 mA in 25 ohm, reversal every ten seconds or less, connectors and draughts as EMF noise sources"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1262.pdf",
+   "what": "Read: example converter, 7 nV rms at 2.5 SPS and gain 32 (table: 6-11 nV by filter), INL 3 ppm typical and 12 ppm maximum"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Resistance_thermometer",
+   "what": "From the idea list: four-wire schemes, reversal, probe classes"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "low-noise-analog",
+  "thermal-isolation",
+  "isolation-signal",
+  "long-cable"
+ ],
+ "distinct_because": "A multiplexed nanovolt ratio measurement where every probe must keep constant excitation power while unread, and the current itself changes sign every few seconds.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5 V USB; isolated analogue rails, 3.3 V logic",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "All probes carry equal-magnitude current at all times, with reversals too fast or symmetric to change heating",
+  "Probe and reference carry the same current, or a transfer scheme proven to ppm level; true four-wire sensing with excitation switches outside the sense path",
+  "Sense-path leakage and bias (switches, protection, amplifier) well below 1 nA at 28 C plus box rise, or cancelled",
+  "Converter noise and dwell plan showing 10 nV in one minute with four channels, reversal and settling time included",
+  "Linearity plan: near-equal comparison, scaling or interleaved reference, and stored correction to reach 5 ppm despite converter INL",
+  "Copper-to-copper terminals, paired sense joints at equal temperature, heat sources far from and symmetric to inputs",
+  "USB data and power isolated with low barrier capacitance and common-mode filtering of the converter",
+  "Input RF and 50/60 Hz filtering that settles fully after each reversal; digital filter rejects mains",
+  "Open-lead detection that does not add leakage or current during measurement"
+ ],
+ "traps": [
+  "Switching the excitation current with the multiplexer and recreating the self-heating creep",
+  "Taking the converter at 25 mV of a much larger span and ignoring INL",
+  "Protection diodes on sense lines whose leakage tracks temperature",
+  "Large filter resistors that turn picoamps to nanoamps of bias into offset and slow the settling after reversal",
+  "Isolated DC-DC beside the input terminals"
+ ],
+ "arithmetic": [
+  "25 ohm x 0.0039 = 0.098 ohm/K; at 1 mA 98 uV/K; 0.1 mK = 9.8 nV = 0.39 ppm of 25 mV",
+  "100 ohm: 0.39 ohm/K, 390 uV/K; 100 nV = 0.26 mK",
+  "1 ppm of ratio = 0.26 mK near 0 C for either value; 5 ppm = 1.3 mK, so sub-millikelvin is promised only for comparison",
+  "PT385 ratios: 0.843 at -40 C, 1.573 at 150 C",
+  "Power: 25 uW and 100 uW at 1 mA; 1.414 mA doubles it",
+  "Largest signal: 157 ohm x 1.414 mA = 222 mV; five 100 ohm elements in series at 150 C with 16 leads x 2 ohm: (4 x 157 + 100 + 32 + reference leads) x 1.414 mA is about 1.1 V, feasible as a string",
+  "Johnson noise 25 ohm 0.64 nV/rtHz, 100 ohm 1.3 nV/rtHz; negligible against 10 nV over a minute",
+  "Converter at 7-11 nV rms per 0.4 s reading; ten effective readings per channel per minute give 2.2-3.5 nV, leaving room for the reference reading and drift",
+  "40 s cycle / 4 channels = 10 s each for both polarities, settling and reference"
+ ],
+ "left_open": [
+  "series string or standby sources for constant heating",
+  "converter and ratio method",
+  "processor and which side of the barrier it sits on",
+  "terminal type",
+  "how linearity is corrected",
+  "behaviour of other channels on an open probe"
+ ],
+ "notes": "The idea asked for sub-millikelvin throughout; absolute ratio over the full span was relaxed to 5 ppm with correction because available converters have ppm-level INL. ADS1262 and AD7177-2 are both stocked at JLCPCB. Low-thermal terminals are likely hand fitted."
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "four-latching-relays-fail-open",
+ "title": "Four latching relays that let go when the power does",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-11",
+ "length_band": "short",
+ "summary": "Firmware-free four-channel latching relay board with level inputs, near-zero holding power, and stored energy to open every contact when 5 V is lost.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5rl_uk.pdf",
+   "what": "Opened: latching power relay, 5 V coil 120 mA single or 150 mA double winding, 30 ms minimum pulse, 10 ms set/reset, must-reset 70 % of rated voltage"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6c.pdf",
+   "what": "Opened: smaller latching power relay, 5 V coil 40 mA single or 56 mA double winding"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Relay",
+   "what": "Opened: latching relays change on a pulse and hold position without power"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "battery-ultra-low-power",
+  "safety-interlock"
+ ],
+ "distinct_because": "A device chosen because it ignores power loss must be forced to respond to it, from stored charge, even when the supply sags slowly.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "5 V supply; 3.3 V or 5 V logic; 12/24 V DC contacts",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reservoir sized for four resets at the chosen coil current and pulse, with the coil still above its must-reset voltage after switch drops",
+  "Reservoir isolated from the 5 V input so a shorted or sagging supply cannot drain it",
+  "Defined trip threshold with hysteresis, set high enough that the reservoir is still full enough during a minutes-long sag",
+  "Once started, a power-loss reset completes on all channels, then the state is rebuilt from the inputs",
+  "No set pulse until the reservoir is charged; a reset at power-up",
+  "Reservoir charging current limited so the total stays below 500 mA, including simultaneous pulses",
+  "Standby below 200 uA including monitor, logic, input pull-downs and capacitor leakage",
+  "Contacts and any contact suppression suited to 5 A DC inductive loads at 24 V"
+ ],
+ "traps": [
+  "Edge-triggered reset that never fires on a slow sag",
+  "Reservoir sharing the rail through a plain diode so storage starts well below 5 V",
+  "Counting on relays remembering their state and never re-reading the inputs",
+  "Relay rated 5 A only for AC, used on 24 V DC pump",
+  "Large electrolytic whose leakage alone can exceed 200 uA"
+ ],
+ "left_open": [
+  "single or double coil relays",
+  "storage type, capacity and voltage",
+  "coils together or in turn",
+  "how the inputs are compared with the relay state",
+  "contact suppression",
+  "indicators",
+  "board size"
+ ],
+ "arithmetic": [
+  "Four ordinary coils at 0.4 W = 1.6 W, 38 Wh per day; standby here 5 V x 200 uA = 1 mW",
+  "5 V, 150 mA, 30 ms: 4.5 mC per relay, 18 mC for four; 4.7 mF would fall 3.8 V, 22 mF falls 0.8 V",
+  "With 56 mA coils: 6.7 mC, 10 mF falls 0.7 V",
+  "Must-reset 70 % of 5 V = 3.5 V cold, about 4 V with a warm coil",
+  "Leakage limit of 0.01 CV for a 22 mF 6.3 V electrolytic is about 1.4 mA, so the storage type decides the standby figure",
+  "Four 150 mA coils together take 600 mA, more than the 500 mA supply; pulse from storage or in turn",
+  "Recharging 22 mF to 5 V at 200 mA takes 0.55 s",
+  "Original idea assumed 40 mA coils and 4.7 mF; corrected because common power latching relays need more",
+  "In turn: 4 x 30 ms = 120 ms, inside 0.5 s"
+ ]
+}

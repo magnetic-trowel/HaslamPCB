@@ -1,0 +1,75 @@
+{
+ "slug": "oil-soaked-buoyancy-pump-driver",
+ "title": "Pump and valve driver that runs soaked in oil at 6000 metres",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-11",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Pressure-tolerant 24 V three-phase pump and latching valve driver with isolated RS-485, immersed in mineral oil at 600 bar.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pressure-tolerant_electronics",
+   "what": "Opened: table of tolerant and intolerant component types"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Argo_(oceanography)",
+   "what": "Opened: floats force mineral oil into a bladder; deep floats reach 4000 or 6000 m"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1902.03112",
+   "what": "Opened: fully oil-immersed buoyancy drive with hall-sensored brushless motor and lithium pack; motor drew about five times more current in oil than in air"
+  },
+  {
+   "url": "https://www.a-m-c.com/experience/industries/electric-mobility/underwater-camera-control/",
+   "what": "Search summary: a standard servo drive failed at 6000 m pressure until its capacitors were changed for a pressure-tolerant type"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "harsh-environment",
+  "high-current",
+  "gate-drive",
+  "isolation-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Every part must be free of internal voids at 600 bar, which removes the usual bulk capacitors, crystal and fuse from a motor drive.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "21-29.4 V pack; 5 V and 3.3 V logic; isolated 5 V bus side",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "No aluminium electrolytic, crystal can, lidded cavity package, sealed relay or hollow fuse anywhere; uncertain parts listed",
+  "Bulk capacitance from ceramic, film or solid types, sized with DC bias loss and damped against the half-metre pack lead",
+  "Voltage clamp or rating margin for motor deceleration and hot-plug without electrolytics",
+  "Internal silicon oscillator accurate enough for 115200 baud over 0-30 C, with margin or correction for pressure shift",
+  "Hardware current limit at or below 20 A in the motor leads",
+  "On-board stored energy, decoupled from the pump bridge, for one full valve-close pulse after pack loss",
+  "Isolated RS-485 with the wake path working inside a 100 uA pack budget",
+  "Oil access under and around large parts and no trapped-air pockets"
+ ],
+ "traps": [
+  "MEMS oscillators, cavity sensors or optical isolators assumed solid",
+  "Counting nominal ceramic capacitance at 29 V",
+  "Hall supply, dividers and leaky tantalum reserve left powered during sleep",
+  "Valve-close reserve drained by the pump bridge when the pack sags"
+ ],
+ "left_open": [
+  "MCU, gate driver and MOSFETs",
+  "commutation scheme",
+  "overcurrent protection method",
+  "how valve-close energy is stored",
+  "isolator type and wake scheme",
+  "connectors or solder pads",
+  "link timeout and pack-sag threshold",
+  "PWM frequency (motor inductance and pole count not given, so it should be adjustable)"
+ ],
+ "arithmetic": [
+  "180 cm3 x 60 MPa = 10.8 kJ; at 40 % overall efficiency 27 kJ; at 150 W this takes 180 s",
+  "150 W / 21 V = 7.1 A pack current",
+  "7.5 Wh per ascent",
+  "Sleep 100 uA x 240 h x 26 V = 0.6 Wh, under a tenth of one ascent",
+  "Valve pulse 24 V x 1 A x 30 ms = 0.72 J; ceramics falling from 21 to 18 V would need over 10 mF, so store it at higher voltage: 50 to 25 V needs about 0.8 mF, 1 mF at 80 % converter efficiency; or solid tantalum at 28 V feeding a boost that runs down to 8 V needs about 2.5 mF at 80 % efficiency, roughly 17 parts of 150 uF"
+ ]
+}

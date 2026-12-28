@@ -1,0 +1,65 @@
+{
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-14",
+ "summary": "In-line supercapacitor bridge that keeps a 12 V, 15 W router running through ten-second mains cuts and recharges within the adapter's spare current.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/25107-single-supercapacitor-ups-for-raspberry-pi",
+   "what": "Opened: supercap backup project; energy from start and end voltage, balancing burden of series cells, clean power-off and restart when input returns"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Supercapacitor",
+   "what": "Opened: general background on cell voltage, balancing and ageing"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "redundancy",
+  "hot-swap",
+  "high-current"
+ ],
+ "distinct_because": "The charger must live on whatever the router leaves of a small adapter, and the takeover threshold sits in a narrow gap between a low adapter and the router minimum.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "12 V +/-5 % in; capacitor bank (designer's choice, e.g. 7.5 V falling to 3.5-4 V); 12 V nominal out",
+ "max_current_A": 5.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Bank energy covers about 170 J delivered to the converter after a 20 % capacitance loss, with ESR drop included",
+  "Changeover keeps the output above 10.8 V at 15 W, with a converter already running or enough output capacitance to cover its start",
+  "Charge current is reduced by measured input current (or fixed safely below the headroom) so the total stays under 1.8 A",
+  "Reverse blocking towards the adapter and low-drop forward path",
+  "Balancing or per-cell voltage limiting that holds with mismatched cells",
+  "Clean undervoltage cut-off with latch-off or hysteresis, one restart on mains return",
+  "Converter, inductor and connectors sized for the input current at the lowest bank voltage",
+  "Router path is available with the bank at 0 V"
+ ],
+ "traps": [
+  "Sizing the bank for new capacitors: three 25 F cells give 183 J new but only 147 J after ageing",
+  "Takeover threshold set above 11.4 V, so a low adapter triggers it, or so low that diode drop puts the router under 10.8 V",
+  "Charging a flat bank directly from the adapter and collapsing it",
+  "Bank voltage recovering when the load is cut, causing repeated restarts"
+ ],
+ "left_open": [
+  "cell count and size",
+  "converter topology",
+  "diode or MOSFET path",
+  "balancing method",
+  "analogue or small microcontroller",
+  "box size"
+ ],
+ "arithmetic": [
+  "15 W x 10 s = 150 J; at 88 % = 170 J from the bank",
+  "3 x 25 F: 8.33 F, 7.5 to 3.5 V = 183 J; aged 20 % = 147 J, not enough. 3 x 50 F aged: 13.3 F, 7.5 to 4 V = 268 J, enough with ESR loss",
+  "At 4 V bank: 17 W / 4 V = 4.3 A; at 3.5 V: 4.9 A",
+  "Router 15 W / 12 V = 1.25 A; 1.8 - 1.25 = 0.55 A x 12 = 6.6 W; at 85 % 5.6 W into bank; 170 J / 5.6 W = 30 s, inside a minute",
+  "Low adapter 11.4 V: 15 / 11.4 = 1.32 A, 0.48 A spare = 5.5 W, 4.7 W into bank; 170 J in 36 s, still inside a minute",
+  "Loss while bridging about 2 W for 10 s: negligible heating",
+  "Takeover window: 11.4 V lowest adapter against 10.8 V lowest router = 0.6 V"
+ ],
+ "slug": "router-ten-second-mains-bridge",
+ "title": "Ten seconds of power for the router when the lights flicker",
+ "length_band": "short"
+}

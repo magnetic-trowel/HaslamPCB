@@ -1,0 +1,73 @@
+{
+ "slug": "aluminium-core-reflow-plate-heater",
+ "title": "Aluminium-core board that is the heating plate for low-temperature reflow",
+ "domain": "workshop-tools",
+ "summary": "Single-layer aluminium-core PCB forming an 80 x 70 mm, 95 W reflow heater with embedded sensing and thermal cut-off provision.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/03/18/diy-reflow-plate-runs-on-usb-power-delivery/",
+   "what": "opened: 80 x 70 mm working area, 100 W USB PD, metal-core heater for Sn42Bi58 at 138 C"
+  },
+  {
+   "url": "https://hackaday.com/2022/03/10/reflow-hotplate-teardown-uncovers-the-bare-minimum/",
+   "what": "opened: complaints about a plate that was not flat and had suspect grounding"
+  },
+  {
+   "url": "https://jlcpcb.com/pcb-fabrication/metal-core-pcb",
+   "what": "opened: aluminium core is one layer, 1 oz, up to 1.6 mm, all holes non-plated"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "high-current",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board is almost entirely copper geometry: resistance, heat distribution and sensor routing must all be solved in one layer on a conductive core.",
+ "size_class": "S",
+ "est_parts": 8,
+ "est_layers": 1,
+ "voltages": "up to 20 V heater; low-voltage thermistor pairs",
+ "max_current_A": 6.5,
+ "named_parts": [
+  
+ ],
+ "good_design_must": [
+  "Heater resistance about 4 ohm at 160 C and 2.6 ohm at 20 C, with stated tolerance",
+  "Heater track covers the usable area evenly, with a justified treatment of edges, corners and terminal region",
+  "Sensor pairs reach the pads without crossing the heater or leaving a cold strip or hot neck",
+  "Bare-metal or insulated work face with all joints and parts away from it",
+  "Non-plated mounting and terminal holes with clearance from live copper to the conductive core and screw heads",
+  "Series thermal cut-off with rating above 6.5 A and good contact to the plate",
+  "Joint alloy, wire insulation and parts rated above 175 C",
+  "No current crowding at bends or terminals",
+  "Laminate and solder mask temperature rating checked against 160-175 C and any shortfall reported"
+ ],
+ "traps": [
+  "Sizing resistance cold, giving only about 65 W hot",
+  "Putting terminals and thermistors on the work surface",
+  "Screws or lugs shorting copper to the aluminium core",
+  "Unheated terminal tab pulling one edge cold"
+ ],
+ "length_band": "short",
+ "idea_id": "workshop-tools-04",
+ "left_open": [
+  "copper side up or down",
+  "uniform or graded density",
+  "terminal type",
+  "cut-off model and mounting",
+  "sensor position",
+  "solder mask colour"
+ ],
+ "arithmetic": [
+  "Copper 0.39 %/K x 140 K = +55 %",
+  "20 V squared / 95 W = 4.2 ohm hot, 2.7 ohm cold; cold, the 95 W limit governs: 16 V and 5.9 A; uncontrolled it would be 7.4 A",
+  "85 W at 20 V = 4.7 ohm, 12 % above 4.2 ohm",
+  "A 5 A cold limit would force 4 ohm cold, 6.2 ohm hot and only 65 W, so a controller with a buck stage and 6.5 A output is assumed",
+  "1 oz copper 0.49 mohm/sq: 2.7 ohm = 5500 squares; on 56 cm2 with 0.3 mm gaps about 0.85 mm track, 4.7 m long, so one layer is feasible",
+  "Hold loss, both faces of a 100 x 85 mm plate: 170 cm2 x 15 W/m2K x 140 K = 36 W; at 95 W and about 20 W/m2K the equilibrium is near 300 C",
+  "Power density 95 W / 56 cm2 = 1.7 W/cm2; aluminium spreading makes an edge drop of a few degrees, so the idea's strong edge grading is left to the designer",
+  "Bare 100 x 85 x 1.6 mm plate about 33 J/K, so 95 W heats it at just under 3 K/s before losses",
+  "Fabricator page gives no maximum operating temperature; the published plate used the same process at bismuth temperatures. Confirm dielectric rating before ordering"
+ ]
+}

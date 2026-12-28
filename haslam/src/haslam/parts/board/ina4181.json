@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA4181",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA4181(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina181.pdf",
+   "revision": "SBOS793H, April 2017, revised November 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "95566456e31a7f66b855e1bde16497fac28c0d32def07b0de9174b24dd33fb65"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 105,
+   "max": 350,
+   "cond": "typical small-signal bandwidth by gain option: A1 350, A2 210, A3 150, A4 105 kHz",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  }
+ }
+}

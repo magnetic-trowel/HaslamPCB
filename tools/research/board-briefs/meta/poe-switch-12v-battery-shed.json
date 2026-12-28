@@ -1,0 +1,77 @@
+{
+ "slug": "poe-switch-12v-battery-shed",
+ "title": "Eight-port PoE+ switch that runs straight off a 12 V battery",
+ "domain": "ethernet-poe",
+ "summary": "Fanless eight-port gigabit PoE+ switch with a 120 W shared budget from a chassis-grounded 12 V battery, isolated PoE supply and priority shedding as the battery runs down.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/05/02/bypass-poe-and-power-your-starlink-terminal-directly/",
+   "what": "people run PoE-class gear from vehicle 12 V; boot loops when the vehicle voltage is slightly low"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps23881.pdf",
+   "what": "8-channel PSE controller datasheet: 44-57 V supply, 54 V nominal, 0.2 ohm sense, external FETs, 1 V/us slew limit on the supply, optoisolated I2C supported"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "Type 2 PSE: 30 W, 50-57 V at the port, 600 mA per pair"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "load dump mechanism; field decay makes it long and energetic"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "poe",
+  "power-isolated",
+  "high-current",
+  "automotive-transient",
+  "emi-source"
+ ],
+ "distinct_because": "A 15 A battery-side isolated converter shares a sealed fanless box with eight gigabit ports, while shedding must ignore winch sag yet act on a truly flat battery.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 4,
+ "voltages": "9-16 V in (6 V crank, 24 V jump start, 35 V load dump, reversed); about 54 V isolated PoE; 3.3 V and about 1 V logic",
+ "max_current_A": 16,
+ "named_parts": [],
+ "good_design_must": [
+  "Isolated converter giving at least 50 V at the ports at 120 W with 9 V input, sized for about 15-16 A input current",
+  "1500 V rated isolation from PoE side to battery and chassis, carried through feedback, PSE control, port magnetics and any Y capacitors",
+  "Input protection for 35 V load dump, 24 V jump start and reversed battery using low-loss parts and a replaceable fuse",
+  "Logic supply that rides through 6 V for 250 ms so the switch does not reset",
+  "Standards-compliant PSE detection and classification with a 120 W power budget and priority shutdown",
+  "Magnetics or jacks rated for 1000BASE-T with 600 mA per pair set, and surge protection on the PoE lines",
+  "Battery threshold judged over several minutes, so a one-minute 9 V dip sheds nothing, hysteresis, selectable chemistry and a cut-off state below 5 mA",
+  "Input and output filtering plus thermal path from converter parts to the case wall"
+ ],
+ "traps": [
+  "Non-isolated boost to 54 V, joining camera housings to battery negative by a second path",
+  "Shedding on a momentary winch sag",
+  "Series diode for reverse protection burning about 7 W at 15 A",
+  "Choosing 10/100 or non-PoE magnetics that saturate with port current"
+ ],
+ "length_band": "medium",
+ "idea_id": "ethernet-poe-02",
+ "left_open": [
+  "converter topology and frequency",
+  "switch chip and PSE controller",
+  "MCU, or none, for the shedding logic",
+  "shedding thresholds for each chemistry",
+  "surge level for outdoor runs",
+  "budget handling when a fifth 30 W device is plugged in",
+  "heat path to the case",
+  "jump-start duration and whether to run or only survive at 24 V"
+ ],
+ "arithmetic": [
+  "120 W / 0.90 = 133 W plus about 5 W logic = 138 W; 138/9 = 15.4 A, 138/12.8 = 10.8 A",
+  "Four ports x 30 W = 120 W; eight x 15 W = 120 W",
+  "120 W / 54 V = 2.2 A total; 30 W / 50 V = 0.6 A per port, 72 mW in a 0.2 ohm sense resistor",
+  "Heat: 13 W converter + about 5 W switch + 1-2 W PSE and input = about 20 W",
+  "5 mA x 24 h = 0.12 Ah per day after cut-off",
+  "Winch dips last up to a minute, shedding is judged over several minutes, so full power at 9 V and shedding do not conflict"
+ ],
+ "notes": "PSE and gigabit switch chips checked in JLCPCB stock: TPS23881A (125), TPS23861 (2312), RTL8370N-VB (6490). Jacks may need hand soldering."
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "lora-tank-node-v2",
+ "title": "Battery LoRa node for a submerged tank level probe",
+ "domain": "families",
+ "summary": "Hourly LoRaWAN tank level node with an on-board 868 MHz antenna, on one LiSOCl2 D cell, powering a 30 m two-wire 4-20 mA probe",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://wiki.dfrobot.com/Throw-in_Type_Liquid_Level_Transmitter_SKU_KIT0139",
+   "what": "typical submersible probe: 0-5 m, 4-20 mA, 12-36 V supply, 0.5 % overall accuracy, -20 to 70 C"
+  },
+  {
+   "url": "https://www.nkon.nl/de/amfile/file/download/file/307/product/3977",
+   "what": "LiSOCl2 D cell datasheet: 19 Ah at 3 mA, 200 mA max continuous, up to 400 mA pulse depending on life and temperature"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32wle5c8.pdf",
+   "what": "STM32WLE5: 868-915 MHz at 14 dBm draws about 26 mA from the low-power PA; 22 dBm needs the separate high-power PA output at 120 mA"
+  },
+  {
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/regional-limitations-of-rf-use/",
+   "what": "EU868 1 % duty cycle and 14 dBm ERP; US902-928 400 ms dwell and 30 dBm EIRP limits"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/swra227e/swra227e.pdf",
+   "what": "published 868/915 MHz meander PCB monopole: 38 x 25 mm, pi-match recommended at the feed"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-boost",
+  "rf-subghz",
+  "long-cable",
+  "surge-esd",
+  "antenna-pcb"
+ ],
+ "distinct_because": "The 868 MHz antenna is part of a 110 x 70 mm board that also holds a switching loop supply and the entry of a 30 m cable",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "3.6 V LiSOCl2 cell; about 3 V logic; roughly 15-24 V switched loop supply",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "STM32WLE5",
+  "ER34615-type D cell"
+ ],
+ "good_design_must": [
+  "Loop supply gives at least 12 V at the probe terminals at 20 mA after sense, protection and cable drops, and can still source above 20 mA so over-range is seen",
+  "Loop supply is fully disconnected when off: a plain boost would pass the cell voltage through its inductor and diode to the probe and cable",
+  "Energy buffering and/or inrush limiting sized so that probe start-up and radio bursts on a cold, passivated cell do not brown out the MCU",
+  "Current limit on the loop so a dead short is survived and reported; readings below 4 mA and above 20 mA are distinguishable",
+  "Sense element and reference drift together stay within about 16 uA equivalent from -20 to 50 C, including leakage of the surge clamps",
+  "Surge/ESD parts at the probe terminals with a defined, short discharge path back to loop negative (there is no earth rod to use) that avoids the MCU and radio areas",
+  "Reverse-polarity protection for the cell that costs little voltage and blocks any charging current",
+  "868 MHz PCB antenna at the top end with its clear area free of copper on every layer, 50 ohm feed, pi-match footprints, and enough ground below it"
+ ],
+ "traps": [
+  "Boost converter pass-through or feedback divider quietly drains the cell through the connected probe in sleep",
+  "Sizing for average current only and ignoring passivation, so the first loop start resets the MCU",
+  "Copying a reference antenna without its clearance and ground size, or running copper, cell leads or terminals beside it",
+  "Loop switcher running during the receive windows and masking the downlink"
+ ],
+ "length_band": "medium",
+ "idea_id": "lora-tank-node-v2",
+ "left_open": [
+  "loop voltage and converter topology",
+  "current sensing method and ADC (internal or external)",
+  "module or bare STM32WLE5",
+  "buffer capacitor type and size",
+  "how to measure cell voltage without a standing drain",
+  "antenna type (meander, inverted-F, helical trace), connector types, layer count"
+ ],
+ "arithmetic": [
+  "Loop worst case taken as 24 V x 20 mA = 0.48 W; at 80 % and 3.4 V that is 176 mA from the cell, under its 200 mA continuous rating when fresh but a hard step for a passivated or cold cell",
+  "Hourly read with 1.5 s of loop power: 0.90 J each, 0.64 Ah/year",
+  "LoRa SF10/125 kHz, 8 byte payload + 13 overhead: 371 ms, about 35 mA total: 0.03 Ah/year; receive windows <0.01 Ah/year",
+  "Sleep 15 uA: 0.13 Ah/year",
+  "Five years: 4.1 Ah + about 1 Ah self-discharge = 5 Ah of 19 Ah nominal; leaves margin for cold and pulse-load derating",
+  "5 mm of 5 m = 0.1 % = 16 uA of the 16 mA span",
+  "30 m cable, 60 m of 0.34 mm2 copper = 3.1 ohm, under 0.1 V at 22 mA",
+  "Duty cycle 0.371 s per 3600 s = 0.01 %, against 1 % in the EU sub-band",
+  "Quarter wave at 868 MHz is 86 mm, longer than the 70 mm top edge, so the element must be folded or meandered; a 38 x 25 mm meander leaves about 110 x 70 less 70 x 25 mm = 5950 mm2 for the circuit",
+  "Free-space loss over 2 km at 868 MHz is 97 dB; 14 dBm with a -3 dBi antenna and 0 dBi gateway arrives near -86 dBm, against about -132 dBm SF10 sensitivity"
+ ],
+ "family": "lora-tank-node",
+ "changed": "antenna: printed on the board inside the box instead of a connector, pigtail and external whip",
+ "expected_effect": [
+  "868 MHz PCB antenna fills a large part of the top edge with copper-free area on all layers (a published meander is 38 x 25 mm)",
+  "antenna connector removed, tuning/matching network at the feed",
+  "remaining circuitry compressed into the lower part, ground size and shape chosen to suit the antenna",
+  "cell leads, probe cable and tall metal kept to the bottom end"
+ ],
+ "should_not_change": [
+  "cell input, buffering and logic supply",
+  "loop converter, sense and fault detection circuits",
+  "probe terminals and surge protection on the bottom edge",
+  "programming header, serial, button, LED"
+ ]
+}

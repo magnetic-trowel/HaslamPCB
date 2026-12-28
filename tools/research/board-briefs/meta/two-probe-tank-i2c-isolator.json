@@ -1,0 +1,78 @@
+{
+ "slug": "two-probe-tank-i2c-isolator",
+ "title": "Isolated carrier for pH and conductivity probes in one tank",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-16",
+ "length_band": "short",
+ "summary": "Two-channel carrier giving a pH and a conductivity module separate quiet isolated supplies and I2C links to one controller.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://files.atlas-scientific.com/pH_EZO_Datasheet.pdf",
+   "what": "3.3-5.5 V supply, 18.3 mA max at 5 V, address 99, electrical isolation strongly recommended with other probes, flux short warning at probe pins"
+  },
+  {
+   "url": "https://files.atlas-scientific.com/EC_EZO_Datasheet.pdf",
+   "what": "50 mA max at 5 V, address 100, conductivity readings put interference into the water"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1540.pdf",
+   "what": "side 1: VIL 0.5 V max, VOL 0.57-0.8 V, 3.5 mA, 40 pF; side 2: 35 mA, 0.4 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Glass_electrode",
+   "what": "glass electrode resistance 50-500 Mohm"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "high-impedance",
+  "ground-partition",
+  "harsh-environment"
+ ],
+ "distinct_because": "Three isolated grounds meet again in the tank water, so the converters' common-mode current, not their output ripple, sets the pH error.",
+ "size_class": "S",
+ "est_parts": 42,
+ "est_layers": 2,
+ "voltages": "5 V in; two isolated rails between 3.4 and 5 V",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Atlas Scientific EZO pH circuit",
+  "Atlas Scientific EZO conductivity circuit"
+ ],
+ "good_design_must": [
+  "Three separate grounds with no copper crossing either barrier, including between the two module domains",
+  "Each module rail stays above 3.3 V at full load and tolerance, below 5.5 V",
+  "Low inter-winding capacitance converters and/or common-mode filtering, with the converter noise returned locally rather than through the water",
+  "Two isolators joined on the controller bus by their standard-level sides, not by the offset-low sides",
+  "Pull-ups on each side sized to the isolator's sink limit and to the module's supply",
+  "pH input and BNC centre guarded or kept clear of leakage, clean of flux, with a coating plan that leaves connectors open",
+  "BNC shells isolated from each other and from the controller ground",
+  "Total 5 V draw under 200 mA",
+  "Controller-side isolator logic recognises 3.3 V highs, for example from a small local 3.3 V supply, since the cable brings only 5 V"
+ ],
+ "traps": [
+  "One dual-output isolated converter whose outputs share a ground",
+  "Offset-low sides of two isolators tied together, so neither recognises the other's low",
+  "Nominal 3.3 V rail that falls below the module minimum",
+  "Judging the supply by differential ripple only",
+  "Controller side of the isolators run straight from 5 V, where a 3.3 V high is below the specified input threshold"
+ ],
+ "left_open": [
+  "isolated converter type and frequency",
+  "module rail voltage and post-regulation",
+  "isolator part",
+  "common-mode filtering",
+  "controller connector",
+  "board outline and coating"
+ ],
+ "arithmetic": [
+  "At 5 V modules: (18.3 + 50) mA x 5 V = 0.34 W; at 50% converter efficiency 0.68 W = 137 mA, plus isolators about 10 mA",
+  "0.01 pH x 59 mV/pH = 0.59 mV",
+  "0.59 mV across 100 Mohm is 5.9 pA, so leakage must be in the picoamp range",
+  "Isolator side 1 low output up to 0.8 V against 0.3 x 3.4 V = 1.02 V module threshold (0.3 VCC assumed): works on the module side",
+  "Side 1 low output 0.57-0.8 V exceeds side 1 VIL of 0.5 V: two side 1 pins cannot share a bus",
+  "ISO1540 side 2 VIH is 0.7 x VCC2: 3.5 V at 5 V, above a 3.3 V bus; 2.31 V at 3.3 V"
+ ]
+}

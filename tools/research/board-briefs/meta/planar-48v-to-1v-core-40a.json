@@ -1,0 +1,76 @@
+{
+ "slug": "planar-48v-to-1v-core-40a",
+ "title": "48 V straight to 1 V at 40 A, no 12 V in the middle",
+ "domain": "gap-power-dense",
+ "summary": "36-60 V to 1.0 V, 40 A core supply on one small board, about 6 W of loss at full load, planar transformer preferred.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/PMP4497",
+   "what": "single-stage 48 V to 1 V, 40 A half-bridge current-doubler, 45 x 26 x 11 mm, ER18 planar core"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tiduc72",
+   "what": "89.9 % full-load figure excludes controller and driver loss; fan advised above 20 A; 200 LFM; 3 % at a 10 A step of 2.5 A/us"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tiduc86",
+   "what": "efficiency curve including controller loss: about 89.3 % at 48 V and 40 A"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf",
+   "what": "100 V half-bridge GaN stage, 4.4 milliohm, a stocked successor class to the LMG5200"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-current",
+  "gate-drive",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Magnetics, rectifier and output copper all share a 6 W loss budget in 60 x 35 x 12 mm, where 0.1 milliohm costs 160 mW.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 6,
+ "voltages": "36-60 V in; 1.0 V out; 5 V gate drive; 3.3 V logic",
+ "max_current_A": 40,
+ "named_parts": [],
+ "good_design_must": [
+  "Loss budget that includes windings, rectifiers, inductors, core, copper, joints and control power, totalling about 6 W or less",
+  "Magnetics checked for flux at 60 V and duty at 36 V, with core part, gap and cut-outs stated",
+  "If a transformer is used: low leakage and secondary rectifiers merged with the secondary turn",
+  "Rectifier devices rated for the secondary voltage with ringing at 60 V in",
+  "Over-voltage detection independent of the main feedback, able to stop power before 1.3 V",
+  "Open or miswired remote sense does not raise the output",
+  "Input tolerates hot-plug overshoot above 60 V",
+  "Core cut-outs and 12 mm height respected"
+ ],
+ "traps": [
+  "Taking the reference design's 89.9 % as including control and drive loss",
+  "Vias and bolted joints left out of the 1 V resistance budget",
+  "Ringing on the rectifiers ignored",
+  "Choosing the original LMG5200, which had no JLCPCB stock when checked"
+ ],
+ "length_band": "terse",
+ "idea_id": "gap-power-dense-20",
+ "left_open": [
+  "primary topology and switching frequency",
+  "turns ratio and core",
+  "current doubler or other rectifier",
+  "controller and control loop",
+  "separate or integrated inductors",
+  "whether to use a transformer at all (isolation is not needed)",
+  "bias supply and start-up",
+  "current limit and thermal shutdown (not mentioned by the customer)"
+ ],
+ "arithmetic": [
+  "40 W out with 6 W lost = 87 % efficiency, 46 W in",
+  "36 V in: 1.28 A average",
+  "0.1 milliohm x 40 A squared = 160 mW, 4 mV",
+  "Reference measures about 89.3 % with controller loss at 48 V, 40 A = 4.8 W lost, so 6 W leaves 25 % more loss, in a larger outline (60 x 35 against 45 x 26 mm)",
+  "JLCPCB multilayer copper tops out at 2 oz, inner and outer",
+  "1 m/s = 197 LFM, matching the reference's 200 LFM",
+  "6 W into 40 °C air at 1 m/s: about 8-10 K/W for a 60 x 35 mm assembly gives 48-60 K rise, about 90-100 °C surface, less what the copper bars carry away"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "forge-two-colour-pyrometer-head",
+ "title": "Two-colour temperature head for a forge and induction heater",
+ "domain": "workshop-tools",
+ "idea_id": "workshop-tools-15",
+ "length_band": "terse",
+ "summary": "Round lens-tube board that amplifies both halves of a stacked Si/InGaAs detector over more than four decades, computes ratio temperature and drives 4-20 mA.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/k1713-05_etc_kird1040e.pdf",
+   "what": "Opened: areas 2.4x2.4 mm and 0.5 mm dia, 0.45 and 0.55 A/W, 300 Mohm shunt, dark currents, -40 to +70 degC"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Pyrometer",
+   "what": "Opened: ratio principle, gray-body assumption and its error on metals"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "picoamp",
+  "low-noise-analog",
+  "emi-sensitive",
+  "odd-outline",
+  "industrial-24v"
+ ],
+ "distinct_because": "Two photocurrents of very different span must keep an accurate ratio from nanoamps to over a hundred microamps in a hot 38 mm head beside an induction heater.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "18-30 V in; low-noise analogue rail, 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Hamamatsu K1713-05"
+ ],
+ "good_design_must": [
+  "Each photodiode held at near zero bias by a low-offset, low-bias-current amplifier, valid at 60 degC",
+  "Switched gain or logarithmic ranges covering about 4 nA to 140 uA (silicon) and 10 nA to 30 uA (InGaAs), with gain-step errors calibrated",
+  "Leakage from switches, protection and board surface at the summing nodes kept to tens of picoamps",
+  "Simultaneous or closely matched sampling so target motion does not alter the ratio",
+  "Temperature sensor by the detector for dark-current and response correction",
+  "Input filtering that prevents rectification of the heater's field, and sampling that rejects tens of kilohertz",
+  "Current output with compliance for 250 ohm plus cable at 18 V, with a fault state below 3.6 mA even if the processor stops",
+  "Reverse-polarity and surge protection on the 24 V and loop lines"
+ ],
+ "traps": [
+  "One fixed gain for the whole range",
+  "Reverse-biasing the photodiodes for speed, which adds dark current that doubles about every 10 degC",
+  "Fault behaviour that reports 4 mA and makes the heater add power",
+  "A noisy switching supply a few millimetres from nanoamp nodes"
+ ],
+ "left_open": [
+  "logarithmic or switched-gain front end",
+  "ADC and processor",
+  "supply arrangement",
+  "single disc or stacked boards",
+  "connector type",
+  "sourcing or sinking current output",
+  "below-range and over-range display behaviour"
+ ],
+ "arithmetic": [
+  "Planck integral, f/4 lens, 50 % optical transmission, emissivity 0.5: 2.4 mm square silicon (0.8-1.1 um) about 45 nA at 600 and about 140 uA at 1400 degC; 0.5 mm InGaAs (1.15-1.65 um) 0.13 uA and 31 uA",
+  "Ratio sensitivity 0.73 %/K at 600 and 0.20 %/K at 1400 degC: 5 K allows 3.7 %, 10 K allows 2.0 %",
+  "Smoke to one tenth: 4 nA silicon; 1 % is 40 pA",
+  "1 mV offset on 300 Mohm is 3 pA at 25 degC, about 40 pA at 60 degC if shunt resistance halves per 10 degC",
+  "Silicon dark current at 10 mV: 30 pA typical, 100 pA maximum at 25 degC; doubling per 10 degC gives 0.3-1.1 nA at 60 degC, against 4 nA of smoke-dimmed signal",
+  "Loop scale 16 mA / 800 degC = 20 uA per degC; 20 mA x 250 ohm = 5 V, well inside 18 V",
+  "The detector is not a JLCPCB stock part: hand fitted; its 70 degC limit leaves 10 degC margin",
+  "Assumes the hot target fills the larger silicon field of view; emissivity slope error is outside the electronics budget"
+ ]
+}

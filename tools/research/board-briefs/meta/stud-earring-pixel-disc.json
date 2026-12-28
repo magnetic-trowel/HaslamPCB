@@ -1,0 +1,74 @@
+{
+ "domain": "wearables",
+ "idea_id": "wearables-03",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Single-board 9 mm stud-earring LED matrix with at least 32 red pixels running from two LR521 cells.",
+ "sources": [
+  {
+   "url": "https://mitxela.com/projects/ledstud",
+   "what": "Opened: 52 0201 LEDs at 1 mm on 9 mm, two stacked 0.6 mm boards, two LR521 cells, case positive, wire negative, brownout resets, about 8 mA after tuning"
+  },
+  {
+   "url": "https://mitxela.com/projects/fluid-pendant",
+   "what": "Opened: diagonal charlieplexing halves via count; four-layer 0.8 mm board"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/379.pdf",
+   "what": "Opened: same-size silver cell, 14.5 mAh at a 68 kohm load, meant for continuous low drain"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "matrix-routing",
+  "double-sided",
+  "fine-pitch",
+  "odd-outline",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "Through vias must surface between LEDs on one face and between parts on the other, on a 9 mm disc fed by cells that sag at a few milliamps.",
+ "size_class": "M",
+ "est_parts": 42,
+ "est_layers": 4,
+ "voltages": "2.2-3.1 V from two button cells",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "LR521 cells (in the existing stud)"
+ ],
+ "good_design_must": [
+  "At least 32 LEDs of 0201 or similar size inside the prong margin at 1.3 mm pitch or finer",
+  "Matrix topology chosen to minimise pins and vias; seven charlieplexed lines suffice for 42 LEDs",
+  "Microcontroller specified and brownout set for operation below 2.2 V",
+  "Peak LED current limited and reservoir capacitance fitted on the back",
+  "Through vias in standard drill sizes, not in LED pads without filling",
+  "Board thickness plus tallest back part within 2.2 mm",
+  "Panel tabs placed so the finished edge is smooth, with fiducials on both sides",
+  "Reachable supply, ground and programming pads that cannot short to the metal housing"
+ ],
+ "traps": [
+  "A microcontroller with a 2.7 V minimum supply",
+  "Green, blue or white LEDs that need the full fresh cell voltage",
+  "Copper or parts, front or back, touching the positive housing or its prongs",
+  "Forgetting that a 9 mm round board needs a carrier panel for assembly"
+ ],
+ "left_open": [
+  "microcontroller",
+  "matrix scheme and whether series resistors are used",
+  "exact pixel count and pitch",
+  "layer count and board thickness",
+  "amount and type of reservoir capacitance",
+  "tab positions",
+  "contacts as pads or test points",
+  "animation content and brightness"
+ ],
+ "arithmetic": [
+  "6 x 6 grid less 4 corners = 32 pixels; at 1.3 mm the farthest centre is at 3.79 mm, plus 0.34 mm half diagonal = 4.13 mm, inside the 4.2 mm left by a 0.3 mm prong margin",
+  "7 lines charlieplexed = 7 x 6 = 42 LEDs",
+  "2 mA x 2 h = 4 mAh; the silver-oxide equivalent (379) is rated 14.5 mAh at tiny drain. LR521 is alkaline and holds less, and 2 mA is a heavy load for it, so the margin is modest and sag matters",
+  "Scanning one pixel at a time, LED current is bounded by one LED: about 1.5 mA plus 0.5 mA processor at low clock",
+  "0.8 mm board + 0.9 mm QFN = 1.7 mm, under 2.2 mm"
+ ],
+ "notes": "Pixel floor lowered from 52 to 32 so a single through-via board is realistic. Red 0201 LEDs are in JLCPCB stock (XL-0201SURC about 24000, APG0603SEC-E-TT about 14000, 1.93 V at 10 mA); ATTINY1616-MNR (1.8 V, 3 x 3 QFN-20) stock over 10000 is one possible MCU.",
+ "slug": "stud-earring-pixel-disc",
+ "title": "Pixel display on a 9 mm disc for a stud earring"
+}

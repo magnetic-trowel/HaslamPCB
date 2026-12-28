@@ -1,0 +1,74 @@
+{
+ "slug": "shaped-pulse-seed-diode-driver",
+ "title": "Shaped-pulse driver for a fibre laser seed diode",
+ "domain": "gap-converters-dsp",
+ "summary": "Arbitrary-shape 1 A nanosecond current driver for a 1064 nm seed diode with TEC control, hardware current/duty/interlock limits and a seed-present permit for the amplifier pumps.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.coherent.com/content/dam/coherent/site/en/resources/datasheet/networking/pulsed-1064nm-high-power-mini-butterfly-laser-diode-module.pdf",
+   "what": "Opened. CM97A1064: 2.2 A pulsed max, 1.7/2.5 V forward, 5-500 ns, 500 kHz max, 5 % duty max, threshold 40-90 mA, 1.6 ns rise, 10 k thermistor, TEC 1.5 A 3.0 V at 35 K, 20 mm bend radius"
+  },
+  {
+   "url": "https://doi.org/10.1364/oe.17.020927",
+   "what": "Abstract read via OpenAlex: active pulse shaping to compensate gain saturation in a Yb fibre amplifier; authors chose a modulator to avoid diode start-up transients"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmh13000.pdf",
+   "what": "Opened. Integrated 1 A driver yardstick: 800 ps edges, but about 20 % overshoot and only 800 kHz analogue control bandwidth, so one on/off driver chip does not make the shape"
+  }
+ ],
+ "challenges": [
+  "high-speed-dac",
+  "fast-pulse",
+  "safety-interlock",
+  "thermal",
+  "clock-jitter",
+  "mixed-signal"
+ ],
+ "distinct_because": "The nanosecond waveform must be an accurate current in a load of about an ohm behind several nanohenries, with destructive failure on overshoot, rather than a voltage into 50 ohm.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 6,
+ "voltages": "12 V in; pulse stage compliance rail, 5 V, 3.3 V, 1.8 V, core rails; bipolar TEC drive to 3 V",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "Coherent CM97A1064"
+ ],
+ "good_design_must": [
+  "Provide compliance for forward voltage plus L di/dt at the chosen edge and check the total loop inductance including the package leads",
+  "Generate steps of 2 ns or finer (500 MS/s or equivalent segment switching) with at least 8-bit monotonic amplitude",
+  "Clamp or limit diode current at 1.1 A independently of the pattern logic, and hold the diode shunted or unpowered through sequencing and configuration",
+  "Enforce 5 % duty in logic or hardware the PC cannot bypass, with a latched interlock that acts directly on the output stage",
+  "Protect the diode from reverse voltage beyond 2 V",
+  "Use a bipolar TEC driver with filtering and precision thermistor sensing for 0.05 degC",
+  "Detect pulse presence from the monitor photodiode with a retriggerable timeout between 50 and 100 us driving a fail-safe isolated contact",
+  "Offer a low-inductance current monitor and a dummy load footprint"
+ ],
+ "traps": [
+  "Verifying the waveform into 50 ohm and finding large overshoot in the real low-impedance diode",
+  "Using a laser driver chip whose amplitude input has under 1 MHz bandwidth and expecting it to shape the pulse",
+  "DAC or FPGA power-up state producing full-scale current",
+  "Setting the pump permit timeout so close to 50 us that it drops out at 20 kHz"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-converters-dsp-16",
+ "left_open": [
+  "waveform method: fast DAC plus current stage, or summed switched current segments",
+  "FPGA on board or module",
+  "TEC driver type",
+  "compliance voltage",
+  "clocking and trigger synchronisation",
+  "interlock connector and contact type"
+ ],
+ "arithmetic": [
+  "10-90 % of 1 A in 2.5 ns = 0.32 A/ns; with 8 nH assumed = 2.6 V on top of 2.5 V forward drop",
+  "500 ns at 2 ns steps = 250 points",
+  "5 % duty: 500 ns allows 100 kHz; 100 ns allows 500 kHz",
+  "8 bits of 1 A = 4 mA per step, 0.4 %",
+  "20 kHz period 50 us, below the 100 us permit timeout",
+  "Power: TEC 1.5 A x 3 V = 4.5 W, diode stage 1 A x 5 % x 8 V = 0.4 W, logic and DAC estimated 6 W; about 14 W with losses against 36 W available",
+  "Standing 40 mA is at the minimum threshold of 40 mA, so little or no coherent light",
+  "Idea's 500 ns at 500 kHz would be 25 % duty and breaks the diode rating; corrected to a 5 % limit"
+ ]
+}

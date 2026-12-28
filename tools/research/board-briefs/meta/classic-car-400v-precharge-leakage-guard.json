@@ -1,0 +1,80 @@
+{
+ "slug": "classic-car-400v-precharge-leakage-guard",
+ "title": "Pre-charge, contactor and leakage board for a 400 V classic car",
+ "domain": "automotive",
+ "idea_id": "automotive-16",
+ "length_band": "terse",
+ "summary": "Battery-box controller that pre-charges a 400 V inverter, drives two economised contactors, detects welds and measures insulation resistance of both HV rails to chassis.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pre-charge",
+   "what": "why EVs pre-charge, 90-95 % completion threshold, inrush example"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tiduez8c/tiduez8c.pdf",
+   "what": "switched-bridge insulation monitoring; 500 ohm/V warning and 100 ohm/V fault; symmetrical faults; parasitic capacitance slows settling"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv3946-q1.pdf",
+   "what": "two-channel contactor peak and hold driving, clamping"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpsi3050-q1.pdf",
+   "what": "isolated switch driver without secondary supply"
+  },
+  {
+   "url": "https://te.com/content/dam/te-com/documents/automotive/global/evc-250-datasheet.pdf",
+   "what": "search result only (direct fetch refused): un-economised 12 V coil about 4 ohm, hold minimum about 360 mA"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "isolation-signal",
+  "safety-interlock",
+  "inductive-load",
+  "automotive-transient"
+ ],
+ "distinct_because": "The board must measure insulation resistance from both floating rails to chassis, including symmetric faults with large Y capacitance, without degrading that insulation, while also sequencing contactors.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "260-420 V HV; 9-16 V in; 5 V, 3.3 V, isolated HV-side supplies",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced isolation, about 8 mm creepage at pollution degree 2 or more if condensation cannot be excluded (12.6 mm at degree 3), between all HV nodes and the 12 V/CAN side",
+  "Leakage bridge switched in alternately so two equations solve both rail resistances, with settling checked for 1 uF total Y capacitance",
+  "Bridge branches use series strings of resistors rated for voltage, with switches rated above 420 V plus margin",
+  "Voltages sensed on both sides of the contactors so a weld in either pole is separately distinguishable; pre-charge path completes through one closed pole or switches both",
+  "Pre-charge resistor pulse-rated for 88 J and three repeats, with timeout or link-rise check that aborts on a shorted link",
+  "Enable removal cuts coil drive in hardware and coil current collapses quickly rather than freewheeling",
+  "Coil hold current regulated at 0.5 A from 9-16 V",
+  "12 V input protected against load dump and reverse connection",
+  "Leakage fault while driving is reported on CAN without opening the contactors, and inhibits the next start"
+ ],
+ "traps": [
+  "A single permanent resistor to chassis detects only asymmetric faults and is itself a leak",
+  "Reading leakage before the Y capacitance has settled",
+  "A freewheel diode across the coil slows contact opening under load",
+  "Pre-charge into a shorted inverter dissipates hundreds of watts continuously"
+ ],
+ "left_open": [
+  "on-board or off-board pre-charge resistor and its value",
+  "pre-charge switch type",
+  "voltage sensing isolation method",
+  "MCU",
+  "coil driver, hold frequency and clamp",
+  "connectors and board size",
+  "accuracy of the leakage reading around the two thresholds"
+ ],
+ "arithmetic": [
+  "0.5*1000uF*420^2 = 88 J; three starts = 265 J",
+  "95 % is 3 tau: 2 s allows R up to 667 ohm, peak 0.63 A and 265 W; a shorted link holds that 265 W",
+  "500 ohm/V * 420 V = 210 kohm fault level",
+  "12 V/4 ohm = 3 A each; 16 V gives 4 A each, 8 A for both; hold 0.5 A gives about 1 W per coil versus 36 W unregulated at 12 V",
+  "settling: 1 uF total with about 1 Mohm equivalent = 1 s tau, 5 s per state, two states 10 s, inside 30 s",
+  "The research note gave 4/8 mm for a dirty box; that is pollution degree 2, so a box with condensation needs coating or more distance"
+ ]
+}

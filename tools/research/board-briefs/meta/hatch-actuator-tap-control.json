@@ -1,0 +1,60 @@
+{
+ "slug": "hatch-actuator-tap-control",
+ "title": "Tap-to-run control for a camper hatch actuator",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-15",
+ "length_band": "medium",
+ "summary": "Logic-only reversing drive for a 12 V actuator that latches direction from a rocker tap and stops on sustained stall current.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.progressiveautomations.com/pages/faq",
+   "what": "Opened: actuator back-driving, static against dynamic load ratings, and that some actuators include internal limit switches or feedback while others need it added"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "high-current",
+  "automotive-transient"
+ ],
+ "distinct_because": "End of travel is inferred only from current, with start-up current as large as stall and a hot low-battery stall close to a cold running current, all without firmware.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "11-14.5 V battery",
+ "max_current_A": 14,
+ "named_parts": [],
+ "good_design_must": [
+  "Shunt and amplifier accurate enough to place a trip between 5.5 A and 7 A over temperature",
+  "Inrush blanking longer than 200 ms, with stall cut-off still inside half a second",
+  "Direction latch powers up stopped after any interruption, however slow or brief",
+  "Hardware interlock between directions plus an enforced pause after each run",
+  "Contacts or transistors able to break about 14 A DC of inductive current",
+  "Reverse connection blows the external fuse or is blocked without damage; spikes are clamped",
+  "Quiescent current below 1 mA with latch and comparators alive",
+  "Rocker inputs filtered against coupling from motor wires"
+ ],
+ "traps": [
+  "Resettable fuse or fixed crude threshold that shifts with temperature",
+  "Trip that latches in a way that prevents driving away from the obstruction",
+  "Fast blanking capacitor that is not reset before a quick restart",
+  "Relay chosen on its AC or resistive rating"
+ ],
+ "left_open": [
+  "relays or MOSFET bridge",
+  "shunt position and amplifier type",
+  "how the pause is timed",
+  "logic family and supply",
+  "stop by braking or coasting"
+ ],
+ "arithmetic": [
+  "Winding 12 V/10 A = 1.2 ohm; about 75 K hotter gives x1.29 = 1.55 ohm; 11 V/1.55 = 7.1 A",
+  "At -10 C 1.2 x 0.88 = 1.06 ohm; 14.5/1.06 = 13.7 A",
+  "Reversal at speed: running back-EMF 12 - 4 x 1.2 = 7.2 V, so (12 + 7.2)/1.2 = 16 A at 12 V, about 1.6 times stall",
+  "A 5 mohm shunt gives 27.5 mV at 5.5 A and 35 mV at 7 A, 0.98 W briefly at 14 A",
+  "8 m loop of 2.5 mm2 is about 55 mohm, 0.4 V at 7 A",
+  "1 mA all year = 8.8 Ah",
+  "200 ms blanking plus filter fits within 500 ms cut-off"
+ ]
+}

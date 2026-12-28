@@ -1,0 +1,71 @@
+{
+ "slug": "poe-aes67-ceiling-speaker",
+ "title": "Ceiling loudspeaker endpoint that plays AES67 audio from a PoE port",
+ "domain": "audio-digital",
+ "idea_id": "audio-digital-06",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "802.3af-powered single-channel AES67 ceiling speaker endpoint with PTP-locked playout and 15 W burst class-D output.",
+ "sources": [
+  {
+   "url": "https://developer.espressif.com/blog/2026/06/aes67-audio-over-ip-on-the-esp32-p4/",
+   "what": "ESP32-P4 endpoint: MAC hardware timestamps, audio PLL trimmed in ppb steps, packet times and latencies, 48 kHz limit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AES67",
+   "what": "sample rates, packet times, PTP basis"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "12.95 W and 37-57 V at an 802.3af device"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "power-isolated",
+  "ethernet",
+  "class-d",
+  "clock-jitter",
+  "emi-source"
+ ],
+ "distinct_because": "A network-disciplined media clock must stay clean beside an isolated PoE converter and an amplifier whose bursts exceed the port power, forcing local energy storage.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "37-57 V PoE in; roughly 18-24 V amplifier rail; 5 V, 3.3 V, core rail",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "ESP32-P4"
+ ],
+ "good_design_must": [
+  "Isolated 802.3af PD with class 3 signature, inrush limit and 1500 V isolation from cable pairs to the audio side",
+  "Amplifier rail that supports about 15.5 V peak across 8 ohms at the end of the burst",
+  "Stored energy sized for the burst deficit, charged at a controlled rate so port power is never exceeded",
+  "PHY connected to the ESP32-P4 MAC so its IEEE 1588 timestamps work, with a clean reference clock",
+  "DAC or amplifier master clock from the trimmable audio PLL",
+  "Hardware mute defaulting to muted through boot, loss of clock and brownout",
+  "Output filter and common-mode suppression addressing 470-694 MHz as well as the switching band",
+  "ESP32-P4 external flash and its required core supply present"
+ ],
+ "traps": [
+  "Bulk capacitance placed directly across the PoE input, breaking inrush and signature",
+  "Assuming 12.95 W covers a 15 W burst",
+  "Bridging isolation via USB shield or mounting holes",
+  "Converter current limit or a sagging shared rail causing processor brownout during a burst"
+ ],
+ "left_open": [
+  "converter topology",
+  "rail voltages",
+  "storage method",
+  "digital or analogue input amplifier",
+  "PHY and flash",
+  "how gain reduction is triggered"
+ ],
+ "arithmetic": [
+  "5 W sine: 5/0.88 + 2.5 W electronics = 8.2 W; /0.88 converter = 9.3 W < 12.95 W",
+  "15 W burst: 16.7 W amp input + 2.5 W = 19.2 W against about 11.4 W available; deficit 7.8 W x 0.1 s = 0.78 J, i.e. about 6 mF from 24 V to 17.5 V",
+  "15 W into 8 ohm = 10.95 V RMS = 15.5 V peak, 1.94 A peak",
+  "150 uV into 8 ohm = 2.8 nW = -85.5 dBW, with 90 dB/W/m about 4.5 dB SPL at 1 m",
+  "Heat at 5 W out: about 4.3 W in a closed can"
+ ]
+}

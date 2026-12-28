@@ -1,0 +1,70 @@
+{
+ "slug": "passive-lcd-contrast-supply-module",
+ "title": "Replacement contrast supply for 1990s LCD panels",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-23",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Tiny 5 V to adjustable -14 to -24 V, 10 mA contrast bias module with thumbwheel, temperature trim and strict sequencing against the logic supply.",
+ "sources": [
+  {
+   "url": "https://www.buydisplay.com/download/manual/ERM320240-1_Series_Datasheet.pdf",
+   "what": "320x240 passive panel: 5 V logic, contrast pin V0 and negative supply pin, VDD-V0 22.8 to 23.2 V, i.e. V0 about -18 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Liquid-crystal_display",
+   "what": "One-polarity field over a long time degrades the liquid crystal; passive panels must be driven with alternating polarity"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61045.pdf",
+   "what": "Small LCD bias converter; output disconnect in shutdown is offered for display power-down sequencing"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61040.pdf",
+   "what": "SOT-23 28 V, 400 mA switch converter that shows this power level is easy with small parts"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "display-interface",
+  "retro-5v-bus",
+  "sensor-placement"
+ ],
+ "distinct_because": "A quarter-watt negative supply where the turn-off race against the logic rail and safe behaviour with a dirty pot matter more than power.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "5 V +/-5 % in; -14 to -24 V out",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Generates a regulated negative output covering -14 to -24 V at 10 mA over 4.75 to 5.25 V input",
+  "Enables only after the 5 V has been valid for about 50 ms",
+  "Detects falling 5 V below normal tolerance but well above 4 V, stops the converter and actively discharges the output, including 4.7 uF in the panel, in under 10 ms",
+  "Open wiper, or either pot end open, moves the output to a safe value or is bounded at -26 V",
+  "Coarse preset separate from the thumbwheel so the wheel spans only about +/-2.5 V",
+  "Thermistor sign correct (more negative when cold), slope selectable, sited away from the converter's own heat",
+  "Output filtering for under 50 mV p-p and wheel input filtered against backlight inverter pickup",
+  "Fits 35 x 20 x 9 mm including the inductor, one-sided"
+ ],
+ "traps": [
+  "Relying on the load to discharge the output at power-off",
+  "Undervoltage threshold inside the 5 % supply tolerance, or so low that no time is left",
+  "Wheel wired as the feedback bottom leg so an open wiper gives maximum voltage",
+  "Ceramic output capacitor chosen without allowing for bias loss at 24 V"
+ ],
+ "left_open": [
+  "converter circuit",
+  "how the output is discharged",
+  "preset by trimmer or resistor",
+  "thermistor type and slope selection method",
+  "where the bounded-output protection sits"
+ ],
+ "arithmetic": [
+  "24 V x 10 mA = 0.24 W; at 70 % 0.34 W in = 69 mA from 5 V, loss 0.1 W",
+  "-14 to -24 V is +5 V logic to about 19 to 29 V across the panel drivers; a sample panel at 23 V total needs -18 V",
+  "Discharge: 4.7 uF panel + about 4.7 uF on board = 9.4 uF; a steady fall from 4.75 to 4 V in 10 ms tripped at 4.5 V leaves 6.7 ms, so -24 to -2 V needs R under 6.7 ms/(9.4 uF x ln 12) = 287 ohm, about 84 mA peak",
+  "60 mV/C x 15 C = 0.9 V correction at 10 C relative to 25 C; the -24 V limit includes wheel and correction, so the deepest preset is about -20.6 V at full slope",
+  "5 V minus 5 % = 4.75 V; trip window 4.75 V down to 4 V; 10 ms fall time, temperature slope and panel capacitance are engineering estimates"
+ ]
+}

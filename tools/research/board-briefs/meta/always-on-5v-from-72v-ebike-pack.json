@@ -1,0 +1,63 @@
+{
+ "slug": "always-on-5v-from-72v-ebike-pack",
+ "title": "Always-on 5 V from a 72 V e-bike battery",
+ "domain": "easy-power-step",
+ "summary": "Small 60-84 V to 5 V, 1 A converter that stays connected to an e-bike pack for months and survives live plugging.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+   "what": "6-100 V, 1 A synchronous buck aimed at e-bike packs; 100 V absolute maximum on VIN, 50 ns minimum on-time, sleep current 10.5 uA typical, 25 uA maximum"
+  },
+  {
+   "url": "https://www.vishay.com/docs/88392/smbj.pdf",
+   "what": "an 85 V standoff SMBJ clamps at 137 V, a 75 V one at 121 V, both above a 100 V converter's rating"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-voltage",
+  "surge-esd",
+  "battery-ultra-low-power",
+  "thermal"
+ ],
+ "distinct_because": "Steady input is already 84% of a common 100 V rating, so live-plug ringing must be damped, because an ordinary TVS that ignores 84 V clamps too high to help.",
+ "size_class": "S",
+ "est_parts": 24,
+ "est_layers": 2,
+ "voltages": "60-84 V in; 5 V out",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Limit live-plug overshoot below the converter's absolute maximum by damping (lossy bulk capacitor, series resistance or controlled inrush), shown by calculation or simulation with about 1 uH of lead",
+  "Converter on-time at 84 V is above its minimum at the chosen switching frequency",
+  "Total no-load input current under 50 uA including enable and feedback dividers, clamp leakage and any LED",
+  "Input fuse with a DC voltage and interrupting rating suited to 84 V and a high-current pack",
+  "Copper and package chosen for about 1 W loss in a closed box at 40 C",
+  "USB socket data lines arranged so that phones accept it as a charger",
+  "Spacing suitable for 84 V between input nodes and 5 V"
+ ],
+ "traps": [
+  "Low-ESR ceramics alone at the input ring towards twice the pack voltage",
+  "Relying on a TVS whose clamping voltage is above the converter rating",
+  "A power LED or a stiff enable divider uses up the whole sleep budget",
+  "Fuse rated only 32 or 63 V DC"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-step-01",
+ "left_open": [
+  "converter and switching frequency",
+  "how the plug-in surge is damped",
+  "fuse type",
+  "whether a failed converter should be kept from putting pack voltage on the phone (worth raising)",
+  "undervoltage cut-off",
+  "board size"
+ ],
+ "arithmetic": [
+  "20 cells x 3.0 / 4.2 V = 60 / 84 V",
+  "5/84 = 6.0% duty; 119 ns at 500 kHz, 198 ns at 300 kHz",
+  "50 uA x 180 days x 24 h = 0.22 Ah; LM5164 sleep current 25 uA max leaves 25 uA for dividers and clamp leakage",
+  "5 W out at about 83% gives 6.0 W in, 1.0 W lost, 72 mA from 84 V",
+  "Undamped LC step can approach 2 x 84 = 168 V"
+ ]
+}

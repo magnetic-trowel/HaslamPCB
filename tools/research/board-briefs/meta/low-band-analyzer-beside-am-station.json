@@ -1,0 +1,68 @@
+{
+ "slug": "low-band-analyzer-beside-am-station",
+ "title": "Antenna analyzer for 160 metres that shrugs off broadcast stations",
+ "domain": "rf-transmit",
+ "idea_id": "rf-transmit-15",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Battery one-port impedance analyzer for 0.1 to 4 MHz that keeps 2 % accuracy with 20 Vpp open-circuit of broadcast RF on the antenna.",
+ "sources": [
+  {
+   "url": "https://ncjweb.com/bonus-content/novdec08feat.pdf",
+   "what": "Opened: 10 Vpp at the unterminated end of the feedline, more at night, station on 1700 kHz, analyzers overload and some blow bridge diodes, workaround by filter and calibration"
+  },
+  {
+   "url": "https://mail-archive.com/topband@contesting.com/msg05522.html",
+   "what": "Opened: two analyzers giving nonsense about 5 miles from a 50 kW station; filters after the bridge or calibrated through"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-speed-adc",
+  "emi-sensitive",
+  "surge-esd",
+  "clock-jitter",
+  "mixed-signal"
+ ],
+ "distinct_because": "The measured reflection sits about 60 dB below broadcast carriers entering the same port, so linearity and benign protection matter more than sensitivity.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 4,
+ "voltages": "lithium cell(s) 3.0-4.2 V or series pack; 5 V USB; low-noise analog rails",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Keep every stage before the narrowband filter linear with at least 10 Vpp at a matched port plus the test signal, including the source output stage",
+  "Choose ADC full scale and attenuation for the total signal, not the test signal, and use processing gain for resolution",
+  "Receive reference and reflected channels coherently from one low-jitter clock tree",
+  "Use protection whose conduction threshold and capacitance variation stay clear of the working peak voltage, plus a static bleed path",
+  "Rate the bridge or sensing resistors for the foreign power as well as the instrument's own",
+  "Set converter frequencies, synchronisation or filtering so no spur falls on a measuring point",
+  "Isolate USB or otherwise block common-mode current through the laptop",
+  "Detect and flag overload at each point"
+ ],
+ "traps": [
+  "Diode clamps to the supply rails that rectify broadcast peaks",
+  "Assuming ADC bits alone solve it while the driver amplifier intermodulates",
+  "Source output amplifier generating intermodulation when back-driven by the antenna",
+  "Protection that only works while powered"
+ ],
+ "left_open": [
+  "bridge or V/I sensing",
+  "direct sampling or down-conversion",
+  "FPGA, DSP or MCU",
+  "source level control",
+  "battery count and charger",
+  "USB isolation",
+  "protection scheme"
+ ],
+ "arithmetic": [
+  "20 Vpp open circuit from 50 ohm = 10 Vpp matched = 3.54 Vrms = 250 mW = +24 dBm; 10 mW = +10 dBm; 14 dB difference",
+  "Z = 50(1+G)/(1-G): 2 % at 10 or 250 ohm needs reflection coefficient error of about 0.0055 = -45 dB",
+  "-45 dB below +10 dBm = -35 dBm, 59 dB under +24 dBm",
+  "20 Vpp is 6 dB above the 10 Vpp daytime reading, to cover night",
+  "100 points in 10 s = 100 ms a point, allowing 20-50 Hz detection bandwidth, far narrower than 20 kHz spacing; a 14-bit converter then has ample processing gain",
+  "AM sidebands reach about 10 kHz, so 20 kHz spacing stays outside them",
+  "At 2-2.5 W, 6 h = 12-15 Wh: two 18650-size cells"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "phono-digitiser-pi-hat",
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-06",
+ "length_band": "short",
+ "summary": "HAT+ with a moving-magnet phono input, RIAA equalisation and a stereo 24-bit 96 kHz I2S converter for digitising records on a Raspberry Pi.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Magnetic_cartridge",
+   "what": "moving-magnet output 3-6 mV"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/RIAA_equalization",
+   "what": "playback curve and its time constants"
+  },
+  {
+   "url": "https://www.hifiberry.com/docs/data-sheets/datasheet-dac-adc/",
+   "what": "ADC HAT: 2.1 V RMS maximum, 0/12/32 dB flat gain, no equalisation"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "HAT+ rules: ID pins, EEPROM, standby with 3.3 V off, 16 mm spacers"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1808.pdf",
+   "what": "example stereo ADC: 3 V p-p full scale, 99 dB SNR"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "mixed-signal",
+  "emi-sensitive",
+  "ground-partition"
+ ],
+ "distinct_because": "Millivolt signals with 40 dB of bass tilt share a header ground and 5 V rail with the computer that records them.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V from header; quiet local analogue rail; 3.3 V logic",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "Raspberry Pi 4 or 5"
+ ],
+ "good_design_must": [
+  "47 kohm load with small fixed capacitance and a 100 pF jumper option",
+  "RIAA within 0.5 dB using suitably tight parts, channels matched to 0.3 dB",
+  "50 mV at 1 kHz stays below converter full scale and amplifier clipping, including high-frequency input overload",
+  "Cartridge return and ground post kept out of the Pi's supply return current",
+  "Locally regulated, filtered analogue supply from the 5 V pin",
+  "RF filtering at the inputs that does not upset cartridge loading",
+  "Converter clock source defined and clocks valid for 96 kHz",
+  "HAT+ EEPROM with write protect and 3.9 kohm pull-ups; no back-feeding with 3.3 V off",
+  "Subsonic roll-off and a stretched clip indicator for each channel"
+ ],
+ "traps": [
+  "Gain set for 5 mV with no headroom for loud records",
+  "Phono ground tied to the header ground in the path of digital return current",
+  "Assuming the Pi header supplies a master clock",
+  "Analogue rail taken straight from the Pi's 5 V"
+ ],
+ "left_open": [
+  "converter and driver",
+  "clock source and I2S leader",
+  "single or split analogue supply",
+  "clip detection in analogue or from the converter",
+  "subsonic corner"
+ ],
+ "arithmetic": [
+  "RIAA relative to 1 kHz: +19.3 dB at 20 Hz, -19.6 dB at 20 kHz, 38.9 dB span",
+  "50 mV to 2.1 V RMS full scale = x42, 32 dB at 1 kHz; 5 mV then gives 0.21 V, 20 dB below full scale",
+  "Noise: 1 kohm is 4 nV/rtHz, with an equal amplifier 5.7 nV/rtHz; RIAA-weighted noise bandwidth about 8.7 kHz gives about 0.53 uV, 79 dB below 5 mV",
+  "A 99 dB converter puts its noise about 79 dB below the 5 mV level; combined about 75 dB, leaving margin for hum against 70 dB",
+  "50 Hz gain is +17 dB, so 70 dB allows only about 0.2 uV of 50 Hz at the input"
+ ],
+ "title": "Turntable input HAT for a Raspberry Pi"
+}

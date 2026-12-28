@@ -1,0 +1,75 @@
+{
+ "slug": "dawn-chorus-species-logger",
+ "title": "Dawn chorus logger that writes a species list, not terabytes",
+ "domain": "gap-memory-compute",
+ "summary": "Solar and single-cell acoustic node that runs a bird-recognition network on the board and logs species and clips to microSD.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/birdnet-team/birdnet-stm32",
+   "what": "README: 2.5 s chunks at 24 kHz, 53-91 ms per pass on STM32N6 at 400 MHz, models 2.1-13.2 MB, 7.9 MB for the 69 ms v2.5"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32n657x0.pdf",
+   "what": "Run, sleep and stop mode supply currents"
+  },
+  {
+   "url": "https://www.infineon.com/dgdl/Infineon-IM69D130-DS-v01_00-EN.pdf?fileId=5546d462602a9dc801607a0e46511a2e",
+   "what": "A MEMS microphone with 25 dB(A) noise floor at 0.98 mA, showing the 26 dB(A) target is reachable"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "fine-pitch",
+  "audio-digital",
+  "low-noise-analog",
+  "energy-harvesting",
+  "harsh-environment"
+ ],
+ "distinct_because": "A 2.5-second rhythm of AI and memory bursts must be inaudible to a microphone at 26 dB(A) on the same board, inside a 150 mW listening budget.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 6,
+ "voltages": "6 V panel in; 3.0-4.2 V cell; 3.3 V, 1.8 V, about 0.8 V core",
+ "max_current_A": 1,
+ "named_parts": [
+  "STM32N6 family (preferred, substitution allowed)",
+  "18650 cell"
+ ],
+ "good_design_must": [
+  "Processor chosen in a package that can be sourced and assembled, or a justified substitute; non-volatile memory of at least 16 MB fast enough for the weights",
+  "High-speed octal memory bus with matched, referenced routing and its own decoupling",
+  "Microphone supply filtered from the pulsed rails; microphone and its port kept away from core converter, memory and card",
+  "Ceramic capacitor singing and board vibration near the microphone considered",
+  "Card, external memory and AI domain switched off or in deep sleep between uses; average budget shown by mode",
+  "Charging inhibited below 0 °C cell temperature; panel input tolerant of weak, shaded sun",
+  "Clean undervoltage shutdown, card write protection against brown-out, and automatic restart from a flat cell",
+  "Bottom-port microphone or equivalent acoustic path through the lower wall, with hole and gasket area free of parts"
+ ],
+ "traps": [
+  "Core supply bursts modulating the microphone supply or ground at the 2.5 s chunk rate",
+  "Leaving the processor in full run mode or the card powered, which breaks the ten-day reserve",
+  "A charger that locks up or never restarts after the cell goes flat in weak sun"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-memory-compute-23",
+ "left_open": [
+  "processor package or substitute",
+  "external RAM or none",
+  "separate low-power audio capture",
+  "converter architecture",
+  "charger type",
+  "how the clock is set",
+  "board size inside the box"
+ ],
+ "arithmetic": [
+  "Raw audio: 24 kHz x 2 B x 14 400 s = 691 MB/day; x 120 days x 30 units = 2.5 TB",
+  "Listening 4 h x 150 mW = 0.60 Wh; 20 h x 1 mW = 0.02 Wh; 0.62 Wh/day; ten days 6.2 Wh from 3 Ah x 3.6 V = 10.8 Wh (57 %, leaves cold and ageing margin)",
+  "Processor running about 36 mA at 1.8 V = 65 mW (datasheet, 600 MHz, internal SMPS, 25 °C typical); inference 70 ms / 2.5 s = 2.8 % duty, 0.6 W assumed gives 17 mW; about 85 mW before conversion losses, 110-120 mW after, microphone and logging included",
+  "Panel: 0.62 Wh / 0.7 = 0.9 Wh/day = 0.45 h of full sun on 2 W",
+  "Weights 7.9 MB in 70 ms = 113 MB/s average, within octal DDR rates",
+  "Clips: 10 s = 480 kB; 200 a day for 30 days = 2.9 GB",
+  "5 min in 120 days = 29 ppm",
+  "JLCPCB check: large 264-ball package zero stock, 178-ball 3 pieces, hence the sourcing caveat in the text"
+ ]
+}

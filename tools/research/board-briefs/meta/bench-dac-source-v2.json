@@ -1,0 +1,100 @@
+{
+ "slug": "bench-dac-source-v2",
+ "domain": "families",
+ "audience": "lab",
+ "length_band": "medium",
+ "idea_id": "bench-dac-source-v2",
+ "family": "bench-dac-source",
+ "max_current_A": 1,
+ "named_parts": [
+  "STM32 family MCU"
+ ],
+ "voltages": "12 V in; isolated bipolar analog rails above +/-10 V (about +/-13 to 15 V); 3.3 V and isolated logic supply; USB 5 V sensed only",
+ "title": "Four-channel +/-10 V 16-bit USB voltage source, channel-to-channel isolated",
+ "summary": "Four-channel +/-10 V 16-bit bench source in which every output floats on its own common, up to 40 V from the others.",
+ "sources": [
+  {
+   "url": "https://www.thinksrs.com/products/sim928.html",
+   "what": "Commercial isolated bench voltage source: +/-20 V, millivolt resolution, 10 mA, short-circuit protected, floats to +/-40 V; shows the need for floating low-noise sources and the load class"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac81404.pdf",
+   "what": "Quad 16-bit +/-10 V output DAC: 1 LSB INL, 15 mA drive, 0.05 % FSR total error, internal reference up to 10 ppm/degC, so calibration and a better reference are needed for 1 mV and 5 ppm/degC"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ref102.pdf",
+   "what": "10 V reference: 2.5 ppm/degC max, 5 uVpp 0.1-10 Hz, 11.4 V minimum supply; 5 ppm/degC total is reachable with a plain part like this, but it does not meet 1 ppm/degC"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+   "what": "Quad digital isolator rated to 100 Mbps per channel; one 64 Mbit/s stream or four 16 Mbit/s streams can cross"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "power-isolated",
+  "isolation-signal",
+  "ground-partition",
+  "emi-source"
+ ],
+ "distinct_because": "Four separate floating domains each need power, data, reference and output stage, all behind BNCs on a 100 mm edge.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "changed": "One shared isolated common -> four separately isolated commons up to 40 V apart (BNC shells therefore also insulated from each other).",
+ "expected_effect": [
+  "Four isolated supplies or four isolated windings, and four sets of data isolators, instead of one",
+  "Single-channel DAC and a reference per domain; a quad DAC no longer works",
+  "Four parallel channel strips with clear gaps in all copper layers, from barrier to BNC",
+  "Update strobe crosses four barriers",
+  "Part count roughly doubles"
+ ],
+ "should_not_change": [
+  "Outline limit, BNC end and power/USB end",
+  "12 V input and data-only USB-C",
+  "isolation from computer and supply",
+  "0 V at power-up and reset",
+  "short-circuit protection",
+  "Resolution, noise, drift and settling class",
+  "USB speed class and MCU class",
+  "output stage design"
+ ],
+ "good_design_must": [
+  "Four output domains with no galvanic path between them or to USB/12 V, clearance kept on every layer and between BNC shells",
+  "Isolated power and isolated data for each domain, with a reference in each",
+  "Bipolar analog rails with enough headroom for +/-10 V at the connector under 5 mA resistive load, post-filtered after the isolated converter",
+  "Low-drift external reference and low-tempco gain setting, placed away from the converter and regulators",
+  "Output amplifiers stable into 1 nF plus coax and current-limited for an indefinite short at any set voltage",
+  "Defined 0 V state through power-up, power-down and MCU reset, not dependent on firmware running",
+  "Hardware update strobe through matched isolator channels so skew stays under 1 us",
+  "USB VBUS does not power the board or get back-fed; outputs hold with USB unplugged"
+ ],
+ "traps": [
+  "Using a quad DAC, shared reference or shared rail that quietly joins two domains",
+  "Isolated converter ripple and common-mode current through its transformer capacitance appearing on the coax",
+  "Four free-running converters beating against each other in the output band",
+  "DAC or amplifier rails coming up unevenly and throwing the output to a rail"
+ ],
+ "left_open": [
+  "DAC count and type",
+  "reference",
+  "isolated supply topology",
+  "one multi-winding transformer or four converters",
+  "converter synchronisation",
+  "output amplifier and current limit method",
+  "exact STM32 part",
+  "how zero is held during reset"
+ ],
+ "arithmetic": [
+  "16-bit LSB = 20 V/65536 = 305 uV",
+  "Error budget at 10 V: 1 LSB INL 0.31 mV + 5 ppm/degC x 5 degC x 10 V = 0.25 mV, total 0.56 mV < 1 mV after calibration",
+  "Load: 10 V/2 kohm = 5 mA, leaving 5 mA of the 10 mA for capacitance",
+  "Settling: 1 mV in 20 V is 50 ppm = 9.9 time constants, so tau < 10 us (bandwidth > 16 kHz) meets 100 us",
+  "Crosstalk: no shared return, so 100 uV is easy at DC; coupling is through converter regulation and barrier capacitance",
+  "Isolation: 40 V between commons plus up to 20 V output difference = 60 V worst between adjacent signal nodes; functional isolation, sub-millimetre spacing suffices",
+  "Four BNCs on 100 mm: about 22 mm pitch with bodies about 15 mm leaves about 7 mm between shells",
+  "Power per channel: load 0.075 W + quiescent 0.3 W + isolator 0.05 W = 0.43 W; x4 /0.65 = 2.6 W, plus logic 0.3 W = 2.9 W of 12 W"
+ ],
+ "notes": "No DAC-precision tag exists; precision-adc is used for the precision converter section where tagged."
+}

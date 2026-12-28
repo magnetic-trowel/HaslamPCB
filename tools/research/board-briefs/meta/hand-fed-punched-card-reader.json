@@ -1,0 +1,74 @@
+{
+ "slug": "hand-fed-punched-card-reader",
+ "title": "Punched card reader you push cards through by hand",
+ "domain": "retro-computing",
+ "summary": "Slot-wall board that optically reads 80-column punched cards pushed through by hand and reports them over USB.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Punched_card",
+   "what": "Opened. Card 187 x 83 mm, 0.007 inch thick, rectangular holes, 80 columns, 12 rows"
+  },
+  {
+   "url": "http://www.quadibloc.com/comp/cardint.htm",
+   "what": "Opened. Rows 0.25 inch, holes 0.125 x 0.055 inch, columns 0.087 inch, first column centre 0.251 inch from the edge"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/qre1113-d.pdf",
+   "what": "Opened as an example reflective sensor: about 20 us rise and fall into 1 kohm"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "sensor-placement",
+  "odd-outline",
+  "mechanical-constraint",
+  "usb-fs"
+ ],
+ "distinct_because": "The board is a wall of the card path: optical channels on a fixed 6.35 mm pitch must resolve 0.8 mm webs in stained paper, with displacement measured independently of the data.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "80-column card format",
+  "USB"
+ ],
+ "good_design_must": [
+  "Twelve channels at 6.35 mm pitch spanning 69.9 mm, in one line across the feed direction",
+  "Optical spot along the feed clearly narrower than the 1.4 mm hole and able to see the 0.8 mm web",
+  "Ambient rejection by modulation or dark sampling, with detectors that do not saturate in window light",
+  "Detector and scan speed consistent with 1.6 ms web time across all channels",
+  "Direct displacement sensing with direction, fine enough to resolve a third of a column, referenced to the card edge",
+  "Card-side face free of tall or snagging parts; USB and lights clear of the card path",
+  "LED current budget inside 500 mA USB, pulsed or scanned",
+  "The chosen opposite wall stated clearly"
+ ],
+ "traps": [
+  "Timing columns from the last hole, which fails over blank runs",
+  "Phototransistors too slow for one-at-a-time multiplexing",
+  "Dark pencil or ink read as a hole by a reflective sensor",
+  "Neighbouring row light leaking through translucent stock"
+ ],
+ "length_band": "terse",
+ "idea_id": "retro-computing-17",
+ "left_open": [
+  "reflective or through-beam sensing and the opposite wall",
+  "sensor parts and wavelength",
+  "displacement sensing method",
+  "microcontroller",
+  "USB device class",
+  "card position detection",
+  "board size and outline",
+  "character code set and how a bad read is judged"
+ ],
+ "arithmetic": [
+  "11 gaps x 6.35 mm = 69.85 mm between outer rows, inside the 83 mm card",
+  "Column 2.21 mm at 0.5 m/s = 4.4 ms; hole 1.4 mm = 2.8 ms; web 0.81 mm = 1.6 ms",
+  "Ten samples per web = 160 us per scan; one-at-a-time over 14 channels = 11 us each, shorter than a 20 us phototransistor edge",
+  "80 columns x 2.21 mm = 177 mm; half a column is 0.6 % of that, so a roller needs edge or hole resynchronisation",
+  "14 emitters x 20 mA = 280 mA if all on continuously, under 500 mA with room for the processor"
+ ],
+ "notes": "The pitch relied on extra sensors at the card edges for position; those give nothing over runs of blank columns, so true displacement sensing is required instead. Through-beam emitters cannot be on the same one-sided board, so the opposite wall is left to the customer to make."
+}

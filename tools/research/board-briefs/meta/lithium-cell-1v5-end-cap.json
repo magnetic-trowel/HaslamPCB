@@ -1,0 +1,72 @@
+{
+ "slug": "lithium-cell-1v5-end-cap",
+ "title": "End cap that turns a small lithium cell into a 1.5 V AA",
+ "domain": "easy-power-step",
+ "summary": "13 mm disc converter that fits on a 14430 lithium-ion cell to make a 1.5 V, 1 A AA replacement with end-of-charge droop and microamp idle.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/List_of_battery_sizes",
+   "what": "read: 14500 is 14 x 50 mm, 14430 is 14 x 43 mm at 400-600 mAh; commercial 1.5 V types use a shorter cell with a converter"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AA_battery",
+   "what": "read: AA length 49.5-50.5 mm, diameter 13.7-14.5 mm, button at least 1 mm high and at most 5.5 mm wide"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps62802.pdf",
+   "what": "read: 2.3 uA, 1 A buck family in a tiny package; the TPS62801 covers 0.8-1.55 V (the TPS62802 starts at 1.8 V). Output is set by a resistor read at start-up, so the droop needs another part or an added circuit"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "odd-outline",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "thermal",
+  "double-sided"
+ ],
+ "distinct_because": "The converter is a battery contact: ampere output, microamp idle, deliberate droop and an output dragged negative by series neighbours on a 13 mm disc.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 2,
+ "voltages": "3.0-4.2 V in; 1.5 V out drooping to 1.1 V",
+ "max_current_A": 1,
+ "named_parts": [
+  "14430 lithium-ion cell"
+ ],
+ "good_design_must": [
+  "Total idle, divider and supervisor included, at or under 10 uA",
+  "Output 1.5 V within 3 % above 3.4 V, sagging smoothly to about 1.1 V at 3.0 V",
+  "Latched cutoff at 3.0 V with no restart as the unloaded cell recovers, and sub-microamp drain after it",
+  "Short circuit and stall current limited, with loss low enough not to heat the cell",
+  "Output survives being driven negative by series cells at 1 A, with a low-drop bypass path whose heat (about 0.3-0.4 W in a Schottky) is accounted for",
+  "Reversed cell blocked electrically or by contact shape",
+  "Contacts for cell positive, negative strip and AA nipple that carry 1 A and fit with parts in about 7 mm",
+  "Overcurrent protection on the cell side, since the cell has none"
+ ],
+ "traps": [
+  "Using a 14500 cell, so the assembly no longer fits an AA holder",
+  "Cutoff without a latch: the cell rebounds and the output pulses",
+  "Counting converter quiescent current only and forgetting dividers and the comparator",
+  "Leaving the string current to flow through the converter's body diodes and inductor after cutoff"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-step-17",
+ "left_open": [
+  "converter part and frequency",
+  "how droop is made",
+  "cutoff and reset method",
+  "bypass path for string current after cutoff",
+  "contact type and board stack",
+  "two or four layers"
+ ],
+ "arithmetic": [
+  "1.5 V x 1 A = 1.5 W; at 88 % 1.70 W in, 0.50 A at 3.4 V; 0.20 W heat on the disc",
+  "20 uA x 8760 h = 175 mAh, 35 % of 500 mAh; 10 uA = 88 mAh, 18 %",
+  "500 mAh x 3.7 V = 1.85 Wh; x 0.88 / 1.5 V = 1.09 Ah, about 1 h at 1 A",
+  "A clock averaging 0.1 mA at 1.5 V takes about 50 uA from the cell at 80 %: 0.44 Ah per year, about 0.53 Ah with 10 uA idle, so about 11 months on a 0.5 Ah cell before self-discharge",
+  "50.5 - 43 = 7.5 mm for cap and nipple",
+  "13 mm disc: 133 mm2 per side"
+ ]
+}

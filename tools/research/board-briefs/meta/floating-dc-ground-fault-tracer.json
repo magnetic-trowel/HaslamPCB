@@ -1,0 +1,69 @@
+{
+ "slug": "floating-dc-ground-fault-tracer",
+ "title": "Tracing an earth fault on a live 125 V control battery",
+ "domain": "src-field-engineers",
+ "idea_id": "src-field-engineers-13",
+ "length_band": "short",
+ "summary": "Portable injector and clamp receiver that finds a 50 kohm earth fault on a live floating 125 V control battery without exceeding 3 mA under any single fault.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US5363047",
+   "what": "Utility patent: danger of a second earth, stray capacitance from picofarads to 200 uF or more, need to see milliamp faults among large load currents"
+  },
+  {
+   "url": "https://patents.google.com/patent/US4546309",
+   "what": "Tracer-current locator: 25 Hz injection, Hall split-core probe, capacitive charging current as the main error"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Insulation_monitoring_device",
+   "what": "Injection principle for insulation monitors on floating systems"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "low-noise-analog",
+  "high-voltage",
+  "safety-interlock",
+  "surge-esd",
+  "battery-charging"
+ ],
+ "distinct_because": "Phase-resolved sub-milliamp measurement at about 1 Hz with a hardware current ceiling that holds after a component failure across a 145 V floating battery",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "Li-ion pack, USB-C 5 V; isolated injector supply; connects to 145 V DC; +/-5 V clamp",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Bound fault current to 3 mA with passive or duplicated hardware limits, counting any one part shorted and 145 V plus the drive voltage across it",
+  "Use split series resistors rated for voltage and pulse so one short does not remove the limit",
+  "Reinforced isolation with matching creepage between battery leads and case, display, USB and clamp",
+  "Measure the actual battery-to-earth voltage as the phase reference and detect the clamp signal synchronously, reporting only the in-phase part",
+  "Measure or calibrate the phase delay of clamp and isolation path",
+  "Cope with a 1 V clamp offset and its wander while resolving about 0.2 mV",
+  "Clamp kilovolt spikes without creating a low-resistance path to earth",
+  "Block injection while USB is attached and when leads are missing or reversed"
+ ],
+ "traps": [
+  "Using injector current as phase reference, which is mostly capacitive system current",
+  "Relying on a DC blocking capacitor as the safety limit although it can fail short",
+  "Surge suppressors or dividers that themselves form an earth fault",
+  "A current transformer or AC-coupled clamp input with too much phase shift at 1 Hz"
+ ],
+ "left_open": [
+  "injection frequency and waveform",
+  "limiter topology",
+  "MCU and ADC",
+  "isolation boundary placement",
+  "pack type"
+ ],
+ "arithmetic": [
+  "1 Hz: 20 uF = 7.96 kohm, so 1 mA peak gives 8 V; 8 V / 50 kohm = 0.16 mA; via 10 mV/mA = 1.6 mV",
+  "1 uF at 1 Hz = 159 kohm = 0.05 mA in quadrature, against 0.16 mA in phase",
+  "20 % of 0.16 mA = 32 uA = 0.32 mV on up to 1 V offset; 30 s holds 30 cycles at 1 Hz",
+  "Passive limit example: 72 kohm with 72 V drive gives (145 + 72)/72 k = 3.01 mA, already at the limit before any resistor shorts. Ten equal series parts totalling about 86 kohm with 86 V drive give (145 + 86)/77.4 k = 2.98 mA with one shorted; two independent active limiters in series are the other route",
+  "0.5 Hz doubles the voltage and the resistive signal; 5 Hz at 20 uF gives only 1.6 V and 0.03 mA, a trade left to the designer",
+  "The 3 mA ceiling is an engineering choice, not from a standard; the premise that some digital relay inputs respond to a few mA is general knowledge, not from an opened source"
+ ]
+}

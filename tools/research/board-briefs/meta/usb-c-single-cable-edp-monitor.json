@@ -1,0 +1,76 @@
+{
+ "domain": "video-display",
+ "idea_id": "video-display-06",
+ "length_band": "medium",
+ "summary": "USB-C DisplayPort alt-mode sink board that powers and drives a salvaged 2256 x 1504 eDP laptop panel over one cable.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://community.frame.work/t/custom-driver-board-for-display-kit-as-type-c-monitor/26910",
+   "what": "need for a single cable, complaints about captive plugs and two-cable boards, controller options"
+  },
+  {
+   "url": "https://community.frame.work/t/wanted-usb-c-to-edp-board-to-interface-the-display-kit/25974",
+   "what": "request for a receptacle and open firmware; note that the backlight may fail if USB falls to 4.5 V"
+  },
+  {
+   "url": "https://ia801406.us.archive.org/26/items/ne-135-fbm-n-41-v-8.1-rev.-2-20200518-202107281776/NE135FBM-N41_V8.1_Rev.2_20200518_202107281776.pdf",
+   "what": "panel datasheet: 4 x 2.7 Gbps, supplies, currents, PWM range, power sequence, connector and pinout"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1064.pdf",
+   "what": "sink-side alt-mode crosspoint redriver exists and differs from source-side parts"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "usb-pd",
+  "display-interface",
+  "fine-pitch",
+  "power-boost",
+  "surge-esd"
+ ],
+ "distinct_because": "The board is the DisplayPort sink on USB-C: it must negotiate alt mode, undo plug flip on four lanes and run a sequenced panel from a sagging 5 V feed.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "4.5-5.5 V working (20 V fault tolerant); boosted backlight rail, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "BOE NE135FBM-N41 panel",
+  "I-PEX 20455-040E connector"
+ ],
+ "good_design_must": [
+  "Act as UFP/sink with DisplayPort UFP_D pin assignments and pick a mux or redriver valid in the sink direction",
+  "Correct orientation of all four lanes and of AUX on the SBU pins, with sink-side AUX bias",
+  "Carry panel HPD and HPD interrupts to the laptop as alt-mode status messages, since USB-C has no HPD wire",
+  "Generate the backlight supply from 4.5 V input rather than passing VBUS through",
+  "Sequence logic, link, enable and PWM both ways, including hold-up or fast discharge on sudden unplug and a 500 ms off time",
+  "Read the advertised Type-C current and limit brightness accordingly",
+  "Tolerate 20 V on VBUS and shorts from VBUS to CC/SBU, and block reverse current",
+  "Route controlled-impedance pairs with low-capacitance ESD parts and matched intra-pair length, and verify cable pin mapping"
+ ],
+ "traps": [
+  "Choosing a source-side alt-mode switch for a sink",
+  "Forgetting that hot-plug travels over the CC line",
+  "Feeding the backlight straight from VBUS, which falls below 5 V",
+  "A mirrored 40-pin connector that puts backlight power on the lane pins"
+ ],
+ "left_open": [
+  "PD/alt-mode controller and MCU split",
+  "passive switch or redriver",
+  "backlight supply voltage and converter",
+  "layer count",
+  "firmware update method",
+  "billboard support"
+ ],
+ "arithmetic": [
+  "Pixel clock 235.7 MHz x 24 bit = 5.66 Gbit/s against 4 x 2.7 x 0.8 = 8.64 Gbit/s",
+  "Panel 202 mA x 3.3 V = 0.67 W plus 2.9 W = 3.57 W; with converter losses and control about 4.3 W",
+  "At 4.5 V that is 0.96 A: inside a 1.5 A offer, slightly beyond a 0.9 A port, hence the dim start",
+  "PWM and sequencing limits taken from the panel datasheet: 500 ms minimum off time"
+ ],
+ "jlc_note": "Checked: HD3SS460RHRT 1702 in stock, FUSB302BMPX 42505, TPS65987DDKRSHR 1000, I-PEX 20455-040E-66 3118; sink-side TUSB1064 about 31; CYPD3120 none.",
+ "slug": "usb-c-single-cable-edp-monitor",
+ "title": "One-cable monitor board for panels saved from scrapped laptops"
+}

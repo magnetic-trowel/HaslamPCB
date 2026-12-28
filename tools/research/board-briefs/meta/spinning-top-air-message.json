@@ -1,0 +1,74 @@
+{
+ "slug": "spinning-top-air-message",
+ "title": "Hand-spun top that writes a message in the air",
+ "domain": "education-kits",
+ "idea_id": "education-kits-15",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Round 60 mm board that is a top's flywheel and draws room-fixed text with a radial LED row, locked to the Earth's field.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2019/07/20/a-multi-layered-spin-on-persistence-of-vision/",
+   "what": "Opened: spinning LED display kit, mentions an existing two-dimensional POV toy top"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Button_cell",
+   "what": "Opened: button cell ingestion injuries and deaths, warning-icon requirement"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Earth%27s_magnetic_field",
+   "what": "Opened: field strength and inclination, so only part of the field is horizontal"
+  },
+  {
+   "url": "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5603NJDatasheetRev.B.pdf",
+   "what": "Datasheet opened: 2-4 mG rms noise by bandwidth, 75-255 Hz normal output rate, 1 kHz maximum; shows a stocked magnetometer can do this"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "mechanical-constraint",
+  "sensor-placement",
+  "battery-ultra-low-power",
+  "led-matrix",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The PCB is a balanced flywheel and its magnetic heading reference is disturbed at exactly the rotation rate by its own display current.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "about 2-3.3 V cell",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Round 60 mm outline with component and battery mass balanced so the centre of mass is within 0.3 mm of the axis, with a calculation",
+  "Magnetometer far from LED current paths, with LED supply and return currents arranged to cancel at the sensor",
+  "Magnetometer sampled fast enough to fit phase at 25 turns per second (100 Hz or more), at both sample-timing and noise level",
+  "Bulk storage so LED pulses do not brown out the processor on a high-resistance cell",
+  "Sleep current of a few microamps including the wake sensor",
+  "Eight evenly spaced LEDs on one radius, facing up",
+  "Cell centred on the axis, with no tall parts in the way of shell, knob or tip",
+  "Direction of spin detected (for example from two magnetometer axes) and column order reversed to match"
+ ],
+ "traps": [
+  "Sensor beside the LED rail or battery lead, so the text shifts as its content changes",
+  "Coin cell offset from the axis with nothing to balance it",
+  "Accelerometer used for speed or wake without allowing for about 60 g at the rim",
+  "Coin cell expected to supply LED peaks directly"
+ ],
+ "left_open": [
+  "LED drive method",
+  "cell type",
+  "wake sensor",
+  "speed estimation between magnetometer samples",
+  "reverse battery protection",
+  "message editing (none requested)"
+ ],
+ "arithmetic": [
+  "1500 rpm = 25 turn/s = 40 ms per turn; /120 = 333 us; 600 rpm gives 833 us",
+  "1000 spins x 25 s = 6.9 h; at about 12 mA average = 83 mAh; 5 uA for a year = 44 mAh; total 127 mAh, within a 2032 cell's nominal 220 mAh even when derated",
+  "Field of 50 mA at 20 mm from a single wire = 0.5 uT, 3 % of 15 uT, about 2 degrees; at 10 mm or 100 mA it uses the whole 5 degree allowance",
+  "Magnetometer noise 0.4 uT rms on 15 uT = 1.5 degrees per sample, reduced by fitting over turns",
+  "Rim acceleration at 1500 rpm, 25 mm = 617 m/s2 = 63 g",
+  "Estimated tip-over speed of a 15 g top about 360 rpm, below the 600 rpm picture limit"
+ ]
+}

@@ -116,7 +116,7 @@ A board record is a `haslam.part/1` record with `status` `board record`, without
 | `match` | regular expression tested against a part's value, footprint and part-number fields; limits in `library.match_problem` (at most 48 characters, no repetition, at least 5 letters or digits every match contains) |
 | `library` | file name of the datasheet copy in the local datasheet library; absent on a record written or corrected by hand, which `build_part_table.py` never changes |
 
-Classes: those of the full records and `driver` (any chip that drives motors or gates; the full record of one without power switches has the class `gate_driver`, and `compare` takes the two together), `mcu`, `module`. Best match: the pattern matching the longest text from a word boundary; a match in the value beats one in the footprint; ties go to hand-written records, then to the first file name.
+Classes: those of the full records and `driver` (any chip that drives motors or gates; the full record of one without power switches has the class `gate_driver`, and `compare` takes the two together), `mcu`, `module`, `ic` (with `function`, what it does: `library.FUNCTIONS`). Best match: the pattern matching the longest text from a word boundary; a match in the value beats one in the footprint; ties go to hand-written records, then to the first file name.
 
 `board.facts(record)` gives the evaluator's numbers:
 
@@ -124,6 +124,9 @@ Classes: those of the full records and `driver` (any chip that drives motors or 
 |---|---|---|
 | `f_sw_Hz` | `clock_range_kHz` when a part on the board, a pin or a register sets the clock (`set_by`), else `clock_kHz` with `clock_buck_kHz`, `clock_boost_kHz`, `clock_buck_boost_kHz` | the value, [least, largest] or [least, typ, largest]; none when the clock is settable and no range is published |
 | `r_on_ohm` | `switch_mohm`, else `switch_high_side_mohm`, else `switch_low_side_mohm` (a boost: low side first, its high side is the rectifier); MOSFETs `rds_on_mohm` with `rds_on_10V_mohm` | same |
+| `f_bw_Hz` (class `ic`) | `bandwidth_kHz` of an amplifier; else 0.443 / `conversion_time_us` of a converter that averages its input; else `gain_bandwidth_MHz` of an op-amp | same |
+| `f_bw_ohm_Hz` (class `ic`) | `bandwidth_kHz` times `bandwidth_load_kohm`, of an amplifier whose bandwidth the board's load resistor sets | Hz ohm, one value or [least, largest] |
+| `f_sample_Hz` (class `ic`) | `sampling_kHz` of a converter that averages its input | same |
 | `c_sw_F` | `coss_pF` | same |
 | `cj_F` | `cj_pF` of a diode and its `cj_vs_vr` from 1 V | same |
 | `vf_V` | `vf_V` of a diode and its `vf_vs_if` curves from 25 °C up, at the forward current it carries in the circuit (`board.forward_V`) | [lowest warm curve, typical at 25 °C, the typical raised by what the printed maximum lies above it at its own current]; below the curve the junction law V = n V_T ln(1 + I/I_s) with n of its lowest part, held between 1 and 2; above it its last slope, a lower estimate, through a typical drop printed there. A curve above the part's own printed maximum is lowered to it (a lower barrier or less resistance: the range between the two). All three say ASSUMED and are asked for |

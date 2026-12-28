@@ -1,0 +1,82 @@
+{
+ "slug": "welding-jig-carrier-strain-amplifier",
+ "title": "Four-channel AC-excited strain amplifier for the welding shop",
+ "domain": "sensors-specialty",
+ "summary": "Four-channel synchronous 5 kHz carrier strain amplifier with quadrature handling, isolated from 24 V and Ethernet, for 30 m gauge cables near welding.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Strain_gauge",
+   "what": "bridge output EV x GF x strain / 4, 3-wire connection, ±3000 microstrain practice"
+  },
+  {
+   "url": "https://imeko.info/publications/wc-2015/IMEKO-WC-2015-TC3-079.pdf",
+   "what": "cable capacitance errors in carrier-frequency bridge amplifiers, 130 pF/m cable, 350 ohm bridge"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Linear_variable_differential_transformer",
+   "what": "quadrature error in synchronous demodulation"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8459104",
+   "what": "search result: carrier method insensitive to thermoelectric voltages; multiple carrier amplifiers must be synchronised"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "long-cable",
+  "emi-sensitive",
+  "industrial-24v",
+  "isolation-signal"
+ ],
+ "distinct_because": "The unwanted quadrature signal from cable capacitance is far larger than full-scale strain and must be handled by phase accuracy and headroom, not just low noise.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "18-30 V in; isolated analog rails about +/-5 V; 3.3 V digital",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Carrier, ADC sampling and demodulation derived from one clock for all channels",
+  "Front-end gain and ADC range that hold at least 21 mV RMS quadrature plus 6 mV RMS in-phase without clipping, or an injected quadrature null",
+  "Demodulation phase stability of the order of 0.1 mrad or active quadrature balance to relax it",
+  "Low-distortion excitation buffer able to drive 7 mA RMS per channel plus cable capacitance, stable into 3 nF or more",
+  "Stable low-tempco bridge completion resistors with three-wire connection and full-bridge sense",
+  "RF and surge protection at inputs that is matched so it adds no phase or common-mode imbalance",
+  "Isolated DC-DC with switching products kept away from the 4.5-5.5 kHz band and isolated data path to Ethernet side",
+  "24 V input protection for spikes and reversal",
+  "Shunt calibration switch whose capacitance does not upset the quadrature",
+  "Correct or null the in-phase second-order error of cable capacitance (about -270 microstrain at 3 nF), for example from the measured quadrature; perfect phase rejection alone does not remove it"
+ ],
+ "traps": [
+  "Setting gain for full-scale strain only, so cable quadrature saturates the amplifier",
+  "Independent oscillators per channel",
+  "Mismatched input filter capacitors converting common mode to signal",
+  "AC-coupling corner or anti-alias filter adding temperature-dependent phase shift",
+  "Assuming cable capacitance gives only quadrature: its square-law in-phase part moves about 5 microstrain per 1 % capacitance change"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "digital or analog demodulation",
+  "quadrature cancellation or rejection by phase",
+  "ADC and MCU",
+  "isolation method and barrier location",
+  "connector family",
+  "cable shield termination",
+  "network protocol and message format",
+  "Ethernet and power connector types"
+ ],
+ "arithmetic": [
+  "2.5 V x 2 x 1e-6 / 4 = 1.25 uV RMS per microstrain; 2000 microstrain = 2.5 mV RMS",
+  "3 nF across 350 ohm at 5 kHz: wRC = 31416 x 3e-9 x 350 = 0.033; x 2.5/4 = 20.6 mV RMS = 16 500 microstrain, 8.2 times full scale",
+  "1 mrad phase error leaks 16.5 microstrain, so 5 microstrain needs 0.3 mrad change or a nulled quadrature",
+  "A 5 % cable capacitance change is 820 microstrain of quadrature; 1 mrad error leaks 0.8",
+  "350 ohm bridge: 7.1 mA RMS per channel, 29 mA for four, plus cable",
+  "5 nV/rtHz total x sqrt(500 Hz) = 0.11 uV RMS = 0.09 microstrain, comfortably under 1",
+  "Data: 4 ch x 2 values x 2000/s x 32 bit = 512 kbit/s",
+  "Gauge dissipation (1.25 V)^2/350 = 4.5 mW",
+  "Arm R||C with x = wRC = 0.033: bridge output V x [1/(2+jx) - 1/2] has real part -V x^2/8 = -0.34 mV RMS = -270 microstrain; a 5 % capacitance change moves it 27 microstrain, but it equals -2 q^2/V in terms of the quadrature voltage q, so it can be computed out"
+ ],
+ "idea_id": "sensors-specialty-19"
+}

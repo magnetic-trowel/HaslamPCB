@@ -1,0 +1,64 @@
+{
+ "slug": "village-48v-battery-sharing-node",
+ "title": "House node for sharing battery power along a 48 V street cable",
+ "domain": "solar-power",
+ "idea_id": "solar-power-13",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Bidirectional 100 W converter linking a home's 12 V battery to a shared 48 V street cable, with communication-free droop sharing, energy metering and fault isolation.",
+ "sources": [
+  {
+   "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/EECS-2015-240.pdf",
+   "what": "Read in part: village DC microgrid, 45-50 V household cluster bus with 48-to-12 V non-isolated converters, distributed loadline sharing, earthing at one node, short-circuit behaviour of the 48 V bus"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "hot-swap",
+  "long-cable",
+  "battery-charging",
+  "surge-esd",
+  "precision-adc"
+ ],
+ "distinct_because": "Seamless bidirectional droop control using only a bus voltage distorted by cable drop, with a disconnect that isolates a failed node from a shared street.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "10.5-14.6 V battery; 48 V nominal street, 56 V max; gate-drive and logic rails",
+ "max_current_A": 11,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a synchronous bidirectional stage rated for at least 11 A on the battery side with current control in both directions",
+  "Give the street port a disconnect that blocks both directions and works when the converter itself is shorted",
+  "Control inrush in both directions and current-limit when raising a dead street",
+  "Absorb the inductive kick at turn-off and surge with parts rated above 56 V working voltage",
+  "Protect both ports against reverse connection at full current without large loss",
+  "Measure bidirectional current with low offset and accumulate import and export separately in nonvolatile storage",
+  "Terminate charge and stop discharge by selectable battery chemistry and reserve, coexisting with another charger",
+  "Conduct about 7.5 W to the back plate with electrical isolation, and cut idle draw below 0.5 W"
+ ],
+ "traps": [
+  "Relying on MOSFET body diodes that still feed a shorted street",
+  "Constant-power behaviour oscillating against cable inductance",
+  "TVS standoff chosen below 56 V or clamp above FET ratings",
+  "Current-sense offset ruining the 10 W accuracy"
+ ],
+ "left_open": [
+  "droop slope and thresholds",
+  "converter phase count and controller style",
+  "MCU",
+  "display",
+  "fault retry policy",
+  "fuse and connector types",
+  "enclosure outline"
+ ],
+ "arithmetic": [
+  "100 W / 48 V = 2.1 A; exporting from 10.5 V at 93 %: 100/0.93/10.5 = 10.2 A",
+  "4 mm2 copper, 100 m, two cores: 0.0175 x 200 / 4 = 0.88 ohm; one 100 W trade drops 1.8 V and loses 3.8 W; three together (6 A) drop about 5 V",
+  "93 % at 100 W delivered = 7.5 W heat",
+  "0.5 W idle = 12 Wh/day, about 1 Ah at 12.8 V",
+  "10 W on the bus = 0.21 A; 1 % is 2 mA, or 21 uV on a 10 mohm shunt: needs a low-offset amplifier",
+  "Loop inductance about 0.7 uH/m gives 70 uH per 100 m: 0.9 mJ at 5 A, 88 mJ if current reaches 50 A before cut-off"
+ ],
+ "notes": "The Berkeley report keeps 48 V runs under about 15 m; 100 m is workable here only because power is 100 W per home and the drop is stated."
+}

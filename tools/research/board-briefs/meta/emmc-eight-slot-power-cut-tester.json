@@ -1,0 +1,69 @@
+{
+ "slug": "emmc-eight-slot-power-cut-tester",
+ "title": "Eight-socket eMMC tester that cuts the power mid-write",
+ "domain": "gap-memory-compute",
+ "summary": "Eight-slot socketed eMMC qualification station with HS200 buses, on-board pattern checking and per-slot programmable power cuts.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://teslatap.com/articles/mcu1-flash-memory-analysis-and-failures/",
+   "what": "opened: 153-ball soldered eMMC in car units, 3,000-cycle minimum rating, failures and replacement parts"
+  },
+  {
+   "url": "https://docs.rs-online.com/516b/A700000014070365.pdf",
+   "what": "opened: 153-ball eMMC 5.1 datasheet; 1.8 V rail up to 160 mA and 3.3 V rail up to 165 mA, power cycling, input limits of VCCQ + 0.3 V"
+  },
+  {
+   "url": "https://files.pine64.org/doc/datasheet/pinephone/Kimtigo_fbga153_16_32_64_eMMC_datasheet_v1.3.pdf",
+   "what": "opened: second eMMC datasheet; up to 200 mA on VCC, 110 mA on VCCQ, supply ranges"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "hot-swap",
+  "dense-connector-pinout",
+  "mixed-signal",
+  "power-buck",
+  "fine-pitch"
+ ],
+ "distinct_because": "Repeatable, load-independent power removal on eight 200 MHz parallel buses whose host pins stay live, rather than a flashing fixture that only programs parts.",
+ "size_class": "XL",
+ "est_parts": 400,
+ "est_layers": 6,
+ "voltages": "12 V in; per-slot 3.3 V and 1.8 V switched; FPGA core and I/O rails",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Independent switched and actively discharged 3.3 V and 1.8 V rails for each slot",
+  "Host pins, pull-ups and card-side reset go high impedance or low, or are disconnected, before or as the rail falls",
+  "Slow fall is driven as a controlled ramp that still supplies chip current, not left to a capacitor",
+  "At least 88 length-controlled 1.8 V bus signals with clock integrity at 200 MHz and per-slot sampling phase adjustment",
+  "Voltage and current of 16 rails captured at tens of microseconds or better around a cut",
+  "Bulk decoupling and rail separation so an inrush or discharge does not disturb adjacent slots or FPGA I/O supplies",
+  "Socket placement with lid clearance and replaceable sockets, with bus lengths kept similar",
+  "On-board pattern generation and checking plus memory for logs, with Ethernet for results only"
+ ],
+ "traps": [
+  "Feeding a dead chip through its I/O clamp diodes or pull-ups",
+  "Fall time set by whatever the chip happens to draw",
+  "Sharing one 1.8 V bank supply so that cutting a slot collapses the host bank",
+  "Trying to stream full test data to the PC"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-memory-compute-01",
+ "left_open": [
+  "one large FPGA, several small ones or other controllers",
+  "bus isolation method",
+  "ramp and discharge circuit",
+  "socket model and mounting",
+  "rail measurement scheme",
+  "sequence between the two rails during a cut"
+ ],
+ "arithmetic": [
+  "8 slots x 200 MB/s = 1.6 GB/s against 125 MB/s for gigabit Ethernet",
+  "Fast cut: 10 uF from 3.3 V to 0.3 V in 200 us needs tau = 83 us, about 8 ohm, 0.4 A peak",
+  "Slow cut: 10 uF loaded by 100 mA falls 3 V in 0.3 ms, so a 20 ms ramp must be actively driven",
+  "Slot power: 0.25 A x 3.3 V + 0.25 A x 1.8 V = 1.28 W; eight = 10.2 W, leaving most of a 60 W brick for logic and conversion loss",
+  "11 host signals per slot (clock, command, 8 data, reset) x 8 = 88"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "nest-box-poe-camera-38mm",
+ "title": "One-board wired camera, 38 mm square, no cloud",
+ "domain": "linux-mcu",
+ "summary": "Single 38 x 38 mm PoE network camera board with sensor, lens mount, Linux SoC and isolated PoE converter for printer farms and nest boxes.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2021/04/22/hands-on-with-pinecube-an-open-ip-camera-begging-for-better-kernel-support/",
+   "what": "Opened. Two boards joined by a flat flex the reviewer was afraid to handle, end-of-life OV5640, no working hardware encoding"
+  },
+  {
+   "url": "https://wiki.luckfox.com/Luckfox-Pico-Ultra/",
+   "what": "Opened. RV1106G3 board: 256 MB in-package DDR3L, 2-lane CSI, 802.3af PoE, 100 Mbit Ethernet, ISP 5 MP at 30 fps"
+  },
+  {
+   "url": "https://files.luckfox.com/wiki/Luckfox-Pico/PDF/Rockchip%20RV1106%20Datasheet%20V1.7-20231218.pdf",
+   "what": "Opened. MIPI 2 lanes at 1.5 Gb/s each, H.265/H.264 encoder, 27.3 C/W junction to ambient, 12.5 C/W junction to board"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "Opened. Class 1 covers 0.44 to 3.84 W at the powered device"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "mipi",
+  "thermal",
+  "low-noise-analog",
+  "double-sided",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Image sensor, SoC and isolated PoE converter must share 14 square centimetres per side with a lens keep-out, and the sensor must stay cool while doing so.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 6,
+ "voltages": "37-57 V PoE in; isolated 5 V or 3.3 V; SoC core, 1.8 V, 3.3 V, DDR3L rail, sensor rails",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "RV1106G3"
+ ],
+ "good_design_must": [
+  "IEEE 802.3af detection, class 1 signature, both pair arrangements accepted, isolated converter with a maintained gap through magnetics, connector and mounting holes",
+  "Isolation holds with the metal shell and corner screws touching earthed metal",
+  "Sensor centred with a lens-holder keep-out, screw holes for a standard M12 holder and no light path from the back",
+  "SoC and converter heat led to one flat rear pad area, with the converter placed away from the sensor and a stated temperature estimate",
+  "Two-lane CSI routed as 100 ohm differential pairs over an unbroken reference",
+  "Quiet separate regulator for sensor analogue supply, with correct sensor rail sequencing",
+  "Red light powered from the switched sensor supply itself, with no software control",
+  "Flash large enough for two images, USB recovery and console reachable with the lens fitted",
+  "Surge and ESD protection suited to outdoor cable runs"
+ ],
+ "traps": [
+  "Driving the red light from a GPIO",
+  "Putting the PoE transformer directly behind the image sensor",
+  "Using a non-isolated PoE converter to save space in a metal shell",
+  "Letting the thermal pad bridge the isolation gap"
+ ],
+ "length_band": "medium",
+ "idea_id": "linux-mcu-08",
+ "left_open": [
+  "sensor model",
+  "flash type and size",
+  "PoE controller and converter topology",
+  "layer count",
+  "which face carries the SoC",
+  "connector family"
+ ],
+ "arithmetic": [
+  "Load 1.0 + 0.4 W plus lamp 0.5 W = 1.9 W; at 75 % converter chain efficiency 2.5 W, under 3.84 W",
+  "5 MP: 2592 x 1944 x 20 fps x 10 bit = 1.01 Gb/s plus blanking, against 2 x 1.5 = 3.0 Gb/s",
+  "Area 3.8 x 3.8 = 14.4 cm2 per face; two bare faces at 10 W/m2K give 0.029 W/K, about 70 C rise at 2 W, so the shell is needed",
+  "A shell with about 100 cm2 exposed at 10 W/m2K is 0.1 W/K: 20-23 C rise at 2.0-2.3 W (lamp heat is off board), leaving about 7 C for sensor to shell in the 30 C limit",
+  "At 45 C air and 30 C rise the sensor sits at 75 C, inside the usual 85 C operating limit",
+  "Encoder: 5 MP at 20 fps = 101 Mpixel/s against the G3 datasheet limit of 3840 x 2160 at 15 fps = 124 Mpixel/s"
+ ],
+ "notes": "RV1106G3 had 1631 in stock at JLCPCB. Current 4-5 MP sensors were at zero or a few tens (IMX335LQN-C 49), so the sensor is left open and the brief says it may be consigned. Dark current doubling per 6-8 C and the 38 mm / M12 convention come from the idea notes and general knowledge, not an opened page. SoC power of about 1 W is an estimate. est_parts counts both sides. The 34 mm corner and 20 mm holder hole spacings are common practice from general knowledge, not an opened page."
+}

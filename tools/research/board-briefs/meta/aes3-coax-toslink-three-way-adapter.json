@@ -1,0 +1,68 @@
+{
+ "slug": "aes3-coax-toslink-three-way-adapter",
+ "title": "AES3 / coax / TOSLINK adapter, any input to all outputs",
+ "domain": "audio-digital",
+ "summary": "Processor-free selector and format adapter: one of XLR, RCA or optical digital audio in, all three out.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/S/PDIF",
+   "what": "level, impedance, minimum input and connector table for AES3 and S/PDIF"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AES3",
+   "what": "frame structure (64 bits per frame), 110 ohm XLR, RS-422 style drivers"
+  },
+  {
+   "url": "https://akizukidenshi.com/goodsaffix/plr135-t.pdf",
+   "what": "typical TOSLINK receiver datasheet; transfer rate 0.1-16 Mb/s NRZ"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "long-cable",
+  "isolation-signal",
+  "clock-jitter",
+  "surge-esd"
+ ],
+ "distinct_because": "Purely analog treatment of a digital stream: impedance, level and duty-cycle symmetry over a 35:1 input range, with no reclocking to hide errors.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 3.3 V and/or 5 V logic",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "110 ohm termination on the XLR input and 75 ohm on the RCA input, matched source impedance on both outputs",
+  "Pulse transformers rated for the 4-25 Mbaud range on all four copper ports, with no DC ground path from RCA shell or XLR pins 2/3 to USB ground",
+  "Input path accepts 7 Vpp and still slices 200 mV symmetrically about its midpoint",
+  "Small hysteresis or a defined idle state so an open input does not chatter, while staying below 200 mV",
+  "XLR output of at least 2 Vpp into 110 ohm and RCA output close to 0.5 Vpp into 75 ohm",
+  "Optical 96 kHz limit in silkscreen, supply of each optical module decoupled",
+  "USB-C CC pull-downs present; total below 100 mA",
+  "ESD protection of low enough capacitance on copper ports"
+ ],
+ "traps": [
+  "Using logic inverters with self-bias whose threshold shifts with input duty or level",
+  "Tying the RCA shell to ground beside the transformer and losing isolation",
+  "Claiming 192 kHz through 16 Mb/s optical modules",
+  "Terminating every input through the selector so impedance changes with switch position"
+ ],
+ "length_band": "terse",
+ "idea_id": "audio-digital-24",
+ "left_open": [
+  "line receiver and slicer type",
+  "mechanical or logic-controlled selection",
+  "transformer choice",
+  "driver supply voltage",
+  "how signal presence is detected",
+  "XLR pin 1 and shell bonding",
+  "board size"
+ ],
+ "arithmetic": [
+  "192 kHz x 64 bits = 12.288 Mbit/s, biphase = 24.576 Mbaud; 96 kHz = 12.288 Mbaud, inside 16 Mb/s",
+  "7 V / 0.2 V = 35:1 input range",
+  "XLR out: 5 V differential swing each way through 110 ohm source gives 5 Vpp into 110 ohm, 23 mA peak; RCA 0.5 V/75 ohm = 7 mA; with optical and logic about 30-40 mA, total under 100 mA",
+  "unit interval at 192 kHz = 40.7 ns, so 2 ns is 5 %"
+ ]
+}

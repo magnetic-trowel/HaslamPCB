@@ -1,0 +1,78 @@
+{
+ "slug": "four-winch-dmx-sculpture-node",
+ "title": "Four-winch node for a ceiling of moving spheres",
+ "domain": "easy-motor-steppers",
+ "summary": "DMX-controlled four-axis stepper winch node with 36 V and data daisy-chained along a row of eight.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.pololu.com/t/back-emf-from-motor-upsetting-supply/15863",
+   "what": "eight steppers in an art project; de-energising raises a 24 V rail to about 32 V and the supply shuts down"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DMX512",
+   "what": "32 unit loads per bus, about 44 Hz full-frame refresh, isolated receivers recommended"
+  },
+  {
+   "url": "https://www.pololu.com/product/1200",
+   "what": "typical NEMA 17: 1.2 A, 3.3 ohm, 2.8 mH per phase, 44 oz-in"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+   "what": "stepper drivers rated to 45 V exist, so a 36 V bus has margin"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-current",
+  "rs485-can",
+  "long-cable",
+  "inductive-load",
+  "thermal"
+ ],
+ "distinct_because": "A shared, chained motor bus must tolerate a whole row acting at once while each node stays removable without breaking power or data.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "36 V bus; 3.3 V logic",
+ "max_current_A": 9,
+ "named_parts": [
+  "DMX512",
+  "NEMA 17 steppers"
+ ],
+ "good_design_must": [
+  "Drivers, capacitors and regulator rated with real margin above 36 V, and a bus clamp set above normal supply tolerance but below the driver limit",
+  "Clamp thresholds that tolerate several nodes in parallel without one taking all the energy",
+  "Pass-through copper and connectors good for at least 9 A with modest heating",
+  "Power and data joined in the cable-side plug or by a passive path, so removing a node does not break the chain",
+  "DMX receiver of one unit load or less, no fixed termination on every node, surge protection on the pair",
+  "Quiet microstepping and about 6 W of driver heat spread without a fan",
+  "Four home-switch inputs and an address setting",
+  "Data-loss ramp handled locally, with the drivers left energised"
+ ],
+ "traps": [
+  "A 29 V or 36 V absolute maximum quiet driver on a 36 V bus",
+  "Pass-through made on the board between two sockets, so unplugging a node kills the rest",
+  "Cutting driver enable on data loss, which kicks the rail and loses position",
+  "Termination fitted on every node"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-motor-steppers-23",
+ "left_open": [
+  "driver IC",
+  "bus clamp method",
+  "DMX isolation",
+  "connectors",
+  "address setting",
+  "channel map and position resolution",
+  "reflash interface"
+ ],
+ "arithmetic": [
+  "Per motor: 2 phases x 1 A2 x 3.3 ohm = 6.6 W, plus about 1 W lift and 1.5 W driver loss = 9 W; four = 36 W = 1 A at 36 V",
+  "Eight nodes: 8 A at the first node",
+  "Lift: 0.2 kg x 9.81 x 0.5 m/s = 0.98 W per sphere, less than copper loss, so steady lowering does not pump the bus; switch-off and hard stops do",
+  "Winding energy: 2 x 0.5 x 2.8 mH x 1 A2 = 2.8 mJ per motor, 90 mJ for 32; on 1 mF total at 36 V that gives sqrt(1296 + 180) = 38.4 V, but with only 100 uF per row 56 V",
+  "1.5 mm2 copper, 11.5 mohm/m, 4 m loop per hop: 46 mohm x (8+7+...+1) A = 1.7 V sag at the far end",
+  "Moving spheres: 0.5 x 0.2 kg x (0.5 m/s)^2 = 25 mJ each, 0.8 J for 32 at full speed; mostly lost in windings, friction and brakes, but with it all returned 1 mF would reach sqrt(1296 + 1600) = 54 V, so the bus needs a clamp and not only capacitance"
+ ]
+}

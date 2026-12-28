@@ -1,0 +1,73 @@
+{
+ "slug": "four-cell-bms-test-stack",
+ "title": "Four pretend lithium cells for testing a BMS",
+ "length_band": "medium",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-03",
+ "summary": "Bench stack of four knob-set 2.0-4.4 V outputs in series that source or sink 50 mA, run from a floating 24 V brick, to stand in for a 4S pack.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.eenewseurope.com/en/build-an-electronic-battery-simulator/",
+   "what": "read: resistor strings have high source resistance; simulators must be isolated from each other to stack, and work in two quadrants"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq76920.pdf",
+   "what": "read: typical small-pack monitor; internal balancing up to 50 mA, recommended cell input 2-5 V, absolute maximum 9 V per cell input pair and n x 7.2 V to VSS"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/tca0372-d.pdf",
+   "what": "read: dual 1 A power op amp, 40 V supply, thermal shutdown, 80 C/W junction to air"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Four two-quadrant outputs stacked in series, each holding its own voltage relative to the one below, unlike a single-cell simulator whose problem is internal resistance and amps.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "24 V +/-5% floating in; four 2.0-4.4 V outputs stacked to 17.6 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "JST XH 5-way balance connector"
+ ],
+ "good_design_must": [
+  "Each cell voltage is referred to the tap below it, so a knob moves one cell and the rest of the stack follows",
+  "Every tap both sources and sinks 50 mA without a dead zone at the crossover",
+  "Regulation sensed at the output connector: 10 mV over a 100 mA swing is at most 100 mohm, for the bled cell and its neighbours",
+  "Loops stable with 0 to 1 uF across each cell",
+  "Output parts chosen and spread for about 1.2 W in one tap and about 2 W in total, away from references, setting parts and knobs",
+  "Multi-turn or coarse and fine setting per cell",
+  "Current limit or thermal protection for a shorted cell",
+  "Passive clamp per cell that holds it below 7 V with 50 mA from the charger and the 24 V supply removed, yet does not conduct noticeably at 4.4 V",
+  "No connection from the circuit to earth or to any computer"
+ ],
+ "traps": [
+  "Ordinary linear regulator outputs that cannot sink, so the stack voltage runs away when charged",
+  "Op-amp outputs that oscillate into the BMS filter capacitors",
+  "Unpowered outputs left open, so the charger pushes a cell to a destructive voltage",
+  "Dual power op amp with two hot taps in one small package"
+ ],
+ "left_open": [
+  "taps from one supply or a floating supply per cell",
+  "output stage",
+  "knob arrangement",
+  "clamp type",
+  "board size"
+ ],
+ "arithmetic": [
+  "4 x 4.4 V = 17.6 V; lowest input 24 V - 5% = 22.8 V, leaving 5.2 V for the top output stage",
+  "Worst single tap sourcing: cell 1 at 2.0 V from 25.2 V, 23.2 V x 50 mA = 1.16 W; delivered 2.0 V x 50 mA = 0.1 W",
+  "Worst single tap sinking: charger into the top of the stack, 17.6 V x 50 mA = 0.88 W",
+  "Charging while cell 1 (2.0 V) is bled, others at 4.4 V: 15.2 V x 50 mA + 23.2 V x 50 mA = 1.9 W total",
+  "1.16 W at the 80 C/W of a wide SOIC-16 power op amp (TCA0372) is a 93 C rise: about 118 C junction at 25 C, so usable but it wants copper",
+  "Input current about 50 mA plus quiescent and references, well under 0.5 A",
+  "100 mA total change for 10 mV means at most 100 mohm effective output resistance",
+  "2.4 V span over a 270 degree pot: 10 mV is 1.1 degree, so one plain turn is awkward; ten turns give 15 degrees",
+  "bq76920: internal balancing up to 50 mA; cell input differential absolute maximum 9 V and VCn to VSS n x 7.2 V, so a 7 V ceiling is safe",
+  "Parts: about 11 per cell (difference stage, buffer, setting, clamp, bypass) x 4 = 44, plus reference, input protection, connectors and test points"
+ ]
+}

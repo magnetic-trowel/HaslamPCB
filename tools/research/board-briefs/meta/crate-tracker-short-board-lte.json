@@ -1,0 +1,71 @@
+{
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-05",
+ "length_band": "medium",
+ "summary": "Three-year LTE-M and GNSS crate tag with band-switched on-board antennas on a 60 x 40 mm board beside a CR123A cell.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.taoglas.com/datasheets/NordicApplicationNote.pdf",
+   "what": "Opened: efficiency drops below 107 mm PCB length; for boards under 50 mm US operators may accept 10 % efficiency; 20 mm metal clearance; wood costs up to 2 dB, metal 2-4 dB"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/123.pdf",
+   "what": "Opened: 1500 mAh typical to 2.0 V, 1.5 A continuous"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/LTE_frequency_bands",
+   "what": "Opened: band edges for bands 8, 12, 13, 20"
+  }
+ ],
+ "challenges": [
+  "rf-cellular",
+  "antenna-pcb",
+  "rf-gnss",
+  "battery-ultra-low-power",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The antenna must be tuned per band on a board about 0.14 wavelength long at 699 MHz, with the battery and steel screws inside its near field.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "CR123A 2.0-3.2 V; modem rail at least 3.0 V for full power",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "nRF9151",
+  "CR123A"
+ ],
+ "good_design_must": [
+  "Provide per-band antenna tuning (aperture or switched match) covering 699-960 and 1710-2180 MHz",
+  "Use a tuning switch rated well above 23 dBm with harmonic data, controlled by the modem's own band outputs",
+  "Boost or buffer the cell so the modem rail holds under transmit peaks when cold, with converter quiescent current inside the 10 uA budget",
+  "Reserve antenna clearance on all layers and place the metal cell and screw regions deliberately relative to it",
+  "Give a conducted test point and matching component positions on the cellular feed",
+  "Keep the GNSS antenna and its low-noise input away from switching converter and cellular antenna",
+  "Allow firmware to detect a weak cell and stop retrying"
+ ],
+ "traps": [
+  "Running the modem straight from CR123A: it falls under 3 V during transmit",
+  "Treating the cell as mechanical and putting it under the antenna",
+  "Accepting a fixed broadband match copied from a 100 mm reference board",
+  "Placing DC bias or ESD parts on the antenna that generate harmonics"
+ ],
+ "left_open": [
+  "antenna types and positions",
+  "boost, buffer capacitor or both",
+  "accelerometer choice",
+  "switch control method",
+  "programming pads"
+ ],
+ "arithmetic": [
+  "Quarter wave at 699 MHz = 300/0.699/4 = 107 mm; 60 mm is 0.14 wavelength",
+  "Sleep: 10 uA x 3 V x 94.6e6 s = 2.8 kJ",
+  "Events: 3/week x 156 weeks = 468, at an estimated 10 J each (30 s GNSS about 4.5 J plus LTE-M about 5.5 J) = 4.7 kJ",
+  "Total 7.5 kJ / 0.85 converter = 8.9 kJ = 2.5 Wh; CR123A 1.5 Ah x about 2.8 V = 4.2 Wh, leaving about 40 % for cold, ageing and retries",
+  "Screw centres 60 + 2 x 5 = 70 mm inside the 84 mm case; the 48 mm width leaves no room beside the 40 mm board, so the 17 x 34.5 mm cell sits on or over it: 17 + 1.6 mm board + about 4 mm of walls = 22.6 of 24 mm",
+  "If GNSS takes the full minute (about 9 J), events cost 14.5 J x 468 = 6.8 kJ; with sleep 9.6 kJ / 0.85 = 11.3 kJ = 3.1 Wh of 4.2 Wh, still about 25 % spare"
+ ],
+ "notes": "nRF9151-LACA-R C42236596 showed 589 in stock at JLCPCB. Per-event energy and nRF9151 supply behaviour are estimates from general knowledge; the Nordic product specification could not be opened. The efficiency targets may not be met on band 12; the brief invites the designer to say so.",
+ "slug": "crate-tracker-short-board-lte",
+ "title": "Tracker for returnable crates, with the aerial on a 60 mm board"
+}

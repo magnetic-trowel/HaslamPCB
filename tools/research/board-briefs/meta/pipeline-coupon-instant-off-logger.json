@@ -1,0 +1,78 @@
+{
+ "slug": "pipeline-coupon-instant-off-logger",
+ "title": "Test-post unit for coupon instant-off readings on buried pipelines",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-09",
+ "length_band": "medium",
+ "summary": "Battery NB-IoT test-post unit that opens a coupon bond once a day and captures its instant-off potential against a high-impedance reference electrode.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5814982",
+   "what": "Coupon test station patent: a few ms of spike after opening, about 7 ms delay then one 16.67 ms averaging window, depolarisation from 100 ms to 2-3 s"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cathodic_protection",
+   "what": "Copper/copper-sulphate electrodes used in soil; rectifiers with interrupters"
+  },
+  {
+   "url": "https://environmentalbiophysics.org/tag/lightning-surge",
+   "what": "Lightning damage to buried sensors through earth transients"
+  },
+  {
+   "url": "https://standards.globalspec.com/std/38272/nace-rp0104",
+   "what": "Search result: standard on coupons for cathodic protection monitoring"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "high-impedance",
+  "surge-esd",
+  "rf-cellular",
+  "battery-ultra-low-power",
+  "harsh-environment"
+ ],
+ "distinct_because": "Surge protection and leakage fight on the same 100 kohm source while a fail-connected switch must open a circuit carrying 50 V RMS of induced AC and be measured within 100 ms.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "3.6 V Li-SOCl2; radio supply about 3.3-3.8 V; terminals to +/-10 V DC plus 50 V RMS",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Li-SOCl2 D cell"
+ ],
+ "good_design_must": [
+  "Reference input DC impedance of several hundred Mohm (over 200 Mohm for 5 mV at the 10 V end of the range) with total leakage of a few nA at 60 C",
+  "Input range takes +/-10 V plus 50 V RMS (about 81 V peak) without saturating the DC path",
+  "Coupon switch is closed when unpowered and after any fault while open, with shunt plus contact under 1 ohm, and its state is verified by the measurement",
+  "Clamps across the open switch and inputs stand off more than the peak of 50 V RMS plus DC",
+  "Sampling synchronous to the switch opening, skipping the spike, rejecting 2 V RMS of mains to about 1 mV within the 100 ms (weighted or multi-period average, or a fit) and recording 2 s of decay",
+  "Energy reservoir and current limiting between cell and modem so cell current stays below about 100 mA; reservoir leakage is in the sleep budget",
+  "Surge current steered between the four leads, not through the electronics or battery"
+ ],
+ "traps": [
+  "Ordinary TVS on the reference input whose hot leakage is worth tens of millivolts",
+  "Latching relay left open when the supply dies in mid-measurement",
+  "Filter so slow to kill 50 Hz that the instant-off value is smeared with the on value",
+  "Using a 10 Mohm divider on the electrode",
+  "A single fixed 20 ms boxcar average, whose mains residue at slight frequency error uses up the error budget"
+ ],
+ "left_open": [
+  "relay or solid-state switch and how it fails safe",
+  "which node is circuit common",
+  "ADC and attenuator topology",
+  "modem and processor",
+  "service or setup port (not mentioned)",
+  "surge part types and rating",
+  "cell on the board or on a lead beside it"
+ ],
+ "arithmetic": [
+  "1 V through 100 kohm into 10 Mohm: 1 % = 10 mV low; under 1 mV needs over 100 Mohm; at 10 V, 100 Mohm would lose 10 mV, so the 5 mV total needs over 200 Mohm before other errors",
+  "10 nA x 100 kohm = 1 mV",
+  "10 cm2 coupon: 100 A/m2 AC = 100 mA RMS (engineering estimate), so 150 mA range",
+  "10 mA DC through 1 ohm = 10 mV",
+  "7 ms delay + 20 ms window ends at 27 ms, inside 100 ms",
+  "Five years: 20 uA sleep = 0.88 Ah; 1825 sessions x 5 min x 40 mA = 6.1 Ah; measurement 1 min x 10 mA = 0.3 Ah; converter loss 20 %: about 8.7 Ah of 14 Ah",
+  "2 V RMS = 2.83 V peak: one nominal mains period averaged with 0.2 % frequency error leaves up to about 5.7 mV, more than the whole 5 mV budget; several weighted periods fit before 100 ms"
+ ]
+}

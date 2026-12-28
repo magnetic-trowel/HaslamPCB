@@ -1,0 +1,65 @@
+{
+ "slug": "vector-tube-xy-yoke-amplifier",
+ "title": "XY deflection amplifier for a 9-inch vector monitor",
+ "domain": "video-display",
+ "summary": "Two-channel 1.1 A yoke current amplifier with 200 kHz small-signal bandwidth and a fail-safe spot killer for a small vector tube.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://e-basteln.de/arcade/asteroids/monitor/",
+   "what": "yoke inductance, full-swing time, image quality at different bandwidths, power op-amp limits, 300 kHz result, pincushion compression, spot killer"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "high-current",
+  "thermal",
+  "low-noise-analog",
+  "ground-partition",
+  "safety-interlock"
+ ],
+ "distinct_because": "A fast current loop closed around an inductor, with milliohm-level return paths deciding picture geometry and a beam-permit output that must fail off.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "+/-12 to +/-15 V unregulated in",
+ "max_current_A": 2.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Transconductance loop compensated with the 0.45 mH yoke inside it, stable with yoke resistance and stray capacitance spread",
+  "Amplifier with 30 V total supply rating and slew rate far above audio parts, driving a complementary output stage",
+  "Class-B crossover handled so small moves near centre are not distorted",
+  "Kelvin current sensing per axis, with yoke returns separate from sense and input references",
+  "RCA inputs taken differentially or otherwise immune to ground offset from the game board",
+  "Spot killer driven from both sensed currents and both rails, with open collector off when unpowered",
+  "Clamp path for yoke energy when unplugged or at rail loss, plus output current limiting",
+  "Output devices on one edge, isolated from the plate, sized for 13 W per axis static"
+ ],
+ "traps": [
+  "Quoting large-signal bandwidth the rails cannot deliver, or using an audio power amplifier",
+  "Sharing the high-current return with the sense resistor reference",
+  "Spot killer that watches the inputs, so an amplifier fault goes unseen",
+  "Quiescent bias running away as output devices heat"
+ ],
+ "length_band": "medium",
+ "idea_id": "video-display-02",
+ "left_open": [
+  "amplifier and output devices",
+  "loop compensation",
+  "compression circuit",
+  "spot-killer detection circuit",
+  "heatsink plate and insulator details",
+  "local regulation for the small-signal stage",
+  "how small a movement counts as still"
+ ],
+ "arithmetic": [
+  "Full swing: 0.45 mH x 2.2 A / 130 us = 7.6 V average, leaving over 4 V for 1.1 A x 3 ohm and device drop at 12 V",
+  "Small signal: 2 pi x 200 kHz x 0.45 mH = 565 ohm; 10 mA peak needs 5.7 V, 8.5 V at 300 kHz",
+  "Large signal at 200 kHz would need 620 V, hence the 10 mA definition",
+  "Static corner: 15 V x 1.1 A - 1.1^2 x 3 = 12.9 W per axis, 26 W both",
+  "Typical play: about 0.6 A average x 13.5 V less 1 W = 7 W per axis, about 15 W",
+  "Rail current: 2 x 1.1 A = 2.2 A when both axes deflect the same polarity",
+  "Stored energy 0.5 x 0.45 mH x 1.21 = 0.27 mJ",
+  "50 ms is about two to three frames at 40-60 Hz"
+ ]
+}

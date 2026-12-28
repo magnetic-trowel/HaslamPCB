@@ -300,6 +300,10 @@ def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
             out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *t[:3], "ohm", *t[3:]) if t else
                        Param(f"heat:{f['ref']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
                              "load switch on-resistance (switch class range); no datasheet value"))
+        own = next((e.par for e in bd.circuit.elems if e.name == f["ref"] and e.par.get("R")), None) if f.get("conducts") else None
+        if own and f"heat:{f['ref']}" not in {p.subject for p in out if p.name == "R_on_ohm"}:
+            # its loss is this resistance times the rail's current squared (lumped_ratios)
+            out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *own["R"], "ohm", own["R_source"], own["R_basis"]))
         if f["kind"] != "cell":
             continue
         c = f["cell"]
@@ -382,17 +386,30 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, rec
             out[ref] = out.get(ref, 0.0) + w
             if loss and losses is not None:
                 losses[ref] = losses.get(ref, 0.0) + w
-    xs = DC.load_currents(dcp, cv)
+
+    def drop(f, I):
+        """The drop (V) at I amperes of a linear feed that is no regulator and has no resistance in the circuit."""
+        kind = bd.part_kind.get(f["ref"], ("",))[0]
+        if kind == "diode":
+            return val.get((f"heat:{f['ref']}", "V_f_V"), V_F[1])
+        # a load switch's channel: I^2 R_on (the facts' rail voltages are rounded, not its drop)
+        return I * val.get((f"heat:{f['ref']}", "R_on_ohm"), R_ON[1]) if kind == "transistor" else 0.0
+    xs, left = DC.load_currents(dcp, cv), DC.left_volts(dcp, cv, drop)
+
+    def volts(ld):
+        """The load's voltage, less what the parts that feed its rails drop."""
+        return DC.load_volts(dcp, ld) - sum(DC.rail_mag(dcp, r) - left[r] for r in (ld["rail"], ld.get("ret")) if r in left)
+
     for ld, x in zip(dcp.loads, xs):
         pk = bd.part_kind.get(ld["ref"], ("", None))
         if ld.get("series_R"):
-            remaining = x * DC.load_volts(dcp, ld)
+            remaining = x * volts(ld)
             for ref, ohms in ld["series_R"].items():
                 add(ref, x*x*ohms)
                 remaining -= x*x*ohms
             add(ld["ref"], remaining, loss=False)
         elif not ld.get("pass_through") and not ld.get("off_board") and pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
-            add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
+            add(ld["ref"], x * volts(ld), loss=False)
     # One switch conducts on each physical output. A paired winding
     # contributes two half paths, never a full HS+LS path per output.
     for source,(ref,_) in getattr(dcp,"bridge_legs",{}).items():
@@ -537,12 +554,9 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, rec
             kind = bd.part_kind.get(f["ref"], ("",))[0]
             if (not vi or not vo) and kind not in ("diode", "transistor"):
                 continue            # its drop is unknown: not priced (unpriced_feeds says so), as the DC plan's own heat
-            drop = val.get((f"heat:{f['ref']}", "V_f_V"), V_F[1]) if kind == "diode" else max(vi - vo, 0.0)
-            if kind == "transistor":
-                # a load switch's channel: I^2 R_on (the facts' rail voltages are rounded, not its drop)
-                drop = I_out * val.get((f"heat:{f['ref']}", "R_on_ohm"), R_ON[1])
+            lost = drop(f, I_out) if kind in ("diode", "transistor") else max(left.get(f["rin"], vi) - left.get(r, vo), 0.0)
             if kind not in ("inductor", "ferrite", "resistor"):       # those dissipate in the DC copper model
-                add(f["ref"], drop * I_out)
+                add(f["ref"], lost * I_out)
         elif f["kind"] == "switching":
             if not dcp.volts.get(r):
                 continue            # its output power is unknown: not priced (unpriced_feeds)
@@ -592,7 +606,7 @@ def unpriced_feeds(bd, dcp):
     (1/eta - 1) V_out I read 0. They are left out and named, not guessed."""
     out = []
     for r, f in sorted(dcp.feeds.items()):
-        if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] not in ("diode", "transistor", "inductor",
+        if f["kind"] == "linear" and not f.get("conducts") and bd.part_kind.get(f["ref"], ("",))[0] not in ("diode", "transistor", "inductor",
                                                                                    "ferrite", "resistor"):
             if not dcp.volts.get(f.get("rin")) or not dcp.volts.get(r):
                 out.append((r, f["ref"]))
@@ -609,20 +623,31 @@ def winding_R(bd, ref):
     return 0.0
 
 
-LUMP_HEAT_KINDS = ("R", "L", "FB")     # lumped parts whose own DC loss is heat at their pads (a diode's is V_f I
-                                        # in part_heat; a 'short' is a jumper stand-in)
+def lumped_ratios(dcp, val):
+    """{ref: factor} on the loss of each series part of a conducting feed at this corner: its resistance and its share of the rail's current
+    here, over those the circuit was solved with. n parts side by side share the current by their conductance, so with R the
+    part's and Rp the whole's the loss goes as Rp^2 / R; one part alone gives R over the solved R."""
+    from . import dc as DC
+    out = {}
+    for f in dcp.feeds.values():
+        if f.get("ohms"):
+            k = (DC.series_ohm(f, val) / DC.series_ohm(f, {})) ** 2
+            out.update({q: k * R / max(val.get((f"heat:{q}", "R_on_ohm"), R), 1e-6) for q, R in f["ohms"].items()})
+    return out
 
 
-def lumped_heat(net, x, kinds):
+def lumped_heat(net, x, kinds, least=0.0):
     """{lumped part name: W}: |I|^2 Re z(0) of the lumped branches of a DC solution x whose element kind
-    (kinds: {name: kind}) is in LUMP_HEAT_KINDS (an inductor's winding, a ferrite, a shunt)."""
+    (kinds: {name: kind}) is in haslam.excite.dc.LUMP_HEAT_KINDS (an inductor's winding, a ferrite, a shunt), of those
+    that carry more than `least` amperes."""
+    from . import dc as DC
     out = {}
     I = x[:net.n_br]
     for k, (_, _, q) in enumerate(net.lump):
-        if kinds.get(q.name) not in LUMP_HEAT_KINDS:
+        if kinds.get(q.name) not in DC.LUMP_HEAT_KINDS:
             continue
         w = abs(I[net.off["l"] + k]) ** 2 * q.z(0.0).real
-        if w > 0 and np.isfinite(w):
+        if abs(I[net.off["l"] + k]) > least and w > 0 and np.isfinite(w):
             out[q.name] = out.get(q.name, 0.0) + float(w)
     return out
 
@@ -906,6 +931,9 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         ledger.add(p)
     hc = corners(hp, n=n_corners, seed=seed + 2)
     known = recorded_inputs(dcp, P, hp)
+    # what a series part leaves its loads, and the most they may draw, follow from the same resistance as its loss
+    cvs = [{**cv, **{(f"heat:{q}", "R_on_ohm"): hc[c][f"heat:{q}", "R_on_ohm"] for f in dcp.feeds.values() for q in f.get("ohms") or ()
+                     if (f"heat:{q}", "R_on_ohm") in hc[c]}} for c, cv in enumerate(cvs)]
     if ac_parts:
         ac_parts = {k: [w * ac_scale.get(k, [1.0] * ncp)[c] for c, w in enumerate(v)] for k, v in ac_parts.items()}
     m = bm.m
@@ -1010,12 +1038,18 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         for row in records[start:]:
             row["corner"] = c
         # the lumped parts' own DC loss at their pads (part_heat leaves inductors, ferrites and resistors
-        # to the copper model, whose bars and vias alone never counted them); an inductor's winding is its own loss
-        # (loss.part) and its copper's resistance rises with the winding's temperature (copper TCR from T_REF_C)
+        # to the copper model, whose bars and vias alone never counted them): each is that part's own loss (loss.part),
+        # which the copper's loss leaves out (haslam.excite.dc.observe). A winding's resistance rises with its temperature
+        # (copper TCR from T_REF_C)
+        # (a part that no current flows through carries the solve's rounding: no loss of its own to report)
+        ratios = lumped_ratios(dcp, val)
+        carry = lumped_heat(info["net"], info["x"], kinds, DC.EPS * max((abs(a) for a in injs[c].values()), default=0.0))
         for ref, w in lumped_heat(info["net"], info["x"], kinds).items():
+            w *= ratios.get(ref, 1.0)
             heat[ref] = heat.get(ref, 0.0) + w
-            if kinds.get(ref) == "L":
+            if ref in carry:
                 lc[ref] = lc.get(ref, 0.0) + w
+            if kinds.get(ref) == "L":
                 ts.setdefault(ref, []).append((w, MAT.ALPHA_CU, MAT.T_REF_C))
         per.append((Qc0, heat, lc, ts))
     jrefs = sorted({r for _, heat, _, _ in per for r, w in heat.items() if w > 0 and pads_of.get(r)})
@@ -1165,7 +1199,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                                 scope=dict(kind="part_loss", observer=f"loss:{ref}", source="dc", part=ref, parts=[ref],
                                            **({"loss_at_ambient": [float(w) for w in La[ref]]} if ref in La else {})),
                                 reference=dict(value=None, basis="none: a loss is priced, not bounded"),
-                                label=f"dissipation of {ref} (switching, conduction, rectification, linear drop, winding)"
+                                label=f"dissipation of {ref} (switching, conduction, rectification, linear drop, series resistance)"
                                       + (" at its junction temperature" if ref in La else "")))
             QT.check(obs_out[-1])
     if tcr_out is not None and tcr_out.get("factor"):

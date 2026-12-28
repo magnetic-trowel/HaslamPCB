@@ -1,0 +1,62 @@
+{
+ "slug": "usb-c-one-to-three-night-charger",
+ "title": "One USB-C charger into three USB-A sockets, no firmware",
+ "domain": "usb-pd-power",
+ "summary": "Sealed matchbox-size splitter that turns a 5 V 3 A USB-C source into three individually limited USB-A outputs, enabled only when 3 A is advertised.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/bluepylons/USB-C-3-way-splitter/HEAD/README.md",
+   "what": "existing splitter: 3 A polyfuse does not trip reliably below 5 A, next version failed on inverted enable, 0.4 W switch needs potting or a thermal pad, 1.31 V and 1.16 V CC levels"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25221.pdf",
+   "what": "adjustable limited switch: 70 mohm, limit equations with min and max, constant current then thermal cycling into a short"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "No converter and no controller: the design is current-limit tolerance arithmetic, a 150 mV CC window that must ignore PD bursts, and fault heat in a sealed shell.",
+ "size_class": "S",
+ "est_parts": 27,
+ "est_layers": 2,
+ "voltages": "5 V in and out",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate 5.1 kohm sink resistors on both CC pins",
+  "CC threshold between 1.16 V and 1.31 V including reference and comparator tolerance, either orientation",
+  "Filtering that rides over PD messages on CC but still turns off when the 3 A advertisement goes away",
+  "Limiter tolerance at or above 0.8 A minimum and at or below 1.0 A maximum per output",
+  "Enable polarity correct and outputs off by default",
+  "Total drop under 0.15 V at 3 A from USB-C pins to USB-A pins, supply and return copper included, with warm switch resistance",
+  "Shorted output latches off or cycles at low average power",
+  "Data-pin arrangement on the USB-A sockets that does not invite 1.5 A"
+ ],
+ "traps": [
+  "Resettable fuse used as the limit",
+  "D+ and D- shorted on each port, inviting 1.5 A each",
+  "Comparator output chattering during PD messages",
+  "Enable logic inverted"
+ ],
+ "length_band": "terse",
+ "idea_id": "usb-pd-power-17",
+ "left_open": [
+  "limiter type and whether faults latch or retry",
+  "data-pin signalling on the outputs",
+  "comparator and reference choice",
+  "ESD and hot-plug protection, which the customer does not mention",
+  "USB-A socket style"
+ ],
+ "arithmetic": [
+  "3 x 1.0 A = 3.0 A; TPS25221 with 60.4 kohm 1 %: about 0.81 A min, 0.99 A max, total 2.99 A max",
+  "CC window 1.31 - 1.16 = 0.15 V, so about +/-5 % around 1.235 V",
+  "Drop: 1 A x 70 mohm = 70 mV in the switch, 110 mV at the 110 mohm limit over temperature, leaving 40 mV for supply and return copper at 3 A; mating contacts are excluded",
+  "Heat: 3 x 0.07 W = 0.21 W in switches, up to 3 A x 0.15 V = 0.45 W for the whole board",
+  "Uncontrolled short at 1 A x 5 V = 5 W, hence the fault-heat requirement"
+ ],
+ "notes": "Idea corrected: three guaranteed 1 A outputs cannot fit a hard 3 A total once limiter tolerance is counted, so 0.8 A minimum each is asked. TPS25221DBVR (2500) seen in JLCPCB stock."
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "microbit-robot-board-aa-brownout-proof",
+ "title": "micro:bit robot board that survives flat batteries",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "Low-cost classroom chassis board for the micro:bit driving two toy motors and two micro servos from four AA cells without resetting the micro:bit on stall.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://tech.microbit.org/hardware/powersupply/",
+   "what": "3.6 V operating maximum; edge connector budget 90 mA V1, 190-270 mA V2; back-powering the 3V pad needs a regulated supply and protection diode"
+  },
+  {
+   "url": "https://tech.microbit.org/hardware/edgeconnector/",
+   "what": "80-way 1.27 mm edge; pins shared with display and buttons; P12 reserved for accessibility"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Servo_(radio_control)",
+   "what": "three-pin 0.1 inch servo connector, 4.8 V standard supply, 50 Hz pulse"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "power-buckboost",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Motor load must be shed by the board so that weak cells keep a narrow 3.0-3.5 V logic supply alive, whatever the pupil's program does.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "3.6-6.4 V battery; 3.0-3.5 V logic",
+ "max_current_A": 3.4,
+ "named_parts": [
+  "BBC micro:bit (host)"
+ ],
+ "good_design_must": [
+  "Logic supply in 3.0-3.5 V with the battery at 3.6 V, counting reverse-protection and back-feed diode drops",
+  "Hardware current limiting or undervoltage load shedding on motors and servos",
+  "Reverse-battery protection with low drop at 3 A",
+  "No current between the USB-fed micro:bit rail and the board's supply in either direction",
+  "Motor inputs held off with the micro:bit absent or in reset",
+  "Uses non-display, non-button pins, avoids P12, leaves a ring free",
+  "Driver works at 3.6 V supply and accepts 3 V logic"
+ ],
+ "traps": [
+  "Series diode for reverse protection plus an ordinary regulator loses regulation well above 3.6 V",
+  "Motor driver with an undervoltage lockout or logic threshold too high for tired cells",
+  "Servo rail left outside the load shedding"
+ ],
+ "left_open": [
+  "low-dropout regulator or step-up/down converter",
+  "how motor load is shed",
+  "motor driver",
+  "which pins and which ring stay free",
+  "motor connector type"
+ ],
+ "arithmetic": [
+  "2 x 1 A + 2 x 0.7 A = 3.4 A stalled; servo stall is an engineering estimate",
+  "Worn cells at an estimated 0.5 ohm each: 2 ohm x 3.4 A = 6.8 V, more than the pack has, so shedding is unavoidable",
+  "4 x 1.6 V = 6.4 V fresh; 4 x 0.9 V = 3.6 V end of life",
+  "Linear regulator worst heat: (6.4-3.3) x 0.2 A (micro:bit plus 100 mA sensor) = 0.62 W",
+  "PWM: V1 allows 3 simultaneous channels (microbit.org edge connector page); two motors and one servo use all 3, so each motor must need only one PWM at a time",
+  "Four motor and two servo signals = 6 pins; P1, P2, P8, P13-P16 give 7 with ring 0 free on V1 and V2"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-motor-dc-servo-bldc-06"
+}

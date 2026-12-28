@@ -1,0 +1,72 @@
+{
+ "slug": "active-balancer-12s-second-life-pack",
+ "title": "Active balancer for a 12-cell bank of second-hand LiFePO4 cells",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-13",
+ "length_band": "long",
+ "summary": "Twelve 5 A bidirectional cell-to-stack converters that redistribute charge in a mismatched LiFePO4 bank under command of an existing BMS.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.electronicdesign.com/products/bidirectional-multicell-active-battery-balancer-maximizes-capacity",
+   "what": "Opened: LTC3300-1 announcement; six cells per controller, bidirectional synchronous flyback, up to 10 A and up to 92 % transfer efficiency, transfer to 12 or more adjacent cells"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/emb1499q.pdf",
+   "what": "Opened: alternative switch-matrix approach, 60 V stack limit, 250 kHz, UVLO, OVP and watchdog as normal balancer protections"
+  },
+  {
+   "url": "https://www.analog.com/en/products/ltc3300-1.html",
+   "what": "Search result only (site did not answer): six cells, CRC serial link, volt-second clamps"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "battery-charging",
+  "high-current",
+  "thermal",
+  "hot-swap",
+  "isolation-signal"
+ ],
+ "distinct_because": "Twelve bidirectional converters ride at twelve different common-mode voltages behind a hot-plugged, individually fallible cell harness, unlike a charger or a bleed-resistor BMS.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 4,
+ "voltages": "30-43.8 V stack, 2.5-3.65 V cells; local logic rails; isolated 5 V bus side",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Repeat one self-contained converter cell 12 times with its own transformer, FETs, current sensing, fuse and temperature/voltage protection",
+  "Protect every cell tap against arbitrary connection order and an open tap with adjacent channels running (clamps, overvoltage shutoff on both converter sides)",
+  "Fuse each channel with a DC interrupt rating suited to thousands of amps prospective current",
+  "Implement 2.5/3.65 V cell limits in hardware independent of the MCU, plus a 5 s communications timeout and hard-wired enable",
+  "Bridge the 43.8 V stack with controllers rated for it, or two stacked six-cell controllers with level-shifted or daisy-chained serial",
+  "Spread about 10 W without a fan, assuming any six (including adjacent) channels run together",
+  "Draw idle current from the whole stack or equally from all cells, under 500 uA total",
+  "Galvanically isolate RS-485, powered from the BMS 5 V within 50 mA"
+ ],
+ "traps": [
+  "Single six-cell controller (about 36 V limit) placed across the 43.8 V stack",
+  "Reading cell voltage through leads carrying up to 10 A",
+  "Powering logic from the bottom cells only, which unbalances the pack at rest",
+  "Six-channel grouping that cannot move charge between the lower and upper halves"
+ ],
+ "left_open": [
+  "Converter topology and transfer span",
+  "Microcontroller",
+  "Balance connector family",
+  "How cell voltages are measured (pausing, compensation or separate sensing)",
+  "Derating when more than six channels run"
+ ],
+ "arithmetic": [
+  "Bleed: 20 Ah / 0.1 A = 200 h = 8.3 days; at 5 A 4 h",
+  "Cell power 3.3 V x 5 A = 16.5 W; 90 % gives 1.65 W loss per channel, 9.9 W for six",
+  "Stack: 12 x 2.5 = 30 V, 12 x 3.65 = 43.8 V",
+  "Six channels discharging: 6 x 16.5 x 0.9 / 39.6 V = 2.25 A at stack; twelve about 4.5 A",
+  "Lead: 1.5 m of 2.5 mm2 = 11 mohm; 10 A gives 110 mV, below the 15 A lug fuse rating",
+  "Idle 500 uA x 8760 h = 4.4 Ah/year, 2 % of 200 Ah",
+  "Bus side: isolated transceiver with two 120 ohm terminations up to about 30-50 mA peak drive, so a low-power transceiver is needed within 50 mA",
+  "Idle: 500 uA x 39.6 V = 20 mW for the whole board, so twelve steadily lit idle LEDs do not fit; a low-duty blink does"
+ ],
+ "notes": "LTC3300HUK-1 showed only 35 in stock at JLCPCB (others zero), so no controller is named in the brief."
+}

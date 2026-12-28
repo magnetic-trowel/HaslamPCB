@@ -1,0 +1,80 @@
+{
+ "slug": "vaccine-fridge-solar-surplus-sharer",
+ "title": "Solar surplus sharer for a battery-free vaccine fridge",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-15",
+ "length_band": "medium",
+ "summary": "Diverts unused output of a 400 W panel array to a 24 V battery while guaranteeing priority and fail-through power to a direct-drive vaccine fridge.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://extranet.who.int/prequal/sites/default/files/document_files/E003%20RF05.7%20SDD%20Vaccine%20refrigerator%20or%20freezer_1.pdf",
+   "what": "Read: direct-drive fridge specification, solar module voltage up to 45 V open circuit at STC"
+  },
+  {
+   "url": "https://assets.danfoss.com/documents/30255/AN024186435107en-000601.pdf",
+   "what": "Read: solar compressor controller wired directly to the panel, 15 A fuse close to the panel recommended, 20 A main switch"
+  },
+  {
+   "url": "https://industrialstores.com/media/industrialstores/product/attachments/1536357144101N0212-INd.pdf",
+   "what": "Read: compressor controller instructions, automatic restarts, motor start error, solar variant"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Solar-powered_refrigerator",
+   "what": "Read: direct-drive fridges store cold instead of using batteries, used for vaccines"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vaccine_refrigerator",
+   "what": "Read: 2 to 8 C storage and direct-drive use"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "high-current",
+  "redundancy",
+  "battery-charging",
+  "surge-esd",
+  "safety-interlock"
+ ],
+ "distinct_because": "Not an ordinary solar charger: the source is shared with a load that must never notice it, and a current-limited source makes fuses useless against a shorted converter.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "26-50 V array; 22-29.2 V battery; 3.3 V logic",
+ "max_current_A": 14,
+ "named_parts": [],
+ "good_design_must": [
+  "Array-to-fridge path is continuous copper with at most a low-value shunt; no switch or controller in series",
+  "Two independent means of disconnecting the converter input so one shorted FET cannot load the array",
+  "Analogue undervoltage shed under 1 ms from sag onset, independent of firmware",
+  "Input-voltage regulation that never lets the operating point pass to the collapsing side, with a slow restart and back-off after shed",
+  "Converter works with panel voltage above, equal to and below battery voltage",
+  "Block battery current to the array and fridge under any single failure; overnight battery drain at most 1 mA",
+  "Parts on the array node rated for 50 V plus lightning-induced surge clamping voltage",
+  "About 13 W rejected through a sealed box at 50 C"
+ ],
+ "traps": [
+  "Relying on a fuse for a shorted converter when the panel can supply only 14 A",
+  "A surge clamp or ceramic capacitor directly across the array that fails short and removes the fridge supply",
+  "Charging algorithm that tracks the peak for itself and leaves the compressor to restart into a collapsed panel",
+  "Buck-only converter that drops out when hot low-voltage modules approach 26-29 V"
+ ],
+ "left_open": [
+  "topology",
+  "method of estimating surplus",
+  "disconnect devices",
+  "restart policy",
+  "microcontroller and logging memory",
+  "fuse coordination"
+ ],
+ "arithmetic": [
+  "45 V x (1 + 0.3 %/K x 25 K) = 48.4 V at 0 C, about 50 V a little colder",
+  "400 W / 36 V = 11 A operating, up to 14 A short-circuit allowance",
+  "10 A x 25 V = 250 W out; at 95 % 263 W in, 13 W loss",
+  "400 W array - 120 W fridge = 280 W, consistent with 250 W charging",
+  "Array at 11 A with 5 A already diverted and a 10 A start: 4 A deficit; 2000 uF falls 2 V/ms, so 1 ms shed is meaningful",
+  "0.3 V at 10 A = 30 mohm total",
+  "10 A for 0.3 s start is an assumption (a few times the running current), stated as such in the brief",
+  "Cold-morning 50 V exceeds the compressor's 45 V class, but only as in the existing direct connection; the board adds nothing to it"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "superheat-valve-controller-fail-closed",
+ "title": "Superheat controller for rebuilt heat pumps",
+ "domain": "home-automation",
+ "idea_id": "home-automation-10",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "24 V heat pump refrigerant controller with precision superheat sensing, unipolar valve stepper drive and stored-energy closing on power loss.",
+ "sources": [
+  {
+   "url": "https://assets.danfoss.com/documents/201486/AI357347789371en-000301.pdf",
+   "what": "Opened: ETS 5M valve, 12 V unipolar, 50 ohm, 4.1 W, 480 half steps at 31 pps, 50 % duty in 30 s, permanent holding not allowed; maker sells a separate backup power module"
+  },
+  {
+   "url": "https://hackaday.com/2025/07/16/arduino-saves-heat-pump/",
+   "what": "Opened: outdoor unit without its indoor half revived with an Arduino Mega and an industrial inverter"
+  },
+  {
+   "url": "https://hackaday.com/2026/09/22/dumpster-dived-window-a-c-becomes-ground-source-heat-pump/",
+   "what": "Opened: second home conversion needing its own control"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "precision-adc",
+  "inductive-load",
+  "industrial-24v",
+  "rs485-can",
+  "safety-interlock"
+ ],
+ "distinct_because": "About 85 J must be stored on the board to finish a 17 s stepper move after power fails, next to sensor inputs worth 60 mV per kelvin.",
+ "size_class": "M",
+ "est_parts": 130,
+ "est_layers": 4,
+ "voltages": "24 V in; 12 V valve; 5 V sensors; 3.3 V",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Store about 107 J usable at end of life and in the cold (85 J at the coil plus conversion loss), so roughly 150 J when new, and keep MCU, valve supply and driver alive from it",
+  "Isolate the storage from the failed 24 V input so contactors and external loads cannot drain it",
+  "Limit storage charging current and monitor its voltage before permitting compressor start",
+  "Measure pressure ratiometrically against the 5 V sensor supply and protect that supply from shorted cables",
+  "Excite thermistors ratiometrically and filter against inverter and contactor noise",
+  "Clamp the unipolar winding flyback, which couples to about twice the supply, with suitably rated switches",
+  "Put pressure switches in series with the compressor contactor drive in hardware, plus a watchdog",
+  "De-energise the valve coil within 1 s of each move and detect power loss early on the 24 V side"
+ ],
+ "traps": [
+  "Sizing hold-up for a few hundred milliseconds instead of 17 s",
+  "Clamping each unipolar winding directly to 12 V, which shorts the partner winding by transformer action",
+  "Contactors held in from the stored energy",
+  "Using an absolute ADC reference with ratiometric transducers"
+ ],
+ "left_open": [
+  "supercapacitor or other maintenance-free storage",
+  "valve rail converter",
+  "MCU",
+  "isolated or non-isolated RS-485",
+  "ADC",
+  "board size"
+ ],
+ "arithmetic": [
+  "480 steps + about 10 % = 530 / 31 pps = 17.1 s; x 5 W = 85 J at the coil, about 107 J at 80 % conversion",
+  "Half-stepping: 12 V / 50 ohm = 0.24 A, one or two windings = 2.9 or 5.8 W, mean 4.3 W; 5 W covers tolerance",
+  "Example store: 107 J / 0.7 for ageing = 153 J new; 16.5 F from 5.0 to 2.5 V = 155 J, board-mountable (two 33 F 2.7 V cells in series)",
+  "Propane near 0 C: slope about 0.15 bar/K; 4 V / 10 bar = 0.4 V/bar, so 60 mV/K and 0.3 K = 18 mV",
+  "10 k NTC at 0 C about 5 %/K, so 0.1 K = 0.5 %",
+  "24 V load: 0.75 A contactors + 0.25 A valve + about 0.15 A logic and sensors = 1.15 A, leaving room to charge",
+  "Full closing exceeds the valve's 50 % per 30 s duty slightly (17 s against 15 s): only for a rare single fail-safe stroke"
+ ]
+}

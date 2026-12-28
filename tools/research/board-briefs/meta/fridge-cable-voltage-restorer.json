@@ -1,0 +1,69 @@
+{
+ "slug": "fridge-cable-voltage-restorer",
+ "title": "Voltage restorer for the fridge end of a long cable",
+ "domain": "easy-power-system",
+ "length_band": "terse",
+ "idea_id": "easy-power-system-09",
+ "summary": "Fridge-end 9.5-15 V to 13.0 V, 6 A regulator that survives a resistive cable and shuts down on estimated battery voltage rather than local voltage.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.engelaustralia.com.au/faq/",
+   "what": "12 V fridge maker: 40 L model draws at most 2.5 A at 12.8 V; excess cable resistance overheats the plug fuse"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+   "what": "copper resistance: 14 AWG 8.29 mohm/m, 12 AWG 5.21 mohm/m, for the cable estimate"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Negative_resistance",
+   "what": "background on negative differential resistance, the input behaviour of a regulated converter"
+  }
+ ],
+ "challenges": [
+  "power-buckboost",
+  "long-cable",
+  "high-current",
+  "thermal",
+  "automotive-transient"
+ ],
+ "distinct_because": "The converter's constant-power input sits behind up to 0.25 ohm of cable, so it must limit its draw for stability and infer battery voltage through that same cable.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "9.5-15 V in with automotive transients; 13.0 V out",
+ "max_current_A": 9,
+ "named_parts": [],
+ "good_design_must": [
+  "Converter regulates 13.0 V with input above, equal to and below the output, without a visible step at the crossover",
+  "Input current or input voltage foldback so that a too-resistive line settles at a stable point instead of oscillating",
+  "Input damping and enough bulk capacitance for stability with cable inductance and up to 0.25 ohm source",
+  "Battery voltage estimated from local voltage plus current times a measured line resistance, e.g. by comparing two load levels",
+  "Inductor, switches and copper rated for about 9 A input plus ripple, with about 5 W spread into the enclosure at 50 C",
+  "Reverse polarity and load-dump protection whose drop is counted in the efficiency budget",
+  "Below 5 mA with no load, and output cut-off with hysteresis at 11.8 / 12.5 V battery"
+ ],
+ "traps": [
+  "A boost-only circuit passes 14-15 V straight through",
+  "Fixed input undervoltage lockout trips on cable sag, then restarts when the load is gone, and chatters",
+  "Holding 13 V down to a flat battery because the fridge's own cutout can no longer see it",
+  "Sealed box with no heat path for 5 W"
+ ],
+ "left_open": [
+  "converter arrangement and frequency",
+  "how line resistance and battery voltage are estimated",
+  "microcontroller or analog",
+  "enclosure and heat path",
+  "fusing",
+  "how the single light encodes the two faults"
+ ],
+ "arithmetic": [
+  "13.0 V x 6 A = 78 W; /0.94 = 83 W; /9.5 V = 8.7 A; heat 5.0 W",
+  "Battery 12.0 V, 0.25 ohm, 83 W: V = (12 + sqrt(144 - 83))/2 = 9.9 V at 8.4 A, inside range",
+  "Battery 11.8 V: V = (11.8 + sqrt(139.2 - 83))/2 = 9.65 V, still above 9.5 V",
+  "Maximum line power at 12 V, 0.25 ohm = 144 W; at 0.45 ohm it is 80 W, so 83 W collapses the line",
+  "14 AWG at 8.29 mohm/m, 10 m run = 0.17 ohm loop, plus plugs and fuse gives about 0.25 ohm",
+  "At 3 A out, 41.5 W in, about 3.8 A: drop 0.95 V; 10 % resistance error is 0.1 V, inside the 0.2 V goal",
+  "The 6 A start and 3 A average are the customer's figures from the original idea; two Australian retailer pages behind them refused access and were not read"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "slug": "chime-wire-flasher-deaf-household",
+ "title": "Doorbell flasher wired across an existing chime",
+ "domain": "easy-gadgets",
+ "summary": "USB-powered bright LED flasher that detects a real doorbell press across an existing mechanical chime through an isolated AC input.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2019/10/21/an-optocoupler-doorbell-notifier",
+   "what": "20 VAC doorbell sensed through optocouplers, with comments on 24 VAC systems and AC sensing"
+  },
+  {
+   "url": "https://www.w3.org/WAI/WCAG21/Understanding/three-flashes-or-below-threshold.html",
+   "what": "no more than three flashes per second as a seizure limit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Doorbell",
+   "what": "momentary switch closing a low-voltage chime circuit"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "inductive-load",
+  "led-high-power",
+  "surge-esd"
+ ],
+ "distinct_because": "The detector must decide between 2 V of standing AC and 10 V of sagging AC across an inductive coil, through isolation, with a hard upper limit on flash rate.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "0-30 VAC sense input; 5 V USB in; LED about 3 V",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Isolated detector that ignores 2 VAC and responds reliably at 10 VAC, with a defined threshold in between",
+  "Input current under 10 mA at 30 VAC, with resistor power rated for a stuck button",
+  "Either-polarity operation or full-wave detection, with filtering that bridges zero crossings and accepts a 0.25 s press",
+  "Clamping or series impedance for the solenoid kick",
+  "Constant-current LED drive with the 3 W pulse decoupled from the detector and logic supply",
+  "Flash rate bounded even if firmware stops",
+  "USB-C sink resistors on both CC pins",
+  "No copper crossing the isolation gap and LED heat spread into the board"
+ ],
+ "traps": [
+  "Bare optocoupler that lights from the illuminated button leakage",
+  "Phototransistor output dropping every half cycle and read as many presses",
+  "LED left on or strobing fast after a firmware fault",
+  "USB-C socket without CC resistors, dead on a C-to-C cable"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-gadgets-01",
+ "left_open": [
+  "detection circuit",
+  "microcontroller or logic",
+  "LED and driver type",
+  "surge suppression",
+  "thermal path for the LED",
+  "isolation spacing"
+ ],
+ "arithmetic": [
+  "3 W LED / 0.85 = 3.5 W, 0.7 A at 5 V, inside a 1 A adapter; a linear driver would need the full 1 A LED current from 5 V, leaving no margin",
+  "50% duty: 1.5 W average during flashing; 45 J in a 30 s sequence",
+  "30 VAC peak 42 V; 2 VAC peak 2.8 V; 10 VAC peak 14 V, so 2.8-14 V peak is the decision window",
+  "10 mA at 30 VAC would be 0.3 W in the input network",
+  "0.25 s at 50 Hz is 12 full cycles",
+  "Standing voltage, sag and kick are design assumptions, not measured in the sources"
+ ]
+}

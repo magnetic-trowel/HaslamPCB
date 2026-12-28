@@ -1,0 +1,71 @@
+{
+ "slug": "atx-supply-guarded-classroom-posts",
+ "title": "Old PC power supplies as safe bench outlets",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-16",
+ "length_band": "short",
+ "summary": "ATX 24-pin breakout with individually latching current limits on four posts, soft power button, standby USB-A socket and optional 10 W dummy load.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/ATX",
+   "what": "24-pin connector, PS_ON# active low with internal pull-up to 5 V, PWR_OK delay 100-500 ms, 5 V standby, minimum load may be needed, -12 V now optional and dropped by some makers"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)",
+   "what": "standby rail always present with mains, on/off by a signal"
+  },
+  {
+   "url": "https://reprap.org/wiki/Choosing_a_Power_Supply_for_your_RepRap",
+   "what": "user note that around 10 W on the 5 V rail is sometimes needed"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "safety-interlock",
+  "thermal",
+  "hot-swap",
+  "through-hole"
+ ],
+ "distinct_because": "No conversion at all: the work is four independent latching limiters, one of them negative, between a very stiff source and careless users, with a hot dummy load on the same board.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "+3.3 V, +5 V, +12 V, -12 V and +5 V standby from an ATX supply",
+ "max_current_A": 17,
+ "named_parts": [
+  "24-pin ATX motherboard connector (board-side header)",
+  "USB-A socket"
+ ],
+ "good_design_must": [
+  "Each positive post passes 5 A continuously and latches off by 7 A, independent of the others",
+  "-12 V limiter designed for a negative rail, passing 0.3 A and off by 0.5 A",
+  "Each supply path from plug to post at or below about 20 mohm, and the common path, which can carry 15 A, only a few mohm",
+  "1000 uF connected to an already live post, or present at turn-on, does not trip it (brief current limiting or blanking), while the pass element stays inside its safe area in a dead short",
+  "A +12 V to +3.3 V or +5 V contact trips the 12 V limiter and the lower rail is clamped or reverse-blocked",
+  "Latching PS_ON# drive run from standby and defaulting to off when mains returns",
+  "USB-A current limited separately to about 0.5 A",
+  "Dummy load rated well above 10 W, removable, on main 5 V rather than standby, and shielded from touch"
+ ],
+ "traps": [
+  "Polymer fuses alone: they hold 5 A but need about twice that and seconds to trip, drift with the nearby hot load, and reset themselves",
+  "Limiter control powered from the rail it protects, which collapses in a short, especially at 3.3 V",
+  "Copying the positive limiter for -12 V",
+  "Common return copper and connector pins sized for one rail instead of the sum"
+ ],
+ "arithmetic": [
+  "0.1 V / 5 A = 20 mohm per supply path; common at 15 A drops 30 mV in 2 mohm; 0.5 W lost per positive rail at full load",
+  "Outputs: 16.5 + 25 + 60 + 3.6 = 105 W, within an ordinary PC supply",
+  "Common worst case 3 x 5 A = 15 A from posts plus 2 A dummy load = 17 A over the 8 ground contacts, about 2.1 A each",
+  "Dummy load 5 V / 2.5 ohm = 2 A, 10 W",
+  "1000 uF to 12 V in 10 ms = 1.2 A at turn-on; touched to a live post and limited at 6 A it takes 2 ms, about 72 mJ in the pass element",
+  "Standby: 0.5 A USB = 2.5 W plus logic"
+ ],
+ "left_open": [
+  "limiter type and trip timing",
+  "reset per post or shared",
+  "dummy load form and cooling",
+  "front-edge arrangement",
+  "board size"
+ ]
+}

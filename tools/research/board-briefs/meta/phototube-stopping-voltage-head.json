@@ -1,0 +1,84 @@
+{
+ "slug": "phototube-stopping-voltage-head",
+ "title": "Classroom stopping-voltage head for a 1P39 phototube",
+ "domain": "education-kits",
+ "summary": "Battery-powered teaching head that buffers the self-charged stopping voltage of a vacuum phototube lit by five selectable LEDs.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://frank.pocnet.net/sheets/049/9/929.pdf",
+   "what": "929 data (1P39 is the same tube): S-4 response, 2.6 pF, anode pin 4, cathode pin 8, octal base"
+  },
+  {
+   "url": "https://www.r-type.org/pdfs/1p39.pdf",
+   "what": "1P39 differs from 929 by a non-hygroscopic base with about 10 times higher leakage resistance"
+  },
+  {
+   "url": "https://www.webassign.net/sample/phy/unccolphyseml1/lab_8/manual.html",
+   "what": "existing h/e apparatus: >10^12 ohm unity-gain amplifier, discharge button, reading falls a few percent with intensity because charge leaks off"
+  },
+  {
+   "url": "https://newjune.uoregon.edu/mediawiki/images/a/a4/LEDphotoelectric_apparatus.pdf",
+   "what": "LED version with a 1P39, LEDs from 405 to 631 nm, light shield, battery power"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Photoelectric_effect",
+   "what": "stopping potential relation"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "photodiode",
+  "sensor-placement",
+  "through-hole",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The sensor is a self-charging voltage source of picoamps, so the socket and the reset switch, not amplifier noise, set the accuracy; LED drive must share the shrouded area with it.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "3 or 4 AA cells (about 2.7-6.4 V); electrometer rail about 5 V",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "1P39 vacuum phototube"
+ ],
+ "good_design_must": [
+  "Electrometer buffer with femtoamp-class bias at its working common mode",
+  "Guard driven at the input voltage around the socket pin, switch and input, with unused socket pins considered",
+  "Discharge switch whose off leakage is reduced by guarding, bootstrapping or a suitable reed/mechanical part",
+  "Correct polarity: the anode charges negative of the cathode, output reads positive",
+  "Enough supply headroom for 2.5 V output and for a violet LED at end of battery life",
+  "Constant-current LED drive with two levels, unaffected by battery voltage",
+  "Low-battery detection that blanks or flags the reading, and automatic power-off with microamp standby",
+  "Output driver stable into meter leads and protected, with ESD protection that adds no leakage at the input"
+ ],
+ "traps": [
+  "Ordinary ESD diode or analogue switch at the input leaks more than the tube delivers",
+  "Buffer output of the wrong polarity or saturated near 0 V",
+  "LED current or switching supply coupled into the unshielded input",
+  "LED light reaching the anode, or room light entering through the board"
+ ],
+ "length_band": "terse",
+ "idea_id": "education-kits-12",
+ "left_open": [
+  "which tube electrode is grounded",
+  "LED wavelengths within the range and any filters",
+  "LED on-time during a lesson",
+  "number of AA cells and whether to boost",
+  "discharge method",
+  "auto-off delay and how power is latched",
+  "board size and shroud attachment",
+  "controller or plain logic"
+ ],
+ "arithmetic": [
+  "Photon energy 1240/405 = 3.06 eV, 1240/365 = 3.40 eV, 1240/590 = 2.10 eV; S-4 responds in this range",
+  "Assuming about 1.4-1.6 eV effective offset including contact potential: about 0.5-0.7 V at 590 nm and up to 2 V at 365 nm, inside 0.3-2.5 V",
+  "0.2 pA at 2 V = 10 teraohm total, ten times better than the >10^12 ohm published for the classroom set",
+  "10 pA into about 20 pF (2.6 pF tube plus socket and input) = 0.5 V/s, so a few seconds to climb, longer near the end",
+  "10 mV into 10 megohm meter needs output resistance below 1/250 of the load at 2.5 V, 40 kilohm at most",
+  "40 h at 25-30 mA = 1.0-1.2 Ah, within an alkaline AA (about 2 Ah) even with the LED on throughout",
+  "929 data limit of 12.5 nA dark at 250 V is 20 gigohm, or 100 pA at 2 V if ohmic: a worst-case tube leaks far more than 0.2 pA, so that limit covers only what the board adds"
+ ],
+ "notes": "Phototube, octal socket and banana jacks are hand fitted. Research idea quoted 100 Gohm leakage; the requirement here is much tighter. Femtoamp op-amps (LMP7721, ADA4530-1) checked in JLC stock."
+}

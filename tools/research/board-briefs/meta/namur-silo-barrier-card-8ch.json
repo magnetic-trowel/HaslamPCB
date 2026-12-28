@@ -1,0 +1,77 @@
+{
+ "slug": "namur-silo-barrier-card-8ch",
+ "title": "Eight-channel intrinsically safe input card for NAMUR switches in grain silos",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-13",
+ "length_band": "medium",
+ "summary": "Eight-channel associated-apparatus input card powering and supervising NAMUR switches in silo dust areas, with solid-state PLC outputs and line-fault detection.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://law.resource.org/pub/in/bis/S05/is.iec.60079.11.2006.pdf",
+   "what": "Opened (2006 edition; 2023 edition is current): Table 5 distances, 50 mm terminal separation or partition, 1.5 safety factors, 1.7 In fuse rule, infallible assemblies"
+  },
+  {
+   "url": "https://www.beckhoff.com/en-us/products/i-o/ethercat-terminals/el1xxx-digital-input/el1052.html",
+   "what": "Opened: NAMUR input at 8.2 V; 1.2/2.1 mA states, 350 uA hysteresis, wire break <= 0.2 mA, short >= 7.0 mA"
+  },
+  {
+   "url": "https://files.pepperl-fuchs.com/online-catalogs/911360/files/assets/basic-html/page67.html",
+   "what": "Opened: another maker's limits, 0.15 mA break and 6.5 mA short"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Intrinsic_safety",
+   "what": "Opened: energy and temperature limits, dust-bridged spacing as a hazard"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "creepage",
+  "isolation-signal",
+  "industrial-24v",
+  "power-isolated",
+  "redundancy"
+ ],
+ "distinct_because": "Copper geometry and duplicated passive limiters are the protective device, so countable faults and separations rule the layout rather than signal speed or power.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "18-30 V in; about 8.2 V field supplies; 24 V outputs; 250 V AC fault voltage",
+ "max_current_A": 0.9,
+ "named_parts": [],
+ "good_design_must": [
+  "Limit each field circuit to 10.5 V / 13 mA / 35 mW with redundant (ia: two countable faults) voltage clamps and infallible series resistance",
+  "Hold IEC 60079-11 separations for a 250 V AC fault (about 354 V peak) between PLC side and field side on all layers, including under isolators and transformers",
+  "Place field terminals at least 50 mm from non-IS terminals or provide a partition",
+  "Protect limiting zeners with a fuse of adequate breaking capacity and rate parts with the 1.5 and 1.7 In factors",
+  "Resolve four current zones around 0.2, 1.2-2.1 and 7 mA with hysteresis and tolerance margin",
+  "Force a faulted channel's output off irrespective of the sense selection",
+  "Use short-circuit-proof high-side outputs and protect the 24 V input from reversal and contactor surges",
+  "Treat shared channel returns as a combined IS circuit, or isolate each channel"
+ ],
+ "traps": [
+  "Ordinary small DC/DC or optocoupler that is 'isolated' but lacks IS separations",
+  "Inner-layer copper or mounting hardware shrinking the gap",
+  "Wire-break threshold set so near leakage that dust hides a cut wire",
+  "Eight channels each at 13 mA on a common return exceeding the claimed limit"
+ ],
+ "left_open": [
+  "Channel-by-channel or grouped isolation",
+  "Comparators, ADC or other threshold method",
+  "Signal isolator and isolated supply type",
+  "Coating or encapsulation to reduce distances",
+  "Sense selector type",
+  "Whether the common fault output is on or off when healthy"
+ ],
+ "arithmetic": [
+  "Source resistance floor: 10.5 V / 13 mA = 808 ohm, compatible with nominal 1 kohm",
+  "Po = 10.5 x 13 mA / 4 = 34.1 mW, under 35 mW",
+  "Short current 8.2 V / 1 kohm = 8.2 mA, above 7 mA threshold",
+  "150 m cable of 0.75 mm2: about 7.4 ohm loop, negligible beside 1 kohm",
+  "Dust: 8.2 V / (55 k + 1 k) = 0.146 mA against 0.2 mA break limit",
+  "All eight shorted: 8 x 8.2 V x 8.2 mA = 0.54 W, so 3 W card consumption is feasible",
+  "Outputs 8 x 100 mA = 0.8 A plus fault output",
+  "50 Hz pulse half period 10 ms, compatible with 5 ms response",
+  "250 V AC peak 354 V: 375 V row of the 2006 Table 5 gives 10 mm creepage, 6 mm clearance"
+ ]
+}

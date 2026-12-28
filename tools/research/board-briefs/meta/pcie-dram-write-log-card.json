@@ -1,0 +1,75 @@
+{
+ "slug": "pcie-dram-write-log-card",
+ "title": "PCIe write-log card with DRAM that saves itself on power loss",
+ "domain": "gap-memory-compute",
+ "summary": "Low-profile PCIe Gen2 x4 card with 4 GB DDR3L behind an Artix-7 that dumps itself to on-board flash from a supercapacitor bank when slot power dies.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ahl.dtrace.org/2010/07/19/ddrdrive/",
+   "what": "4 GB NV-DRAM write-log card: 51 us 4K writes, external DC backup supply, full height limits use; supercap size and battery problems"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "what": "Low-profile 68.9 mm height, 167.65 mm half length, x4 slot limits 3 A at 3.3 V, 2.1 A at 12 V, 25 W combined"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/I-RAM",
+   "what": "Battery-backed DRAM disk precedent"
+  }
+ ],
+ "challenges": [
+  "pcie",
+  "ddr",
+  "fpga-bga",
+  "power-buckboost",
+  "redundancy",
+  "thermal"
+ ],
+ "distinct_because": "The whole FPGA, DRAM and flash load must ride glitch-free from slot power to an ageing on-card capacitor bank whose size is set by flash write speed.",
+ "size_class": "XL",
+ "est_parts": 380,
+ "est_layers": 6,
+ "voltages": "12 V and 3.3 V slot; supercapacitor bank; 1.0, 1.2, 1.35, 1.8, 3.3 V, DDR VTT/VREF",
+ "max_current_A": 6,
+ "named_parts": [
+  "AMD Artix-7 (family)"
+ ],
+ "good_design_must": [
+  "Energy sum shown with end-of-life capacitance and ESR, converter efficiency and minimum bank voltage, delivering at least the real dump energy",
+  "Power path that ORs slot and bank with no DDR rail or VREF excursion, and blocks reverse current into both slot rails",
+  "Early detection of falling 12 V as well as 3.3 V loss, with hysteresis or latching so bouncing power is handled",
+  "Per-cell balancing or over-voltage protection and cell voltage derated for 55 C life",
+  "FPGA configuration fast enough for PCIe link training after a cold start",
+  "PCIe pairs 85-100 ohm differential with transmit AC coupling, REFCLK routed to the transceiver clock input, DDR byte lanes length matched with proper termination",
+  "In-service capacitance and ESR measurement by a supervisor independent of the FPGA configuration",
+  "Charging power limited so slot stays below 25 W and 2.1 A at 12 V",
+  "Parts respect low-profile, single-slot height limits and capacitors sit away from FPGA heat",
+  "FPGA speed grade -2 or faster, since the slowest Artix-7 grade does not run its transceivers at 5 Gb/s"
+ ],
+ "traps": [
+  "Sizing the bank on fresh nameplate capacitance",
+  "Assuming one small eMMC reaches 400 MB/s write",
+  "Back-powering the dead host through 3.3 V or JTAG/PERST pins",
+  "Declaring protection on bank voltage alone"
+ ],
+ "length_band": "long",
+ "idea_id": "gap-memory-compute-02",
+ "left_open": [
+  "bank voltage and cell count",
+  "converter topology",
+  "flash type and count",
+  "DDR width",
+  "sequencing and clocking",
+  "FPGA size",
+  "supervisor MCU"
+ ],
+ "arithmetic": [
+  "4 GB / 400 MB/s = 10 s; x 10 W = 100 J; at 200 MB/s 200 J",
+  "Example bank: 10 F cell held near 2.2 V (derated for five years at 55 C; life rule and cell size from general knowledge, check the maker's curves) discharged to 1.1 V releases 18.2 J; x0.7 end of life = 12.7 J; x0.85 converter = 10.8 J; 10 cells = 108 J. Cells of about 10 x 30 mm lying flat: 100 x 30 mm of a 167 x 69 mm card, so tight but possible; slower flash does not fit easily",
+  "Recharge 10 x 24.2 J = 242 J in 120 s = 2.0 W, plus about 10 W running, under 25 W",
+  "Gen2 x4 = 20 Gb/s x 0.8 = 2 GB/s raw, about 1.6 GB/s usable; 4 KB in about 2.5 us. 32-bit DDR3 at 800 MT/s = 3.2 GB/s peak, enough",
+  "XC7A35T/50T configuration about 17.5 Mbit; x4 at 66 MHz = 66 ms (bitstream size from memory, not opened)",
+  "JLCPCB listing: XC7A50T-2FGG484I 156 in stock, MT41K512M16VRP-107 IT:P (8 Gbit) 243 in stock; four make 4 GB"
+ ]
+}

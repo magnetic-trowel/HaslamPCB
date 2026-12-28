@@ -1,0 +1,68 @@
+{
+ "slug": "radio-shelf-48v-ride-through",
+ "title": "Nine-millisecond ride-through card for a 48 V radio shelf",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-13",
+ "length_band": "long",
+ "audience": "hobbyist",
+ "summary": "In-line card that stores energy in a boosted capacitor bank and carries a 200 W, positive-earth 48 V radio shelf through a 9 ms bus collapse.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/slua331",
+   "what": "Opened: 3-16 ms telecom hold-up, 9 ms/1.8 J at 200 W, 11 mF at 43 V against 1.2 mF at 72 V, 80 V pump-and-dump with a one-shot and FET"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-current",
+  "hot-swap",
+  "surge-esd",
+  "redundancy",
+  "harsh-environment"
+ ],
+ "distinct_because": "Energy stored well above the bus must be released into a constant-power load inside a fixed window within about 150 us, while the input is blocked against a dead short.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "-43 to -57 V in (positive earth); bank around 80 V; shelf window 38-72 V; local bias rail",
+ "max_current_A": 5.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reverse blocking in the input path that turns off in microseconds when the feed collapses into a short",
+  "Bank sized for 1.8 J plus dump-path losses after tolerance, ageing and cold ESR, about 1.3 mF nominal at 80 V for a low-loss dump and nearer 1.8 mF for a linear limiter",
+  "Controlled dump (current-limited, regulated, or through an inductor or converter) keeping the shelf within 38-72 V even with only 235 uF in the shelf",
+  "Trigger between 42 V and 38 V with enough speed that sensing plus switching fits in about 140 us",
+  "Switching and sensing correctly referred to a positive-earth system, with positive carried through to the rack bond",
+  "Feed-return surge (100 V, tens of microseconds) clamped or blocked so the shelf stays below 75 V, using parts with voltage margin above bank and clamp voltage, and reconnection inrush limited",
+  "Charger of roughly 5 W or more with input current limiting so the bank recovers in under 1 s",
+  "Bank fault isolation, bleed below 30 V in a minute, charged-bank light powered from the bank, and a fail-open ready contact"
+ ],
+ "traps": [
+  "Hard-switching the 80 V bank onto the bus: charge sharing takes an aged shelf to about 74 V and the pulse reaches hundreds of amps",
+  "Relying on a plain ideal diode without checking turn-off time and voltage rating during the short and the inductive kick",
+  "Treating the supply as negative earth and breaking or bridging the bonded positive conductor",
+  "Pushing the bank charger or a shorted bank capacitor into the main path so its failure drops the shelf"
+ ],
+ "left_open": [
+  "bank voltage and capacitance",
+  "dump method: linear limiter, buck or inductor",
+  "charger topology",
+  "input blocking device",
+  "analogue logic or microcontroller",
+  "surge clamp type",
+  "outage-end lockout method"
+ ],
+ "arithmetic": [
+  "200 W x 9 ms = 1.8 J",
+  "2 x 1.8/((43^2-38^2) x 0.8) = 11.1 mF at 43 V",
+  "1.32 mF, 80 V to 38 V: 3.27 J nominal, 2.62 J at -20 %, against 1.8 J delivered; the remainder covers dump loss and ageing",
+  "200 W/43 V = 4.65 A; 200/38 = 5.26 A",
+  "Shelf coast from 41 V to 38 V: 0.28 ms with 470 uF, 0.14 ms with 235 uF",
+  "Hard dump charge sharing, 1.32 mF at 80 V with 41 V bus: 69.8 V with 470 uF, 74.1 V with 235 uF",
+  "Linear limiter holding 41 V from an 80 V bank: 1.8 J/41 V = 44 mC over 39 V = 1.13 mF at end of life, about 1.8 mF nominal after -20 % tolerance and -20 % ageing",
+  "Recharge 38 to 80 V, 1.58 mF maximum: 3.9 J in 1 s, about 4 W before efficiency",
+  "2 W at 4.65 A allows under 92 mohm total, less standby power",
+  "Bleed 80 to 30 V in 60 s with 1.58 mF: about 39 kohm, 0.17 W",
+  "330 uF 100 V capacitor of 18 x 16.5 mm (EEVFK2A331M, JLCPCB C178734, 470 in stock) fits the 32 mm height"
+ ]
+}

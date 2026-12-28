@@ -1,0 +1,82 @@
+{
+ "slug": "ilda-ethernet-player-beam-stall-cutoff",
+ "title": "Laser projector player card that goes dark when the beam stops moving",
+ "domain": "fpga-boards",
+ "summary": "Ethernet-fed FPGA laser-show player with balanced 16-bit X/Y and six balanced intensity outputs on an ILDA DB-25, plus an FPGA-independent analog stalled-beam cutoff.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ilda.com/resources/StandardsDocs/ILDA_ISP99_rev002.pdf",
+   "what": "Opened. DB-25 pinout and gender, +/-5 V per leg for X/Y, 0-5 V differential (+/-2.5 V per leg) colours, deep blue and yellow on user lines, 0/5 V shutter, interlock loop, 25 V pin limit, 100-150 ohm source impedance, short-circuit limit"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/Andre1Becker/GalvOS/main/README.md",
+   "what": "Opened. Open controller with 16-bit galvo DAC, 12-60 kpps, and open questions about its safety shutdown"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac8822.pdf",
+   "what": "Opened. 16-bit dual multiplying DAC, 0.5 us settling: shows the X/Y speed is available"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac8831.pdf",
+   "what": "Opened. 16-bit serial DAC with 1 us settling, an alternative"
+  }
+ ],
+ "challenges": [
+  "high-speed-dac",
+  "ethernet",
+  "safety-interlock",
+  "long-cable",
+  "mixed-signal",
+  "surge-esd"
+ ],
+ "distinct_because": "Fast 16-bit balanced outputs into a long cable are supervised by a separate analog circuit that must tell a stalled beam from slow legitimate drawing without help from the FPGA.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "12 V in; bipolar analog rails for +/-5 V legs, 5 V, 3.3 V, FPGA core",
+ "max_current_A": 2,
+ "named_parts": [
+  "ILDA ISP-DB25 connector (DB-25 female)"
+ ],
+ "good_design_must": [
+  "Standard ILDA pinout, with deep blue and yellow on user signals 1 and 2 and female DB-25",
+  "X/Y DAC and amplifiers settling well inside 10 us, stable into 3 nF per leg, with source impedance near 100-150 ohm",
+  "All eight outputs updated by one common load event",
+  "Motion detector fed from the output side, comparing displacement over a time window on each axis and OR-ing the axes, with a trip path that contains no FPGA or firmware",
+  "Cutoff acts on every colour output and intensity in hardware and drops the shutter, and is fail-dark on loss of any rail",
+  "Colour outputs and shutter defined at zero through power-up, power-down and FPGA configuration",
+  "Interlock loop is a floating contact path through the emergency stop only",
+  "Output protection survives +/-25 V and hot-plug ESD without degrading 16-bit linearity",
+  "Frame store that keeps repeating the last complete frame when the PC is late, since a 5 ms latency limit leaves little buffering"
+ ],
+ "traps": [
+  "Choosing a common SPI DAC with 7-12 us settling, which cannot serve 100 k points/s",
+  "A simple AC-coupled speed detector that trips on corners or vertical lines, or is held off by switching ripple",
+  "Letting the FPGA gate or reset the cutoff",
+  "Amplifiers ringing into 30 m of cable capacitance",
+  "Colour outputs flashing on while the bipolar rails come up"
+ ],
+ "length_band": "medium",
+ "idea_id": "fpga-boards-23",
+ "left_open": [
+  "FPGA and Ethernet PHY parts",
+  "DAC architecture",
+  "motion-sensing method and threshold adjustment",
+  "how the colour cutoff is implemented",
+  "bipolar supply topology",
+  "ground handling between supply, chassis and projector",
+  "emergency-stop connector type",
+  "USB isolation or not"
+ ],
+ "arithmetic": [
+  "100 k points/s = 10 us per point; 8 channels x 16 bit x 100 k = 12.8 Mbit/s, small on 100 Mbit Ethernet",
+  "60 deg = 1.047 rad / 65536 = 16 urad per step",
+  "30 m x about 100 pF/m = 3 nF; with 120 ohm per leg tau = 0.36 us; 10 % step to 0.01 % needs ln(1000) = 6.9 tau = 2.5 us, leaving 2.5 us for DAC and amplifier",
+  "Smallest circle: 10 % diameter at 50 Hz turns 18 deg per ms, chord 1.56 % of full width, larger axis at least 1.1 %: about 2x above the 0.5 % threshold",
+  "0.5 % of the 20 V peak-to-peak differential span = 100 mV, far above amplifier noise",
+  "Corner dwell 0.3 ms against 1 ms window = 3x margin",
+  "5 ms at 100 k points/s = 500 points of buffer at most, so longer PC stalls need frame repeat; a 5,000-point frame (20 per second) x 16 bytes = 80 kB, 160 kB for two"
+ ],
+ "notes": "Idea said colours are 0-5 V; the standard makes them balanced, +/-2.5 V per leg. JLCPCB stock seen: DAC8822QBDBTR 717, DAC8831IDR 198, LFE5U-25F-7BG256I 728, LAN8720A plenty; DAC8562 is too slow. Cable capacitance per metre is general engineering knowledge. DB-25 may need hand soldering."
+}

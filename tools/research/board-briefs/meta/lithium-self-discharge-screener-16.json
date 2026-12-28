@@ -1,0 +1,76 @@
+{
+ "slug": "lithium-self-discharge-screener-16",
+ "title": "Overnight self-discharge screener for sixteen lithium cells",
+ "domain": "battery-systems",
+ "summary": "Sixteen potentiostatic channels hold rested Li-ion cells at their own open-circuit voltage and log the microamp self-discharge current overnight.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://batteryuniversity.com/article/bu-802b-what-does-elevated-self-discharge-do",
+   "what": "1-2 %/month for Li-ion, doubling per 10 C, faulty separators raise self-discharge"
+  },
+  {
+   "url": "https://patents.google.com/patent/US10330715",
+   "what": "potentiostatic method; sense resistance trades settling time against sensitivity because of the cell's very large capacitance; cell voltage tempco must be handled"
+  },
+  {
+   "url": "https://doaj.org/article/a5abeb5cc10c4816853a2045404cb69d",
+   "what": "search result only, page not opened: 4.7 Ah cells at 30 % charge draw 3-6 uA at 23 C, 0.25 uA noise"
+  },
+  {
+   "url": "https://www.keysight.com/gb/en/cmp/use-case/self-discharge-of-li-ion-cells.html",
+   "what": "search result only, page not opened: commercial analyser matches OCV to +/-5 uV and measures in hours"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "low-noise-analog",
+  "thermal-isolation",
+  "matrix-routing",
+  "high-impedance"
+ ],
+ "distinct_because": "The load is a 10,000 F cell, so microvolt stability of a 4 V set point over a night, not ADC noise or current range, sets the result.",
+ "size_class": "XL",
+ "est_parts": 420,
+ "est_layers": 4,
+ "voltages": "12 V in; low-noise analogue rails above 4.25 V; 3.3 V logic; cells 2.8-4.25 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Total force-loop resistance chosen with a stated trade between settling (tau = R x C of the cell) and drift current",
+  "One common low-drift reference for all set points, so drift is largely common to the batch, or a measured correction for it",
+  "Set-point resolution of about 10 uV over 2.8-4.25 V, with OCV measured and matched before connection",
+  "Continuous holding on every channel; any multiplexing only on the readout side",
+  "Current limited in hardware to a few mA in both directions, with reversed cells and shorts survivable without disturbing neighbours",
+  "Cell-side leakage well below 1 uA from clamps, switches and surface, including unpowered",
+  "Kelvin sense from each cell with symmetrical, isothermal junctions",
+  "USB connection isolated or otherwise arranged so the laptop cannot shift the analogue ground",
+  "Thermistor readout with 0.01 C resolution and negligible self-heating"
+ ],
+ "traps": [
+  "Designing for amplifier offset drift while a ppm-level reference drift at 4 V swamps it",
+  "ESD clamp or off-state switch leakage on the cell side reported as self-discharge",
+  "Regulators placed where they create a gradient across the channels",
+  "Cells discharged through unpowered amplifiers after a mains failure"
+ ],
+ "length_band": "long",
+ "idea_id": "battery-systems-05",
+ "left_open": [
+  "loop resistance",
+  "reference scheme and drift correction",
+  "shared or per-channel converters",
+  "controller",
+  "self-check method without a cell",
+  "connector family"
+ ],
+ "arithmetic": [
+  "2 %/month of 3 Ah = 60 mAh/730 h = 82 uA is capacity loss at full charge; published cell data at 30 % charge show 3-6 uA for 4.7 Ah, hence the 3-20 uA good range",
+  "Effective capacitance: 10,800 C over about 1 V = 10,800 F; with 1 ohm tau = 3.0 h, so 12 h = 4 tau",
+  "10 uV initial mismatch at 1 ohm = 10 uA, decays to about 0.2 uA after 4 tau",
+  "2 ppm/K reference at 4 V = 8 uV/K; 3 C = 24 uV = 24 uA at 1 ohm if uncorrected, so common-mode or corrected drift is essential for 5 uA matching",
+  "0.01 C x 100 uV/C = 1 uV = about 1 uA at 1 ohm",
+  "16 channels x 0.5 mA max measured current at 4.25 V = 34 mW; 5 W budget is mostly electronics, 0.42 A of the 2 A supply",
+  "About 25 parts per channel (drive, sense, limit, clamp, disconnect, thermistor, LEDs, connector) x 16 = 400, plus shared reference, ADC, supply and USB"
+ ]
+}

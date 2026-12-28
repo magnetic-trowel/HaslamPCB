@@ -1,0 +1,68 @@
+{
+ "slug": "generator-battery-winter-keeper",
+ "title": "Winter keeper for a generator's lithium starter battery",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-20",
+ "length_band": "short",
+ "summary": "Two-source, temperature-shaped 4S LiFePO4 charger and pad heater that blocks a generator's own charger while the pack is cold.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/renewable-energy/charging-a-lithium-battery-below-freezing/",
+   "what": "Owner's problem at -20 C; charge limit falls gradually with temperature; pad at 5 C and 13.6-13.8 V float suggested"
+  },
+  {
+   "url": "https://www.championpowerequipment.com/wp-content/uploads/2025/10/201515-om-english.pdf",
+   "what": "Generator manual: no charge below 0 C or above 45 C, maximum 15.0 V and 1.6 A, no discharge below -10 C"
+  },
+  {
+   "url": "https://www.championpowerequipment.com/wp-content/uploads/2020/11/200993-om-english.pdf",
+   "what": "Same limits on another model; periodic maintenance charging in storage"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "power-buckboost",
+  "thermal",
+  "harsh-environment",
+  "automotive-transient",
+  "safety-interlock"
+ ],
+ "distinct_because": "The board must interrupt a generator's live charging source on temperature grounds and divide one small supply between heating and charging.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "12 V adapter; 13.8-14.8 V generator, 35 V open; 7-14.6 V battery",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Charge path from both sources blocked in both directions when off; no path through a body diode into a cold battery",
+  "Generator input rated well above 35 V plus the disconnect transient, continuously",
+  "Step-up/step-down or equivalent so a 12 V adapter reaches full charge voltage",
+  "Input current sharing that gives the pad priority inside 3 A and about 2 A respectively",
+  "Independent hardware over-temperature cutoff in series with the pad",
+  "Open and short detection on both sensors; charging also blocked above 45 C",
+  "Off-state battery drain including dividers below 100 uA",
+  "Battery port survives BMS disconnect mid-charge, reversed leads and 7 V cranking dips"
+ ],
+ "traps": [
+  "Single MOSFET whose body diode charges the frozen pack from the generator",
+  "Shorting or clamping the generator lead with a small TVS that must dissipate continuously",
+  "Sharing one sensor or one switch between control and safety cutoff",
+  "Pad fed from the battery node so it drains the pack in an outage"
+ ],
+ "arithmetic": [
+  "Pad 15 W + charge 1 A x 14.4 V / 0.9 = 31 W of 36 W; at 1.6 A 41 W exceeds the adapter",
+  "About 0.7 kg x 1000 J/kgK x 35 K = 25 kJ; 15 W less about 5 W loss: about 40 min to warm",
+  "100 uA x 30 days = 72 mAh of 5 Ah",
+  "Generator 14 V x 2 A = 28 W covers the 15-20 W pad",
+  "1.6 A / 5 Ah = 0.32 C"
+ ],
+ "left_open": [
+  "MCU or analogue control",
+  "Charger topology",
+  "Disconnect method for the generator lead",
+  "Connector types",
+  "Enclosure and board size"
+ ]
+}

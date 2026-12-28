@@ -455,3 +455,89 @@ def test_decap_budget_counts_pins_not_pads(ep_pads):
         ground='GND', caps=['uuid-C1'], hf_caps=['uuid-C1'], caps_p={'uuid-C1': 0.95}, function='load')])
     T = _terms(b, brief)
     assert 'at 50 mA' in T.structs[0].alloc.basis
+
+
+def test_hops_that_converge_on_the_pin_keep_their_loop():
+    """The pair's mutual is Neumann's integral of the straight hops, not a parallel pair at their mean offset, and a
+    detour lengthens a hop's self term without moving its ends past the pin. Before, hops meeting at a sharp angle
+    10-16 mm from the pin cancelled to the capacitor's own body (3.3 nH, starts-16 matthewataylor), and the annealer
+    found those poses."""
+    from haslam.physics import _kernels as K
+    from haslam.physics.structures import txy
+    for d in (6.0, 10.0, 13.0, 16.0):
+        for a in range(0, 360, 10):
+            b, brief = decap_board(cap_xy=(30.0, 20.0))
+            b.zones = []
+            T = Terms(b, brief, knobs=Knobs(jit='off'))
+            lp = next(s for s in T.structs if s.kind == 'decap').comps[0]
+            lp = getattr(lp, 'loops', [lp])[0]
+            lp = getattr(lp, 'loop', lp)
+            px, py = txy(T.st, lp.T[0])
+            T.st.set(lp.T[1].i, px + d * math.cos(math.radians(a)), py + d * math.sin(math.radians(a)), 0.0, 'F')
+            P = [txy(T.st, t) for t in lp.T]
+            # two antiparallel conductors at least as long as the shorter hop, no closer than the kernel lets them
+            ln = min(math.dist(P[0], P[1]), math.dist(P[2], P[3]))
+            sep = 0.5 * (lp.w[0] + lp.w[2]) + T.bv.clearance
+            pair = 2.0 * (K.strip_self(ln, max(lp.w[0], lp.w[2]), math.inf) - K.m_par(ln, ln, 0.0, sep))
+            assert lp.value(T.st) >= pair
+
+
+def test_neumann_pair_is_the_integral():
+    from scipy.integrate import quad
+
+    from haslam.physics import _kernels as K
+    rng = random.Random(5)
+    for _ in range(60):
+        l1, l2, th = rng.uniform(1, 15), rng.uniform(1, 15), rng.uniform(0, 2 * math.pi)
+        qx, qy, z = rng.uniform(-10, 10), rng.uniform(-10, 10), rng.choice([0.3, 1.0, 3.0])
+        c, s = math.cos(th), math.sin(th)
+
+        def inner(t):
+            p, r = qx + t * c, math.hypot(qy + t * s, z)
+            return math.asinh((l1 - p) / r) + math.asinh(p / r)
+        want = K.MU * c * quad(inner, 0, l2, limit=200)[0]
+        assert K.neumann(l1, l2, qx, qy, c, s, z) == pytest.approx(want, rel=1e-4, abs=2e-3)
+
+
+# ----------------------------------------------------------------------------- the planes a task does not give
+@pytest.mark.parametrize('layers,want', [(2, ['F.Cu', 'B.Cu']), (4, ['In1.Cu', 'In2.Cu'])])
+def test_placement_prices_loops_over_the_reference_the_flow_will_pour(layers, want):
+    """A task has no pours (spec 12); the flow makes the reference planes in and after routing. The placer's terms take
+    them from the start: the same values as on a board that has them, not a free-space loop."""
+    from haslam.board.model import Zone
+    from haslam.place.stubs import make_terms
+    b, brief = decap_board(cap_xy=(12.0, 24.0), layers=layers)
+    out = b.outline[0]
+    full = [Zone(uuid=f'z{l}', name='', net='GND', layers=[l], outline=out) for l in want]
+    b.zones = []
+    T, _ = make_terms(b, brief, jit='off')
+    assert b.zones == []                                                     # the board itself is not touched
+    assert sorted(l for _n, l, _g in T.bv.zones) == sorted(want)
+    v = T.breakdown(T.bv.pose0())[0]['value']
+    assert v != pytest.approx(_terms(b, brief).breakdown(T.bv.pose0())[0]['value'], rel=0.05)      # free space
+    b.zones = full
+    T2, _ = make_terms(b, brief, jit='off')
+    assert len(T2.bv.zones) == len(want)                                     # nothing is added to a board that has them
+    assert T2.breakdown(T2.bv.pose0())[0]['value'] == pytest.approx(v, rel=1e-12)
+    # no ground in the brief: nothing to expect
+    b.zones = []
+    T3, _ = make_terms(b, dict(brief, nets={}), jit='off')
+    assert T3.bv.zones == []
+
+
+@pytest.mark.parametrize('jit', ['off', 'auto'])
+def test_delta_is_exact_over_the_expected_reference(jit):
+    from haslam.place.stubs import make_terms
+    b, brief = decap_board(layers=2)
+    b.zones = []
+    T, _ = make_terms(b, brief, jit=jit)
+    rng = random.Random(4)
+    poses = dict(T.bv.pose0())
+    for _ in range(50):
+        new = (rng.uniform(5, 55), rng.uniform(5, 35), rng.choice([0.0, 45.0, 90.0, 270.0]), 'F')
+        d = T.delta(poses, ['uuid-C1'], [new])
+        moved = dict(poses, **{'uuid-C1': new})
+        T4, _ = make_terms(b, brief, jit=jit)
+        T5, _ = make_terms(b, brief, jit=jit)
+        assert d == pytest.approx(T4.total(moved) - T5.total(poses), rel=1e-9, abs=1e-9)
+        poses = moved

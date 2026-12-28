@@ -1,0 +1,75 @@
+{
+ "slug": "cold-cell-deadbolt-drive",
+ "title": "Deadbolt motor board that still opens on worn-out, frozen AA cells",
+ "domain": "security-safety",
+ "summary": "Round BLE deadbolt motor controller with a 15 uA standby budget and stored energy for one unlock from 0.9 V cells at -20 C.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-00757",
+   "what": "5+ years on 4x AA at 24 events a day; motor and radio as main drains (opened)"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUBV3",
+   "what": "design guide: 58 uA total average, 2 A motor peak, 26 uA standby at 500 ms advertising, 3000 mAh assumption (opened)"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/alkaline_appman.pdf",
+   "what": "alkaline AA operation down to -20 C with strongly reduced performance, resistance 150-300 mohm fresh, rising with discharge (opened)"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "motor-drive",
+  "power-buckboost",
+  "rf-2g4",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The motor needs more power than the source can physically supply at end of life, so energy has to be collected slowly without breaking a 15 uA standby budget.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.6-7.3 V pack; about 1.8-3 V logic; motor 3-6 V",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "nRF52 family"
+ ],
+ "good_design_must": [
+  "Storage delivering at least 2 J at the motor above its 3 V minimum at -20 C, including ESR drop at start current",
+  "Charging current limited so the 3.6 V, 8 ohm pack never falls below the logic converter minimum",
+  "Logic rail held up independently of the motor rail through start and stall",
+  "Total standby including regulator quiescent, reservoir and divider leakage at or below 15 uA",
+  "Hardware motor current limit adjustable by firmware",
+  "Absolute bolt position sensing with a duty-cycled supply and wake on manual movement",
+  "Low-loss reverse-battery protection",
+  "Keypad supply current limited and switched, its lines ESD protected, no unlock from any shorted wire state"
+ ],
+ "traps": [
+  "Holding a leaky supercapacitor charged from the pack all the time",
+  "A series diode for reverse protection that costs 0.3-0.6 V of a 3.6 V pack",
+  "Antenna at the rim but over the metal plate, or beside the motor leads",
+  "Estimating state of charge from resting voltage only"
+ ],
+ "length_band": "long",
+ "idea_id": "security-safety-10",
+ "left_open": [
+  "storage type and when it is charged",
+  "buck, boost or buck-boost arrangement",
+  "position sensor type",
+  "antenna type",
+  "layer count"
+ ],
+ "arithmetic": [
+  "5 years = 43 830 h; 2200 mAh / 43 830 = 50 uA",
+  "0.5 s x 200 mA = 0.0278 mAh; x24 = 0.667 mAh/day = 27.8 uA; 5 years 1217 mAh",
+  "15 + 27.8 = 42.8 uA = 1876 mAh, about 320 mAh left for starts, stiff doors and connections",
+  "Max power from 3.6 V behind 8 ohm = 3.6^2/32 = 0.405 W",
+  "Drawing 50 mA: 3.2 V, 160 mW, about 128 mW after conversion; 2 J in 16 s, 4 J in 31 s, within 60 s with cold logic running",
+  "Example store 0.5 F from 5 V to 3 V: 0.25*(25-9) = 4 J",
+  "Area 60 mm disc less 16 mm hole = 2626 mm2 per face",
+  "Lithium primary about 1.8 V x 4 = 7.2 V",
+  "1-2 ohm per cell at -20 C near end of life is an estimate extrapolated from the handbook, not a published figure",
+  "NRF52810/52832/52840 seen in stock at JLCPCB"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "cnc-20ma-loop-usb-adapter",
+ "title": "USB to 20 mA current-loop adapter for feeding old CNC controls",
+ "domain": "industrial-comms",
+ "idea_id": "industrial-comms-17",
+ "length_band": "medium",
+ "summary": "USB to full-duplex 20 mA current-loop converter with each isolated loop switchable between active and passive, for 1980s CNC controls.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://web.archive.org/web/20170420000000id_/http://www.bb-elec.com/Learning-Center/All-White-Papers/Current-Loop/Current-Loop-Application-Note/curentlp.pdf",
+   "what": "Opened. Active/passive roles, current flows at idle, no mechanical or electrical standard, 2000 ft at 19.2 kbaud with care, 1.8 V receiver drop example"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Digital_current_loop_interface",
+   "what": "Opened. Mark is current present, space is absent; no common standard for timing or connectors"
+  },
+  {
+   "url": "https://www.vishay.com/docs/84732/6n137.pdf",
+   "what": "Opened as feasibility proof: logic optocoupler with 75 ns maximum propagation delay at room temperature"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "usb-fs",
+  "long-cable",
+  "level-shifting",
+  "surge-esd"
+ ],
+ "distinct_because": "Two mutually floating loops whose current source may be at either end, with bit symmetry held in all four combinations and indefinite survival of miswiring.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "5 V USB; two isolated loop supplies of roughly 14-18 V",
+ "max_current_A": 0.4,
+ "named_parts": [
+  "USB COM port interface (type unspecified)"
+ ],
+ "good_design_must": [
+  "Independent isolated supply per loop and isolated signals, with 1 kV spacing kept through the board from USB",
+  "True current source with enough headroom for 10 V at the terminals plus its own switch, detector and protection drops",
+  "Receiver threshold with hysteresis between 3 and 12 mA rather than a bare optocoupler LED",
+  "Loop voltage swing limited or actively discharged so cable charging keeps edge error under 10 us in loops the adapter powers, and under 5 us added in machine-powered loops",
+  "Bridge or series diodes, current limiting and clamps so 24 V or reversed wiring is survived continuously, including the heat",
+  "XON/XOFF handled in the USB interface or a local microcontroller, not in the PC driver",
+  "Loop-current LEDs in series with or sensed from the real loop current without exceeding the 3 V drop"
+ ],
+ "traps": [
+  "Slow phototransistor couplers with unequal turn-on and turn-off",
+  "One isolated supply shared by both loops",
+  "High compliance voltage that stretches spaces on long cable",
+  "Choosing a USB UART whose XOFF reaction is in the host driver",
+  "24 V across a passive receiver with no limiter"
+ ],
+ "left_open": [
+  "USB bridge or microcontroller",
+  "opto or digital isolators",
+  "current source topology",
+  "isolated converter type",
+  "protection scheme",
+  "box and board size",
+  "USB connector type"
+ ],
+ "arithmetic": [
+  "1 bit at 9600 baud = 104 us; 10 us is 9.6 %, well inside the UART mid-bit margin",
+  "100 m = 10 nF (given); charging to 15 V at 20 mA takes 7.5 us, to 24 V takes 12 us, so compliance and edge symmetry conflict",
+  "Both loops active: 2 x 20 mA x 18 V = 0.72 W; at 70 % efficiency about 1.03 W = 206 mA from 5 V, plus logic, under 400 mA",
+  "Loop copper: 200 m of 24 AWG at 0.084 ohm/m = 17 ohm = 0.34 V at 20 mA",
+  "24 V across a receiver limited to about 25 mA dissipates about 0.6 W continuously",
+  "Two characters at 9600 baud, 11 bits each = 2.3 ms, too short for a PC to be relied on",
+  "Passive transmit into a 30 V machine source: 10 nF x 30 V / 20 mA = 15 us set by the machine's supply, so there only the adapter's own error is limited (5 us)"
+ ],
+ "notes": "Idea notes flagged industrial-io-18 as a duplicate; no existing text covers a current-loop adapter. Size raised from S to M because four roles, two isolated supplies and fault survival need more parts. Cable figures are general knowledge. 6N137 types are well stocked at JLCPCB."
+}

@@ -1,0 +1,84 @@
+{
+ "domain": "families",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf",
+   "what": "3 V class white emitter: 164-180 lm min at 350 mA, about 2.87 V at 1 A and 85 C, 2 A maximum"
+  },
+  {
+   "url": "https://www.bikeforums.net/electronics-lighting-gadgets/968110-led-lights-vs-cateye-micro-wireless-computer.html",
+   "what": "search result: riders report LED lights disturbing wireless cycle computers, often in flash or low modes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25887.pdf",
+   "what": "2-cell boost charger for 5 V USB with cell balancing exists: 3.9-6.2 V in, up to 2 A charge, 500 mA to 3.3 A input limit"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "led-high-power",
+  "thermal",
+  "emi-source",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "A 5 V USB-C source must charge a two-cell series pack, with per-cell care, on the same 48 x 34 mm board as a power LED and its only heat path.",
+ "size_class": "M",
+ "est_parts": 68,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 6.0-8.4 V battery; about 2.9 V LED",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "LED centred on the front with a low-resistance copper and via path to the 18 mm boss area on the back, which is free of parts and flat",
+  "Step-down LED driver regulates current across 6.0-8.4 V, with defined step-down when empty",
+  "Boost charger for two cells at about 1.25 A from plain 5 V, input limited to what the USB-C source advertises",
+  "Per-cell protection, balancing through the midpoint lead, and thermistor-gated charging",
+  "Dimming without visible flicker and with a contained, filtered switching loop and LED current path",
+  "Always-on drain below about 57 uA in total, including protection, divider and MCU sleep",
+  "USB-C centred on the bottom edge, side-pressed button in the middle of the top edge, indicator at the right-hand end",
+  "Programming access and LED or board temperature sensing for fold-back"
+ ],
+ "traps": [
+  "Single-cell charger or protection reused, or 9 V from the source assumed",
+  "Hot parts or connectors placed on the boss contact area or inside the lens circle",
+  "Battery divider or charger quiescent current that empties the cell in storage",
+  "Midpoint lead loaded by a divider or supply, which unbalances the cells"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "LED part and drive current",
+  "driver topology and switching frequency",
+  "charger type and balancing method",
+  "dimming method",
+  "MCU, indicator style, board material and layer count"
+ ],
+ "arithmetic": [
+  "LED: 400 lm at about 0.95 A x 2.87 V = 2.7 W (172 lm at 350 mA scaled with droop)",
+  "Run time: 2 x 18 Wh x 0.9 = 32.4 Wh / 3.0 W = 10.8 h against 9 h asked",
+  "Charge: 1.25 A into 8.4 V = 10.5 W; / 0.9 = 11.7 W, about 2.4 A at 4.9 V, inside a 3 A source; still about 5 h",
+  "Heat: about 1.7 W in LED + 0.3 W driver = 2.0 W; case 0.026 m2 at 10 W/m2K = 3.9 K/W, so 8 K rise parked: 38 C, no dimming needed",
+  "Shelf: 5 % of 5 Ah over 4380 h = 57 uA average budget (series cells, same Ah)",
+  "Two 21.5 mm cells side by side = 43 mm, fits a 55 mm wide case"
+ ],
+ "family": "bike-light-charger",
+ "slug": "bike-light-charger-v1",
+ "idea_id": "bike-light-charger-v1",
+ "summary": "400 lm bike headlight board with two series 21700 cells charged from 5 V USB-C.",
+ "changed": "One cell becomes two in series (6.0-8.4 V). Follows: three battery leads, per-cell protection and balance, run time 4.5 h to 9 h, cell wording",
+ "expected_effect": [
+  "Charger becomes a boost type from 5 V with an inductor and about 2.4 A input",
+  "LED driver becomes a plain step-down with ample headroom",
+  "Two-cell protection and balancing with a midpoint connection",
+  "Higher voltage ratings on battery-side parts"
+ ],
+ "should_not_change": [
+  "LED centre position and lens circle",
+  "48 x 34 mm outline and boss area",
+  "USB-C in the middle of the bottom edge",
+  "button and indicator positions",
+  "LED choice, LED current and thermal path"
+ ],
+ "title": "Bicycle headlight board with USB-C charging"
+}

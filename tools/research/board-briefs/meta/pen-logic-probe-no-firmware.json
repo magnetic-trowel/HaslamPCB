@@ -1,0 +1,71 @@
+{
+ "slug": "pen-logic-probe-no-firmware",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-21",
+ "title": "Logic probe for the electronics classroom",
+ "summary": "Target-powered analog logic probe for 3-15 V logic that keeps dark on floating nodes and stretches single 10 ns pulses.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Logic_probe",
+   "what": "expected behaviour: separate TTL and CMOS thresholds, pulse stretching, no lamp on tri-state or open input, powered from the circuit under test"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3501.pdf",
+   "what": "4.5 ns comparator, 2.7-5.5 V, 3.2 mA: shows 10 ns detection is practical but needs a regulated low rail"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmv7219.pdf",
+   "what": "7 ns comparator at 1.1 mA, 2.7-5 V: a lower-current option"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "fast-pulse",
+  "surge-esd",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A lightly biased input has to sit between supply-tracking thresholds when open and still pass a 10 ns pulse, all on a rail taken from an unknown and possibly reversed 3-15 V supply.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "3-15 V from target; internal rail about 2.7-5 V",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Input bias returns to the middle of the threshold window and follows both the range switch and the supply",
+  "Any input attenuator is frequency compensated, with total tip capacitance of 15 pF or less",
+  "Comparators respond to 10 ns pulses and stay within their supply rating at a 15 V target supply",
+  "Reverse protection with a drop small enough that the comparators still work at 3 V",
+  "Tip clamping and series impedance that survive 24 V and -15 V without lifting the internal rail",
+  "Pulse detector requires passage between valid high and valid low, with a retriggerable or non-locking stretch near 100 ms",
+  "Lamp current kept out of the threshold reference, with hysteresis",
+  "Tip damped so ground-lead ringing on an ordinary edge does not recross both thresholds",
+  "Lamps with forward voltage low enough for a 3 V supply"
+ ],
+ "traps": [
+  "Input divider to ground, so an open tip reads low",
+  "Slow micropower comparator that never sees 10 ns",
+  "Resistive-only divider whose pole with the comparator input hides short pulses",
+  "Tip clamp current pumping up the unregulated internal rail",
+  "Blue or white lamps that do not light at 3 V"
+ ],
+ "length_band": "terse",
+ "left_open": [
+  "comparator and regulator choice",
+  "input resistance value",
+  "lamp colours",
+  "ground lead arrangement or a short ground point near the tip",
+  "behaviour of the pulse lamp on a continuous clock",
+  "tip and lead attachment"
+ ],
+ "arithmetic": [
+  "The idea asked for 1.8-15 V; dropped to 3-15 V since 10 ns comparators need about 2.7 V and lamps about 2 V, so 1.8 V would force a boost converter into a classroom probe",
+  "100 kohm pull-up against 1 Mohm bias to mid-supply: (0.5 x 0.1 + 1) / 1.1 = 95 % of supply, above 70 %",
+  "CMOS window at 3 V: 0.9 and 2.1 V; at 15 V: 4.5 and 10.5 V, so attenuation of about 4 suits a 3.3 V rail",
+  "Two fast comparators at 1.1-3.2 mA (5 mA max) plus two lamps at 2-5 mA fit in 25 mA",
+  "0.5 m lead at about 1 uH/m = 0.5 uH with 15 pF rings near 58 MHz, a period of 17 ns, comparable to the wanted pulse",
+  "1 Mohm with 15 pF source-side loading is negligible against a logic output; the pulse path is capacitive"
+ ]
+}

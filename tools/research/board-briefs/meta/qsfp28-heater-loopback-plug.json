@@ -1,0 +1,77 @@
+{
+ "slug": "qsfp28-heater-loopback-plug",
+ "title": "Loopback plug with adjustable heat for QSFP28 ports",
+ "domain": "backplanes-interconnect",
+ "idea_id": "backplanes-interconnect-12",
+ "length_band": "medium",
+ "summary": "QSFP28 plug that loops four 25 Gb/s lanes, emulates a managed module and dissipates a host-set 0.5 to 5 W for switch burn-in.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://members.snia.org/document/dl/25969",
+   "what": "Opened. SFF-8679 rev 1.9: power classes, supply contact ratings, inrush limits, module noise limit, control lines, AC coupling inside the module, case temperature classes"
+  },
+  {
+   "url": "https://members.snia.org/document/dl/26418",
+   "what": "Opened. SFF-8636: two-wire address, memory map, byte 93 power enables, power class behaviour"
+  },
+  {
+   "url": "https://img-en.fs.com/file/datasheet/100g-passive-loopback-testing-module.pdf",
+   "what": "Search result only: commercial passive loopback with power classes 1-7 and 3.5 dB / 5 dB loss options"
+  },
+  {
+   "url": "https://www.directindustry.com/prod/multilane/product-4607184-2763861.html",
+   "what": "Search result only: commercial loopback with programmable dissipation up to 5 W"
+  }
+ ],
+ "challenges": [
+  "fine-pitch",
+  "mechanical-constraint",
+  "thermal",
+  "double-sided",
+  "odd-outline",
+  "hot-swap"
+ ],
+ "distinct_because": "Deliberate regulated heat, a temperature reading that must be honest and 25 Gb/s loops share a card-edge board the width of its own connector.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 6,
+ "voltages": "3.3 V +/-5 % from host; heater rail from the same supply",
+ "max_current_A": 1.6,
+ "named_parts": [
+  "QSFP28 module card edge and shell"
+ ],
+ "good_design_must": [
+  "Card-edge geometry, thickness, contact sequencing and bevel per the QSFP28 module drawings, with gold-finger finish",
+  "100 ohm pairs with AC coupling, controlled via transitions and few layer changes; loops pass with controller unpowered or in reset",
+  "Heater current shared across the three supply contacts so none exceeds 1 A",
+  "Hardware default of heaters off, power gated by low-power line and the byte 93 enables",
+  "Total input power measured or compensated so 5 W is not exceeded at 3.465 V",
+  "Heater modulation smooth or filtered enough for 15 mV rms at the host supply",
+  "Temperature sensor thermally tied to the case spot, away from the heater gradient, plus independent over-temperature cut-off",
+  "Inrush-limited input capacitance; bus and control lines with the pull-ups the standard assigns to the module"
+ ],
+ "traps": [
+  "Fixed resistors sized for 5 W at 3.3 V draw 5.5 W at 3.465 V",
+  "Drawing all 1.6 A through one 1 A contact",
+  "Large heater PWM steps conducted back into the host rail",
+  "Temperature sensor reading the heater instead of the case"
+ ],
+ "left_open": [
+  "controller",
+  "heater count, type and placement",
+  "linear, stepped or filtered PWM power control",
+  "supply contact sharing method",
+  "laminate and layer count",
+  "firmware loading method",
+  "power class advertised at lower settings"
+ ],
+ "arithmetic": [
+  "5.0 W / 3.465 V = 1.443 A, the class 7 steady-state limit in SFF-8679; 5 W / 3.3 V = 1.52 A and 5 W / 3.135 V = 1.59 A exceed it, so the brief says the customer's cages allow 1.6 A",
+  "A resistor giving 5 W at 3.3 V gives 5 x (3.465/3.3)^2 = 5.51 W at high supply",
+  "1.6 A over three contacts = 0.53 A each, against a 1 A rating",
+  "NRZ Nyquist: 25.78/2 = 12.9 GHz",
+  "Low-power limit 1.5 W and hot-plug peak 600 mA read from SFF-8679"
+ ],
+ "notes": "16 x 55 mm usable area is an engineering estimate, flagged provisional in the brief. The mechanical drawing document was not opened. Idea size S raised to M because of coupling capacitors, heaters, controller and measurement."
+}

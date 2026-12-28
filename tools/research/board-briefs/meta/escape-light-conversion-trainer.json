@@ -1,0 +1,67 @@
+{
+ "slug": "escape-light-conversion-trainer",
+ "title": "Emergency conversion module for a teaching luminaire",
+ "domain": "lighting",
+ "idea_id": "lighting-04",
+ "length_band": "medium",
+ "audience": "education",
+ "summary": "Open 230 V self-contained emergency lighting module that takes over any 10-50 V LED string at 4 W for three hours from a 2S LiFePO4 pack and tests itself.",
+ "sources": [
+  {
+   "url": "https://resources.tridonic.com/PDB/Ressource/GroupPdf/en/EM_converterLED_SELFTEST_232_LiFePO4_50V_3h_Kit_33083.pdf",
+   "what": "Opened: commercial equivalent; 10-54 V LED range, 60 V maximum output, start under 0.5 s, weekly 5 s and yearly duration test, two-pole changeover with delayed driver feed, randomised test timing, two-colour status, driver inrush ratings, applicable EN standards"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Emergency_light",
+   "what": "Opened: test-button practice and regular test duties for emergency lights"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "battery-charging",
+  "power-boost",
+  "safety-interlock",
+  "thermal"
+ ],
+ "distinct_because": "Two unrelated current sources must share one LED string through a sequenced two-pole changeover that is also a mains safety barrier, while the module proves its own battery capacity.",
+ "size_class": "L",
+ "est_parts": 130,
+ "est_layers": 2,
+ "voltages": "207-253 V AC in; 5.0-7.3 V battery; 10-50 V LED output, under 60 V; 3.3 V logic",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced isolation from mains and from the non-isolated driver side to battery, lamp and button, including across the changeover contacts",
+  "Both poles of the LED string changed over, break before make",
+  "Changeover contacts and spacing withstand the foreign driver's open-circuit voltage, which for a non-isolated driver can be hundreds of volts (the commercial unit is rated 450 V)",
+  "Driver allowed to discharge or held off while the string is disconnected, so it never reconnects at open-circuit voltage",
+  "Contacts rated for breaking up to 50 V DC at 1 A, or switched at zero current; if the driver feed is switched, contacts rated for its inrush",
+  "Constant-power boost for 10-50 V from 5.0-7.3 V with independent overvoltage limit below 60 V",
+  "Permanent live sensed separately from switched live, with thresholds inside 138-196 V and hysteresis",
+  "LiFePO4 charge control with thermistor window, reverse and hot-plug protection, and low-voltage disconnect with tiny residual drain",
+  "Self-test under real load, with result and schedule kept in nonvolatile memory, randomised timing and lockout after a discharge"
+ ],
+ "traps": [
+  "Treating the LED terminals as safe low voltage although the foreign driver may not be isolated",
+  "Using a relay rated 30 V DC to interrupt a 50 V LED string",
+  "A test that measures only battery voltage and passes a worn-out pack",
+  "Letting the switched live trigger emergency mode"
+ ],
+ "left_open": [
+  "relays or solid-state changeover",
+  "isolated charger topology",
+  "boost topology for a 1:9 step-up",
+  "controller",
+  "position of the driver and LED terminals",
+  "whether the driver feed is switched",
+  "how the annual test is demonstrated in a lesson"
+ ],
+ "arithmetic": [
+  "4 W x 3 h = 12 Wh; at 88 % = 13.6 Wh; 6.4 V x 3 Ah = 19.2 Wh, so 71 % used when new and 89 % at 80 % remaining capacity",
+  "Output current 400 mA at 10 V to 80 mA at 50 V; battery current 4.55 W / 5.6 V = 0.81 A, about 0.27 C",
+  "Boost duty near 0.89 from 5.6 V to 50 V",
+  "Recharge 13.6 Wh / 0.9 over 24 h = 0.63 W average, so a 2 W class charger is ample",
+  "0.6 x 230 = 138 V and 0.85 x 230 = 196 V; the 60-85 % window is background knowledge of the luminaire standard, not from an opened page"
+ ]
+}

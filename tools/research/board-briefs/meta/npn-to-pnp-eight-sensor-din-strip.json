@@ -1,0 +1,65 @@
+{
+ "slug": "npn-to-pnp-eight-sensor-din-strip",
+ "title": "Eight-way NPN to PNP sensor converter for a machine refit",
+ "domain": "easy-analog-no-mcu",
+ "summary": "Eight-channel DIN-rail converter from NPN three-wire proximity sensors to protected 100 mA PNP outputs, with status LEDs and no firmware.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Open_collector",
+   "what": "sinking NPN outputs float when off and need a pull-up; PNP outputs source from the positive rail"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps27s100.pdf",
+   "what": "example of an integrated protected high-side switch for 24 V outputs, with current limit, thermal shutdown and self recovery"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "surge-esd",
+  "long-cable",
+  "dense-connector-pinout",
+  "inductive-load"
+ ],
+ "distinct_because": "Eight copies of a trivial logic function where the real work is per-channel fault survival, sustained short-circuit heat and terminal density.",
+ "size_class": "M",
+ "est_parts": 78,
+ "est_layers": 2,
+ "voltages": "19-30 V in and out",
+ "max_current_A": 1.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensor on gives output on, with an open signal wire giving output off",
+  "Input threshold clears a 2 V on-state residual and a 0.5 mA off-state leakage with margin over 19-30 V",
+  "Each output is current limited and protected thermally, recovers by itself, and clamps a relay coil",
+  "Each sensor supply is limited separately so one crushed cable does not drop the rail for the rest",
+  "Total heat with a sustained short stays acceptable at 50 C ambient, by foldback, hiccup or thermal cycling",
+  "No back-powering of the strip from an output or signal terminal with the supply off",
+  "Reverse supply protection and a surge clamp for contactor noise on the 24 V input",
+  "Input filter rejects cable noise yet passes 200 Hz pulses cleanly"
+ ],
+ "traps": [
+  "Linear current limiting on a permanent short: 30 V x 0.15 A = 4.5 W in one small transistor",
+  "A single NPN common-emitter stage inverts, so a cut wire turns the output on",
+  "Back-feed through the output transistor body diode",
+  "One shared fuse for all sensor supplies"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-analog-no-mcu-19",
+ "left_open": [
+  "discrete or integrated high-side switches",
+  "input threshold and filter",
+  "type of sensor-supply protection",
+  "terminal pitch and arrangement",
+  "board outline and rail housing"
+ ],
+ "arithmetic": [
+  "Terminals: 8 x 3 + 8 outputs + 2 supply = 34",
+  "Supply worst case: 8 x 30 mA + 8 x 100 mA = 1.04 A plus LEDs and pull-ups, about 1.1 A",
+  "200 Hz with 50% duty is 2.5 ms per half period, so a filter of a few hundred microseconds fits",
+  "0.5 mA leakage into a 4.7 k pull-up drops 2.4 V, well short of a mid-supply threshold",
+  "A 1 V output drop at 100 mA is 0.1 W per channel, 0.8 W in all",
+  "+24 V on a 0 V terminal shorts the cabinet supply through the common 0 V, so the brief leaves that case to the breaker",
+  "The idea asked for selectable polarity; dropped, because with inversion a cut wire would read as on"
+ ]
+}

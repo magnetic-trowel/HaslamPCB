@@ -1,0 +1,91 @@
+{
+ "slug": "bench-dac-source-v4",
+ "domain": "families",
+ "audience": "lab",
+ "length_band": "medium",
+ "idea_id": "bench-dac-source-v4",
+ "family": "bench-dac-source",
+ "max_current_A": 1,
+ "named_parts": [
+  "STM32 family MCU"
+ ],
+ "voltages": "12 V in; isolated bipolar analog rails above +/-10 V (about +/-13 to 15 V); 3.3 V and isolated logic supply; USB 5 V sensed only",
+ "title": "Four-channel +/-10 V 16-bit USB voltage source with OLED header",
+ "summary": "Four-channel +/-10 V 16-bit isolated-common bench source with a header for a small I2C OLED.",
+ "sources": [
+  {
+   "url": "https://www.thinksrs.com/products/sim928.html",
+   "what": "Commercial isolated bench voltage source: +/-20 V, millivolt resolution, 10 mA, short-circuit protected, floats to +/-40 V; shows the need for floating low-noise sources and the load class"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac81404.pdf",
+   "what": "Quad 16-bit +/-10 V output DAC: 1 LSB INL, 15 mA drive, 0.05 % FSR total error, internal reference up to 10 ppm/degC, so calibration and a better reference are needed for 1 mV and 5 ppm/degC"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ref102.pdf",
+   "what": "10 V reference: 2.5 ppm/degC max, 5 uVpp 0.1-10 Hz, 11.4 V minimum supply; 5 ppm/degC total is reachable with a plain part like this, but it does not meet 1 ppm/degC"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "power-isolated",
+  "isolation-signal",
+  "ground-partition",
+  "mixed-signal"
+ ],
+ "distinct_because": "Four sub-millivolt DC outputs share one isolated common, with an isolated switching supply on the same small board.",
+ "size_class": "M",
+ "est_parts": 113,
+ "est_layers": 4,
+ "changed": "Control: header for a small I2C OLED module added.",
+ "expected_effect": [
+  "One four-pin header and I2C pull-ups beside the MCU's logic; nothing else"
+ ],
+ "should_not_change": [
+  "Outline limit, BNC end and power/USB end",
+  "12 V input and data-only USB-C",
+  "isolation from computer and supply",
+  "0 V at power-up and reset",
+  "short-circuit protection",
+  "DAC, reference, output stage and isolated supply",
+  "placement of the analog section",
+  "layer count"
+ ],
+ "good_design_must": [
+  "Output common isolated from USB ground and 12 V return in both signal and power paths, with no copper, connector shell or mounting hardware bridging the gap",
+  "Bipolar analog rails with enough headroom for +/-10 V at the connector under 5 mA resistive load, post-filtered after the isolated converter",
+  "Low-drift external reference and low-tempco gain setting, placed away from the converter and regulators",
+  "Output amplifiers stable into 1 nF plus coax and current-limited for an indefinite short at any set voltage",
+  "Defined 0 V state through power-up, power-down and MCU reset, not dependent on firmware running",
+  "Shared hardware update strobe to all DAC channels",
+  "USB VBUS does not power the board or get back-fed; outputs hold with USB unplugged",
+  "OLED header on the same side of the barrier as the MCU, fed from the logic 3.3 V and not from the DAC or reference supply"
+ ],
+ "traps": [
+  "Tying the isolated common to USB shield or box metal through BNC shells or mounting holes",
+  "Isolated converter ripple and common-mode current through its transformer capacitance appearing on the coax",
+  "Return current of one channel flowing through copper shared with another channel's reference or sense point",
+  "Feeding the OLED from the DAC or reference supply, putting its current steps next to the DACs"
+ ],
+ "left_open": [
+  "DAC count and type",
+  "reference",
+  "isolated supply topology",
+  "where the isolation barrier sits",
+  "output amplifier and current limit method",
+  "exact STM32 part",
+  "how zero is held during reset",
+  "header position"
+ ],
+ "arithmetic": [
+  "16-bit LSB = 20 V/65536 = 305 uV",
+  "Error budget at 10 V: 1 LSB INL 0.31 mV + 5 ppm/degC x 5 degC x 10 V = 0.25 mV, total 0.56 mV < 1 mV after calibration",
+  "Load: 10 V/2 kohm = 5 mA, leaving 5 mA of the 10 mA for capacitance",
+  "Settling: 1 mV in 20 V is 50 ppm = 9.9 time constants, so tau < 10 us (bandwidth > 16 kHz) meets 100 us",
+  "Crosstalk: a -10 to +10 V swing into 2 kohm changes the return current by 10 mA, so 100 uV means under 10 mohm shared return",
+  "Power: load 4 x 5 mA x 15 V = 0.3 W, analog quiescent about 0.75 W (assumed 25 mA at 30 V), /0.7 converter = 1.5 W, plus logic 0.3 W = 1.8 W of 12 W",
+  "OLED: 20 mA x 3.3 V = 0.07 W, total still under 2 W of 12 W"
+ ],
+ "notes": "No DAC-precision tag exists; precision-adc is used for the precision converter section where tagged."
+}

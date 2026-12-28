@@ -1,0 +1,70 @@
+{
+ "slug": "motorcycle-inverter-28s",
+ "title": "Motor inverter for my electric motorcycle conversion, 28S pack",
+ "domain": "motor-bldc",
+ "summary": "Isolated-control three-phase traction inverter for an 84-118 V floating pack, 100 A rms continuous and 200 A peak, with paralleled MOSFETs, contactor pre-charge and hardware trips.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://community.simplefoc.com/t/135v-200a-esc-krakatoa/2037",
+   "what": "Read: hobby 135 V/200 A board, 4 layers of 2 oz with bare copper for added conductors, driver overheating with high gate charge, a builder left without gate outputs"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-00774",
+   "what": "Read: paralleled MOSFETs with slew control at 160 A peak for 1 s, 18 V"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "gate-drive",
+  "isolation-signal",
+  "thermal",
+  "motor-drive",
+  "safety-interlock"
+ ],
+ "distinct_because": "Paralleled 150 V devices on a 118 V pack leave about 32 V for overshoot while the same board must join bolted bars, a cold plate and a touch-safe control side.",
+ "size_class": "XL",
+ "est_parts": 380,
+ "est_layers": 4,
+ "voltages": "84-118 V pack; 9-15 V aux; isolated gate supplies; 5 V, 3.3 V",
+ "max_current_A": 200,
+ "named_parts": [
+  "STM32G4"
+ ],
+ "good_design_must": [
+  "Paralleled MOSFETs with matched source and gate path impedance and individual gate resistors",
+  "Local ceramic or film commutation capacitance at each half bridge plus bulk rated for roughly 60 A rms ripple",
+  "External bolted copper bars for pack and phase currents, mechanically fixed",
+  "Isolated gate drive and isolated current sensing, with creepage for a touch-safe barrier across 118 V plus transients",
+  "Fast short-circuit protection (such as desaturation) separate from a latched overcurrent trip above 200 A, neither using firmware",
+  "Hardware DC-link overvoltage shutdown that acts inside the sub-millisecond load-dump time",
+  "Undervoltage lockout and gate pull-downs that hold every FET off with 12 V missing or MCU in reset",
+  "Pre-charge with timeout and an energy-rated limiter, plus passive or active discharge below 60 V in 60 s"
+ ],
+ "traps": [
+  "Counting on 2 oz PCB copper for 100 A rms",
+  "Choosing 150 V parts and ignoring regen overvoltage and commutation overshoot",
+  "Gate drivers undersized for three or four gate charges at 16 kHz",
+  "Sizing the DC-link overvoltage margin without the energy left in the motor windings when all six positions turn off"
+ ],
+ "length_band": "long",
+ "idea_id": "motor-bldc-11",
+ "left_open": [
+  "150 V versus 200 V MOSFETs, and count",
+  "Gate driver and its isolated supply",
+  "current sensor type",
+  "capacitor technology",
+  "one PCB with bars: stack-up and FET cooling side",
+  "pre-charge method"
+ ],
+ "arithmetic": [
+  "28 x 4.2 = 117.6 V, x 3.6 = 100.8 V, x 3.0 = 84 V",
+  "Continuous: 1.5 x (100.8/1.732) x 141 x 0.95 = 11.7 kW; peak 1.5 x 58.2 x 200 x 0.95 = 16.6 kW, or 165 A plus losses at the pack",
+  "Three 3.9 mohm 150 V FETs in parallel = 1.3 mohm, about 2.3 mohm hot; 3 x 100^2 x 2.3 m = 70 W conduction",
+  "Switching at 118 V, 90 A average, about 200 ns total transition, 16 kHz: about 17 W per phase, 51 W in all; total 120-150 W",
+  "At 5 kW regen into 1 mF, 118 V to 150 V stores 4.3 J, reached in 0.86 ms",
+  "DC-link ripple about 0.6 x 100 A = 60 A rms",
+  "JLCPCB lookup: IPTG039N15NM5 150 V 3.9 mohm in stock (256), 93 nC gate charge",
+  "100 uH line to line = 50 uH per phase; 0.75 x 50 uH x 200^2 = 1.5 J returned to the DC link on a full-current shutdown, about 12 V on 1 mF from 118 V (inductance is an assumed, typical figure)"
+ ]
+}

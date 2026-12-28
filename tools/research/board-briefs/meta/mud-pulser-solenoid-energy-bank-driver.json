@@ -1,0 +1,78 @@
+{
+ "slug": "mud-pulser-solenoid-energy-bank-driver",
+ "title": "Solenoid driver for a mud-pulse telemetry tool, 125 °C",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-04",
+ "length_band": "terse",
+ "summary": "Downhole peak-and-hold solenoid driver that trickle-charges an external 50 V capacitor bank from a 0.3 A battery and recovers coil energy at 125 °C.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Measurement_while_drilling",
+   "what": "Opened. Mud pulses of 20 psi or less picked from 3500 psi; data rates of 0.5-3 bit/s at depth; survey sensors in the tool"
+  },
+  {
+   "url": "https://gdr.openei.org/files/612/Cashion_Cieslewski_HT%20Flash%20and%20Capacitor%20Evalutations-HiTEN_Submission.pdf",
+   "what": "Opened. High-temperature tantalum chips are only 10-22 uF each and derated to half voltage near 175 C; hot ceramics mostly under 1 uF"
+  },
+  {
+   "url": "https://www.osti.gov/servlets/purl/1223290",
+   "what": "Opened. Downhole power converter qualified under 10 Grms vibration with bulky parts bonded down"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "power-boost",
+  "harsh-environment",
+  "thermal",
+  "mechanical-constraint",
+  "high-current"
+ ],
+ "distinct_because": "Pulse power is 30 times what the source may deliver, so charging, firing, holding and energy recovery are all built around an external bank in 125 °C air.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "20-30 V in; 50 V bank; logic rail",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Limit average and peak input current to 0.3 A in all states, including start-up into an empty bank",
+  "Regulate 4 A then 0.8 A by chopping from the bank, not by dropping voltage linearly",
+  "Return coil energy to the bank at both the 4 A to 0.8 A step and release, with a defined clamp if the bank is full or disconnected",
+  "Use parts rated 150 °C with voltage derating, and conduct losses to the chassis rail",
+  "Filter the input so converter ripple and pulse current stay out of the shared battery",
+  "Hardware timeout and default-off gate drive independent of the tool computer",
+  "Automatic bank discharge that does not break the 1 mA idle budget",
+  "Bond down magnetics and tall parts within 12 mm and strain-relieve soldered wires"
+ ],
+ "traps": [
+  "Low-voltage freewheel diode that makes valve release slow",
+  "Boost topology passing battery straight to an empty or shorted bank without a limit",
+  "Choosing 125 °C rated parts for 125 °C air and ignoring self-heating and leakage",
+  "Permanent bleed resistor that exceeds the idle current"
+ ],
+ "left_open": [
+  "charger topology",
+  "half-bridge or other recovery circuit",
+  "controller or fixed logic",
+  "how bank discharge is triggered",
+  "current sensing",
+  "fault detection method",
+  "whether the bank stays charged between surveys",
+  "release time if the command ends during the 4 A phase"
+ ],
+ "arithmetic": [
+  "Rise to 4 A from 50 V, 6 ohm, 80 mH: tau 13.3 ms, 13.3 x ln(1/(1-24/50)) = 8.7 ms, about 0.9 J",
+  "4 A held for 31 ms at 96 W = 3.0 J; total about 3.9 J from the bank",
+  "5.6 mF from 50 V: ends at sqrt(2500 - 7.8/0.0056) = 33 V; at -20 % capacitance 27.5 V, above the 24 V needed for 4 A in 6 ohm",
+  "Stored coil energy at 4 A = 0.64 J, of which about 0.6 J is recoverable down to 0.8 A before losses",
+  "Hold 0.8^2 x 6 = 3.8 W x 0.3 s = 1.15 J",
+  "Net about 4.6 J per pulse / 0.85 / 1.5 s = 3.6 W = 0.18 A at 20 V, under 0.3 A",
+  "Release 0.8 A into about 40 V: 80 mH x 0.8 / 40 = 1.6 ms, under 5 ms",
+  "First charge 7 J at 20 V x 0.3 A x 0.85 = 1.4 s",
+  "Discharge 50 V to 5 V in 60 s: tau 26 s, about 4.6 kohm; left permanent it draws 11 mA, breaking the idle limit",
+  "Source drop 0.3 A x 0.5 ohm = 150 mV, inside 200 mV with little left for ripple",
+  "Release from 4 A instead of 0.8 A would take 5.2 ms at 50 V and 7.3 ms at 33 V, so the 5 ms limit applies from hold only"
+ ],
+ "notes": "Idea adjusted: 125 °C instead of 150 °C, and the bulk bank is a customer-supplied external can, because 5.6 mF at 50 V hot will not fit a board or JLCPCB stock. 150 °C rated (automotive grade 0) parts exist but some may be hand sourced. Coil values and pulse energy are engineering estimates, no source found. Tantalum leakage of a 5.6 mF bank at 125 °C can exceed 1 mA by itself, so the idle limit excludes it."
+}

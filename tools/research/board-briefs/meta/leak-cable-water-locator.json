@@ -1,0 +1,71 @@
+{
+ "slug": "leak-cable-water-locator",
+ "title": "Water-leak cable monitor that tells us how many metres along to look",
+ "domain": "home-automation",
+ "idea_id": "home-automation-03",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "24 V DIN-rail monitor that locates water along 150 m of resistive four-wire sensing cable with zero-average excitation, fail-safe relay and isolated Modbus.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Water_detector",
+   "what": "Opened: sensing cable round room perimeters, 1 m resolution claim, weakness of older analogue units"
+  },
+  {
+   "url": "https://www.manualsdir.com/manuals/785476/rle-ld2100-v26.html?page=23",
+   "what": "Opened: distance-read systems are resistance based; cable is 2.8 or 4.0 ohm/ft and needs calibration"
+  },
+  {
+   "url": "https://rletech.com/wp-content/uploads/2024/08/SeaHawk-SC-Sensing-Cable-Datasheet-v-8.24.pdf",
+   "what": "Opened: four-wire construction lets the controller supervise for damaged or disconnected cable"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "high-impedance",
+  "long-cable",
+  "surge-esd",
+  "rs485-can",
+  "isolation-signal"
+ ],
+ "distinct_because": "Position is a sub-1 % ratio of sub-millivolt drops through an unknown, drifting contact resistance, behind surge protection that must not leak.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "18-30 V in; 5 V, 3.3 V; isolated 5 V for RS-485; about +/-5 V excitation",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Excitation reversible and charge balanced, with drive between the two sensing wires and drop sensed through the unloaded return wires",
+  "Full-loop measurement used as the ratio reference and for break detection",
+  "High-impedance sense inputs with clamps of nanoamp leakage at basement temperature, or leakage cancelled by reversal and guarding",
+  "Surge energy taken by a first stage with series impedance before the low-leakage stage",
+  "Mains rejection by integration over whole 50/60 Hz cycles",
+  "Relay energised in the healthy state and dropped by watchdog or power loss",
+  "RS-485 isolated, with surge protection and termination option",
+  "Sensing cable cannot create a ground path via the supply that upsets the measurement"
+ ],
+ "traps": [
+  "Ordinary TVS diodes directly on the sense nodes",
+  "DC excitation",
+  "Assuming contact resistance is known instead of measuring drop ratio",
+  "Relay energised only on alarm"
+ ],
+ "left_open": [
+  "excitation as current or voltage source",
+  "ADC and processor",
+  "display type",
+  "whether the cable front end is itself isolated",
+  "calibration for actual cable resistance and leader length",
+  "case width",
+  "Modbus baud rate and address setting",
+  "whether cable faults and leaks share the one relay"
+ ],
+ "arithmetic": [
+  "4.0 ohm/ft = 13.1 ohm/m; 150 m = about 2.0 kohm per sensing wire",
+  "5 V across 100 kohm = 50 uA; x 13 ohm = 0.65 mV per metre, about 97 mV full scale; 1.5 m = 1 mV = 1 %",
+  "5 V across 200 kohm = 25 uA, 0.33 mV/m: detection only is required there",
+  "0.5 uA of leakage through 2 kohm = 1 mV, i.e. about 1.5 m of error at 100 kohm",
+  "Power: relay 0.4 W, display and MCU 0.5 W, isolated RS-485 0.4 W, analogue 0.2 W; about 2 W with converter loss, under 3 W"
+ ]
+}

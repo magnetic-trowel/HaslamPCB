@@ -1,0 +1,64 @@
+{
+ "slug": "survey-antenna-four-feed-amplifier",
+ "title": "Feed network and amplifier for our slope-monitoring GNSS antennas",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-12",
+ "length_band": "short",
+ "summary": "Round four-feed quadrature combiner, dual-band filter and LNA board under a home-made stacked GNSS patch.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.taoglas.com/datasheets/HC125A.pdf",
+   "what": "opened: 1150-1630 MHz 3 dB hybrid, 0.3 dB max loss, +/-0.35 dB balance, 22 dB isolation, 6.35x5.08x1.5 mm; made for multi-feed GNSS patches"
+  },
+  {
+   "url": "https://www.mouser.in/new/abracon/abracon-acpi-gnss-hybrid-3db-couplers",
+   "what": "search result only: alternative wideband GNSS hybrids"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "low-noise-analog",
+  "emi-sensitive",
+  "surge-esd",
+  "odd-outline",
+  "harsh-environment"
+ ],
+ "distinct_because": "Wideband four-way quadrature summing whose balance sets phase-centre stability, with a strong 1710 MHz blocker only 100 MHz above the wanted band.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 4,
+ "voltages": "4.5-12 V over coax; about 3.3-5 V LNA rail",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Wideband 0/90/180/270 network covering 1164-1610 MHz, with isolated ports terminated and phase order giving RHCP seen from above",
+  "Four symmetric equal-delay feed paths, impedance controlled on the chosen stackup, tolerance of lumped parts considered",
+  "High-linearity first stage or low-loss pre-filter so -10 dBm at 1710 MHz does not compress any stage",
+  "Loss ahead of the first LNA budgeted against 3 dB noise figure",
+  "Low-capacitance RF surge protection at the connector plus protection on the DC feed",
+  "Bias tee and regulator that work from 4.5 V and stay cool at 12 V",
+  "LNA chain unconditionally stable with ground continuity and shielding between output and feeds"
+ ],
+ "traps": [
+  "Two-band diplexed filters with SAW loss before the LNA break the noise figure",
+  "High gain before any filter: -10 dBm plus 30 dB saturates the second stage",
+  "Narrow L1-only hybrid or delay-line phasing used across both bands",
+  "Parts or connector pads on the top face that is the patch ground"
+ ],
+ "left_open": [
+  "hybrid parts, printed or lumped network",
+  "filter position and split-band versus single path",
+  "LNA parts and supply voltage",
+  "stackup",
+  "mounting-hole pattern"
+ ],
+ "arithmetic": [
+  "Modem 23 dBm at 0.5 m, 1710 MHz: FSPL 31 dB, so -8 dBm with 0 dBi antennas; brief says about -10 dBm",
+  "Noise: about 1 dB combining + 1 dB light filter + 0.7 dB LNA = 2.7 dB, inside 3 dB",
+  "Receiver NF 5 dB behind 15 dB cable = 20 dB; (100-1)/1000 = 0.1 added to F of 2 with 30 dB gain, about 0.2 dB",
+  "2 mm at 1575 MHz (190 mm) = 3.8 degrees of phase",
+  "Dissipation at 12 V, 100 mA = 1.2 W maximum if linear",
+  "Suitable hybrids showed zero JLCPCB stock: hand-fit or printed/lumped, which the brief allows"
+ ]
+}

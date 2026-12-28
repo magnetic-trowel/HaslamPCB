@@ -1,0 +1,67 @@
+{
+ "slug": "cloud-restart-solar-usb-outlet",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-18",
+ "length_band": "medium",
+ "summary": "Batteryless 5 V 1.5 A USB-C outlet for a 10 W folding panel that breaks the connection once after a cloud so the phone resumes full charging.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://budgetlightforum.com/t/foldable-solar-charger-cloud-restart-test-aukey-20w-pb-p2/42639",
+   "what": "phone stayed at 0.08 A after full sun returned; harm of repeated port cycling; 20 W class panels often giving about 10 W"
+  },
+  {
+   "url": "https://service.ankersolix.com/article-description/Common-issue-inquiry-for-513-515-Solar-Panel-21W-24W-24W-Flexible",
+   "what": "maker says charging stops after a cloud until the cable is replugged"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "USB-C sources advertise 1.5 A or 3 A at 5 V over the configuration channel"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "power-buck",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The problem is judging available sunlight while the load refuses to draw it, with logic that itself browns out on the same panel.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "up to 25 V panel in; 5 V out",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Converter holds the panel near its best voltage when sun is short, and regulates 5 V otherwise",
+  "Real measurement of available power (brief load test, short-circuit current pulse, light sensor or similar), not open-circuit voltage alone",
+  "Port break removes 5 V and the USB-C advertisement long enough for a detach, with output capacitance discharged",
+  "One break per cloud and five-minute minimum",
+  "Logic has defined behaviour through a slow brown-out, and start-up has hysteresis so it does not flicker at dawn",
+  "USB-C source advertises 1.5 A, not 3 A",
+  "Input rated above 25 V with margin, and reverse protection"
+ ],
+ "traps": [
+  "Resetting on output sag, which cycles through the whole cloud",
+  "Trusting recovered panel voltage",
+  "Forgetting that a full phone looks the same as a stuck one",
+  "Microcontroller hung by a slowly collapsing supply"
+ ],
+ "left_open": [
+  "how available power is judged",
+  "analogue or microcontroller",
+  "panel voltage setting",
+  "start threshold",
+  "break duration",
+  "indicator, if any",
+  "heat path"
+ ],
+ "arithmetic": [
+  "5 V x 1.5 A = 7.5 W; at 90 % input 8.3 W and loss 0.8 W, within a 10 W panel only in very good sun",
+  "10 W / 18 V = 0.56 A panel current",
+  "5 to 7 W from the panel in ordinary sun at 90 % gives 0.9 to 1.3 A at 5 V, loss 0.5 to 0.7 W",
+  "22 V open circuit at 25 C, -0.3 %/K typical, at -20 C about 25 V",
+  "Panel best-point voltage at 65 C: 18 V x (1 - 0.004 x 40) = about 15 V, so one fixed setting is a compromise costing several percent; accepted in the brief",
+  "A useful start threshold is about 2.5 W out (5 V x 0.5 A), 2.8 W from the panel, 28 % of its rating"
+ ],
+ "title": "Solar USB outlet that notices when the sun comes back"
+}

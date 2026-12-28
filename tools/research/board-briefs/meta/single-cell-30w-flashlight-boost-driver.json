@@ -1,0 +1,74 @@
+{
+ "slug": "single-cell-30w-flashlight-boost-driver",
+ "title": "22 mm flashlight driver, 30 W into a 6 V LED from one 21700 cell",
+ "domain": "lighting",
+ "summary": "22 mm two-sided disc that boosts one lithium cell to 5 A constant current in a 6 V LED, with moonlight mode, thermal and low-cell step-down and microamp standby.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://loneoceans.com/labs/gxb172/",
+   "what": "a published 17 mm single-cell 50 W boost driver: about 89 % total efficiency at 15.6 A and 3.4 V input, 2-3 mA moonlight, spring resistance concerns, host cannot hold full power for long"
+  },
+  {
+   "url": "https://hackaday.com/2025/11/06/2025-component-abuse-challenge-overdriven-leds-outshine-the-sun/",
+   "what": "from the idea notes: pocket torches using direct low-resistance FET drive"
+  },
+  {
+   "url": "https://budgetlightforum.com/",
+   "what": "from the idea notes: active community around drivers and 21700 lights"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-current",
+  "thermal",
+  "odd-outline",
+  "double-sided",
+  "led-high-power"
+ ],
+ "distinct_because": "An 11 A single-cell boost on a coin-sized disc fed at its centre and cooled only at its rim, holding steady current over more than three decades.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 4,
+ "voltages": "2.8-4.2 V in; 5-6.5 V LED output",
+ "max_current_A": 12,
+ "named_parts": [
+  "ATtiny1616"
+ ],
+ "good_design_must": [
+  "Synchronous boost whose switch and inductor saturation ratings cover 12 A average plus ripple at 3.0 V input",
+  "True constant-current regulation with sensing or range switching usable at 1-3 mA and at 5 A",
+  "Reverse-cell protection of a few milliohms or less in the main path, also protecting the MCU",
+  "Off-state path accounted for: boost disabled, dividers and sense amplifiers unpowered or high value, total 10 µA or less",
+  "Heat carried from switches to the full rim ring on several copper layers",
+  "Output overvoltage limit for an open LED wire",
+  "Rim ring bare and clear on both faces, rear parts under 3 mm, front inductor under 8 mm",
+  "Cell voltage and temperature available to the MCU, with gradual step-down"
+ ],
+ "traps": [
+  "PWM dimming of the full 5 A for low levels, giving banding",
+  "Inductor chosen on average current, saturating at low cell voltage",
+  "Thermal reliefs or a narrow neck choking the ground ring or centre pad",
+  "Undervoltage lockout that latches off when the cell sags"
+ ],
+ "length_band": "long",
+ "left_open": [
+  "integrated or controller-based boost",
+  "switching frequency",
+  "low-level regulation scheme",
+  "reverse protection method",
+  "temperature sensor position",
+  "layers and copper weight"
+ ],
+ "arithmetic": [
+  "6 V x 5 A = 30 W; /0.90 = 33.3 W; /3.0 V = 11.1 A; loss 3.3 W",
+  "Disc area pi x 11^2 = 380 mm2 = 3.8 cm2 per face",
+  "11 A squared x 10 mohm = 1.2 W and 0.11 V",
+  "5 Ah cell, about 18 Wh, /33 W = roughly 32 min at full output if cooling allowed",
+  "10 µA on 5 Ah is over 50 years, so self-discharge dominates",
+  "5 A / 3 mA = 1700:1; 5 A / 1 mA = 5000:1",
+  "LED voltage at moonlight is still near 5 V, above a full 4.2 V cell, so boost operation holds at every level",
+  "Worst LED, 6.3 V x 5 A = 31.5 W; /0.90 /3.0 V = 11.7 A"
+ ],
+ "idea_id": "lighting-17"
+}

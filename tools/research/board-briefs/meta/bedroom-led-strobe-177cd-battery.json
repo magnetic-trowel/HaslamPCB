@@ -1,0 +1,84 @@
+{
+ "slug": "bedroom-led-strobe-177cd-battery",
+ "title": "Bedroom strobe that wakes deaf sleepers, even in a power cut",
+ "domain": "src-accessibility-care",
+ "idea_id": "src-accessibility-care-20",
+ "length_band": "medium",
+ "summary": "Contact-triggered 177 cd effective LED strobe with bed-shaker output, 24 h battery standby, capacitor energy storage and unattended self-test.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Smoke_detector",
+   "what": "177 candela strobes for deaf users; effectiveness of alerting for hearing loss"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fire_alarm_notification_appliance",
+   "what": "1-2 flashes per second, synchronisation and epilepsy, doubt that strobes alone wake everyone"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0932/8060/files/SLED177_manual.pdf",
+   "what": "A commercial 177 cd LED strobe: 120 V AC only, 1 Hz, separate patterns for smoke and CO"
+  },
+  {
+   "url": "https://www.ecmag.com/magazine/articles/article-detail/putting-strobes-to-good-use--requirements-for-visual-notification-appliances",
+   "what": "Search result: 177 cd within 24 inches of the ceiling, 110 cd lower down"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "fast-pulse",
+  "power-boost",
+  "battery-charging",
+  "redundancy",
+  "thermal"
+ ],
+ "distinct_because": "A 60 W, 20 ms optical pulse drawn from a watt-class battery-backed supply, where unattended proof of function and a stuck-on LED matter as much as the flash.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "12 V in; single- or few-cell battery; LED string and storage bank tens of volts; 3.3 V",
+ "max_current_A": 4,
+ "named_parts": [
+  "12 V 1 A adapter",
+  "customer's 12 V bed shaker"
+ ],
+ "good_design_must": [
+  "Storage bank sized for the pulse with enough voltage left for the current source at end of pulse and end of life",
+  "Regulated LED current so flash output is within 10 % over battery voltage and temperature",
+  "Hardware limit on pulse width and repetition, or an energy-limited supply, independent of firmware",
+  "Seamless changeover between adapter and battery during an alarm",
+  "Battery supplies strobe recharge plus 12 V shaker together, about 9 W peak, at low state of charge",
+  "Alarm contact line supervised for open circuit; inputs filtered and protected for 10 m wire",
+  "Self-test covers battery under load, bank capacitance and LED string continuity using low-light pulses, in detected daylight or an equivalent",
+  "Standby drain consistent with 24 h plus 15 minutes from the aged cell",
+  "Copper and LED layout for over 1 W average, evenly lit and unobstructed"
+ ],
+ "traps": [
+  "Quoting 177 cd as the peak instead of the effective intensity",
+  "Driving the LEDs straight from the battery, so flashes dim as it sags",
+  "Firmware-only pulse timing that can latch 60 W on",
+  "A self-test that checks battery voltage without load and misses an open LED or dried-out capacitor",
+  "Forgetting that the 12 V shaker needs a boosted rail when mains is off"
+ ],
+ "left_open": [
+  "pulse length",
+  "LED type, count and string voltage",
+  "capacitor bank type and voltage",
+  "battery chemistry and size",
+  "charger topology",
+  "controller",
+  "daylight detection method",
+  "normally-open or normally-closed alarm contact and its supervision",
+  "whether the alarm latches or follows the contact"
+ ],
+ "arithmetic": [
+  "Blondel-Rey: 177 x (0.2 + 0.02) / 0.02 = 1947 cd peak",
+  "Flat Lambertian emitter: 1947 x pi = 6117 lm; at about 100-110 lm/W pulsed = 56-61 W, x 20 ms = 1.1-1.2 J",
+  "At 1 Hz about 1.2 W in the LEDs, about 1.7 W from the battery with converter and current-source losses",
+  "Shaker 12 V x 0.5 A x 50 % = 3 W average, 6 W while on",
+  "15 min alarm: 0.43 Wh strobe + about 0.88 Wh shaker at 85 %; 24 h at 30 mW = 0.72 Wh; total about 2.0 Wh, 2.9 Wh nominal at 70 % ageing",
+  "Peak from cell about 1.7 + 7 = 9 W, near 3 A from 3 V",
+  "Adapter 12 W covers alarm at up to about 8 W plus slow charging",
+  "Example bank: 1.2 J from 45 V to 38 V needs 2 x 1.2 / (2025 - 1444) = 4.1 mF before derating"
+ ]
+}

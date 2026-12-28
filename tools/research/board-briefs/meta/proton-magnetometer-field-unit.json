@@ -1,0 +1,73 @@
+{
+ "slug": "proton-magnetometer-field-unit",
+ "title": "Proton magnetometer for walking a field with",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-16",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Belt-worn proton precession magnetometer: polarises a 20 mH coil at 1.5 A, cuts it fast, measures the microvolt decaying tone to 2 ppm and logs it with GNSS position.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Proton_magnetometer",
+   "what": "Opened: 0.042576 Hz/nT, 900 Hz to 4.2 kHz world range, tens of watts of polarising power, about 0.1 nT detectable, ferrous error sources, archaeology use"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12737282/fullTextXML",
+   "what": "Opened: related Overhauser instrument with 34.2 mH, 18.2 ohm coil, tuned input, about 1 nV/rtHz preamplifier"
+  },
+  {
+   "url": "https://patents.google.com/patent/US3025457",
+   "what": "Opened: free-precession patent contrasting slow polarising turn-off (50-100 ms), where the protons follow the total field into line with the Earth's field, with one coil switched by relays between polarising and detection"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "low-noise-analog",
+  "microvolt",
+  "emi-sensitive",
+  "rf-gnss",
+  "mixed-signal"
+ ],
+ "distinct_because": "One coil on one cable is a 1.5 A inductive load and, 30 ms later, a microvolt source whose frequency must be known to 2 ppm.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "9-12.6 V in; quiet analogue rail, 3.3 V; coil turn-off clamp of order 100 V",
+ "max_current_A": 1.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil switch and clamp rated for the turn-off voltage, forcing current to zero in under 0.5 ms (about 60 V or more)",
+  "Damping applied after current collapse and removed before listening so that ringing decays below a microvolt within 30 ms",
+  "Preamplifier isolated and protected during polarising and turn-off, with a switch whose leakage and noise do not mask a microvolt",
+  "Input noise of a few nV/rtHz or less with a source of about 8 ohm and 20 mH, and selectable tuning over 1-3 kHz",
+  "Timebase good to 1 ppm or better (TCXO or GNSS-disciplined)",
+  "Converters synchronised, stopped or otherwise out of band while listening; card writes, display updates and GNSS activity scheduled or isolated",
+  "Low-iron parts chosen where possible and no magnetic buzzer",
+  "Polarising current path separated from the amplifier return"
+ ],
+ "traps": [
+  "A plain flyback diode across the coil, which takes milliseconds to collapse the current and loses the tone",
+  "No active damping: the ring at the tuned frequency lasts about 90 ms and overlaps the signal",
+  "An ordinary crystal with 20-50 ppm error",
+  "Low-frequency burst-mode converter ripple landing in the 1-3 kHz band"
+ ],
+ "left_open": [
+  "switch topology and clamp",
+  "damping method",
+  "tuning method",
+  "ADC with fitting or period counting",
+  "processor",
+  "GNSS module and antenna",
+  "display",
+  "timebase discipline",
+  "box size and coil connector"
+ ],
+ "arithmetic": [
+  "50 uT x 0.042576 Hz/nT = 2129 Hz; 0.1 nT = 0.0043 Hz = 2 ppm; 1-3 kHz = 23-70 uT",
+  "12 V / 8 ohm = 1.5 A, 18 W; 0.5 x 20 mH x 1.5^2 = 22.5 mJ; about 1.1 A at 9 V",
+  "Collapse time = L x I / V = 0.03 / V: 60 V gives 0.5 ms, 100 V 0.3 ms",
+  "Undamped ring constant 2L/R = 5 ms; from 100 V to 1 uV is 18 constants = 92 ms",
+  "Frequency bound: 1 uV peak, 1 nV/rtHz, 1 s gives about 0.013 nT; 0.5 uV, 2 nV/rtHz, 0.5 s gives about 0.15 nT, so noise and dead time matter",
+  "1000 x 18 W x 2.5 s = 12.5 Wh plus 0.7 W x 6 h = 4.2 Wh; 16.7 Wh of a 33 Wh pack"
+ ]
+}

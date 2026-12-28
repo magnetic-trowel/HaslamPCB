@@ -1,0 +1,67 @@
+{
+ "slug": "trickle-proof-24vac-call-relay",
+ "title": "Two-channel isolation relay that ignores thermostat trickle current",
+ "domain": "home-automation",
+ "summary": "Two-channel 24 VAC isolation relay with a defined threshold, delay and foldback load, so power-stealing thermostats neither hold it in nor pulse the boiler.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://forum.heatinghelp.com/discussion/comment/756907",
+   "what": "technicians report isolation relays held in by thermostat trickle current, a resistor across the coil as the fix, and erratic control boards"
+  },
+  {
+   "url": "https://marco.org/2012/03/03/honeywell-thermostat-pulse",
+   "what": "homeowner account of a boiler clicked on and off in short recharge pulses by two thermostat brands"
+  },
+  {
+   "url": "https://www.electronicdesign.com/technologies/test-measurement/article/21804836/use-a-common-wire-with-a-nest-thermostat-or-suffer-the-consequences",
+   "what": "thermostat cycling a contactor to obtain power, and the risk to the compressor"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "inductive-load",
+  "surge-esd",
+  "isolation-signal",
+  "through-hole"
+ ],
+ "distinct_because": "The input must be a low impedance at trickle level and a modest near-constant current at full voltage, with timing, in a sealed box; other thermostat boards sit at the stealing end, this one at the receiving end.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "20-30 VAC in (28-42 V peak); low-voltage logic and relay rail",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Input load passes 15 mA below 6 V on AC, yet does not dissipate like a 400 ohm resistor at 30 V",
+  "Load current stays above the 15 mA trickle level at every voltage between idle and call, so the input cannot stay high after the thermostat opens",
+  "At least 25 mA drawn at 17-30 V during a call",
+  "Threshold between 8 and 17 VAC with hysteresis, tolerant of clipped or phase-cut waveforms",
+  "Delay timer that restarts fully after a short closure so repeated pulses do not accumulate",
+  "Contacts with ratings covering both a 1 A inductive pilot load and a 1 mA, 5 V dry load",
+  "Coil flyback and 24 VAC transient suppression; parts rated for 42 V peak plus surge",
+  "Contact sides separated from the thermostat side and from each other; heat spread away from timing parts and terminals"
+ ],
+ "traps": [
+  "Plain bleed resistor overheating in a sealed box",
+  "Foldback load that drops below the stolen current and latches the input high",
+  "RC delay that charges a little on each recharge pulse and eventually trips",
+  "Gold-contact relay chosen for the logic load and burnt by the contactor coil, or the reverse"
+ ],
+ "length_band": "terse",
+ "idea_id": "home-automation-22",
+ "left_open": [
+  "active load topology",
+  "relay type and coil voltage",
+  "timer method",
+  "contact protection",
+  "fusing of the R terminal",
+  "behaviour of the lamp during the delay"
+ ],
+ "arithmetic": [
+  "Idle: 6 V / 15 mA = 400 ohm; at 30 V that is 2.25 W per channel, 4.5 W for two",
+  "Call: 25 mA x 30 V = 0.75 W per channel, 1.5 W for two; two relay coils at about 0.4 W plus logic about 0.3 W gives about 2.6 W, under 3 W",
+  "30 VAC = 42 V peak; 20 V transformer less about 3 V thermostat switch and wire drop = 17 V call level",
+  "Idle and call currents, pulse length and thresholds are engineering assumptions, not read from a source; the source gives only the failure modes"
+ ]
+}
