@@ -290,6 +290,33 @@ def test_vlimit_recommended_and_directional():
     assert any("FET" in m and "below its -8 V" in m for m in msgs)  # -10 V gate violates v_min
 
 
+@pytest.mark.parametrize("lo,severity", [(-3, None), (-7.6, "warning"), (-9, "error")])
+def test_a_directional_limit_is_derated_on_its_negative_side_too(lo, severity):
+    """A gate rated -8..+20 V driven to -7.6 V (95 % of its negative rating) passed without a word."""
+    d = Design("vl")
+    d.domain("D", ref="GND")
+    d.net("GND", domain="D", v=0, kind="ground")
+    g = d.net("G", domain="D", v=(lo, 5))
+    q = d.block("x").add(PartDef(mpn="FET", category="mosfet", footprint="Package_TO_SOT_SMD:SOT-23",
+                                 pins=[PinDef(1, "G"), PinDef(2, "S"), PinDef(3, "D")],
+                                 ratings=Ratings(limits=[VLimit(("G",), ("S",), 20, v_min=-8)])))
+    d.nets["GND"].connect(q["S"], q["D"]); g.connect(q["G"])
+    assert [x.severity for x in run(d) if x.check == "rating.voltage"] == ([severity] if severity else [])
+
+
+@pytest.mark.parametrize("lo,severity", [(0, None), (-0.5, "warning"), (-2, "error")])
+def test_a_polarized_part_in_reverse_is_reported_from_the_first_volt(lo, severity):
+    """Up to 1 V of steady reverse on a tantalum or electrolytic capacitor was not mentioned."""
+    d = Design("pol")
+    d.domain("D", ref="GND")
+    d.net("GND", domain="D", v=0, kind="ground")
+    n = d.net("N", domain="D", v=(lo, 5))
+    c = d.block("x").add(PartDef(mpn="TANT", category="capacitor", footprint="Capacitor_SMD:C_1206_3216Metric",
+                                 pins=[PinDef(1, "+"), PinDef(2, "-")], ratings=Ratings(v_max=16, polarity=("1", "2"))))
+    n.connect(c[1]); d.nets["GND"].connect(c[2])
+    assert [x.severity for x in run(d) if x.check == "rating.polarity"] == ([severity] if severity else [])
+
+
 def test_notes_are_not_object_names():
     d = mains_with_outputs()
     d.place.custom("label", obj="board", text="see B-5", note="B-5")
@@ -712,6 +739,13 @@ def test_dc_bias_reports_an_estimate():
     # a vendor figure overrides
     assert not [x for x in run(mlcc_design(fields={"Ceff": "4.1 uF at 24 V (vendor curve)"})) if x.check == "rating.dc_bias"]
 
+
+
+def test_dc_bias_of_a_capacitor_under_1_uF():
+    """Capacitors under 1 uF were skipped, also a 470 nF 0402 that keeps a third of its value; a 100 nF 0603 is not named."""
+    f = [x for x in run(mlcc_design(value="470nF", v_rating=25, pkg="0402", rail=(0, 14))) if x.check == "rating.dc_bias"]
+    assert len(f) == 1 and f[0].severity == "warning"
+    assert not [x for x in run(mlcc_design(value="100nF", v_rating=6.3, pkg="0603", rail=(0, 5))) if x.check == "rating.dc_bias"]
 
 
 def test_dc_bias_reads_the_instances_dielectric():

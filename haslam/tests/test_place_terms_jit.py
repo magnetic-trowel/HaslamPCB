@@ -81,3 +81,17 @@ def test_fin_kernels_numba_match_python():
 def test_warm_reports_compile_seconds():
     s = jit.warm(jit.nb())
     assert s >= 0.0 and jit.compile_seconds() >= s - 1e-9
+
+
+@pytest.mark.parametrize("closed", [True, False])
+def test_a_loop_of_many_terminals_has_room_for_its_segments(closed):
+    """The segment scratch had 512 rows whatever the loop: past 254 terminals (255 closed) the compiled kernel, which checks
+    no bounds, wrote behind it."""
+    from types import SimpleNamespace as NS
+    from haslam.physics import structures as ST
+    t = np.linspace(0.0, 2 * math.pi, 300, endpoint=False)
+    shape = lambda n, r: NS(arr=lambda st: np.stack([r * np.cos(t[::300 // n]), r * np.sin(t[::300 // n])], 1), closed=closed, z=0.0)
+    small, big = shape(100, 2.0), shape(300, 5.0)
+    m = [ST._mutual(k, big, small, None, 0.4) for k in (jit.PY, jit.nb())]
+    assert m[0] == pytest.approx(m[1], rel=1e-12)
+    assert m[0] == pytest.approx(ST._mutual(jit.nb(), shape(100, 5.0), small, None, 0.4), rel=0.02)
