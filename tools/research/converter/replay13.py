@@ -9,6 +9,7 @@ sys.path.insert(0,str(ROOT.parent/'buck'))
 
 
 from collections.abc import Mapping
+from kicad_command import kicad_cli
 
 
 class Tracked(Mapping):
@@ -81,7 +82,7 @@ def spread(path,pos,nets,radius,*,exclude_lands=False):
     plain = path.read_text().rstrip()[:-1]+'\n'.join(zones)
     path.write_text(plain+'\n)')
     def refill():
-        subprocess.run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones',
+        subprocess.run([*kicad_cli(),'pcb','drc','--refill-zones',
                     '--save-board','--format','json','-o',str(path.with_suffix('.drc.json')),str(path)],
                    capture_output=True,check=True,timeout=90)
     refill()

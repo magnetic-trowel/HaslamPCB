@@ -12,6 +12,7 @@ import sys
 import numpy
 import scipy
 import shapely
+from kicad_command import kicad_cli
 
 
 def briefs():
@@ -48,7 +49,7 @@ def freeze(folder):
     if not models:
         raise ValueError('missing frozen sources')
     env = {k:os.environ.get(k) for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')}
-    kicad = subprocess.check_output([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'version'],text=True).strip()
+    kicad = subprocess.check_output([*kicad_cli(),'version'],text=True).strip()
     manifest = dict(implementation=implementation,control='--hybrid',candidate='--shared-hybrid',
         platform=platform.system(),machine=platform.machine(),python=platform.python_version(),
         scipy=scipy.__version__,numpy=numpy.__version__,shapely=shapely.__version__,kicad=kicad,

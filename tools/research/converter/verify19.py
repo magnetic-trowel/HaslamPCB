@@ -18,6 +18,7 @@ SYNTH = Path(__file__).resolve().parents[1] / "llm-design/synth"
 sys.path[:0] = [str(SYNTH/"src"), str(SYNTH/"scripts")]
 from haslamsynth.ir import Design, PartDef, PinDef
 from pipeline import Ctx, bind_power
+from kicad_command import kicad_cli
 
 
 def verify(directory):
@@ -58,7 +59,7 @@ pcbnew.SaveBoard(p,b)
     result = apply(board, dst, modules[0][0], cv.ref, at=(35,28,0))
     assert set(result["locked"]) == {p["ref"] for p in r["parts"].values()}
     report = ctx.out/"report.json"
-    subprocess.run([os.getenv("HASLAM_KICAD_CLI", "kicad-cli"), "pcb", "drc", "--refill-zones",
+    subprocess.run([*kicad_cli(), "pcb", "drc", "--refill-zones",
                     "--severity-error", "--format", "json", "-o", report, dst], check=True)
     drc = json.loads(report.read_text())
     assert not drc["unconnected_items"] and not drc["violations"]
