@@ -212,6 +212,10 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
         response["projection"] = {k:result[k] for k in ("edit_sha256", "changes")}
         add("projected", result["alternative"], changes=len(result["changes"]))
     if automatic:
+        # A projected designer request is a separate option. Build the standard
+        # automatic menu from the same parent with its own reference edit.
+        supplied = response["variants"][:]
+        response["variants"].clear()
         distribution = propose(snapshot, loads, pitch=pitch, limit=None, _results=report["results"], **options)
         response["warnings"].extend(distribution.get("warnings", ()))
         response["skipped"].update(distribution.get("skipped", {}))
@@ -254,7 +258,7 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                             **{k:v for k,v in trial.items() if k not in ("kind","edit")})
                 except (ValueError,OverflowError,sh.errors.GEOSException) as exc:
                     response["skipped"]["switch_area"] = str(exc)
-        if report.get("checks",{}).get("switching") and edit is None:
+        if report.get("checks",{}).get("switching"):
             from . import commutate
             import shapely as sh
             try:
@@ -278,6 +282,7 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                 else:
                     response["skipped"].setdefault("branch-path",
                         "No supported, unlocked two-terminal replacement passed the local checks.")
+        response["variants"][:0] = supplied
     return response
 
 

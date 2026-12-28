@@ -410,6 +410,23 @@ class TrialHost(unittest.TestCase):
             with self.subTest(ignored=ignored), self.assertRaises(ValueError):
                 host.drc_summary(report)
 
+    def test_native_cannot_reassign_an_editable_route_after_clean_drc(self):
+        def migrate(folder, report):
+            if folder.name != "trial-01":
+                return
+            path = folder / host.BOARD
+            head, segment = path.read_text().split("(segment", 1)
+            self.assertIn('(net "V")',segment)
+            path.write_text(head + "(segment" + segment.replace('(net "V")','(net "OTHER")',1))
+
+        result = self.execute(migrate, "joint")
+        self.assertTrue(result["rows"]["input"]["native"]["routes_verified"])
+        self.assertIsNone(result["selected"])
+        trial = host.brief(result)["trials"]["trial-01"]
+        self.assertEqual(trial["status"],"failed")
+        self.assertEqual(trial["route_changes"]["tracks"]["changed_net_example"],
+                         dict(requested="V",saved="OTHER"))
+
     def test_native_cannot_change_rules_protected_copper_or_assembly(self):
         for i, (suffix, old, new) in enumerate([
             (".kicad_pro", "{}", "{ }"), (".kicad_dru", "(version 1)", "(version 1)\n"),

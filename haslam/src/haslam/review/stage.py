@@ -500,10 +500,17 @@ def stage(snapshot, report, key, destination):
     files.pop(".kicad_pcb")
     files[".kicad_pcb"] = data
     hashes = _write(destination,files)
+    # Capture the immutable route intent before a native save can reassign islands.
+    from haslam.board.kicad_file import load
+    from . import realization
+    staged = Path(destination)/"board.kicad_pcb"
+    routes = realization.receipt(realization.inventory(load(staged, rules=False)))
+    if sha256(staged.read_bytes()).hexdigest()!=hashes[staged.name]:
+        raise ValueError("staged board changed before route inventory")
     receipt = dict(schema="haslam.review.staged/1", variant=key, board="board.kicad_pcb",
                 board_sha256=hashes["board.kicad_pcb"], parent_sha256=handoff["board_sha256"],
                 parent_fill_inputs_sha256=handoff["fill_inputs_sha256"], loads_sha256=handoff["loads_sha256"],
-                files=hashes, counts=dict(counts), refilled=False, protected_nets=sorted(protected),
+                files=hashes, counts=dict(counts), refilled=False, protected_nets=sorted(protected), routes=routes,
                 pending=["Refill all zones and compare protected fills with the original in the native editor.",
                          "Check connectivity, native DRC, masks, assembly and actual electrical performance."])
     if live.saved.teardrops:

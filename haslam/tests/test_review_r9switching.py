@@ -180,6 +180,22 @@ def test_review_to_staging_and_ranking(tmp_path,capsys):
     assert trade.table(result)["rows"]["parent"]["switching"]["S"]["operating"] == "run"
 
 
+def test_request_and_automatic_switching_options_coexist(tmp_path,capsys):
+    board, loads = specimen(tmp_path)
+    for key, data in (("checks",stimulus()),("loads",loads),("edit",{"width":{"P":1.04}})):
+        (tmp_path/key).write_text(json.dumps(data))
+    req = [str(board),"--loads",str(tmp_path/"loads"),"--checks",str(tmp_path/"checks"),
+           "--pitch",".5","--refine","--assist"]
+    plain = command(capsys,req)
+    combined = command(capsys,[*req,"--edit",str(tmp_path/"edit")])
+    choices = combined["assist"]["variants"]
+    assert choices[0]["kind"]=="projected"
+    automatic = [r["id"] for r in plain["assist"]["variants"] if r["kind"].startswith("pulse-")]
+    assert automatic and all(x in {r["id"] for r in choices} for x in automatic)
+    assert actions.next_step(combined)["trial"]["kind"] == "projected"
+    stage(Snapshot(board),combined,automatic[0],tmp_path/"menu")
+
+
 def test_independent_mesh_errors_cannot_cancel_or_prune():
     samples = {"probe_W":[.1,.11],"pulse_W/S":[.03,.02],"charge_W/S":[.01,.01],
                "switching_W/S":[.04,.03],"layout_W":[.14,.14]}

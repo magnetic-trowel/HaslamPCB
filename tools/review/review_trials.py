@@ -15,7 +15,7 @@ from pathlib import Path
 import subprocess
 from time import perf_counter
 
-from haslam_review.review import access_guard, assist, portfolio
+from haslam_review.review import access_guard, assist, portfolio, realization
 from haslam_review.review.__main__ import _design
 from haslam_review.review.actions import next_step
 from haslam_review.review.dc import Snapshot
@@ -80,9 +80,19 @@ class GeometryChange(ValueError):
         self.teardrops = teardrops
 
 
-def native(exe, directory, original, protected, timeout, *, source, intent=None, loads=None):
+class ReassignedCopper(ValueError):
+    def __init__(self, differences):
+        super().__init__("route net or geometry changed during native refill")
+        self.differences = differences
+
+
+def native(exe, directory, original, protected, timeout, *, source, intent=None, loads=None, routes=None):
     """Refill a new copy. Check the settings and protected copper after saving."""
     path = directory/BOARD
+    # Native editors may reconnect islands at save time, even with clean DRC.
+    requested = realization.inventory(Snapshot(path).board)
+    if routes is not None and realization.receipt(requested) != routes:
+        raise ValueError("staged route changed before native refill")
     rules = {s:v for s,v in _files(path).items() if s!=".kicad_pcb"}
     with (directory/"native.log").open("xb") as log:
         subprocess.run([str(exe), "pcb", "drc", "--all-track-errors", "--format", "json",
@@ -97,6 +107,10 @@ def native(exe, directory, original, protected, timeout, *, source, intent=None,
     if assembly(saved, protected)!=original:
         raise GeometryChange(access_guard.protected_changes(source,saved,protected), teardrops)
     access_guard.require(saved,intent,loads=loads)
+    delta = realization.differences(requested, realization.inventory(saved.board))
+    if delta:
+        raise ReassignedCopper(delta)
+    row["routes_verified"] = True
     if teardrops:
         row["teardrops"] = teardrops
     return dict(row, board_sha256=saved.saved.board_sha256, refilled=True)
@@ -216,6 +230,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=
     # the parent passes. Consume their results in the requested order.
     def failed(info, exc):
         info.update(status="failed", reason=str(exc))
+        if isinstance(exc,ReassignedCopper):
+            info["route_changes"] = exc.differences
         if isinstance(exc,GeometryChange):
             if exc.changes:
                 info["protected_changes"] = exc.changes
@@ -225,7 +241,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=
     def check(key):
         start = perf_counter()
         try:
-            data = native(exe,out/key,old,protected,timeout,source=source,intent=intent,loads=loads)
+            data = native(exe,out/key,old,protected,timeout,source=source,intent=intent,loads=loads,
+                          routes=rows[key]["routes"])
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             return perf_counter()-start,exc
         return perf_counter()-start,data
@@ -261,11 +278,14 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=
                 access_guard.require(other,intent,loads=loads)
                 _write(child,raw)
                 candidate_files = raw
+                info["routes"] = realization.receipt(realization.inventory(other.board))
             elif i:
                 receipt = stage(source,report,item["id"],child)
+                info["routes"] = receipt["routes"]
                 save(child/"stage.json",receipt)
             else:
                 _write(child,original)
+                info["routes"] = realization.receipt(realization.inventory(source.board))
         except (ValueError, OSError) as exc:
             failed(info,exc)
             return None
@@ -321,7 +341,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=
         if prefer is None:
             from haslam_review.review.switching import default_axis
             prefer = default_axis(checks)
-        manifest = dict(boards=boards, baseline="input", loads=loads, checks=checks, pitch_mm=pitch,
+        manifest = dict(boards=boards, routes={k:rows[k]["routes"] for k in boards},
+                        baseline="input", loads=loads, checks=checks, pitch_mm=pitch,
                         film=report["assumptions"].get("effective_film_W_m2K"), prefer=prefer)
         if intent is not None:
             manifest["intent"] = intent
@@ -379,6 +400,7 @@ def brief(result, *, short=False):
                 **({} if short else {"table":result.get("table")}),
                 **({"teardrops":result["teardrops"]} if "teardrops" in result else {}),
                 trials={k:dict(kind=v["kind"], status=v["status"], **({"reason":v["reason"]} if "reason" in v else {}),
+                         **({"route_changes":v["route_changes"]} if "route_changes" in v else {}),
                          **protected(v), **native_counts(v)) for k,v in result["rows"].items()})
 
 

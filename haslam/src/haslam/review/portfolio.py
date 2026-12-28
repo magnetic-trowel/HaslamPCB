@@ -196,8 +196,9 @@ def load(path, *, refine=False):
 
     spec = read_json(path)
     if not isinstance(spec, dict) or spec.keys() - {
-            "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer", "intent"}:
-        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film, prefer or intent")
+            "boards", "axes", "loads", "checks", "pitch_mm", "attempts", "film", "baseline", "prefer",
+            "intent", "routes"}:
+        raise ValueError("expected boards, axes or baseline, loads, checks, pitch_mm, attempts, film, prefer, intent or routes")
     request = spec.get("intent")
     if "intent" in spec and not isinstance(request,dict):
         raise ValueError("intent must be an inline JSON object")
@@ -210,6 +211,17 @@ def load(path, *, refine=False):
     if not isinstance(loads, dict) or not isinstance(checks, dict):
         raise ValueError("expected named loads and checks")
     session = Session()
+    routes = spec.get("routes",{})
+    if "routes" in spec and (not isinstance(routes,dict) or not routes or not routes.keys()<=files.keys()):
+        raise ValueError("provide route receipts by board name")
+
+    def open_board(key):
+        item = session.snapshot(path.parent/Path(files[key]))
+        if key in routes:
+            from .realization import require
+            require(item.board, routes[key])
+        return item
+
     if "baseline" in spec:
         from .trade import measure as assess, copper_identity, rank, record, verification
         if "axes" in spec or "attempts" in spec:
@@ -224,7 +236,7 @@ def load(path, *, refine=False):
         fixed = protected(checks)
         with quadratures():
             for key in dict.fromkeys([baseline,*files]):
-                snapshot=session.snapshot(path.parent/Path(files[key]))
+                snapshot=open_board(key)
                 report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
                 records[key]=record(report)
                 if refine:
@@ -245,7 +257,7 @@ def load(path, *, refine=False):
     taps = sense_ports(checks)
 
     def measure(key, pitch):
-        snapshot = session.snapshot(path.parent / Path(files[key]))
+        snapshot = open_board(key)
         report = inspect(snapshot, loads, pitch=pitch, refine=True, film=spec.get("film"), fixed=fixed,taps=taps)
         if request is not None:
             from .access_guard import conflicts
