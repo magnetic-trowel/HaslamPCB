@@ -346,15 +346,17 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
                         f"closed loop (a pole at the crossover) against 1 % of the reference"
                         + ("" if f else " (no stated loop bandwidth: no filter)"), params=[p for p in (b, f) if p])
     if kind == "comparator":
-        th = _fact(L, S, "rx_V_cs_V", facts, "V_cs_V", "V", CS_THRESHOLD, "current-sense comparator threshold, "
-                   "the datasheet library's controllers")
+        from .beliefs import lookup
+        rec = None if "V_cs_V" in facts else lookup(_part_text(brief, ref)).get("V_cs_V")
+        th = L.add(Param(S, "rx_V_cs_V", *rec[:3], "V", "part_table", rec[3])) if rec else _fact(
+            L, S, "rx_V_cs_V", facts, "V_cs_V", "V", CS_THRESHOLD, "current-sense comparator threshold, the datasheet library's controllers")
         b = L.add(Param(S, "rx_budget_V", CS_MARGIN_FRAC[0] * th.typ, CS_MARGIN_FRAC[1] * th.lo,
                         CS_MARGIN_FRAC[2] * th.hi, "V", "prior", "comparator margin 5-20 % of its threshold "
                         "(the current limit's accuracy class)"))
         tpd = _fact(L, S, "rx_t_pd_s", facts, "t_pd_s", "s", T_PD, "current-sense comparator propagation delay")
         f = L.add(Param(S, "rx_f_Hz", 1 / (2 * math.pi * tpd.typ), 1 / (2 * math.pi * tpd.hi),
                         1 / (2 * math.pi * tpd.lo), "Hz", "physics", "the comparator's delay as a pole"))
-        own = cell_of(ref)
+        own = None if "t_blank_s" not in facts and _hysteretic(brief, ref) else cell_of(ref)
         fo = None
         ps = [th, b, tpd, f]
         if own is not None:
@@ -363,7 +365,8 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
                              1 / (2 * math.pi * tb.lo), "Hz", "physics", "the blanking time as a pole"))
             ps += [tb, fo]
         return Receiver(kind, fn, ref, b, f, own=own, f_own=fo, params=ps,
-                        basis=f"{label}: current-sense comparator; its own converter's edges are blanked")
+                        basis=f"{label}: current-sense comparator; " + (
+                            "its own converter's edges are blanked" if own is not None else "no blanking of its own converter's edges is known"))
     if kind == "reverse":
         margin, delay, src, doc = _reverse(brief, ref)
         ask = "" if src == "part_table" else f"no record states {ref}'s: assumed, "
@@ -391,6 +394,14 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
 def _part_text(brief, ref):
     part = next((p for p in (brief.get("parts") or {}).values() if p.get("ref") == ref), {})
     return part_text(part)
+
+
+def _hysteretic(brief, ref):
+    """Whether the records of a converter say that it switches where its sense voltage crosses two thresholds. Leading-edge blanking belongs to a clocked
+    peak-current controller; a hysteretic one states none, so its comparator sees the converter's own edges."""
+    from haslam.parts.identity import records_of
+    recs = records_of(_part_text(brief, ref))
+    return bool(recs) and all(re.search(r"\bhysteretic\b", r.get("summary") or "", re.I) for r in recs)
 
 
 def _reverse_facts(rec):

@@ -945,7 +945,7 @@ def test_vendor_prefix_collisions_in_the_subtype_table():
     assert sub('ADP1613') == 'regulator_switching'      # ADP16xx boost, ADP1xx LDO
     assert sub('ADP150') == 'regulator_linear'
     assert sub('L7805CV') == 'regulator_linear'         # a suffix after the voltage code
-    assert sub('NCP1014') is None                       # an off-line switcher, not an NCP1xx LDO
+    assert sub('NCP1014') == 'regulator_switching'      # an off-line switcher (its record), not an NCP1xx LDO
     assert sub('Si4435DDY') != 'rf'                     # Vishay Siliconix MOSFET, not a Silicon Labs radio
     assert sub('Si4463') == 'rf'
     assert sub('CC2591') == 'rf' and sub('CC2640R2F') == 'mcu'
@@ -1010,3 +1010,51 @@ def test_a_transistor_base_on_a_node_is_no_half_bridge_leg():
              C('C1', '470uF', '5V', 'GND'), C('C2', '100nF', '5V', 'GND'), C('C3', '100nF', 'OUT', 'GND')]
     r = infer_roles(Netlist.from_board(board(parts)))
     assert 'NODE' not in r.switch_nodes
+
+
+def test_a_field_that_names_another_part_does_not_say_what_this_one_is():
+    # a library symbol copied from a voltage reference keeps its number in 'Part Number' (an LVDS driver of a VME board)
+    from haslam.parts import identity
+    pins = [(str(i), f'N{i}', '', '') for i in range(1, 9)]
+    def role(value, number):
+        nl = Netlist.from_board(board([fp('IC1', value, 'Package_SO:SOIC-8', pins, fields={'Part Number': number})]))
+        return infer_roles(nl).parts['IC1'].subtype
+    assert role('REF5030AID', '') == 'reference'
+    assert role('DS90LV027AQMA', 'REF5030AID') != 'reference'
+    assert role('3V0', 'REF5030AID') == 'reference'                     # a value that names no part leaves it to the field
+    assert identity.names_another('DS90LV027AQMA', 'REF5030AID') and not identity.names_another('REF5030', 'REF5030AID')
+    assert not identity.names_another('D_BAT54C', 'BAT54CLT1G') and not identity.names_another('Q_2N7002', '2N7002-7-F')
+    assert identity.names_another('IRLML2803', 'MMBT2222AT')            # a MOSFET, a bipolar transistor
+
+
+@pytest.mark.parametrize('value, number', [('LM1117', 'AMS1117-3.3'), ('LD1117', 'AMS1117-3.3'), ('AMS1117', 'LD1117S33TR'), ('AMS1117', 'LM1117MPX-3.3/NOPB')])
+def test_an_equivalent_in_a_field_states_the_output_voltage(value, number):
+    from haslam.circuit import brief
+    from haslam.parts import identity
+    b = board([fp('U1', value, 'Package_TO_SOT_SMD:SOT-223', [('1', 'GND', 'GND', ''), ('2', 'OUT', 'VO', ''), ('3', 'VBUS', 'VI', '')], fields={'MPN': number}),
+               fp('C1', '10uF', 'C_0805', [('1', 'OUT', '', ''), ('2', 'GND', '', '')]), fp('C2', '10uF', 'C_0805', [('1', 'VBUS', '', ''), ('2', 'GND', '', '')]),
+               fp('J1', 'USB_B', 'Connector_USB:USB_B', [('1', 'VBUS', 'VBUS', ''), ('4', 'GND', 'GND', '')])])
+    assert brief.build(b, facts=False)['nets']['OUT']['volts'] == 3.3 and not identity.names_another(value, number)
+
+
+@pytest.mark.parametrize('value, number', [('AO3406', '2N7002'), ('74HC138', 'SN74HC138N'), ('TPS3808DBV', 'TPS3808G01DBVR'),
+                                           ('10u 50V X7R TPS56637 VIN', 'CGA5L1X7R1H106K160AC'), ('5mOhm 1% 2W BQ34Z100 Kelvin shunt', 'WSLP25125L000FEA')])
+def test_a_field_with_an_equivalent_or_beside_a_value_that_is_a_quantity_stays(value, number):
+    from haslam.parts import identity
+    assert not identity.names_another(value, number)
+
+
+def test_a_resistor_array_is_no_crystal():
+    pins = [(str(i), f'N{i}', '', '') for i in range(1, 9)]
+    kind = lambda ref, value, n: infer_roles(Netlist.from_board(board([fp(ref, value, 'lib:0603X4', pins[:n])]))).parts[ref].kind
+    assert kind('RP5', '2k2', 8) != 'crystal' and kind('Y1', '32k768', 2) == 'crystal'
+
+
+def test_a_record_leaves_a_connector_and_a_motor_bridge_driver_what_they_are():
+    # a socket titled after the module that plugs into it names that module's chip; the record of a bridge driver says gate driver
+    def role(ref, value, lib, fn):
+        pins = [(str(i), f'N{i}', fn, '') for i in range(1, 17)]
+        return infer_roles(Netlist.from_board(board([fp(ref, value, lib, pins)]))).parts[ref]
+    assert role('J2', 'HLW8032 Click v1.0', 'footprints:mikroBUS_module_L', '').kind == 'connector'
+    assert role('U2', 'HLW8032', 'Package_SO:SOP-16', '').subtype == 'sensor'
+    assert role('U5', 'DRV8300DRGER', 'Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm', '').subtype == 'motor_driver'

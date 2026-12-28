@@ -177,6 +177,32 @@ def test_comparator_blanks_only_its_own_converters_edges():
     assert f_other == pytest.approx(1 / (2 * math.pi * RX.T_PD[0]))
 
 
+def _sense(value, sub="regulator_switching", pins=None):
+    bd = _bd("CSN", sub, "CSNODE")
+    brief = {"nets": {}, "parts": {"u": {"ref": "U1", "value": value, "lib_id": ""}}}
+    L = Ledger()
+    return RX.build(L, _obs("CSNODE", "sense"), bd, brief, {"class": "sense"}, {"parts": {"U1": {"pins": {"CSN": pins}}}} if pins else None,
+                    lambda r: None, lambda r: "cell:cell:buck:U1"), {r["name"]: r for r in L.rows()}
+
+
+def test_a_hysteretic_drivers_sense_pin_is_not_blanked_and_its_threshold_is_the_records():
+    rx, row = _sense("PT4115B89E")
+    _, f = rx.at("cell:cell:buck:U1")
+    assert f == pytest.approx(1 / (2 * math.pi * RX.T_PD[0])) and "rx_t_blank_s" not in row and row["rx_t_pd_s"]["source"] == "prior"
+    assert (row["rx_V_cs_V"]["typ"], row["rx_V_cs_V"]["source"]) == (0.098, "part_table") and rx.budget.typ == pytest.approx(0.0098)
+    _, row = _sense("PT4115")                                          # the board names a family of two: 0.1 V and 0.2 V
+    assert (row["rx_V_cs_V"]["lo"], row["rx_V_cs_V"]["hi"]) == (0.095, 0.206)
+    _, row = _sense("PT4115B89E", pins={"V_cs_V": 0.12, "t_blank_s": 1e-7})
+    assert row["rx_V_cs_V"]["source"] == "intent" and row["rx_t_blank_s"]["source"] == "intent"
+
+
+def test_a_feedback_reference_is_no_sense_threshold():
+    from haslam.excite.beliefs import lookup
+    assert "V_cs_V" not in lookup("LMR51430") and lookup("HV9910BLG-G")["V_cs_V"][:3] == (0.25, 0.225, 0.275)
+    _, row = _sense("NOSUCHPART")
+    assert row["rx_V_cs_V"]["source"] == "prior" and "rx_t_blank_s" in row
+
+
 def test_filtered_peak_of_one_harmonic():
     """One harmonic of 1 V at f: the pole at f leaves 1/sqrt(2) of it."""
     V, f = np.array([1.0 + 0j, 0j, 0j]), np.array([1e6, 2e6, 3e6])
