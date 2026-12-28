@@ -240,6 +240,16 @@ def _capacitance(v: str) -> float | None:
     return None
 
 
+_NOT_FITTED = re.compile(r'(?<![A-Za-z0-9])(?:DN[PFIM]|N[MFCP]|NO[ _-]?(?:POP|FIT|LOAD|STUFF|MOUNT)|'
+                         r'(?:DO )?NOT[ _-](?:FIT|PLACE|POPULATE|MOUNT|INSTALL|STUFF)\w*)(?![A-Za-z0-9])', re.I)
+
+
+def not_fitted(text: str | None) -> bool:
+    """True when a value field says the part is left off the board: '0R DNP', '10k/DNP', '0R NM', 'NC'. KiCad's own
+    attribute is Part.dnp (haslam.circuit.netlist)."""
+    return bool(_NOT_FITTED.search(text or ''))
+
+
 def resistance(text: str | None) -> float | None:
     """Ohms from a resistor value ('10k', '4K7', '0R05', 'R010', '50m', '2.2 kOhm', '0', '1M', '1,5k',
     '1% 4.7k').

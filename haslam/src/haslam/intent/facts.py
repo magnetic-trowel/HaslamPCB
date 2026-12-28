@@ -29,7 +29,8 @@ router and the default testbench all start from the same operating points:
   evaluator reads it), unless the cell states I_A;
 - deprecated spellings (DEPRECATED_CELL_KEYS) are read as their replacements by `facts_of` and said in
   brief["facts"]["deprecated"]; none is dropped;
-- what matches nothing on the board comes back in brief["facts"]["unmatched"] (errors as results), and
+- what matches nothing on the board, or contradicts another statement, comes back in brief["facts"]["unmatched"]
+  (errors as results), and
   every value the brief replaced is listed with what it was.
 
 haslam.excite reads the same facts through `facts_of` (its ledger cites them as source "intent").
@@ -348,6 +349,7 @@ def apply(brief, facts, origin="intent"):
         if cid not in known:
             rec["unmatched"].append(f"cells.{cid}: no such commutation cell; this board's cells are {sorted(known)}")
     stated = {n for n, d in (facts.get("nets") or {}).items() if "V_V" in d and n in nets}
+    _tied_volts(cells, nets, stated, rec, origin)
     for p in [s for s in brief.get("structures") or [] if s.get("kind") == "power_path"]:
         _path_volts(p, nets, stated, before, rec, origin)
         _path_current(p, facts.get("nets") or {}, rec, origin)
@@ -642,6 +644,29 @@ def _cell_operating_volts(s, merged, rec, origin):
     basis.append(f"V = {typ:g} [{lo:g}, {hi:g}] from the {origin}'s operating point"
                  + (f" (replaces {was:g} V)" if was is not None else ""))
     return True
+
+
+def _tied_volts(cells, nets, stated, rec, origin):
+    """A cell's bus and its controller's input net behind a fitted 0-ohm resistor (`bus_tied`, haslam.circuit.structures) are
+    one voltage: stated for either net, it is stated for both. Two different statements both stand and are reported."""
+    from haslam.circuit.resolve import _cell_bus
+    for s in cells:
+        a, b = s.get("bus_tied"), _cell_bus(s)
+        if a not in nets or b not in nets or not {a, b} & stated:
+            continue
+        if {a, b} <= stated:
+            (alo, ahi), (blo, bhi) = (nets[n]["volts_belief"]["interval"] for n in (a, b))
+            why = f"nets.{a}.V_V = {nets[a]['volts']:g} V, nets.{b}.V_V = {nets[b]['volts']:g} V: a 0-ohm resistor joins them ({s['id']})"
+            if (ahi < blo or bhi < alo) and why not in rec["unmatched"]:
+                rec["unmatched"].append(why)
+            continue
+        src, dst = (a, b) if a in stated else (b, a)
+        n, was, belief = nets[dst], nets[dst].get("volts"), nets[src]["volts_belief"]
+        n["volts"] = nets[src]["volts"]
+        n.pop("volts_assumed", None)
+        n["volts_belief"] = dict(belief, relative_to=f"{origin}: nets.{src}, a 0-ohm resistor away", interval=list(belief["interval"]))
+        rec["applied"].append(dict(what=f"nets.{dst}.volts", value=n["volts"], was=was, via=f"nets.{src}"))
+        stated.add(dst)
 
 
 def _cell_bus_volts(s, nets, stated, rec, origin):

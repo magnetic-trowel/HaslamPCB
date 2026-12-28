@@ -1155,7 +1155,8 @@ def _converter(b: _B, L, lpart, swn, other):
     cid = f"cell:{cls_}:{ctrl or L}" + (f":{suffix}" if suffix else '')
     # the controller's named input behind a fitted 0-ohm resistor from the bus: one rail with it (haslam.circuit.resolve)
     tied = next((p.net for p in vin_pins if kind == 'buck' and hs and stated(p) and p.net not in (rail, out) and any(
-        b.k(q.ref) == 'resistor' and not b.nl.parts[q.ref].dnp and b.nl.other_net(b.nl.parts[q.ref], p.net) == rail and V.resistance(b.nl.parts[q.ref].value) == 0
+        b.k(q.ref) == 'resistor' and not b.nl.parts[q.ref].dnp and b.nl.other_net(b.nl.parts[q.ref], p.net) == rail
+        and V.resistance(b.nl.parts[q.ref].value) == 0 and not V.not_fitted(b.nl.parts[q.ref].value)
         for q in b.nl.pins(p.net))), None)
     return _struct('commutation_cell', cid, evs, conf_cap=conf_cap, prior=-0.5,
                    **{'class': cls_, **({'topology': top_} if top_ else {}), 'loop': loop, 'rail': rail, 'sw': swn,

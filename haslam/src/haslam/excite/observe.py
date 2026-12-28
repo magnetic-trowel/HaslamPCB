@@ -66,15 +66,28 @@ class Observer:
 # a controller's input pin, and the output pin of its own regulator that feeds its logic and drivers from it
 CTRL_IN = re.compile(r"^(P?VIN\d?|AVIN|IN|VP|V\+|VSUP)$", re.I)
 CTRL_REG = re.compile(r"^((INT|DR|P|EXT)?VCC\w*|(P|D|A)?VDD\w*|VREG\w*|LDO\w*|VDRV|BP\d*)$", re.I)
+# how far below its ground an input pin may go where no record states it: -0.3 V in 155 of the library's 160 converter and
+# charger records that state one (the others -0.2 to -0.5 V)
+INPUT_BELOW_GROUND_V = 0.3
+
+
+def supply_pins(bd, ref, net):
+    """The cleaned names of part ref's pins on `net` ('' for a pin without one)."""
+    from .receivers import clean_fn
+    return {clean_fn(f) for t, f in bd.pin_fn.items() if t.rsplit(".", 1)[0] == ref and bd.net_of.get(t) == net}
 
 
 def controller_inputs(bd, brief):
-    """{(ref, net): (pin name, rating V or None, its document or None)} of the input pins of converter controllers whose switches are
-    parts of their own, where the controller makes its own supply from that pin (a regulator output pin on another net).
+    """{(ref, net): dict(pin, abs, abs_src, below, below_src, enable)} of the input pins of converter controllers whose switches
+    are parts of their own, where the controller makes its own supply from that pin (a regulator output pin on another net, not
+    one that a resistor feeds from this net). abs, below: the pin's absolute maximum and how far below ground it may go, None
+    where no record states them; enable: the name of an enable pin on the same net, or None.
     Such a pin has no logic noise margin: what its logic runs on is behind the regulator and that pin's capacitor. Noise
-    harms it where the peak passes what the pin stands, as at a switch. A converter with its switch inside is judged by its
-    overshoot (haslam.excite.evaluate.own_input_pin)."""
+    harms it where the peak passes what the pin stands, as at a switch. A net on which the controller has any other pin (its
+    logic or driver supply, a drain or current sense, a strap) is left out: that pin's limit holds there. A converter with its
+    switch inside is judged by its overshoot (haslam.excite.evaluate.own_input_pin)."""
     from haslam.circuit.part_limits import limits
+    from .receivers import ENABLE_FN
     parts, out = brief.get("parts") or {}, {}
     for st in brief.get("structures") or []:
         c = st.get("controller")
@@ -82,17 +95,69 @@ def controller_inputs(bd, brief):
                 or c in {v for k, v in (st.get("switches") or {}).items() if k in ("high", "low")}:
             continue
         p = parts.get(c) or {}
-        pins = [(f or "", bd.net_of.get(t)) for t, f in bd.pin_fn.items() if t.rsplit(".", 1)[0] == p.get("ref")]
-        pins = [(f, n) for f, n in pins if n and n not in bd.grounds]
-        reg = {n for f, n in pins if CTRL_REG.match(f)}
-        lim = None
-        for f, n in pins:
-            if CTRL_IN.match(f) and n in bd.rails and reg - {n}:
-                if lim is None:
-                    lim = limits(" ".join(str(p.get(k) or "") for k in ("value", "lib_id")))
-                top = lim.get("vin_abs") or (lim["vin"][1:] if (lim.get("vin") or (None, None))[1] else (None, None))
-                out[(p["ref"], n)] = (f, *top)
+        ref = p.get("ref")
+        nets = {bd.net_of.get(t) for t in bd.pin_fn if t.rsplit(".", 1)[0] == ref} - {None} - set(bd.grounds)
+        pins = {n: supply_pins(bd, ref, n) for n in nets}
+        for n in sorted(nets & set(bd.rails)):
+            ins = sorted(f for f in pins[n] if CTRL_IN.match(f))
+            en = sorted(f for f in pins[n] if ENABLE_FN.match(f))
+            if not ins or bd.rails[n] <= 0 or pins[n] - set(ins) - set(en):
+                continue
+            own = [m for m in nets - {n} if any(CTRL_REG.match(f) for f in pins[m])]
+            if not set(own) - _fed_by_resistor(bd, n):
+                continue
+            lim = limits(" ".join(str(p.get(k) or "") for k in ("value", "lib_id")))
+            top = lim.get("vin_abs") or (lim["vin"][1:] if (lim.get("vin") or (None, None))[1] else (None, None))
+            below = lim.get("vin_abs_min") or (None, None)
+            out[(ref, n)] = dict(pin=ins[0], abs=top[0], abs_src=top[1], below=None if below[0] is None else -below[0],
+                                 below_src=below[1], enable=en[0] if en else None)
     return out
+
+
+def _fed_by_resistor(bd, net):
+    """The nets a two-pad resistor joins to `net`."""
+    pads = {}
+    for t, n in bd.net_of.items():
+        ref = t.rsplit(".", 1)[0]
+        if (bd.part_kind.get(ref) or ("",))[0] == "resistor":
+            pads.setdefault(ref, set()).add(n)
+    return {m for ns in pads.values() if net in ns and len(ns) == 2 for m in ns - {net}}
+
+
+def input_room(V, pin, floor):
+    """(room V, 'above' | 'enable' | 'below') of a controller's input pin at bus voltage V: the noise peak it stands. The
+    observer holds a magnitude (both edges of an aggressor occur, so the noise has both signs): the smaller of the ways up, to
+    the derated absolute maximum (haslam.physics.criteria.overshoot_limits), and down, to the pin's rating below ground, or to
+    the threshold of an enable pin on the same net. Never under `floor` V, the plain supply pin's margin."""
+    from .receivers import ENABLE_HYS, ENABLE_RISE
+    ways = [(CR.overshoot_limits(V, pin["abs"])[0], "above"),
+            (V + (INPUT_BELOW_GROUND_V if pin["below"] is None else pin["below"]), "below")]
+    if pin["enable"]:
+        ways.append((V - (ENABLE_RISE[2] - ENABLE_HYS[1]), "enable"))
+    room, way = min(ways)
+    return max(room, floor), way
+
+
+def input_budget(bd, brief, rail, V, pin, frac):
+    """((typ, lo, hi) V, source class, basis) of a controller's input pin on `rail`, over the interval of the rail's volts."""
+    iv = ((brief.get("nets") or {}).get(rail) or {}).get("volts_belief") or {}
+    lo, hi = iv.get("interval") or (V, V)
+    vs = sorted({V, max(min(abs(lo or V), V), 1e-3), max(abs(hi or V), V)})
+    typ, way = input_room(V, pin, frac * V)
+    # of a known rating the room rises with the bus (the way down) and then falls (the way up): widest where the two meet
+    low = INPUT_BELOW_GROUND_V if pin["below"] is None else pin["below"]
+    meet = [v] if pin["abs"] and vs[0] < (v := (CR.OVERSHOOT_DERATE * pin["abs"] - low) / 2) < vs[-1] else []
+    rooms = [input_room(v, pin, frac * v)[0] for v in vs + meet]
+    va = CR.overshoot_limits(V, pin["abs"])[2]
+    up = f"{CR.OVERSHOOT_DERATE:g} x {va:g} V ({pin['abs_src'] or f'its rating assumed, the next standard one >= {CR.RATING_MARGIN:g} x V'})"
+    down = (f"-{pin['below']:g} V ({pin['below_src']})" if pin["below"] is not None else
+            f"-{INPUT_BELOW_GROUND_V:g} V (assumed, the usual rating below ground)")
+    src = "part_table" if {"above": pin["abs"], "below": pin["below"]}.get(way) is not None else "prior"
+    span = f" [{vs[0]:g}, {vs[-1]:g}]" if len(vs) > 1 else ""
+    return (typ, min(rooms), max(rooms)), src, (
+        f"the controller's input pin, behind which it makes its own supply: the peak keeps it between {down} and {up}"
+        + (f", and its {pin['enable']} pin above its threshold" if pin["enable"] else "")
+        + f" on {rail} = {V:g} V{span}; a dip under its undervoltage lockout is not judged")
 
 
 def observers(bd, brief, sources):
@@ -106,7 +171,6 @@ def observers(bd, brief, sources):
                                 CR.overshoot_limits(m["V"])[0], CR.overshoot_basis(m["V"]), "prior",
                                 # the legacy bound, 20 % of the bus: of its magnitude (signed, a -12 V cell's was negative)
                                 dict(source=s.name, bound_legacy=0.2 * abs(m["V"]))))
-    from . import receivers as RX
     inputs = controller_inputs(bd, brief)
     for ref, nodes in bd.ic_nodes.items():
         kind, sub, role = bd.part_kind.get(ref, ("ic", None, ""))
@@ -119,13 +183,10 @@ def observers(bd, brief, sources):
             o = Observer(f"supply:{ref}:{rail}", "supply", v, nodes["g"], bound=QT.Magnitude.bound(frac * V),
                          basis=f"{why}; {rail} = {V:g} V", meta=dict(ref=ref, rail=rail, V=V))
             if (ref, rail) in inputs:
-                fn, va, doc = inputs[(ref, rail)]
-                room, _, va, _ = CR.overshoot_limits(V, va)
-                if room > o.bound:
-                    o.bound, o.src_class = room, "part_table" if doc else "prior"
-                    o.basis = (f"the controller's input pin, behind which it makes its own supply: peak <= {CR.OVERSHOOT_DERATE:g} x "
-                               f"{va:g} V ({doc or f'its rating assumed, the next standard one >= {CR.RATING_MARGIN:g} x V'}) on {rail} = {V:g} V")
-                    o.meta["V_abs_V"], o.meta["V_abs_source"], o.meta["pin"] = va, o.src_class, RX.clean_fn(fn)
+                pin = inputs[(ref, rail)]
+                o.meta.update(input_pin=pin["pin"], bound_legacy=o.bound)
+                o.meta["budget"], o.src_class, o.basis = input_budget(bd, brief, rail, V, pin, frac)
+                o.bound = o.meta["budget"][0]
             out.append(o)
     # a module (a board of its own: haslam.excite.models' ports) sees the carrier's noise between its supply pin and
     # its nearest ground pin, as its own decoupling and regulator do: one supply observer per module and rail
@@ -277,10 +338,39 @@ def _ref(tok):
     return tok.rsplit(".", 1)[0] if tok and "." in tok else None
 
 
+def _supply_receiver(o, L, bd, intent):
+    """The Receiver of a supply observer that has a budget of its own, or None (the class's fraction of the rail holds): the
+    margins stated for the part's pins on that rail (parts.<ref>.pins.<pin>.margin_V), and a controller's input pin's
+    (input_budget). A stated margin replaces its own pin's limit, wider or tighter; a pin on the rail without one keeps its
+    limit, and the least of them holds."""
+    from haslam.intent.facts import interval
+    from . import receivers as RX
+    from .beliefs import Param
+    ref, rail, name = o.meta.get("ref"), o.meta.get("rail"), o.meta.get("input_pin")
+    if name is None and not (((intent or {}).get("parts") or {}).get(ref) or {}).get("pins"):
+        return None
+    pins = supply_pins(bd, ref, rail)
+    said = {f: interval(m["margin_V"], "pins fact margin_V") for f in sorted(pins) if "margin_V" in (m := RX._pin_facts(intent, ref, f))}
+    if name is None and not said:
+        return None
+    own = o.meta.get("budget") or (o.bound,) * 3
+    lims = [(m, "intent", f"{ref} {f}: the facts: pins margin_V") for f, m in said.items()]
+    # the pins without a statement; a controller's input net holds no others than its input and enable pins
+    left = sorted(pins - set(said)) if name is None else [name] * (name not in said)
+    if left:
+        lims.append((own, o.src_class or "prior", f"{o.basis}; state " + ", ".join(f"parts.{ref}.pins.{f or '<pin>'}.margin_V" for f in left)))
+    (typ, _, _), src, basis = min(lims, key=lambda x: x[0][0])
+    b = L.add(Param(o.name, "rx_budget_V", typ, min(m[1] for m, _, _ in lims), max(typ, min(m[2] for m, _, _ in lims)), "V", src, basis))
+    o.meta.setdefault("bound_legacy", o.bound)
+    o.bound, o.basis, o.src_class = b.typ, b.basis, b.source
+    return RX.Receiver("input" if name else "supply", name or ", ".join(said), ref, b, basis=basis, params=[b])
+
+
 def rate_victims(obs, P, L, bd, brief, srcs, intent=None):
     """Each victim observer judged by what its pin responds to (haslam.excite.receivers): its Receiver in
     o.meta["rx"], its parameters in the ledger L and in every source's parameters P (sampled at their corners).
-    A victim pad that is no receiver (a ground, supply or output pin) is dropped. Returns the kept observers."""
+    A victim pad that is no receiver (a ground, supply or output pin) is dropped. A supply observer with a budget of its own
+    (_supply_receiver) gets one without a pole. Returns the kept observers."""
     from . import receivers as RX
     from .beliefs import Param
     uuid = {u: p["ref"] for u, p in (brief.get("parts") or {}).items()}
@@ -299,15 +389,12 @@ def rate_victims(obs, P, L, bd, brief, srcs, intent=None):
         return (P.get(n) or {}).get("f_sw") if n else None
     out = []
     for o in obs:
-        if o.kind == "supply" and "V_abs_V" in o.meta:
-            ref, pin = o.meta["ref"], o.meta["pin"]
-            f = RX._pin_facts(intent, ref, pin)
-            if "margin_V" in f:
-                from haslam.intent.facts import interval
-                b = L.add(Param(o.name, "rx_budget_V", *interval(f["margin_V"], "pins fact margin_V"), "V", "intent", "the facts: pins margin_V"))
-                o.bound, o.basis, o.src_class = b.typ, f"{ref} {pin}: {b.basis}", b.source
-            else:
-                L.add(Param(o.name, "rx_budget_V", o.bound, o.bound, o.bound, "V", o.src_class, f"{o.basis}; state parts.{ref}.pins.{pin}.margin_V"))
+        if o.kind == "supply":
+            rx = _supply_receiver(o, L, bd, intent)
+            if rx is not None:
+                o.meta["rx"] = rx
+                for s in srcs:
+                    P.setdefault(s.name, {})[("rx", o.name, "rx_budget_V")] = rx.budget
         if o.kind != "victim":
             out.append(o)
             continue
@@ -328,8 +415,8 @@ def rate_victims(obs, P, L, bd, brief, srcs, intent=None):
 
 
 def rx_at(o, s_name=None, pt=None):
-    """(B, f_rx) of a victim's receiver for aggressor s_name at corner point pt, or None (no receiver)."""
-    rx = o.meta.get("rx") if o.kind == "victim" else None
+    """(B, f_rx) of an observer's receiver for aggressor s_name at corner point pt, or None (no receiver)."""
+    rx = o.meta.get("rx")
     return rx.at(s_name, pt) if rx is not None else None
 
 

@@ -35,6 +35,7 @@ The class comes from the pin's function (its name, cleaned of overbar marks) and
 | reverse | an ideal-diode controller's ANODE or CATHODE (K, A, C) | the reverse response time as a pole | from the regulated forward drop to the reverse threshold; both from the part's record, else assumed. Past it the gate turns off and the body diode conducts |
 | amplifier | op-amp and current-sense-amplifier inputs, ADC and MCU analog pins, references of non-power ICs | the part's bandwidth: stated, else its record's (`f_bw_Hz`), else for a current-sense amplifier or a power monitor the range over the recorded ones of its kind, assumed; none for any other pin (a sampling ADC sees the spike) | 1 mV, as before |
 | direct | crystal and RF pins | none | unchanged (10 mV, 1 mV) |
+| input | a controller's input pin (section 6) | none | its absolute ratings above and below the bus |
 
 Why the loop pole: a disturbance n at a feedback pin moves the output by n T / (1 + T) (in FB units), T the loop gain; that is flat below the crossover and falls as f_c / f above it: a single pole at f_c. A leading-edge-blanked comparator ignores what arrives inside its blanking window after its own switch turns on, and its own turn-off spike arrives after it has decided; a single pole at the blanking time is a conservative stand-in for that window.
 
@@ -86,4 +87,16 @@ Before, the term held the raw nanosecond peak to a DC budget: a feedback pin of 
 
 ## 6. A controller's input pin
 
-A supply pin is held to 5 % of its rail, a logic noise margin. The input pin of a converter controller whose switches are parts of their own feeds only the controller's regulator; the logic runs on that regulator's output (VCC, with its own capacitor), which keeps the 5 %. The input pin is held to what it stands: 0.85 x its absolute maximum above the bus, as a switch is (`haslam.excite.observe.controller_inputs`). The rating is the part's record's, else assumed as the next standard one from 1.25 x the bus and asked (`parts.<ref>.pins.<pin>.margin_V`: the volts above the bus it may see). Not covered: a controller that also senses the high-side current from this pin.
+A supply pin is held to 5 % of its rail, a logic noise margin. The input pin of a converter controller whose switches are parts of their own feeds only the controller's regulator; the logic runs on that regulator's output (VCC, with its own capacitor), which keeps the 5 %. The input pin is held to what it stands (`haslam.excite.observe.controller_inputs`, `input_room`):
+
+- upwards, to 0.85 x its absolute maximum, as a switch is;
+- downwards, to its rating below ground. On a 5 V bus a 100 V part has 80 V upwards but only 5.3 V downwards;
+- with an enable pin on the same net, down to that pin's threshold.
+
+The supply observer holds the size of a peak, not its sign, and both edges of an aggressor occur: the smallest of these is the limit for both directions. It is never less than the 5 %.
+
+The ratings are the part's record's. Without one, the absolute maximum is the next standard one from 1.25 x the bus. The rating below ground is then -0.3 V: 155 of the 160 converter and charger records that state one say so, the others -0.2 to -0.5 V. Both are marked assumed and asked (`parts.<ref>.pins.<pin>.margin_V`). The limit is a ledger parameter (`rx_budget_V`) over the interval of the bus's volts, sampled at the corners.
+
+The limit is per pin. Any other pin of the controller on that net keeps the net at 5 %: its logic or driver supply (VCC, VM), a drain or current sense (VDRAIN, CSP), a strap. So does a controller whose only other supply pin is fed from the input through a resistor. A stated `margin_V` always replaces its own pin's limit, wider or tighter, on any supply pin; the other pins on the net keep theirs, and the least holds.
+
+Not judged: a dip under the part's undervoltage lockout that lasts long enough to trip it. Some records give the threshold, mostly at VCC behind its capacitor (LM5122, LM5146); none says how long a dip must last, and a threshold alone would price a nanosecond dip as a reset. Nor is a high-side current that the controller senses from this pin. An input pin named VDD (TPS40305) keeps the 5 %, as does a controller that the brief takes for its own low-side switch.

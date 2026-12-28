@@ -40,9 +40,11 @@ Receivers, by the pin's function (its name and its IC's class, haslam.circuit.ro
   converter IC (ADC, DAC, audio): the bandwidth the facts state, else the part's record (haslam.parts.board: f_bw_Hz),
   else, for a current-sense amplifier or a power monitor, the range over the recorded ones; else none (a sampling ADC sees the spike);
   B the old class budget (1 mV).
+- input, supply: a controller's input pin (haslam.excite.observe.input_budget), a supply pin whose margin the facts state: the
+  peak against B, no pole.
 - direct: crystal and RF pins keep their bounds (an oscillator or a receiver sees the copper's noise in its band).
 
-A ground or supply pin is not a receiver (it is the IC's reference, observed by the supply observers), nor is
+Any other ground or supply pin is not a receiver (it is the IC's reference, observed by the supply observers), nor is
 an output (PG, FLT, STAT, IMON drive the net; the pin that reads them is the receiver). Every receiver's
 parameters are ledger parameters (subject: the observer), from the facts (`parts.<ref>.pins.<fn>`), else a
 stated prior, and are sampled at the corners like the aggressors' own.
@@ -97,7 +99,7 @@ ANALOG_BUDGET = 1e-3              # the old class budget: 1 mV at an analog, sen
 # op-amp without a record (the class holds comparators and RF amplifiers too, five decades). Those pins get no filter unless
 # the facts state one (parts.<ref>.pins.<fn>.f_c_Hz / f_bw_Hz).
 
-KINDS = ("logic", "enable", "monitor", "loop", "comparator", "reverse", "amplifier", "direct")
+KINDS = ("logic", "enable", "monitor", "loop", "comparator", "reverse", "amplifier", "direct", "input", "supply")
 
 # --------------------------------------------------------------------------------------------- pin functions
 _FN_CLEAN = re.compile(r"[~{}!#*]")
