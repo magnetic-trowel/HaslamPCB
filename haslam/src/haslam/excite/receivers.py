@@ -55,7 +55,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from .beliefs import Param
+from .beliefs import Param, part_text
 
 # --------------------------------------------------------------------------------------------------- priors
 # The class priors below come from the electrical characteristics of the datasheet library's power ICs (156
@@ -390,7 +390,7 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
 
 def _part_text(brief, ref):
     part = next((p for p in (brief.get("parts") or {}).values() if p.get("ref") == ref), {})
-    return " ".join(str(part.get(k) or "") for k in ("value", "lib_id"))
+    return part_text(part)
 
 
 def _reverse_facts(rec):

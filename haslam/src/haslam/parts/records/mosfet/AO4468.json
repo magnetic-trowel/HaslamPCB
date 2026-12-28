@@ -17,6 +17,14 @@
    "sha256": "e61692ba2fd3b021ba54ad79b706a1ed59dcb92c2c128d22b4368152cbe50882"
   },
   {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.aosmd.com/products/mosfets/low-voltage-mosfets-12v-30v/ao4468",
+   "revision": "product page, read for the package drawing and the list of models",
+   "retrieved": "2026-12-24",
+   "sha256": "232f08d08c3cddd02832ea78346274e03037bfb79fd5cbb690d2b09348b0489d"
+  },
+  {
    "id": "pkg",
    "kind": "datasheet",
    "url": "https://www.aosmd.com/sites/default/files/res/packaging_information/SO8.pdf",
@@ -30,7 +38,7 @@
   "body_mm": [
    4.9,
    3.9,
-   1.65
+   1.75
   ],
   "pins": {
    "1": "S",
@@ -100,7 +108,7 @@
     2.2
    ]
   ],
-  "loc": "PO-00004 \"Recommended land pattern\": pads 0.80 x 2.20 mm, pitch 1.27, rows 5.74 apart. Body D x E x A nominal. Origin at the package centre, y down, pins 1-4 along the bottom from the left",
+  "loc": "PO-00004 \"Recommended land pattern\": pads 0.80 x 2.20 mm, pitch 1.27, rows 5.74 apart. Body D x E nominal, height A maximum. Origin at the package centre, y down, pins 1-4 along the bottom from the left",
   "src": "pkg"
  },
  "params": {
@@ -159,10 +167,10 @@
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "junction and storage temperature range",
+   "cond": "junction temperature and storage temperature range, maximum ratings",
    "src": "ds",
    "loc": "p. 1 Absolute Maximum Ratings"
   },
@@ -382,16 +390,8 @@
      0.9999
     ],
     [
-     59.37,
-     1.149
-    ],
-    [
      131.2,
      1.479
-    ],
-    [
-     150.0,
-     1.57
     ],
     [
      175.0,
@@ -402,7 +402,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.8% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "rds_on_vs_temperature_10V": {
    "x": "temperature_C",
@@ -411,10 +411,6 @@
     [
      24.99,
      0.9999
-    ],
-    [
-     59.37,
-     1.146
     ],
     [
      125.0,
@@ -433,7 +429,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 4: On-Resistance vs. Junction Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.8% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -456,18 +452,6 @@
      1015.0
     ],
     [
-     0.495,
-     1001.0
-    ],
-    [
-     0.6448,
-     969.8
-    ],
-    [
-     0.87,
-     943.7
-    ],
-    [
      0.9961,
      916.0
     ],
@@ -476,48 +460,16 @@
      908.7
     ],
     [
-     1.396,
-     885.4
-    ],
-    [
-     1.595,
-     874.7
-    ],
-    [
      1.796,
      852.6
-    ],
-    [
-     1.924,
-     859.8
     ],
     [
      2.044,
      859.3
     ],
     [
-     2.496,
-     840.4
-    ],
-    [
      3.495,
      810.2
-    ],
-    [
-     3.996,
-     810.3
-    ],
-    [
-     4.715,
-     795.1
-    ],
-    [
-     5.997,
-     786.4
-    ],
-    [
-     7.496,
-     763.9
     ],
     [
      8.746,
@@ -528,64 +480,24 @@
      759.4
     ],
     [
-     11.0,
-     747.2
-    ],
-    [
-     12.87,
-     745.1
-    ],
-    [
      14.75,
      732.1
-    ],
-    [
-     16.0,
-     737.0
-    ],
-    [
-     17.0,
-     728.8
     ],
     [
      18.0,
      736.5
     ],
     [
-     19.0,
-     721.4
-    ],
-    [
      19.62,
      717.7
-    ],
-    [
-     20.12,
-     718.2
-    ],
-    [
-     21.12,
-     726.6
     ],
     [
      22.37,
      727.5
     ],
     [
-     23.75,
-     724.1
-    ],
-    [
      25.0,
      714.0
-    ],
-    [
-     26.0,
-     719.2
-    ],
-    [
-     27.0,
-     714.6
     ],
     [
      30.0,
@@ -596,7 +508,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8: Capacitance Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 15 V reads 732 against 740 typ in the table"
   },
   "capacitance_vs_vds": {
@@ -606,10 +518,6 @@
     [
      -0.005427,
      653.2
-    ],
-    [
-     0.2448,
-     577.7
     ],
     [
      0.4074,
@@ -628,20 +536,8 @@
      318.2
     ],
     [
-     2.496,
-     259.1
-    ],
-    [
      2.995,
      236.7
-    ],
-    [
-     3.933,
-     206.4
-    ],
-    [
-     4.496,
-     197.2
     ],
     [
      4.995,
@@ -652,44 +548,12 @@
      145.9
     ],
     [
-     9.996,
-     135.0
-    ],
-    [
      11.62,
      120.5
     ],
     [
-     13.0,
-     120.2
-    ],
-    [
-     14.12,
-     110.5
-    ],
-    [
-     17.0,
-     105.1
-    ],
-    [
-     18.87,
-     97.15
-    ],
-    [
-     22.0,
-     94.52
-    ],
-    [
      23.25,
      86.8
-    ],
-    [
-     25.87,
-     87.07
-    ],
-    [
-     28.5,
-     80.09
     ],
     [
      30.0,
@@ -700,7 +564,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8: Capacitance Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 15 V reads 109 against 110 typ in the table"
   },
   "crss_vs_vds": {
@@ -710,14 +574,6 @@
     [
      -0.005427,
      482.3
-    ],
-    [
-     0.1329,
-     454.1
-    ],
-    [
-     0.3946,
-     392.8
     ],
     [
      0.7578,
@@ -732,20 +588,8 @@
      229.5
     ],
     [
-     1.796,
-     221.9
-    ],
-    [
-     2.099,
-     205.1
-    ],
-    [
      2.683,
      185.3
-    ],
-    [
-     3.683,
-     160.8
     ],
     [
      4.909,
@@ -756,44 +600,8 @@
      104.7
     ],
     [
-     10.37,
-     101.4
-    ],
-    [
-     12.0,
-     90.02
-    ],
-    [
-     13.12,
-     89.7
-    ],
-    [
      14.87,
      80.91
-    ],
-    [
-     16.12,
-     83.87
-    ],
-    [
-     18.12,
-     77.19
-    ],
-    [
-     21.87,
-     74.81
-    ],
-    [
-     23.0,
-     70.45
-    ],
-    [
-     24.0,
-     71.79
-    ],
-    [
-     27.0,
-     66.06
     ],
     [
      30.0,
@@ -804,7 +612,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8: Capacitance Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 15 V reads 80.7 against 82 typ in the table"
   },
   "gate_charge": {
@@ -816,236 +624,40 @@
      0.0
     ],
     [
-     0.1621,
-     0.1613
-    ],
-    [
-     0.5168,
-     0.6561
-    ],
-    [
-     0.6369,
-     0.7881
-    ],
-    [
-     0.9368,
-     1.242
-    ],
-    [
-     1.047,
-     1.356
-    ],
-    [
-     1.197,
-     1.599
-    ],
-    [
-     1.277,
-     1.68
-    ],
-    [
      1.367,
      1.846
-    ],
-    [
-     1.687,
-     2.207
     ],
     [
      2.047,
      2.485
     ],
     [
-     2.446,
-     2.699
-    ],
-    [
-     2.671,
-     2.854
-    ],
-    [
-     3.036,
-     3.0
-    ],
-    [
-     3.277,
-     3.14
-    ],
-    [
      3.561,
      3.222
-    ],
-    [
-     3.921,
-     3.292
-    ],
-    [
-     4.171,
-     3.305
     ],
     [
      5.641,
      3.293
     ],
     [
-     5.881,
-     3.354
-    ],
-    [
      6.361,
      3.604
-    ],
-    [
-     6.686,
-     3.832
     ],
     [
      6.961,
      3.976
     ],
     [
-     7.081,
-     4.096
-    ],
-    [
-     7.361,
-     4.286
-    ],
-    [
-     7.561,
-     4.482
-    ],
-    [
-     7.776,
-     4.609
-    ],
-    [
-     7.891,
-     4.746
-    ],
-    [
      8.081,
      4.868
-    ],
-    [
-     8.246,
-     5.077
-    ],
-    [
-     8.496,
-     5.266
-    ],
-    [
-     8.646,
-     5.447
-    ],
-    [
-     8.801,
-     5.558
-    ],
-    [
-     8.991,
-     5.774
-    ],
-    [
-     9.141,
-     5.887
-    ],
-    [
-     9.311,
-     6.082
-    ],
-    [
-     9.401,
-     6.14
-    ],
-    [
-     9.6,
-     6.384
-    ],
-    [
-     9.811,
-     6.538
     ],
     [
      10.24,
      6.975
     ],
     [
-     10.47,
-     7.133
-    ],
-    [
-     10.64,
-     7.312
-    ],
-    [
-     10.81,
-     7.418
-    ],
-    [
-     11.0,
-     7.612
-    ],
-    [
-     11.32,
-     7.829
-    ],
-    [
      11.41,
      7.931
-    ],
-    [
-     11.68,
-     8.085
-    ],
-    [
-     11.88,
-     8.271
-    ],
-    [
-     12.16,
-     8.416
-    ],
-    [
-     12.52,
-     8.66
-    ],
-    [
-     12.64,
-     8.705
-    ],
-    [
-     12.96,
-     8.952
-    ],
-    [
-     13.28,
-     9.094
-    ],
-    [
-     13.36,
-     9.152
-    ],
-    [
-     13.41,
-     9.217
-    ],
-    [
-     13.72,
-     9.386
-    ],
-    [
-     13.93,
-     9.552
-    ],
-    [
-     14.24,
-     9.719
-    ],
-    [
-     14.44,
-     9.882
     ],
     [
      14.64,
@@ -1056,8 +668,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 7: Gate-Charge Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 4.5 V reads 7.59 against 7.5 typ in the table"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 4.5 V reads 7.59 against 7.5 typ in the table; the sheet of AO4822A (for ID 8 A) prints the same drawing; at most one of these conditions belongs to it"
   },
   "body_diode_125C": {
    "x": "vsd_V",
@@ -1068,12 +680,8 @@
      9.643e-06
     ],
     [
-     0.1783,
-     1.518e-05
-    ],
-    [
-     0.1876,
-     1.986e-05
+     0.1767,
+     1.451e-05
     ],
     [
      0.1971,
@@ -1084,144 +692,108 @@
      4.042e-05
     ],
     [
-     0.223,
-     5.49e-05
+     0.2319,
+     7.086e-05
     ],
     [
-     0.2337,
-     7.455e-05
+     0.2457,
+     0.0001051
     ],
     [
-     0.249,
-     0.0001155
+     0.2662,
+     0.0001898
     ],
     [
-     0.2585,
-     0.0001518
+     0.2804,
+     0.0002867
     ],
     [
-     0.2678,
-     0.0001985
+     0.3008,
+     0.0005213
     ],
     [
-     0.282,
-     0.0003006
+     0.3147,
+     0.0007833
     ],
     [
-     0.2921,
-     0.000404
-    ],
-    [
-     0.3025,
-     0.0005487
-    ],
-    [
-     0.3181,
-     0.0008657
-    ],
-    [
-     0.3279,
-     0.001154
-    ],
-    [
-     0.3373,
-     0.001517
+     0.3358,
+     0.00145
     ],
     [
      0.3513,
      0.002272
     ],
     [
-     0.361,
-     0.003004
-    ],
-    [
      0.3713,
      0.004038
     ],
     [
-     0.3873,
-     0.006394
+     0.3855,
+     0.006075
     ],
     [
-     0.3979,
-     0.008651
+     0.4064,
+     0.011
     ],
     [
-     0.408,
-     0.01153
-    ],
-    [
-     0.4225,
-     0.01734
-    ],
-    [
-     0.4321,
-     0.0227
+     0.4209,
+     0.01658
     ],
     [
      0.442,
      0.03001
     ],
     [
-     0.4579,
-     0.047
+     0.4561,
+     0.04467
     ],
     [
-     0.4687,
-     0.06391
+     0.4778,
+     0.08225
     ],
     [
-     0.4796,
-     0.08646
-    ],
-    [
-     0.4946,
-     0.1302
+     0.4923,
+     0.1222
     ],
     [
      0.5034,
      0.1659
     ],
     [
-     0.5202,
-     0.2519
-    ],
-    [
-     0.5377,
-     0.3697
+     0.5181,
+     0.2394
     ],
     [
      0.5621,
      0.6151
     ],
     [
-     0.5755,
-     0.8084
+     0.604,
+     1.431
     ],
     [
-     0.6012,
-     1.356
-    ],
-    [
-     0.6122,
-     1.684
+     0.6296,
+     2.322
     ],
     [
      0.6693,
      3.87
     ],
     [
-     0.7239,
-     6.865
+     0.7038,
+     5.745
+    ],
+    [
+     0.772,
+     9.996
     ],
     [
      0.7967,
      11.48
     ],
     [
-     0.849,
-     15.34
+     0.9435,
+     23.87
     ],
     [
      1.133,
@@ -1232,7 +804,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 6: Body-Diode Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -1255,132 +827,96 @@
      1.536e-05
     ],
     [
-     0.4212,
-     2.281e-05
-    ],
-    [
-     0.4331,
-     3.555e-05
+     0.4241,
+     2.578e-05
     ],
     [
      0.4427,
      5.055e-05
     ],
     [
-     0.4572,
-     8.542e-05
+     0.4556,
+     8.072e-05
     ],
     [
-     0.4762,
-     0.0001535
+     0.462,
+     0.0001002
     ],
     [
-     0.4905,
-     0.0002281
+     0.4778,
+     0.0001604
     ],
     [
-     0.5,
-     0.0003006
+     0.492,
+     0.0002386
     ],
     [
      0.5098,
      0.000404
     ],
     [
-     0.5248,
-     0.0006398
+     0.5231,
+     0.0006079
     ],
     [
-     0.539,
-     0.001002
+     0.5405,
+     0.00105
     ],
     [
-     0.5514,
-     0.001517
+     0.5527,
+     0.001586
     ],
     [
-     0.5592,
-     0.001984
+     0.5736,
+     0.003154
     ],
     [
-     0.572,
-     0.003004
-    ],
-    [
-     0.5879,
-     0.004703
-    ],
-    [
-     0.6046,
-     0.007447
+     0.6063,
+     0.007828
     ],
     [
      0.6141,
      0.01001
     ],
     [
-     0.6178,
-     0.01153
+     0.6153,
+     0.0105
     ],
     [
-     0.6238,
-     0.01516
+     0.6255,
+     0.01658
     ],
     [
      0.6381,
      0.03001
     ],
     [
-     0.6465,
-     0.04039
+     0.6577,
+     0.05783
     ],
     [
-     0.656,
-     0.05494
+     0.6706,
+     0.08661
     ],
     [
-     0.6658,
-     0.07462
-    ],
-    [
-     0.675,
-     0.1
-    ],
-    [
-     0.6826,
-     0.129
+     0.6858,
+     0.1447
     ],
     [
      0.6967,
      0.2088
     ],
     [
-     0.714,
-     0.356
+     0.7182,
+     0.403
     ],
     [
-     0.7223,
-     0.4561
+     0.7484,
+     0.9855
     ],
     [
-     0.7314,
-     0.5979
-    ],
-    [
-     0.7408,
-     0.791
-    ],
-    [
-     0.7503,
-     1.041
-    ],
-    [
-     0.7593,
-     1.344
-    ],
-    [
-     0.7819,
-     2.343
+     0.7779,
+     2.18
     ],
     [
      0.801,
@@ -1391,8 +927,16 @@
      5.87
     ],
     [
-     0.9278,
-     12.57
+     0.8951,
+     9.996
+    ],
+    [
+     0.9325,
+     12.99
+    ],
+    [
+     1.04,
+     25.09
     ],
     [
      1.181,
@@ -1403,7 +947,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 6: Body-Diode Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.7% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 1 A reads 0.749 against 0.75 typ in the table"
   }
  },
@@ -1423,7 +967,11 @@
   },
   {
    "key": "spice_model",
-   "reason": "AOS product pages offer no SPICE model for these parts (checked for AO3401A)."
+   "reason": "The product page of the part lists no SPICE model."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": []

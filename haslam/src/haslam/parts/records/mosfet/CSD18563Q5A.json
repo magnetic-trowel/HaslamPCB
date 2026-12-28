@@ -907,20 +907,8 @@
      117.0
     ],
     [
-     2.998,
-     111.0
-    ],
-    [
      3.999,
      105.0
-    ],
-    [
-     4.998,
-     98.71
-    ],
-    [
-     5.999,
-     93.12
     ],
     [
      6.999,
@@ -931,208 +919,56 @@
      62.4
     ],
     [
-     8.999,
-     24.11
+     8.319,
+     46.03
     ],
     [
-     9.999,
-     22.7
+     8.559,
+     36.63
+    ],
+    [
+     8.799,
+     29.16
+    ],
+    [
+     8.999,
+     24.11
     ],
     [
      11.0,
      21.7
     ],
     [
-     12.0,
-     20.79
-    ],
-    [
-     13.0,
-     20.1
-    ],
-    [
-     14.0,
-     19.4
-    ],
-    [
      15.0,
      18.7
-    ],
-    [
-     16.0,
-     18.11
-    ],
-    [
-     17.0,
-     17.5
-    ],
-    [
-     18.0,
-     16.89
-    ],
-    [
-     19.0,
-     16.3
     ],
     [
      20.0,
      15.7
     ],
     [
-     21.0,
-     15.1
-    ],
-    [
-     22.0,
-     14.4
-    ],
-    [
-     23.0,
-     13.81
-    ],
-    [
      24.0,
      13.3
-    ],
-    [
-     25.0,
-     12.7
     ],
     [
      26.0,
      12.09
     ],
     [
-     27.0,
-     11.6
-    ],
-    [
-     28.0,
-     11.1
-    ],
-    [
-     29.0,
-     10.6
-    ],
-    [
      30.0,
      10.1
-    ],
-    [
-     31.0,
-     9.761
     ],
     [
      32.0,
      9.427
     ],
     [
-     33.0,
-     9.159
-    ],
-    [
-     34.0,
-     8.938
-    ],
-    [
-     35.0,
-     8.749
-    ],
-    [
-     36.0,
-     8.6
-    ],
-    [
      37.0,
      8.458
     ],
     [
-     38.0,
-     8.347
-    ],
-    [
-     39.0,
-     8.248
-    ],
-    [
-     40.0,
-     8.158
-    ],
-    [
-     41.0,
-     8.082
-    ],
-    [
      42.0,
      7.999
-    ],
-    [
-     43.0,
-     7.936
-    ],
-    [
-     44.0,
-     7.882
-    ],
-    [
-     45.0,
-     7.818
-    ],
-    [
-     46.0,
-     7.769
-    ],
-    [
-     47.0,
-     7.72
-    ],
-    [
-     48.0,
-     7.667
-    ],
-    [
-     49.0,
-     7.631
-    ],
-    [
-     50.0,
-     7.588
-    ],
-    [
-     51.0,
-     7.56
-    ],
-    [
-     52.0,
-     7.517
-    ],
-    [
-     53.0,
-     7.489
-    ],
-    [
-     54.0,
-     7.447
-    ],
-    [
-     55.0,
-     7.417
-    ],
-    [
-     56.0,
-     7.4
-    ],
-    [
-     57.0,
-     7.37
-    ],
-    [
-     58.0,
-     7.343
-    ],
-    [
-     59.0,
-     7.32
     ],
     [
      60.0,
@@ -1143,7 +979,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "Figure 5, p. 5",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; about +/-1 % of value on the log axis",
+   "uncertainty": "line read from the vector drawing (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.6 % of the frame height; straight lines between the points stay within 2 % of the value",
    "note": "at 30 V the curve reads 10.1 pF vs EC typ 3.9 (+159%: the figure and the table disagree)"
   },
   "gate_charge": {
@@ -2914,6 +2750,14 @@
   {
    "kind": "model",
    "keys": [
+    "qoss_nC"
+   ],
+   "says": "CSD18563Q5A.lib: the simulated model and the data sheet disagree on typical values: qoss_nC 25.59 against 36 (-29%). The solver uses the data sheet.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "model",
+   "keys": [
     "crss_vs_vds_model",
     "crss_pF"
    ],
@@ -2968,7 +2812,6 @@
  "notes": [
   "Integrating the Figure 5 Coss curve to 30 V gives 25.6 nC; the EC table gives 36 nC typ (-29%). Both are recorded; they are not reconciled.",
   "The PSpice body diode has TT 2 ns, i.e. about 36 nC of stored charge at 18 A, against the EC Qrr of 63 nC: a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
-  "Avalanche energy recorded as eas_J because mJ is not a schema unit token.",
-  "CSD18563Q5A.lib: the simulated model misses the data sheet typical values: qoss_nC 25.59 against 36 (-29%). Both are kept; the solver uses the data sheet."
+  "Avalanche energy recorded as eas_J because mJ is not a schema unit token."
  ]
 }

@@ -151,6 +151,11 @@ def ripple_loss(acr,dcr,f,D=.5):
     return float(np.sum(a**2/2*(loglog(acr,n*f)-dcr)))
 
 
+def thin(pts):
+    """The vendor's points without those that straight lines between the others, in frequency or its logarithm, meet to within
+    figcurves.FIT_TOL of their value, as closely as a figure is read. Returns (points, how many of how many)."""
+    out = figcurves.either(pts,lambda y:figcurves.FIT_TOL*abs(y))
+    return out,f'{len(out)} of {len(pts)} vendor points, the rest within {figcurves.FIT_TOL:.1%} of the lines between them'
 def spread(pts,count):
     """Words for `cond` on what figcurves.within kept."""
     return f'about {count} vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all {len(pts)}'
@@ -372,7 +377,8 @@ def record(mpn,cache):
         # at the resonance the service has no value (dropped above) or a negative one; what is positive again far above is not the part's inductance
         end = next((k for k,(x,y) in enumerate(got[1]) if y<=0 or k and x>1.5*got[1][k-1][0]),len(got[1]))
         pts = got[1][:end]
-        C['inductance_vs_frequency'] = dict(x='frequency_MHz',y='inductance_uH',points=figcurves.within(pts,.02,45,yd=5),cond=f'no DC bias, small signal; {spread(pts,45)}'+('; ends at the resonance, above which the service gives no inductance until far beyond' if end<len(got[1]) else ''),src=got[0],loc='L-f curve',method='vendor-data')
+        few,share = thin(pts)
+        C['inductance_vs_frequency'] = dict(x='frequency_MHz',y='inductance_uH',points=[(sig(x,6),sig(y,5)) for x,y in few],cond=f'no DC bias, small signal; {share}'+('; ends at the resonance, above which the service gives no inductance until far beyond' if end<len(got[1]) else ''),src=got[0],loc='L-f curve',method='vendor-data')
         if pts[0][0]<=1<=pts[-1][0]:
             P['inductance_1MHz_small_signal_uH'] = dict(typ=sig(float(np.interp(0,np.log([p[0] for p in pts]),[p[1] for p in pts]))),cond='1 MHz, no DC bias',src=got[0],loc='L-f curve, log interpolation',method='vendor-data')
 
@@ -388,7 +394,8 @@ def record(mpn,cache):
         gaps += [dict(key='ac_resistance_vs_frequency',reason=fault+'. Left out.'),dict(key='ac_resistance_500kHz_mohm',reason='See ac_resistance_vs_frequency.')]
         acr = []
     if acr:
-        C['ac_resistance_vs_frequency'] = dict(x='frequency_kHz',y='resistance_mohm',points=figcurves.within([(x/1e3,y*1e3) for x,y in acr],.02,45),cond=f'no DC bias, small signal; series resistance (DCR, winding AC and core loss together); {spread(acr,45)}',src=got[0],loc='ACR-f',method='vendor-data')
+        few,share = thin(acr)
+        C['ac_resistance_vs_frequency'] = dict(x='frequency_kHz',y='resistance_mohm',points=[(sig(x/1e3,6),sig(y*1e3)) for x,y in few],cond=f'no DC bias, small signal; series resistance (DCR, winding AC and core loss together); {share}',src=got[0],loc='ACR-f',method='vendor-data')
         if acr[0][0]<=5e5<=acr[-1][0]:
             P['ac_resistance_500kHz_mohm'] = dict(typ=sig(float(loglog(acr,5e5))*1e3),cond='small signal, no DC bias',src=got[0],loc='ACR-f curve, log interpolation at 0.5 MHz',method='vendor-data')
         srf = resonance or P.get('srf_MHz',{}).get('min')

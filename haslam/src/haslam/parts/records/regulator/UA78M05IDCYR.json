@@ -75,7 +75,7 @@
   "tj_max_C": {
    "min": -40.0,
    "max": 125.0,
-   "cond": "new chip",
+   "cond": "operating junction temperature; new chip",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
   },
@@ -137,7 +137,7 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 44.6,
    "cond": "DCY, new chip, case top",
    "src": "ds",
@@ -229,7 +229,8 @@
    "cond": "dropout table of the model, constant outside it, typical",
    "src": "model",
    "loc": "ua78m_5v_trans.lib: the DROP table",
-   "method": "model"
+   "method": "model",
+   "same_as": "UA78M05CDCYR"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
@@ -275,7 +276,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "ua78m_5v_trans.lib: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "UA78M05CDCYR"
   }
  },
  "models": [

@@ -1130,8 +1130,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
     # A driver rail can carry external load power in addition to local bias.
     through_rails = set(pl.bridge_legs.values())
     linear_inputs = {(f["ref"],f.get("rin")) for f in pl.feeds.values() if f["kind"]=="linear"}
-    tables = {p["ref"]: lookup_part(f"{p.get('value') or ''} {p.get('lib_id') or ''}")
-              for p in parts.values() if p.get("kind") in ("ic","module")}
+    tables = {p["ref"]: lookup_part(f"{p.get('value') or ''} {p.get('lib_id') or ''}", value=str(p.get("value") or ""))
+              for p in parts.values() if p.get("kind") in ("ic","module","led")}
     conn_g_all = conn_g
     lib_of = {fp.ref: getattr(fp, "lib_id", None) or getattr(fp, "name", None) for fp in board.footprints}
     motors = {}                      # {motor driver: the rails its motor's current comes from}

@@ -14,6 +14,10 @@
   {
    "mpn": "TPS63000DRCR",
    "note": "own record"
+  },
+  {
+   "mpn": "TPS63002DRCR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -73,35 +77,27 @@
   },
   "theta_ja_K_W": {
    "typ": 46.8,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 62.5,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 21.4,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 4.1,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
-  },
-  "reference_V": {
-   "min": 0.495,
-   "typ": 0.5,
-   "max": 0.505,
-   "cond": "TPS63000 feedback voltage, PS/SYNC = VIN",
-   "src": "ds",
-   "loc": "p. 5 Specifications"
   },
   "clock_kHz": {
    "min": 1250.0,
@@ -177,6 +173,20 @@
    "cond": "junction temperature falling",
    "src": "ds",
    "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "L1 and L2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "output_V": {
+   "typ": 3.3,
+   "cond": "nominal, from the legends of the typical curves",
+   "src": "ds",
+   "loc": "p. 6 text",
+   "method": "text"
   },
   "cin_uF": {
    "min": 4.7,
@@ -269,11 +279,11 @@
    "src": "ds",
    "loc": "p. 5 oscillator frequency",
    "method": "table",
-   "check": "1375 kHz (middle of the range): period 727 ns (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "1375 kHz (middle of the range): period 727 ns (computed)"
   },
   "output_setting": {
-   "expr": "TPS63000: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground), feed-forward C = 2.2 us/R1 across R1. TPS63001/2: FB goes to V_OUT",
+   "expr": "TPS63000: V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground), feed-forward C = 2.2 us/R1 across R1. Fixed TPS63001/2: FB goes to V_OUT",
    "src": "ds",
    "loc": "p. 11 programming the output voltage",
    "check": "V_OUT 3.3 V with R2 200 kohm: R1 = 1120 kohm (computed)"
@@ -290,6 +300,10 @@
   {
    "key": "on_time_min_ns",
    "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 0.5 V"
   },
   {
    "key": "stock",
@@ -314,7 +328,7 @@
    "8": "VINA",
    "9": "GND",
    "10": "FB",
-   "11": "EP"
+   "11": "PGND (exposed pad)"
   },
   "lands_mm": [
    [

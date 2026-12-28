@@ -14,7 +14,8 @@ is reached at vbat+I*esr. The current is the lowest of
   (vreg-vbat)/esr, constant voltage,
   what holds the junction at tj_reg_C, or the fold-back of icharge_vs_tj.
 Typical values. theta is the board's junction-to-ambient resistance; without it the record's theta_ja_K_W is used, which
-is a test-board value. Not modelled: input current limits, system load of a power-path charger, timers, the thermistor.
+is a test-board value. A record with a clock_kHz is a charger with a switching converter: its loss is not (vin-vbat)*I, so
+operate refuses it. Not modelled: input current limits, system load of a power-path charger, timers, the thermistor.
 """
 import argparse
 import sys
@@ -62,6 +63,8 @@ def foldback(record,tj):
 
 def operate(record,vbat,rprog,vin=5.,ta=25.,theta=None,esr=0.):
     P = record['params']
+    if 'clock_kHz' in P:
+        raise ValueError(f"{record['mpn']}: a switching charger; this model covers linear chargers")
     window = P['vin_V']
     if not window.get('min',0)<=vin<=window.get('max',99):
         raise ValueError(f"{record['mpn']}: the input must be {window.get('min')} to {window.get('max')} V")
@@ -103,7 +106,7 @@ def operate(record,vbat,rprog,vin=5.,ta=25.,theta=None,esr=0.):
             mid = (lo+hi)/2
             lo,hi = (mid,hi) if allowed(mid)>=mid else (lo,mid)
         i,limit = lo,'thermal'
-    if phase=='constant voltage' and i<=fast*typ(record,'iterm_ratio'):
+    if phase=='constant voltage' and i<=fast*(typ(record,'iterm_ratio') or 0):
         phase = 'terminated'
     return dict(current_A=i,phase=phase,limit=limit,loss_W=loss(i),tj_C=tj(i),programmed_A=fast,assumed=assumed)
 

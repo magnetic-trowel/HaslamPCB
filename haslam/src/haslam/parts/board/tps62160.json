@@ -23,7 +23,7 @@
    "src": "ds",
    "loc": "p. 5, 7.4 Thermal Information"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 74.6,
    "cond": "RthetaJC(top), DGK (VSSOP)",
    "src": "ds",
@@ -87,6 +87,32 @@
    "loc": "p. 6, 7.5 Electrical Characteristics"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "theta_ja_K_W: this record holds typ 184.3 (DGK, VSSOP-8); the full record of TPS62160DSGR holds typ 61.8 (DSG, WSON-8 with pad).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_jb_K_W"
+   ],
+   "says": "theta_jb_K_W: this record holds typ 105.8 (DGK, VSSOP-8); the full record of TPS62160DSGR holds typ 15.5 (DSG, WSON-8 with pad).",
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_jc_top_K_W"
+   ],
+   "used": "the value of the version or package its condition names; the full record of the ordered part is exact.",
+   "says": "theta_jc_top_K_W: this record holds typ 74.6 (RthetaJC(top), DGK (VSSOP)); the full record of TPS62160DSGR holds typ 61.3 (WSON-8 (DSG0008A))."
+  }
+ ],
  "notes": [
   "TPS62160 is the adjustable version, offered in WSON and VSSOP (page 4); the board's footprint is MSOP-8, so DGK (VSSOP) thermal values are used. Recommended LC (Table 2, page 14): 2.2 uH or 3.3 uH with 10 to 400 uF output ceramics; one 2.2 uH combination marked standard; application curves use 2.2 uH (VLF3012ST) with 22 uF output and 10 uF/25 V input (Table 4, page 17). 3.3 uH recommended for low input voltages to allow full output current (page 15). Input capacitor: 10 uF sufficient and recommended (page 16). Switch current limit: high-side 1.45/1.95/2.45 A (page 6). SW node abs max is VIN + 0.3 V DC (24.5 V for < 10 ns), not a single number, so V_sw_max_V is omitted (page 5). Efficiency graphed only (page 18)."
  ]

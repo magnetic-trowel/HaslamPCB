@@ -111,6 +111,13 @@ def _recovery(record, coss):
     return tau, said
 
 
+def recovery(record):
+    """(tau, basis) of a MOSFET's body diode (_recovery), or None where its record does not give it."""
+    c = _capacitance(record, "coss")
+    got = c and _recovery(record, c)
+    return got if got and got[0] is not None else None
+
+
 def _rate(cond):
     """dI/dt in A/s named in a condition."""
     m = re.search(r"d[iI][FDS]?\w*\s*/\s*dt\s*[=:]?\s*[-–−]?\s*(\d+(?:\.\d+)?)\s*A/(µs|μs|us|ns)", cond)
@@ -125,7 +132,7 @@ def _on_ohm(record, supply):
 def _package(record):
     """(H of source and drain together, typical, what is assumed or None)."""
     ls, how = commutation.source_inductance(record)
-    ld = _value(record, "ld_nH") or _value(record, "ld_model_nH")
+    ld = _value(record, "ld_nH") or commutation.leadless(record) and _value(record, "ld_model_nH")      # as source_inductance does
     if not ld:
         how = (how + "; " if how else "") + "drain inductance not published and not counted"
     return ls[0] + (ld or 0) * 1e-9, how

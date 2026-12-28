@@ -108,7 +108,7 @@
   },
   "theta_jc_K_W": {
    "max": 32.0,
-   "cond": "note 6",
+   "cond": "junction to case, note 6, face not stated",
    "src": "ds",
    "loc": "p. 2 thermal characteristics"
   },
@@ -256,24 +256,8 @@
      0.7566
     ],
     [
-     -34.78,
-     0.8055
-    ],
-    [
-     -34.5,
-     0.8014
-    ],
-    [
-     -14.83,
-     0.868
-    ],
-    [
      -13.12,
      0.8707
-    ],
-    [
-     4.747,
-     0.9327
     ],
     [
      5.862,
@@ -300,20 +284,12 @@
      0.9959
     ],
     [
-     26.38,
-     1.003
-    ],
-    [
      41.65,
      1.057
     ],
     [
      42.2,
      1.053
-    ],
-    [
-     55.87,
-     1.103
     ],
     [
      56.88,
@@ -324,14 +300,6 @@
      1.105
     ],
     [
-     58.5,
-     1.113
-    ],
-    [
-     70.61,
-     1.156
-    ],
-    [
      71.57,
      1.164
     ],
@@ -340,16 +308,8 @@
      1.158
     ],
     [
-     73.1,
-     1.165
-    ],
-    [
      84.69,
      1.207
-    ],
-    [
-     95.25,
-     1.238
     ],
     [
      96.46,
@@ -366,10 +326,6 @@
     [
      107.1,
      1.271
-    ],
-    [
-     108.4,
-     1.279
     ],
     [
      116.5,
@@ -416,7 +372,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Fig. 5 On-Resistance Variation with Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.3% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "rds_on_vs_temperature_2V5": {
    "x": "temperature_C",
@@ -427,10 +383,6 @@
      0.7804
     ],
     [
-     -36.05,
-     0.8199
-    ],
-    [
      -34.78,
      0.8269
     ],
@@ -439,20 +391,12 @@
      0.8213
     ],
     [
-     -33.15,
-     0.8281
-    ],
-    [
      -13.68,
      0.8827
     ],
     [
      -13.4,
      0.8788
-    ],
-    [
-     4.77,
-     0.9371
     ],
     [
      5.862,
@@ -479,14 +423,6 @@
      0.9959
     ],
     [
-     26.39,
-     1.003
-    ],
-    [
-     40.56,
-     1.054
-    ],
-    [
      41.65,
      1.061
     ],
@@ -503,36 +439,12 @@
      1.114
     ],
     [
-     58.49,
-     1.121
-    ],
-    [
-     70.62,
-     1.164
-    ],
-    [
      71.57,
      1.172
     ],
     [
      72.13,
      1.166
-    ],
-    [
-     73.09,
-     1.173
-    ],
-    [
-     84.69,
-     1.219
-    ],
-    [
-     85.25,
-     1.215
-    ],
-    [
-     95.16,
-     1.253
     ],
     [
      96.18,
@@ -543,20 +455,12 @@
      1.255
     ],
     [
-     97.83,
-     1.263
-    ],
-    [
      106.6,
      1.296
     ],
     [
      107.1,
      1.293
-    ],
-    [
-     115.0,
-     1.323
     ],
     [
      115.9,
@@ -607,7 +511,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Fig. 5 On-Resistance Variation with Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.3% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "gate_charge": {
    "x": "gate_charge_nC",
@@ -634,7 +538,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig. 11 Gate Charge\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 4.5 V reads 9.94 against 9.1 typ in the table"
   },
   "body_diode_25C": {
@@ -646,8 +550,24 @@
      0.06372
     ],
     [
+     0.4711,
+     0.0
+    ],
+    [
+     0.4732,
+     0.06372
+    ],
+    [
+     0.5146,
+     0.1414
+    ],
+    [
      0.5388,
      0.08586
+    ],
+    [
+     0.5588,
+     0.1692
     ],
     [
      0.5802,
@@ -662,12 +582,32 @@
      0.4857
     ],
     [
+     0.6308,
+     0.7527
+    ],
+    [
+     0.6322,
+     0.6472
+    ],
+    [
      0.6574,
      1.075
     ],
     [
+     0.6588,
+     0.9694
+    ],
+    [
      0.6761,
      1.13
+    ],
+    [
+     0.6908,
+     1.447
+    ],
+    [
+     0.6922,
+     1.342
     ],
     [
      0.7108,
@@ -676,6 +616,14 @@
     [
      0.7136,
      1.581
+    ],
+    [
+     0.7336,
+     2.064
+    ],
+    [
+     0.7364,
+     1.981
     ],
     [
      0.7603,
@@ -702,6 +650,14 @@
      4.009
     ],
     [
+     0.8335,
+     4.173
+    ],
+    [
+     0.8579,
+     4.857
+    ],
+    [
      0.8603,
      5.021
     ],
@@ -718,6 +674,10 @@
      5.504
     ],
     [
+     0.8831,
+     5.687
+    ],
+    [
      0.8911,
      6.088
     ],
@@ -726,12 +686,24 @@
      6.038
     ],
     [
+     0.8971,
+     6.213
+    ],
+    [
+     0.9225,
+     7.167
+    ],
+    [
      0.9245,
      7.344
     ],
     [
      0.9284,
      7.288
+    ],
+    [
+     0.9299,
+     7.475
     ],
     [
      0.9523,
@@ -746,6 +718,14 @@
      8.622
     ],
     [
+     0.9593,
+     8.804
+    ],
+    [
+     0.9828,
+     9.8
+    ],
+    [
      0.9845,
      9.984
     ],
@@ -756,6 +736,10 @@
     [
      0.9898,
      10.12
+    ],
+    [
+     1.036,
+     12.36
     ],
     [
      1.042,
@@ -798,6 +782,10 @@
      17.67
     ],
     [
+     1.174,
+     19.82
+    ],
+    [
      1.179,
      19.99
     ]
@@ -806,7 +794,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Fig. 8 Diode Forward Voltage vs. Current\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.5% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   }
  },
  "models": [],

@@ -55,7 +55,7 @@
   },
   "tj_max_C": {
    "max": 150.0,
-   "cond": "absolute maximum junction temperature; the sheet recommends TA -40 to 85 C and gives no recommended junction limit",
+   "cond": "operating junction temperature, printed in the absolute maximum table",
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
@@ -134,7 +134,7 @@
   },
   "theta_jc_K_W": {
    "typ": 96.0,
-   "cond": "SOT25",
+   "cond": "junction to case, SOT25, face not stated",
    "src": "ds",
    "loc": "p. 8 thermal data"
   },
@@ -242,6 +242,14 @@
      2.508
     ],
     [
+     0.01219,
+     3.333
+    ],
+    [
+     0.01714,
+     6.433
+    ],
+    [
      0.01921,
      7.467
     ],
@@ -250,8 +258,8 @@
      10.36
     ],
     [
-     0.08571,
-     34.3
+     0.09791,
+     39.47
     ],
     [
      0.2,
@@ -270,7 +278,7 @@
    "src": "ds",
    "loc": "p. 10 dropout voltage vs. output current, 25 C curve",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -279,6 +287,10 @@
     [
      0.0002513,
      57.02
+    ],
+    [
+     0.009869,
+     60.01
     ],
     [
      0.01999,
@@ -321,48 +333,20 @@
      101.0
     ],
     [
+     0.18,
+     105.9
+    ],
+    [
      0.1904,
      109.1
     ],
     [
-     0.2,
-     111.0
+     0.2197,
+     116.1
     ],
     [
      0.2405,
      122.0
-    ],
-    [
-     0.2501,
-     124.0
-    ],
-    [
-     0.2803,
-     132.0
-    ],
-    [
-     0.2906,
-     134.0
-    ],
-    [
-     0.32,
-     142.0
-    ],
-    [
-     0.3304,
-     144.0
-    ],
-    [
-     0.3805,
-     156.9
-    ],
-    [
-     0.3912,
-     159.0
-    ],
-    [
-     0.4005,
-     162.0
     ],
     [
      0.4109,
@@ -373,32 +357,8 @@
      172.0
     ],
     [
-     0.4504,
-     173.9
-    ],
-    [
-     0.4608,
-     177.1
-    ],
-    [
-     0.4901,
-     183.9
-    ],
-    [
-     0.5112,
-     190.0
-    ],
-    [
-     0.5509,
-     200.0
-    ],
-    [
      0.5613,
      202.0
-    ],
-    [
-     0.581,
-     207.9
     ],
     [
      0.6008,
@@ -409,12 +369,12 @@
    "src": "ds",
    "loc": "p. 10 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   }
  },
  "notes": [
   "The current limit folds back: about 50 mA into a short, so a load that draws more while the output is low can keep the part from starting.",
-  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.01: table 5, figure 2.583; 0.3: table 125, figure 126. The figure curve is used between them."
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.01: table 5, figure 2.558; 0.3: table 125, figure 126. The figure curve is used between them."
  ],
  "package": {
   "name": "SOT-25 (SOT-23-5)",

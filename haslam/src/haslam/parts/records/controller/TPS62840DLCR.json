@@ -10,6 +10,30 @@
   {
    "mpn": "TPS62840DLCR",
    "note": "this record"
+  },
+  {
+   "mpn": "TPS62840YBGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62841DLCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62841YBGR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62841DGRR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62842DGRR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62849DLCR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -194,7 +218,7 @@
   },
   "current_limit_negative_A": {
    "typ": 0.533,
-   "cond": "PWM mode, low side",
+   "cond": "magnitude, current sinking into the low side, PWM mode",
    "src": "ds",
    "loc": "p. 8 Specifications"
   },
@@ -229,6 +253,26 @@
    "cond": "hysteresis 5",
    "src": "ds",
    "loc": "p. 8 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 8.5,
+   "cond": "SW, AC, less than 10 ns while switching; DC -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.75,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
   },
   "model_switch_high_side_mohm": {
    "typ": 452.0,
@@ -374,7 +418,7 @@
     "model_current_limit_negative_A"
    ],
    "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
-   "says": "current_limit_negative_A: the data sheet gives typ 0.533 (PWM mode, low side; p. 8 Specifications), the maker's model typ 0.68 (the sheet says 0.533)."
+   "says": "current_limit_negative_A: the data sheet gives typ 0.533 (magnitude, current sinking into the low side, PWM mode; p. 8 Specifications), the maker's model typ 0.68 (the sheet says 0.533)."
   }
  ]
 }

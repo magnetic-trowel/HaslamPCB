@@ -128,9 +128,15 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 16.6,
    "cond": "TO-220-3 (NDE), case top; 1.5 at the tab",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.5,
+   "cond": "TO-220-3 (NDE), at the tab",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
@@ -250,7 +256,8 @@
    "cond": "typ 25 C, max 0 to 125 C, output 100 mV low",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM1117DTX-1.8/NOPB"
   },
   "dropout_max_vs_current": {
    "x": "iout_A",
@@ -272,7 +279,8 @@
    "cond": "typ 25 C, max 0 to 125 C, output 100 mV low",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM1117DTX-1.8/NOPB"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",
@@ -298,7 +306,8 @@
    "cond": "dropout table of the model, constant outside it, typical",
    "src": "model",
    "loc": "LM1117_N_3P3_TRANS.LIB: the DROP table",
-   "method": "model"
+   "method": "model",
+   "same_as": "LM1117DTX-3.3/NOPB"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
@@ -344,7 +353,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "LM1117_N_3P3_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "LM1117DTX-3.3/NOPB"
   }
  },
  "models": [

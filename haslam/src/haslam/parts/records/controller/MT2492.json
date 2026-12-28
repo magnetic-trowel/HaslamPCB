@@ -25,7 +25,56 @@
  ],
  "package": {
   "name": "SOT23-6",
-  "loc": "p. 2 pin configuration",
+  "loc": "p. 2 pin configuration; body (greatest height) and lands from the drawing on p. 9",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    2,
+    -1.3,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    5,
+    1.3,
+    -0.0,
+    1.2,
+    0.6
+   ],
+   [
+    6,
+    1.3,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
   "pins": {
    "1": "BS",
    "2": "GND",
@@ -49,7 +98,7 @@
    "max": 17.0,
    "cond": "VIN",
    "src": "ds",
-   "loc": "p. 2 electrical characteristics"
+   "loc": "p. 2 absolute maximum ratings"
   },
   "uvlo_V": {
    "max": 4.4,
@@ -139,6 +188,12 @@
    "cond": "recommended for most applications; the circuit of p. 1 uses 10 uH",
    "src": "ds",
    "loc": "p. 7 electrical characteristics"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.5,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
   }
  },
  "equations": {
@@ -174,8 +229,8 @@
    "reason": "The efficiency figures are pictures."
   },
   {
-   "key": "package.lands_mm",
-   "reason": "the package drawing gives no land pattern"
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
   },
   {
    "key": "spice_model",

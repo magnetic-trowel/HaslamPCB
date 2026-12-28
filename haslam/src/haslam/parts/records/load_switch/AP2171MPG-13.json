@@ -123,7 +123,7 @@
    "6": "OUT",
    "7": "OUT",
    "8": "NC",
-   "9": "thermal pad"
+   "9": "GND (exposed pad)"
   },
   "src": "ds",
   "loc": "p. 14 suggested pad layout"
@@ -197,7 +197,7 @@
    "src": "ds",
    "loc": "p. 4 electrical characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150.0,
    "cond": "absolute maximum",
    "src": "ds",
@@ -297,7 +297,8 @@
    "cond": "typical, 1 A, 25 C",
    "method": "table",
    "loc": "p. 4 electrical characteristics",
-   "src": "ds"
+   "src": "ds",
+   "same_as": "AP2161MPG-13"
   }
  },
  "notes": [
@@ -319,6 +320,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

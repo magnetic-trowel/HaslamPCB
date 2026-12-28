@@ -262,7 +262,7 @@
    "loc": "fqp27p06.lib run in ngspice (spicefet.py)"
   },
   "qg_model_nC": {
-   "typ": 37.04,
+   "typ": 37.06,
    "cond": "VDS 48 V, ID 27 A, VGS 0 to 10 V",
    "method": "model",
    "src": "model",
@@ -299,7 +299,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 8. On-Resistance Variation vs. Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "gate_charge": {
    "x": "gate_charge_nC",
@@ -326,7 +326,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 3, \"Figure 6. Gate Charge Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 10 V reads 33 against 33 typ in the table"
   },
   "rds_on_vs_vgs_model_25C": {
@@ -1122,167 +1122,167 @@
    "y": "vgs_V",
    "points": [
     [
-     0.001333,
-     2.334e-06
+     0.00979,
+     4.572e-06
     ],
     [
-     0.4344,
-     0.2895
+     0.4067,
+     0.2648
     ],
     [
-     0.6984,
-     0.5185
+     0.7367,
+     0.551
     ],
     [
-     1.028,
-     0.8046
+     1.001,
+     0.7799
     ],
     [
-     1.292,
-     1.033
+     1.265,
+     1.009
     ],
     [
-     1.556,
-     1.262
+     1.595,
+     1.295
     ],
     [
-     1.886,
-     1.548
+     1.859,
+     1.523
     ],
     [
-     2.15,
-     1.777
+     2.123,
+     1.752
     ],
     [
-     2.414,
-     2.005
+     2.453,
+     2.038
     ],
     [
-     2.744,
-     2.291
+     2.717,
+     2.266
     ],
     [
-     3.008,
-     2.519
+     3.047,
+     2.551
     ],
     [
-     3.31,
-     2.782
+     3.336,
+     2.804
     ],
     [
-     3.574,
-     3.013
+     3.6,
+     3.035
     ],
     [
-     3.904,
-     3.301
+     3.864,
+     3.265
     ],
     [
-     4.168,
-     3.53
+     4.194,
+     3.552
     ],
     [
-     4.432,
-     3.758
+     4.458,
+     3.78
     ],
     [
-     4.762,
-     4.042
+     4.722,
+     4.007
     ],
     [
-     5.026,
-     4.269
+     5.052,
+     4.291
     ],
     [
-     5.356,
-     4.552
+     5.316,
+     4.517
     ],
     [
-     5.62,
-     4.777
+     5.646,
+     4.799
     ],
     [
-     5.884,
-     5.003
+     5.91,
+     5.024
     ],
     [
-     6.214,
-     5.283
+     6.24,
+     5.305
     ],
     [
-     6.478,
-     5.507
+     6.504,
+     5.529
     ],
     [
-     7.27,
-     5.751
+     7.296,
+     5.753
     ],
     [
-     13.47,
-     6.001
+     13.5,
+     6.002
     ],
     [
-     25.52,
-     6.255
+     25.54,
+     6.253
     ],
     [
-     26.71,
-     6.501
+     26.79,
+     6.514
     ],
     [
-     27.7,
-     6.762
+     27.71,
+     6.759
     ],
     [
-     28.56,
-     7.015
+     28.57,
+     7.011
     ],
     [
-     29.35,
-     7.264
+     29.36,
+     7.26
     ],
     [
-     30.08,
-     7.502
+     30.16,
+     7.52
     ],
     [
-     30.87,
-     7.769
+     30.88,
+     7.765
     ],
     [
-     31.59,
-     8.02
+     31.61,
+     8.016
     ],
     [
-     32.25,
-     8.252
+     32.33,
+     8.271
     ],
     [
-     32.98,
-     8.511
+     32.99,
+     8.506
     ],
     [
-     33.71,
-     8.772
+     33.72,
+     8.768
     ],
     [
-     34.37,
-     9.013
+     34.38,
+     9.008
     ],
     [
-     35.03,
-     9.254
+     35.04,
+     9.25
     ],
     [
-     35.75,
-     9.522
+     35.77,
+     9.518
     ],
     [
-     36.41,
-     9.767
+     36.43,
+     9.763
     ],
     [
-     37.07,
+     37.09,
      10.01
     ]
    ],
@@ -1339,6 +1339,7 @@
   }
  ],
  "notes": [
-  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude (the sheet prints them negative); polarity carries the sign."
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude (the sheet prints them negative); polarity carries the sign.",
+  "fqp27p06.lib: no believable model capacitance at 0 V, so none is recorded there."
  ]
 }

@@ -58,7 +58,7 @@
   "tj_max_C": {
    "min": -40.0,
    "max": 150.0,
-   "cond": "range over which the limits hold",
+   "cond": "operating junction temperature; range over which the limits hold",
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
@@ -71,19 +71,19 @@
   },
   "theta_ja_K_W": {
    "typ": 72.5,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 6 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 35.9,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 6 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 23.3,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 6 Thermal Information"
   },
@@ -191,6 +191,13 @@
    "loc": "p. 15 text",
    "method": "text"
   },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 66.3,
+   "cond": "SW to PGND, DC; -3.5 V for less than 10 ns",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
   "clock_kHz": {
    "min": 1950.0,
    "typ": 2100.0,
@@ -261,8 +268,8 @@
    "expr": "Fixed by the version letter: B 1 MHz, C 2.1 MHz. The clock slows down when the on or off time would go below its minimum",
    "src": "ds",
    "loc": "p. 7 oscillator",
-   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = V_REF*(1 + RFBT/RFBB) (RFBT from the output to FB, RFBB from FB to ground)",

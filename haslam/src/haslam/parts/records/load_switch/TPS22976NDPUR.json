@@ -159,7 +159,7 @@
    "12": "CT1",
    "13": "VOUT1",
    "14": "VOUT1",
-   "15": "thermal pad"
+   "15": "GND (exposed pad)"
   },
   "src": "ds",
   "loc": "p. 38 DPU land pattern (drawing)"
@@ -218,7 +218,7 @@
    "src": "ds",
    "loc": "p. 10 electrical characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 125.0,
    "cond": "absolute maximum",
    "src": "ds",
@@ -286,9 +286,9 @@
    "src": "ds",
    "loc": "p. 4 thermal characteristics"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 6.5,
-   "cond": "DPU",
+   "cond": "DPU, case bottom",
    "src": "ds",
    "loc": "p. 5 thermal characteristics"
   },
@@ -329,7 +329,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 13 Figure 6-12",
-   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "TPS22976ADPUR"
   },
   "rds_on_vs_vin": {
    "x": "vin_V",
@@ -348,7 +349,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 14 Figure 6-14",
-   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "TPS22976ADPUR"
   }
  },
  "equations": {
@@ -383,6 +385,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

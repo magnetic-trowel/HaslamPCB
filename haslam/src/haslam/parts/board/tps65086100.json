@@ -18,6 +18,12 @@
  ],
  "params": {
   "vin_max_V": {
+   "max": 21,
+   "cond": "VSYS 5.6 / 13 / 21 V min/typ/max",
+   "src": "ds",
+   "loc": "p. 9, Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
    "max": 28,
    "cond": "absolute maximum at VSYS (recommended operating 5.6 to 21 V, 13 V nominal)",
    "src": "ds",
@@ -35,9 +41,15 @@
    "src": "ds",
    "loc": "p. 9, Thermal Information"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 11.3,
    "cond": "junction-to-case (top); junction-to-case (bottom) 0.7 C/W",
+   "src": "ds",
+   "loc": "p. 9, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.7,
+   "cond": "junction-to-case (bottom)",
    "src": "ds",
    "loc": "p. 9, Thermal Information"
   },

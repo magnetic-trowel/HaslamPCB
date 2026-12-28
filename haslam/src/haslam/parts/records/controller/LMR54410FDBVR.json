@@ -241,6 +241,18 @@
    "src": "ds",
    "loc": "p. 22 text",
    "method": "text"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "cond": "SW to PGND, less than 10 ns; DC -0.3 V; the upper limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   }
  },
  "equations": {
@@ -249,8 +261,8 @@
    "src": "ds",
    "loc": "p. 5 internal oscillator frequency",
    "method": "table",
-   "check": "1100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 250 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "1100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 250 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = 0.8 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",

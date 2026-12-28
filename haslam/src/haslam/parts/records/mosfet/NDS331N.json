@@ -252,14 +252,14 @@
    "loc": "p. 3 electrical characteristics"
   },
   "qoss_nC": {
-   "typ": 1.37,
+   "typ": 1.36,
    "cond": "VDS 10 V, VGS 0 V; not tabulated",
    "method": "computed",
    "src": "ds",
    "loc": "integral of the Coss curve (p. 5) from 0 to 10 V; the curve starts at 0.1 V and is held constant below"
   },
   "eoss_nJ": {
-   "typ": 5.34,
+   "typ": 5.33,
    "cond": "VDS 10 V, VGS 0 V",
    "method": "computed",
    "src": "ds",
@@ -307,7 +307,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 4, \"Figure 3. On−Resistance Variation with Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -318,20 +318,40 @@
      454.5
     ],
     [
+     0.1427,
+     412.5
+    ],
+    [
+     0.1951,
+     378.7
+    ],
+    [
      0.3022,
      336.0
+    ],
+    [
+     0.3286,
+     326.4
     ],
     [
      0.4501,
      292.7
     ],
     [
+     0.5752,
+     272.9
+    ],
+    [
      0.7503,
      253.0
     ],
     [
-     1.206,
-     227.9
+     0.867,
+     245.0
+    ],
+    [
+     1.384,
+     220.5
     ],
     [
      1.497,
@@ -342,28 +362,16 @@
      201.8
     ],
     [
-     2.991,
-     193.3
+     4.344,
+     183.1
     ],
     [
-     4.71,
-     180.6
-    ],
-    [
-     7.219,
-     169.9
+     5.538,
+     175.9
     ],
     [
      8.958,
      165.7
-    ],
-    [
-     16.58,
-     154.5
-    ],
-    [
-     19.06,
-     153.2
     ],
     [
      20.03,
@@ -374,7 +382,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5, \"Figure 9. Capacitance Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 10 V reads 164 against 162 typ in the table"
   },
   "capacitance_vs_vds": {
@@ -386,36 +394,52 @@
      470.6
     ],
     [
+     0.1617,
+     403.7
+    ],
+    [
+     0.2353,
+     358.0
+    ],
+    [
      0.3022,
      330.5
+    ],
+    [
+     0.3574,
+     308.4
     ],
     [
      0.4501,
      280.4
     ],
     [
-     0.7503,
-     232.0
+     0.6503,
+     244.7
     ],
     [
-     1.05,
-     203.9
+     0.9062,
+     215.7
+    ],
+    [
+     1.159,
+     196.3
     ],
     [
      1.497,
      177.3
     ],
     [
-     1.797,
-     165.7
+     2.217,
+     154.0
     ],
     [
-     2.548,
-     145.6
+     3.055,
+     135.9
     ],
     [
-     2.991,
-     136.9
+     3.847,
+     125.6
     ],
     [
      4.71,
@@ -430,8 +454,8 @@
      89.65
     ],
     [
-     10.6,
-     83.75
+     12.36,
+     79.55
     ],
     [
      13.17,
@@ -454,7 +478,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5, \"Figure 9. Capacitance Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 10 V reads 86 against 85 typ in the table"
   },
   "crss_vs_vds": {
@@ -470,32 +494,44 @@
      270.8
     ],
     [
+     0.1717,
+     255.1
+    ],
+    [
+     0.2254,
+     224.3
+    ],
+    [
      0.3022,
      195.3
     ],
     [
-     0.4501,
-     152.0
+     0.3806,
+     168.9
     ],
     [
-     0.6038,
-     127.9
+     0.4895,
+     144.7
+    ],
+    [
+     0.6281,
+     124.7
     ],
     [
      0.7503,
      111.2
     ],
     [
-     0.8995,
-     101.2
+     0.8467,
+     104.4
     ],
     [
      1.05,
      92.06
     ],
     [
-     1.206,
-     85.87
+     1.183,
+     86.73
     ],
     [
      1.653,
@@ -506,40 +542,36 @@
      66.83
     ],
     [
-     2.247,
-     62.43
-    ],
-    [
      2.411,
      60.8
-    ],
-    [
-     2.548,
-     58.23
     ],
     [
      2.991,
      52.97
     ],
     [
-     4.71,
-     42.34
+     4.257,
+     44.76
     ],
     [
-     5.538,
-     39.16
+     5.005,
+     41.12
     ],
     [
-     7.219,
-     34.13
+     6.259,
+     36.75
     ],
     [
-     8.066,
-     32.09
+     7.631,
+     33.09
     ],
     [
-     12.36,
-     26.08
+     10.3,
+     28.5
+    ],
+    [
+     13.17,
+     25.23
     ],
     [
      14.82,
@@ -554,8 +586,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5, \"Figure 9. Capacitance Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
-   "note": "at 10 V reads 29.4 against 28 typ in the table"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 28.9 against 28 typ in the table"
   },
   "gate_charge": {
    "x": "gate_charge_nC",
@@ -582,7 +614,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5, \"Figure 10. Gate Charge Characteristics\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 4.5 V reads 3.82 against 3.5 typ in the table at VDS 5 V, ID 1.3 A"
   },
   "body_diode_125C": {
@@ -594,12 +626,48 @@
      0.0001038
     ],
     [
+     0.2223,
+     0.0001552
+    ],
+    [
+     0.229,
+     0.0002005
+    ],
+    [
+     0.2378,
+     0.0002787
+    ],
+    [
+     0.2494,
+     0.0004322
+    ],
+    [
+     0.2562,
+     0.0005583
+    ],
+    [
      0.2601,
      0.0006462
     ],
     [
-     0.2963,
-     0.002236
+     0.2665,
+     0.0008045
+    ],
+    [
+     0.2782,
+     0.001202
+    ],
+    [
+     0.2857,
+     0.001552
+    ],
+    [
+     0.2952,
+     0.002156
+    ],
+    [
+     0.3035,
+     0.002879
     ],
     [
      0.3144,
@@ -614,20 +682,24 @@
      0.006974
     ],
     [
-     0.3452,
-     0.009744
+     0.3465,
+     0.01008
     ],
     [
      0.3558,
      0.01283
     ],
     [
+     0.3604,
+     0.01482
+    ],
+    [
      0.3684,
      0.01909
     ],
     [
-     0.3794,
-     0.02514
+     0.3753,
+     0.02268
     ],
     [
      0.392,
@@ -646,20 +718,32 @@
      0.07038
     ],
     [
-     0.4552,
-     0.09871
+     0.461,
+     0.1055
     ],
     [
-     0.4839,
-     0.1379
+     0.4904,
+     0.1481
     ],
     [
-     0.5471,
-     0.2537
+     0.5164,
+     0.197
+    ],
+    [
+     0.534,
+     0.2277
+    ],
+    [
+     0.5796,
+     0.32
     ],
     [
      0.6121,
      0.4037
+    ],
+    [
+     0.744,
+     0.7428
     ],
     [
      0.827,
@@ -670,7 +754,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5, \"Figure 8. Body Diode Forward Voltage Variation with Source Current and Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -681,8 +765,8 @@
      0.0001038
     ],
     [
-     0.3992,
-     0.0001424
+     0.4016,
+     0.0001579
     ],
     [
      0.4081,
@@ -697,6 +781,30 @@
      0.0003592
     ],
     [
+     0.4256,
+     0.000464
+    ],
+    [
+     0.4312,
+     0.0005779
+    ],
+    [
+     0.4387,
+     0.0007743
+    ],
+    [
+     0.449,
+     0.001158
+    ],
+    [
+     0.4555,
+     0.001496
+    ],
+    [
+     0.4639,
+     0.002079
+    ],
+    [
      0.4658,
      0.002236
     ],
@@ -705,16 +813,20 @@
      0.002879
     ],
     [
-     0.502,
-     0.006974
+     0.4811,
+     0.003821
     ],
     [
-     0.5147,
-     0.009744
+     0.4971,
+     0.006053
     ],
     [
-     0.5236,
-     0.01283
+     0.5134,
+     0.009423
+    ],
+    [
+     0.5302,
+     0.01537
     ],
     [
      0.5383,
@@ -737,16 +849,44 @@
      0.05589
     ],
     [
+     0.5977,
+     0.07038
+    ],
+    [
+     0.6261,
+     0.1003
+    ],
+    [
      0.6517,
      0.1379
     ],
     [
-     0.7166,
-     0.2537
+     0.6621,
+     0.1535
     ],
     [
-     0.7474,
-     0.3195
+     0.6862,
+     0.197
+    ],
+    [
+     0.7036,
+     0.2277
+    ],
+    [
+     0.756,
+     0.3387
+    ],
+    [
+     0.7819,
+     0.4037
+    ],
+    [
+     0.8051,
+     0.4667
+    ],
+    [
+     0.9135,
+     0.7428
     ],
     [
      0.9965,
@@ -757,7 +897,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5, \"Figure 8. Body Diode Forward Voltage Variation with Source Current and Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
    "note": "at 0.42 A reads 0.788 against 0.8 typ in the table"
   },
   "body_diode_m55C": {
@@ -769,28 +909,48 @@
      0.0001038
     ],
     [
-     0.529,
-     0.0001424
+     0.5315,
+     0.0001579
     ],
     [
      0.5383,
      0.000208
     ],
     [
-     0.5434,
-     0.0002678
+     0.5419,
+     0.0002492
+    ],
+    [
+     0.5508,
+     0.0003833
     ],
     [
      0.556,
      0.0004927
     ],
     [
+     0.5576,
+     0.0005296
+    ],
+    [
+     0.5642,
+     0.0007072
+    ],
+    [
      0.5707,
      0.0009442
     ],
     [
-     0.5868,
-     0.00163
+     0.5782,
+     0.001218
+    ],
+    [
+     0.5846,
+     0.001516
+    ],
+    [
+     0.5929,
+     0.002013
     ],
     [
      0.596,
@@ -813,6 +973,22 @@
      0.006974
     ],
     [
+     0.6472,
+     0.01044
+    ],
+    [
+     0.6555,
+     0.013
+    ],
+    [
+     0.6666,
+     0.01743
+    ],
+    [
+     0.6819,
+     0.02609
+    ],
+    [
      0.6917,
      0.03371
     ],
@@ -825,16 +1001,52 @@
      0.05589
     ],
     [
+     0.7276,
+     0.07038
+    ],
+    [
+     0.7504,
+     0.09343
+    ],
+    [
+     0.7705,
+     0.1197
+    ],
+    [
      0.7819,
      0.1379
+    ],
+    [
+     0.7956,
+     0.1591
+    ],
+    [
+     0.8161,
+     0.197
+    ],
+    [
+     0.838,
+     0.236
     ],
     [
      0.8468,
      0.2537
     ],
     [
-     0.8776,
-     0.3195
+     0.8861,
+     0.3387
+    ],
+    [
+     0.9118,
+     0.4037
+    ],
+    [
+     0.9821,
+     0.5769
+    ],
+    [
+     1.043,
+     0.7428
     ],
     [
      1.126,
@@ -845,7 +1057,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 5, \"Figure 8. Body Diode Forward Voltage Variation with Source Current and Temperature\"",
-   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; thinned to within 0.2% of the frame height; reading error about 0.3 % of full scale"
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   }
  },
  "models": [],

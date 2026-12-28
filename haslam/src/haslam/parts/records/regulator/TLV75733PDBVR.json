@@ -134,7 +134,7 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 118.4,
    "cond": "DBV, case top",
    "src": "ds",
@@ -241,7 +241,8 @@
    "cond": "50 mA, VIN = VOUT + 1 V",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TLV75712PDBVR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -268,12 +269,20 @@
      284.6
     ],
     [
-     0.03008,
-     321.0
+     0.02501,
+     303.9
+    ],
+    [
+     0.03505,
+     335.7
     ],
     [
      0.04509,
      361.1
+    ],
+    [
+     0.05005,
+     371.6
     ],
     [
      0.1,
@@ -288,20 +297,24 @@
      542.1
     ],
     [
-     0.2999,
-     615.8
+     0.25,
+     580.2
+    ],
+    [
+     0.3501,
+     649.8
     ],
     [
      0.6,
      814.4
     ],
     [
-     0.7499,
-     924.3
+     0.7,
+     886.0
     ],
     [
-     0.8999,
-     1055.0
+     0.8498,
+     1009.0
     ],
     [
      0.9973,
@@ -312,7 +325,8 @@
    "src": "ds",
    "loc": "p. 9 Fig. 5-18 ground pin current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TLV75712PDBVR"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -323,8 +337,40 @@
      5.552
     ],
     [
+     0.003012,
+     6.671
+    ],
+    [
+     0.005112,
+     11.69
+    ],
+    [
+     0.009084,
+     21.81
+    ],
+    [
      0.01107,
      26.49
+    ],
+    [
+     0.01317,
+     27.05
+    ],
+    [
+     0.02011,
+     27.88
+    ],
+    [
+     0.03002,
+     29.35
+    ],
+    [
+     0.04006,
+     30.61
+    ],
+    [
+     0.05008,
+     31.37
     ],
     [
      0.1,
@@ -333,6 +379,10 @@
     [
      0.2,
      60.62
+    ],
+    [
+     0.2999,
+     89.37
     ],
     [
      0.6001,
@@ -347,7 +397,7 @@
    "src": "ds",
    "loc": "p. 9 Fig. 5-14 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",

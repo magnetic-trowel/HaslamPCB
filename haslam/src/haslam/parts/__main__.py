@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""python -m haslam.parts [check [DIR] | find NAME | index | compare]"""
+"""python -m haslam.parts [check [DIR] | find NAME | index | compare | shares]"""
 import re
 import sys
 
-from . import board,library
+from . import board,library,lookuptable
 
 
 def find(name):
@@ -29,18 +29,24 @@ def describe(name):
     return out
 
 
+# a board record's class for a part whose full record has a narrower one: a driver of gates, a converter that drives LEDs or a transformer
+WIDER = (('driver','gate_driver'),('driver','controller'),('ic','controller'))
+
+
 def compare():
     """Rows (board record, full record, fact, board value, full value) where the ranges of the two do not touch within 1 % and no
-    ambiguity of the board record says why."""
+    ambiguity of the board record says why. A full record named `AO3401A(UMW)` is that maker's part under another maker's number."""
     recs = board.records()
+    pattern = {bp:re.compile(re.sub(r'^\(\?i\)','',b['match']),re.I) for bp,b in recs.items()}     # more patterns than re caches
     rows = []
     for path in sorted(library.ROOT.glob('*/*.json')):
         mpn = path.stem
+        maker = re.search(r'\(([^()]+)\)$',mpn)
         for bp,b in recs.items():
-            if not re.match(re.sub(r'^\(\?i\)','',b['match']),mpn,re.I):
+            if maker and maker[1].lower() not in b.get('manufacturer','').lower() or not pattern[bp].match(mpn):
                 continue
             other = library.load(path)
-            if other['class']!=b['class'] and (b['class'],other['class'])!=('driver','gate_driver'):
+            if other['class']!=b['class'] and (b['class'],other['class']) not in WIDER:
                 continue
             said = {k for a in b.get('ambiguities',[]) for k in a['keys']}
             for k,p in b['params'].items():
@@ -49,6 +55,8 @@ def compare():
                 q = other['params'].get(k)
                 if q is None:
                     continue
+                if k=='theta_jc_K_W' and p.get('typ')==other['params'].get('theta_jc_top_K_W',{}).get('typ',0):
+                    continue                        # an older board record that holds the top of the case under this name; to be moved with the others
                 v,w = ([x[n] for n in ('min','typ','max') if n in x] for x in (p,q))
                 if min(v)>max(w)*1.01 or min(w)>max(v)*1.01:
                     rows.append((bp.name,mpn,k,v,w))
@@ -58,6 +66,7 @@ def compare():
 def main(argv):
     what = argv[0] if argv else 'check'
     if what=='index':
+        lookuptable.FILE.write_text(lookuptable.build(board.records()),encoding='utf-8')
         return library.main(['','--index'])
     if what=='find' and len(argv)==2:
         full,one = find(argv[1])
@@ -72,6 +81,13 @@ def main(argv):
         for r in rows:
             print(*r)
         return 1 if rows else 0
+    if what=='shares':
+        for g,(x,n,lo,hi) in board.typ_of_max(board.records().values()).items():
+            print(f"{g!r}:({x},{n},{lo},{hi}),"+f'      # in board.TYP_OF_MAX: {board.TYP_OF_MAX.get(g)}'*(board.TYP_OF_MAX.get(g)!=(x,n,lo,hi)))
+        moved = board.moved_shares(board.records().values())
+        for g,(x,y) in moved.items():
+            print(f'MOVED {g}: {x} in the table, {y} now')
+        return 1 if moved else 0
     if what!='check':
         print(__doc__)
         return 2

@@ -116,7 +116,7 @@
    "src": "ds",
    "loc": "p. 6 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 85.5,
    "cond": "DBV, case top",
    "src": "ds",
@@ -241,7 +241,8 @@
    "cond": "0: VIN 6 V; typ 25 C, max -40 to 125 C; 0.3: VIN 6 V",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A20185PDQNR"
   },
   "psrr_vs_frequency": {
    "x": "frequency_Hz",
@@ -271,7 +272,8 @@
    "cond": "20 mA, VIN = VOUT + 1 V",
    "src": "ds",
    "loc": "p. 7 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A20185PDQNR"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",
@@ -305,7 +307,8 @@
    "cond": "dropout table of the model, constant outside it, typical",
    "src": "model",
    "loc": "tps7a20-adj_trans.lib: the DROP table",
-   "method": "model"
+   "method": "model",
+   "same_as": "TPS7A2018PDBVR"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
@@ -351,7 +354,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "tps7a20-adj_trans.lib: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "TPS7A2018PDBVR"
   }
  },
  "models": [

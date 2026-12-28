@@ -15,6 +15,8 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
+from haslam.parts.library import topologies
+
 # Converters the parts library has no record of, each row from the maker's own data sheet (the document in the last column):
 # (part number, switching frequency Hz or None when a part on the board sets it, rated output current A, or None with the
 # switch current limit A instead, input range V, document). Exact parts: a family's members differ in all of these
@@ -89,10 +91,6 @@ MOTOR_TABLE = [(r'DRV8833(?!C)', 1.5, 'TI SLVSAR1, RMS'), (r'DRV8837(?!C)', 1.8,
                (r'TB6612', 1.2, 'Toshiba TB6612FNG, average'), (r'A4988', 2.0, 'Allegro A4988'), (r'L298', 2.0, 'ST L298, DC')]
 
 
-TOPOLOGY_WORDS = (('buck-boost', r'buck-boost|four-switch|4-switch'), ('buck', r'\bbuck\b|step-?down'),
-                  ('boost', r'\bboost\b|step-?up'), ('SEPIC', r'\bsepic\b'), ('inverting', r'\binverting\b'))
-
-
 def table_row(text: str, table=None):
     """The first row of SWITCHER_TABLE (or `table`) whose part number a board's text holds, or None."""
     return next((r for r in (SWITCHER_TABLE if table is None else table) if re.search(r[0], text or '', re.I)), None)
@@ -133,17 +131,21 @@ def _span(values):
 
 
 @lru_cache(maxsize=2048)
-def limits(text: str) -> dict:
+def limits(text: str, value: str | None = None) -> dict:
     """{'vin': (lo, hi, src), 'vout': (lo, hi, src), 'vin_abs': (v, src), 'vin_abs_min': (v, src), 'sw_abs': (v, src), 'topologies': {...}} of the
-    converter a board's text names; a missing key is a fact no record states."""
-    from haslam.excite.beliefs import best_match, parts_table
+    converter a board's text names; a missing key is a fact no record states. value: the part's value, which then decides
+    against the footprint (haslam.excite.beliefs.part_words)."""
+    from haslam.excite.beliefs import best_match, part_words
     from haslam.parts import board as PB
     from haslam.parts import library as PL
+    from haslam.parts.lookuptable import candidates
+    if value is not None:
+        text = part_words(text, value)
     paths, _exact, word = PB.full(text)
     recs = [PL.load(p) for p in paths]
     if not recs:
-        best = best_match(parts_table(), lambda e: e['match'], text)
-        recs = [r for r in PB.records().values() if best and r['match'] == best['match'] and r['mpn'] == best['mpn']][:1]
+        best = best_match(candidates(text), lambda e: e['match'], text)
+        recs = [PL.load(PB.ROOT / f"{best['name']}.json")] if best else []
     recs = [r for r in recs if r.get('class') in ('controller', 'charger')]
     if not recs:
         row = table_row(text)
@@ -163,25 +165,17 @@ def limits(text: str) -> dict:
     have = [r['vin_abs_min'] for r in rows if 'vin_abs_min' in r]
     if len(have) == len(rows):
         out['vin_abs_min'] = (max(have), src)
-    tops = [topologies(r.get('summary') or '') for r in recs]
+    tops = [frozenset(topologies(r.get('summary') or '')) for r in recs]
     if all(t == tops[0] for t in tops) and tops[0]:
         out['topologies'] = tops[0]
     return out
 
 
-def topologies(summary: str) -> frozenset:
-    """The converter topologies a record's summary names (its first 200 characters, as haslam.parts.library.topology)."""
-    head = summary.lower()[:200]
-    if re.search(TOPOLOGY_WORDS[0][1], head):
-        return frozenset(('buck-boost',))
-    return frozenset(n for n, pat in TOPOLOGY_WORDS[1:] if re.search(pat, head))
-
-
-def bus_range(text: str, cls: str):
+def bus_range(text: str, cls: str, value: str | None = None):
     """(lo, hi, basis) of the volts a converter's bus can have by its part: a buck's or inverting stage's input range, a
     boost's output range (its absolute switch rating / the derating the caller applies bounds it otherwise). None when the
     records state no end of it."""
-    lim = limits(text)
+    lim = limits(text, value)
     if cls == 'boost':
         r, what = lim.get('vout'), 'output range'
     else:

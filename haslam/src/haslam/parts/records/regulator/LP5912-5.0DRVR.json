@@ -101,9 +101,15 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 93.7,
    "cond": "DRV, case top; 11.2 at the pad",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.2,
+   "cond": "DRV, at the pad",
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
@@ -229,7 +235,8 @@
    "cond": "TJ -40 to 125 C",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LP5912-1.8DRVR"
   },
   "psrr_vs_frequency": {
    "x": "frequency_Hz",
@@ -255,7 +262,8 @@
    "cond": "20 mA",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LP5912-2.5DRVR"
   },
   "ground_current_table_vs_current": {
    "x": "iout_A",
@@ -273,7 +281,8 @@
    "cond": "TJ -40 to 125 C",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LP5912-1.8DRVR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -304,6 +313,10 @@
      154.7
     ],
     [
+     0.09999,
+     180.1
+    ],
+    [
      0.4986,
      376.1
     ]
@@ -312,7 +325,8 @@
    "src": "ds",
    "loc": "p. 11 Fig. 19 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "LP5912-1.8DRVR"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",

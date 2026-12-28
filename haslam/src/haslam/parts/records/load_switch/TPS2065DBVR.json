@@ -160,7 +160,7 @@
    "src": "ds",
    "loc": "p. 7 electrical characteristics"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 1.1,
    "typ": 1.5,
    "max": 1.9,
@@ -296,7 +296,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 9 Figure 6-7",
-   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "TPS2061DBVR"
   }
  },
  "gaps": [
@@ -315,6 +316,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only the current into a short, current_short_A"
   }
  ]
 }

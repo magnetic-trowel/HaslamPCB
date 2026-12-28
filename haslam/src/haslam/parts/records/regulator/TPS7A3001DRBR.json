@@ -101,9 +101,15 @@
    "src": "ds",
    "loc": "p. 6 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 55.3,
    "cond": "DRB, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.0,
+   "cond": "DRB, bottom",
    "src": "ds",
    "loc": "p. 6 thermal data"
   },
@@ -164,7 +170,8 @@
    "cond": "0.1: input at 95 % of the output; 0.2: input at 95 % of the output, max -40 to 125 C",
    "src": "ds",
    "loc": "p. 7 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A3001DGNR"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -193,6 +200,14 @@
     [
      0.005985,
      58.52
+    ],
+    [
+     0.007177,
+     62.56
+    ],
+    [
+     0.007969,
+     66.59
     ],
     [
      0.01016,
@@ -227,7 +242,8 @@
    "src": "ds",
    "loc": "p. 9 Figure 9 dropout voltage vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7A3001DGNR"
   },
   "ground_current_table_vs_current": {
    "x": "iout_A",
@@ -245,7 +261,8 @@
    "cond": "0: max -40 to 125 C; 0.1: typ 25 C",
    "src": "ds",
    "loc": "p. 7 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "TPS7A3001DGNR"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -276,7 +293,8 @@
    "src": "ds",
    "loc": "p. 8 Figure 5 ground current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.3 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7A3001DGNR"
   }
  },
  "equations": {

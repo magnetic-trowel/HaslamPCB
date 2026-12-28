@@ -48,7 +48,7 @@
    "6": "COMP",
    "7": "EN",
    "8": "SS",
-   "9": "exposed pad (GND; connect to pin 4 and the ground plane with multiple vias)"
+   "9": "GND (exposed pad)"
   },
   "src": "ds",
   "loc": "body_mm = [D, E1, A max] from the p. 11 SOP-8 (EP) table (exposed pad D1 2.67/2.97/3.50 mm, E2 1.78/2.18/2.60 mm, \"for reference only\"); pins from the p. 2 pin description. No recommended land pattern is published (lands_mm omitted)."
@@ -75,7 +75,7 @@
    "src": "ds",
    "loc": "Absolute Maximum Ratings p. 4"
   },
-  "sw_abs_min_V": {
+  "sw_abs_max_V": {
    "min": -1,
    "cond": "switch voltage lower limit; upper limit VIN + 0.3 V",
    "src": "ds",
@@ -102,7 +102,7 @@
    "src": "ds",
    "loc": "Absolute Maximum Ratings p. 4; Features p. 1"
   },
-  "output_current_A": {
+  "iout_max_A": {
    "typ": 3,
    "cond": "continuous load current",
    "src": "ds",
@@ -285,7 +285,7 @@
    "src": "ds",
    "loc": "Electrical Characteristics p. 4"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150,
    "cond": "absolute maximum junction temperature; no recommended operating TJ range is published (operating ambient -40 to 85 C)",
    "src": "ds",
@@ -858,7 +858,7 @@
   },
   {
    "key": "tj_operating_range",
-   "reason": "Only the 150 C absolute maximum and a -40 to 85 C ambient operating range are published; tj_max_C holds the absolute maximum."
+   "reason": "Only the 150 C absolute maximum and a -40 to 85 C ambient operating range are published; tj_abs_max_C holds the absolute maximum."
   },
   {
    "key": "current_limit_max_A",
@@ -867,6 +867,10 @@
   {
    "key": "rds_on_vs_temperature",
    "reason": "No switch resistance limits or temperature curves; typical values only."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": [

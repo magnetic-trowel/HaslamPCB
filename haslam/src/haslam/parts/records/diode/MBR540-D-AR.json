@@ -4,7 +4,7 @@
  "manufacturer": "Jilin Sino-Microelectronics",
  "class": "diode",
  "status": "research record",
- "summary": "MBR540-D-AR: 40 V 5 A Schottky rectifier in DO-201AD; VF 0.51 V typ (IF 5 A), IR 50 uA max at 25 C, CJ 402 pF, no SPICE model.",
+ "summary": "MBR540-D-AR: 40 V 5 A Schottky rectifier in DO-201AD; VF 0.51 V typ (IF 5 A), IR 50 uA max at 25 C, CJ 399 pF, no SPICE model.",
  "family": "Jilin Sino-Microelectronics MBR540-D-AR, MBR540-XC-AR, MBR540-XE-AR",
  "variants": [],
  "sources": [
@@ -51,9 +51,9 @@
    "src": "ds",
    "loc": "p. 2 Maximum ratings"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 150.0,
-   "cond": "junction",
+   "cond": "junction temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 2 Maximum ratings"
   },
@@ -96,7 +96,7 @@
    "loc": "p. 2 Electrical characteristics"
   },
   "cj_pF": {
-   "typ": 402.0,
+   "typ": 399.0,
    "cond": "VR 4 V, 1 MHz, 25 C; read off the typical curve, the table gives no value",
    "src": "ds",
    "loc": "p. 3 CJ vs VR",
@@ -104,36 +104,36 @@
    "uncertainty": "+/- 3 %"
   },
   "qc_nC": {
-   "typ": 8.46,
+   "typ": 8.45,
    "cond": "junction charge, integral of the typical capacitance curve from 0 to 34.6 V, held constant below 1.67 V",
    "src": "ds",
    "loc": "p. 3 CJ vs VR",
    "method": "computed"
   },
   "vf_knee_fit_V": {
-   "typ": 0.3796,
+   "typ": 0.3797,
    "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tj 25 C typical, max residual 7.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 1-5.5 A",
    "method": "fit"
   },
   "rd_fit_ohm": {
-   "typ": 0.02962,
+   "typ": 0.02906,
    "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tj 25 C typical, max residual 7.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if over 1-5.5 A",
    "method": "fit"
   },
   "vf_knee_fit_125C_V": {
-   "typ": 0.2664,
-   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 12.1 mV",
+   "typ": 0.2668,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 12.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_125C over 1-5.5 A",
    "method": "fit"
   },
   "rd_fit_125C_ohm": {
-   "typ": 0.04303,
-   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 12.1 mV",
+   "typ": 0.04207,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Tj 125 C typical, max residual 12.3 mV",
    "src": "ds",
    "loc": "fit to curves.vf_vs_if_125C over 1-5.5 A",
    "method": "fit"
@@ -149,52 +149,56 @@
      0.0095
     ],
     [
-     0.000427,
-     0.0262
+     0.0006234,
+     0.03363
     ],
     [
-     0.00113,
-     0.0453
+     0.001568,
+     0.0537
     ],
     [
-     0.00286,
-     0.0691
+     0.00465,
+     0.0846
     ],
     [
-     0.00756,
-     0.1001
+     0.009947,
+     0.1095
     ],
     [
-     0.0163,
-     0.1263
+     0.01717,
+     0.128
     ],
     [
-     0.0338,
-     0.1502
+     0.04618,
+     0.1614
     ],
     [
-     0.07,
-     0.1764
+     0.09169,
+     0.187
     ],
     [
-     0.185,
-     0.2145
+     0.1573,
+     0.2082
     ],
     [
-     0.469,
-     0.2551
+     0.2713,
+     0.2312
     ],
     [
-     0.934,
-     0.292
+     0.6113,
+     0.2693
     ],
     [
-     1.65,
-     0.3361
+     1.302,
+     0.3177
     ],
     [
-     2.67,
-     0.3838
+     2.185,
+     0.3639
+    ],
+    [
+     3.453,
+     0.4179
     ],
     [
      5.54,
@@ -216,52 +220,68 @@
      0.0548
     ],
     [
-     0.000427,
-     0.0882
+     0.0002329,
+     0.0715
     ],
     [
-     0.00113,
-     0.1144
+     0.0003824,
+     0.08516
+    ],
+    [
+     0.0008169,
+     0.1057
+    ],
+    [
+     0.001656,
+     0.1262
     ],
     [
      0.00286,
      0.143
     ],
     [
-     0.00756,
-     0.174
+     0.006429,
+     0.1688
     ],
     [
-     0.0163,
-     0.1979
+     0.01239,
+     0.1894
     ],
     [
-     0.0338,
-     0.2193
+     0.02228,
+     0.2071
     ],
     [
-     0.07,
-     0.2431
+     0.0375,
+     0.2227
     ],
     [
-     0.185,
-     0.2765
+     0.07798,
+     0.2468
     ],
     [
-     0.469,
-     0.3099
+     0.1491,
+     0.2691
     ],
     [
-     0.934,
-     0.3445
+     0.2569,
+     0.2883
     ],
     [
-     1.65,
-     0.3814
+     0.6113,
+     0.3232
     ],
     [
-     2.67,
-     0.4195
+     1.21,
+     0.3613
+    ],
+    [
+     2.0,
+     0.3966
+    ],
+    [
+     3.574,
+     0.4539
     ],
     [
      5.54,
@@ -283,52 +303,60 @@
      0.1406
     ],
     [
-     0.000427,
-     0.1716
+     0.0003619,
+     0.1674
     ],
     [
-     0.00113,
-     0.199
+     0.0008169,
+     0.1899
     ],
     [
-     0.00286,
-     0.2241
+     0.001485,
+     0.2064
     ],
     [
-     0.00756,
-     0.2503
+     0.002428,
+     0.2197
     ],
     [
-     0.0163,
-     0.2694
+     0.005468,
+     0.2416
     ],
     [
-     0.0338,
-     0.2884
+     0.01051,
+     0.2585
     ],
     [
-     0.07,
-     0.3099
+     0.03046,
+     0.2857
     ],
     [
-     0.185,
-     0.3385
+     0.07388,
+     0.3115
     ],
     [
-     0.469,
-     0.3695
+     0.1412,
+     0.3306
     ],
     [
-     0.934,
-     0.3993
+     0.2569,
+     0.3494
     ],
     [
-     1.65,
-     0.4267
+     0.6113,
+     0.381
     ],
     [
-     2.67,
-     0.4601
+     1.149,
+     0.4093
+    ],
+    [
+     2.156,
+     0.4453
+    ],
+    [
+     3.545,
+     0.4865
     ],
     [
      5.54,
@@ -366,12 +394,8 @@
      2.54
     ],
     [
-     28.82,
-     3.28
-    ],
-    [
-     33.83,
-     4.44
+     29.59,
+     3.436
     ],
     [
      40.0,
@@ -393,24 +417,12 @@
      47.8
     ],
     [
-     8.77,
-     53.8
+     25.69,
+     99.01
     ],
     [
-     23.93,
-     93.8
-    ],
-    [
-     28.82,
-     109.0
-    ],
-    [
-     33.83,
-     134.0
-    ],
-    [
-     38.84,
-     164.0
+     31.13,
+     119.9
     ],
     [
      40.0,
@@ -436,16 +448,8 @@
      1040.0
     ],
     [
-     18.79,
-     1260.0
-    ],
-    [
-     28.82,
-     1650.0
-    ],
-    [
-     38.84,
-     2270.0
+     28.43,
+     1634.0
     ],
     [
      40.0,
@@ -467,44 +471,52 @@
      607.0
     ],
     [
-     2.19,
-     535.0
+     2.23,
+     530.3
+    ],
+    [
+     2.771,
+     476.6
     ],
     [
      3.32,
      436.0
     ],
     [
-     4.37,
-     383.0
+     3.987,
+     399.9
     ],
     [
-     5.38,
-     346.0
+     5.568,
+     340.1
     ],
     [
-     6.61,
-     312.0
+     7.105,
+     301.5
     ],
     [
-     8.36,
-     279.0
+     8.992,
+     269.2
     ],
     [
-     13.18,
-     223.0
+     10.79,
+     246.1
     ],
     [
-     17.36,
-     194.0
+     14.87,
+     209.8
     ],
     [
-     22.87,
-     170.0
+     19.03,
+     185.6
     ],
     [
-     26.25,
-     159.0
+     24.08,
+     165.8
+    ],
+    [
+     29.31,
+     150.7
     ],
     [
      34.59,
@@ -535,6 +547,28 @@
   {
    "key": "stock",
    "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_125C_V"
+   ],
+   "says": "vf_125C_V: the typical curve reads 0.474 V, the table 0.46 V typical (+14 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_V"
+   ],
+   "says": "vf_V: the typical curve reads 0.523 V, the table 0.51 V typical (+13 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
   }
  ],
  "notes": [

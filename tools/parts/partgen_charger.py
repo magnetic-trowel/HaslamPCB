@@ -21,7 +21,7 @@ import figvec
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from partgen_fet import declared,page_count,sig,text
-from partgen_ti_switcher import quad,DS,PACKAGE,STOCK,column
+from partgen_ti_switcher import dual,quad,DS,PACKAGE,STOCK,column
 
 F = {}
 RT = 'the package drawing gives no land pattern'
@@ -264,7 +264,8 @@ F['bq25185'] = dict(maker='Texas Instruments',family='bq25185',revision='SLUSF65
   rows='''vin_V|6|3.6//18|1|input voltage operating range
 vin_abs_max_V|5|-0.3//25|1|IN
 vin_ovp_V|6|18/18.5/19|1|input overvoltage protection
-uvlo_rising_V|6|/3/3.15|1|VIN rising, threshold to start charging
+uvlo_rising_V|6|//3|1|VIN rising, exit of the lockout
+vin_charge_start_V|6|/3/3.15|1|VIN rising, threshold to start charging
 icharge_max_A|7|//1000|.001|charge current range
 icharge_375R_A|7|720/800/880|.001|RISET 375 ohm
 icharge_600R_A|7|450/500/550|.001|RISET 600 ohm
@@ -352,9 +353,225 @@ F['C5121473'] = dict(maker='Microchip',family='MCP73871',revision='DS20002090F',
  notes=['T in the order code is tape and reel. The charge current is also bounded by the input current limit less the system load.'])
 
 
+_72 = bq2407('TS BAT BAT CE EN2 EN1 PGOOD VSS CHG OUT OUT ILIM IN TMR TD ISET VSS','6.4/6.6/6.8','4.35//6.6','4.4 V',**RGTB)
+_72.update(what='4.2 V, power path with a system output that follows the battery, thermal regulation, 26 V input rating',
+ rows=_72['rows'].replace('vsys_V|12|4.3/4.4/4.5|1|system output regulation','vsys_V|12|3.3/3.4/3.5|1|system output regulation, battery below 3.2 V\nvsys_over_vbat_V|12|150/225/270|.001|system output less the battery voltage, battery at 3.2 V or more'))
+F['bq24075#72'] = dict(F['bq24075'],parts={'BQ24072RGTR':_72})
+
+BQ2409 = """vin_V|7|4.45//6.45|1|recommended operating conditions, restricted by the input regulation and the overvoltage cutoff; the row above gives 3.5 to 12 V as the voltage range of IN
+vin_abs_max_V|6|-0.3//12|1|IN
+vin_ovp_V|7|6.5/6.65/6.8|1|input overvoltage protection
+vin_dpm_V|8|4.24/4.3/4.36|1|adaptor mode: the charge current falls to hold the input here
+uvlo_rising_V|7|3.15/3.3/3.45|1|VIN rising; hysteresis 227 mV
+icharge_max_A|7|//1.0|1|recommended operating conditions
+iin_max_usb500_A|8|430/462/500|.001|ISET2 high
+iin_max_usb100_A|8|85/92/100|.001|ISET2 open
+rprog_kohm|7|0.540//49.9|1|RISET
+iprecharge_ratio|9|18/20/22|.01|of the fast charge current, PRE-TERM open
+vprecharge_V|8|2.4/2.5/2.6|1|battery rising
+iterm_ratio|9|9/10/11|.01|of the fast charge current, PRE-TERM open, RISET 1 k
+rds_on_mohm|8|/325/520|2|0.5 A: dropout of 325 mV typ, 520 max
+quiescent_uA|8|/0.8/1.0|1000|VIN 6 V, no load
+standby_uA|8|//125|1|TS low
+battery_leakage_uA|8|//1|1|VIN 0 V
+tj_reg_C|10|/125/|1|the charge current falls to hold this junction temperature
+tj_max_C|7|0//125|1|recommended operating conditions
+tsd_C|10|/155/|1|thermal shutdown
+theta_ja_K_W|7|/71.2/|1|DGQ
+theta_jb_K_W|7|/45.2/|1|DGQ
+"""
+F['bq24090'] = dict(maker='Texas Instruments',family='bq2409x',revision='SLUS968H – JANUARY 2010 – REVISED APRIL 2021',summary='1 A linear charger for one lithium cell, {what}',
+ parts={f'BQ2409{n}DGQR':dict(what=f'{v} V, thermal regulation, input voltage regulation, 6.65 V overvoltage cutoff, USB 100 and 500 mA limits, {ntc} kohm thermistor input'+(', JEITA temperature profile' if j else ''),
+  pins='IN ISET VSS PRE-TERM PG NC ISET2 CHG TS OUT VSS',
+  package=dict(name='HVSSOP-10 (DGQ0010D)',body_mm=[3,3,1.1],lands_mm=dual(10,4.4,.5,1.45,.3,pad=(2.2,3.1)),loc='p. 41 DGQ0010D land pattern; the solder mask opens 1.83 x 1.89 mm of the pad'),
+  calc=dict(recharge_drop_V=(dict(min=.07,typ=.095,max=.12),'VIN 5 V, normal temperature; regulated voltage less the threshold','p. 9 recharge or refresh')),
+  rows=BQ2409+(f"""vreg_V|8|{'4.30/4.35/4.40' if v==4.35 else '4.16/4.2/4.23'}|1|25 mA, VIN 5.5 V
+prog_gain_V|8|{'510/560/585' if v==4.35 else '510/540/565'}|1|charge current times RISET, 50 mA to 1 A
+prog_gain_low_V|8|{'480/557/596' if v==4.35 else '480/527/580'}|1|charge current times RISET, 25 to 50 mA""")+('\nvreg_hot_V|8|4.02/4.06/4.1|1|battery between 45 and 60 C' if j else ''))
+  for n,v,ntc,j in ((0,4.2,10,0),(1,4.2,100,0),(2,4.2,10,1),(3,4.2,100,1),(5,4.35,10,0))},
+ current=('I_OUT = K_ISET/R_ISET','p. 8 fast charge','BQ24090, R_ISET 0.54 kohm: 1 A, the condition of the dropout row'),gaps=dict(icharge_vs_tj=TJREG),notes=['The JEITA versions halve the charge current between 0 and 10 C.'])
+
+F['bq24232'] = dict(maker='Texas Instruments',family='bq2423x',revision='SLUS821J – OCTOBER 2008 – REVISED MAY 2017',summary='500 mA linear charger for one lithium cell, {what}',
+ parts={f'BQ2423{n}RGTR':dict(what='4.2 V, power path with a 4.4 V system output, thermal regulation, 28 V absolute input rating',pins=f'TS BAT BAT CE EN2 EN1 PGOOD VSS CHG OUT OUT ILIM IN TMR {opt} ISET VSS',ti='RGT',
+  calc=dict(rds_on_mohm=(dict(max=600),'IN to OUT 237.5 mV max plus the battery switch 62.5 mV max at 0.5 A','p. 9 power path'),
+    iprecharge_ratio=(dict(typ=88/870),'precharge factor 88 over the fast charge factor 870; prog_gain_pre_V has the limits','p. 10 battery charger')),
+  rows=f"""vin_V|7|{vin}|1|input operating range
+vin_abs_max_V|7|-0.3//28|1|IN
+vin_ovp_V|8|{ovp}|1|input overvoltage protection
+vin_dpm_V|9|4.35/4.50/4.63|1|USB modes: the input current falls to hold the input here
+uvlo_rising_V|8|3.2/3.3/3.4|1|VIN rising
+vreg_V|10|4.16/4.20/4.23|1|battery charge voltage
+icharge_max_A|10|//500|.001|fast charge current range
+iin_max_usb500_A|9|450/475/500|.001|EN1 high, EN2 low
+iin_max_usb100_A|9|90/95/100|.001|EN1 and EN2 low
+ilim_gain_V|9|1380/1530/1680|1|input current limit times RILIM, 0.2 to 0.5 A
+vsys_V|9|4.3/4.4/4.5|1|system output regulation
+rds_on_in_mohm|9|/150.0/237.5|2|IN to OUT, dropout at 0.5 A
+rds_on_bat_mohm|9|//62.5|2|BAT to OUT, dropout at 0.5 A
+prog_gain_V|10|797/870/975|1|charge current times RISET
+prog_gain_pre_V|10|70/88/106|1|precharge current times RISET
+rprog_kohm|7|1.8//36|1|RISET
+vprecharge_V|10|2.9/3/3.1|1|battery rising
+iterm_ratio|10|0.09/0.1/0.11|1|of the fast charge current, internally set, input not in USB100 mode
+recharge_drop_V|10|60/100/140|.001|regulated voltage less the recharge threshold
+quiescent_uA|8|//1.5|1000|VIN 6 V, no load
+battery_leakage_uA|8|//6.5|1|no input, no load, TJ 85 C
+tj_reg_C|10|/125/|1|the charge current falls to hold this junction temperature
+tj_max_C|7|-40//125|1|recommended operating conditions
+tsd_C|10|/155/|1|thermal shutdown
+theta_ja_K_W|8|/44.5/|1|RGT
+theta_jb_K_W|8|/17.2/|1|RGT""") for n,opt,vin,ovp in ((0,'TD','4.35//6.4','6.4/6.6/6.8'),(2,'ITERM','4.35//10.2','10.2/10.5/10.8'))},
+ current=('I_CHG = K_ISET/R_ISET, K_ISET = 870 A*ohm','p. 10 battery charger','R_ISET 1.74 kohm: 500 mA (computed)'),gaps=dict(icharge_vs_tj=TJREG),notes=[PATH.strip()])
+
+F['bq25100'] = dict(maker='Texas Instruments',family='bq2510x',revision='SLUSBV8C – AUGUST 2014 – REVISED NOVEMBER 2014',summary='250 mA linear charger for one small lithium cell, {what}',
+ parts={f'BQ2510{n}YFPR':dict(what=f'{v} V, 75 nA battery leakage, thermal regulation, input voltage regulation, 30 V input rating with 6.67 V overvoltage cutoff, '+('charge status output' if c=='CHG' else 'termination current set by resistor'),
+  pins=f'A1=OUT A2=IN B1=TS B2=ISET C1={c} C2=VSS',
+  package=dict(name='DSBGA-6 (YFP0006)',body_mm=[1.578,.88,.5],lands_mm=[[a+b,x,y,.23,.23] for a,y in (('A',-.4),('B',0),('C',.4)) for b,x in (('1',-.2),('2',.2))],loc='p. 32 YFP0006 land pattern, round lands of 0.23 mm; body p. 31, middle of the limits'),
+  rows=f"""vreg_V|5|{r}|1|0 to 250 mA, VIN 5 V, TJ 0 to 125 C
+vin_V|4|4.45//6.45|1|recommended operating conditions, restricted by the input regulation and the overvoltage cutoff; the row above gives 3.5 to 28 V as the voltage range of IN
+vin_abs_max_V|4|-0.3//30|1|IN
+vin_ovp_V|5|6.52/6.67/6.82|1|input overvoltage protection
+vin_dpm_V|5|4.25/4.31/4.37|1|the charge current falls to hold the input here
+uvlo_rising_V|5|3.15/3.3/3.45|1|VIN rising; hysteresis 250 mV
+icharge_max_A|4|//250|.001|recommended operating conditions
+rprog_kohm|4|0.54//13.5|1|RISET
+prog_gain_V|6|129/135/145|1|charge current times RISET, 20 to 250 mA
+prog_gain_low_V|6|125/135/145|1|charge current times RISET, 5 to 20 mA
+iprecharge_ratio|6|18/20/22|.01|of the fast charge current{pre}
+vprecharge_V|6|2.4/2.5/2.6|1|battery rising
+iterm_ratio|6|9/10/11|.01|of the fast charge current{pre}
+rds_on_mohm|6|/220/400|5|0.2 A: dropout of 220 mV typ, 400 max
+quiescent_uA|5|/0.75/1|1000|VIN 6 V, no load
+standby_uA|5|//125|1|TS low
+battery_leakage_uA|5|//75|.001|VIN 0 V, 0 to 125 C
+theta_ja_K_W|4|/132.9/|1|YFP
+theta_jb_K_W|4|/21.8/|1|YFP
+tj_max_C|4|0//125|1|recommended operating conditions
+tj_reg_C|1|/125/|1|the charge current falls to hold this junction temperature
+tsd_C|8|/155/|1|thermal shutdown""",
+  calc=dict(recharge_drop_V=(dict(min=.075,typ=.095,max=.125),'VIN 5 V, normal temperature; regulated voltage less the threshold','p. 6 recharge or refresh')))
+  for n,v,c,r in (('0',4.2,'PRE-TERM','4.16/4.2/4.23'),('1',4.2,'CHG','4.16/4.2/4.23'),('0A',4.3,'PRE-TERM','4.26/4.3/4.33'),('0H',4.35,'PRE-TERM','4.31/4.35/4.38'),('1H',4.35,'CHG','4.31/4.35/4.38'))
+  for pre in (', PRE-TERM open' if c!='CHG' else '',)},
+ current=('I_OUT = K_ISET/R_ISET, K_ISET = 135 A*ohm','p. 6 fast charge','R_ISET 0.54 kohm: 250 mA, the range of the table'),gaps=dict(icharge_vs_tj=TJREG),
+ ambiguities=[('document','tsd_C','The table (p. 8) gives a thermal shutdown at 155 C typical, the features (p. 1) name 150 C.','The table value.')])
+
+F['C517259'] = dict(maker='Low Power Semiconductor',family='LP4060',revision='LP4060-10',summary='800 mA linear charger for one lithium cell, {what}',
+ parts={'LP4060B5F':dict(what='4.2 V, thermal regulation, trickle charge, one status output',pins='CHRG GND BAT VCC PROG',package=dict(name='SOT-23-5',body_mm=[2.9,1.6,1.295],loc='p. 7 outline, middle of the limits, height the upper one; pins p. 2'),rows="""vin_V|4|3.9/5/6|1|adapter or USB voltage range
+vin_abs_max_V|3|-0.3//7|1|VCC
+uvlo_rising_V|4|3.7/3.8/3.9|1|VCC rising; hysteresis 300 mV
+vreg_V|4|4.158/4.2/4.242|1|0 to 85 C
+prog_gain_V|2|/1000/|1|charge current times RPROG
+icharge_max_A|1|//800|.001|programmable charge current
+icharge_2k_A|4|400/500/600|.001|RPROG 2 k
+icharge_10k_A|4|80/100/120|.001|RPROG 10 k
+itrickle_A|4|/30/|.001|battery below the trickle threshold; the row names no RPROG
+vprecharge_V|4|2.8/2.9/3.0|1|battery rising; hysteresis 100 mV
+iterm_ratio|5|/10/|.01|a tenth of the programmed current
+recharge_drop_V|4|100/150/200|.001|float voltage less the recharge threshold
+rds_on_mohm|4|/400/|1|between VCC and BAT
+quiescent_uA|4|/300/1000|1|charging, RPROG 10 k, without the charge current
+standby_uA|4|/50/200|1|charge complete
+shutdown_uA|4|/50/200|1|PROG open, or VCC below the battery voltage or the lockout
+battery_leakage_uA|4|/0.1/1|1|magnitude, VCC 0 V; 1 typ, 2 max in standby
+tj_reg_C|4|/125/|1|the charge current falls to hold this junction temperature
+tj_abs_max_C|3|//125|1|absolute maximum junction temperature
+theta_ja_K_W|3|/200/|1|SOT-23-5""")},
+ current=('I_BAT = 1000 V/R_PROG','p. 2 pin description','R_PROG 2 kohm: 500 mA, a row of the table'),
+ gaps=dict(icharge_vs_tj=TJREG,iprecharge_ratio='30 mA typical without the RPROG it holds at (p. 4)'),notes=['The sheet is marked preliminary. The pin description (p. 2) allows 6.5 V of supply, the table 6 V. A 4.35 V version is named without an order code.'])
+
+
+def bq2518(what,pins,rows,pages,ron,**k):
+    """BQ25180 and BQ25186: chargers whose current and voltages are set over I2C. pages: ratings, recommended, currents, table, table end."""
+    a,b,c,d,e,reg = pages
+    return dict(k,what=what,pins=pins,
+      calc=dict(vreg_V=(dict(min=4.2*.995,typ=4.2,max=4.2*1.005),'4.2 V setting, 0.5 % accuracy; other settings 3.5 to 4.65 V in 10 mV steps',f'p. {d} VREG_ACC'),
+        rds_on_mohm=(dict(typ=ron[0]+ron[2],max=ron[1]+ron[3]),f'input switch {ron[0]} mohm typ, {ron[1]} max plus battery switch {ron[2]} typ, {ron[3]} max',f'p. {d} battery charger')),
+      gaps=dict(prog_gain_V='No programming resistor: a register sets the current, see charge_current.',icharge_vs_tj=TJREG),
+      rows=rows+f'''
+vin_abs_max_V|{a}|-0.3//25|1|IN
+uvlo_rising_V|{c}|//3|1|VIN rising, exit of the lockout
+vin_charge_start_V|{c}|/3/3.15|1|VIN rising, threshold to start charging
+icharge_max_A|{d}|//1000|.001|charge current range
+icharge_630mA_A|{e if c==5 else d}|567/630/693|.001|630 mA setting
+iin_limit_1050mA_A|{d if c==5 else 7}|995/1050/1100|.001|highest input current limit setting
+iin_limit_100mA_A|{d if c==5 else 7}|80/90/98|.001|100 mA setting
+rds_on_in_mohm|{d}|/{ron[0]}/{ron[1]}|1|input switch
+rds_on_bat_mohm|{d}|/{ron[2]}/{ron[3]}|1|battery switch
+iprecharge_ratio|{e if c==5 else d}|/20/|.01|of the fast charge current
+vprecharge_V|{e}|2.9/3/3.1|1|battery rising, 3.0 V setting
+iterm_ratio|{e if c==5 else d}|/10/|.01|of the fast charge current
+recharge_drop_V|{e}|75/100/130|.001|regulated voltage less the recharge threshold, default setting
+quiescent_uA|{c}|/0.75/1|1000|charge enabled, without the charge current
+tj_reg_C|{e}|/100/|1|highest setting: the charge current falls to hold this junction temperature
+tj_max_C|{b}|-40//125|1|recommended operating conditions
+tsd_C|{e}|/150/|1|thermal shutdown''')
+
+
+F['bq25186'] = dict(maker='Texas Instruments',family='bq25186',revision='SLUSF69A – MAY 2024 – REVISED JANUARY 2025',summary='1 A linear charger for one lithium cell, {what}',
+ parts={'BQ25186DLHR':bq2518('current and voltage set over I2C, power path with a programmable system output, thermal regulation, 25 V input rating','SYS BAT PG/GPO CE GND TS/MR SDA SCL INT IN GND',
+   '''vin_V|5|3.6//18|1|input voltage operating range
+vin_ovp_V|5|18/18.5/19|1|input overvoltage protection
+battery_leakage_uA|5|/3/3.5|1|no input, I2C on, push button off, 25 C
+theta_ja_K_W|4|/68.3/|1|JEDEC board
+theta_jb_K_W|4|/34.7/|1|JEDEC board''',(4,5,5,6,7,33),(330,470,115,140),ti='DLH')},
+ current=('I_CHG = 5 mA + code*1 mA up to code 30, 40 mA + (code - 31)*10 mA above; code = bits 6:0 of the ICHG register','p. 33 ICHG register','code 90: 630 mA, a row of the table'),notes=[PATH])
+F['bq25180'] = dict(maker='Texas Instruments',family='bq25180',revision='SLUSE99C – SEPTEMBER 2021 – REVISED JANUARY 2023',summary='1 A linear charger for one lithium cell, {what}',
+ parts={'BQ25180YBGR':bq2518('current and voltage set over I2C, power path with a programmable system output, thermal regulation, 25 V input rating with 5.7 V overvoltage cutoff','A1=INT A2=IN B1=SCL B2=SYS C1=SDA C2=BAT D1=TS/MR D2=GND',
+   '''vin_V|6|3//5.5|1|input voltage operating range
+vin_ovp_V|6|5.5/5.7/5.9|1|input overvoltage protection
+battery_leakage_uA|6|/3/3.5|1|no input, I2C on, push button off, 25 C
+theta_ja_K_W|5|/65/|1|evaluation board: 1 oz copper, 2 layers
+theta_jb_K_W|5|/30.3/|1|YBG''',(5,6,6,7,8,32),(270,470,55,90),
+   package=dict(name='DSBGA-8 (YBG0008-C01)',body_mm=[1.59,1.04,.5],lands_mm=[[f'{r}{c}',.4*c-.6,.4*i-.6,.23,.23] for i,r in enumerate('ABCD') for c in (1,2)],loc='p. 53 land pattern example (drawing): diameter 0.23, pitch 0.4 mm; body p. 52'))},
+ current=('I_CHG = 5 mA + code*1 mA up to code 30, 40 mA + (code - 31)*10 mA above; code = bits 6:0 of the ICHG register','p. 32 ICHG register','code 90: 630 mA, a row of the table'),notes=[PATH])
+
+
+
+F['C141406'] = dict(maker='Natlinear',family='LN2054',revision='Rev.1.1',summary='500 mA linear charger for one lithium cell, {what}',
+ parts={'LN2054Y42AMR':dict(what='4.2 V, trickle charge, thermal regulation, one status output',pins='CHRG GND BAT VIN PROG',printed='LN2054',package=dict(name='SOT-23-5L',body_mm=[2.92,1.6,1.25],loc='p. 3 pin configuration, p. 9 outline (D 2.82-3.02, E 1.5-1.7, A to 1.25 mm)'),
+  rows='''ambient_max_C|4|//85|1|operating ambient temperature, from -40 C
+vin_V|5|4.25//6.5|1|input supply voltage
+uvlo_rising_V|5|3.7/3.8/3.93|1|VCC rising; hysteresis 200 mV
+vreg_V|5|4.158/4.2/4.242|1|0 to 85 C ambient, 40 mA
+prog_gain_V|4|/1000/|1|charge current times RPROG
+vin_abs_max_V|4|//10|1|input supply voltage
+icharge_max_A|1|//500|.001|largest programmable charge current (features)
+icharge_2k_A|5|465/500/535|.001|RPROG 2 k
+icharge_10k_A|5|93/100/107|.001|RPROG 10 k
+iprecharge_ratio|5|93/100/107|.002|RPROG 2 k: 100 mA over the 500 mA fast charge current
+vprecharge_V|5|2.8/2.9/3.0|1|battery rising; hysteresis 80 mV
+iterm_ratio|5|0.085/0.10/0.115|1|RPROG 2 k
+quiescent_uA|5|/300/2000|1|charging, RPROG 10 k
+standby_uA|5|/200/500|1|charge complete
+shutdown_uA|5|//40|1|RPROG open, or VCC below the battery voltage or the lockout
+battery_leakage_uA|5|/1/2|1|sleep mode, no input
+tj_reg_C|4|/120/|1|the charge current falls to hold this junction temperature (block diagram)
+recharge_drop_V|5|/100/200|.001|regulated voltage less the recharge threshold''')},
+ current=('I_CHG = 1000 V/R_PROG','p. 4','R_PROG 2 kohm: 500 mA, a row of the table'),gaps=dict({k:'not in the data sheet' for k in ('rds_on_mohm','tj_max_C','theta_ja_K_W')},icharge_vs_tj='no curve of charge current against junction temperature; the sheet shows the PROG voltage against temperature only'),
+ notes=['The order code follows p. 3: Y with trickle charge, 42 and A for 4.20 V, M for SOT-23-5L, R for the tape.'])
+
+F['C559031'] = dict(maker='Consonance Electronic',family='CN3163',revision='REV 1.0',summary='1 A linear charger for one lithium cell, {what}',
+ parts={'CN3163':dict(what='4.2 V (higher by a resistor), adapts the current to a weak source such as a solar panel, trickle charge, thermal regulation, two status outputs',pins='TEMP ISET GND VIN BAT DONE CHRG FB',pad='GND',package=dict(name='SOP-8 with exposed pad (eSOP8)',body_mm=[4.9,3.9,1.75],loc='p. 1 pin configuration, p. 12 outline (D 4.7-5.1, E 3.8-4.0, A to 1.75 mm)'),
+  calc=dict(uvlo_rising_V=(dict(typ=2.52),'falling threshold of 2.4 V typical (2.65 V maximum) plus the hysteresis of 0.12 V','p. 5 electrical characteristics'),iterm_ratio=(dict(min=96/1205,typ=120/1205,max=144/1205),'ISET pin threshold of 96, 120 and 144 mV over its 1.205 V while charging','p. 5 electrical characteristics')),
+  rows='''vin_V|5|4.4//6|1|input supply voltage
+vin_abs_max_V|4|//6.5|1|every pin
+vreg_V|5|4.158/4.2/4.242|1|FB joined to BAT, -40 to 85 C
+prog_gain_V|8|/1188/|1|charge current times RISET
+icharge_max_A|1|//1|1|largest programmable continuous charge current (features)
+iprecharge_ratio|5|75/100/125|.001|RISET 1.18 k, battery 2.4 V, over the 1000 mA fast charge current
+vprecharge_V|5|67/70/73|.042|FB rising; the sheet gives percent of the 4.2 V regulation voltage
+quiescent_uA|5|350/500/660|1|no load at BAT
+battery_leakage_uA|5|//3|1|sleep mode, no input
+tj_reg_C|6|/130/|1|the charge current falls to hold this junction temperature
+tj_abs_max_C|4|//150|1|absolute maximum junction temperature''')},
+ current=('I_CH = 1188 V/R_ISET','p. 8','R_ISET 1.188 kohm: 1000 mA, the example of the sheet'),
+ gaps=dict(rds_on_mohm='not in the data sheet',theta_ja_K_W='the sheet prints TBD (p. 4)',recharge_drop_V='the sheet restarts a charge by the current, above 30 % of the fast charge current, not by the battery voltage (p. 5)',standby_uA='not in the data sheet',shutdown_uA='not in the data sheet',icharge_vs_tj='the sheet gives the regulated junction temperature only'),
+ notes=['The table gives 900, 1000 and 1100 mA with 1.18 kohm at ISET (p. 5).','DONE and CHRG are open-drain outputs, active low.','A resistor Rx between FB and the battery raises the regulation voltage by 3.707E-6 V per ohm, with less accuracy (p. 7).','The exposed pad must be soldered to ground (p. 11).'])
+
 def record(mpn,cache):
     file,f = next((k,v) for k,v in F.items() if mpn in v['parts'])
     q,ti = f['parts'][mpn],f['maker']=='Texas Instruments'
+    file = file.partition('#')[0]              # a second entry of one sheet: `sheet#name`
     pdf = cache/('ti' if ti else 'lcsc')/(file+'.pdf')
     pages = [text(pdf,i) for i in range(1,page_count(pdf)+1)]
     if not f.get('nocheck') and not any(re.sub('[−–‐‑－]','-',f['revision']) in re.sub(r'\s+',' ',p) for p in pages):
@@ -374,12 +591,13 @@ def record(mpn,cache):
         page,index,start,r,title = f['figure']
         g = figvec.figures(pdf,page,tol=.03)[index]
         c, = [c for c in figcurves.curves(g) if all(abs(a/b-1)<.01 for a,b in zip(c[0],start))]
-        C['icharge_vs_tj'] = dict(x='tj_C',y='icharge_A',points=[[sig(x,4),sig(y*1e-3,4)] for x,y in figcurves.thin(c,g)[0]],cond=f'R_PROG {r:g} kohm, typical',src='ds',
+        share = figcurves.accuracy(g)[1]          # of the value, so that the foot of the fold-back stays as true as its top
+        C['icharge_vs_tj'] = dict(x='tj_C',y='icharge_A',points=[[sig(x,4),sig(y*1e-3,4)] for x,y in figcurves.chords(figcurves.dense(c,g),figcurves.slack(g,1,lambda v:share*abs(v)))],cond=f'R_PROG {r:g} kohm, typical',src='ds',
             loc=f'p. {page} {title}',method='digitized',uncertainty='2 % of the axis')
     if 'fixed_table' in f:
         C['icharge_vs_rprog'] = dict(x='rprog_kohm',y='icharge_A',points=f['fixed_table'],cond='typical values of the table',src='ds',loc='p. 3 electrical characteristics',method='table')
     expr,loc,check = f['current']
-    pins = {str(i+1):x for i,x in enumerate(q['pins'].split())}
+    pins = dict(x.split('=') for x in q['pins'].split()) if '=' in q['pins'] else {str(i+1):x for i,x in enumerate(q['pins'].split())}     # balls: A1=OUT
     if 'pad' in q:
         pins['EP'] = q['pad']
     why = {**f.get('gaps',{}),**q.get('gaps',{})}
@@ -401,7 +619,11 @@ def record(mpn,cache):
     rec = dict(schema='haslam.part/1',mpn=mpn,manufacturer=f['maker'],**{'class':'charger'},status='research record',summary=f"{mpn}: {f['summary'].format(what=q['what'])}, {package['name']}.",
         family=f['family'],variants=[dict(mpn=m,note='this record' if m==mpn else 'own record') for m in f['parts']],sources=[src],params=P,curves=C,
         equations=dict(charge_current=dict(expr=expr,src='ds',loc=loc,method='text',check=check)),notes=f.get('notes',[]),package=package)
+    if 'ambiguities' in f:
+        rec['ambiguities'] = [dict(kind=k,keys=keys.split(),says=says,used=used) for k,keys,says,used in f['ambiguities']]
     rec = json.loads(json.dumps({k:v for k,v in rec.items() if v}))
+    if 'tj_abs_max_C' in P:
+        why.setdefault('tj_max_C','The data sheet gives only the absolute maximum, tj_abs_max_C.')
     for k in partlib.missing(rec):
         if k not in why:
             raise ValueError(f'{mpn}: {k} is missing and no reason is given')

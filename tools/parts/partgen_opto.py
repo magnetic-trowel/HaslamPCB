@@ -57,7 +57,7 @@ def grades(p,table,name,rows=lambda g:'',what=lambda g:'',**extra):
 
 # --- Everlight
 EV = 'Everlight Electronics'
-S1 = pack('DIP-4 gull wing (option S1)',[4.58,6.5,3.6],9.39,2.54,1.68,1.71,4,'',9)
+S1 = pack('DIP-4 gull wing (option S1)',[6.5,4.58,3.6],9.39,2.54,1.68,1.71,4,'',9)
 
 
 def el817(ctr,g=''):
@@ -76,7 +76,7 @@ fall_time_us|3|//18|1|VCE 2 V, IC 2 mA, 100 ohm|~
 switching_load_ohm|3|/100/|1|""",
  gaps={'ctr_vs_current':'Figure 2 (relative, p. 4) is a picture.','ctr_vs_temperature':'Figure 3 (relative, p. 4) is a picture.'},
  parts={**grades(3,'A:80/160 B:130/260 C:200/400 D:300/600 X:100/200 Y:150/300',lambda g:f'EL817S1({g})(TU)',el817,printed='EL817',pkg=S1,pins=FOUR),
-        **grades(3,'A:80/160 B:130/260 C:200/400 D:300/600',lambda g:f'EL817({g})',el817,printed='EL817',pkg=drawn('DIP-4 (EL817)',[4.58,6.5,4.5],7,'Through hole: the sheet gives no hole pattern.'),pins=FOUR)})
+        **grades(3,'A:80/160 B:130/260 C:200/400 D:300/600',lambda g:f'EL817({g})',el817,printed='EL817',pkg=drawn('DIP-4 (EL817)',[6.5,4.58,4.5],7,'Through hole: the sheet gives no hole pattern.'),pins=FOUR)})
 
 F['lcsc/C6649'] = dict(maker=EV,family='Everlight EL357N, phototransistor optocoupler',revision='DPC-0000014 Rev. 10',summary='optocoupler with phototransistor, 3.75 kV, 80 V, current transfer ratio {what}',
  rows=ratings(2,50,6,80,50,('-55','110'),3750)+"""
@@ -89,7 +89,7 @@ switching_load_ohm|3|/100/|1|""",
  gaps={'creepage_mm':NOCREEP,'bandwidth_kHz':'The sheet gives switching times only.','ctr_vs_current':UNREAD.format('Figure 3 (relative, p. 4)')},
  figures=[(4,3,(13.06,1.03),*CT,'ctr_ratio',1,1,'collector current at IF 5 mA and VCE 5 V relative to its value at 25 C','Figure 4',dict(tol=.012))],
  parts=grades(3,'A:80/160 B:130/260 C:200/400 D:300/600 E:100/200 F:150/300',lambda g:f'EL357N({g})(TA)-G',lambda r,g:output(3,r),printed='EL357N',
-              pkg=pack('SOP-4 (2.54 mm pitch)',[4.1,4.4,2],6.35,2.54,1.5,.6,4,'',7),pins=FOUR))
+              pkg=pack('SOP-4 (2.54 mm pitch)',[4.4,4.1,2],6.35,2.54,1.5,.6,4,'',7),pins=FOUR))
 
 # --- Lite-On
 LO = 'Lite-On Technology'
@@ -106,25 +106,25 @@ fall_time_us|{p}|/{tf}|1|{cond}|~
 switching_load_ohm|{p}|/100/|1||~"""
 
 
-LS4 = pack('DIP-4 gull wing (LTV-817S)',[4.6,6.5,3.85],9,2.54,1.3,1.5,4,'',13,'recommended foot print')
+LS4 = pack('DIP-4 gull wing (LTV-817S)',[6.5,4.6,3.85],9,2.54,1.3,1.5,4,'',13,'recommended foot print')
 F['lcsc/C109227'] = dict(maker=LO,family='Lite-On LTV-817, phototransistor optocoupler',revision='Rev.-, September 25, 2013',summary='optocoupler with phototransistor, 5 kV, 35 V, current transfer ratio {what}',
  rows=ratings(8,50,6,35,50,('-30','110'),'5,000')+lite(9)+'\nbandwidth_kHz|9|/80/|1|VCE 5 V, IC 2 mA, 100 ohm, -3 dB',
  gaps={'creepage_mm':NOCREEP,'ctr_vs_current':UNREAD.format('Figure 5 (p. 11)'),'ctr_vs_temperature':UNREAD.format('Figure 7 (relative, p. 12)')},
  parts={**grades(10,RANK,lambda g:f'LTV-817S-TA1-{g}',lambda r,g:output(9,'##').replace('ctr_pct|9|##','ctr_pct|10|'+r),printed='LTV-817S',pkg=LS4,pins=FOUR),
-        **grades(10,RANK,lambda g:f'LTV-817-{g}',lambda r,g:output(9,'##').replace('ctr_pct|9|##','ctr_pct|10|'+r),printed='LTV-817',pkg=drawn('DIP-4 (LTV-817)',[4.6,6.5,4],3,'Through hole: the sheet gives no hole pattern.'),pins=FOUR)})
+        **grades(10,RANK,lambda g:f'LTV-817-{g}',lambda r,g:output(9,'##').replace('ctr_pct|9|##','ctr_pct|10|'+r),printed='LTV-817',pkg=drawn('DIP-4 (LTV-817)',[6.5,4.6,4],3,'Through hole: the sheet gives no hole pattern.'),pins=FOUR)})
 
 F['lcsc/C33068'] = dict(maker=LO,family='Lite-On LTV-357T, phototransistor optocoupler',revision='BNC-OD-FC002/A4',summary='optocoupler with phototransistor, 3.75 kV, 35 V, current transfer ratio {what}',
  rows=ratings(5,50,6,35,50,('-55','110'),3750)+lite(6)+'\ntj_max_C|5|//125|1|both chips, absolute maximum',
  gaps={'creepage_mm':NOCREEP,'bandwidth_kHz':UNREAD.format('Figure 11, the frequency response (p. 9),'),'ctr_vs_current':UNREAD.format('The figure on p. 8'),'ctr_vs_temperature':UNREAD.format('Figure 7 (relative, p. 9)')},
  parts=grades(7,RANK,lambda g:f'LTV-357T-TP-{g}-G',lambda r,g:output(6,'##',sat='/0.2').replace('ctr_pct|6|##','ctr_pct|7|'+r),printed='LTV-357T',
-              pkg=pack('SOP-4 (2.54 mm pitch)',[3.85,4.4,2.1],6.5,2.54,1,.8,4,'',12,'recommended foot print'),pins=FOUR))
+              pkg=pack('SOP-4 (2.54 mm pitch)',[4.4,3.85,2.1],6.5,2.54,1,.8,4,'',12,'recommended foot print'),pins=FOUR))
 F['lcsc/C115450'] = dict(maker=LO,family='Lite-On LTV-217, phototransistor optocoupler',revision='Rev.-, July 16, 2012',summary='optocoupler with phototransistor, 3 kV, 70 V, half-pitch package, current transfer ratio {what}',
  rows=ratings(5,50,6,70,50,('-55','110'),3000)+lite(6,'2/18','3/18','VCE 10 V, IC 2 mA, 100 ohm'),
  gaps={'creepage_mm':NOCREEP,'bandwidth_kHz':UNREAD.format('Figure 17, the frequency response (p. 10),'),'ctr_vs_current':'Figure 12 (p. 9) could be read from the page up to 2.5 mA only.'},
  notes=['The breakdown voltage of the collector is 80 V at 0.1 mA in the table; the rating is 70 V.'],
  figures=[(10,1,[(-12.51,5.103),(12.48,6.198),(37.49,5.966),(62.47,5.351),(87.48,4.708)],*CT,'ctr_pct',1,20,'collector current at IF 5 mA over 5 mA, one typical part','Figure 14')],
  parts=grades(7,RANK,lambda g:f'LTV-217-{g}-G',lambda r,g:output(6,'##',sat='/0.4',satcond='IF 8 mA, IC 2.4 mA',darkcond='VCE 50 V').replace('ctr_pct|6|##','ctr_pct|7|'+r),printed='LTV-217',
-              pkg=drawn('SSOP-4 (1.27 mm pitch)',[2.6,4.4,2.1],3,'The sheet gives no land pattern.'),pins=FOUR))
+              pkg=drawn('SSOP-4 (1.27 mm pitch)',[4.4,2.6,2.1],3,'The sheet gives no land pattern.'),pins=FOUR))
 F['lcsc/C10800'] = dict(maker=LO,family='Lite-On LTV-352T, photodarlington optocoupler',revision='BNC-OD-FC002/A4',summary='optocoupler with photodarlington, 3.75 kV, 300 V, current transfer ratio above {what}',
  rows=ratings(5,50,6,300,150,('-55','110'),3750)+'\n'+output(6,'1000/5000',sat='/1.2',satcond='IF 20 mA, IC 100 mA',dark='200',darkcond='VCE 200 V',cond='VCE 2 V, 25 C',at='1')+"""
 input_vf_V|6|/1.2/1.4|1|IF 10 mA
@@ -136,7 +136,7 @@ fall_time_us|6|/20/100|1|VCE 2 V, IC 20 mA, 100 ohm|~
 switching_load_ohm|6|/100/|1||~
 tj_max_C|5|//125|1|both chips, absolute maximum""",
  gaps={'creepage_mm':NOCREEP,'ctr_vs_current':UNREAD.format('The figure on p. 7'),'ctr_vs_temperature':UNREAD.format('The figure on p. 7')},
- parts={'LTV-352T':dict(what='1000 %',pkg=pack('SOP-4 (2.54 mm pitch)',[3.85,4.4,2.1],6.5,2.54,1,.8,4,'',11,'recommended foot print'),pins=FOUR)})
+ parts={'LTV-352T':dict(what='1000 %',pkg=pack('SOP-4 (2.54 mm pitch)',[4.4,3.85,2.1],6.5,2.54,1,.8,4,'',11,'recommended foot print'),pins=FOUR)})
 
 # --- UMW, Sharp, Toshiba
 F['lcsc/C3008369'] = dict(maker='UMW',family='UMW PC817, phototransistor optocoupler',revision='Apr.2025',summary='optocoupler with phototransistor, 5 kV, 35 V, current transfer ratio {what}',
@@ -144,12 +144,12 @@ F['lcsc/C3008369'] = dict(maker='UMW',family='UMW PC817, phototransistor optocou
  gaps={'creepage_mm':NOCREEP,'ctr_vs_current':UNREAD.format('The figure on p. 5 or 6'),'ctr_vs_temperature':UNREAD.format('Figure 7 (relative, p. 6)')},
  ambiguities=[('document','isolation_kV','Page 1 names an insulation voltage of 5,000 Vrms; the table of the maximum ratings on page 2 prints 500 Vrms, beside a transient voltage of 6000 V.','5 kV, page 1')],
  parts=grades(4,'B:130/260 C:200/400 D:300/600',lambda g:f'UMW PC817{g}-S',lambda r,g:output(3,'##').replace('ctr_pct|3|##','ctr_pct|4|'+r),printed='PC817',
-              pkg=drawn('SOP-4 (2.54 mm pitch, PC817-S)',[4.58,6.4,3.98],8,'The sheet gives no land pattern.'),pins=FOUR))
+              pkg=drawn('SOP-4 (2.54 mm pitch, PC817-S)',[6.4,4.58,3.98],8,'The sheet gives no land pattern.'),pins=FOUR))
 
 F['lcsc/C66405'] = dict(maker='Sharp',family='Sharp PC817, phototransistor optocoupler',revision='PC817X*CSP9F',summary='optocoupler with phototransistor, 5 kV, 80 V, current transfer ratio {what}',
  rows=ratings(6,50,6,80,50,('-30','100'),5).replace('channels_count|1|','channels_count|5|').replace('|0.001|','|1|')+lite(6)+'\nbandwidth_kHz|6|/80/|1|VCE 5 V, IC 2 mA, 100 ohm, -3 dB|~\n'+output(6,'##',darkcond='VCE 50 V').split('\n',1)[1],
  gaps={'creepage_mm':NOCREEP,'ctr_vs_current':'This sheet has no such figure.','ctr_vs_temperature':'This sheet has no such figure.'},
- parts={f'PC817X{k}CSP9F':dict(what=f'{lo} to {hi} %',rows=f'ctr_pct|3|{a}//{b}|20|IF 5 mA, VCE 5 V, 25 C; printed as a collector current of {a} to {b} mA|~',pkg=drawn('DIP-4 gull wing (PC817X)',[4.6,6.5,3.5],5,'The sheet gives no land pattern.'),pins=FOUR)
+ parts={f'PC817X{k}CSP9F':dict(what=f'{lo} to {hi} %',rows=f'ctr_pct|3|{a}//{b}|20|IF 5 mA, VCE 5 V, 25 C; printed as a collector current of {a} to {b} mA|~',pkg=drawn('DIP-4 gull wing (PC817X)',[6.5,4.6,3.5],5,'The sheet gives no land pattern.'),pins=FOUR)
         for k,a,b,lo,hi in (('N','2.5','30',50,600),('1','4.0','8.0',80,160),('2','6.5','13',130,260),('3','10','20',200,400),('4','15','30',300,600))})
 SO16 = dict(name='SOP-16 (SO16, 11-11F1)',body_mm=[10.3,4.55,2.1],lands_mm=rowgen.dual(16,6.3,1.27,1.2,.8),loc='p. 9 Fig. 13.1 land pattern')
 F['lcsc/C60900'] = dict(maker='Toshiba',family='Toshiba TLP291, phototransistor optocoupler',revision='Rev.5.0',summary='four optocouplers with phototransistor, 2.5 kV, 80 V, current transfer ratio {what}',
@@ -217,7 +217,7 @@ turn_off_us|4|/2/|1|IF 10 mA, VCC 10 V, 100 ohm""",
  figures=[(5,1,(7.082,1.075),*CI,'ctr_ratio',1,1,'VCE 5 V, relative to IF 10 mA, 25 C','Figure 2',dict(tol=.012)),(5,2,(9.621,1.03),*CT,'ctr_ratio',1,1,'IF 10 mA, VCE 5 V, relative to 25 C','Figure 3',dict(tol=.012))],
  parts={'H11A1SR2M':dict(what='50 %',pkg=dict(G646,loc='p. 9 CASE 646BY mounting footprint'),pins='ANODE CATHODE NC EMITTER COLLECTOR BASE')})
 
-G709 = pack('DIP-4 gull wing (CASE 709AH)',[4.6,6.5,3.85],9.2,2.54,1.3,1.5,4,'',11,'CASE 709AH land pattern')
+G709 = pack('DIP-4 gull wing (CASE 709AH)',[6.5,4.6,3.85],9.2,2.54,1.3,1.5,4,'',11,'CASE 709AH land pattern')
 F['onsemi/fod814-d'] = dict(maker='onsemi',family='onsemi FOD817, phototransistor optocoupler',revision='November, 2024 − Rev. 10',summary='optocoupler with phototransistor, 5 kV, 70 V, current transfer ratio {what}',
  rows=ratings(3,50,6,70,50,('-55','110'),'5000//').replace('ambient_max_C|3|','ambient_max_C|2|').replace('isolation_kV|3|','isolation_kV|4|')+"""
 tj_max_C|2|-55//125|1|absolute maximum|~
@@ -233,10 +233,10 @@ switching_load_ohm|4|/100/|1||~""",
  gaps={'bandwidth_kHz':'The table gives the cut-off frequency of the FOD814 only.'},
  figures=[(5,3,(9.052,125),*CI,'ctr_pct',1,1,'VCE 5 V, 25 C, one typical part','Figure 8',dict(tol=.012)),(6,0,(3.451,102.4),*CT,'ctr_ratio',1,.01,'IF 5 mA, VCE 5 V, relative to 25 C','Figure 11',dict(tol=.012))],
  parts={**grades(3,RANK,lambda g:f'FOD817{g}SD',lambda r,g:output(3,r),printed='FOD817',pkg=G709,pins=FOUR),
-        **grades(3,'B:130/260 C:200/400',lambda g:f'FOD817{g}',lambda r,g:output(3,r),printed='FOD817',pkg=drawn('DIP-4 (CASE 646CA)',[4.6,6.5,4.6],9,'Through hole: the sheet gives no hole pattern.'),pins=FOUR)})
+        **grades(3,'B:130/260 C:200/400',lambda g:f'FOD817{g}',lambda r,g:output(3,r),printed='FOD817',pkg=drawn('DIP-4 (CASE 646CA)',[6.5,4.6,4.6],9,'Through hole: the sheet gives no hole pattern.'),pins=FOUR)})
 
 M8801 = {'A':('80/120/160','35//230','65/108/150','/0.17/0.40','0.3'),'B':('130/195/260','65//360','90/168/245','/0.17/0.40','0.45'),'C':('200/300/400','100//560','140/238/380','/0.18/0.40','0.75')}
-MFP4 = pack('SSOP-4 (1.27 mm pitch, CASE 100AL)',[2.5,4.4,2.39],6.35,1.27,1.52,.61,4,'7.87 4.83 1.52 0.61 1.27',10,'CASE 100AL land pattern')
+MFP4 = pack('SSOP-4 (1.27 mm pitch, CASE 100AL)',[4.4,2.5,2.39],6.35,1.27,1.52,.61,4,'7.87 4.83 1.52 0.61 1.27',10,'CASE 100AL land pattern')
 F['onsemi/fodm8801a-d'] = dict(maker='onsemi',family='onsemi FODM8801, high-temperature phototransistor optocoupler',revision='December, 2022 − Rev. 7',summary='optocoupler with phototransistor to 125 C, 3.75 kV, 75 V, half-pitch package, current transfer ratio {what}',
  rows=ratings(2,20,6,75,30,('-40','125'),'3,750//').replace('isolation_kV|2|','isolation_kV|3|')+"""
 tj_max_C|2|-40//140|1|absolute maximum
@@ -381,7 +381,7 @@ propagation_delay_on_ns|5|/49/80|1|high to low: IF 2 mA, input resistance 1.68 k
 propagation_delay_off_ns|5|/39/80|1|low to high: IF 2 mA, input resistance 1.68 kohm, 15 pF|~
 dvdt_immunity_V_ns|5|20/25/|1|1000 V, 25 C|~""",
  gaps={'switching_load_ohm':'A totem-pole output: the delays hold with 15 pF.'},
- parts={'TLP2361(TPL,E':dict(printed='TLP2361',pkg=dict(name='SOP-6 (SO6, 5 pins, 11-4L1S)',body_mm=[3.7,4.55,2.1],lands_mm=[x for x in rowgen.dual(6,6.3,1.27,1.2,.8) if str(x[0])!='2'],loc='p. 11 land pattern'),pins='ANODE - CATHODE GND VO VCC')})
+ parts={'TLP2361(TPL,E':dict(printed='TLP2361',pkg=dict(name='SOP-6 (SO6, 5 pins, 11-4L1S)',body_mm=[4.55,3.7,2.1],lands_mm=[x for x in rowgen.dual(6,6.3,1.27,1.2,.8) if str(x[0])!='2'],loc='p. 11 land pattern'),pins='ANODE - CATHODE GND VO VCC')})
 
 
 if __name__=='__main__':

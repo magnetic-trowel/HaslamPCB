@@ -117,7 +117,7 @@
    "src": "ds",
    "loc": "p. 5 electrical characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "max": 125.0,
    "cond": "absolute maximum",
    "src": "ds",
@@ -227,7 +227,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 7 Figure 6",
-   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "TPS22910AYZVR"
   },
   "rds_on_vs_vin": {
    "x": "vin_V",
@@ -265,7 +266,8 @@
    "cond": "typical, 200 mA, 25 C",
    "method": "table",
    "loc": "p. 5 electrical characteristics",
-   "src": "ds"
+   "src": "ds",
+   "same_as": "TPS22910AYZVR"
   }
  },
  "models": [
@@ -287,6 +289,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

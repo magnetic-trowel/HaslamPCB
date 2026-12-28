@@ -18,6 +18,10 @@
   {
    "mpn": "TPS566238PRQFR",
    "note": "own record"
+  },
+  {
+   "mpn": "TPS566238RQFR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -68,19 +72,19 @@
   },
   "theta_ja_K_W": {
    "typ": 89.6,
-   "cond": "JEDEC board; 44 on the maker's evaluation board",
+   "cond": "board not stated in the sheet; 44 on the maker's evaluation board",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 72.2,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 25.0,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
@@ -140,7 +144,7 @@
    "min": 2.0,
    "typ": 3.4,
    "max": 5.3,
-   "cond": "magnitude",
+   "cond": "magnitude, current sinking into the low side",
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
@@ -205,6 +209,13 @@
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 20.0,
+   "cond": "SW; -5.5 to 22 V for 10 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
   "quiescent_uA": {
    "min": 25.0,
    "typ": 50.0,
@@ -228,8 +239,8 @@
    "src": "ds",
    "loc": "p. 5 switching frequency",
    "method": "table",
-   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R_UPPER/R_LOWER), R_UPPER from V_OUT to FB, R_LOWER from FB to ground",

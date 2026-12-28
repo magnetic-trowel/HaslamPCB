@@ -426,10 +426,10 @@
    "src": "ds",
    "loc": "p.1, PDSM"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "junction and storage temperature range",
+   "cond": "junction temperature and storage temperature range, maximum ratings",
    "src": "ds",
    "loc": "p.1, TJ, TSTG"
   },
@@ -2044,6 +2044,10 @@
   {
    "key": "qrr_vs_di_dt",
    "reason": "Qrr and trr only at IF 20 A, 500 A/µs."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "ambiguities": [

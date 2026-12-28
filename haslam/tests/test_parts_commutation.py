@@ -104,6 +104,32 @@ def test_the_source_inductance_goes_by_the_package():
     assert (e.off.lo, e.off.hi) == pytest.approx(((3e-9 + 10e-9) / 2.5, (3e-9 + 50e-9) / 2.5))
 
 
+def test_a_model_of_a_package_with_leads_says_nothing_of_their_inductance():
+    lead, how = C.source_inductance(_fet(package="TO-263", ls_model_nH=(0.47, "")))
+    assert lead == C.source_inductance(_fet(package="TO-263", ls_model_nH=None))[0] and lead[1:] == C.LEADED_LS and "leads" in how
+    assert C.source_inductance(_fet(ls_model_nH=(0.47, "")))[0] == pytest.approx((0.47e-9,) * 3)
+    assert C.leadless_ls()[2] < 1e-9
+
+
+def test_a_name_that_fits_several_mosfets_takes_the_range_over_them(monkeypatch):
+    slow = _fet(qgd_nC=(6.0, ""))
+    lib = {"QX3400A": _fet(), "QX3400B": slow, "QX3400": {**_fet(), "params": {}}, "QX34009": _fet(qgd_nC=(60.0, ""))}
+    lib = {k: {**r, "mpn": k} for k, r in lib.items()}
+    monkeypatch.setattr(B, "_files", lambda kind: {k: k for k in lib})
+    monkeypatch.setattr(B.library, "load", lib.get)
+    B.alike.cache_clear()
+    # the record of the whole number states no charges: it does not hide those that do, and a longer number is another part
+    fits = B.alike("QX3400 SOT-23", ("mosfet",), C.gate)
+    assert [r["mpn"] for r in fits] == ["QX3400A", "QX3400B"]
+    assert [r["mpn"] for r in B.alike("QX3400B", ("mosfet",), C.gate)] == ["QX3400B"] and B.alike("QX3401", ("mosfet",), C.gate) == ()
+    each = [C.commutate(r, _driver(), 10.0) for r in fits]
+    e = C.over(each, [r["mpn"] for r in fits])
+    assert e.known and "AMBIGUOUS" in e.basis and "QX3400A, QX3400B" in e.basis and C.over(each[:1], ["QX3400A"]) is each[0]
+    assert e.overlap.typ == pytest.approx(np.mean([x.overlap.typ for x in each])) and each[0].overlap.typ < e.overlap.typ < each[1].overlap.typ
+    assert (e.overlap.lo, e.overlap.hi) == (each[0].overlap.lo, each[1].overlap.hi)
+    B.alike.cache_clear()
+
+
 def test_a_switch_without_a_record_takes_the_librarys_share_of_mosfets():
     t, d = C.commutate(None, None, 10.0), C.commutate(None, _driver(), 10.0)
     each = [C._typ(x)[0] for g in C.library_gates() for x in [C.sheet(g, 10.0)] if x]

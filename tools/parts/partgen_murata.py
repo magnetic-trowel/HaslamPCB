@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Full records of the parts library (docs/topics/workflow/adding-parts.md) for Murata GRM MLCCs from Murata's own published data.
+"""Full records of the parts library (docs/topics/workflow/adding-parts.md) for Murata GRM, GRT, GCM and GCJ MLCCs from Murata's own published data.
 
     python partgen_murata.py CACHE_DIR PART [PART ...] [--out records/capacitor] [--check]
 
@@ -47,6 +47,8 @@ DERATING = ('Murata marks this part "Volt. & temp. derating recommended product"
 NETLIST_BIASES = (0,3.3,5,12,24,48)
 SERIES_SHEET = 'GRM32EC72A106KE05'            # its Table 2 states the GRM reflow lands by chip size, not by part
 PAUSE_S = 1.0
+DERATED_150C = .5                              # of the rated voltage, end of the derating figure of the X8L(MURATA) sheets
+TWO_ENDS = {'1':"terminal (no polarity; pin numbering is this record's convention)",'2':'terminal'}
 Z_TOL,ESR_TOL = 0.03,0.10                     # largest netlist-to-measurement error accepted, 100 kHz-100 MHz
 UNIT = {'p':1e-12,'n':1e-9,'u':1e-6,'μ':1e-6,'µ':1e-6,'':1.}
 
@@ -216,6 +218,12 @@ def record(part,cache,use=''):
 
     rated,tc = float(row['rvol']),row['tempchar']
     class1 = tc in ('C0G','U2J','X8G','NP0')
+    at_page = next((i for i,p in enumerate(pages[:5]) if 'Temp. coeff. or Cap. Change' in p),1)
+    values = pages[at_page]                                # "Rated Value": p. 2, on automotive sheets p. 3
+    std = re.search(r'Public STD Code[：:]\s*\[(\w+)\(MURATA\)\]',values) if own else None
+    if std:                                                # Murata's own code: near the EIA one, with conditions of its own
+        tc = std[1]+'(MURATA)'
+    halved = own and 'with 50% rated voltage applied' in re.sub(r'\s+',' ',values)
     m = re.fullmatch(r'([\d.]+)([pnuμµ]?)F',row['capacitance_u'])
     cap = sig(float(m[1])*UNIT[m[2]]*1e6,6)
     m = re.search(r'Capacitance\s+([\d.]+)\s*([pnuμµ]?)F to ([\d.]+)\s*([pnuμµ]?)F\s+(\S+ / \S+)',tech)
@@ -232,17 +240,23 @@ def record(part,cache,use=''):
         raise ValueError('rated voltage differs between list, technical data and reference sheet')
     P['rated_V'] = dict(max=rated,cond='rated DC voltage; with AC superimposed, V(peak-to-peak) or V(zero-to-peak), whichever is larger, within rating',
                         src='tech',loc='header row "Rated Volt."; mlcc.csv column rvol')
+    if own and 'Rated Voltage Derating' in values:
+        if not re.search(r'exceeds 125.C',values) or float(row['opetemp-max'])!=150:
+            raise ValueError('voltage derating not understood')
+        P['rated_V']['cond'] = 'rated DC voltage up to 125 C product temperature, above it derated (category_V); '+P['rated_V']['cond'].split('; ',1)[1]
+        P['category_V'] = dict(max=sig(DERATED_150C*rated),cond='highest DC voltage at 150 C product temperature; between 125 and 150 C on the straight line from the rated voltage',src='spec',
+                               loc=f'p. {at_page+1} "Rated Voltage Derating", figure: {100*DERATED_150C:g} % of the rated voltage at 150 C',method='computed')
     m = re.search(r'(\d+)%\s*$',next((l for l in tech.splitlines() if part in l),''))
     if m:
         P['endurance_test_voltage_pct'] = dict(typ=int(m[1]),cond='durability (high-temperature load) test voltage as % of rated, at maximum operating temperature',src='tech',loc='header row "Durability (%Rated Volt.)"')
     P['temperature_min_C'] = dict(min=float(row['opetemp-min']),cond=f'operating temperature, {tc}',src='list',loc='mlcc.csv columns opetemp-min, tempchar')
     P['temperature_max_C'] = dict(max=float(row['opetemp-max']),cond=f'operating temperature, {tc}',src='list',loc='mlcc.csv column opetemp-max')
-    m = re.search(r'(-?\d+) to (\d+) ?%',pages[1])
+    m = re.search(r'(-?\d+) to (\d+) ?%',values)
     if own and m and not class1:
-        P['capacitance_temperature_change_pct'] = dict(min=int(m[1]),max=int(m[2]),cond=f'{tc} over its temperature range, no DC bias, reference 25 C',src='spec',loc='p. 2 "Rated Value" (Temp. coeff. or Cap. Change)')
-    m = re.search(r'(-?\d+) ?(?:\+/-|±) ?(\d+) ?ppm',pages[1])
+        P['capacitance_temperature_change_pct'] = dict(min=int(m[1]),max=int(m[2]),cond=f'{tc} over its temperature range, '+('with 50 % of the rated voltage applied (Murata\'s special characteristic)' if halved else 'no DC bias')+', reference 25 C',src='spec',loc=f'p. {at_page+1} "Rated Value" (Temp. coeff. or Cap. Change)'+(' and its footnote' if halved else ''))
+    m = re.search(r'(-?\d+) ?(?:\+/-|±) ?(\d+) ?ppm',values)
     if own and m and class1:
-        P['capacitance_temperature_coefficient_ppm_C'] = dict(min=int(m[1])-int(m[2]),typ=int(m[1]),max=int(m[1])+int(m[2]),cond=f'{tc}, 25 to 125 C',src='spec',loc='p. 2 "Rated Value" (Temp. coeff. or Cap. Change)')
+        P['capacitance_temperature_coefficient_ppm_C'] = dict(min=int(m[1])-int(m[2]),typ=int(m[1]),max=int(m[1])+int(m[2]),cond=f'{tc}, 25 to 125 C',src='spec',loc=f'p. {at_page+1} "Rated Value" (Temp. coeff. or Cap. Change)')
     m = re.search(r'D\.F\.\s+([\d.]+)\s*\(max',tech)
     if m:
         P['dissipation_factor_fraction'] = dict(max=float(m[1]),cond=ccond,src='tech',loc='section 2 "D.F."')
@@ -266,6 +280,8 @@ def record(part,cache,use=''):
         try:
             data,h,d = cache.get(name,chara_url(part,kind,**param))
             got = curves_of(data)
+            if not got:
+                raise ValueError('empty answer')
         except (ValueError,KeyError,IndexError,urllib.error.HTTPError) as e:
             refused[id] = str(e)[:120]
             return None
@@ -390,7 +406,7 @@ def record(part,cache,use=''):
         why = f'the Murata netlist holds from {floor/1e6:g} MHz (its own Frequency Range) and the measured curves start there'
         P['netlist_frequency_min_MHz'] = dict(min=floor/1e6,cond='lowest frequency the netlist, esr_vs_frequency and impedance_vs_frequency hold for',src='net_dc0',loc='header "Frequency Range"')
     metric,inch = re.match(r'(\d+)M?/(\d+)',row['LWSize_mm_inch']).groups()
-    package = dict(name=f'{inch} ({metric} metric)',body_mm=[L[1],W[1],T[2]],
+    package = dict(name=f'{inch} ({metric} metric)',body_mm=[L[1],W[1],T[2]],pins=dict(TWO_ENDS),
                    lands_mm=[[1,-sig((a+b)/2),0,sig(b),sig(c)],[2,sig((a+b)/2),0,sig(b),sig(c)]],src='spec',
                    loc=f'p. {page} "2. Land Dimensions" Table 2 Reflow Soldering Method, row {label}: a {rng[0][0]} to {rng[0][1]}, b {rng[1][0]} to {rng[1][1]}, c {rng[2][0]} to {rng[2][1]} mm; mid values; a = gap between lands, b = land length along L, c = land width; centre x = (a + b)/2; body height: the maximum')
 
@@ -435,7 +451,7 @@ def record(part,cache,use=''):
               'Murata guarantees no ripple-current rating and recommends a self-heating limit of 20 K (meas p. 11); ripple_current_20K_* are the currents at that limit on Murata\'s board.' if any(k.startswith('ripple') for k in P) else 'No ripple-heating data is published for this part.',
               'Generated by partgen_murata.py.']
     val = f'{cap:g} uF' if cap>=0.1 else f'{cap*1e3:g} nF' if cap>=1e-3 else f'{cap*1e6:g} pF'
-    summary = f'Murata {val} +-{tol:g} % {rated:g} V {tc} MLCC in {inch} ({metric}M)'+(f'; {use}' if use else '')+'. Vendor curves and per-bias netlists from SimSurfing; lands from Murata\'s GRM land table.'
+    summary = f'Murata {val} +-{tol:g} % {rated:g} V {tc} MLCC in {inch} ({metric}M)'+(f", {P['category_V']['max']:g} V at 150 C" if 'category_V' in P else '')+(f'; {use}' if use else '')+'. Vendor curves and per-bias netlists from SimSurfing; lands from Murata\'s '+part[:3]+' land table.'
     model = dict(kind='spice',url=SERVICE+f'ReqType=GetNetList&partnumbers={part}&dc=0&tc=25',
                  note='Murata SPICE netlist (.mod, series R-L-C ladder, "Copyright(C) Murata Manufacturing Co., Ltd."); static small-signal, one per dc=<V> and tc=<degC>. First series capacitor per bias at 25 C: '+', '.join(f'{v:g} V {sig(x*1e6,3):g} uF' for v,x in mains.items())+'. Files not committed.')
     return dict(schema=partlib.SCHEMA,mpn=part,manufacturer='Murata',**{'class':'capacitor'},status='research record',summary=summary,

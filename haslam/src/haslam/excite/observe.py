@@ -88,6 +88,8 @@ def controller_inputs(bd, brief):
     logic or driver supply, a drain or current sense, a strap) is left out: that pin's limit holds there. A converter with its
     switch inside is judged by its overshoot (haslam.excite.evaluate.own_input_pin)."""
     from haslam.circuit.part_limits import limits
+
+    from .beliefs import part_text
     from .receivers import ENABLE_FN
     parts, out = brief.get("parts") or {}, {}
     for st in brief.get("structures") or []:
@@ -107,7 +109,7 @@ def controller_inputs(bd, brief):
             own = [m for m in nets - {n} if any(CTRL_REG.match(f) for f in pins[m])]
             if not set(own) - _fed_by_resistor(bd, n):
                 continue
-            lim = limits(" ".join(str(p.get(k) or "") for k in ("value", "lib_id")))
+            lim = limits(part_text(p))
             top = lim.get("vin_abs") or (lim["vin"][1:] if (lim.get("vin") or (None, None))[1] else (None, None))
             below = lim.get("vin_abs_min") or (None, None)
             out[(ref, n)] = dict(pins=ins, enable=en, abs=top[0], abs_src=top[1], below=None if below[0] is None else -below[0],

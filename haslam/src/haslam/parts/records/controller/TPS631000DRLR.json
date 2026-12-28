@@ -60,19 +60,19 @@
   },
   "theta_ja_K_W": {
    "typ": 132.7,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 43.8,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 27.3,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -208,6 +208,13 @@
    "cond": "effective, VO 1.2 to 3.6 V; 7.95 uF min from 3.6 to 5.3 V",
    "src": "ds",
    "loc": "p. 4 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 7.0,
+   "cond": "LX1 and LX2, less than 10 ns; DC -0.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   }
  },
  "equations": {
@@ -216,8 +223,8 @@
    "src": "ds",
    "loc": "p. 5 switching frequency",
    "method": "table",
-   "check": "2000 kHz: period 500 ns (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "2000 kHz: period 500 ns (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = 0.5 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground",

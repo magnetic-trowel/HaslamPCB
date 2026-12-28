@@ -7,6 +7,7 @@
     vz_V(record, ma, tj)        # typical; from vz_vs_iz, never extrapolated, plus the temperature coefficient
                                 # ValueError names what the record lacks
     subckt(record)              # (SPICE text, [what was assumed]); pins: cathode anode
+                                # ValueError `no simulation model can be built` names what the record lacks; the command prints it and returns 1
 
 The voltage is the nominal one at the test current. A vz_vs_iz curve read from a figure shows one sample of the type, so
 it is scaled to pass through that point; the command says by how much. A record without the curve has a typical voltage at the test current only.
@@ -127,7 +128,7 @@ def impedance(record):
     else:
         for key in ('zzk_ohm','zzk_at_mA'):
             if key not in p:
-                raise ValueError(f"{record['mpn']}: the impedance over current needs zz_vs_iz, a vz_vs_iz that shows it, or {key}: {why(record,key)}")
+                raise ValueError(f"{record['mpn']}: no simulation model can be built from this record; the impedance over current needs zz_vs_iz, a vz_vs_iz that shows it, or {key}: {why(record,key)}")
         v,rs = _through(it,top,p['zzk_at_mA']['typ'],p['zzk_ohm']['max'])
         basis = 'maximum, from the limits of the table; the typical impedance is lower'
     if 'vz_vs_iz' in c and c['vz_vs_iz']['method']=='digitized' and not knee:
@@ -159,11 +160,15 @@ def subckt(record):
         card['TCV'] = -tc*1e-3
     c = curves.get('vf_vs_if')
     if c:
-        (i1,v1),(i2,v2) = [next(q for q in c['points'] if q[0]>=i) for i in (2,10)]
+        i1,v1 = next(q for q in c['points'] if q[0]>=2)
+        i2,v2 = next(q for q in c['points'] if q[0]>=max(10,2*i1))              # a curve may start at 10 mA
         n = max((v2-v1)/(VT*math.log(i2/i1)),1.)
         i3,v3 = c['points'][-1]
         fwd = dict(IS=i2*1e-3/math.expm1(v2/(n*VT)),N=n,RS=max((v3-v2-n*VT*math.log(i3/i2))/((i3-i2)*1e-3),0.))
     else:
+        for key in ('vf_V','vf_at_mA'):
+            if key not in p:
+                raise ValueError(f"{record['mpn']}: no simulation model can be built from this record; the forward drop needs vf_vs_if or {key}: {why(record,key)}")
         assumed.append('forward drop at the table maximum')
         fwd = dict(IS=p['vf_at_mA']['max' if 'max' in p['vf_at_mA'] else 'typ']*1e-3/math.expm1(p['vf_V']['max']/VT),N=1,RS=0)
     c = curves.get('cj_vs_vr')
@@ -204,7 +209,12 @@ def main(argv=None):
     if scaled(r) and abs(scaled(r)[0]-1)>5e-5:
         k,read = scaled(r)
         print(f"* vz_vs_iz scaled by {k-1:+.2%}: the figure reads {read:.4g} V at {r['params']['vz_at_mA']['typ']:g} mA (to {reading_error(r['curves']['vz_vs_iz']):g} V), the nominal voltage is {r['params']['vz_V']['typ']:g} V")
-    print(subckt(r)[0],end='')
+    try:
+        print(subckt(r)[0],end='')
+    except ValueError as e:
+        print(f'* {e}')
+        return 1
+    return 0
 
 
 if __name__=='__main__':

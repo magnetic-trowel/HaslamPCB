@@ -217,42 +217,48 @@
    "cond": "1 Vpp ripple, VIN = VOUT + 1 V; load current not stated",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "AP2127K-1.2TRG1"
   },
   "esr_max_vs_current": {
    "x": "iout_A",
    "y": "esr_ohm",
    "points": [
     [
-     0,
-     50
+     0.0,
+     50.0
     ],
     [
      0.01,
-     50
+     50.0
     ],
     [
      0.02,
-     75
+     75.0
     ],
     [
      0.03,
-     75
+     75.0
+    ],
+    [
+     0.03409,
+     112.0
     ],
     [
      0.04,
-     200
+     200.0
     ],
     [
      0.3,
-     200
+     200.0
     ]
    ],
    "cond": "COUT 1 uF",
    "src": "ds",
    "loc": "p. 11 Region of stable COUT ESR vs. output current, COUT 1 uF",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "AP2127K-1.2TRG1"
   },
   "esr_min_vs_current": {
    "x": "iout_A",
@@ -271,7 +277,8 @@
    "src": "ds",
    "loc": "p. 11 Region of stable COUT ESR vs. output current, COUT 1 uF",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "AP2127K-1.2TRG1"
   },
   "dropout_vs_current": {
    "x": "iout_A",
@@ -282,12 +289,20 @@
      13.58
     ],
     [
+     0.02969,
+     17.67
+    ],
+    [
      0.05138,
      33.14
     ],
     [
      0.09865,
      63.66
+    ],
+    [
+     0.1479,
+     97.37
     ],
     [
      0.2499,
@@ -302,7 +317,7 @@
    "src": "ds",
    "loc": "p. 9 dropout voltage vs. output current, 25 C curve",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -345,7 +360,7 @@
    "src": "ds",
    "loc": "p. 8 quiescent current vs. output current",
    "method": "digitized",
-   "uncertainty": "vector figure; within about 0.2 % of the axis range"
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
   }
  },
  "package": {

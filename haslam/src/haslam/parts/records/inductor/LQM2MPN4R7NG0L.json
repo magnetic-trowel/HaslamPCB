@@ -162,13 +162,15 @@
    "max": 175.0,
    "cond": "DC, 25 °C",
    "src": "list",
-   "loc": "columns dcr, dcr_max; p. 1 ratings table, row LQM2MPN4R7NG0L"
+   "loc": "columns dcr, dcr_max; p. 1 ratings table, row LQM2MPN4R7NG0L",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "irms_A": {
    "max": 1.1,
    "cond": "the only rated current of the sheet: self-heating at most 40 °C (board not stated); for ambient temperatures up to 85 °C, the sheet derates it above",
    "src": "ds",
-   "loc": "p. 1 ratings table, row LQM2MPN4R7NG0L; list column rated_current_temp"
+   "loc": "p. 1 ratings table, row LQM2MPN4R7NG0L; list column rated_current_temp",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "irms_40K_rise_A": {
    "max": 1.1,
@@ -234,7 +236,8 @@
    "min": 20.0,
    "cond": "no DC bias; the served |Z| data end at 25.28 MHz without a clear maximum, still rising",
    "src": "ds",
-   "loc": "p. 1 ratings table, row LQM2MPN4R7NG0L, column Self-resonant frequency (MHz min.)"
+   "loc": "p. 1 ratings table, row LQM2MPN4R7NG0L, column Self-resonant frequency (MHz min.)",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "inductance_1MHz_small_signal_uH": {
    "typ": 4.013,
@@ -343,7 +346,8 @@
    "src": "ss_lc20",
    "loc": "L-Current 20degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 3.8501 µH by: 10 % at 0.0387 A, 20 % at 0.0926 A, 30 % at 0.155 A; 84.4 % at the last point (1.2 A)."
+   "note": "Below the 0 A value 3.8501 µH by: 10 % at 0.0387 A, 20 % at 0.0926 A, 30 % at 0.155 A; 84.4 % at the last point (1.2 A).",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "inductance_vs_current_m55C": {
    "x": "current_A",
@@ -410,7 +414,8 @@
    "src": "ss_lcm55",
    "loc": "L-Current -55degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 2.6999 µH by: 10 % at 0.0518 A, 20 % at 0.112 A, 30 % at 0.175 A; 80.8 % at the last point (1.2 A)."
+   "note": "Below the 0 A value 2.6999 µH by: 10 % at 0.0518 A, 20 % at 0.112 A, 30 % at 0.175 A; 80.8 % at the last point (1.2 A).",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "inductance_vs_current_85C": {
    "x": "current_A",
@@ -477,7 +482,8 @@
    "src": "ss_lc85",
    "loc": "L-Current 85degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 4.5314 µH by: 10 % at 0.0678 A, 20 % at 0.128 A, 30 % at 0.188 A; 86.2 % at the last point (1.2 A)."
+   "note": "Below the 0 A value 4.5314 µH by: 10 % at 0.0678 A, 20 % at 0.128 A, 30 % at 0.188 A; 86.2 % at the last point (1.2 A).",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "inductance_vs_current_125C": {
    "x": "current_A",
@@ -544,7 +550,8 @@
    "src": "ss_lc125",
    "loc": "L-Current 125degC",
    "method": "vendor-data",
-   "note": "Below the 0 A value 3.5646 µH by: 10 % at 0.131 A, 20 % at 0.221 A, 30 % at 0.304 A; 82.6 % at the last point (1.2 A)."
+   "note": "Below the 0 A value 3.5646 µH by: 10 % at 0.131 A, 20 % at 0.221 A, 30 % at 0.304 A; 82.6 % at the last point (1.2 A).",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "temperature_rise_vs_current": {
    "x": "current_A",
@@ -598,7 +605,8 @@
    "cond": "DC; board and ambient not stated by the service",
    "src": "ss_temprisepi",
    "loc": "Temp. rise curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "dcr_vs_temperature": {
    "x": "temperature_C",
@@ -624,7 +632,8 @@
    "cond": "DC",
    "src": "ss_dcrtemp",
    "loc": "DCR-Temp.",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "impedance_vs_frequency": {
    "x": "frequency_MHz",
@@ -874,7 +883,8 @@
    "cond": "no DC bias, small signal; about 60 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 159",
    "src": "ss_z",
    "loc": "|Z| curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "inductance_vs_frequency": {
    "x": "frequency_MHz",
@@ -885,186 +895,59 @@
      4.0643
     ],
     [
-     0.115034,
-     4.0598
-    ],
-    [
-     0.127776,
-     4.0616
-    ],
-    [
-     0.146986,
-     4.0607
-    ],
-    [
-     0.163267,
-     4.0585
-    ],
-    [
-     0.187813,
-     4.0565
-    ],
-    [
-     0.216049,
-     4.053
-    ],
-    [
-     0.239979,
-     4.0525
-    ],
-    [
-     0.276059,
-     4.0513
-    ],
-    [
-     0.306636,
-     4.0477
-    ],
-    [
-     0.352737,
-     4.043
-    ],
-    [
-     0.405769,
-     4.0404
-    ],
-    [
-     0.450712,
-     4.0372
-    ],
-    [
-     0.518474,
-     4.0331
-    ],
-    [
-     0.575901,
-     4.0303
-    ],
-    [
-     0.662485,
-     4.026
-    ],
-    [
-     0.735863,
-     4.0234
-    ],
-    [
-     0.846496,
-     4.0167
-    ],
-    [
-     0.973762,
-     4.014
-    ],
-    [
-     1.08162,
-     4.0101
-    ],
-    [
-     1.24423,
-     4.0046
-    ],
-    [
-     1.38204,
-     4.0035
+     0.710542,
+     4.0247
     ],
     [
      1.58983,
      3.9846
     ],
     [
-     1.82885,
-     3.996
+     3.95122,
+     3.9941
     ],
     [
-     2.03142,
-     3.9955
+     6.45102,
+     4.0593
     ],
     [
-     2.33683,
-     3.9958
+     7.68535,
+     4.1093
     ],
     [
-     2.59566,
-     3.9943
+     9.82002,
+     4.2239
     ],
     [
-     2.9859,
-     3.9948
+     11.2964,
+     4.3309
     ],
     [
-     3.43481,
-     3.9927
-    ],
-    [
-     3.81526,
-     4.0052
-    ],
-    [
-     4.38886,
-     4.0109
-    ],
-    [
-     4.87498,
-     4.0194
-    ],
-    [
-     5.60791,
-     4.0377
-    ],
-    [
-     6.22905,
-     4.057
-    ],
-    [
-     7.16555,
-     4.0907
-    ],
-    [
-     8.24285,
-     4.1358
-    ],
-    [
-     9.15584,
-     4.1854
-    ],
-    [
-     10.5324,
-     4.2754
-    ],
-    [
-     11.699,
-     4.3648
-    ],
-    [
-     13.4578,
-     4.5329
+     12.9947,
+     4.4841
     ],
     [
      15.4811,
      4.7739
     ],
     [
-     17.1958,
-     5.0166
+     17.8086,
+     5.1091
     ],
     [
-     19.7811,
-     5.4194
-    ],
-    [
-     21.9721,
-     5.7601
+     21.2161,
+     5.6552
     ],
     [
      25.2755,
      6.2375
     ]
    ],
-   "cond": "no DC bias, small signal; about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 159",
+   "cond": "no DC bias, small signal; 13 of 159 vendor points, the rest within 0.4% of the lines between them",
    "src": "ss_l",
    "loc": "L-f curve",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPN4R7MG0L"
   },
   "ac_resistance_vs_frequency": {
    "x": "frequency_kHz",
@@ -1073,6 +956,14 @@
     [
      100.0,
      67.28
+    ],
+    [
+     103.564,
+     68.55
+    ],
+    [
+     107.254,
+     69.09
     ],
     [
      111.076,
@@ -1095,8 +986,16 @@
      73.0
     ],
     [
+     132.329,
+     74.78
+    ],
+    [
      137.045,
      74.36
+    ],
+    [
+     141.929,
+     76.29
     ],
     [
      146.986,
@@ -1111,64 +1010,148 @@
      80.99
     ],
     [
+     169.085,
+     83.23
+    ],
+    [
+     181.35,
+     83.93
+    ],
+    [
      187.813,
      86.45
+    ],
+    [
+     201.437,
+     89.03
+    ],
+    [
+     208.615,
+     91.61
     ],
     [
      216.049,
      93.18
     ],
     [
-     239.979,
-     101.0
+     223.749,
+     96.24
     ],
     [
-     276.059,
-     110.5
+     231.722,
+     97.85
+    ],
+    [
+     248.531,
+     103.4
+    ],
+    [
+     285.897,
+     112.5
+    ],
+    [
+     296.085,
+     116.0
     ],
     [
      306.636,
      118.6
     ],
     [
+     328.879,
+     126.1
+    ],
+    [
+     340.599,
+     128.7
+    ],
+    [
      352.737,
      132.9
+    ],
+    [
+     378.325,
+     139.8
     ],
     [
      405.769,
      149.0
     ],
     [
-     450.712,
-     161.4
+     420.228,
+     151.8
+    ],
+    [
+     435.204,
+     157.0
+    ],
+    [
+     500.634,
+     174.9
     ],
     [
      518.474,
      181.6
     ],
     [
-     575.901,
-     203.8
+     556.085,
+     197.3
+    ],
+    [
+     596.424,
+     211.3
+    ],
+    [
+     617.678,
+     216.3
+    ],
+    [
+     639.689,
+     224.8
     ],
     [
      662.485,
      235.7
     ],
     [
+     710.542,
+     246.3
+    ],
+    [
      735.863,
      256.8
+    ],
+    [
+     762.086,
+     264.7
     ],
     [
      846.496,
      295.9
     ],
     [
-     973.762,
-     335.1
+     907.901,
+     313.0
+    ],
+    [
+     1008.46,
+     344.8
+    ],
+    [
+     1044.4,
+     358.5
     ],
     [
      1081.62,
      369.1
+    ],
+    [
+     1120.16,
+     384.2
+    ],
+    [
+     1201.42,
+     410.8
     ],
     [
      1244.23,
@@ -1179,12 +1162,20 @@
      463.6
     ],
     [
-     1589.83,
-     531.3
+     1431.3,
+     483.0
     ],
     [
-     1828.85,
-     608.6
+     1535.12,
+     516.4
+    ],
+    [
+     1646.48,
+     547.6
+    ],
+    [
+     1894.02,
+     629.8
     ],
     [
      2031.42,
@@ -1195,44 +1186,92 @@
      704.2
     ],
     [
+     2178.78,
+     710.9
+    ],
+    [
+     2256.42,
+     741.3
+    ],
+    [
      2336.83,
      759.5
     ],
     [
-     2595.66,
-     848.8
+     2420.1,
+     790.8
+    ],
+    [
+     2506.34,
+     816.4
     ],
     [
      2985.9,
      985.5
     ],
     [
+     3092.31,
+     1035.0
+    ],
+    [
+     3202.5,
+     1061.0
+    ],
+    [
      3434.81,
      1148.0
+    ],
+    [
+     3683.98,
+     1224.0
     ],
     [
      3815.26,
      1291.0
     ],
     [
+     4092.02,
+     1400.0
+    ],
+    [
      4388.86,
      1509.0
+    ],
+    [
+     4545.26,
+     1550.0
+    ],
+    [
+     4707.24,
+     1621.0
     ],
     [
      4874.98,
      1675.0
     ],
     [
-     5607.91,
-     1962.0
+     5048.7,
+     1748.0
     ],
     [
-     6451.02,
-     2336.0
+     5228.62,
+     1794.0
     ],
     [
-     7165.55,
-     2659.0
+     5414.94,
+     1887.0
+    ],
+    [
+     6014.71,
+     2134.0
+    ],
+    [
+     6229.05,
+     2253.0
+    ],
+    [
+     6680.91,
+     2430.0
     ],
     [
      7685.35,
@@ -1241,6 +1280,14 @@
     [
      8242.85,
      3290.0
+    ],
+    [
+     8536.59,
+     3445.0
+    ],
+    [
+     8840.79,
+     3667.0
     ],
     [
      9155.84,
@@ -1255,20 +1302,44 @@
      4568.0
     ],
     [
+     10170.0,
+     4933.0
+    ],
+    [
      10532.4,
      5220.0
+    ],
+    [
+     10907.7,
+     5741.0
+    ],
+    [
+     11296.4,
+     6169.0
     ],
     [
      11699.0,
      6774.0
     ],
     [
+     12115.9,
+     7682.0
+    ],
+    [
      12547.6,
      8439.0
     ],
     [
+     12994.7,
+     9589.0
+    ],
+    [
      13457.8,
      10960.0
+    ],
+    [
+     13937.4,
+     12650.0
     ],
     [
      14434.1,
@@ -1287,12 +1358,24 @@
      24030.0
     ],
     [
+     16604.2,
+     28920.0
+    ],
+    [
      17195.8,
      34590.0
     ],
     [
+     17808.6,
+     42060.0
+    ],
+    [
      18443.3,
      51110.0
+    ],
+    [
+     19100.5,
+     62360.0
     ],
     [
      19781.1,
@@ -1303,12 +1386,20 @@
      91090.0
     ],
     [
+     21216.1,
+     112300.0
+    ],
+    [
      21972.1,
      136800.0
     ],
     [
      22755.1,
      163700.0
+    ],
+    [
+     23566.0,
+     198400.0
     ],
     [
      24405.8,
@@ -1319,10 +1410,11 @@
      282800.0
     ]
    ],
-   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); about 45 vendor points spaced evenly in log f, and those that straight lines need to stay within 2 % of all 159",
+   "cond": "no DC bias, small signal; series resistance (DCR, winding AC and core loss together); 114 of 159 vendor points, the rest within 0.4% of the lines between them",
    "src": "ss_acrf",
    "loc": "ACR-f",
-   "method": "vendor-data"
+   "method": "vendor-data",
+   "same_as": "LQM2MPN4R7MG0L"
   }
  },
  "loss_model": {

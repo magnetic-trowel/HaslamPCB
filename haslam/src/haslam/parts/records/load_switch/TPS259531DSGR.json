@@ -147,7 +147,7 @@
    "6": "FLT",
    "7": "ILM",
    "8": "GND",
-   "9": "thermal pad"
+   "9": "GND (exposed pad)"
   },
   "src": "ds",
   "loc": "p. 47 DSG0008A land pattern"
@@ -298,9 +298,9 @@
    "src": "ds",
    "loc": "p. 6 thermal characteristics"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 9.8,
-   "cond": "DSG",
+   "cond": "DSG, case bottom",
    "src": "ds",
    "loc": "p. 6 thermal characteristics"
   },
@@ -355,7 +355,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 10 Figure 3",
-   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "TPS259520DSGR"
   },
   "rds_on_vs_vin": {
    "x": "vin_V",
@@ -377,7 +378,8 @@
    "cond": "typical, 25 C; the table has one value to 4 V and one from 4 to 18 V",
    "method": "table",
    "loc": "p. 7 electrical characteristics",
-   "src": "ds"
+   "src": "ds",
+   "same_as": "TPS259520DSGR"
   }
  },
  "equations": {

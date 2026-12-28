@@ -4,7 +4,7 @@
  "manufacturer": "WEMOS (module core: Espressif ESP8266EX)",
  "class": "module",
  "status": "board record",
- "match": "(?i)WEMOS_?D1_?mini",
+ "match": "(?i)(?<!32-)WEMOS[-_ ]?D1[-_ ]?mini",
  "library": "wemos-d1-mini.pdf",
  "sources": [
   {
@@ -14,6 +14,14 @@
    "revision": "Version 7.1",
    "retrieved": "2026-11-17",
    "sha256": "3a038e2fd3040ad06d95d41b16afc8292090339e9f8e728ce46a83db439cecf1"
+  },
+  {
+   "id": "ds2",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bb52afb9b0bdd84eff3377bbb6814e0f.pdf",
+   "revision": "ESP-12F (ESP8266MOD) data sheet Version V1 (LCSC-hosted copy of the Ai-Thinker document)",
+   "retrieved": "2026-12-24",
+   "sha256": "c6159c24ed91d4b8d62215c337df8eedc2045296b099f4f724f281cd62fc221e"
   }
  ],
  "params": {
@@ -31,10 +39,10 @@
    "loc": "p. 7, Table 1-1 Overview"
   },
   "supply_max_A": {
-   "typ": 0.17,
-   "cond": "TX 802.11b CCK 11 Mbps, POUT=+17 dBm",
-   "src": "ds",
-   "loc": "p. 25, Power consumption"
+   "typ": 0.5,
+   "cond": "continuous transmission: peak 500 mA, as the ESP-12F data sheet prints it for a module with the same ESP8266EX",
+   "src": "ds2",
+   "loc": "ESP-12F data sheet p. 6, feature table"
   },
   "tj_limit_C": {
    "max": 125,
@@ -43,6 +51,17 @@
    "loc": "p. 7, Table 1-1 Overview"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only. The own sheet: TX 802.11b CCK 11 Mbps, POUT=+17 dBm (p. 25, Power consumption). The own sheet prints transmission as an average over the duty cycle; the peak within a packet is that of the ESP-12F sheet, whose module carries the same chip. The ESP-07S and ESP-12S sheets print 500 mA too, the ESP-01S sheet 300 mA.",
+   "used": "the stated average as nominal, the transmit peak as the high end."
+  }
+ ],
  "notes": [
   "WEMOS publishes no PDF datasheet for the D1 mini board; the SoC datasheet is recorded instead. The 'light' D1 mini symbol is only a footprint/connector; board-level regulator and USB-serial currents are not covered. body size not stated in the datasheet"
  ]

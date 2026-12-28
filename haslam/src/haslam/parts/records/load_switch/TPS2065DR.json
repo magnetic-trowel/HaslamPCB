@@ -184,7 +184,7 @@
    "src": "ds",
    "loc": "p. 7 electrical characteristics"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 1.1,
    "typ": 1.5,
    "max": 1.9,
@@ -315,7 +315,8 @@
    "cond": "typical, 1 A; the 3.3 and 5 V values are one row",
    "method": "table",
    "loc": "p. 6 electrical characteristics",
-   "src": "ds"
+   "src": "ds",
+   "same_as": "TPS2061DGNR"
   }
  },
  "gaps": [
@@ -334,6 +335,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only the current into a short, current_short_A"
   }
  ]
 }

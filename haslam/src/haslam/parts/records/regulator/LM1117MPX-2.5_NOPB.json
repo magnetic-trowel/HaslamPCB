@@ -63,7 +63,7 @@
   "tj_max_C": {
    "min": 0.0,
    "max": 125.0,
-   "cond": "LM1117; the LM1117I starts at -40 C",
+   "cond": "recommended operating conditions; LM1117; the LM1117I starts at -40 C",
    "src": "ds",
    "loc": "p. 4 electrical characteristics table"
   },
@@ -73,7 +73,7 @@
    "src": "ds",
    "loc": "p. 4 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 42.5,
    "cond": "DCY, case top",
    "src": "ds",
@@ -222,7 +222,8 @@
    "cond": "typ 25 C, max 0 to 125 C, output 100 mV low",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM1117DTX-1.8/NOPB"
   },
   "dropout_max_vs_current": {
    "x": "iout_A",
@@ -244,7 +245,8 @@
    "cond": "typ 25 C, max 0 to 125 C, output 100 mV low",
    "src": "ds",
    "loc": "p. 6 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM1117DTX-1.8/NOPB"
   },
   "dropout_vs_current_model": {
    "x": "iout_A",
@@ -270,7 +272,8 @@
    "cond": "dropout table of the model, constant outside it, typical",
    "src": "model",
    "loc": "LM1117_N_2P5_TRANS.LIB: the DROP table",
-   "method": "model"
+   "method": "model",
+   "same_as": "LM1117DTX-2.5/NOPB"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
@@ -316,7 +319,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "LM1117_N_2P5_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "LM1117DTX-2.5/NOPB"
   }
  },
  "models": [

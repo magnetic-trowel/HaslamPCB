@@ -1918,7 +1918,8 @@
    "src": "net_dc0",
    "loc": "Re Z(f) from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.01 % (at 43.6 MHz), ESR 0.12 % (at 97.5 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.01 % (at 43.6 MHz), ESR 0.12 % (at 97.5 MHz)",
+   "same_as": "GRM155R61H222KA01"
   },
   "impedance_vs_frequency": {
    "x": "frequency_Hz",
@@ -2329,7 +2330,8 @@
    "src": "net_dc0",
    "loc": "|Z(f)| from the Murata netlist for this DC bias, all elements",
    "method": "model",
-   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.01 % (at 43.6 MHz), ESR 0.12 % (at 97.5 MHz)"
+   "uncertainty": "model of the measured part; checked against the SimSurfing |Z| and R curves at the same bias, 0.1-100 MHz: max deviation |Z| 0.01 % (at 43.6 MHz), ESR 0.12 % (at 97.5 MHz)",
+   "same_as": "GRM155R61H222KA01"
   },
   "esr_vs_frequency_dc3p3V": {
    "x": "frequency_Hz",
@@ -6401,6 +6403,17 @@
   {
    "key": "temperature_rise_vs_ripple_current",
    "reason": "SimSurfing serves no data for this query ('data')"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "impedance_vs_frequency",
+    "esr_vs_frequency"
+   ],
+   "says": "The maker serves the same curve for GRM155R61H222KA01 (X5R, 50 V), of the same case and capacitance.",
+   "used": "the curve as served for this part (X7R, 50 V); it may be that of the other part, or both may be one chip"
   }
  ],
  "notes": [

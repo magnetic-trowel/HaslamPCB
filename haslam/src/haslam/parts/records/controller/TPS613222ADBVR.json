@@ -14,6 +14,18 @@
   {
    "mpn": "TPS613221ADBVR",
    "note": "own record"
+  },
+  {
+   "mpn": "TPS613223ADBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS613226ADBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61322DBZR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -50,13 +62,6 @@
    "src": "ds",
    "loc": "p. 4 Absolute Maximum Ratings"
   },
-  "vout_V": {
-   "min": 1.8,
-   "max": 5.5,
-   "cond": "output range of the family",
-   "src": "ds",
-   "loc": "p. 4 Specifications"
-  },
   "inductor_uH": {
    "min": 0.7,
    "typ": 2.2,
@@ -89,19 +94,19 @@
   },
   "theta_ja_K_W": {
    "typ": 189.7,
-   "cond": "JEDEC board, DBV",
+   "cond": "board not stated in the sheet, DBV",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 109.4,
-   "cond": "JEDEC board, DBV",
+   "cond": "board not stated in the sheet, DBV",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 56.5,
-   "cond": "JEDEC board, DBV",
+   "cond": "board not stated in the sheet, DBV",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -130,6 +135,13 @@
    "cond": "",
    "src": "ds",
    "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   },
   "output_V": {
    "min": 4.85,
@@ -214,6 +226,10 @@
   }
  ],
  "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "fixed output, see output_V; the 1.8 to 5.5 V of the sheet is the range of the family"
+  },
   {
    "key": "clock_kHz",
    "reason": "hysteretic control has no clock; see clock_setting"

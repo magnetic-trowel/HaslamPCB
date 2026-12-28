@@ -29,7 +29,9 @@ from pathlib import Path
 import numpy as np
 
 import figcurves
+import figread
 import figvec
+import modelcheck
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 import spicefet
@@ -52,8 +54,8 @@ _Q5B = _so8(-2.77,1.372,.71,3.161,.59,.941,3.85,4.52,1.27)
 
 def q3a(outline,pattern,polarity='N',drawing='7.2 Q3A Recommended PCB Pattern'):
     return dict(name=f'Q3A (VSONP DNH, SON 3.3 x 3.3 mm, 8 pins + exposed {"drain" if polarity=="N" else "source"} pad)',
-        body_mm=[3.0,3.15,.9],pins=_N8 if polarity=='N' else _P8,lands_mm=_Q3A,src='ds',
-        loc=f'body_mm = [x, y, height] in land coordinates: moulded body 2.9-3.1 by 3.05-3.25 without flash, 3.5 max over the leads, '
+        body_mm=[3.15,3.0,.9],pins=_N8 if polarity=='N' else _P8,lands_mm=_Q3A,src='ds',
+        loc=f'body_mm = [y, x, height] in land coordinates, the longer side first: moulded body 3.05-3.25 by 2.9-3.1 without flash, 3.5 max over the leads, '
             f'0.9 max high (package outline, p. {outline}). Lands from {drawing}, p. {pattern}: pins 1-4 0.600 x 0.300 at pitch 0.650, '
             f'centred 1.550 left of the package centre; pad body 1.775 x 2.450 from 0.560 left of it, with 0.635 x 0.300 fingers. '
             f'These are solder mask openings (the drawing puts metal under the mask). Pin 1 at top left, y down, as drawn. {_ONE} Pin functions from the Top View on p. 1.')
@@ -129,17 +131,17 @@ def q3(outline,pattern):
 
 
 def kcs(outline,pattern):
-    return dict(name='TO-220 (KCS0003B), 3 leads, drain tab',body_mm=[10.16,4.55,15.45],pins={'1':'G','2':'D (and the tab)','3':'S'},
+    return dict(name='TO-220 (KCS0003B), 3 leads, drain tab',body_mm=[10.16,4.7,15.75],pins={'1':'G','2':'D (and the tab)','3':'S'},
         lands_mm=[[1,-2.54,0,1.7,1.7],[2,0,0,1.7,1.7],[3,2.54,0,1.7,1.7]],src='ds',
-        loc=f'body_mm = [width, thickness, height without the leads]: 9.96-10.36, 4.4-4.7, tab 6.1-6.5 plus case 9.05-9.25 (middles; KCS0003B package outline, p. {outline}). '
+        loc=f'body_mm = [width, thickness, height without the leads]: width 9.96-10.36 (middle); maximum thickness 4.7 and maximum height, tab 6.5 plus case 9.25 (KCS0003B package outline, p. {outline}). '
             f'Through-hole lands from the KCS0003B example board layout (drawing 4222214/B, 08/2018), p. {pattern}: 1.7 mm copper with a 1.2 mm hole at pitch 2.54, '
             f'pin 1 square, pins 2 and 3 round. Pin functions from the symbol on p. 1.')
 
 
 def ktt(outline,pattern):
-    return dict(name='TO-263 (D2PAK, KTT0002A), 2 leads and drain tab',body_mm=[9.15,10.16,4.55],pins={'1':'G','2':'D (and the tab, land 4 of the drawing)','3':'S'},
+    return dict(name='TO-263 (D2PAK, KTT0002A), 2 leads and drain tab',body_mm=[10.16,9.15,4.7],pins={'1':'G','2':'D (and the tab, land 4 of the drawing)','3':'S'},
         lands_mm=[[1,-6.9,-2.54,3.82,1.05],[3,-6.9,2.54,3.82,1.05],[2,3.4,0,7.48,8.55]],src='ds',
-        loc=f'body_mm = [x, y, height]: moulded case 9.05-9.25 (the tab reaches 1.17-1.40 further) by 10.06-10.26, 4.4-4.7 high; 14.7-15.5 over leads and tab (middles; KTT0002A package outline, p. {outline}). '
+        loc=f'body_mm = [L, W, H], L along y of the lands: moulded case 10.06-10.26 by 9.05-9.25 (the tab reaches 1.17-1.40 further), middles, 4.7 high at most; 14.7-15.5 over leads and tab (KTT0002A package outline, p. {outline}). '
             f'Lands from the KTT0002A example board layout (drawing 4222117/D, 08/2025), p. {pattern}: leads 3.82 x 1.05 at 5.08, 6.9 left of the package centre line, tab 7.48 x 8.55, centre 3.4 right of it. '
             f'The tab is land 4 in the drawing; it is stored as 2, because lead 2 is cut short, has no land and is the same metal. Pin 1 at top left, y down, as drawn. Pin functions from the symbol on p. 1.')
 
@@ -268,9 +270,9 @@ PARTS.update({
 })
 # Two equal transistors: every value is for one of them. `one` names the FETs. No case current or power is printed for the 2 x 2 mm package.
 def nd(outline,pattern,given):
-    return dict(name='SO-8 (SOIC D, 5 x 6 mm, 8 pins), dual',body_mm=[3.9,4.9,1.75],pins={'1':'S1','2':'G1','3':'S2','4':'G2','5':'D2','6':'D2','7':'D1','8':'D1'},
+    return dict(name='SO-8 (SOIC D, 5 x 6 mm, 8 pins), dual',body_mm=[4.9,3.9,1.75],pins={'1':'S1','2':'G1','3':'S2','4':'G2','5':'D2','6':'D2','7':'D1','8':'D1'},
         lands_mm=[[n,x*2.7,y*1.27,1.55,.6] for n,x,y in ((1,-1,-1.5),(2,-1,-.5),(3,-1,.5),(4,-1,1.5),(5,1,1.5),(6,1,.5),(7,1,-.5),(8,1,-1.5))],src='ds',
-        loc=f'body_mm = [x, y, height] in land coordinates: 3.80-4.00, 4.80-5.00, 1.75 max (package drawing, p. {outline}). Lands from {given}, p. {pattern}: 0.60 x 1.55 at pitch 1.27, rows 5.40 between centres. '
+        loc=f'body_mm = [y, x, height] in land coordinates, the longer side first: 4.80-5.00, 3.80-4.00, 1.75 max (package drawing, p. {outline}). Lands from {given}, p. {pattern}: 0.60 x 1.55 at pitch 1.27, rows 5.40 between centres. '
             'Pin 1 at top left, y down. Pin functions from the Top View on p. 1.')
 
 
@@ -291,8 +293,6 @@ LATER = [k for k,f in PARTS.items() if 'polarity' not in f]
 for _k in LATER:
     PARTS[_k] = {'polarity':'N','tina':None,**PARTS[_k]}
 EXACT = 'vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; '
-LIN,LOG = EXACT+'about +/-0.3 % of full scale',EXACT+'about +/-1 % of value on the log axis'
-GRID = [0,.25,.5,.75,1,1.5,2,2.5,3,3.5,4,5,6,7,7.5,8,8.5,9,9.5,10,10.5,11,12,13.5,14,15,16,18,20,22,24,25,26,28,30,33,36,40,45,48,50,55,60,65,70,75,80,85,90,95,100]
 
 
 def sig(x,n=4):
@@ -523,6 +523,9 @@ def record(mpn,cache):
         else:
             a,b,c,*d = re.fullmatch(r'(\w+) \(([^,]+), ([^,]+), (.*)\)',package['name']).groups()
             package['name'],family = f'{c} ({a}, {b}), {d[0]}',f"Texas Instruments NexFET {{vds:g}} V {f['polarity']}-channel power MOSFETs"
+    if mpn in LATER and package['body_mm'][0]<package['body_mm'][1]:
+        l,w,h = package['body_mm']
+        package.update(body_mm=[w,l,h],loc=package['loc'].replace('body_mm = [x, y, height] in land coordinates: ','body_mm = [L, W, H], L along y of the lands; first across x, then y: '))
     if mpn in LATER and not re.search(r'\b7\.1\s',whole):
         package['loc'] = re.sub(r'\b7\.\d(?:\.\d)? (?=Q\d|Recommended)','',package['loc'])
     shift = f.get('shift',0)                         # sheets that number the thermal impedance as Figure 2
@@ -561,7 +564,11 @@ def record(mpn,cache):
     v0,current,t0,m0 = rds[0]
     qv,qi = cond['q']
     C,notes,gaps_dual,vth_id = {},[],[],'ID 250 uA'
-    def curve(key,x,y,points,condition,k,uncertainty,**more):
+    def curve(key,x,y,points,condition,k,scale=1.,**more):
+        g = fig(k)
+        points,e = figread.fewer([(a,b/scale) for a,b in points],g)
+        uncertainty = EXACT+'; '.join(f"{'logarithmic' if g[v]=='log' else 'linear'} {v}" for v in 'xy')+'; '+figread.said(e)
+        points = [(a,b*scale) for a,b in points]
         pts = [[sig(max(a,0) if abs(a)<2e-3 else a),sig(max(b,0) if abs(b)<3e-3 else b)] for a,b in points]
         pts = [q for k,q in enumerate(pts) if not k or q[0]>pts[k-1][0]]   # vertices closer than the rounding
         C[key] = dict(x=x,y=y,points=pts,cond=condition,method='digitized',src='ds',loc=where(k),uncertainty=uncertainty,**more)
@@ -597,59 +604,59 @@ def record(mpn,cache):
         if abs(at(warm[v],25)-1)>.03:
             raise ValueError(f'{mpn}: {name(8)} is {at(warm[v],25):.3f} at 25 C')
         curve('rds_on_vs_temperature'+('' if v==vt else '_vgs'+volts(v)),'temperature_C','rds_on_normalized_ratio',warm[v],
-              f'VGS {v:g} V, ID {drawn[8]:g} A; x = case temperature TC; normalized to 25 C',8,LIN)
+              f'VGS {v:g} V, ID {drawn[8]:g} A; x = case temperature TC; normalized to 25 C',8)
     cap = {}
     for k,key,what in (('Coss','capacitance_vs_vds','Coss = Cds + Cgd'),('Ciss','ciss_vs_vds','Ciss = Cgd + Cgs'),('Crss','crss_vs_vds','Crss = Cgd')):
-        full = cap[k] = trace(fig(5),k+'=')
+        full,scale = figcurves.dense(trace(fig(5),k+'='),fig(5)),1.
+        cap[k] = full
         if mpn in LATER and at(full,cond['cap'])<.02*ec[k.lower()][0]:
             if 'nF' not in page(pdf,figs[3][0]):
                 raise ValueError(f'{mpn}: {name(5)} is off the table and not in nF')
-            full = cap[k] = [(x,y*1000) for x,y in full]
+            scale = 1000.
+            full = cap[k] = [(x,y*scale) for x,y in full]
         if mpn in LATER and not (.3 if k=='Crss' else .7)<at(full,cond['cap'])/ec[k.lower()][0]<(3 if k=='Crss' else 1.4):
             raise ValueError(f"{mpn}: {k} reads {at(full,cond['cap']):.4g}, table {ec[k.lower()][0]:g}")
-        thin = full
-        if len(full)>100:
-            thin = [tuple(q) for q in figvec.sample(full,[full[0][0]]+[g for g in GRID if full[0][0]<g<full[-1][0]]+[full[-1][0]],logy=True)]
-            worst = max(abs(at(thin,x)/y-1) for x,y in full)
-            if worst>.06:
-                notes.append(f'{key}: the printed trace is thinned to {len(thin)} points; linear interpolation between them is up to {worst:.0%} off the trace.')
         rated,got = ec[k.lower()][0],at(full,cond['cap'])
         note = f"at {cond['cap']:g} V the curve reads {got:.3g} pF vs EC typ {rated:g}"
         if full[0][0]>.01:
             note += f'; the printed trace starts at {full[0][0]:.2f} V'
         if abs(got/rated-1)>.1:
             note += f' ({got/rated-1:+.0%}: the figure and the table disagree)'
-        curve(key,'vds_V',k.lower()+'_pF',thin,what+'; the figure states no bias or frequency; the EC rows are at VGS 0 V, f 1 MHz',5,LOG,note=note)
+        curve(key,'vds_V',k.lower()+'_pF',full,what+'; the figure states no bias or frequency; the EC rows are at VGS 0 V, f 1 MHz',5,scale,note=note)
     gate = trace(fig(4))
     qgd,qgs = ec['qgd'][0],ec['qgs'][0]
     plateau = at(gate,qgs+qgd/2)
     says = lambda v,t:(f'{inverse(gate,v):.3g} nC at {v:g} V (EC {t:g} typ)' if v<=gate[-1][1]+.01 else
                        f'the trace ends at {gate[-1][1]:.2f} V, {gate[-1][0]:.3g} nC (EC {t:g} typ at {v:g} V)')
-    curve('gate_charge','gate_charge_nC','vgs_V',gate,f'VDS {qv:g} V, ID {drawn[4]:g} A, TA 25 C',4,LIN,note='; '.join(says(q[0],q[1]) for q in ec['qg']))
+    for j,(v,t,*_) in enumerate(ec['qg']):
+        if v<=gate[-1][1]+.01 and abs(inverse(gate,v)/t-1)>.1:
+            notes.append(f"{'qg_nC' if j==0 else f'qg_{volts(v)}_nC'}: at {v:g} V the gate_charge curve reads {inverse(gate,v):.3g} nC, the table gives {t:g} nC typ ({inverse(gate,v)/t-1:+.0%}): the figure and the table disagree.")
+    curve('gate_charge','gate_charge_nC','vgs_V',gate,f'VDS {qv:g} V, ID {drawn[4]:g} A, TA 25 C',4,note='; '.join(says(q[0],q[1]) for q in ec['qg']))
     r25,r125 = trace(fig(7),'TC=25'),trace(fig(7),'TC=125')
     seen = [(r[0],at(r25,r[0]),r[2]) for r in rds if r25[0][0]<=r[0] and r[1]==current]
-    curve('rds_on_vs_vgs_25C','vgs_V','rds_on_mohm',r25,f'ID {drawn[7]:g} A, TC 25 C',7,LIN,
+    curve('rds_on_vs_vgs_25C','vgs_V','rds_on_mohm',r25,f'ID {drawn[7]:g} A, TC 25 C',7,
           note='; '.join(f'{v:g} V reads {g:.3g} mohm vs EC typ {t:g}'+(f' ({g/t-1:+.0%}: the figure and the table disagree)' if abs(g/t-1)>.1 else '') for v,g,t in seen))
-    curve('rds_on_vs_vgs_125C','vgs_V','rds_on_mohm',r125,f'ID {drawn[7]:g} A, TC 125 C',7,LIN)
+    curve('rds_on_vs_vgs_125C','vgs_V','rds_on_mohm',r125,f'ID {drawn[7]:g} A, TC 125 C',7)
     vth = trace(fig(6))
     if abs(at(vth,25)/ec['vth'][1]-1)>.1:
-        notes.append(f"{name(6)} reads VGS(th) {at(vth,25):.2f} V at 25 C; the EC table gives {ec['vth'][1]:g} V typ.")
-    curve('threshold_vs_temperature','temperature_C','vgs_th_V',vth,vth_id+'; x = case temperature TC',6,LIN)
+        notes.append(f"{name(6)} reads VGS(th) {at(vth,25):.2f} V at 25 C; the EC table gives {ec['vth'][1]:g} V typ (vgs_th_V, threshold_vs_temperature): the figure and the table disagree.")
+    curve('threshold_vs_temperature','temperature_C','vgs_th_V',vth,vth_id+'; x = case temperature TC',6)
     d25 = trace(fig(9),'TC=25')
     vsd = inverse(d25,current)
-    curve('body_diode_25C','vsd_V','source_current_A',d25,'TC 25 C (typical)',9,EXACT+'about +/-0.003 V',note=f"at {current:g} A the curve reads {vsd:.2f} V vs EC typ {ec['vsd'][0]:g}")
-    curve('body_diode_125C','vsd_V','source_current_A',trace(fig(9),'TC=125'),'TC 125 C (typical)',9,EXACT+'about +/-0.003 V')
+    curve('body_diode_25C','vsd_V','source_current_A',d25,'TC 25 C (typical)',9,note=f"at {current:g} A the curve reads {vsd:.2f} V vs EC typ {ec['vsd'][0]:g}")
+    curve('body_diode_125C','vsd_V','source_current_A',trace(fig(9),'TC=125'),'TC 125 C (typical)',9)
     told = 'VDS 5 V'
     if not re.search(r'VDS ?= ?-?5 ?V',page(pdf,figs[1][0])):
         if mpn not in LATER or re.search('DS ?=',inside[3]):
             raise ValueError(f'{mpn}: transfer curve is not at VDS 5 V')
         told = 'the figure names no VDS'
-    curve('transfer_25C','vgs_V','id_A',trace(fig(3),'TC=25'),told+', TC 25 C',3,LIN)
+    curve('transfer_25C','vgs_V','id_A',trace(fig(3),'TC=25'),told+', TC 25 C',3)
     silicon_curve = mpn in LATER and any(l.startswith('Silicon') for _,l in fig(last)['legend'])
-    curve('drain_current_vs_case_temperature','case_temperature_C','id_max_A',trace(fig(last),'Silicon' if silicon_curve else None),'maximum continuous drain current'+(', silicon limited (the figure also draws the package limit)' if silicon_curve else ''),last,LIN)
+    curve('drain_current_vs_case_temperature','case_temperature_C','id_max_A',trace(fig(last),'Silicon' if silicon_curve else None),'maximum continuous drain current'+(', silicon limited (the figure also draws the package limit)' if silicon_curve else ''),last)
 
     p = {}
     table,ratings,thermal = head(1,'Electrical Characteristics')+f', p. {tp}','Absolute Maximum Ratings, p. 1',head(2,'Thermal Information' if re.search('Thermal Information',whole,re.I) else 'Thermal Characteristics')
+    thermal += f", p. {next(k for k in range(1,tp+3) if re.search(r'RθJ[ACL] .*(?:[0-9]|°C/W)',page(pdf,k)) and re.search('(?i)thermal (information|characteristics)',page(pdf,k)))}"
     def put(key,condition,loc=table,src='ds',method=None,**v):
         p[key] = {**{k:x for k,x in v.items() if x is not None},'cond':condition,'src':src,'loc':loc,**({'method':method} if method else {})}
     span = lambda v:dict(typ=v[0],max=v[1] if len(v)>1 else None)
@@ -763,13 +770,13 @@ def record(mpn,cache):
         check=f"V_DR {drive:g} V, V_pl {plateau:.2f} V, Qgd {qgd:g} nC, RG {rg:g} ohm, assumed driver 1.5 ohm up and down: t_r ~ {up:.2g} ns, t_f ~ {down:.2g} ns; P_RR at {vo:g} V, 500 kHz = {ec['qrr'][0]*vo*.5:.0f} mW",
         note=f'Estimate only: excludes Coss and loop inductance. Data sheet switching times are at {sw}.'))
     if abs(q5/qoss-1)>.05:
-        notes.append(f'Integrating the {name(5)} Coss curve to {vo:g} V gives {q5:.3g} nC; the EC table gives {qoss:g} nC typ ({q5/qoss-1:+.0%}). Both are recorded; they are not reconciled.')
+        notes.append(f'Integrating the {name(5)} Coss curve to {vo:g} V gives {q5:.3g} nC (qoss_fig5_nC); the EC table gives {qoss:g} nC typ (qoss_nC, {q5/qoss-1:+.0%}): '+('the figure and the table disagree.' if abs(q5/qoss-1)>.1 else 'both are recorded.'))
     if m:
         stored = (m['tt'] or 0)*current*1e9
         notes.append((f"The PSpice body diode has TT {m['tt']*1e9:g} ns, i.e. about {stored:.3g} nC of stored charge at {current:g} A," if m['tt'] else 'The PSpice body diode sets no transit time, so it stores no charge,')+
-            f" against the EC Qrr of {ec['qrr'][0]:g} nC: a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.")
+            f" against the EC Qrr of {ec['qrr'][0]:g} nC: the model and the data sheet disagree, and a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.")
         if not .7*rg<=m['rg']<=1.5*rg:
-            notes.append(f"The PSpice gate resistance is {m['rg']:g} ohm; the EC table gives {rg:g} ohm typ"+(f" / {ec['rg'][1]:g} max." if len(ec['rg'])>1 else '.'))
+            notes.append(f"The PSpice gate resistance is {m['rg']:g} ohm (rg_model_ohm); the EC table gives {rg:g} ohm typ"+(f" / {ec['rg'][1]:g} max" if len(ec['rg'])>1 else '')+' (rg_ohm): the model and the data sheet disagree.')
     if lowest==6:
         notes.append('Not specified for 4.5-5 V gate drive: the lowest RDS(on) row is VGS 6 V. rds_on_mohm is that 6 V row and qg_nC the 10 V row, so do not multiply the two as if they shared a gate voltage; qg_6V_nC is read from the gate-charge figure.')
     if not n:
@@ -826,7 +833,7 @@ def main(argv=None):
     for mpn in PARTS if 'all' in a.part else a.part:
         rec,lib,subckt = record(mpn,a.cache)
         path = a.out/f'{mpn}.json'
-        problems = partlib.check(partlib.annotate(rec),path)
+        problems = partlib.check(modelcheck.state(rec),path)
         if problems:
             raise SystemExit(f'{mpn}: {problems}')
         partlib.write(path,rec)

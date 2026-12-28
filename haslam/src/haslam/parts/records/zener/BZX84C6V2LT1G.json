@@ -111,10 +111,10 @@
    "src": "ds",
    "loc": "p. 2 thermal characteristics"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -65.0,
    "max": 150.0,
-   "cond": "junction and storage",
+   "cond": "junction and storage temperature, maximum ratings",
    "src": "ds",
    "loc": "p. 2 ratings"
   },
@@ -161,7 +161,8 @@
    "loc": "p. 5 figure 3 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "BZX84B6V2LT1G"
   },
   "vz_vs_iz": {
    "x": "iz_mA",
@@ -207,7 +208,8 @@
    "src": "ds",
    "method": "computed",
    "loc": "p. 5 figure 3 of the page and p. 3 electrical characteristics",
-   "cond": "25 C at the junction, typical: nominal voltage at 5 mA plus the integral of zz_vs_iz"
+   "cond": "25 C at the junction, typical: nominal voltage at 5 mA plus the integral of zz_vs_iz",
+   "same_as": "BZX84B6V2LT1G"
   },
   "cj_vs_vr": {
    "x": "vr_V",
@@ -230,7 +232,8 @@
    "loc": "p. 6 figure 1 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "BZX84B6V2LT1G"
   },
   "vf_vs_if": {
    "x": "if_mA",
@@ -293,7 +296,8 @@
    "loc": "p. 5 figure 4 of the page",
    "src": "ds",
    "method": "digitized",
-   "uncertainty": "2 % of the axis"
+   "uncertainty": "2 % of the axis",
+   "same_as": "BZX84B10LT1G"
   }
  },
  "package": {
@@ -342,6 +346,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ]
 }

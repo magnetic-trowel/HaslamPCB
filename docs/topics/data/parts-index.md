@@ -4,7 +4,7 @@
 # Parts index: every full record of the parts library with its key ratings and JLCPCB tier
 
 Scope: one row per record in `haslam/src/haslam/parts/records/`: identity, package, key ratings, JLCPCB library tier and part code, required-fact coverage and model count. Not here: schema and checks -> [parts-library](parts-library.md); board records -> [parts-library](parts-library.md#board-records); conditions, curves and sources -> the record JSON.
-Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, bipolar transistor list, NPN list, PNP list, TVS diode list, ESD protection list, Schottky diode list
+Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC preferred, LCSC part code, buck regulator list, boost regulator list, buck-boost list, linear regulator list, LDO list, power inductor list, MLCC list, polymer capacitor list, MOSFET list, bipolar transistor list, NPN list, PNP list, TVS diode list, ESD protection list, Schottky diode list, ferrite bead list, electrolytic capacitor list, coupled inductor list, transformer list, common-mode choke list, bridge rectifier list, IGBT list, LED list, crystal list, resonator list, photodiode list, phototransistor list
 
 - Regenerate from `haslam/src`: `python -m haslam.parts index > ../../docs/topics/data/parts-index.md`.
 - Cells: the one published value where only one is given (≤ a maximum, ≥ a minimum), else min/typ/max with – for a missing limit. Conditions differ by maker (Isat drop %, Irms temperature rise, Rds(on) gate drive, ESR frequency and bias): read the record's `cond` before comparing rows. Blank: not in the record (see its `gaps`).
@@ -16,9 +16,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | MPN | Maker | Package | type | VIN V | clock kHz | limit A | VREF V | ton,min ns | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `MT2492` | Aerosemi | SOT23-6 | sync buck | 4.5/–/16 | 600 | 3 | 0.588/0.6/0.612 | 60 |  | 8/10 | 0 |
-| `AOZ1280CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 3/–/26 | 1200/1500/1800 | 1.5/2/– | 0.784/0.8/0.816 | 100 | extended C41240 | 10/10 | 2 |
-| `AOZ1282CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/– | 0.784/0.8/0.816 | 150 | extended C111916 | 10/10 | 2 |
-| `AOZ1284PI` | Alpha and Omega Semiconductor | EPAD SO-8 | async buck | 3/–/36 | 160/200/240 | 5/6/– | 0.788/0.8/0.812 | 150 | extended C48060 | 10/10 | 2 |
+| `AOZ1280CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 3/–/26 | 1200/1500/1800 | 1.5/2/– | 0.784/0.8/0.816 | 100 | extended C41240 | 9/10 | 2 |
+| `AOZ1282CI` | Alpha and Omega Semiconductor | SOT23-6L | async buck | 4.5/–/36 | 360/450/540 | 1.5/1.9/– | 0.784/0.8/0.816 | 150 | extended C111916 | 9/10 | 2 |
+| `AOZ1284PI` | Alpha and Omega Semiconductor | EPAD SO-8 | async buck | 3/–/36 | 160/200/240 | 5/6/– | 0.788/0.8/0.812 | 150 | extended C48060 | 9/10 | 2 |
 | `LT3757IMSE#PBF` | Analog Devices | MSE10 | boost/SEPIC/inverting controller | 2.9/–/40 | 270/300/330 |  | 1.569/1.6/1.631 | 220 | extended C117124 | 9/10 | 1 |
 | `LT3959EFE#PBF` | Analog Devices | FE38 | async boost/SEPIC/inverting | 1.6/–/40 | 250/300/340 | 6/7/8 | 1.58/1.6/1.62 | –/150/200 | extended C671708 | 10/10 | 1 |
 | `LT8330ES6#TRMPBF` | Analog Devices | S6 | boost/SEPIC/inverting | 3/–/40 | 1850/2000/2150 | 1/1.2/1.4 | 1.568/1.6/1.632 | –/65/105 | extended C580285 | 9/10 | 1 |
@@ -50,8 +50,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `PAM2401SCADJ` | Diodes Incorporated | MSOP-8 | sync boost | 0.9/–/4.75 | 800/1000/1200 | 3 | 0.588/0.6/0.612 |  |  | 9/10 | 0 |
 | `AP3015AKTR-G1` | Diodes Incorporated | SOT-23-5 | async boost | 1/–/12 |  | 0.075/0.1/0.125 | 1.205/1.23/1.255 |  | extended C154879 | 8/10 | 1 |
 | `ETA1090D3M` | ETA Solutions | DFN3x3-12 | sync boost | 1.9/–/5.5 | 750/1000/1250 | 2.6/3.6/4.6 | 0.588/0.6/0.612 |  | extended C7465525 | 8/10 | 0 |
-| `EUP3458VIR1` | Eutech Microelectronics | SOT23-6 | async buck | 4.5/–/30 | 1000/1200/1400 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C89300 | 10/10 | 0 |
-| `EUP3484DIR1` | Eutech Microelectronics | SOP-8 | sync buck | 4.5/–/30 | 300/340/380 | 3.8/5.5/– | 0.907/0.925/0.943 | 220 | extended C47740 | 10/10 | 0 |
+| `EUP3458VIR1` | Eutech Microelectronics | SOT23-6 | async buck | 4.5/–/30 | 1000/1200/1400 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C89300 | 9/10 | 0 |
+| `EUP3484DIR1` | Eutech Microelectronics | SOP-8 | sync buck | 4.5/–/30 | 300/340/380 | 3.8/5.5/– | 0.907/0.925/0.943 | 220 | extended C47740 | 9/10 | 0 |
 | `JW5116FESOP#TRPBF` | JoulWatt Technology | ESOP8 | async buck | 4.7/–/40 | 100/160/220 | 3.6/4.5/– | 0.78/0.8/0.82 | 120 | extended C5121634 | 10/10 | 0 |
 | `MCP16311T-E/MNY` | Microchip Technology | TDFN-8 2x3 mm | sync buck | 4.4/–/30 | 425/500/575 | 1.8 | 0.784/0.8/0.816 | 40 | extended C510882 | 10/10 | 0 |
 | `MCP16331T-E/CH` | Microchip Technology | SOT-23-6 | async buck | 4.4/–/50 | 425/500/550 | 1.3 | 0.784/0.8/0.816 | 20 | extended C105695 | 10/10 | 0 |
@@ -64,13 +64,13 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MP2143DJ-LF-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 2.5/–/5.5 | 960/1200/1440 | 4.2/4.8/– | 0.591/0.6/0.609 |  | extended C43427 | 9/10 | 1 |
 | `MP2161GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 2.5/–/6 | 1200/1500/1800 | 2.7/3.2/4 | 0.582/0.6/0.618 |  | extended C84831 | 9/10 | 1 |
 | `MP2225GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4.5/–/18 | 380/500/580 | 6.5/9/– | 0.594/0.6/0.606 | 50 | extended C133066 | 10/10 | 1 |
-| `MP2307DN-LF-Z` | Monolithic Power Systems | SOIC8N with exposed pad | sync buck | 4.75/–/23 | 300/340/380 | 4/5.8/– | 0.9/0.925/0.95 | 220 | extended C18921 | 10/10 | 1 |
+| `MP2307DN-LF-Z` | Monolithic Power Systems | SOIC8N with exposed pad | sync buck | 4.75/–/23 | 300/340/380 | 4/5.8/– | 0.9/0.925/0.95 | 220 | extended C18921 | 9/10 | 1 |
 | `MP2315GJ-Z` | Monolithic Power Systems | TSOT23-8 | sync buck | 4.5/–/24 | 420/500/620 | 4.5/5.5/6.5 | 0.779/0.791/0.803 | 60 | extended C45889 | 10/10 | 1 |
-| `MP2359DJ-LF-Z` | Monolithic Power Systems | TSOT23-6 | async buck | 4.5/–/24 | 1200/1400/1700 | 1.8 | 0.79/0.81/0.83 | 100 | extended C14259 | 10/10 | 1 |
+| `MP2359DJ-LF-Z` | Monolithic Power Systems | TSOT23-6 | async buck | 4.5/–/24 | 1200/1400/1700 | 1.8 | 0.79/0.81/0.83 | 100 | extended C14259 | 9/10 | 1 |
 | `MP2451DT-LF-Z` | Monolithic Power Systems | SOT23-6 | async buck | 3.3/–/36 | 1600/2000/2400 | 1 | 0.778/0.794/0.81 | 100 | extended C14123 | 10/10 | 1 |
 | `MP2456GJ-Z` | Monolithic Power Systems | TSOT23-6 | async buck | 4.5/–/50 | 950/1200/1450 | 1/1.25/1.5 | 0.792/0.812/0.832 | 50 | extended C88045 | 10/10 | 1 |
 | `MP2459GJ-Z` | Monolithic Power Systems | TSOT23-6 | async buck | 4.5/–/55 | 380/480/580 | 1/1.25/1.5 | 0.792/0.812/0.832 | 100 | extended C39578 | 10/10 | 1 |
-| `MP28167GQ-A` | Monolithic Power Systems | QFN-16 | sync buck-boost | 2.8/–/22 | 416/520/624 | 6/8/10 | 0.985/1/1.015 | 160 | extended C3445916 | 10/10 | 1 |
+| `MP28167GQ-A` | Monolithic Power Systems | QFN-16 | sync buck-boost | 2.8/–/22 | 416/520/624 | 10 | 0.985/1/1.015 | 160 | extended C3445916 | 10/10 | 1 |
 | `MP3414AGJ-Z` | Monolithic Power Systems | TSOT23-8 | sync boost | 1.8/–/5.5 | 800/1000/1200 | 3/3.6/– | 0.594/0.6/0.606 |  | extended C111682 | 9/10 | 1 |
 | `MP3437GRP` | Monolithic Power Systems | QFN-10 | sync boost | 0.8/–/16 | 500/600/700 | 8.5/9.5/11 | 0.985/1/1.015 | 130 | extended C6097138 | 10/10 | 2 |
 | `MC34063ADR2G` | onsemi | SOIC-8 NB | async buck/boost/inverting | 3/–/40 | 24/33/42 |  | 1.225/1.25/1.275 |  | preferred C32078 | 8/10 | 0 |
@@ -84,30 +84,30 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `RT8259GJ6` | Richtek Technology | TSOT-23-6 | async buck | 4.5/–/24 | 1200/1400/1600 | 1.6/2.1/– | 0.784/0.8/0.816 | 100 | extended C425775 | 10/10 | 0 |
 | `RT8289GSP` | Richtek Technology | SOP-8 exposed pad | async buck | 5.5/–/32 | 500 | 6.8 | 1.202/1.222/1.239 | 100 | extended C39202 | 10/10 | 0 |
 | `RT8299ZQW` | Richtek Technology | WDFN-10L 3x3 | sync buck | 3/–/24 | 425/500/575 | 5.5 | 0.788/0.8/0.812 | 100 | extended C3187672 | 10/10 | 0 |
-| `BD9D321EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/12/18 | 700 | 5 | 0.753/0.765/0.777 |  | extended C2070889 | 9/10 | 0 |
-| `BD9G341AEFJ-E2` | ROHM Semiconductor | HTSOP-J8 | async buck | 12/–/76 | 180/200/220 | 3.5/6/– | 0.98/1/1.02 |  | extended C2981600 | 9/10 | 2 |
+| `BD9D321EFJ-E2` | ROHM Semiconductor | HTSOP-J8 | sync buck | 4.5/12/18 | 700 | 5 | 0.753/0.765/0.777 |  | extended C2070889 | 8/10 | 0 |
+| `BD9G341AEFJ-E2` | ROHM Semiconductor | HTSOP-J8 | async buck | 12/–/76 | 180/200/220 | 3.5/6/– | 0.98/1/1.02 |  | extended C2981600 | 8/10 | 2 |
 | `LN2220PAR` | Shanghai Natlinear Electronics | SOT-23-6L | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C2833712 | 7/10 | 0 |
-| `SX1308` | Shenzhen Suosemi Technology | SOT23-6 / TSOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C78162 | 8/10 | 0 |
+| `SX1308` | Shenzhen Suosemi Technology | SOT23-6 / TSOT23-6 | async boost | 2/–/24 | 1200 | 4 | 0.588/0.6/0.612 |  | extended C78162 | 7/10 | 0 |
 | `L5973D013TR` | STMicroelectronics | HSOP8 exposed pad | async buck | 4/–/36 | 225/250/275 | 2.5/3/3.5 | 1.198/1.235/1.272 |  | extended C54619 | 9/10 | 0 |
 | `L6981NDR` | STMicroelectronics | SO-8 | sync buck | 3.5/–/38 | 360/400/440 | 1.55/1.8/– | 0.842/0.85/0.858 | 85 | extended C3192320 | 10/10 | 0 |
 | `L7987TR` | STMicroelectronics | HTSSOP16 exposed pad | async buck | 4.5/–/61 | 233/250/267 | 3.4/4/4.6 | 0.788/0.8/0.812 | –/120/150 | extended C2832776 | 10/10 | 0 |
 | `ST1S10PHR` | STMicroelectronics | PowerSO-8 with exposed pad | sync buck | 2.5/–/18 | 700/900/1100 | 5 | 0.776/0.8/0.824 |  | extended C11175 | 9/10 | 0 |
 | `ST1S14PHR` | STMicroelectronics | HSOP8 exposed pad | async buck | 5.5/–/48 | 600/850/1000 | 3.7/4.5/5.2 | 1.196/1.22/1.245 | 90 | extended C84130 | 10/10 | 0 |
-| `LM2576S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2576S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2576S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2576T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2576T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2576T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2576T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
+| `LM2576T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 |  |  |  | 8/10 | 2 |
 | `LM2576T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | ≤40 | 47/52/58 | 4.2/5.8/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2596S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2596S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2596S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596S-12/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
+| `LM2596S-3.3/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
+| `LM2596S-5.0/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
 | `LM2596S-ADJ/NOPB` | Texas Instruments | TO-263-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2596T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2596T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
-| `LM2596T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
+| `LM2596T-12/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
+| `LM2596T-3.3/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
+| `LM2596T-5.0/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 |  |  |  | 8/10 | 2 |
 | `LM2596T-ADJ/NOPB` | Texas Instruments | TO-220-5 | async buck | 4.5/–/40 | 127/150/173 | 3.6/4.5/6.9 | 1.193/1.23/1.267 |  |  | 9/10 | 2 |
 | `LM2675M-12/NOPB` | Texas Instruments | SOIC-8 | async buck | 15/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
 | `LM2675M-3.3/NOPB` | Texas Instruments | SOIC-8 | async buck | 8/–/40 | 225/260/275 | 1.2/1.55/2.2 |  |  |  | 8/10 | 2 |
@@ -200,7 +200,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS62130RGTR` | Texas Instruments | RGT0016C | sync buck | 3/–/17 | 2500 | 3.6/4.2/4.9 | 0.7856/0.8/0.8144 | 80 | extended C43590 | 10/10 | 1 |
 | `TPS62148RGXR` | Texas Instruments | VQFN-11 | sync buck | 3/–/17 | 2500 | 2.8/3.5/4.2 | 0.7 | 50 |  | 10/10 | 1 |
 | `TPS62160DGKR` | Texas Instruments | DGK0008A | sync buck | 3/–/17 | 2250 | 1.45/1.95/2.45 | 0.776/0.8/0.824 | 80 | extended C60726 | 10/10 | 1 |
-| `TPS62175DQCR` | Texas Instruments | WSON-10 | sync buck | 4.75/–/28 | 1000 | 0.8/1/1.2 | 0.8 | 90.6 |  | 10/10 | 1 |
+| `TPS62175DQCR` | Texas Instruments | WSON-10 | sync buck | 4.75/–/28 | 1000 | 0.8/1/1.2 | 0.8 |  |  | 9/10 | 1 |
 | `TPS62200DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
 | `TPS62201DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
 | `TPS62202DBVR` | Texas Instruments | SOT-23-5 | sync buck | 2.5/–/6 | 650/1000/1500 | 0.38/0.48/0.67 | 0.5 |  |  | 9/10 | 1 |
@@ -217,17 +217,17 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS62A02ADRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
 | `TPS62A02DRLR` | Texas Instruments | SOT-563-6 | sync buck | 2.5/–/5.5 | 2400 | 2.7/3.4/– | 0.591/0.6/0.609 |  |  | 9/10 | 1 |
 | `TPS63000DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
-| `TPS63001DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS63001DRCR` | Texas Instruments | VSON-10 | sync buck-boost | 1.8/–/5.5 | 1250/–/1500 | 1.6/1.8/2 |  |  |  | 8/10 | 1 |
 | `TPS63020DSJR` | Texas Instruments | DSJ | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 3.5/4/4.5 | 0.495/0.5/0.505 | 83 | extended C15483 | 10/10 | 2 |
 | `TPS63030DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
-| `TPS63031DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
+| `TPS63031DSKR` | Texas Instruments | WSON-10 | sync buck-boost | 1.8/–/5.5 | 2200/2400/2600 | 0.9/1/1.3 |  |  |  | 8/10 | 1 |
 | `TPS63060DSCR` | Texas Instruments | DSC | sync buck-boost | 2.5/–/12 | 2200/2400/2600 | 2/2.25/2.5 | 0.495/0.5/0.505 | –/42/83 | extended C48567 | 10/10 | 2 |
 | `TPS63070RNMR` | Texas Instruments | RNM0015A | sync buck-boost | 2/–/16 | 2100/2400/2700 | 3.05/3.6/4.15 | 0.792/0.8/0.808 | 125 | extended C109322 | 10/10 | 1 |
 | `TPS631000DRLR` | Texas Instruments | SOT-5X3-8 | sync buck-boost | 1.6/–/5.5 | 1800/2000/2200 | 2.6/3/3.35 | 0.495/0.5/0.505 |  |  | 9/10 | 1 |
 | `TPS63802DLAR` | Texas Instruments | DLA0010A | sync buck-boost | 1.3/–/5.5 | 2100 | 4/5/5.75 | 0.495/0.5/0.505 | 50 | extended C2845237 | 10/10 | 1 |
 | `TPS82130SILR` | Texas Instruments | MicroSiP-8 | sync buck | 3/–/17 | 2000 | 3.6/4.2/4.9 | 0.785/0.8/0.815 | 80 |  | 10/10 | 1 |
 | `TMI3253S` | TOLL Microelectronic | SOT23-6 | sync buck | 4.5/–/18 | 450/600/750 | 3.7/4/4.5 | 0.588/0.6/0.612 | 80 | extended C478943 | 10/10 | 0 |
-| `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 10/10 | 1 |
+| `SiC462ED-T1-GE3` | Vishay Siliconix | PowerPAK MLP55-27L | sync buck | 4.5/–/60 | 20/–/2000 | 6.4/8/9.6 | 0.792/0.8/0.808 | –/90/110 | extended C335617 | 9/10 | 1 |
 | `XL4015E1` | XLSEMI | TO263-5L | async buck | 8/–/36 | 144/180/216 | 7 | 1.225/1.25/1.275 |  |  | 9/10 | 0 |
 | `XL1509-5.0E1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | basic C61063 | 9/10 | 0 |
 | `XL1509-ADJE1` | XLSEMI | SOP8 / SOIC-8 150 mil | async buck | 4.5/–/40 | 127/150/173 | 4 | 1.193/1.23/1.267 |  | preferred C74192 | 9/10 | 0 |
@@ -535,28 +535,28 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `RT9080-18GJ5` | Richtek Technology | TSOT-23-5 | 1.2/–/5.5 | 1.764/1.8/1.836 | ≤0.6 | –/570/830 | 0.6 | –/2/4 | 230.6 |  | 13/16 | 0 |
 | `RT9080-28GJ5` | Richtek Technology | TSOT-23-5 | 1.2/–/5.5 | 2.744/2.8/2.856 | ≤0.6 | –/360/630 | 0.6 | –/2/4 | 230.6 |  | 14/16 | 0 |
 | `RT9080-33GJ5` | Richtek Technology | TSOT-23-5 | 1.2/–/5.5 | 3.234/3.3/3.366 | ≤0.6 | –/310/530 | 0.6 | –/2/4 | 230.6 |  | 14/16 | 0 |
-| `RT9193-15GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 1.47/1.5/1.53 | ≤0.3 |  |  | –/90/130 | 250 |  | 13/16 | 0 |
-| `RT9193-18GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 1.764/1.8/1.836 | ≤0.3 |  |  | –/90/130 | 250 |  | 13/16 | 0 |
-| `RT9193-25GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.45/2.5/2.55 | ≤0.3 |  |  | –/90/130 | 250 |  | 13/16 | 0 |
-| `RT9193-28GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.744/2.8/2.856 | ≤0.3 |  |  | –/90/130 | 250 |  | 13/16 | 0 |
-| `RT9193-30GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.94/3/3.06 | ≤0.3 | –/220/300 | 0.3 | –/90/130 | 250 |  | 15/16 | 0 |
-| `RT9193-33GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/220/300 | 0.3 | –/90/130 | 250 |  | 15/16 | 0 |
-| `L7805CD2T-TR` | STMicroelectronics | D2PAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
-| `L7805CDT-TR` | STMicroelectronics | DPAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 100 |  | 11/16 | 0 |
-| `L7805CV` | STMicroelectronics | TO-220 | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
-| `L7806CD2T-TR` | STMicroelectronics | D2PAK | 8/–/25 | 5.7/6/6.3 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
-| `L7806CV` | STMicroelectronics | TO-220 | 8/–/25 | 5.7/6/6.3 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
-| `L7808CD2T-TR` | STMicroelectronics | D2PAK | 10.5/–/25 | 7.6/8/8.4 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
-| `L7808CV` | STMicroelectronics | TO-220 | 10.5/–/25 | 7.6/8/8.4 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
-| `L7809CD2T-TR` | STMicroelectronics | D2PAK | 11.5/–/26 | 8.55/9/9.45 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
-| `L7809CV` | STMicroelectronics | TO-220 | 11.5/–/26 | 8.55/9/9.45 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
-| `L7812CD2T-TR` | STMicroelectronics | D2PAK | 14.5/–/30 | 11.4/12/12.6 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
-| `L7812CV` | STMicroelectronics | TO-220 | 14.5/–/30 | 11.4/12/12.6 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
-| `L7815CD2T-TR` | STMicroelectronics | D2PAK | 17.5/–/30 | 14.25/15/15.75 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
-| `L7815CV` | STMicroelectronics | TO-220 | 17.5/–/30 | 14.25/15/15.75 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
-| `L7818CV` | STMicroelectronics | TO-220 | 21/–/33 | 17.1/18/18.9 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
-| `L7824CD2T-TR` | STMicroelectronics | D2PAK | 27/–/38 | 22.8/24/25.2 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 11/16 | 0 |
-| `L7824CV` | STMicroelectronics | TO-220 | 27/–/38 | 22.8/24/25.2 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 11/16 | 0 |
+| `RT9193-15GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 1.47/1.5/1.53 | ≤0.3 |  |  | –/90/130 | 250 |  | 12/16 | 0 |
+| `RT9193-18GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 1.764/1.8/1.836 | ≤0.3 |  |  | –/90/130 | 250 |  | 12/16 | 0 |
+| `RT9193-25GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.45/2.5/2.55 | ≤0.3 |  |  | –/90/130 | 250 |  | 12/16 | 0 |
+| `RT9193-28GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.744/2.8/2.856 | ≤0.3 |  |  | –/90/130 | 250 |  | 12/16 | 0 |
+| `RT9193-30GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 2.94/3/3.06 | ≤0.3 | –/220/300 | 0.3 | –/90/130 | 250 |  | 14/16 | 0 |
+| `RT9193-33GB` | Richtek Technology | SOT-23-5 | 2.5/–/5.5 | 3.234/3.3/3.366 | ≤0.3 | –/220/300 | 0.3 | –/90/130 | 250 |  | 14/16 | 0 |
+| `L7805CD2T-TR` | STMicroelectronics | D2PAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
+| `L7805CDT-TR` | STMicroelectronics | DPAK | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 100 |  | 10/16 | 0 |
+| `L7805CV` | STMicroelectronics | TO-220 | 7/–/25 | 4.75/5/5.25 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
+| `L7806CD2T-TR` | STMicroelectronics | D2PAK | 8/–/25 | 5.7/6/6.3 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
+| `L7806CV` | STMicroelectronics | TO-220 | 8/–/25 | 5.7/6/6.3 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
+| `L7808CD2T-TR` | STMicroelectronics | D2PAK | 10.5/–/25 | 7.6/8/8.4 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
+| `L7808CV` | STMicroelectronics | TO-220 | 10.5/–/25 | 7.6/8/8.4 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
+| `L7809CD2T-TR` | STMicroelectronics | D2PAK | 11.5/–/26 | 8.55/9/9.45 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
+| `L7809CV` | STMicroelectronics | TO-220 | 11.5/–/26 | 8.55/9/9.45 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
+| `L7812CD2T-TR` | STMicroelectronics | D2PAK | 14.5/–/30 | 11.4/12/12.6 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
+| `L7812CV` | STMicroelectronics | TO-220 | 14.5/–/30 | 11.4/12/12.6 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
+| `L7815CD2T-TR` | STMicroelectronics | D2PAK | 17.5/–/30 | 14.25/15/15.75 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
+| `L7815CV` | STMicroelectronics | TO-220 | 17.5/–/30 | 14.25/15/15.75 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
+| `L7818CV` | STMicroelectronics | TO-220 | 21/–/33 | 17.1/18/18.9 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
+| `L7824CD2T-TR` | STMicroelectronics | D2PAK | 27/–/38 | 22.8/24/25.2 | ≤1.5 | 2000 | 1 | ≤8000 | 62.5 |  | 10/16 | 0 |
+| `L7824CV` | STMicroelectronics | TO-220 | 27/–/38 | 22.8/24/25.2 | ≤1.5 | 2000 | 1 | ≤8000 | 50 |  | 10/16 | 0 |
 | `L78L05ABD13TR` | STMicroelectronics | SO-8 | 7.3/–/20 | 4.75/–/5.25 | ≤0.1 | 2000 | 0.04 | ≤6000 | ≤55 |  | 10/16 | 0 |
 | `L78L05ABUTR` | STMicroelectronics | SOT-89 |  | 4.8/5/5.2 | ≤0.1 | 2000 | 0.04 | ≤6000 | ≤55 |  | 10/16 | 0 |
 | `L78L05ABZ` | STMicroelectronics | TO-92 | 7.3/–/20 | 4.75/–/5.25 | ≤0.1 | 2000 | 0.04 | ≤6000 | ≤200 |  | 10/16 | 0 |
@@ -642,12 +642,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LD39100PU30R` | STMicroelectronics | DFN6 | 1.5/–/5.5 | 2.91/3/3.09 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 13/16 | 0 |
 | `LD39100PU33R` | STMicroelectronics | DFN6 | 1.5/–/5.5 | 3.201/3.3/3.399 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 13/16 | 0 |
 | `LD39100PUR` | STMicroelectronics | DFN6 | 1.5/–/5.5 | ≥0.8 | ≤1 | –/200/400 | 1 | –/20/50 | 55 |  | 11/16 | 0 |
-| `LDL1117S15R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 1.455/1.5/1.545 | ≤1.2 |  |  | –/250/500 | 120 |  | 13/16 | 0 |
-| `LDL1117S18R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 1.746/1.8/1.854 | ≤1.2 |  |  | –/250/500 | 120 |  | 13/16 | 0 |
-| `LDL1117S25R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 2.425/2.5/2.575 | ≤1.2 |  |  | –/250/500 | 120 |  | 13/16 | 0 |
-| `LDL1117S30R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 2.91/3/3.09 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 14/16 | 0 |
-| `LDL1117S33R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 3.201/3.3/3.399 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 14/16 | 0 |
-| `LDL1117S50R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 4.85/5/5.15 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 14/16 | 0 |
+| `LDL1117S15R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 1.455/1.5/1.545 | ≤1.2 |  |  | –/250/500 | 120 |  | 12/16 | 0 |
+| `LDL1117S18R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 1.746/1.8/1.854 | ≤1.2 |  |  | –/250/500 | 120 |  | 12/16 | 0 |
+| `LDL1117S25R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 2.425/2.5/2.575 | ≤1.2 |  |  | –/250/500 | 120 |  | 12/16 | 0 |
+| `LDL1117S30R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 2.91/3/3.09 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 13/16 | 0 |
+| `LDL1117S33R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 3.201/3.3/3.399 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 13/16 | 0 |
+| `LDL1117S50R` | STMicroelectronics | SOT-223 | 2.6/–/18 | 4.85/5/5.15 | ≤1.2 | –/350/600 | 1.2 | –/250/500 | 120 |  | 13/16 | 0 |
 | `LM337SP` | STMicroelectronics | TO-220 |  | ≥1.25 | ≤1.5 |  |  |  | ≤70 |  | 6/16 | 0 |
 | `LM1117DTX-1.8/NOPB` | Texas Instruments | TO-252-3 | ≤15 | 1.746/1.8/1.854 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 45.1 |  | 14/16 | 1 |
 | `LM1117DTX-2.5/NOPB` | Texas Instruments | TO-252-3 | ≤15 | 2.45/2.5/2.55 | ≤0.8 | –/1200/1300 | 0.8 | –/5000/10000 | 45.1 |  | 14/16 | 1 |
@@ -878,2574 +878,2574 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `XC6220B301MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 2.97/3/3.03 | ≥1 | ≤655 | 1 | –/8/18 | 166.67 |  | 12/16 | 0 |
 | `XC6220B331MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 3.267/3.3/3.333 | ≥1 | ≤655 | 1 | –/8/18 | 166.67 |  | 12/16 | 0 |
 | `XC6220B501MR-G` | Torex Semiconductor | SOT-25 | 1.6/–/6 | 4.95/5/5.05 | ≥1 | ≤655 | 1 | –/8/18 | 166.67 |  | 13/16 | 0 |
-| `78L05G-AB3-R` | Unisonic Technologies | SOT-89 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/2000/5500 |  |  | 9/16 | 0 |
+| `78L05G-AB3-R` | Unisonic Technologies | SOT-89 | 7/–/20 | 4.75/–/5.25 | ≤0.1 | 1700 | 0.04 | –/2000/5500 |  |  | 8/16 | 0 |
 
 ### Inductors (2311)
 
-| MPN | Maker | Package | L µH | DCR mΩ | Isat A | Irms A | SRF MHz | JLC | req | models |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `AOTA-B201610S3R3-101-T` | Abracon LLC | AOTA-B201610S | 3.3 | –/115/140 | 2.8 | 2.3 | ≥21 |  | 7/8 | 0 |
-| `ASPI-0630LR-4R7M-T15` | Abracon LLC | ASPI-0630LR | 4.7 | ≤35 | 6.5 | 5.5 |  | extended C2052652 | 6/8 | 0 |
-| `SRN1060-100M` | Bourns | 1060 | 10 | ≤29 | 5.2 | 5.4 | 14 |  | 6/8 | 0 |
-| `SRN1060-101M` | Bourns | 1060 | 100 | ≤210 | 1.7 | 1.7 | 4 |  | 6/8 | 0 |
-| `SRN1060-151M` | Bourns | 1060 | 150 | ≤300 | 1.35 | 1.25 | 3.5 |  | 6/8 | 0 |
-| `SRN1060-180M` | Bourns | 1060 | 18 | ≤43 | 3.8 | 3.85 | 10 |  | 6/8 | 0 |
-| `SRN1060-220M` | Bourns | 1060 | 22 | ≤53 | 3.4 | 3.4 | 8 |  | 6/8 | 0 |
-| `SRN1060-221M` | Bourns | 1060 | 220 | ≤460 | 1.2 | 1 | 3 |  | 6/8 | 0 |
-| `SRN1060-330M` | Bourns | 1060 | 33 | ≤72 | 2.8 | 3.15 | 7 |  | 6/8 | 0 |
-| `SRN1060-331M` | Bourns | 1060 | 330 | ≤620 | 0.9 | 0.9 | 2.5 |  | 6/8 | 0 |
-| `SRN1060-470M` | Bourns | 1060 | 47 | ≤110 | 2.3 | 2.5 | 6 |  | 6/8 | 0 |
-| `SRN1060-471M` | Bourns | 1060 | 470 | ≤950 | 0.8 | 0.8 | 2 |  | 6/8 | 0 |
-| `SRN4018TA-100M` | Bourns | 4018 | 10 | 120/150/180 | 1.5 | 1.5 | 35 |  | 7/8 | 0 |
-| `SRN4018TA-101M` | Bourns | 4018 | 100 | 1104/1380/1656 | 0.45 | 0.45 | 8 |  | 7/8 | 0 |
-| `SRN4018TA-150M` | Bourns | 4018 | 15 | 152/190/228 | 1.1 | 1.1 | 25 |  | 7/8 | 0 |
-| `SRN4018TA-151M` | Bourns | 4018 | 150 | 1576/1970/2364 | 0.35 | 0.35 | 5 |  | 7/8 | 0 |
-| `SRN4018TA-1R0M` | Bourns | 4018 | 1 | 21.6/27/32.4 | 4 | 3.7 | 160 |  | 7/8 | 0 |
-| `SRN4018TA-1R2M` | Bourns | 4018 | 1.2 | 22.4/28/33.6 | 3.6 | 3.5 | 150 |  | 7/8 | 0 |
-| `SRN4018TA-1R5M` | Bourns | 4018 | 1.5 | 25.6/32/38.4 | 3.3 | 3.3 | 110 |  | 7/8 | 0 |
-| `SRN4018TA-220M` | Bourns | 4018 | 22 | 232/290/348 | 0.9 | 0.9 | 20 |  | 7/8 | 0 |
-| `SRN4018TA-221M` | Bourns | 4018 | 220 | 2400/3000/3600 | 0.3 | 0.3 | 5 |  | 7/8 | 0 |
-| `SRN4018TA-2R2M` | Bourns | 4018 | 2.2 | 33.6/42/50.4 | 3 | 2.9 | 70 |  | 7/8 | 0 |
-| `SRN4018TA-330M` | Bourns | 4018 | 33 | 324/405/486 | 0.75 | 0.75 | 12 |  | 7/8 | 0 |
-| `SRN4018TA-3R3M` | Bourns | 4018 | 3.3 | 44/55/66 | 2.3 | 2.3 | 60 |  | 7/8 | 0 |
-| `SRN4018TA-470M` | Bourns | 4018 | 47 | 440/550/660 | 0.6 | 0.6 | 10 |  | 7/8 | 0 |
-| `SRN4018TA-4R7M` | Bourns | 4018 | 4.7 | 56/70/84 | 2 | 2 | 50 |  | 7/8 | 0 |
-| `SRN4018TA-680M` | Bourns | 4018 | 68 | 712/890/1068 | 0.55 | 0.55 | 10 |  | 7/8 | 0 |
-| `SRN4018TA-6R8M` | Bourns | 4018 | 6.8 | 78.4/98/117.6 | 1.7 | 1.7 | 40 |  | 7/8 | 0 |
-| `SRN5020TA-100M` | Bourns | 5020 | 10 | 88/110/132 | 1.7 | 1.6 | 41 |  | 7/8 | 0 |
-| `SRN5020TA-120M` | Bourns | 5020 | 12 | 108/135/162 | 1.4 | 1.4 | 36 |  | 7/8 | 0 |
-| `SRN5020TA-150M` | Bourns | 5020 | 15 | 132/165/198 | 1.3 | 1.25 | 32 |  | 7/8 | 0 |
-| `SRN5020TA-180M` | Bourns | 5020 | 18 | 152/190/228 | 1.2 | 1.17 | 28 |  | 7/8 | 0 |
-| `SRN5020TA-1R0Y` | Bourns | 5020 | 1 | 16/20/24 | 5 | 4.1 | 143 |  | 7/8 | 0 |
-| `SRN5020TA-1R2Y` | Bourns | 5020 | 1.2 | 16/20/24 | 4.8 | 3.8 | 132 |  | 7/8 | 0 |
-| `SRN5020TA-1R5Y` | Bourns | 5020 | 1.5 | 20/25/30 | 4.5 | 3.5 | 112 |  | 7/8 | 0 |
-| `SRN5020TA-220M` | Bourns | 5020 | 22 | 180/225/270 | 1.1 | 1.1 | 25 |  | 7/8 | 0 |
-| `SRN5020TA-2R2M` | Bourns | 5020 | 2.2 | 25.6/32/38.4 | 4.1 | 3.3 | 86 |  | 7/8 | 0 |
-| `SRN5020TA-330M` | Bourns | 5020 | 33 | 268/335/402 | 0.8 | 0.8 | 20 |  | 7/8 | 0 |
-| `SRN5020TA-3R3M` | Bourns | 5020 | 3.3 | 34.4/43/51.6 | 3.5 | 2.8 | 75 |  | 7/8 | 0 |
-| `SRN5020TA-470M` | Bourns | 5020 | 47 | 368/460/552 | 0.7 | 0.7 | 16 |  | 7/8 | 0 |
-| `SRN5020TA-4R7M` | Bourns | 5020 | 4.7 | 48/60/72 | 2.7 | 2.4 | 58 |  | 7/8 | 0 |
-| `SRN5020TA-5R6M` | Bourns | 5020 | 5.6 | 55.2/69/82.8 | 2.4 | 2.1 | 50 |  | 7/8 | 0 |
-| `SRN5020TA-6R8M` | Bourns | 5020 | 6.8 | 72/90/108 | 2.1 | 1.9 | 46 |  | 7/8 | 0 |
-| `SRN5020TA-8R2M` | Bourns | 5020 | 8.2 | 78.4/98/117.6 | 1.9 | 1.75 | 43 |  | 7/8 | 0 |
-| `SRN5040TA-100M` | Bourns | 5040 | 10 | 44.8/56/67.2 | 2.52 | 2.2 | 26 |  | 7/8 | 0 |
-| `SRN5040TA-101K` | Bourns | 5040 | 100 | 448/560/672 | 0.75 | 0.72 | 7 |  | 7/8 | 0 |
-| `SRN5040TA-150M` | Bourns | 5040 | 15 | 64/80/96 | 2 | 1.8 | 22 |  | 7/8 | 0 |
-| `SRN5040TA-1R0M` | Bourns | 5040 | 1 | 9.6/12/14.4 | 7.5 | 5 | 140 |  | 7/8 | 0 |
-| `SRN5040TA-1R5M` | Bourns | 5040 | 1.5 | 12/15/18 | 6.5 | 4.5 | 112 |  | 7/8 | 0 |
-| `SRN5040TA-220M` | Bourns | 5040 | 22 | 98.4/123/147.6 | 1.62 | 1.5 | 16 |  | 7/8 | 0 |
-| `SRN5040TA-2R2M` | Bourns | 5040 | 2.2 | 16.8/21/25.2 | 5.7 | 3.8 | 62 |  | 7/8 | 0 |
-| `SRN5040TA-330M` | Bourns | 5040 | 33 | 144/180/216 | 1.3 | 1.2 | 13 |  | 7/8 | 0 |
-| `SRN5040TA-3R3M` | Bourns | 5040 | 3.3 | 19.2/24/28.8 | 4.4 | 3.5 | 48 |  | 7/8 | 0 |
-| `SRN5040TA-470K` | Bourns | 5040 | 47 | 216/270/324 | 1.1 | 1 | 11 |  | 7/8 | 0 |
-| `SRN5040TA-4R7M` | Bourns | 5040 | 4.7 | 25.6/32/38.4 | 3.9 | 3.2 | 36 |  | 7/8 | 0 |
-| `SRN5040TA-680K` | Bourns | 5040 | 68 | 320/400/480 | 0.9 | 0.8 | 10 |  | 7/8 | 0 |
-| `SRN5040TA-6R8M` | Bourns | 5040 | 6.8 | 34.4/43/51.6 | 3.3 | 2.5 | 32 |  | 7/8 | 0 |
-| `SRN5040TA-R60M` | Bourns | 5040 | 0.6 | 6.4/8/9.6 | 11 | 8 | 250 |  | 7/8 | 0 |
-| `SRN6045TA-100M` | Bourns | SRN6045TA | 10 | 41.6/52/62.4 | 4.6 | 3.2 | 25 | extended C2046332 | 7/8 | 0 |
-| `SRN6045TA-101M` | Bourns | 6045 | 100 | 364.8/456/547.2 | 1.33 | 0.92 | 8.5 |  | 7/8 | 0 |
-| `SRN6045TA-120M` | Bourns | 6045 | 12 | 52/65/78 | 4 | 3 | 22 |  | 7/8 | 0 |
-| `SRN6045TA-121M` | Bourns | 6045 | 120 | 400/500/600 | 1.2 | 0.85 | 7 |  | 7/8 | 0 |
-| `SRN6045TA-150M` | Bourns | 6045 | 15 | 56.8/71/85.2 | 3.8 | 2.8 | 20 |  | 7/8 | 0 |
-| `SRN6045TA-151M` | Bourns | 6045 | 150 | 500.8/626/751.2 | 1.1 | 0.75 | 6.5 |  | 7/8 | 0 |
-| `SRN6045TA-181M` | Bourns | 6045 | 180 | 596/745/894 | 1 | 0.68 | 6 |  | 7/8 | 0 |
-| `SRN6045TA-1R0Y` | Bourns | 6045 | 1 | 8/10/12 | 13.5 | 8 | 110 |  | 7/8 | 0 |
-| `SRN6045TA-1R2Y` | Bourns | 6045 | 1.2 | 8.4/10.5/12.6 | 12.5 | 7.5 | 90 |  | 7/8 | 0 |
-| `SRN6045TA-1R5Y` | Bourns | 6045 | 1.5 | 9.36/11.7/14.04 | 12 | 7 | 75 |  | 7/8 | 0 |
-| `SRN6045TA-220M` | Bourns | SRN6045TA | 22 | 76.8/96/115.2 | 3.3 | 2.3 | 17 | extended C2044314 | 7/8 | 0 |
-| `SRN6045TA-221M` | Bourns | 6045 | 220 | 720/900/1080 | 0.88 | 0.6 | 5 |  | 7/8 | 0 |
-| `SRN6045TA-2R2Y` | Bourns | 6045 | 2.2 | 12/15/18 | 9.5 | 6 | 55 |  | 7/8 | 0 |
-| `SRN6045TA-330M` | Bourns | 6045 | 33 | 116/145/174 | 2.5 | 1.8 | 13 |  | 7/8 | 0 |
-| `SRN6045TA-331K` | Bourns | 6045 | 330 | 1120/1400/1680 | 0.6 | 0.55 | 4 |  | 6/8 | 0 |
-| `SRN6045TA-3R3Y` | Bourns | 6045 | 3.3 | 16.8/21/25.2 | 7.8 | 5 | 45 |  | 7/8 | 0 |
-| `SRN6045TA-3R6Y` | Bourns | 6045 | 3.6 | 18/22.5/27 | 7.4 | 4.9 | 42 |  | 7/8 | 0 |
-| `SRN6045TA-470M` | Bourns | 6045 | 47 | 160/200/240 | 2 | 1.6 | 12 |  | 7/8 | 0 |
-| `SRN6045TA-471K` | Bourns | 6045 | 470 | 1640/2050/2460 | 0.5 | 0.4 | 3 |  | 6/8 | 0 |
-| `SRN6045TA-4R7M` | Bourns | SRN6045TA | 4.7 | 20.8/26/31.2 | 6.8 | 4.5 | 40 | extended C2044594 | 7/8 | 0 |
-| `SRN6045TA-560M` | Bourns | 6045 | 56 | 184/230/276 | 1.8 | 1.4 | 11 |  | 7/8 | 0 |
-| `SRN6045TA-680M` | Bourns | 6045 | 68 | 244/305/366 | 1.6 | 1.1 | 10 |  | 7/8 | 0 |
-| `SRN6045TA-6R3M` | Bourns | 6045 | 6.3 | 26.4/33/39.6 | 5.9 | 3.8 | 35 |  | 7/8 | 0 |
-| `SRN6045TA-6R8M` | Bourns | 6045 | 6.8 | 27.2/34/40.8 | 5.7 | 3.6 | 30 |  | 7/8 | 0 |
-| `SRN6045TA-820M` | Bourns | 6045 | 82 | 292/365/438 | 1.5 | 0.98 | 9 |  | 7/8 | 0 |
-| `SRN6045TA-8R2M` | Bourns | 6045 | 8.2 | 36.8/46/55.2 | 5.1 | 3.4 | 27 |  | 7/8 | 0 |
-| `SRN8040TA-100M` | Bourns | 8040 | 10 | 26.4/33/39.6 | 5 | 4.6 | 25 |  | 7/8 | 0 |
-| `SRN8040TA-101M` | Bourns | 8040 | 100 | 240/300/360 | 1.45 | 1.2 | 8 |  | 7/8 | 0 |
-| `SRN8040TA-121M` | Bourns | 8040 | 120 | 280/350/420 | 1.3 | 1.1 | 7.5 |  | 7/8 | 0 |
-| `SRN8040TA-150M` | Bourns | 8040 | 15 | 40/50/60 | 4 | 3.6 | 20 |  | 7/8 | 0 |
-| `SRN8040TA-151M` | Bourns | 8040 | 150 | 328/410/492 | 1.2 | 0.98 | 7 |  | 7/8 | 0 |
-| `SRN8040TA-181M` | Bourns | 8040 | 180 | 392/490/588 | 1.04 | 0.91 | 6.5 |  | 7/8 | 0 |
-| `SRN8040TA-1R0Y` | Bourns | 8040 | 1 | 6.56/8.2/9.84 | 13.8 | 8.5 | 85 |  | 7/8 | 0 |
-| `SRN8040TA-1R2Y` | Bourns | 8040 | 1.2 | 6.56/8.2/9.84 | 12.8 | 8.3 | 80 |  | 7/8 | 0 |
-| `SRN8040TA-1R4Y` | Bourns | 8040 | 1.4 | 8/10/12 | 11.8 | 8.2 | 78 |  | 7/8 | 0 |
-| `SRN8040TA-1R5Y` | Bourns | 8040 | 1.5 | 8/10/12 | 11.5 | 8 | 66 |  | 7/8 | 0 |
-| `SRN8040TA-220M` | Bourns | 8040 | 22 | 58.4/73/87.6 | 3.1 | 2.9 | 18 |  | 7/8 | 0 |
-| `SRN8040TA-221M` | Bourns | 8040 | 220 | 488/610/732 | 0.99 | 0.85 | 5.5 |  | 7/8 | 0 |
-| `SRN8040TA-2R0Y` | Bourns | 8040 | 2 | 8.8/11/13.2 | 10.2 | 7.5 | 61 |  | 7/8 | 0 |
-| `SRN8040TA-2R2Y` | Bourns | 8040 | 2.2 | 9.2/11.5/13.8 | 9.8 | 7.4 | 57 |  | 7/8 | 0 |
-| `SRN8040TA-330M` | Bourns | 8040 | 33 | 80/100/120 | 2.6 | 2.3 | 15 |  | 7/8 | 0 |
-| `SRN8040TA-331M` | Bourns | 8040 | 330 | 680/850/1020 | 0.75 | 0.7 | 5 |  | 7/8 | 0 |
-| `SRN8040TA-3R3Y` | Bourns | 8040 | 3.3 | 12/15/18 | 8 | 6.6 | 48 |  | 7/8 | 0 |
-| `SRN8040TA-3R6Y` | Bourns | 8040 | 3.6 | 12/15/18 | 7.6 | 6.4 | 42 |  | 7/8 | 0 |
-| `SRN8040TA-470M` | Bourns | 8040 | 47 | 108/135/162 | 2.2 | 2 | 12 |  | 7/8 | 0 |
-| `SRN8040TA-471M` | Bourns | 8040 | 470 | 1040/1300/1560 | 0.6 | 0.63 | 3.4 |  | 7/8 | 0 |
-| `SRN8040TA-4R7M` | Bourns | 8040 | 4.7 | 15.6/19.5/23.4 | 6.7 | 5.8 | 38 |  | 7/8 | 0 |
-| `SRN8040TA-560M` | Bourns | 8040 | 56 | 128/160/192 | 1.9 | 1.75 | 10.5 |  | 7/8 | 0 |
-| `SRN8040TA-5R6M` | Bourns | 8040 | 5.6 | 17.6/22/26.4 | 6.2 | 5.4 | 33 |  | 7/8 | 0 |
-| `SRN8040TA-680M` | Bourns | 8040 | 68 | 164/205/246 | 1.75 | 1.65 | 9.5 |  | 7/8 | 0 |
-| `SRN8040TA-6R8M` | Bourns | 8040 | 6.8 | 20/25/30 | 5.6 | 5.1 | 29 |  | 7/8 | 0 |
-| `SRN8040TA-820M` | Bourns | 8040 | 82 | 184/230/276 | 1.6 | 1.4 | 8.5 |  | 7/8 | 0 |
-| `SRN8040TA-8R2M` | Bourns | 8040 | 8.2 | 24/30/36 | 5.3 | 4.8 | 27 |  | 7/8 | 0 |
-| `SRN8040TA-R50Y` | Bourns | 8040 | 0.5 | 4.4/5.5/6.6 | 17 | 12 | 165 |  | 7/8 | 0 |
-| `SRP4020TA-100M` | Bourns | SRP4020TA | 10 | –/215/243 | 2.3 | 1.8 | 19 | extended C189929 | 7/8 | 0 |
-| `SRP4020TA-150M` | Bourns | 4020 | 15 | –/325/374 | 1.9 | 1.5 | 17 |  | 7/8 | 0 |
-| `SRP4020TA-1R0M` | Bourns | 4020 | 1 | –/22/27 | 8.5 | 5 | 65 |  | 7/8 | 0 |
-| `SRP4020TA-1R2M` | Bourns | 4020 | 1.2 | –/25/30 | 7.8 | 4.8 | 64 |  | 7/8 | 0 |
-| `SRP4020TA-1R5M` | Bourns | 4020 | 1.5 | –/34.8/42 | 7 | 4.5 | 62 |  | 7/8 | 0 |
-| `SRP4020TA-220M` | Bourns | 4020 | 22 | –/470/500 | 1.4 | 1.2 | 12 |  | 7/8 | 0 |
-| `SRP4020TA-2R2M` | Bourns | SRP4020TA | 2.2 | –/51/61 | 6 | 4 | 45 | extended C719179 | 7/8 | 0 |
-| `SRP4020TA-3R3M` | Bourns | 4020 | 3.3 | –/69/76 | 4 | 3.5 | 40 |  | 7/8 | 0 |
-| `SRP4020TA-4R7M` | Bourns | 4020 | 4.7 | –/95/105 | 3.5 | 2.6 | 27 |  | 7/8 | 0 |
-| `SRP4020TA-5R6M` | Bourns | 4020 | 5.6 | –/112/125 | 3 | 2.2 | 25 |  | 7/8 | 0 |
-| `SRP4020TA-6R8M` | Bourns | 4020 | 6.8 | –/150/172 | 2.8 | 2.1 | 24 |  | 7/8 | 0 |
-| `SRP4020TA-8R2M` | Bourns | 4020 | 8.2 | –/158/180 | 2.5 | 2 | 21 |  | 7/8 | 0 |
-| `SRP4020TA-R10Y` | Bourns | 4020 | 0.1 | –/3.2/4 | 35 | 12 | 300 |  | 7/8 | 0 |
-| `SRP4020TA-R22Y` | Bourns | 4020 | 0.22 | –/6.6/7.3 | 24 | 11 | 270 |  | 7/8 | 0 |
-| `SRP4020TA-R33M` | Bourns | 4020 | 0.33 | –/7.8/8.6 | 18 | 10 | 130 |  | 7/8 | 0 |
-| `SRP4020TA-R47M` | Bourns | 4020 | 0.47 | –/11.2/14 | 12 | 8 | 120 |  | 7/8 | 0 |
-| `SRP4020TA-R56M` | Bourns | 4020 | 0.56 | –/13.5/16 | 10 | 7.3 | 105 |  | 7/8 | 0 |
-| `SRP4020TA-R68M` | Bourns | 4020 | 0.68 | –/16/19 | 10 | 7 | 100 |  | 7/8 | 0 |
-| `SRP7028A-100M` | Bourns | 7028 | 10 | –/75/85 | 6 | 3.5 | 14 |  | 7/8 | 0 |
-| `SRP7028A-150M` | Bourns | 7028 | 15 | –/107/123 | 4 | 3 | 12 |  | 7/8 | 0 |
-| `SRP7028A-1R0M` | Bourns | 7028 | 1 | –/8.3/10 | 22 | 11 | 58 |  | 7/8 | 0 |
-| `SRP7028A-1R5M` | Bourns | 7028 | 1.5 | –/13/15 | 18 | 9 | 38 |  | 7/8 | 0 |
-| `SRP7028A-1R8M` | Bourns | 7028 | 1.8 | –/14/17 | 16 | 8.5 | 36 |  | 7/8 | 0 |
-| `SRP7028A-220M` | Bourns | 7028 | 22 | –/165/190 | 3.5 | 2 | 10 |  | 7/8 | 0 |
-| `SRP7028A-2R2M` | Bourns | 7028 | 2.2 | –/18/20 | 14 | 8 | 32 |  | 7/8 | 0 |
-| `SRP7028A-2R5M` | Bourns | 7028 | 2.5 | –/20/22 | 13 | 7 | 30 |  | 7/8 | 0 |
-| `SRP7028A-330M` | Bourns | 7028 | 33 | –/200/240 | 2.5 | 2 | 8 |  | 7/8 | 0 |
-| `SRP7028A-3R3M` | Bourns | 7028 | 3.3 | –/28/30 | 12 | 6 | 25 |  | 7/8 | 0 |
-| `SRP7028A-4R7M` | Bourns | 7028 | 4.7 | –/37/40 | 10 | 5.5 | 21 |  | 7/8 | 0 |
-| `SRP7028A-5R6M` | Bourns | 7028 | 5.6 | –/43/48 | 9 | 5 | 19 |  | 7/8 | 0 |
-| `SRP7028A-6R8M` | Bourns | 7028 | 6.8 | –/54/60 | 8 | 4.5 | 18 |  | 7/8 | 0 |
-| `SRP7028A-8R2M` | Bourns | 7028 | 8.2 | –/64/68 | 7.5 | 4 | 17 |  | 7/8 | 0 |
-| `SRP7028A-R10M` | Bourns | 7028 | 0.1 | –/1.2/1.7 | 60 | 32.5 | 300 |  | 7/8 | 0 |
-| `SRP7028A-R15Y` | Bourns | 7028 | 0.15 | –/1.5/1.9 | 45 | 27 | 220 |  | 7/8 | 0 |
-| `SRP7028A-R22Y` | Bourns | 7028 | 0.22 | –/2.1/2.8 | 40 | 23 | 150 |  | 7/8 | 0 |
-| `SRP7028A-R33M` | Bourns | 7028 | 0.33 | –/3.5/3.9 | 32 | 20 | 140 |  | 7/8 | 0 |
-| `SRP7028A-R47M` | Bourns | 7028 | 0.47 | –/4/4.2 | 26 | 17.5 | 80 |  | 7/8 | 0 |
-| `SRP7028A-R56M` | Bourns | 7028 | 0.56 | –/4.7/5 | 25.5 | 16.5 | 70 |  | 7/8 | 0 |
-| `SRP7028A-R68M` | Bourns | 7028 | 0.68 | –/4.8/5.5 | 25 | 15.5 | 67 |  | 7/8 | 0 |
-| `SRP7028A-R75M` | Bourns | 7028 | 0.75 | –/5.5/6.6 | 24.5 | 14.5 | 65 |  | 7/8 | 0 |
-| `SRP7028A-R82M` | Bourns | 7028 | 0.82 | –/6.7/8 | 24 | 13 | 61 |  | 7/8 | 0 |
-| `SRR1260-100M` | Bourns | 1260 | 10 | ≤20 | 5.5 | ≤5.5 | 21 |  | 7/8 | 0 |
-| `SRR1260-101M` | Bourns | 1260 | 100 | ≤180 | 1.7 | ≤1.7 | 6.07 |  | 7/8 | 0 |
-| `SRR1260-102K` | Bourns | 1260 | 1000 | ≤1700 | 0.6 | ≤0.68 | 1.8 |  | 7/8 | 0 |
-| `SRR1260-120M` | Bourns | 1260 | 12 | ≤23 | 5 | ≤5.2 | 19.4 |  | 7/8 | 0 |
-| `SRR1260-121K` | Bourns | 1260 | 120 | ≤210 | 1.65 | ≤1.65 | 5.5 |  | 7/8 | 0 |
-| `SRR1260-150M` | Bourns | 1260 | 15 | ≤27 | 4.6 | ≤5 | 17.6 |  | 7/8 | 0 |
-| `SRR1260-151K` | Bourns | 1260 | 150 | ≤260 | 1.55 | ≤1.55 | 5 |  | 7/8 | 0 |
-| `SRR1260-180M` | Bourns | 1260 | 18 | ≤36 | 3.9 | ≤4.2 | 15.5 |  | 7/8 | 0 |
-| `SRR1260-181K` | Bourns | 1260 | 180 | ≤320 | 1.4 | ≤1.4 | 4.5 |  | 7/8 | 0 |
-| `SRR1260-1R0Y` | Bourns | 1260 | 1 | ≤7.8 | 10 | ≤9.4 | 100 |  | 7/8 | 0 |
-| `SRR1260-1R2Y` | Bourns | 1260 | 1.2 | ≤8 | 9.8 | ≤9.2 | 91.1 |  | 7/8 | 0 |
-| `SRR1260-1R5Y` | Bourns | 1260 | 1.5 | ≤9.5 | 9 | ≤8.8 | 86 |  | 7/8 | 0 |
-| `SRR1260-220M` | Bourns | 1260 | 22 | ≤43 | 3.7 | ≤4 | 13.4 |  | 7/8 | 0 |
-| `SRR1260-221K` | Bourns | 1260 | 220 | ≤380 | 1.3 | ≤1.38 | 4.2 |  | 7/8 | 0 |
-| `SRR1260-270M` | Bourns | 1260 | 27 | ≤45 | 3.3 | ≤3.6 | 12.7 |  | 7/8 | 0 |
-| `SRR1260-271K` | Bourns | 1260 | 270 | ≤450 | 1.2 | ≤1.3 | 3.6 |  | 7/8 | 0 |
-| `SRR1260-2R2Y` | Bourns | 1260 | 2.2 | ≤10.5 | 8.5 | ≤8.2 | 70 |  | 7/8 | 0 |
-| `SRR1260-2R4Y` | Bourns | 1260 | 2.4 | ≤11.5 | 8 | ≤7.8 | 63.8 |  | 7/8 | 0 |
-| `SRR1260-330M` | Bourns | 1260 | 33 | ≤60 | 2.8 | ≤3 | 9.97 |  | 7/8 | 0 |
-| `SRR1260-331K` | Bourns | 1260 | 330 | ≤580 | 1.1 | ≤1.15 | 3.2 |  | 7/8 | 0 |
-| `SRR1260-390M` | Bourns | 1260 | 39 | ≤70 | 2.7 | ≤2.8 | 10.4 |  | 7/8 | 0 |
-| `SRR1260-391K` | Bourns | 1260 | 390 | ≤700 | 1 | ≤1.08 | 2.8 |  | 7/8 | 0 |
-| `SRR1260-3R3Y` | Bourns | 1260 | 3.3 | ≤12 | 7.8 | ≤7.6 | 40 |  | 7/8 | 0 |
-| `SRR1260-3R5Y` | Bourns | 1260 | 3.5 | ≤13 | 7.6 | ≤7.5 | 37.6 |  | 7/8 | 0 |
-| `SRR1260-470M` | Bourns | 1260 | 47 | ≤86 | 2.5 | ≤2.6 | 7.63 |  | 7/8 | 0 |
-| `SRR1260-471K` | Bourns | 1260 | 470 | ≤820 | 0.9 | ≤0.95 | 2.6 |  | 7/8 | 0 |
-| `SRR1260-4R7Y` | Bourns | 1260 | 4.7 | ≤15.5 | 7 | ≤6.8 | 36.7 |  | 7/8 | 0 |
-| `SRR1260-560M` | Bourns | 1260 | 56 | ≤100 | 2.2 | ≤2.3 | 7.92 |  | 7/8 | 0 |
-| `SRR1260-561K` | Bourns | 1260 | 560 | ≤1000 | 0.8 | ≤0.88 | 2.4 |  | 7/8 | 0 |
-| `SRR1260-5R6Y` | Bourns | 1260 | 5.6 | ≤16.2 | 6.9 | ≤6.7 | 33 |  | 7/8 | 0 |
-| `SRR1260-680M` | Bourns | 1260 | 68 | ≤110 | 2.1 | ≤2.1 | 7.43 |  | 7/8 | 0 |
-| `SRR1260-681K` | Bourns | 1260 | 680 | ≤1150 | 0.75 | ≤0.8 | 2.2 |  | 7/8 | 0 |
-| `SRR1260-6R1Y` | Bourns | 1260 | 6.1 | ≤17 | 6.8 | ≤6.6 | 29.8 |  | 7/8 | 0 |
-| `SRR1260-6R8Y` | Bourns | 1260 | 6.8 | ≤18 | 6.5 | ≤6.3 | 28.2 |  | 7/8 | 0 |
-| `SRR1260-7R6Y` | Bourns | 1260 | 7.6 | ≤19 | 6.2 | ≤6 | 27.9 |  | 7/8 | 0 |
-| `SRR1260-820M` | Bourns | 1260 | 82 | ≤145 | 1.9 | ≤1.95 | 6.85 |  | 7/8 | 0 |
-| `SRR1260-821K` | Bourns | 1260 | 820 | ≤1500 | 0.63 | ≤0.73 | 2 |  | 7/8 | 0 |
-| `SRR1260-8R2Y` | Bourns | 1260 | 8.2 | ≤19.5 | 5.8 | ≤5.7 | 24 |  | 7/8 | 0 |
-| `FNR4030S100MT` | Changjiang Microelectronics Tech | FNR4030S | 10 | –/100/130 | 2.4 | 1.6 | ≥21 | extended C167879 | 6/8 | 0 |
-| `FNR4030S4R7MT` | Changjiang Microelectronics Tech | FNR4030S | 4.7 | –/60/78 | 3.2 | 2.3 | ≥31 | extended C167874 | 6/8 | 0 |
-| `FXL0420-100-M` | Changjiang Microelectronics Tech | FXL0420 | 10 | ≤282 | 2.2 | 1.6 | ≥13 |  | 7/8 | 0 |
-| `FXL0420-1R0-M` | Changjiang Microelectronics Tech | FXL0420 | 1 | ≤27 | 7 | 6 | ≥45 |  | 7/8 | 0 |
-| `FXL0420-1R2-M` | Changjiang Microelectronics Tech | FXL0420 | 1.2 | ≤27 | 7 | 6 | ≥45 |  | 7/8 | 0 |
-| `FXL0420-1R5-M` | Changjiang Microelectronics Tech | FXL0420 | 1.5 | ≤46 | 6 | 5 | ≥37 |  | 7/8 | 0 |
-| `FXL0420-220-M` | Changjiang Microelectronics Tech | FXL0420 | 22 | ≤363 | 1.4 | 1.2 | ≥7.4 |  | 7/8 | 0 |
-| `FXL0420-2R2-M` | Changjiang Microelectronics Tech | FXL0420 | 2.2 | ≤58 | 5 | 4.5 | ≥27 |  | 7/8 | 0 |
-| `FXL0420-3R3-M` | Changjiang Microelectronics Tech | FXL0420 | 3.3 | ≤87 | 4 | 3.3 | ≥24 |  | 7/8 | 0 |
-| `FXL0420-4R7-M` | Changjiang Microelectronics Tech | FXL0420 | 4.7 | ≤105 | 3 | 2.8 | ≥17 |  | 7/8 | 0 |
-| `FXL0420-6R8-M` | Changjiang Microelectronics Tech | FXL0420 | 6.8 | ≤175 | 2.5 | 2.4 | ≥16 |  | 7/8 | 0 |
-| `FXL0630-100-M` | Changjiang Microelectronics Tech | FXL0630 | 10 | ≤68 | 5.5 | 4.5 | ≥10 |  | 7/8 | 0 |
-| `FXL0630-150-M` | Changjiang Microelectronics Tech | FXL0630 | 15 | ≤115 | 4 | 3 | ≥7.1 |  | 7/8 | 0 |
-| `FXL0630-1R0-M` | Changjiang Microelectronics Tech | FXL0630 | 1 | ≤7.4 | 15 | 12 | ≥33 |  | 7/8 | 0 |
-| `FXL0630-1R5-M` | Changjiang Microelectronics Tech | FXL0630 | 1.5 | ≤12.1 | 14 | 12 | ≥26 |  | 7/8 | 0 |
-| `FXL0630-220-M` | Changjiang Microelectronics Tech | FXL0630 | 22 | ≤200 | 3 | 2.5 | ≥6.3 |  | 7/8 | 0 |
-| `FXL0630-2R2-M` | Changjiang Microelectronics Tech | FXL0630 | 2.2 | ≤15 | 12 | 9.5 | ≥21 |  | 7/8 | 0 |
-| `FXL0630-330-M` | Changjiang Microelectronics Tech | FXL0630 | 33 | ≤310 | 2.5 | 2 | ≥4.4 |  | 7/8 | 0 |
-| `FXL0630-3R3-M` | Changjiang Microelectronics Tech | FXL0630 | 3.3 | ≤22 | 9.5 | 8.5 | ≥16 |  | 7/8 | 0 |
-| `FXL0630-4R7-M` | Changjiang Microelectronics Tech | FXL0630 | 4.7 | ≤33 | 9 | 6 | ≥12 |  | 7/8 | 0 |
-| `FXL0630-5R6-M` | Changjiang Microelectronics Tech | FXL0630 | 5.6 | ≤42 | 6.5 | 5.5 | ≥13 |  | 7/8 | 0 |
-| `FXL0630-6R8-M` | Changjiang Microelectronics Tech | FXL0630 | 6.8 | ≤48 | 6 | 5 | ≥12 |  | 7/8 | 0 |
-| `FXL0630-8R2-M` | Changjiang Microelectronics Tech | FXL0630 | 8.2 | ≤60 | 6 | 5 | ≥10 |  | 7/8 | 0 |
-| `FXL1040-100-M` | Changjiang Microelectronics Tech | FXL1040 | 10 | ≤30 | 8.5 | 7.8 | ≥7.1 |  | 7/8 | 0 |
-| `FXL1040-101-M` | Changjiang Microelectronics Tech | FXL1040 | 100 | ≤340 | 2.3 | 2 | ≥2.1 |  | 7/8 | 0 |
-| `FXL1040-150-M` | Changjiang Microelectronics Tech | FXL1040 | 15 | ≤45 | 7 | 6.5 | ≥6.5 |  | 7/8 | 0 |
-| `FXL1040-1R0-M` | Changjiang Microelectronics Tech | FXL1040 | 1 | ≤3.3 | 28 | 19 | ≥35 |  | 7/8 | 0 |
-| `FXL1040-1R5-M` | Changjiang Microelectronics Tech | FXL1040 | 1.5 | ≤4.2 | 26 | 16 | ≥27 |  | 7/8 | 0 |
-| `FXL1040-220-M` | Changjiang Microelectronics Tech | FXL1040 | 22 | ≤66 | 5.5 | 5 | ≥5 |  | 7/8 | 0 |
-| `FXL1040-2R2-M` | Changjiang Microelectronics Tech | FXL1040 | 2.2 | ≤7 | 18 | 12 | ≥18 |  | 7/8 | 0 |
-| `FXL1040-330-M` | Changjiang Microelectronics Tech | FXL1040 | 33 | ≤92 | 5 | 4.4 | ≥3.8 |  | 7/8 | 0 |
-| `FXL1040-3R3-M` | Changjiang Microelectronics Tech | FXL1040 | 3.3 | ≤11.8 | 16 | 11 | ≥13 |  | 7/8 | 0 |
-| `FXL1040-470-M` | Changjiang Microelectronics Tech | FXL1040 | 47 | ≤145 | 3.5 | 3.3 | ≥3.4 |  | 7/8 | 0 |
-| `FXL1040-4R7-M` | Changjiang Microelectronics Tech | FXL1040 | 4.7 | ≤20 | 15 | 9 | ≥10 |  | 7/8 | 0 |
-| `FXL1040-680-M` | Changjiang Microelectronics Tech | FXL1040 | 68 | ≤195 | 3 | 2.5 | ≥2.7 |  | 7/8 | 0 |
-| `FXL1040-6R8-M` | Changjiang Microelectronics Tech | FXL1040 | 6.8 | ≤25 | 12 | 8.5 | ≥9 |  | 7/8 | 0 |
-| `FXL1040-8R2-M` | Changjiang Microelectronics Tech | FXL1040 | 8.2 | ≤27 | 9 | 8 | ≥9.2 |  | 7/8 | 0 |
-| `MHCC06030-100M-R7` | Chilisin | 06030 | 10 | ≤68 | 5.5 | 4 |  |  | 6/8 | 0 |
-| `MHCC06030-8R2M-R7` | Chilisin | 06030 | 8.2 | ≤60 | 6 | 4.5 |  |  | 6/8 | 0 |
-| `MHCC10030-1R0M-R7A` | Chilisin | 10030 | 1 | ≤6 | 21 | 15 |  |  | 6/8 | 0 |
-| `MHCC10030-3R3M-R7A` | Chilisin | 10030 | 3.3 | ≤16 | 14 | 9 |  |  | 6/8 | 0 |
-| `MHCC10030-R33M-R7A` | Chilisin | 10030 | 0.33 | ≤1.6 | 32 | 23 |  |  | 5/8 | 0 |
-| `MHCC10040-100M-R7` | Chilisin | 10040 | 10 | ≤30 | 7 | 6.5 |  |  | 6/8 | 0 |
-| `MHCC10040-150M-R7` | Chilisin | 10040 | 15 | ≤45 | 6 | 6.25 |  |  | 5/8 | 0 |
-| `MHCC10040-1R0M-R7` | Chilisin | 10040 | 1 | ≤3.1 | 26 | 20 |  |  | 5/8 | 0 |
-| `MHCC10040-1R5M-R7` | Chilisin | 10040 | 1.5 | ≤4.2 | 22 | 16 |  |  | 5/8 | 0 |
-| `MHCC10040-1R8M-R7` | Chilisin | 10040 | 1.8 | ≤5 | 16 | 15.3 |  |  | 5/8 | 0 |
-| `MHCC10040-220M-R7` | Chilisin | 10040 | 22 | ≤72 | 5.5 | 5 |  |  | 6/8 | 0 |
-| `MHCC10040-2R2M-R7` | Chilisin | 10040 | 2.2 | ≤7 | 16 | 14 |  |  | 5/8 | 0 |
-| `MHCC10040-3R3M-R7` | Chilisin | 10040 | 3.3 | ≤13.2 | 12 | 11 |  |  | 6/8 | 0 |
-| `MHCC10040-4R7M-R7` | Chilisin | 10040 | 4.7 | ≤16.5 | 12 | 9 |  |  | 6/8 | 0 |
-| `MHCC10040-6R8M-R7` | Chilisin | 10040 | 6.8 | ≤25 | 10 | 6 |  |  | 6/8 | 0 |
-| `MHCC10040-8R2M-R7` | Chilisin | 10040 | 8.2 | ≤30 | 9 | 6 |  |  | 5/8 | 0 |
-| `MHCC10040-R22M-R7` | Chilisin | 10040 | 0.22 | ≤0.6 | 45 | 35 |  |  | 5/8 | 0 |
-| `MHCC10040-R36M-R7` | Chilisin | 10040 | 0.36 | ≤1.2 | 42 | 34 |  |  | 5/8 | 0 |
-| `MHCC10040-R45M-R7` | Chilisin | 10040 | 0.45 | ≤1.2 | 38 | 33 |  |  | 5/8 | 0 |
-| `MHCC10040-R47M-R7` | Chilisin | 10040 | 0.47 | ≤1.2 | 38 | 33 |  |  | 5/8 | 0 |
-| `MHCC10040-R56M-R7` | Chilisin | 10040 | 0.56 | ≤1.55 | 32 | 27 |  |  | 5/8 | 0 |
-| `MHCC10040-R68M-R7` | Chilisin | 10040 | 0.68 | ≤1.55 | 30 | 27 |  |  | 5/8 | 0 |
-| `MHCC12050-100M-R7` | Chilisin | 12050 | 10 | ≤35 | 13 | 7 |  |  | 6/8 | 0 |
-| `MHCC12050-1R0M-R7` | Chilisin | 12050 | 1 | ≤2.5 | 37 | 29 |  |  | 5/8 | 0 |
-| `MHCC12050-1R5M-R7` | Chilisin | 12050 | 1.5 | ≤3 | 28 | 28 |  |  | 5/8 | 0 |
-| `MHCC12050-4R7M-R7` | Chilisin | 12050 | 4.7 | ≤11.5 | 16 | 11 |  |  | 6/8 | 0 |
-| `MHCC12050-6R8M-R7` | Chilisin | 12050 | 6.8 | ≤22 | 14 | 9 |  |  | 6/8 | 0 |
-| `MHCC12050-R47M-R7` | Chilisin | 12050 | 0.47 | ≤1.2 | 46 | 37 |  |  | 5/8 | 0 |
-| `MHCC12060-100M-R7A` | Chilisin | 12060 | 10 | ≤20.7 | 12.5 | 10 |  |  | 6/8 | 0 |
-| `MHCC12060-150M-R7A` | Chilisin | 12060 | 15 | ≤29 | 9 | 6 |  |  | 6/8 | 0 |
-| `MHCC12060-220M-R7A` | Chilisin | 12060 | 22 | ≤39.5 | 7.5 | 5 |  |  | 6/8 | 0 |
-| `MHCC12060-330M-R7A` | Chilisin | 12060 | 33 | ≤75 | 6 | 4 |  |  | 6/8 | 0 |
-| `MHCI04012-1R0M-R8` | Chilisin | 04012 | 1 | ≤47 | 5.2 | 4.2 |  |  | 6/8 | 0 |
-| `MHCI04012-1R5M-R8` | Chilisin | 04012 | 1.5 | ≤75 | 4 | 3.25 |  |  | 6/8 | 0 |
-| `MHCI04012-2R2M-R8` | Chilisin | 04012 | 2.2 | ≤83.5 | 3.5 | 2.75 |  |  | 6/8 | 0 |
-| `MHCI04012-3R3M-R8` | Chilisin | 04012 | 3.3 | ≤165 | 3 | 2 |  |  | 6/8 | 0 |
-| `MHCI04012-4R7M-R8` | Chilisin | 04012 | 4.7 | ≤195 | 2.8 | 1.8 |  |  | 6/8 | 0 |
-| `MHCI04012-R22M-R8` | Chilisin | 04012 | 0.22 | ≤12 | 11.5 | 8.5 |  |  | 5/8 | 0 |
-| `MHCI04012-R33M-R8` | Chilisin | 04012 | 0.33 | ≤19 | 8.5 | 6.5 |  |  | 5/8 | 0 |
-| `MHCI04012-R47M-R8` | Chilisin | 04012 | 0.47 | ≤25 | 7 | 5 |  |  | 5/8 | 0 |
-| `MHCI04012-R68M-R8` | Chilisin | 04012 | 0.68 | ≤36 | 6 | 4.5 |  |  | 6/8 | 0 |
-| `MHCI04015-1R0M-R8` | Chilisin | 04015 | 1 | ≤42 | 7 | 4 |  |  | 6/8 | 0 |
-| `MHCI04015-1R5M-R8` | Chilisin | 04015 | 1.5 | ≤50 | 6 | 3.5 |  |  | 6/8 | 0 |
-| `MHCI04015-2R2M-R8` | Chilisin | 04015 | 2.2 | ≤79 | 5 | 3 |  |  | 6/8 | 0 |
-| `MHCI04015-3R3M-R8` | Chilisin | 04015 | 3.3 | ≤132 | 4.5 | 2.3 |  |  | 6/8 | 0 |
-| `MHCI04015-4R7M-R8` | Chilisin | 04015 | 4.7 | ≤146 | 4 | 2 |  |  | 6/8 | 0 |
-| `MHCI04020-100M-R8` | Chilisin | 04020 | 10 | ≤258 | 2 | 1.6 |  |  | 6/8 | 0 |
-| `MHCI04020-1R0M-R8` | Chilisin | 04020 | 1 | ≤27 | 7 | 4.5 |  |  | 5/8 | 0 |
-| `MHCI04020-1R5M-R8` | Chilisin | 04020 | 1.5 | ≤46 | 6 | 4 |  |  | 6/8 | 0 |
-| `MHCI04020-2R2M-R8` | Chilisin | 04020 | 2.2 | ≤58 | 5 | 3 |  |  | 6/8 | 0 |
-| `MHCI04020-3R3M-R8` | Chilisin | 04020 | 3.3 | ≤87 | 4 | 2.5 |  |  | 6/8 | 0 |
-| `MHCI04020-4R7M-R8` | Chilisin | 04020 | 4.7 | ≤126 | 3 | 2.2 |  |  | 6/8 | 0 |
-| `MHCI04020-6R8M-R8` | Chilisin | 04020 | 6.8 | ≤135 | 2.5 | 2 |  |  | 6/8 | 0 |
-| `MHCI04020-8R2M-R8` | Chilisin | 04020 | 8.2 | ≤216 | 2.5 | 2 |  |  | 6/8 | 0 |
-| `MHCI04020-R10M-R8` | Chilisin | 04020 | 0.1 | ≤4 | 25 | 12 |  |  | 5/8 | 0 |
-| `MHCI04020-R22M-R8` | Chilisin | 04020 | 0.22 | ≤6.6 | 12.5 | 9 |  |  | 5/8 | 0 |
-| `MHCI04020-R47M-R8` | Chilisin | 04020 | 0.47 | ≤14 | 9.5 | 7 |  |  | 5/8 | 0 |
-| `MHCI04020-R56M-R8` | Chilisin | 04020 | 0.56 | ≤16 | 10 | 6.5 |  |  | 5/8 | 0 |
-| `MHCI04020-R68M-R8` | Chilisin | 04020 | 0.68 | ≤21 | 8 | 5.2 |  |  | 5/8 | 0 |
-| `MHCI05012-1R0M-R8A` | Chilisin | 05012 | 1 | ≤30 | 6 | 5 |  |  | 6/8 | 0 |
-| `MHCI05012-2R2M-R8A` | Chilisin | 05012 | 2.2 | ≤76 | 4 | 3.5 |  |  | 6/8 | 0 |
-| `MHCI05012-6R8M-R8A` | Chilisin | 05012 | 6.8 | ≤250 | 2.3 | 2 |  |  | 6/8 | 0 |
-| `MHCI05015-100M-R8` | Chilisin | 05015 | 10 | ≤195 | 2 | 1.5 |  |  | 6/8 | 0 |
-| `MHCI05015-100M-R8A` | Chilisin | 05015 | 10 | ≤170 | 3 | 2 |  |  | 6/8 | 0 |
-| `MHCI05015-1R0M-R8` | Chilisin | 05015 | 1 | ≤33 | 8 | 5 |  |  | 5/8 | 0 |
-| `MHCI05015-1R0M-R8A` | Chilisin | 05015 | 1 | ≤23 | 9 | 6.5 |  |  | 5/8 | 0 |
-| `MHCI05015-1R5M-R8` | Chilisin | 05015 | 1.5 | ≤50 | 6 | 4 |  |  | 6/8 | 0 |
-| `MHCI05015-2R2M-R8` | Chilisin | 05015 | 2.2 | ≤68 | 6 | 3.3 |  |  | 6/8 | 0 |
-| `MHCI05015-2R2M-R8A` | Chilisin | 05015 | 2.2 | ≤64 | 6 | 3.3 |  |  | 6/8 | 0 |
-| `MHCI05015-3R3M-R8` | Chilisin | 05015 | 3.3 | ≤84 | 5 | 3 |  |  | 6/8 | 0 |
-| `MHCI05015-4R7M-R8` | Chilisin | 05015 | 4.7 | ≤135 | 4 | 2.5 |  |  | 6/8 | 0 |
-| `MHCI05015-4R7M-R8A` | Chilisin | 05015 | 4.7 | ≤106 | 4 | 3 |  |  | 6/8 | 0 |
-| `MHCI05015-5R6M-R8` | Chilisin | 05015 | 5.6 | ≤175 | 3.5 | 2.2 |  |  | 6/8 | 0 |
-| `MHCI05015-6R8M-R8` | Chilisin | 05015 | 6.8 | ≤192 | 3 | 2 |  |  | 6/8 | 0 |
-| `MHCI05015-R47M-R8` | Chilisin | 05015 | 0.47 | ≤16 | 12 | 8 |  |  | 5/8 | 0 |
-| `MHCI05015-R68M-R8` | Chilisin | 05015 | 0.68 | ≤23 | 10 | 6 |  |  | 5/8 | 0 |
-| `MHCI05018-100M-R8A` | Chilisin | 05018 | 10 | ≤155 | 3 | 2.5 |  |  | 6/8 | 0 |
-| `MHCI05018-1R0M-R8A` | Chilisin | 05018 | 1 | ≤17 | 9 | 8 |  |  | 6/8 | 0 |
-| `MHCI05018-2R2M-R8A` | Chilisin | 05018 | 2.2 | ≤35 | 6.5 | 5 |  |  | 6/8 | 0 |
-| `MHCI05018-3R3M-R8A` | Chilisin | 05018 | 3.3 | ≤58 | 5 | 4.5 |  |  | 6/8 | 0 |
-| `MHCI05018-4R7M-R8A` | Chilisin | 05018 | 4.7 | ≤85 | 4 | 3.5 |  |  | 6/8 | 0 |
-| `MHCI05018-6R8M-R8A` | Chilisin | 05018 | 6.8 | ≤120 | 3.4 | 2.8 |  |  | 6/8 | 0 |
-| `MHCI05018-R47M-R8A` | Chilisin | 05018 | 0.47 | ≤9 | 15.5 | 10.5 |  |  | 5/8 | 0 |
-| `MHCI05020-100M-R8` | Chilisin | 05020 | 10 | ≤180 | 4 | 2.3 |  |  | 6/8 | 0 |
-| `MHCI05020-1R0M-R8` | Chilisin | 05020 | 1 | ≤30 | 7 | 6 |  |  | 5/8 | 0 |
-| `MHCI05020-1R5M-R8` | Chilisin | 05020 | 1.5 | ≤35 | 6.5 | 5.5 |  |  | 6/8 | 0 |
-| `MHCI05020-2R2M-R8` | Chilisin | 05020 | 2.2 | ≤45 | 6 | 4 |  |  | 6/8 | 0 |
-| `MHCI05020-3R3M-R8` | Chilisin | 05020 | 3.3 | ≤60 | 5.5 | 3.5 |  |  | 6/8 | 0 |
-| `MHCI05020-4R7M-R8` | Chilisin | 05020 | 4.7 | ≤90 | 5 | 3 |  |  | 6/8 | 0 |
-| `MHCI05020-5R6M-R8` | Chilisin | 05020 | 5.6 | ≤120 | 4.5 | 2.8 |  |  | 6/8 | 0 |
-| `MHCI05020-6R8M-R8` | Chilisin | 05020 | 6.8 | ≤125 | 4.5 | 2.8 |  |  | 6/8 | 0 |
-| `MHCI05020-R47M-R8` | Chilisin | 05020 | 0.47 | ≤9 | 15.5 | 10.5 |  |  | 5/8 | 0 |
-| `MHCI05030-100M-R8` | Chilisin | 05030 | 10 | ≤126 | 4.5 | 1.5 |  |  | 5/8 | 0 |
-| `MHCI05030-1R0M-R8` | Chilisin | 05030 | 1 | ≤15 | 11 | 7 |  |  | 6/8 | 0 |
-| `MHCI05030-1R2M-R8` | Chilisin | 05030 | 1.2 | ≤15 | 11 | 6.5 |  |  | 6/8 | 0 |
-| `MHCI05030-1R5M-R8` | Chilisin | 05030 | 1.5 | ≤25 | 10 | 6 |  |  | 6/8 | 0 |
-| `MHCI05030-2R2M-R8` | Chilisin | 05030 | 2.2 | ≤35 | 8 | 5 |  |  | 6/8 | 0 |
-| `MHCI05030-3R3M-R8` | Chilisin | 05030 | 3.3 | ≤46 | 7 | 4.5 |  |  | 6/8 | 0 |
-| `MHCI05030-4R7M-R8` | Chilisin | 05030 | 4.7 | ≤60 | 6 | 4 |  |  | 6/8 | 0 |
-| `MHCI05030-6R8M-R8` | Chilisin | 05030 | 6.8 | ≤110 | 5 | 3 |  |  | 6/8 | 0 |
-| `MHCI05030-R20M-R8` | Chilisin | 05030 | 0.2 | ≤3.9 | 14.5 | 17 |  |  | 5/8 | 0 |
-| `MHCI05030-R47M-R8` | Chilisin | 05030 | 0.47 | ≤8 | 14 | 10 |  |  | 5/8 | 0 |
-| `MHCI05030-R68M-R8` | Chilisin | 05030 | 0.68 | ≤12 | 14 | 8 |  |  | 6/8 | 0 |
-| `MHCI06012-4R7M-R8A` | Chilisin | 06012 | 4.7 | ≤122 | 3.5 | 2.5 |  |  | 6/8 | 0 |
-| `MHCI06012-6R8M-R8A` | Chilisin | 06012 | 6.8 | ≤210 | 2.8 | 2.2 |  |  | 6/8 | 0 |
-| `MHCI06015-100M-R8A` | Chilisin | 06015 | 10 | ≤175 | 3 | 2 |  |  | 6/8 | 0 |
-| `MHCI06015-1R0M-R8A` | Chilisin | 06015 | 1 | ≤21 | 9 | 5.5 |  |  | 5/8 | 0 |
-| `MHCI06015-2R2M-R8` | Chilisin | 06015 | 2.2 | ≤54 | 6 | 3.5 |  |  | 6/8 | 0 |
-| `MHCI06015-3R3M-R8` | Chilisin | 06015 | 3.3 | ≤63 | 5.5 | 3.3 |  |  | 6/8 | 0 |
-| `MHCI06015-3R3M-R8A` | Chilisin | 06015 | 3.3 | ≤63 | 5.5 | 3.3 |  |  | 6/8 | 0 |
-| `MHCI06015-4R7M-R8` | Chilisin | 06015 | 4.7 | ≤105 | 4.5 | 3.2 |  |  | 6/8 | 0 |
-| `MHCI06015-6R8M-R8` | Chilisin | 06015 | 6.8 | ≤140 | 4 | 2.5 |  |  | 6/8 | 0 |
-| `MHCI06018-100M-R8A` | Chilisin | 06018 | 10 | ≤155 | 2.5 | 2.3 |  |  | 6/8 | 0 |
-| `MHCI06018-1R0M-R8A` | Chilisin | 06018 | 1 | ≤17 | 14 | 7 |  |  | 5/8 | 0 |
-| `MHCI06018-1R5M-R8A` | Chilisin | 06018 | 1.5 | ≤26 | 12 | 6.5 |  |  | 6/8 | 0 |
-| `MHCI06018-2R2M-R8A` | Chilisin | 06018 | 2.2 | ≤35 | 10 | 6 |  |  | 6/8 | 0 |
-| `MHCI06018-4R7M-R8A` | Chilisin | 06018 | 4.7 | ≤70 | 5 | 3.5 |  |  | 6/8 | 0 |
-| `MHCI06018-6R8M-R8A` | Chilisin | 06018 | 6.8 | ≤110 | 3.5 | 2.8 |  |  | 6/8 | 0 |
-| `MHCI06018-R22M-R8A` | Chilisin | 06018 | 0.22 | ≤5.2 | 29 | 14 |  |  | 5/8 | 0 |
-| `MHCI06018-R33M-R8A` | Chilisin | 06018 | 0.33 | ≤6.8 | 22 | 12 |  |  | 5/8 | 0 |
-| `MHCI06018-R47M-R8A` | Chilisin | 06018 | 0.47 | ≤8.4 | 18 | 11 |  |  | 5/8 | 0 |
-| `MHCI06018-R68M-R8A` | Chilisin | 06018 | 0.68 | ≤12.7 | 17 | 9 |  |  | 5/8 | 0 |
-| `MHCI06024-100M-R8A` | Chilisin | 06024 | 10 | ≤101 | 4 | 3.1 |  |  | 6/8 | 0 |
-| `MHCI06024-150M-R8A` | Chilisin | 06024 | 15 | ≤160 | 3.3 | 2.5 |  |  | 6/8 | 0 |
-| `MHCI06024-1R0M-R8A` | Chilisin | 06024 | 1 | ≤13.5 | 16 | 9 |  |  | 5/8 | 0 |
-| `MHCI06024-1R5M-R8A` | Chilisin | 06024 | 1.5 | ≤20 | 15 | 9 |  |  | 5/8 | 0 |
-| `MHCI06024-2R2M-R8A` | Chilisin | 06024 | 2.2 | ≤28 | 14 | 7 |  |  | 6/8 | 0 |
-| `MHCI06024-3R3M-R8A` | Chilisin | 06024 | 3.3 | ≤39 | 10 | 5.5 |  |  | 6/8 | 0 |
-| `MHCI06024-4R7M-R8A` | Chilisin | 06024 | 4.7 | ≤50 | 10 | 5 |  |  | 6/8 | 0 |
-| `MHCI06024-6R8M-R8A` | Chilisin | 06024 | 6.8 | ≤70 | 6 | 4 |  |  | 6/8 | 0 |
-| `MHCI06024-R22M-R8A` | Chilisin | 06024 | 0.22 | ≤3.2 | 34 | 21 |  |  | 5/8 | 0 |
-| `MHCI06024-R33M-R8A` | Chilisin | 06024 | 0.33 | ≤4.1 | 24.5 | 18 |  |  | 5/8 | 0 |
-| `MHCI06024-R47M-R8A` | Chilisin | 06024 | 0.47 | ≤5.1 | 22 | 15 |  |  | 5/8 | 0 |
-| `MHCI06030-100M-R8A` | Chilisin | 06030 | 10 | ≤68 | 5.5 | 4 |  |  | 6/8 | 0 |
-| `MHCI06030-150M-R8` | Chilisin | 06030 | 15 | ≤122 | 5 | 3 |  |  | 5/8 | 0 |
-| `MHCI06030-1R0M-R8` | Chilisin | 06030 | 1 | ≤10 | 22 | 12 |  |  | 5/8 | 0 |
-| `MHCI06030-1R0M-R8A` | Chilisin | 06030 | 1 | ≤7.4 | 15 | 12 |  |  | 5/8 | 0 |
-| `MHCI06030-1R2M-R8A` | Chilisin | 06030 | 1.2 | ≤10 | 14 | 10 |  |  | 5/8 | 0 |
-| `MHCI06030-1R5M-R8` | Chilisin | 06030 | 1.5 | ≤15 | 18 | 9.5 |  |  | 5/8 | 0 |
-| `MHCI06030-1R5M-R8A` | Chilisin | 06030 | 1.5 | ≤12.1 | 14 | 10 |  |  | 6/8 | 0 |
-| `MHCI06030-1R8M-R8` | Chilisin | 06030 | 1.8 | ≤15 | 14 | 9.5 |  |  | 5/8 | 0 |
-| `MHCI06030-220M-R8` | Chilisin | 06030 | 22 | ≤145 | 3.2 | 3 |  |  | 5/8 | 0 |
-| `MHCI06030-2R2M-R8` | Chilisin | 06030 | 2.2 | ≤20 | 14 | 8.5 |  |  | 6/8 | 0 |
-| `MHCI06030-2R2M-R8A` | Chilisin | 06030 | 2.2 | ≤15 | 10 | 8 |  |  | 6/8 | 0 |
-| `MHCI06030-330M-R8` | Chilisin | 06030 | 33 | ≤270 | 3 | 2 |  |  | 5/8 | 0 |
-| `MHCI06030-3R3M-R8` | Chilisin | 06030 | 3.3 | ≤35 | 12 | 6 |  |  | 6/8 | 0 |
-| `MHCI06030-3R3M-R8A` | Chilisin | 06030 | 3.3 | ≤22 | 9.5 | 6.5 |  |  | 6/8 | 0 |
-| `MHCI06030-4R7M-R8A` | Chilisin | 06030 | 4.7 | ≤33 | 6.5 | 5.5 |  |  | 6/8 | 0 |
-| `MHCI06030-5R6M-R8` | Chilisin | 06030 | 5.6 | ≤40 | 8 | 5.5 |  |  | 5/8 | 0 |
-| `MHCI06030-6R8M-R8` | Chilisin | 06030 | 6.8 | ≤60 | 8 | 4.5 |  |  | 6/8 | 0 |
-| `MHCI06030-6R8M-R8A` | Chilisin | 06030 | 6.8 | ≤50 | 6 | 4.5 |  |  | 6/8 | 0 |
-| `MHCI06030-R10M-R8` | Chilisin | 06030 | 0.1 | ≤1.5 | 45 | 37 |  |  | 5/8 | 0 |
-| `MHCI06030-R10M-R8A` | Chilisin | 06030 | 0.1 | ≤1.7 | 60 | 32.5 |  |  | 5/8 | 0 |
-| `MHCI06030-R15M-R8A` | Chilisin | 06030 | 0.15 | ≤2.5 | 40 | 30 |  |  | 5/8 | 0 |
-| `MHCI06030-R22M-R8` | Chilisin | 06030 | 0.22 | ≤2.8 | 40 | 23 |  |  | 5/8 | 0 |
-| `MHCI06030-R22M-R8A` | Chilisin | 06030 | 0.22 | ≤3 | 34 | 23 |  |  | 5/8 | 0 |
-| `MHCI06030-R33M-R8` | Chilisin | 06030 | 0.33 | ≤4.2 | 33 | 20 |  |  | 5/8 | 0 |
-| `MHCI06030-R33M-R8A` | Chilisin | 06030 | 0.33 | ≤3.5 | 25 | 21 |  |  | 5/8 | 0 |
-| `MHCI06030-R36M-R8A` | Chilisin | 06030 | 0.36 | ≤3.9 | 24 | 20 |  |  | 5/8 | 0 |
-| `MHCI06030-R47M-R8` | Chilisin | 06030 | 0.47 | ≤5.5 | 27 | 16.5 |  |  | 5/8 | 0 |
-| `MHCI06030-R47M-R8A` | Chilisin | 06030 | 0.47 | ≤4.1 | 20 | 18 |  |  | 5/8 | 0 |
-| `MHCI06030-R56M-R8` | Chilisin | 06030 | 0.56 | ≤5.5 | 27 | 16.5 |  |  | 5/8 | 0 |
-| `MHCI06030-R56M-R8A` | Chilisin | 06030 | 0.56 | ≤4.5 | 18 | 16.5 |  |  | 5/8 | 0 |
-| `MHCI06030-R68M-R8` | Chilisin | 06030 | 0.68 | ≤6.3 | 24 | 15 |  |  | 5/8 | 0 |
-| `MHCI06030-R68M-R8A` | Chilisin | 06030 | 0.68 | ≤5.3 | 17 | 16 |  |  | 5/8 | 0 |
-| `MHCI06030-R82M-R8` | Chilisin | 06030 | 0.82 | ≤8 | 23 | 13 |  |  | 5/8 | 0 |
-| `MHCI06030-R82M-R8A` | Chilisin | 06030 | 0.82 | ≤6 | 16 | 14 |  |  | 5/8 | 0 |
-| `MHCI06050-1R0M-R8A` | Chilisin | 06050 | 1 | ≤6.5 | 15 | 13 |  |  | 6/8 | 0 |
-| `MHCI06050-2R2M-R8A` | Chilisin | 06050 | 2.2 | ≤12.5 | 12 | 8 |  |  | 6/8 | 0 |
-| `MHCI06050-3R3M-R8A` | Chilisin | 06050 | 3.3 | ≤20.9 | 9 | 7 |  |  | 6/8 | 0 |
-| `MHCI06050-4R7M-R8A` | Chilisin | 06050 | 4.7 | ≤25 | 7 | 6.5 |  |  | 6/8 | 0 |
-| `MHCI06050-R56M-R8A` | Chilisin | 06050 | 0.56 | ≤3.3 | 20 | 20 |  |  | 6/8 | 0 |
-| `MHCI06030-4R7M-R8` | Chilisin Electronics | MHCI06030 | 4.7 | ≤40 | 9 | 5.5 |  | extended C108295 | 6/8 | 0 |
-| `LPS3010-102MRC` | Coilcraft | 3010 | 1 | ≤85 | 1.6 | 1.5 | 230 |  | 8/8 | 2 |
-| `LPS3010-103MRC` | Coilcraft | 3010 | 10 | ≤540 | 0.55 | 0.64 | 58 |  | 8/8 | 2 |
-| `LPS3010-104MRC` | Coilcraft | 3010 | 100 | ≤5250 | 0.17 | 0.24 | 14 |  | 8/8 | 2 |
-| `LPS3010-123MRC` | Coilcraft | 3010 | 12 | ≤700 | 0.5 | 0.58 | 47 |  | 8/8 | 2 |
-| `LPS3010-124MRC` | Coilcraft | 3010 | 120 | ≤6100 | 0.15 | 0.19 | 12 |  | 8/8 | 2 |
-| `LPS3010-152MRC` | Coilcraft | 3010 | 1.5 | ≤120 | 1.4 | 1.4 | 165 |  | 8/8 | 2 |
-| `LPS3010-153MRC` | Coilcraft | 3010 | 15 | ≤950 | 0.44 | 0.48 | 43 |  | 8/8 | 2 |
-| `LPS3010-154MRC` | Coilcraft | 3010 | 150 | ≤9150 | 0.14 | 0.17 | 11 |  | 8/8 | 2 |
-| `LPS3010-182MRC` | Coilcraft | 3010 | 1.8 | ≤150 | 1.3 | 1.4 | 150 |  | 8/8 | 2 |
-| `LPS3010-183MRC` | Coilcraft | 3010 | 18 | ≤1100 | 0.41 | 0.47 | 40 |  | 8/8 | 2 |
-| `LPS3010-184MRC` | Coilcraft | 3010 | 180 | ≤10100 | 0.13 | 0.15 | 9 |  | 8/8 | 2 |
-| `LPS3010-222MRC` | Coilcraft | 3010 | 2.2 | ≤220 | 1.4 | 1.1 | 130 |  | 8/8 | 2 |
-| `LPS3010-223MRC` | Coilcraft | 3010 | 22 | ≤1200 | 0.36 | 0.41 | 36 |  | 8/8 | 2 |
-| `LPS3010-224MRC` | Coilcraft | 3010 | 220 | ≤12500 | 0.12 | 0.13 | 8 |  | 8/8 | 2 |
-| `LPS3010-332MRC` | Coilcraft | 3010 | 3.3 | ≤220 | 0.9 | 1.1 | 110 |  | 8/8 | 2 |
-| `LPS3010-333MRC` | Coilcraft | 3010 | 33 | ≤2000 | 0.28 | 0.35 | 27 |  | 8/8 | 2 |
-| `LPS3010-471MRC` | Coilcraft | 3010 | 0.47 | ≤70 | 2 | 1.8 | 370 |  | 8/8 | 2 |
-| `LPS3010-472MRC` | Coilcraft | 3010 | 4.7 | ≤300 | 0.77 | 0.95 | 92 |  | 8/8 | 2 |
-| `LPS3010-473MRC` | Coilcraft | 3010 | 47 | ≤3200 | 0.25 | 0.31 | 21 |  | 8/8 | 2 |
-| `LPS3010-562MRC` | Coilcraft | 3010 | 5.6 | ≤400 | 0.71 | 0.78 | 80 |  | 8/8 | 2 |
-| `LPS3010-681MRC` | Coilcraft | 3010 | 0.68 | ≤80 | 1.7 | 1.75 | 270 |  | 8/8 | 2 |
-| `LPS3010-682MRC` | Coilcraft | 3010 | 6.8 | ≤450 | 0.64 | 0.74 | 70 |  | 8/8 | 2 |
-| `LPS3010-683MRC` | Coilcraft | 3010 | 68 | ≤3500 | 0.22 | 0.28 | 21 |  | 8/8 | 2 |
-| `LPS3010-822MRC` | Coilcraft | 3010 | 8.2 | ≤520 | 0.59 | 0.7 | 62 |  | 8/8 | 2 |
-| `LPS3015-102MRC` | Coilcraft | 3015 | 1 | ≤75 | 2.5 | 2 | 190 |  | 8/8 | 2 |
-| `LPS3015-103MRC` | Coilcraft | 3015 | 10 | ≤440 | 0.73 | 0.75 | 48 |  | 8/8 | 2 |
-| `LPS3015-104MRC` | Coilcraft | 3015 | 100 | ≤3400 | 0.26 | 0.26 | 11 |  | 8/8 | 2 |
-| `LPS3015-124MRC` | Coilcraft | 3015 | 120 | ≤4650 | 0.22 | 0.23 | 9 |  | 8/8 | 2 |
-| `LPS3015-152MRC` | Coilcraft | 3015 | 1.5 | ≤100 | 2.3 | 1.7 | 140 |  | 8/8 | 2 |
-| `LPS3015-153MRC` | Coilcraft | 3015 | 15 | ≤700 | 0.62 | 0.59 | 35 |  | 8/8 | 2 |
-| `LPS3015-154MRC` | Coilcraft | 3015 | 150 | ≤6250 | 0.2 | 0.2 | 8 |  | 8/8 | 2 |
-| `LPS3015-182MRC` | Coilcraft | 3015 | 1.8 | ≤100 | 2.3 | 1.4 | 135 |  | 8/8 | 2 |
-| `LPS3015-183MRC` | Coilcraft | 3015 | 18 | ≤750 | 0.59 | 0.58 | 33 |  | 8/8 | 2 |
-| `LPS3015-184MRC` | Coilcraft | 3015 | 180 | ≤8600 | 0.17 | 0.175 | 7.5 |  | 8/8 | 2 |
-| `LPS3015-222MRC` | Coilcraft | 3015 | 2.2 | ≤110 | 2.1 | 1.4 | 110 |  | 8/8 | 2 |
-| `LPS3015-223MRC` | Coilcraft | 3015 | 22 | ≤825 | 0.5 | 0.57 | 30 |  | 8/8 | 2 |
-| `LPS3015-224MRC` | Coilcraft | 3015 | 220 | ≤9500 | 0.16 | 0.155 | 6 |  | 8/8 | 2 |
-| `LPS3015-332MRC` | Coilcraft | 3015 | 3.3 | ≤130 | 1.5 | 1.4 | 90 |  | 8/8 | 2 |
-| `LPS3015-333MRC` | Coilcraft | 3015 | 33 | ≤1300 | 0.42 | 0.48 | 23 |  | 8/8 | 2 |
-| `LPS3015-472MRC` | Coilcraft | 3015 | 4.7 | ≤200 | 1.2 | 1.2 | 79 |  | 8/8 | 2 |
-| `LPS3015-473MRC` | Coilcraft | 3015 | 47 | ≤1550 | 0.39 | 0.4 | 17 |  | 8/8 | 2 |
-| `LPS3015-682MRC` | Coilcraft | 3015 | 6.8 | ≤300 | 0.89 | 0.9 | 58 |  | 8/8 | 2 |
-| `LPS3015-683MRC` | Coilcraft | 3015 | 68 | ≤2350 | 0.31 | 0.33 | 14 |  | 8/8 | 2 |
-| `LPS3314-102MRC` | Coilcraft | 3314 | 1 | ≤62 | 2 | 2.1 | 215 |  | 8/8 | 2 |
-| `LPS3314-103MRC` | Coilcraft | 3314 | 10 | ≤330 | 0.7 | 0.87 | 55 |  | 8/8 | 2 |
-| `LPS3314-104MRC` | Coilcraft | 3314 | 100 | ≤2750 | 0.24 | 0.32 | 13 |  | 8/8 | 2 |
-| `LPS3314-124MRC` | Coilcraft | 3314 | 120 | ≤3450 | 0.22 | 0.3 | 11 |  | 8/8 | 2 |
-| `LPS3314-153MRC` | Coilcraft | 3314 | 15 | ≤440 | 0.59 | 0.82 | 45 |  | 8/8 | 2 |
-| `LPS3314-154MRC` | Coilcraft | 3314 | 150 | ≤4100 | 0.2 | 0.27 | 10 |  | 8/8 | 2 |
-| `LPS3314-183MRC` | Coilcraft | 3314 | 18 | ≤575 | 0.54 | 0.68 | 37 |  | 8/8 | 2 |
-| `LPS3314-184MRC` | Coilcraft | 3314 | 180 | ≤4800 | 0.18 | 0.25 | 9 |  | 8/8 | 2 |
-| `LPS3314-222MRC` | Coilcraft | 3314 | 2.2 | ≤100 | 1.5 | 1.6 | 140 |  | 8/8 | 2 |
-| `LPS3314-223MRC` | Coilcraft | 3314 | 22 | ≤720 | 0.49 | 0.6 | 34 |  | 8/8 | 2 |
-| `LPS3314-224MRC` | Coilcraft | 3314 | 220 | ≤6000 | 0.17 | 0.22 | 7 |  | 8/8 | 2 |
-| `LPS3314-332MRC` | Coilcraft | 3314 | 3.3 | ≤145 | 1.3 | 1.35 | 115 |  | 8/8 | 2 |
-| `LPS3314-333MRC` | Coilcraft | 3314 | 33 | ≤920 | 0.4 | 0.58 | 27 |  | 8/8 | 2 |
-| `LPS3314-334MRC` | Coilcraft | 3314 | 330 | ≤9300 | 0.13 | 0.18 | 6 |  | 8/8 | 2 |
-| `LPS3314-472MRC` | Coilcraft | 3314 | 4.7 | ≤175 | 1 | 1.25 | 86 |  | 8/8 | 2 |
-| `LPS3314-473MRC` | Coilcraft | 3314 | 47 | ≤1400 | 0.34 | 0.47 | 22 |  | 8/8 | 2 |
-| `LPS3314-474MRC` | Coilcraft | 3314 | 470 | ≤12000 | 0.11 | 0.16 | 4.5 |  | 8/8 | 2 |
-| `LPS3314-562MRC` | Coilcraft | 3314 | 5.6 | ≤220 | 0.98 | 1.1 | 74 |  | 8/8 | 2 |
-| `LPS3314-563MRC` | Coilcraft | 3314 | 56 | ≤1550 | 0.31 | 0.42 | 19 |  | 8/8 | 2 |
-| `LPS3314-564MRC` | Coilcraft | 3314 | 560 | ≤14000 | 0.11 | 0.145 | 4.5 |  | 8/8 | 2 |
-| `LPS3314-682MRC` | Coilcraft | 3314 | 6.8 | ≤240 | 0.91 | 1.1 | 72 |  | 8/8 | 2 |
-| `LPS3314-683MRC` | Coilcraft | 3314 | 68 | ≤1800 | 0.29 | 0.4 | 17 |  | 8/8 | 2 |
-| `LPS3314-684MRC` | Coilcraft | 3314 | 680 | ≤18500 | 0.105 | 0.125 | 4 |  | 8/8 | 2 |
-| `LPS3314-822MRC` | Coilcraft | 3314 | 8.2 | ≤270 | 0.78 | 1 | 60 |  | 8/8 | 2 |
-| `LPS3314-823MRC` | Coilcraft | 3314 | 82 | ≤2000 | 0.26 | 0.39 | 14 |  | 8/8 | 2 |
-| `LPS3314-824MRC` | Coilcraft | 3314 | 820 | ≤24000 | 0.1 | 0.11 | 3.7 |  | 8/8 | 2 |
-| `LPS4018-102NRC` | Coilcraft | 4018 | 1 | ≤42 | 4 | 2.5 | 180 |  | 8/8 | 2 |
-| `LPS4018-103MRC` | Coilcraft | LPS4018 | 10 | ≤200 | 1.3 | 1.25 | 40 | extended C6127589 | 8/8 | 2 |
-| `LPS4018-104MRC` | Coilcraft | 4018 | 100 | ≤1400 | 0.37 | 0.5 | 10 |  | 8/8 | 2 |
-| `LPS4018-105MRC` | Coilcraft | 4018 | 1000 | ≤18000 | 0.11 | 0.125 | 2.8 |  | 8/8 | 2 |
-| `LPS4018-124MRC` | Coilcraft | 4018 | 120 | ≤1600 | 0.34 | 0.45 | 9 |  | 8/8 | 2 |
-| `LPS4018-153MRC` | Coilcraft | LPS4018 | 15 | ≤260 | 0.94 | 1.12 | 32 | extended C3725409 | 8/8 | 2 |
-| `LPS4018-154MRC` | Coilcraft | 4018 | 150 | ≤2000 | 0.3 | 0.4 | 8 |  | 8/8 | 2 |
-| `LPS4018-183MRC` | Coilcraft | LPS4018 | 18 | ≤270 | 0.85 | 1 | 27 | extended C17248524 | 8/8 | 2 |
-| `LPS4018-184MRC` | Coilcraft | 4018 | 180 | ≤2500 | 0.27 | 0.36 | 7.5 |  | 8/8 | 2 |
-| `LPS4018-222MRC` | Coilcraft | LPS4018 | 2.2 | ≤70 | 2.9 | 2 | 90 | extended C4354938 | 8/8 | 2 |
-| `LPS4018-223MRC` | Coilcraft | LPS4018 | 22 | ≤360 | 0.83 | 0.9 | 26 | extended C5278935 | 8/8 | 2 |
-| `LPS4018-224MRC` | Coilcraft | 4018 | 220 | ≤3700 | 0.235 | 0.3 | 6.5 |  | 8/8 | 2 |
-| `LPS4018-332MRC` | Coilcraft | LPS4018 | 3.3 | ≤80 | 2 | 1.9 | 75 | extended C5350136 | 8/8 | 2 |
-| `LPS4018-333MRC` | Coilcraft | 4018 | 33 | ≤420 | 0.68 | 0.8 | 20 |  | 8/8 | 2 |
-| `LPS4018-334MRC` | Coilcraft | 4018 | 330 | ≤5900 | 0.2 | 0.23 | 5.5 |  | 8/8 | 2 |
-| `LPS4018-472MRC` | Coilcraft | LPS4018 | 4.7 | ≤125 | 1.9 | 1.8 | 65 | extended C4153163 | 8/8 | 2 |
-| `LPS4018-473MRC` | Coilcraft | 4018 | 47 | ≤650 | 0.56 | 0.68 | 16 |  | 8/8 | 2 |
-| `LPS4018-474MRC` | Coilcraft | 4018 | 470 | ≤7800 | 0.17 | 0.2 | 4.5 |  | 8/8 | 2 |
-| `LPS4018-561MRC` | Coilcraft | 4018 | 0.56 | ≤33 | 5.3 | 2.8 | 250 |  | 8/8 | 2 |
-| `LPS4018-564MRC` | Coilcraft | 4018 | 560 | ≤10000 | 0.15 | 0.18 | 4 |  | 8/8 | 2 |
-| `LPS4018-682MRC` | Coilcraft | LPS4018 | 6.8 | ≤150 | 1.3 | 1.5 | 50 | extended C17633972 | 8/8 | 2 |
-| `LPS4018-683MRC` | Coilcraft | 4018 | 68 | ≤950 | 0.46 | 0.56 | 13 |  | 8/8 | 2 |
-| `LPS4018-684MRC` | Coilcraft | 4018 | 680 | ≤11500 | 0.14 | 0.16 | 3.5 |  | 8/8 | 2 |
-| `LPS4018-824MRC` | Coilcraft | 4018 | 820 | ≤14000 | 0.13 | 0.14 | 2.9 |  | 8/8 | 2 |
-| `LPS5010-103MRC` | Coilcraft | 5010 | 10 | ≤350 | 0.74 | 0.8 | 51 |  | 8/8 | 2 |
-| `LPS5010-104MRC` | Coilcraft | 5010 | 100 | ≤3100 | 0.24 | 0.28 | 12 |  | 8/8 | 2 |
-| `LPS5010-124MRC` | Coilcraft | 5010 | 120 | ≤3500 | 0.23 | 0.25 | 11 |  | 8/8 | 2 |
-| `LPS5010-152MRC` | Coilcraft | 5010 | 1.5 | ≤72 | 1.9 | 1.4 | 168 |  | 8/8 | 2 |
-| `LPS5010-153MRC` | Coilcraft | 5010 | 15 | ≤500 | 0.62 | 0.75 | 39 |  | 8/8 | 2 |
-| `LPS5010-154MRC` | Coilcraft | 5010 | 150 | ≤4250 | 0.21 | 0.23 | 9 |  | 8/8 | 2 |
-| `LPS5010-222MRC` | Coilcraft | 5010 | 2.2 | ≤100 | 1.6 | 1.2 | 144 |  | 8/8 | 2 |
-| `LPS5010-223MRC` | Coilcraft | 5010 | 22 | ≤670 | 0.53 | 0.62 | 32 |  | 8/8 | 2 |
-| `LPS5010-224MRC` | Coilcraft | 5010 | 220 | ≤6250 | 0.17 | 0.2 | 7 |  | 8/8 | 2 |
-| `LPS5010-332MRC` | Coilcraft | 5010 | 3.3 | ≤125 | 1.3 | 1.1 | 105 |  | 8/8 | 2 |
-| `LPS5010-333MRC` | Coilcraft | 5010 | 33 | ≤1050 | 0.43 | 0.55 | 26 |  | 8/8 | 2 |
-| `LPS5010-334MRC` | Coilcraft | 5010 | 330 | ≤8600 | 0.14 | 0.185 | 5.5 |  | 8/8 | 2 |
-| `LPS5010-471MRC` | Coilcraft | 5010 | 0.47 | ≤38 | 3.4 | 2.7 | 290 |  | 8/8 | 2 |
-| `LPS5010-472MRC` | Coilcraft | 5010 | 4.7 | ≤175 | 1.1 | 0.98 | 76 |  | 8/8 | 2 |
-| `LPS5010-473MRC` | Coilcraft | 5010 | 47 | ≤1450 | 0.36 | 0.44 | 20 |  | 8/8 | 2 |
-| `LPS5010-474MRC` | Coilcraft | 5010 | 470 | ≤12700 | 0.11 | 0.15 | 4.5 |  | 8/8 | 2 |
-| `LPS5010-562MRC` | Coilcraft | 5010 | 5.6 | ≤240 | 1 | 0.92 | 75 |  | 8/8 | 2 |
-| `LPS5010-564MRC` | Coilcraft | 5010 | 560 | ≤15700 | 0.1 | 0.135 | 4 |  | 8/8 | 2 |
-| `LPS5010-682MRC` | Coilcraft | 5010 | 6.8 | ≤255 | 0.93 | 0.85 | 71 |  | 8/8 | 2 |
-| `LPS5010-683MRC` | Coilcraft | 5010 | 68 | ≤2000 | 0.3 | 0.35 | 15 |  | 8/8 | 2 |
-| `LPS5010-684MRC` | Coilcraft | 5010 | 680 | ≤20000 | 0.1 | 0.125 | 3.7 |  | 8/8 | 2 |
-| `LPS5010-821MRC` | Coilcraft | 5010 | 0.82 | ≤58 | 2.6 | 1.5 | 195 |  | 8/8 | 2 |
-| `LPS5015-102MRC` | Coilcraft | 5015 | 1 | ≤50 | 3.9 | 2.65 | 183 |  | 8/8 | 2 |
-| `LPS5015-103MRC` | Coilcraft | 5015 | 10 | ≤300 | 1.3 | 0.95 | 44 |  | 8/8 | 2 |
-| `LPS5015-104MRC` | Coilcraft | 5015 | 100 | ≤1950 | 0.34 | 0.42 | 12 |  | 8/8 | 2 |
-| `LPS5015-105MRC` | Coilcraft | 5015 | 1000 | ≤15000 | 0.093 | 0.15 | 3.2 |  | 8/8 | 2 |
-| `LPS5015-123MRC` | Coilcraft | 5015 | 12 | ≤350 | 1.2 | 0.84 | 40 |  | 8/8 | 2 |
-| `LPS5015-124MRC` | Coilcraft | 5015 | 120 | ≤2500 | 0.3 | 0.37 | 10 |  | 8/8 | 2 |
-| `LPS5015-132MRC` | Coilcraft | 5015 | 1.3 | ≤65 | 2.8 | 2.35 | 150 |  | 8/8 | 2 |
-| `LPS5015-153MRC` | Coilcraft | 5015 | 15 | ≤360 | 0.86 | 0.84 | 38 |  | 8/8 | 2 |
-| `LPS5015-154MRC` | Coilcraft | 5015 | 150 | ≤3400 | 0.26 | 0.33 | 9.3 |  | 8/8 | 2 |
-| `LPS5015-155MRC` | Coilcraft | 5015 | 1500 | ≤25000 | 0.088 | 0.14 | 2.5 |  | 8/8 | 2 |
-| `LPS5015-182MRC` | Coilcraft | 5015 | 1.8 | ≤75 | 2.9 | 2.15 | 128 |  | 8/8 | 2 |
-| `LPS5015-183MRC` | Coilcraft | 5015 | 18 | ≤550 | 0.8 | 0.83 | 35 |  | 8/8 | 2 |
-| `LPS5015-185MRC` | Coilcraft | 5015 | 1800 | ≤28000 | 0.086 | 0.13 | 2.2 |  | 8/8 | 2 |
-| `LPS5015-222MRC` | Coilcraft | 5015 | 2.2 | ≤90 | 2.7 | 2 | 116 |  | 8/8 | 2 |
-| `LPS5015-223MRC` | Coilcraft | 5015 | 22 | ≤675 | 0.75 | 0.82 | 31 |  | 8/8 | 2 |
-| `LPS5015-224MRC` | Coilcraft | 5015 | 220 | ≤4500 | 0.22 | 0.29 | 7.3 |  | 8/8 | 2 |
-| `LPS5015-225MRC` | Coilcraft | 5015 | 2200 | ≤36000 | 0.08 | 0.09 | 2.1 |  | 8/8 | 2 |
-| `LPS5015-332MRC` | Coilcraft | 5015 | 3.3 | ≤125 | 2 | 1.8 | 88 |  | 8/8 | 2 |
-| `LPS5015-333MRC` | Coilcraft | 5015 | 33 | ≤750 | 0.6 | 0.7 | 24 |  | 8/8 | 2 |
-| `LPS5015-334MRC` | Coilcraft | 5015 | 330 | ≤7400 | 0.18 | 0.22 | 5.7 |  | 8/8 | 2 |
-| `LPS5015-472MRC` | Coilcraft | 5015 | 4.7 | ≤150 | 1.8 | 1.62 | 73 |  | 8/8 | 2 |
-| `LPS5015-473MRC` | Coilcraft | 5015 | 47 | ≤1000 | 0.49 | 0.57 | 18 |  | 8/8 | 2 |
-| `LPS5015-474MRC` | Coilcraft | 5015 | 470 | ≤7500 | 0.13 | 0.21 | 4.9 |  | 8/8 | 2 |
-| `LPS5015-562MRC` | Coilcraft | 5015 | 5.6 | ≤175 | 1.6 | 1.45 | 67 |  | 8/8 | 2 |
-| `LPS5015-563MRC` | Coilcraft | 5015 | 56 | ≤1130 | 0.45 | 0.52 | 17 |  | 8/8 | 2 |
-| `LPS5015-564MRC` | Coilcraft | 5015 | 560 | ≤8500 | 0.12 | 0.19 | 4.3 |  | 8/8 | 2 |
-| `LPS5015-682MRC` | Coilcraft | 5015 | 6.8 | ≤225 | 1.5 | 1.25 | 57 |  | 8/8 | 2 |
-| `LPS5015-683MRC` | Coilcraft | 5015 | 68 | ≤1450 | 0.39 | 0.47 | 15 |  | 8/8 | 2 |
-| `LPS5015-684MRC` | Coilcraft | 5015 | 680 | ≤10600 | 0.11 | 0.175 | 4 |  | 8/8 | 2 |
-| `LPS5015-822MRC` | Coilcraft | 5015 | 8.2 | ≤280 | 1.4 | 1.05 | 49 |  | 8/8 | 2 |
-| `LPS5030-103MRC` | Coilcraft | LPS5030 | 10 | ≤127 | 1.4 | 1.5 | 30 | extended C20417074 | 8/8 | 2 |
-| `LPS5030-104MRC` | Coilcraft | 5030 | 100 | ≤600 | 0.32 | 0.75 | 10 |  | 8/8 | 2 |
-| `LPS5030-105MRC` | Coilcraft | 5030 | 1000 | ≤5100 | 0.11 | 0.25 | 2.5 |  | 8/8 | 2 |
-| `LPS5030-122MRC` | Coilcraft | 5030 | 1.2 | ≤43 | 3.7 | 2.65 | 210 |  | 8/8 | 2 |
-| `LPS5030-123MRC` | Coilcraft | LPS5030 | 12 | ≤155 | 1.4 | 1.4 | 24 | extended C22385343 | 8/8 | 2 |
-| `LPS5030-124MRC` | Coilcraft | 5030 | 120 | ≤800 | 0.3 | 0.66 | 9 |  | 8/8 | 2 |
-| `LPS5030-153MRC` | Coilcraft | 5030 | 15 | ≤160 | 0.9 | 1.4 | 32 |  | 8/8 | 2 |
-| `LPS5030-154MRC` | Coilcraft | 5030 | 150 | ≤860 | 0.263 | 0.57 | 7.5 |  | 8/8 | 2 |
-| `LPS5030-155MRC` | Coilcraft | 5030 | 1500 | ≤7600 | 0.089 | 0.21 | 2 |  | 8/8 | 2 |
-| `LPS5030-172MRC` | Coilcraft | 5030 | 1.7 | ≤51 | 3.3 | 2.5 | 190 |  | 8/8 | 2 |
-| `LPS5030-183MRC` | Coilcraft | 5030 | 18 | ≤170 | 0.87 | 1.3 | 27 |  | 8/8 | 2 |
-| `LPS5030-185MRC` | Coilcraft | 5030 | 1800 | ≤10000 | 0.086 | 0.17 | 1.8 |  | 8/8 | 2 |
-| `LPS5030-222MRC` | Coilcraft | LPS5030 | 2.2 | ≤57 | 3.2 | 2.15 | 168 | extended C20417021 | 8/8 | 2 |
-| `LPS5030-223MRC` | Coilcraft | 5030 | 22 | ≤190 | 0.78 | 1.25 | 24 |  | 8/8 | 2 |
-| `LPS5030-224MRC` | Coilcraft | 5030 | 220 | ≤1350 | 0.245 | 0.5 | 6 |  | 8/8 | 2 |
-| `LPS5030-225MRC` | Coilcraft | 5030 | 2200 | ≤11000 | 0.08 | 0.15 | 1.6 |  | 8/8 | 2 |
-| `LPS5030-332MRC` | Coilcraft | 5030 | 3.3 | ≤66 | 2.6 | 1.8 | 125 |  | 8/8 | 2 |
-| `LPS5030-333MRC` | Coilcraft | 5030 | 33 | ≤260 | 0.64 | 1.2 | 19 |  | 8/8 | 2 |
-| `LPS5030-334MRC` | Coilcraft | 5030 | 330 | ≤1800 | 0.2 | 0.42 | 5 |  | 8/8 | 2 |
-| `LPS5030-335MRC` | Coilcraft | 5030 | 3300 | ≤19500 | 0.067 | 0.125 | 1.3 |  | 8/8 | 2 |
-| `LPS5030-472MRC` | Coilcraft | 5030 | 4.7 | ≤83 | 2 | 1.75 | 84 |  | 8/8 | 2 |
-| `LPS5030-473MRC` | Coilcraft | 5030 | 47 | ≤330 | 0.55 | 1 | 16 |  | 8/8 | 2 |
-| `LPS5030-474MRC` | Coilcraft | 5030 | 470 | ≤2800 | 0.146 | 0.37 | 4 |  | 8/8 | 2 |
-| `LPS5030-475MRC` | Coilcraft | 5030 | 4700 | ≤26000 | 0.059 | 0.11 | 1.1 |  | 8/8 | 2 |
-| `LPS5030-562MRC` | Coilcraft | 5030 | 5.6 | ≤89 | 1.9 | 1.65 | 70 |  | 8/8 | 2 |
-| `LPS5030-564MRC` | Coilcraft | 5030 | 560 | ≤3200 | 0.14 | 0.32 | 3.6 |  | 8/8 | 2 |
-| `LPS5030-682MRC` | Coilcraft | LPS5030 | 6.8 | ≤99 | 1.7 | 1.6 | 56 | extended C22421763 | 8/8 | 2 |
-| `LPS5030-683MRC` | Coilcraft | 5030 | 68 | ≤440 | 0.44 | 0.9 | 12 |  | 8/8 | 2 |
-| `LPS5030-684MRC` | Coilcraft | 5030 | 680 | ≤3800 | 0.126 | 0.29 | 3 |  | 8/8 | 2 |
-| `LPS5030-822MRC` | Coilcraft | LPS5030 | 8.2 | ≤125 | 1.7 | 1.55 | 45 | extended C22421831 | 8/8 | 2 |
-| `LPS5030-823MRC` | Coilcraft | 5030 | 82 | ≤470 | 0.4 | 0.83 | 11 |  | 8/8 | 2 |
-| `LPS5030-901MRC` | Coilcraft | 5030 | 0.9 | ≤40 | 4.1 | 2.8 | 250 |  | 8/8 | 2 |
-| `LPS6225-102MRC` | Coilcraft | 6225 | 1 | ≤40 | 5.4 | 1.65 | 178 |  | 8/8 | 2 |
-| `LPS6225-103MRC` | Coilcraft | 6225 | 10 | ≤105 | 2.7 | 1.3 | 35 |  | 8/8 | 2 |
-| `LPS6225-104MRC` | Coilcraft | 6225 | 100 | ≤610 | 0.52 | 0.64 | 7.7 |  | 8/8 | 2 |
-| `LPS6225-105MRC` | Coilcraft | 6225 | 1000 | ≤6000 | 0.17 | 0.24 | 2.3 |  | 8/8 | 2 |
-| `LPS6225-106MRC` | Coilcraft | 6225 | 10000 | ≤70000 | 0.087 | 0.065 | 0.68 |  | 7/8 | 2 |
-| `LPS6225-124MRC` | Coilcraft | 6225 | 120 | ≤750 | 0.46 | 0.58 | 7.4 |  | 8/8 | 2 |
-| `LPS6225-153MRC` | Coilcraft | 6225 | 15 | ≤170 | 2.2 | 1.2 | 23 |  | 8/8 | 2 |
-| `LPS6225-154MRC` | Coilcraft | 6225 | 150 | ≤920 | 0.42 | 0.54 | 6.4 |  | 8/8 | 2 |
-| `LPS6225-155MRC` | Coilcraft | 6225 | 1500 | ≤9000 | 0.13 | 0.2 | 1.8 |  | 8/8 | 2 |
-| `LPS6225-185MRC` | Coilcraft | 6225 | 1800 | ≤11700 | 0.12 | 0.14 | 1.7 |  | 8/8 | 2 |
-| `LPS6225-222MRC` | Coilcraft | 6225 | 2.2 | ≤45 | 4.1 | 1.4 | 100 |  | 8/8 | 2 |
-| `LPS6225-223MRC` | Coilcraft | 6225 | 22 | ≤175 | 1.6 | 1.1 | 17 |  | 8/8 | 2 |
-| `LPS6225-224MRC` | Coilcraft | 6225 | 220 | ≤1300 | 0.35 | 0.5 | 5 |  | 8/8 | 2 |
-| `LPS6225-225MRC` | Coilcraft | 6225 | 2200 | ≤13500 | 0.11 | 0.13 | 1.3 |  | 8/8 | 2 |
-| `LPS6225-332MRC` | Coilcraft | 6225 | 3.3 | ≤55 | 3.6 | 1.35 | 68 |  | 8/8 | 2 |
-| `LPS6225-333MRC` | Coilcraft | 6225 | 33 | ≤260 | 1.2 | 0.9 | 14 |  | 8/8 | 2 |
-| `LPS6225-334MRC` | Coilcraft | 6225 | 330 | ≤2000 | 0.28 | 0.39 | 3.8 |  | 8/8 | 2 |
-| `LPS6225-335MRC` | Coilcraft | 6225 | 3300 | ≤21000 | 0.11 | 0.11 | 1.1 |  | 8/8 | 2 |
-| `LPS6225-472MRC` | Coilcraft | 6225 | 4.7 | ≤65 | 3.2 | 1.3 | 53 |  | 8/8 | 2 |
-| `LPS6225-473MRC` | Coilcraft | 6225 | 47 | ≤360 | 1 | 0.8 | 10 |  | 8/8 | 2 |
-| `LPS6225-474MRC` | Coilcraft | 6225 | 470 | ≤2600 | 0.24 | 0.37 | 3.2 |  | 8/8 | 2 |
-| `LPS6225-475MRC` | Coilcraft | 6225 | 4700 | ≤30000 | 0.1 | 0.09 | 0.9 |  | 8/8 | 2 |
-| `LPS6225-565MRC` | Coilcraft | 6225 | 5600 | ≤36000 | 0.096 | 0.09 | 0.72 |  | 7/8 | 2 |
-| `LPS6225-682MRC` | Coilcraft | 6225 | 6.8 | ≤95 | 2.8 | 1.3 | 40 |  | 8/8 | 2 |
-| `LPS6225-683MRC` | Coilcraft | 6225 | 68 | ≤420 | 0.62 | 0.74 | 9.6 |  | 8/8 | 2 |
-| `LPS6225-684MRC` | Coilcraft | 6225 | 680 | ≤4000 | 0.2 | 0.26 | 2.8 |  | 8/8 | 2 |
-| `LPS6225-685MRC` | Coilcraft | 6225 | 6800 | ≤43000 | 0.089 | 0.08 | 0.7 |  | 7/8 | 2 |
-| `LPS6225-825MRC` | Coilcraft | 6225 | 8200 | ≤54000 | 0.088 | 0.075 | 0.69 |  | 7/8 | 2 |
-| `LPS6235-103MRC` | Coilcraft | LPS6235 | 10 | ≤100 | 2.5 | 1.8 | 37 | extended C3911615 | 8/8 | 2 |
-| `LPS6235-104MRC` | Coilcraft | 6235 | 100 | ≤375 | 0.54 | 0.9 | 9 |  | 8/8 | 2 |
-| `LPS6235-105MRC` | Coilcraft | 6235 | 1000 | ≤3400 | 0.18 | 0.3 | 2.2 |  | 8/8 | 2 |
-| `LPS6235-106MRC` | Coilcraft | 6235 | 10000 | ≤29500 | 0.06 | 0.095 | 0.61 |  | 7/8 | 2 |
-| `LPS6235-123MRC` | Coilcraft | 6235 | 12 | ≤110 | 2.3 | 1.75 | 29 |  | 8/8 | 2 |
-| `LPS6235-124MRC` | Coilcraft | 6235 | 120 | ≤435 | 0.51 | 0.8 | 8.3 |  | 8/8 | 2 |
-| `LPS6235-153MRC` | Coilcraft | LPS6235 | 15 | ≤125 | 2 | 1.7 | 25 | extended C3033031 | 8/8 | 2 |
-| `LPS6235-154MRC` | Coilcraft | 6235 | 150 | ≤535 | 0.45 | 0.73 | 7.3 |  | 8/8 | 2 |
-| `LPS6235-155MRC` | Coilcraft | 6235 | 1500 | ≤4600 | 0.14 | 0.26 | 1.9 |  | 8/8 | 2 |
-| `LPS6235-183MRC` | Coilcraft | LPS6235 | 18 | ≤140 | 1.9 | 1.65 | 24 | extended C88023 | 8/8 | 2 |
-| `LPS6235-185MRC` | Coilcraft | 6235 | 1800 | ≤5420 | 0.13 | 0.23 | 1.7 |  | 8/8 | 2 |
-| `LPS6235-223MRC` | Coilcraft | LPS6235 | 22 | ≤145 | 1.7 | 1.6 | 24 | extended C3911466 | 8/8 | 2 |
-| `LPS6235-224MRC` | Coilcraft | 6235 | 220 | ≤820 | 0.37 | 0.64 | 5.6 |  | 8/8 | 2 |
-| `LPS6235-225MRC` | Coilcraft | 6235 | 2200 | ≤6700 | 0.11 | 0.22 | 1.5 |  | 8/8 | 2 |
-| `LPS6235-333MRC` | Coilcraft | 6235 | 33 | ≤180 | 1.5 | 1.3 | 16 |  | 8/8 | 2 |
-| `LPS6235-334MRC` | Coilcraft | 6235 | 330 | ≤1200 | 0.3 | 0.5 | 4.4 |  | 8/8 | 2 |
-| `LPS6235-335MRC` | Coilcraft | 6235 | 3300 | ≤9500 | 0.1 | 0.18 | 1.1 |  | 8/8 | 2 |
-| `LPS6235-473MRC` | Coilcraft | 6235 | 47 | ≤245 | 1.2 | 1.15 | 13 |  | 8/8 | 2 |
-| `LPS6235-474MRC` | Coilcraft | 6235 | 470 | ≤1600 | 0.26 | 0.43 | 3.6 |  | 8/8 | 2 |
-| `LPS6235-475MRC` | Coilcraft | 6235 | 4700 | ≤14500 | 0.084 | 0.15 | 0.94 |  | 7/8 | 2 |
-| `LPS6235-563MRC` | Coilcraft | 6235 | 56 | ≤280 | 1.1 | 1.07 | 12 |  | 8/8 | 2 |
-| `LPS6235-564MRC` | Coilcraft | 6235 | 560 | ≤2000 | 0.23 | 0.38 | 3.1 |  | 8/8 | 2 |
-| `LPS6235-565MRC` | Coilcraft | 6235 | 5600 | ≤16400 | 0.08 | 0.13 | 0.86 |  | 7/8 | 2 |
-| `LPS6235-682MRC` | Coilcraft | LPS6235 | 6.8 | ≤75 | 2.8 | 1.9 | 55 | extended C19272844 | 8/8 | 2 |
-| `LPS6235-683MRC` | Coilcraft | 6235 | 68 | ≤345 | 0.96 | 1 | 10.8 |  | 8/8 | 2 |
-| `LPS6235-684MRC` | Coilcraft | 6235 | 680 | ≤2200 | 0.21 | 0.37 | 2.8 |  | 8/8 | 2 |
-| `LPS6235-685MRC` | Coilcraft | 6235 | 6800 | ≤21400 | 0.069 | 0.12 | 0.8 |  | 7/8 | 2 |
-| `LPS6235-822MRC` | Coilcraft | 6235 | 8.2 | ≤95 | 2.7 | 1.85 | 48 |  | 8/8 | 2 |
-| `LPS6235-823MRC` | Coilcraft | 6235 | 82 | ≤315 | 0.55 | 0.95 | 10 |  | 8/8 | 2 |
-| `LPS6235-824MRC` | Coilcraft | 6235 | 820 | ≤2700 | 0.19 | 0.33 | 2.5 |  | 8/8 | 2 |
-| `LPS6235-825MRC` | Coilcraft | 6235 | 8200 | ≤24500 | 0.067 | 0.115 | 0.7 |  | 7/8 | 2 |
-| `MSS1038-102NLC` | Coilcraft | 1038 | 1 | ≤6 | 12.1 | 10 | 138 |  | 7/8 | 1 |
-| `MSS1038-103NLC` | Coilcraft | 1038 | 10 | ≤35 | 4.52 | 4.05 | 29 |  | 8/8 | 2 |
-| `MSS1038-104MLC` | Coilcraft | 1038 | 100 | ≤304 | 1.46 | 1.45 | 6 |  | 8/8 | 2 |
-| `MSS1038-105KLC` | Coilcraft | 1038 | 1000 | ≤2853 | 0.46 | 0.45 | 3 |  | 8/8 | 2 |
-| `MSS1038-123MLC` | Coilcraft | 1038 | 12 | ≤41 | 4.04 | 4 | 25 |  | 8/8 | 2 |
-| `MSS1038-124KLC` | Coilcraft | 1038 | 120 | ≤380 | 1.34 | 1.25 | 6 |  | 8/8 | 2 |
-| `MSS1038-152NLC` | Coilcraft | 1038 | 1.5 | ≤8.1 | 11.06 | 7.85 | 81 |  | 8/8 | 2 |
-| `MSS1038-153MLC` | Coilcraft | 1038 | 15 | ≤50 | 3.86 | 3.8 | 21 |  | 8/8 | 2 |
-| `MSS1038-154KLC` | Coilcraft | 1038 | 150 | ≤506 | 1.22 | 1.2 | 6 |  | 8/8 | 2 |
-| `MSS1038-183MLC` | Coilcraft | 1038 | 18 | ≤65 | 3.52 | 3.35 | 18 |  | 8/8 | 2 |
-| `MSS1038-184KLC` | Coilcraft | 1038 | 180 | ≤582 | 1.16 | 0.98 | 5 |  | 8/8 | 2 |
-| `MSS1038-223MLC` | Coilcraft | 1038 | 22 | ≤73 | 3.3 | 2.85 | 15 |  | 8/8 | 2 |
-| `MSS1038-224KLC` | Coilcraft | 1038 | 220 | ≤756 | 0.99 | 0.97 | 5 |  | 8/8 | 2 |
-| `MSS1038-252NLC` | Coilcraft | 1038 | 2.5 | ≤10 | 9.26 | 6.65 | 61 |  | 8/8 | 2 |
-| `MSS1038-273MLC` | Coilcraft | 1038 | 27 | ≤89 | 2.84 | 2.35 | 15 |  | 8/8 | 2 |
-| `MSS1038-274KLC` | Coilcraft | 1038 | 270 | ≤926 | 0.91 | 0.86 | 4 |  | 8/8 | 2 |
-| `MSS1038-333MLC` | Coilcraft | 1038 | 33 | ≤93 | 2.62 | 2.3 | 13 |  | 8/8 | 2 |
-| `MSS1038-334KLC` | Coilcraft | 1038 | 330 | ≤1090 | 0.82 | 0.69 | 4 |  | 8/8 | 2 |
-| `MSS1038-382NLC` | Coilcraft | 1038 | 3.8 | ≤13 | 7.64 | 6.05 | 45 |  | 8/8 | 2 |
-| `MSS1038-393MLC` | Coilcraft | 1038 | 39 | ≤112 | 2.34 | 2.25 | 12 |  | 8/8 | 2 |
-| `MSS1038-394KLC` | Coilcraft | 1038 | 390 | ≤1141 | 0.74 | 0.65 | 4 |  | 8/8 | 2 |
-| `MSS1038-473MLC` | Coilcraft | 1038 | 47 | ≤128 | 2.22 | 2.2 | 11 |  | 8/8 | 2 |
-| `MSS1038-474KLC` | Coilcraft | 1038 | 470 | ≤1243 | 0.7 | 0.63 | 3 |  | 8/8 | 2 |
-| `MSS1038-522NLC` | Coilcraft | 1038 | 5.2 | ≤22 | 6.14 | 5.1 | 37 |  | 8/8 | 2 |
-| `MSS1038-563MLC` | Coilcraft | 1038 | 56 | ≤180 | 2.04 | 1.85 | 11 |  | 8/8 | 2 |
-| `MSS1038-564KLC` | Coilcraft | 1038 | 560 | ≤1696 | 0.56 | 0.59 | 3 |  | 8/8 | 2 |
-| `MSS1038-683MLC` | Coilcraft | 1038 | 68 | ≤213 | 1.82 | 1.75 | 10 |  | 8/8 | 2 |
-| `MSS1038-684KLC` | Coilcraft | 1038 | 680 | ≤1926 | 0.52 | 0.5 | 3 |  | 8/8 | 2 |
-| `MSS1038-702NLC` | Coilcraft | 1038 | 7 | ≤27 | 5.6 | 4.35 | 33 |  | 8/8 | 2 |
-| `MSS1038-823MLC` | Coilcraft | 1038 | 82 | ≤261 | 1.6 | 1.5 | 8 |  | 8/8 | 2 |
-| `MSS1038-824KLC` | Coilcraft | 1038 | 820 | ≤2596 | 0.49 | 0.47 | 3 |  | 8/8 | 2 |
-| `MSS1048-103MLC` | Coilcraft | MSS1048 | 10 | ≤23 | 4.32 | 4.79 | 24 | extended C39544543 | 8/8 | 2 |
-| `MSS1048-104MLC` | Coilcraft | 1048 | 100 | ≤224 | 1.36 | 1.48 | 6 |  | 8/8 | 2 |
-| `MSS1048-152NLC` | Coilcraft | 1048 | 1.5 | ≤5.1 | 10.5 | 10.8 | 90 |  | 8/8 | 2 |
-| `MSS1048-153MLC` | Coilcraft | MSS1048 | 15 | ≤36 | 3.44 | 4.26 | 20 | extended C39650452 | 8/8 | 2 |
-| `MSS1048-154KLC` | Coilcraft | 1048 | 150 | ≤330 | 1.16 | 1.33 | 5 |  | 8/8 | 2 |
-| `MSS1048-184KLC` | Coilcraft | 1048 | 180 | ≤360 | 1.02 | 1.24 | 4.5 |  | 8/8 | 2 |
-| `MSS1048-222NLC` | Coilcraft | MSS1048 | 2.2 | ≤7.2 | 8.4 | 9.78 | 70 | extended C364452 | 8/8 | 2 |
-| `MSS1048-223MLC` | Coilcraft | 1048 | 22 | ≤50 | 3.28 | 3.58 | 12 |  | 8/8 | 2 |
-| `MSS1048-224KLC` | Coilcraft | 1048 | 220 | ≤394 | 0.95 | 1.18 | 4.5 |  | 8/8 | 2 |
-| `MSS1048-332NLC` | Coilcraft | 1048 | 3.3 | ≤10 | 7.38 | 7.22 | 50 |  | 8/8 | 2 |
-| `MSS1048-333MLC` | Coilcraft | 1048 | 33 | ≤68 | 2.42 | 2.8 | 11 |  | 8/8 | 2 |
-| `MSS1048-334KLC` | Coilcraft | 1048 | 330 | ≤748 | 0.76 | 0.82 | 3 |  | 8/8 | 2 |
-| `MSS1048-472NLC` | Coilcraft | MSS1048 | 4.7 | ≤11.5 | 6.46 | 6.9 | 38 | extended C19276046 | 8/8 | 2 |
-| `MSS1048-473MLC` | Coilcraft | 1048 | 47 | ≤120 | 2.2 | 2.42 | 10 |  | 8/8 | 2 |
-| `MSS1048-474KLC` | Coilcraft | 1048 | 470 | ≤886 | 0.62 | 0.72 | 2.7 |  | 7/8 | 1 |
-| `MSS1048-563MLC` | Coilcraft | 1048 | 56 | ≤126 | 1.9 | 2.28 | 10 |  | 8/8 | 2 |
-| `MSS1048-682NLC` | Coilcraft | 1048 | 6.8 | ≤16.3 | 5.94 | 6.01 | 35 |  | 8/8 | 2 |
-| `MSS1048-683MLC` | Coilcraft | 1048 | 68 | ≤176 | 1.7 | 1.88 | 7 |  | 8/8 | 2 |
-| `MSS1048-801NLC` | Coilcraft | 1048 | 0.8 | ≤4.3 | 14.1 | 12 | 180 |  | 8/8 | 2 |
-| `MSS1048-822NLC` | Coilcraft | MSS1048 | 8.2 | ≤20 | 4.84 | 5.71 | 28 | extended C38220170 | 8/8 | 2 |
-| `MSS1048-823MLC` | Coilcraft | 1048 | 82 | ≤196 | 1.64 | 1.67 | 6 |  | 8/8 | 2 |
-| `MSS1210-103MED` | Coilcraft | 1210 | 10 | –/14/16 | 12.5 | 6.5 | 15 |  | 8/8 | 2 |
-| `MSS1210-104KED` | Coilcraft | 1210 | 100 | –/106/125 | 4 | 2.4 | 3.6 |  | 8/8 | 2 |
-| `MSS1210-105KED` | Coilcraft | 1210 | 1000 | –/816/960 | 1.3 | 0.83 | 1.1 |  | 8/8 | 2 |
-| `MSS1210-106KED` | Coilcraft | 1210 | 10000 | –/7390/8690 | 0.4 | 0.24 | 0.31 |  | 7/8 | 2 |
-| `MSS1210-124KED` | Coilcraft | 1210 | 120 | –/115/135 | 3.7 | 2.3 | 3.3 |  | 8/8 | 2 |
-| `MSS1210-125KED` | Coilcraft | 1210 | 1200 | –/1070/1260 | 1.2 | 0.67 | 1 |  | 8/8 | 2 |
-| `MSS1210-153MED` | Coilcraft | 1210 | 15 | –/19/22 | 10.7 | 5.7 | 12 |  | 8/8 | 2 |
-| `MSS1210-154KED` | Coilcraft | 1210 | 150 | –/157/185 | 3.4 | 1.75 | 2.9 |  | 8/8 | 2 |
-| `MSS1210-155KED` | Coilcraft | 1210 | 1500 | –/1230/1450 | 1 | 0.65 | 0.85 |  | 7/8 | 2 |
-| `MSS1210-184KED` | Coilcraft | 1210 | 180 | –/173/203 | 3 | 1.7 | 2.8 |  | 8/8 | 2 |
-| `MSS1210-185KED` | Coilcraft | 1210 | 1800 | –/1390/1630 | 0.95 | 0.63 | 0.85 |  | 7/8 | 2 |
-| `MSS1210-223MED` | Coilcraft | 1210 | 22 | –/26/30 | 8.8 | 4.4 | 9.5 |  | 8/8 | 2 |
-| `MSS1210-224KED` | Coilcraft | 1210 | 220 | –/191/225 | 2.8 | 1.5 | 2.7 |  | 8/8 | 2 |
-| `MSS1210-225KED` | Coilcraft | 1210 | 2200 | –/1820/2140 | 0.86 | 0.52 | 0.7 |  | 7/8 | 2 |
-| `MSS1210-275KED` | Coilcraft | 1210 | 2700 | –/2020/2380 | 0.77 | 0.5 | 0.65 |  | 7/8 | 2 |
-| `MSS1210-333MED` | Coilcraft | 1210 | 33 | –/33/39 | 6.9 | 3.8 | 7.5 |  | 8/8 | 2 |
-| `MSS1210-334KED` | Coilcraft | 1210 | 330 | –/289/340 | 2.2 | 1.2 | 1.8 |  | 8/8 | 2 |
-| `MSS1210-335KED` | Coilcraft | 1210 | 3300 | –/2690/3170 | 0.7 | 0.43 | 0.56 |  | 7/8 | 2 |
-| `MSS1210-395KED` | Coilcraft | 1210 | 3900 | –/2980/3500 | 0.64 | 0.41 | 0.54 |  | 7/8 | 2 |
-| `MSS1210-473MED` | Coilcraft | 1210 | 47 | –/48/56 | 5.8 | 3 | 6 |  | 8/8 | 2 |
-| `MSS1210-474KED` | Coilcraft | 1210 | 470 | –/434/510 | 1.8 | 0.98 | 1.6 |  | 8/8 | 2 |
-| `MSS1210-475KED` | Coilcraft | 1210 | 4700 | –/3340/3930 | 0.58 | 0.39 | 0.51 |  | 7/8 | 2 |
-| `MSS1210-565KED` | Coilcraft | 1210 | 5600 | –/3710/4370 | 0.54 | 0.38 | 0.45 |  | 7/8 | 2 |
-| `MSS1210-683MED` | Coilcraft | 1210 | 68 | –/68/80 | 4.9 | 2.8 | 4.5 |  | 8/8 | 2 |
-| `MSS1210-684KED` | Coilcraft | 1210 | 680 | –/536/630 | 1.6 | 0.91 | 1.4 |  | 8/8 | 2 |
-| `MSS1210-685KED` | Coilcraft | 1210 | 6800 | –/4970/5850 | 0.49 | 0.31 | 0.4 |  | 7/8 | 2 |
-| `MSS1210-825KED` | Coilcraft | 1210 | 8200 | –/5510/6480 | 0.45 | 0.28 | 0.38 |  | 7/8 | 2 |
-| `MSS1246-102MLC` | Coilcraft | 1246 | 1 | –/5.84/6.6 | 19.9 | 8 | 100 |  | 8/8 | 2 |
-| `MSS1246-103MLC` | Coilcraft | 1246 | 10 | –/36.8/40.9 | 6.84 | 4.2 | 27 |  | 8/8 | 2 |
-| `MSS1246-104MLC` | Coilcraft | 1246 | 100 | –/216.8/240.9 | 2.04 | 1.6 | 8 |  | 8/8 | 2 |
-| `MSS1246-105KLC` | Coilcraft | 1246 | 1000 | –/2090/2323 | 0.68 | 0.5 | 2.4 |  | 8/8 | 2 |
-| `MSS1246-123MLC` | Coilcraft | 1246 | 12 | –/38.9/43.3 | 6.22 | 3.95 | 24 |  | 8/8 | 2 |
-| `MSS1246-124KLC` | Coilcraft | 1246 | 120 | –/287.2/319.2 | 1.92 | 1.42 | 7.2 |  | 8/8 | 2 |
-| `MSS1246-153MLC` | Coilcraft | 1246 | 15 | –/48.6/54.1 | 5.54 | 3.8 | 22 |  | 8/8 | 2 |
-| `MSS1246-154KLC` | Coilcraft | 1246 | 150 | –/326.7/363 | 1.7 | 1.3 | 6.6 |  | 8/8 | 2 |
-| `MSS1246-183MLC` | Coilcraft | 1246 | 18 | –/51/56.7 | 5.14 | 3.52 | 19 |  | 8/8 | 2 |
-| `MSS1246-184KLC` | Coilcraft | 1246 | 180 | –/379.5/421.7 | 1.6 | 1.21 | 5.9 |  | 8/8 | 2 |
-| `MSS1246-223MLC` | Coilcraft | 1246 | 22 | –/60.3/67 | 4.5 | 3.4 | 18 |  | 8/8 | 2 |
-| `MSS1246-224KLC` | Coilcraft | 1246 | 220 | –/488.2/542.5 | 1.4 | 1 | 5.3 |  | 8/8 | 2 |
-| `MSS1246-273MLC` | Coilcraft | 1246 | 27 | –/67.5/75 | 4.18 | 2.96 | 16 |  | 8/8 | 2 |
-| `MSS1246-274KLC` | Coilcraft | 1246 | 270 | –/560.1/622.4 | 1.24 | 0.95 | 4.7 |  | 8/8 | 2 |
-| `MSS1246-332MLC` | Coilcraft | 1246 | 3.3 | –/12.1/13.6 | 11.76 | 6.3 | 51 |  | 7/8 | 1 |
-| `MSS1246-333MLC` | Coilcraft | 1246 | 33 | –/81.7/90.8 | 3.78 | 2.6 | 15 |  | 8/8 | 2 |
-| `MSS1246-334KLC` | Coilcraft | 1246 | 330 | –/731.4/812.7 | 1.2 | 0.87 | 4.1 |  | 8/8 | 2 |
-| `MSS1246-393MLC` | Coilcraft | 1246 | 39 | –/95.2/105.8 | 3.38 | 2.39 | 13.3 |  | 8/8 | 2 |
-| `MSS1246-394KLC` | Coilcraft | 1246 | 390 | –/813.7/904.2 | 1.08 | 0.79 | 3.8 |  | 8/8 | 2 |
-| `MSS1246-472MLC` | Coilcraft | 1246 | 4.7 | –/19.1/21.3 | 9.86 | 6 | 42 |  | 8/8 | 2 |
-| `MSS1246-473MLC` | Coilcraft | 1246 | 47 | –/120.6/134 | 3.24 | 2.1 | 12 |  | 8/8 | 2 |
-| `MSS1246-474KLC` | Coilcraft | 1246 | 470 | –/935.1/1039 | 0.98 | 0.76 | 3.5 |  | 8/8 | 2 |
-| `MSS1246-562MLC` | Coilcraft | 1246 | 5.6 | –/22.1/24.6 | 9.28 | 5.75 | 37 |  | 8/8 | 2 |
-| `MSS1246-563MLC` | Coilcraft | 1246 | 56 | –/133.8/148.7 | 2.8 | 2.01 | 10.6 |  | 8/8 | 2 |
-| `MSS1246-564KLC` | Coilcraft | 1246 | 560 | –/1193/1326 | 0.9 | 0.67 | 3 |  | 8/8 | 2 |
-| `MSS1246-682MLC` | Coilcraft | 1246 | 6.8 | –/24.9/27.7 | 7.82 | 5.2 | 33 |  | 8/8 | 2 |
-| `MSS1246-683MLC` | Coilcraft | 1246 | 68 | –/167.3/185.9 | 2.56 | 1.8 | 9.7 |  | 8/8 | 2 |
-| `MSS1246-684KLC` | Coilcraft | 1246 | 680 | –/1370/1523 | 0.82 | 0.62 | 2.8 |  | 8/8 | 2 |
-| `MSS1246-822MLC` | Coilcraft | 1246 | 8.2 | –/27.4/30.5 | 7.34 | 4.87 | 31 |  | 8/8 | 2 |
-| `MSS1246-823MLC` | Coilcraft | 1246 | 82 | –/188.5/209.5 | 2.24 | 1.72 | 8.8 |  | 8/8 | 2 |
-| `MSS1246-824KLC` | Coilcraft | 1246 | 820 | –/1590/1767 | 0.75 | 0.58 | 2.6 |  | 8/8 | 2 |
-| `MSS1260-102NLD` | Coilcraft | 1260 | 1 | –/5.8/6.5 | 22.7 | 8 | 100 |  | 7/8 | 1 |
-| `MSS1260-103MLD` | Coilcraft | 1260 | 10 | –/21.5/23.9 | 7.4 | 4 | 22 |  | 8/8 | 2 |
-| `MSS1260-104MLD` | Coilcraft | 1260 | 100 | –/139/146 | 2.32 | 2.1 | 7.8 |  | 8/8 | 2 |
-| `MSS1260-105KLD` | Coilcraft | 1260 | 1000 | –/1295/1335 | 0.74 | 0.68 | 2.4 |  | 7/8 | 2 |
-| `MSS1260-123MLD` | Coilcraft | 1260 | 12 | –/24.5/27.3 | 6.42 | 3.7 | 20 |  | 8/8 | 2 |
-| `MSS1260-124KLD` | Coilcraft | 1260 | 120 | –/193/195 | 2.1 | 1.85 | 6.8 |  | 8/8 | 2 |
-| `MSS1260-152NLD` | Coilcraft | 1260 | 1.5 | –/8.8/9.8 | 17.6 | 7.5 | 80 |  | 8/8 | 2 |
-| `MSS1260-153MLD` | Coilcraft | 1260 | 15 | –/27/32 | 5.78 | 3.5 | 18 |  | 8/8 | 2 |
-| `MSS1260-154KLD` | Coilcraft | 1260 | 150 | –/209/216 | 1.98 | 1.66 | 6.4 |  | 7/8 | 1 |
-| `MSS1260-183MLD` | Coilcraft | 1260 | 18 | –/30/33 | 5.62 | 3.3 | 16 |  | 8/8 | 2 |
-| `MSS1260-184KLD` | Coilcraft | 1260 | 180 | –/234/246 | 1.72 | 1.58 | 6.1 |  | 8/8 | 2 |
-| `MSS1260-222NLD` | Coilcraft | 1260 | 2.2 | –/11.5/12.8 | 13.9 | 7 | 55 |  | 8/8 | 2 |
-| `MSS1260-223MLD` | Coilcraft | 1260 | 22 | –/36.6/40.7 | 4.96 | 3.1 | 15 |  | 8/8 | 2 |
-| `MSS1260-224KLD` | Coilcraft | 1260 | 220 | –/306/335 | 1.56 | 1.42 | 5.5 |  | 8/8 | 2 |
-| `MSS1260-273MLD` | Coilcraft | 1260 | 27 | –/48/52 | 4.28 | 2.9 | 13 |  | 8/8 | 2 |
-| `MSS1260-274KLD` | Coilcraft | 1260 | 270 | –/349/355 | 1.38 | 1.45 | 4.3 |  | 8/8 | 2 |
-| `MSS1260-332NLD` | Coilcraft | 1260 | 3.3 | –/12.6/14 | 12.5 | 7 | 42 |  | 8/8 | 2 |
-| `MSS1260-333MLD` | Coilcraft | 1260 | 33 | –/54/57 | 4.02 | 2.7 | 12.4 |  | 8/8 | 2 |
-| `MSS1260-334KLD` | Coilcraft | 1260 | 330 | –/482/494 | 1.24 | 1.16 | 4 |  | 8/8 | 2 |
-| `MSS1260-393MLD` | Coilcraft | 1260 | 39 | –/58/64.5 | 3.8 | 2.6 | 12 |  | 8/8 | 2 |
-| `MSS1260-394KLD` | Coilcraft | 1260 | 390 | –/515/533 | 1.15 | 1.08 | 3.6 |  | 8/8 | 2 |
-| `MSS1260-472MLD` | Coilcraft | 1260 | 4.7 | –/13.9/15.5 | 10.8 | 7 | 33 |  | 8/8 | 2 |
-| `MSS1260-473MLD` | Coilcraft | 1260 | 47 | –/75/82 | 3.3 | 2.5 | 11.6 |  | 8/8 | 2 |
-| `MSS1260-474KLD` | Coilcraft | 1260 | 470 | –/705/733 | 1.06 | 0.96 | 3 |  | 8/8 | 2 |
-| `MSS1260-562MLD` | Coilcraft | 1260 | 5.6 | –/14.9/16.6 | 9.74 | 6.4 | 30 |  | 8/8 | 2 |
-| `MSS1260-563MLD` | Coilcraft | 1260 | 56 | –/85/89 | 3.14 | 2.4 | 10.5 |  | 8/8 | 2 |
-| `MSS1260-564KLD` | Coilcraft | 1260 | 560 | –/776/800 | 1 | 0.88 | 2.8 |  | 7/8 | 2 |
-| `MSS1260-682MLD` | Coilcraft | 1260 | 6.8 | –/16.6/18.5 | 8.8 | 5.9 | 27 |  | 8/8 | 2 |
-| `MSS1260-683MLD` | Coilcraft | 1260 | 68 | –/94.5/105 | 2.94 | 2.3 | 10 |  | 8/8 | 2 |
-| `MSS1260-684KLD` | Coilcraft | 1260 | 680 | –/887/910 | 0.92 | 0.8 | 2.6 |  | 7/8 | 2 |
-| `MSS1260-822MLD` | Coilcraft | 1260 | 8.2 | –/17/20 | 8.5 | 4.8 | 26 |  | 8/8 | 2 |
-| `MSS1260-823MLD` | Coilcraft | 1260 | 82 | –/120/129 | 2.64 | 2.2 | 8.6 |  | 8/8 | 2 |
-| `MSS1260-824KLD` | Coilcraft | 1260 | 820 | –/1130/1152 | 0.81 | 0.73 | 2.5 |  | 7/8 | 2 |
-| `MSS1278-103MLD` | Coilcraft | 1278 | 10 | –/21.8/24.3 | 11.2 | 5.7 | 17 |  | 8/8 | 2 |
-| `MSS1278-104MLD` | Coilcraft | 1278 | 100 | –/135.1/150.2 | 3.52 | 2.2 | 4.5 |  | 8/8 | 2 |
-| `MSS1278-105KLD` | Coilcraft | 1278 | 1000 | –/1334/1483 | 1.14 | 0.68 | 1.3 |  | 8/8 | 2 |
-| `MSS1278-123MLD` | Coilcraft | 1278 | 12 | –/23.2/25.8 | 10.7 | 5.2 | 15 |  | 8/8 | 2 |
-| `MSS1278-124KLD` | Coilcraft | 1278 | 120 | –/182.3/202.6 | 3.24 | 1.9 | 4.3 |  | 8/8 | 2 |
-| `MSS1278-142MLD` | Coilcraft | 1278 | 1.4 | –/8.8/9.8 | 30.6 | 10 | 80 |  | 8/8 | 2 |
-| `MSS1278-153MLD` | Coilcraft | 1278 | 15 | –/27.9/31 | 9 | 4.9 | 13 |  | 8/8 | 2 |
-| `MSS1278-154KLD` | Coilcraft | 1278 | 150 | –/216.5/240.6 | 3.02 | 1.8 | 4.1 |  | 8/8 | 2 |
-| `MSS1278-183MLD` | Coilcraft | 1278 | 18 | –/30.8/34.3 | 7.74 | 4.5 | 12 |  | 7/8 | 1 |
-| `MSS1278-184KLD` | Coilcraft | 1278 | 180 | –/229/254.5 | 2.74 | 1.7 | 4 |  | 8/8 | 2 |
-| `MSS1278-223MLD` | Coilcraft | 1278 | 22 | –/35.5/39.5 | 7.24 | 4 | 11 |  | 8/8 | 2 |
-| `MSS1278-224KLD` | Coilcraft | 1278 | 220 | –/323.6/359.6 | 2.36 | 1.6 | 3.4 |  | 8/8 | 2 |
-| `MSS1278-273MLD` | Coilcraft | 1278 | 27 | –/45/50 | 7.02 | 3.6 | 10 |  | 8/8 | 2 |
-| `MSS1278-274KLD` | Coilcraft | 1278 | 270 | –/415.6/461.8 | 2.18 | 1.2 | 3.1 |  | 8/8 | 2 |
-| `MSS1278-333MLD` | Coilcraft | 1278 | 33 | –/61.9/68.8 | 6.3 | 3.1 | 9.5 |  | 8/8 | 2 |
-| `MSS1278-334KLD` | Coilcraft | 1278 | 330 | –/487.3/541.5 | 2 | 1 | 2.9 |  | 8/8 | 2 |
-| `MSS1278-393MLD` | Coilcraft | 1278 | 39 | –/69.1/76.8 | 5.8 | 3 | 8.5 |  | 8/8 | 2 |
-| `MSS1278-394KLD` | Coilcraft | 1278 | 390 | –/533.6/592.9 | 1.88 | 1 | 2.7 |  | 8/8 | 2 |
-| `MSS1278-472MLD` | Coilcraft | 1278 | 4.7 | –/13.9/15.5 | 15.9 | 6.2 | 30 |  | 8/8 | 2 |
-| `MSS1278-473MLD` | Coilcraft | 1278 | 47 | –/72.3/80.4 | 5.32 | 2.9 | 7.5 |  | 8/8 | 2 |
-| `MSS1278-474KLD` | Coilcraft | 1278 | 470 | –/707.5/786.2 | 1.64 | 0.9 | 2.2 |  | 8/8 | 2 |
-| `MSS1278-562MLD` | Coilcraft | 1278 | 5.6 | –/15.7/17.5 | 14.6 | 6.2 | 24 |  | 8/8 | 2 |
-| `MSS1278-563MLD` | Coilcraft | 1278 | 56 | –/80.2/89.2 | 4.9 | 2.7 | 7 |  | 8/8 | 2 |
-| `MSS1278-564KLD` | Coilcraft | 1278 | 560 | –/777.4/863.8 | 1.5 | 0.8 | 2 |  | 8/8 | 2 |
-| `MSS1278-682MLD` | Coilcraft | 1278 | 6.8 | –/19.1/21.3 | 13.7 | 6 | 21 |  | 8/8 | 2 |
-| `MSS1278-683MLD` | Coilcraft | 1278 | 68 | –/91.3/101.5 | 4.26 | 2.6 | 6.5 |  | 8/8 | 2 |
-| `MSS1278-684KLD` | Coilcraft | 1278 | 680 | –/1045/1162 | 1.38 | 0.75 | 1.7 |  | 8/8 | 2 |
-| `MSS1278-822MLD` | Coilcraft | 1278 | 8.2 | –/20.3/22.6 | 12.3 | 5.9 | 20 |  | 8/8 | 2 |
-| `MSS1278-823MLD` | Coilcraft | 1278 | 82 | –/125.9/139.9 | 3.8 | 2.3 | 5 |  | 8/8 | 2 |
-| `MSS1278-824KLD` | Coilcraft | 1278 | 820 | –/1166/1296 | 1.26 | 0.7 | 1.4 |  | 8/8 | 2 |
-| `MSS1583-103MED` | Coilcraft | 1583 | 10 | –/14/15 | 14.7 | 7.4 | 17 |  | 7/8 | 1 |
-| `MSS1583-104KED` | Coilcraft | 1583 | 100 | –/90/103 | 4.8 | 2.8 | 4.8 |  | 7/8 | 1 |
-| `MSS1583-105KED` | Coilcraft | 1583 | 1000 | –/860/990 | 1.4 | 0.86 | 1.5 |  | 7/8 | 1 |
-| `MSS1583-123MED` | Coilcraft | 1583 | 12 | –/14/17 | 14.2 | 6.3 | 14.5 |  | 7/8 | 1 |
-| `MSS1583-153MED` | Coilcraft | 1583 | 15 | –/18/21 | 12.4 | 6.1 | 13.5 |  | 7/8 | 1 |
-| `MSS1583-154KED` | Coilcraft | 1583 | 150 | –/138/159 | 3.9 | 2.2 | 3.7 |  | 7/8 | 1 |
-| `MSS1583-183MED` | Coilcraft | 1583 | 18 | –/20/23 | 11.2 | 5.5 | 12 |  | 7/8 | 1 |
-| `MSS1583-223MED` | Coilcraft | 1583 | 22 | –/23/26 | 10.4 | 5.3 | 10.5 |  | 7/8 | 1 |
-| `MSS1583-224KED` | Coilcraft | 1583 | 220 | –/205/235 | 3.3 | 1.8 | 3 |  | 7/8 | 1 |
-| `MSS1583-333MED` | Coilcraft | 1583 | 33 | –/33/38 | 8.6 | 4.8 | 8.5 |  | 7/8 | 1 |
-| `MSS1583-334KED` | Coilcraft | 1583 | 330 | –/300/345 | 2.5 | 1.45 | 2.7 |  | 7/8 | 1 |
-| `MSS1583-473MED` | Coilcraft | 1583 | 47 | –/48/55 | 7.3 | 3.7 | 7.3 |  | 7/8 | 1 |
-| `MSS1583-474KED` | Coilcraft | 1583 | 470 | –/386/445 | 2.2 | 1.35 | 2.2 |  | 7/8 | 1 |
-| `MSS1583-683MED` | Coilcraft | 1583 | 68 | –/61/70 | 6 | 3.4 | 6 |  | 7/8 | 1 |
-| `MSS1583-684KED` | Coilcraft | 1583 | 680 | –/570/655 | 1.8 | 1.1 | 1.8 |  | 7/8 | 1 |
-| `MSS1583-824KED` | Coilcraft | 1583 | 820 | –/640/736 | 1.6 | 1 | 1.6 |  | 7/8 | 1 |
-| `MSS5121-103MLC` | Coilcraft | 5121 | 10 | ≤160 | 1.18 | 1.3 | 47 |  | 7/8 | 1 |
-| `MSS5121-104MLC` | Coilcraft | 5121 | 100 | ≤1400 | 0.35 | 0.44 | 13.5 |  | 7/8 | 1 |
-| `MSS5121-123MLC` | Coilcraft | 5121 | 12 | ≤190 | 1.05 | 1.2 | 41 |  | 7/8 | 1 |
-| `MSS5121-124MLC` | Coilcraft | 5121 | 120 | ≤1600 | 0.32 | 0.42 | 12 |  | 7/8 | 1 |
-| `MSS5121-153MLC` | Coilcraft | 5121 | 15 | ≤280 | 0.9 | 1.1 | 37 |  | 7/8 | 1 |
-| `MSS5121-154MLC` | Coilcraft | 5121 | 150 | ≤2100 | 0.31 | 0.38 | 9 |  | 7/8 | 1 |
-| `MSS5121-183MLC` | Coilcraft | 5121 | 18 | ≤300 | 0.87 | 1 | 35 |  | 7/8 | 1 |
-| `MSS5121-184MLC` | Coilcraft | 5121 | 180 | ≤2310 | 0.27 | 0.34 | 8.5 |  | 7/8 | 1 |
-| `MSS5121-222MLC` | Coilcraft | 5121 | 2.2 | ≤50 | 2.3 | 2.9 | 120 |  | 7/8 | 1 |
-| `MSS5121-223MLC` | Coilcraft | 5121 | 22 | ≤330 | 0.82 | 0.97 | 32 |  | 7/8 | 1 |
-| `MSS5121-224MLC` | Coilcraft | 5121 | 220 | ≤3100 | 0.25 | 0.29 | 7.5 |  | 7/8 | 1 |
-| `MSS5121-273MLC` | Coilcraft | 5121 | 27 | ≤420 | 0.74 | 0.85 | 27 |  | 7/8 | 1 |
-| `MSS5121-274MLC` | Coilcraft | 5121 | 270 | ≤3500 | 0.22 | 0.27 | 7 |  | 7/8 | 1 |
-| `MSS5121-332MLC` | Coilcraft | 5121 | 3.3 | ≤70 | 2 | 2.3 | 90 |  | 7/8 | 1 |
-| `MSS5121-333MLC` | Coilcraft | 5121 | 33 | ≤480 | 0.67 | 0.76 | 25 |  | 7/8 | 1 |
-| `MSS5121-334MLC` | Coilcraft | 5121 | 330 | ≤4000 | 0.2 | 0.26 | 6.5 |  | 7/8 | 1 |
-| `MSS5121-393MLC` | Coilcraft | 5121 | 39 | ≤530 | 0.58 | 0.73 | 23 |  | 7/8 | 1 |
-| `MSS5121-394MLC` | Coilcraft | 5121 | 390 | ≤5000 | 0.19 | 0.21 | 5.8 |  | 7/8 | 1 |
-| `MSS5121-472MLC` | Coilcraft | 5121 | 4.7 | ≤95 | 1.66 | 1.9 | 80 |  | 7/8 | 1 |
-| `MSS5121-473MLC` | Coilcraft | 5121 | 47 | ≤750 | 0.54 | 0.63 | 22 |  | 7/8 | 1 |
-| `MSS5121-562MLC` | Coilcraft | 5121 | 5.6 | ≤100 | 1.54 | 1.8 | 73 |  | 7/8 | 1 |
-| `MSS5121-563MLC` | Coilcraft | 5121 | 56 | ≤860 | 0.49 | 0.6 | 19 |  | 7/8 | 1 |
-| `MSS5121-682MLC` | Coilcraft | 5121 | 6.8 | ≤110 | 1.38 | 1.6 | 65 |  | 7/8 | 1 |
-| `MSS5121-683MLC` | Coilcraft | 5121 | 68 | ≤1000 | 0.46 | 0.56 | 18 |  | 7/8 | 1 |
-| `MSS5121-822MLC` | Coilcraft | 5121 | 8.2 | ≤135 | 1.32 | 1.5 | 55 |  | 7/8 | 1 |
-| `MSS5121-823MLC` | Coilcraft | 5121 | 82 | ≤1200 | 0.42 | 0.47 | 15 |  | 7/8 | 1 |
-| `MSS5131-103MLC` | Coilcraft | 5131 | 10 | ≤70 | 1.13 | 1.9 | 38 |  | 8/8 | 2 |
-| `MSS5131-104MLC` | Coilcraft | 5131 | 100 | ≤580 | 0.33 | 0.69 | 11.5 |  | 8/8 | 2 |
-| `MSS5131-123MLC` | Coilcraft | 5131 | 12 | ≤80 | 0.94 | 1.6 | 35 |  | 8/8 | 2 |
-| `MSS5131-124MLC` | Coilcraft | 5131 | 120 | ≤610 | 0.3 | 0.62 | 11 |  | 8/8 | 2 |
-| `MSS5131-153MLC` | Coilcraft | 5131 | 15 | ≤100 | 0.86 | 1.5 | 32 |  | 8/8 | 2 |
-| `MSS5131-154MLC` | Coilcraft | 5131 | 150 | ≤820 | 0.28 | 0.58 | 10 |  | 8/8 | 2 |
-| `MSS5131-183MLC` | Coilcraft | 5131 | 18 | ≤120 | 0.79 | 1.4 | 26 |  | 8/8 | 2 |
-| `MSS5131-184MLC` | Coilcraft | 5131 | 180 | ≤1000 | 0.25 | 0.54 | 9 |  | 8/8 | 2 |
-| `MSS5131-222MLC` | Coilcraft | 5131 | 2.2 | ≤20 | 2.3 | 3.3 | 65 |  | 8/8 | 2 |
-| `MSS5131-223MLC` | Coilcraft | 5131 | 22 | ≤145 | 0.7 | 1.3 | 22 |  | 8/8 | 2 |
-| `MSS5131-224MLC` | Coilcraft | 5131 | 220 | ≤1100 | 0.23 | 0.5 | 8 |  | 8/8 | 2 |
-| `MSS5131-273MLC` | Coilcraft | 5131 | 27 | ≤161 | 0.62 | 1.2 | 19 |  | 8/8 | 2 |
-| `MSS5131-274MLC` | Coilcraft | 5131 | 270 | ≤1430 | 0.2 | 0.45 | 7.5 |  | 8/8 | 2 |
-| `MSS5131-332MLC` | Coilcraft | 5131 | 3.3 | ≤28 | 1.73 | 2.9 | 60 |  | 8/8 | 2 |
-| `MSS5131-333MLC` | Coilcraft | 5131 | 33 | ≤200 | 0.58 | 1.1 | 18 |  | 8/8 | 2 |
-| `MSS5131-334MLC` | Coilcraft | 5131 | 330 | ≤1580 | 0.19 | 0.42 | 6.8 |  | 8/8 | 2 |
-| `MSS5131-393MLC` | Coilcraft | 5131 | 39 | ≤215 | 0.55 | 1 | 17 |  | 8/8 | 2 |
-| `MSS5131-394MLC` | Coilcraft | 5131 | 390 | ≤1800 | 0.16 | 0.38 | 5.4 |  | 8/8 | 2 |
-| `MSS5131-472MLC` | Coilcraft | 5131 | 4.7 | ≤38 | 1.42 | 2.5 | 48 |  | 8/8 | 2 |
-| `MSS5131-473MLC` | Coilcraft | 5131 | 47 | ≤270 | 0.51 | 0.95 | 16 |  | 8/8 | 2 |
-| `MSS5131-562MLC` | Coilcraft | 5131 | 5.6 | ≤42 | 1.3 | 2.3 | 44 |  | 8/8 | 2 |
-| `MSS5131-563MLC` | Coilcraft | 5131 | 56 | ≤280 | 0.47 | 0.9 | 15 |  | 8/8 | 2 |
-| `MSS5131-682MLC` | Coilcraft | 5131 | 6.8 | ≤50 | 1.24 | 2.16 | 42 |  | 8/8 | 2 |
-| `MSS5131-683MLC` | Coilcraft | 5131 | 68 | ≤368 | 0.42 | 0.85 | 12.5 |  | 8/8 | 2 |
-| `MSS5131-822MLC` | Coilcraft | 5131 | 8.2 | ≤58 | 1.18 | 2 | 40 |  | 8/8 | 2 |
-| `MSS5131-823MLC` | Coilcraft | 5131 | 82 | ≤420 | 0.35 | 0.8 | 12 |  | 8/8 | 2 |
-| `MSS6122-103MLC` | Coilcraft | 6122 | 10 | ≤150 | 1.2 | 1.7 | 42 |  | 8/8 | 2 |
-| `MSS6122-104MLC` | Coilcraft | 6122 | 100 | ≤1370 | 0.4 | 0.5 | 12.5 |  | 8/8 | 2 |
-| `MSS6122-123MLC` | Coilcraft | 6122 | 12 | ≤176 | 1.14 | 1.6 | 40 |  | 8/8 | 2 |
-| `MSS6122-153MLC` | Coilcraft | 6122 | 15 | ≤210 | 1.04 | 1.5 | 38 |  | 8/8 | 2 |
-| `MSS6122-183MLC` | Coilcraft | 6122 | 18 | ≤280 | 0.97 | 1.4 | 35 |  | 8/8 | 2 |
-| `MSS6122-223MLC` | Coilcraft | 6122 | 22 | ≤310 | 0.82 | 1.3 | 32 |  | 8/8 | 2 |
-| `MSS6122-273MLC` | Coilcraft | 6122 | 27 | ≤350 | 0.77 | 1.2 | 26 |  | 8/8 | 2 |
-| `MSS6122-333MLC` | Coilcraft | 6122 | 33 | ≤460 | 0.74 | 1.1 | 22 |  | 8/8 | 2 |
-| `MSS6122-393MLC` | Coilcraft | 6122 | 39 | ≤540 | 0.64 | 1 | 19 |  | 8/8 | 2 |
-| `MSS6122-472MLC` | Coilcraft | 6122 | 4.7 | ≤65 | 1.82 | 2.3 | 65 |  | 8/8 | 2 |
-| `MSS6122-473MLC` | Coilcraft | 6122 | 47 | ≤680 | 0.6 | 0.9 | 18 |  | 8/8 | 2 |
-| `MSS6122-562MLC` | Coilcraft | 6122 | 5.6 | ≤83 | 1.6 | 2.1 | 60 |  | 8/8 | 2 |
-| `MSS6122-563MLC` | Coilcraft | 6122 | 56 | ≤740 | 0.54 | 0.8 | 17 |  | 8/8 | 2 |
-| `MSS6122-682MLC` | Coilcraft | 6122 | 6.8 | ≤100 | 1.5 | 2 | 48 |  | 8/8 | 2 |
-| `MSS6122-683MLC` | Coilcraft | 6122 | 68 | ≤1000 | 0.5 | 0.7 | 16 |  | 8/8 | 2 |
-| `MSS6122-822MLC` | Coilcraft | 6122 | 8.2 | ≤120 | 1.36 | 1.8 | 44 |  | 8/8 | 2 |
-| `MSS6122-823MLC` | Coilcraft | 6122 | 82 | ≤1200 | 0.46 | 0.6 | 15 |  | 8/8 | 2 |
-| `MSS6132-103MLC` | Coilcraft | 6132 | 10 | ≤70 | 1.84 | 2.5 | 39 |  | 8/8 | 2 |
-| `MSS6132-104MLC` | Coilcraft | 6132 | 100 | ≤660 | 0.59 | 0.69 | 9 |  | 8/8 | 2 |
-| `MSS6132-123MLC` | Coilcraft | 6132 | 12 | ≤79 | 1.7 | 2.35 | 33 |  | 8/8 | 2 |
-| `MSS6132-153MLC` | Coilcraft | 6132 | 15 | ≤106 | 1.56 | 2.2 | 27 |  | 8/8 | 2 |
-| `MSS6132-183MLC` | Coilcraft | 6132 | 18 | ≤118 | 1.36 | 2.05 | 24 |  | 8/8 | 2 |
-| `MSS6132-223MLC` | Coilcraft | 6132 | 22 | ≤158 | 1.22 | 1.9 | 21 |  | 8/8 | 2 |
-| `MSS6132-273MLC` | Coilcraft | 6132 | 27 | ≤180 | 1.18 | 1.75 | 19 |  | 8/8 | 2 |
-| `MSS6132-333MLC` | Coilcraft | 6132 | 33 | ≤250 | 1.1 | 1.6 | 18 |  | 8/8 | 2 |
-| `MSS6132-393MLC` | Coilcraft | 6132 | 39 | ≤275 | 0.99 | 1.45 | 17 |  | 8/8 | 2 |
-| `MSS6132-472MLC` | Coilcraft | 6132 | 4.7 | ≤43 | 2.84 | 3.1 | 65 |  | 8/8 | 2 |
-| `MSS6132-473MLC` | Coilcraft | 6132 | 47 | ≤300 | 0.93 | 1.3 | 16 |  | 8/8 | 2 |
-| `MSS6132-562MLC` | Coilcraft | 6132 | 5.6 | ≤48 | 2.74 | 2.95 | 60 |  | 8/8 | 2 |
-| `MSS6132-563MLC` | Coilcraft | 6132 | 56 | ≤380 | 0.79 | 1.15 | 14 |  | 8/8 | 2 |
-| `MSS6132-682MLC` | Coilcraft | 6132 | 6.8 | ≤52 | 2.3 | 2.8 | 47 |  | 8/8 | 2 |
-| `MSS6132-683MLC` | Coilcraft | 6132 | 68 | ≤410 | 0.69 | 1 | 12 |  | 8/8 | 2 |
-| `MSS6132-822MLC` | Coilcraft | 6132 | 8.2 | ≤55 | 2.22 | 2.65 | 45 |  | 8/8 | 2 |
-| `MSS6132-823MLC` | Coilcraft | 6132 | 82 | ≤510 | 0.67 | 0.85 | 10 |  | 8/8 | 2 |
-| `MSS7331-103MLC` | Coilcraft | 7331 | 10 | –/46/52 | 1.9 | 3.2 | 30 |  | 7/8 | 1 |
-| `MSS7331-104MLC` | Coilcraft | 7331 | 100 | –/419/495 | 0.61 | 1.1 | 8.5 |  | 7/8 | 1 |
-| `MSS7331-123MLC` | Coilcraft | 7331 | 12 | –/58/66 | 1.7 | 2.8 | 26 |  | 7/8 | 1 |
-| `MSS7331-152NLC` | Coilcraft | 7331 | 1.5 | –/9/12 | 5.1 | 6.9 | 80 |  | 7/8 | 1 |
-| `MSS7331-153MLC` | Coilcraft | 7331 | 15 | –/67/75 | 1.6 | 2.7 | 24 |  | 7/8 | 1 |
-| `MSS7331-183MLC` | Coilcraft | 7331 | 18 | –/71/88 | 1.4 | 2.6 | 22 |  | 7/8 | 1 |
-| `MSS7331-223MLC` | Coilcraft | 7331 | 22 | –/95/113 | 1.3 | 2.2 | 21 |  | 7/8 | 1 |
-| `MSS7331-273MLC` | Coilcraft | 7331 | 27 | –/105/132 | 1.2 | 2 | 17 |  | 7/8 | 1 |
-| `MSS7331-302NLC` | Coilcraft | 7331 | 3 | –/14/20 | 3.5 | 6 | 55 |  | 7/8 | 1 |
-| `MSS7331-333MLC` | Coilcraft | 7331 | 33 | –/123/150 | 1.1 | 1.9 | 16 |  | 7/8 | 1 |
-| `MSS7331-392NLC` | Coilcraft | 7331 | 3.9 | –/17/23 | 3.2 | 5.7 | 45 |  | 7/8 | 1 |
-| `MSS7331-393MLC` | Coilcraft | 7331 | 39 | –/161/180 | 0.96 | 1.6 | 14.5 |  | 7/8 | 1 |
-| `MSS7331-473MLC` | Coilcraft | 7331 | 47 | –/180/215 | 0.89 | 1.6 | 12.5 |  | 7/8 | 1 |
-| `MSS7331-502MLC` | Coilcraft | 7331 | 5 | –/22/30 | 2.8 | 4.5 | 40 |  | 7/8 | 1 |
-| `MSS7331-563MLC` | Coilcraft | 7331 | 56 | –/240/270 | 0.8 | 1.4 | 11.5 |  | 7/8 | 1 |
-| `MSS7331-602MLC` | Coilcraft | 7331 | 6 | –/25/33 | 2.6 | 4.6 | 38 |  | 7/8 | 1 |
-| `MSS7331-683MLC` | Coilcraft | 7331 | 68 | –/273/300 | 0.74 | 1.2 | 10.5 |  | 7/8 | 1 |
-| `MSS7331-732MLC` | Coilcraft | 7331 | 7.3 | –/35/45 | 2.5 | 3.8 | 35 |  | 7/8 | 1 |
-| `MSS7331-823MLC` | Coilcraft | 7331 | 82 | –/304/370 | 0.67 | 1.2 | 9.5 |  | 7/8 | 1 |
-| `MSS7331-862MLC` | Coilcraft | 7331 | 8.6 | –/38/48 | 2.2 | 3.4 | 33.5 |  | 7/8 | 1 |
-| `MSS7341-103MLC` | Coilcraft | 7341 | 10 | –/32/38 | 2.1 | 3.8 | 32 |  | 8/8 | 2 |
-| `MSS7341-104MLC` | Coilcraft | 7341 | 100 | –/286/310 | 0.71 | 1.15 | 7.2 |  | 8/8 | 2 |
-| `MSS7341-123MLC` | Coilcraft | 7341 | 12 | –/40/50 | 1.92 | 3.3 | 27 |  | 8/8 | 2 |
-| `MSS7341-153MLC` | Coilcraft | 7341 | 15 | –/47/55 | 1.78 | 3 | 26 |  | 8/8 | 2 |
-| `MSS7341-154MLC` | Coilcraft | 7341 | 150 | –/438/475 | 0.58 | 1.14 | 6 |  | 7/8 | 1 |
-| `MSS7341-183MLC` | Coilcraft | 7341 | 18 | –/65/75 | 1.62 | 2.65 | 25 |  | 8/8 | 2 |
-| `MSS7341-223MLC` | Coilcraft | 7341 | 22 | –/74/82 | 1.42 | 2.35 | 22 |  | 8/8 | 2 |
-| `MSS7341-224MLC` | Coilcraft | 7341 | 220 | –/660/710 | 0.47 | 0.78 | 5 |  | 7/8 | 1 |
-| `MSS7341-273MLC` | Coilcraft | 7341 | 27 | –/91/109 | 1.22 | 2.1 | 19 |  | 8/8 | 2 |
-| `MSS7341-332NLD` | Coilcraft | MSS7341 | 3.3 | –/14/18 | 3.72 | 5 | 85 | extended C17316261 | 8/8 | 2 |
-| `MSS7341-333MLC` | Coilcraft | 7341 | 33 | –/104/124 | 1.16 | 1.95 | 17 |  | 8/8 | 2 |
-| `MSS7341-393MLC` | Coilcraft | 7341 | 39 | –/115/130 | 1.12 | 1.9 | 15 |  | 8/8 | 2 |
-| `MSS7341-473MLC` | Coilcraft | 7341 | 47 | –/127/155 | 1 | 1.85 | 14 |  | 8/8 | 2 |
-| `MSS7341-474MLC` | Coilcraft | 7341 | 470 | –/1210/1450 | 0.32 | 0.57 | 3 |  | 7/8 | 1 |
-| `MSS7341-563MLC` | Coilcraft | 7341 | 56 | –/174/202 | 0.87 | 1.6 | 11 |  | 8/8 | 2 |
-| `MSS7341-683MLC` | Coilcraft | 7341 | 68 | –/236/250 | 0.8 | 1.35 | 9.6 |  | 8/8 | 2 |
-| `MSS7341-684KLC` | Coilcraft | 7341 | 680 | –/1850/1980 | 0.29 | 0.56 | 2.5 |  | 7/8 | 1 |
-| `MSS7341-823MLC` | Coilcraft | 7341 | 82 | –/257/290 | 0.72 | 1.25 | 8.5 |  | 8/8 | 2 |
-| `MSS7348-103MEC` | Coilcraft | 7348 | 10 | –/38/45 | 2.9 | 3 | 27 |  | 7/8 | 1 |
-| `MSS7348-104MEC` | Coilcraft | 7348 | 100 | –/297/320 | 0.92 | 1 | 7 |  | 7/8 | 1 |
-| `MSS7348-105MEC` | Coilcraft | 7348 | 1000 | –/2500/2730 | 0.29 | 0.35 | 2.2 |  | 7/8 | 1 |
-| `MSS7348-153MEC` | Coilcraft | 7348 | 15 | –/47/56 | 2.4 | 2.7 | 23 |  | 7/8 | 1 |
-| `MSS7348-154MEC` | Coilcraft | 7348 | 150 | –/461/520 | 0.75 | 0.84 | 5.6 |  | 7/8 | 1 |
-| `MSS7348-223MEC` | Coilcraft | 7348 | 22 | –/67/80 | 2 | 2.3 | 18 |  | 7/8 | 1 |
-| `MSS7348-224MEC` | Coilcraft | 7348 | 220 | –/586/624 | 0.64 | 0.74 | 4.8 |  | 7/8 | 1 |
-| `MSS7348-332MEC` | Coilcraft | 7348 | 3.3 | –/15/18 | 5.7 | 4.4 | 92 |  | 7/8 | 1 |
-| `MSS7348-333MEC` | Coilcraft | 7348 | 33 | –/106/120 | 1.7 | 1.7 | 13 |  | 7/8 | 1 |
-| `MSS7348-334MEC` | Coilcraft | 7348 | 330 | –/886/980 | 0.51 | 0.6 | 3.7 |  | 7/8 | 1 |
-| `MSS7348-472MEC` | Coilcraft | 7348 | 4.7 | –/24/29 | 4.2 | 3.4 | 87 |  | 7/8 | 1 |
-| `MSS7348-473MEC` | Coilcraft | 7348 | 47 | –/132/150 | 1.4 | 1.6 | 12 |  | 7/8 | 1 |
-| `MSS7348-474MEC` | Coilcraft | 7348 | 470 | –/1280/1380 | 0.45 | 0.5 | 3.1 |  | 7/8 | 1 |
-| `MSS7348-682MEC` | Coilcraft | 7348 | 6.8 | –/29/35 | 3.6 | 3.1 | 43 |  | 7/8 | 1 |
-| `MSS7348-683MEC` | Coilcraft | 7348 | 68 | –/196/225 | 1.1 | 1.2 | 8.1 |  | 7/8 | 1 |
-| `MSS7348-684MEC` | Coilcraft | 7348 | 680 | –/1640/1820 | 0.36 | 0.42 | 2.6 |  | 7/8 | 1 |
-| `SER1052-102MLC` | Coilcraft | 1052 | 1 | ≤4 | 17.5 | 16.3 | 95 |  | 7/8 | 1 |
-| `SER1052-122MLC` | Coilcraft | 1052 | 1.2 | ≤6 | 21.3 | 15 | 91 |  | 7/8 | 1 |
-| `SER1052-132MLC` | Coilcraft | 1052 | 1.3 | ≤4 | 17.2 | 16.3 | 81 |  | 7/8 | 1 |
-| `SER1052-152MLC` | Coilcraft | 1052 | 1.5 | ≤4 | 14.5 | 15 | 75 |  | 7/8 | 1 |
-| `SER1052-182MLC` | Coilcraft | 1052 | 1.8 | ≤6 | 14.3 | 15 | 70 |  | 7/8 | 1 |
-| `SER1052-202MLC` | Coilcraft | 1052 | 2 | ≤9 | 16.2 | 11.5 | 65 |  | 7/8 | 1 |
-| `SER1052-222MLC` | Coilcraft | 1052 | 2.2 | ≤4 | 10 | 16.3 | 58 |  | 7/8 | 1 |
-| `SER1052-252MLC` | Coilcraft | 1052 | 2.5 | ≤7.5 | 12.1 | 12 | 55 |  | 7/8 | 1 |
-| `SER1052-322MLC` | Coilcraft | 1052 | 3.2 | ≤6 | 8.5 | 15 | 53 |  | 7/8 | 1 |
-| `SER1052-402MLC` | Coilcraft | 1052 | 4 | ≤9 | 8.8 | 11.5 | 47 |  | 7/8 | 1 |
-| `SER1052-432MLC` | Coilcraft | 1052 | 4.3 | ≤7.5 | 7 | 12 | 44 |  | 7/8 | 1 |
-| `SER1052-572MLC` | Coilcraft | 1052 | 5.7 | ≤9 | 6 | 11.5 | 35 |  | 7/8 | 1 |
-| `SER1052-801MLC` | Coilcraft | 1052 | 0.8 | ≤4 | 25.6 | 16.3 | 100 |  | 7/8 | 1 |
-| `SER1360-102KLD` | Coilcraft | 1360 | 1 | –/2.36/2.6 | 33.5 | 13 | 75 |  | 7/8 | 1 |
-| `SER1360-103KLD` | Coilcraft | 1360 | 10 | –/9.83/10.81 | 7.5 | 7.2 | 24 |  | 7/8 | 1 |
-| `SER1360-182KLD` | Coilcraft | 1360 | 1.8 | –/2.36/2.6 | 20 | 13 | 50 |  | 7/8 | 1 |
-| `SER1360-272KLD` | Coilcraft | 1360 | 2.7 | –/2.36/2.6 | 14 | 13 | 42 |  | 7/8 | 1 |
-| `SER1360-331KLD` | Coilcraft | 1360 | 0.33 | –/0.77/0.85 | 43 | 16.9 | 200 |  | 7/8 | 1 |
-| `SER1360-402KLD` | Coilcraft | 1360 | 4 | –/5.5/6.05 | 13 | 9.4 | 34 |  | 7/8 | 1 |
-| `SER1360-472KLD` | Coilcraft | 1360 | 4.7 | –/5.5/6.05 | 12 | 9.4 | 32 |  | 7/8 | 1 |
-| `SER1360-602KLD` | Coilcraft | 1360 | 6 | –/5.5/6.05 | 9.5 | 9.4 | 28 |  | 7/8 | 1 |
-| `SER1360-651KLD` | Coilcraft | 1360 | 0.65 | –/0.77/0.85 | 28 | 16.9 | 160 |  | 7/8 | 1 |
-| `SER1360-802KLD` | Coilcraft | 1360 | 8 | –/9.83/10.81 | 9 | 7.6 | 26 |  | 7/8 | 1 |
-| `SER1390-103MLD` | Coilcraft | 1390 | 10 | –/13.7/15 | 13.16 | 9.2 | 26.9 |  | 7/8 | 1 |
-| `SER1390-153MLD` | Coilcraft | 1390 | 15 | –/13.7/15 | 8.6 | 9.2 | 24.3 |  | 7/8 | 1 |
-| `SER1390-223MLD` | Coilcraft | 1390 | 22 | –/21/23.1 | 7.36 | 7.7 | 20.3 |  | 7/8 | 1 |
-| `SER1390-333MLD` | Coilcraft | 1390 | 33 | –/21/23.1 | 4.76 | 7.7 | 15.7 |  | 7/8 | 1 |
-| `SER1390-473MLD` | Coilcraft | 1390 | 47 | –/21/23.1 | 3.2 | 7.7 | 13.2 |  | 7/8 | 1 |
-| `SER1408-102MED` | Coilcraft | 1408 | 1 | –/0.48/0.55 | 16.1 | 42 | 48 |  | 7/8 | 1 |
-| `SER1408-301MED` | Coilcraft | 1408 | 0.3 | –/0.48/0.55 | 53 | 42 | 140 |  | 7/8 | 1 |
-| `SER1408-501MED` | Coilcraft | 1408 | 0.5 | –/0.48/0.55 | 31.4 | 42 | 83 |  | 7/8 | 1 |
-| `SER1408-681MED` | Coilcraft | 1408 | 0.68 | –/0.48/0.55 | 23.2 | 42 | 63 |  | 7/8 | 1 |
-| `SER1410-152MED` | Coilcraft | 1410 | 1.5 | –/0.9/0.99 | 20.3 | 39 | 53 |  | 7/8 | 1 |
-| `SER1410-202MED` | Coilcraft | 1410 | 2 | –/0.9/0.99 | 15 | 39 | 45 |  | 7/8 | 1 |
-| `SER1412-102MED` | Coilcraft | 1412 | 1 | –/1.3/1.43 | 32.2 | 37 | 78 |  | 7/8 | 1 |
-| `SER1412-152MED` | Coilcraft | 1412 | 1.5 | –/1.3/1.43 | 24.6 | 37 | 62 |  | 7/8 | 1 |
-| `SER1412-202MED` | Coilcraft | 1412 | 2 | –/1.3/1.43 | 19.4 | 37 | 50 |  | 7/8 | 1 |
-| `SER1412-301MED` | Coilcraft | 1412 | 0.3 | –/1.3/1.43 | 105.9 | 37 | 154 |  | 7/8 | 1 |
-| `SER1412-362MED` | Coilcraft | 1412 | 3.6 | –/1.3/1.43 | 12.1 | 37 | 35 |  | 7/8 | 1 |
-| `SER1412-501MED` | Coilcraft | 1412 | 0.5 | –/1.3/1.43 | 62.5 | 37 | 122 |  | 7/8 | 1 |
-| `SER1412-681MED` | Coilcraft | 1412 | 0.68 | –/1.3/1.43 | 45.8 | 37 | 100 |  | 7/8 | 1 |
-| `SER1590-102MLD` | Coilcraft | 1590 | 1 | –/0.87/0.94 | 23 | 27 | 115 |  | 7/8 | 1 |
-| `SER1590-122MLD` | Coilcraft | 1590 | 1.2 | –/1.08/1.15 | 23 | 22 | 90 |  | 7/8 | 1 |
-| `SER1590-152MLD` | Coilcraft | 1590 | 1.5 | –/1.08/1.15 | 19 | 22 | 73 |  | 7/8 | 1 |
-| `SER1590-301MLD` | Coilcraft | 1590 | 0.3 | –/0.66/0.72 | 57 | 32 | 260 |  | 7/8 | 1 |
-| `SER1590-501MLD` | Coilcraft | 1590 | 0.5 | –/0.87/0.94 | 44 | 27 | 202 |  | 7/8 | 1 |
-| `SER1590-601MLD` | Coilcraft | 1590 | 0.6 | –/0.87/0.94 | 36 | 27 | 182 |  | 7/8 | 1 |
-| `SER1590-681MLD` | Coilcraft | 1590 | 0.68 | –/0.87/0.94 | 33 | 27 | 160 |  | 7/8 | 1 |
-| `SER1590-801MLD` | Coilcraft | 1590 | 0.8 | –/0.87/0.94 | 27 | 27 | 123 |  | 7/8 | 1 |
-| `SER1590-901MLD` | Coilcraft | 1590 | 0.9 | –/1.08/1.15 | 29 | 22 | 160 |  | 7/8 | 1 |
-| `SER2009-102MLD` | Coilcraft | 2009 | 1 | –/0.63/0.74 | 29 | 54 | 488 |  | 8/8 | 2 |
-| `SER2009-122MLD` | Coilcraft | 2009 | 1.2 | –/0.63/0.74 | 28 | 54 | 81 |  | 8/8 | 2 |
-| `SER2009-202MLD` | Coilcraft | 2009 | 2 | –/0.63/0.74 | 16 | 54 | 40 |  | 8/8 | 2 |
-| `SER2009-301MLD` | Coilcraft | 2009 | 0.3 | –/0.63/0.74 | 100 | 54 | 550 |  | 8/8 | 2 |
-| `SER2009-501MLD` | Coilcraft | 2009 | 0.5 | –/0.63/0.74 | 60 | 54 | 544 |  | 8/8 | 2 |
-| `SER2009-601MLD` | Coilcraft | 2009 | 0.6 | –/0.63/0.74 | 49 | 54 | 648 |  | 8/8 | 2 |
-| `SER2009-681MLD` | Coilcraft | 2009 | 0.68 | –/0.63/0.74 | 45 | 54 | 454 |  | 8/8 | 2 |
-| `SER2009-801MLD` | Coilcraft | 2009 | 0.8 | –/0.63/0.74 | 38 | 54 | 567 |  | 8/8 | 2 |
-| `SER2009-901MLD` | Coilcraft | 2009 | 0.9 | –/0.63/0.74 | 33 | 54 | 557 |  | 8/8 | 2 |
-| `SER2010-102MLD` | Coilcraft | 2010 | 1 | –/0.9/1 | 42 | 45 | 81 |  | 8/8 | 2 |
-| `SER2010-122MLD` | Coilcraft | 2010 | 1.2 | –/0.9/1 | 37 | 45 | 69 |  | 8/8 | 2 |
-| `SER2010-202MLD` | Coilcraft | 2010 | 2 | –/0.9/1 | 27 | 45 | 48 |  | 8/8 | 2 |
-| `SER2010-301MLD` | Coilcraft | 2010 | 0.3 | –/0.9/1 | 100 | 45 | 182 |  | 8/8 | 2 |
-| `SER2010-501MLD` | Coilcraft | 2010 | 0.5 | –/0.9/1 | 81 | 45 | 148 |  | 8/8 | 2 |
-| `SER2010-601MLD` | Coilcraft | 2010 | 0.6 | –/0.9/1 | 70 | 45 | 115 |  | 8/8 | 2 |
-| `SER2010-681MLD` | Coilcraft | 2010 | 0.68 | –/0.9/1 | 62 | 45 | 136 |  | 8/8 | 2 |
-| `SER2010-801MLD` | Coilcraft | 2010 | 0.8 | –/0.9/1 | 53 | 45 | 92 |  | 8/8 | 2 |
-| `SER2010-901MLD` | Coilcraft | 2010 | 0.9 | –/0.9/1 | 48 | 45 | 96 |  | 8/8 | 2 |
-| `SER2011-102MLD` | Coilcraft | 2011 | 1 | –/1.2/1.34 | 56 | 40 | 97 |  | 7/8 | 1 |
-| `SER2011-122MLD` | Coilcraft | 2011 | 1.2 | –/1.2/1.34 | 49 | 40 | 81 |  | 8/8 | 2 |
-| `SER2011-202MLD` | Coilcraft | 2011 | 2 | –/1.2/1.34 | 37 | 40 | 56 |  | 8/8 | 2 |
-| `SER2011-501MLD` | Coilcraft | 2011 | 0.5 | –/1.2/1.34 | 100 | 40 | 161 |  | 8/8 | 2 |
-| `SER2011-601MLD` | Coilcraft | 2011 | 0.6 | –/1.2/1.34 | 90 | 40 | 124 |  | 8/8 | 2 |
-| `SER2011-681MLD` | Coilcraft | 2011 | 0.68 | –/1.2/1.34 | 78 | 40 | 135 |  | 8/8 | 2 |
-| `SER2011-801MLD` | Coilcraft | 2011 | 0.8 | –/1.2/1.34 | 70 | 40 | 113 |  | 8/8 | 2 |
-| `SER2011-901MLD` | Coilcraft | 2011 | 0.9 | –/1.2/1.34 | 62 | 40 | 104 |  | 8/8 | 2 |
-| `SER2012-102MLD` | Coilcraft | 2012 | 1 | –/1.44/1.6 | 64 | 35 | 75 |  | 8/8 | 2 |
-| `SER2012-122MLD` | Coilcraft | 2012 | 1.2 | –/1.44/1.6 | 54 | 35 | 73 |  | 8/8 | 2 |
-| `SER2012-202MLD` | Coilcraft | 2012 | 2 | –/1.44/1.6 | 35 | 35 | 51 |  | 8/8 | 2 |
-| `SER2012-601MLD` | Coilcraft | 2012 | 0.6 | –/1.44/1.6 | 97 | 35 | 115 |  | 8/8 | 2 |
-| `SER2012-681MLD` | Coilcraft | 2012 | 0.68 | –/1.44/1.6 | 85 | 35 | 103 |  | 8/8 | 2 |
-| `SER2012-801MLD` | Coilcraft | 2012 | 0.8 | –/1.44/1.6 | 75 | 35 | 91 |  | 8/8 | 2 |
-| `SER2012-901MLD` | Coilcraft | 2012 | 0.9 | –/1.44/1.6 | 69 | 35 | 85 |  | 8/8 | 2 |
-| `SER2013-102MLD` | Coilcraft | 2013 | 1 | –/1.7/1.82 | 68 | 30 | 98 |  | 8/8 | 2 |
-| `SER2013-122MLD` | Coilcraft | 2013 | 1.2 | –/1.7/1.82 | 58 | 30 | 82 |  | 8/8 | 2 |
-| `SER2013-202MLD` | Coilcraft | 2013 | 2 | –/1.7/1.82 | 40 | 30 | 61 |  | 8/8 | 2 |
-| `SER2013-362MLD` | Coilcraft | 2013 | 3.6 | –/1.7/1.82 | 25 | 30 | 38 |  | 8/8 | 2 |
-| `SER2013-402MLD` | Coilcraft | 2013 | 4 | –/1.7/1.82 | 20 | 30 | 35 |  | 7/8 | 2 |
-| `SER2013-472MLD` | Coilcraft | 2013 | 4.7 | –/1.7/1.82 | 18 | 30 | 30 |  | 8/8 | 2 |
-| `SER2013-681MLD` | Coilcraft | 2013 | 0.68 | –/1.7/1.82 | 98 | 30 | 104 |  | 8/8 | 2 |
-| `SER2013-801MLD` | Coilcraft | 2013 | 0.8 | –/1.7/1.82 | 85 | 30 | 93 |  | 8/8 | 2 |
-| `SER2013-901MLD` | Coilcraft | 2013 | 0.9 | –/1.7/1.82 | 73 | 30 | 98 |  | 8/8 | 2 |
-| `SER2014-102MLD` | Coilcraft | 2014 | 1 | –/1.94/2.15 | 70 | 27 | 88 |  | 8/8 | 2 |
-| `SER2014-122MLD` | Coilcraft | 2014 | 1.2 | –/1.94/2.15 | 63 | 27 | 78 |  | 8/8 | 2 |
-| `SER2014-202MLD` | Coilcraft | 2014 | 2 | –/1.94/2.15 | 45 | 27 | 62 |  | 8/8 | 2 |
-| `SER2014-402MLD` | Coilcraft | 2014 | 4 | –/1.94/2.15 | 25 | 27 | 36 |  | 8/8 | 2 |
-| `SER2014-801MLD` | Coilcraft | 2014 | 0.8 | –/1.94/2.15 | 98 | 27 | 104 |  | 8/8 | 2 |
-| `SER2014-901MLD` | Coilcraft | 2014 | 0.9 | –/1.94/2.15 | 87 | 27 | 102 |  | 8/8 | 2 |
-| `SER2211-123MED` | Coilcraft | 2211 | 12 | –/3.15/3.78 | 13 | 16 | 15 |  | 7/8 | 1 |
-| `SER2211-273MED` | Coilcraft | 2211 | 27 | –/6.84/8.21 | 8.9 | 13.1 | 12 |  | 7/8 | 1 |
-| `SER2211-302MED` | Coilcraft | 2211 | 3 | –/1.05/1.2 | 27.5 | 35 | 29 |  | 7/8 | 1 |
-| `SER2211-333MED` | Coilcraft | 2211 | 33 | –/8.95/10.7 | 8.3 | 10.6 | 11 |  | 7/8 | 1 |
-| `SER2211-473MED` | Coilcraft | 2211 | 47 | –/8.95/10.7 | 5.6 | 10.6 | 8 |  | 7/8 | 1 |
-| `SER2211-532MED` | Coilcraft | 2211 | 5.3 | –/1.63/1.8 | 19 | 26 | 24 |  | 7/8 | 1 |
-| `SER2211-822MED` | Coilcraft | 2211 | 8.2 | –/2.3/2.76 | 15.8 | 18.5 | 18 |  | 7/8 | 1 |
-| `SER2915H-103KL` | Coilcraft | 2915 | 10 | –/1.86/2.05 | 23.4 | 30 | 15 |  | 7/8 | 1 |
-| `SER2915H-153KL` | Coilcraft | 2915 | 15 | –/1.86/2.05 | 15.2 | 30 | 12 |  | 7/8 | 1 |
-| `SER2915H-222KL` | Coilcraft | 2915 | 2.2 | –/1.86/2.05 | 100 | 30 | 40 |  | 7/8 | 1 |
-| `SER2915H-223KL` | Coilcraft | 2915 | 22 | –/1.86/2.05 | 9.6 | 30 | 10 |  | 7/8 | 1 |
-| `SER2915H-332KL` | Coilcraft | 2915 | 3.3 | –/1.86/2.05 | 68.4 | 30 | 30 |  | 7/8 | 1 |
-| `SER2915H-333KL` | Coilcraft | 2915 | 33 | –/1.86/2.05 | 5.9 | 30 | 8 |  | 7/8 | 1 |
-| `SER2915H-472KL` | Coilcraft | 2915 | 4.7 | –/1.86/2.05 | 50.1 | 30 | 25 |  | 7/8 | 1 |
-| `SER2915H-682KL` | Coilcraft | 2915 | 6.8 | –/1.86/2.05 | 36.2 | 30 | 20 |  | 7/8 | 1 |
-| `SER2915L-103KL` | Coilcraft | 2915 | 10 | –/1.5/1.65 | 17.6 | 30 | 20 |  | 7/8 | 1 |
-| `SER2915L-152KL` | Coilcraft | 2915 | 1.5 | –/1.5/1.65 | 100 | 30 | 60 |  | 7/8 | 1 |
-| `SER2915L-153KL` | Coilcraft | 2915 | 15 | –/1.5/1.65 | 11 | 30 | 15 |  | 7/8 | 1 |
-| `SER2915L-222KL` | Coilcraft | 2915 | 2.2 | –/1.5/1.65 | 84.8 | 30 | 50 |  | 7/8 | 1 |
-| `SER2915L-223KL` | Coilcraft | 2915 | 22 | –/1.5/1.65 | 6.8 | 30 | 10 |  | 7/8 | 1 |
-| `SER2915L-332KL` | Coilcraft | 2915 | 3.3 | –/1.5/1.65 | 57 | 30 | 40 |  | 7/8 | 1 |
-| `SER2915L-333KL` | Coilcraft | 2915 | 33 | –/1.5/1.65 | 3.3 | 30 | 7 |  | 7/8 | 1 |
-| `SER2915L-472KL` | Coilcraft | 2915 | 4.7 | –/1.5/1.65 | 39 | 30 | 30 |  | 7/8 | 1 |
-| `SER2915L-682KL` | Coilcraft | 2915 | 6.8 | –/1.5/1.65 | 27.8 | 30 | 25 |  | 7/8 | 1 |
-| `SER2918H-103KL` | Coilcraft | 2918 | 10 | –/2.6/2.86 | 32.1 | 28 | 20 |  | 7/8 | 1 |
-| `SER2918H-153KL` | Coilcraft | 2918 | 15 | –/2.6/2.86 | 21.9 | 28 | 16 |  | 7/8 | 1 |
-| `SER2918H-223KL` | Coilcraft | 2918 | 22 | –/2.6/2.86 | 15 | 28 | 15 |  | 7/8 | 1 |
-| `SER2918H-332KL` | Coilcraft | 2918 | 3.3 | –/2.6/2.86 | 93.6 | 28 | 40 |  | 7/8 | 1 |
-| `SER2918H-333KL` | Coilcraft | 2918 | 33 | –/2.6/2.86 | 9.6 | 28 | 10 |  | 7/8 | 1 |
-| `SER2918H-472KL` | Coilcraft | 2918 | 4.7 | –/2.6/2.86 | 62.4 | 28 | 30 |  | 7/8 | 1 |
-| `SER2918H-682KL` | Coilcraft | 2918 | 6.8 | –/2.6/2.86 | 45.9 | 28 | 25 |  | 7/8 | 1 |
-| `XAL1010-102MED` | Coilcraft | 1010 | 1 | –/1/1.1 | 55 | 43.5 | 42 |  | 8/8 | 2 |
-| `XAL1010-103MED` | Coilcraft | XAL1010 | 10 | –/13.4/14.75 | 17.5 | 15.5 | 11 | extended C6358489 | 8/8 | 2 |
-| `XAL1010-152MED` | Coilcraft | 1010 | 1.5 | –/1.6/1.76 | 36.6 | 40.5 | 33 |  | 8/8 | 2 |
-| `XAL1010-153MED` | Coilcraft | XAL1010 | 15 | –/16.9/18.6 | 15.5 | 13.8 | 9 | extended C2802562 | 8/8 | 2 |
-| `XAL1010-221MED` | Coilcraft | 1010 | 0.22 | –/0.45/0.5 | 98.8 | 55.5 | 115 |  | 8/8 | 2 |
-| `XAL1010-222MED` | Coilcraft | XAL1010 | 2.2 | –/2.55/2.8 | 34 | 32 | 22 | extended C5125746 | 8/8 | 2 |
-| `XAL1010-332MED` | Coilcraft | XAL1010 | 3.3 | –/3.7/4.1 | 27.4 | 25 | 21 | extended C3911672 | 8/8 | 2 |
-| `XAL1010-451MED` | Coilcraft | 1010 | 0.45 | –/0.65/0.72 | 70.5 | 53 | 66 |  | 8/8 | 2 |
-| `XAL1010-472MED` | Coilcraft | XAL1010 | 4.7 | –/5.2/5.7 | 25.4 | 24 | 19 | extended C19271849 | 8/8 | 2 |
-| `XAL1010-562MED` | Coilcraft | XAL1010 | 5.6 | –/6.3/6.93 | 23.6 | 21.2 | 16 | extended C3911493 | 8/8 | 2 |
-| `XAL1010-681MED` | Coilcraft | 1010 | 0.68 | –/0.87/0.96 | 62 | 48 | 53 |  | 8/8 | 2 |
-| `XAL1010-682MED` | Coilcraft | XAL1010 | 6.8 | –/8.1/8.9 | 21.8 | 18.5 | 14 | extended C3911637 | 8/8 | 2 |
-| `XAL1010-822MED` | Coilcraft | XAL1010 | 8.2 | –/11.7/12.9 | 18.3 | 17.1 | 12 | extended C3911590 | 8/8 | 2 |
-| `XAL1030-102MEC` | Coilcraft | 1030 | 1 | –/4.5/4.95 | 35 | 23 | 41 |  | 8/8 | 2 |
-| `XAL1030-161MEC` | Coilcraft | 1030 | 0.16 | –/1.1/1.21 | 88 | 42 | 120 |  | 8/8 | 2 |
-| `XAL1030-301MEC` | Coilcraft | 1030 | 0.3 | –/1.55/1.7 | 68 | 35 | 78 |  | 8/8 | 2 |
-| `XAL1030-561MEC` | Coilcraft | 1030 | 0.56 | –/2.5/2.75 | 44 | 32 | 53 |  | 8/8 | 2 |
-| `XAL1060-122MEC` | Coilcraft | 1060 | 1.2 | –/2.5/2.75 | 43 | 26.3 | 44 |  | 8/8 | 2 |
-| `XAL1060-152MEC` | Coilcraft | 1060 | 1.5 | –/3/3.3 | 36 | 24.4 | 36 |  | 8/8 | 2 |
-| `XAL1060-181MEC` | Coilcraft | 1060 | 0.18 | –/0.5/0.55 | 120 | 46 | 68 |  | 8/8 | 2 |
-| `XAL1060-222MEC` | Coilcraft | 1060 | 2.2 | –/4.5/4.95 | 32 | 20 | 25 |  | 8/8 | 2 |
-| `XAL1060-332MEC` | Coilcraft | 1060 | 3.3 | –/7.2/7.92 | 26 | 16.8 | 19 |  | 8/8 | 2 |
-| `XAL1060-401MEC` | Coilcraft | 1060 | 0.4 | –/0.8/0.88 | 82 | 36.8 | 60 |  | 8/8 | 2 |
-| `XAL1060-472MEC` | Coilcraft | 1060 | 4.7 | –/9.75/10.72 | 25 | 14 | 16 |  | 8/8 | 2 |
-| `XAL1060-681MEC` | Coilcraft | 1060 | 0.68 | –/1.35/1.5 | 52 | 33.9 | 51 |  | 8/8 | 2 |
-| `XAL1350-132MED` | Coilcraft | 1350 | 1.3 | –/2.5/2.7 | 56 | 32 | 33 |  | 7/8 | 1 |
-| `XAL1350-222MED` | Coilcraft | 1350 | 2.2 | –/4.16/4.8 | 46 | 24 | 23 |  | 7/8 | 1 |
-| `XAL1350-302MED` | Coilcraft | 1350 | 3 | –/5.86/6.8 | 37 | 21 | 19 |  | 8/8 | 2 |
-| `XAL1350-631MED` | Coilcraft | 1350 | 0.63 | –/1.5/1.7 | 74 | 38 | 50 |  | 8/8 | 2 |
-| `XAL1350-931MED` | Coilcraft | 1350 | 0.93 | –/2/2.2 | 60 | 33 | 42 |  | 8/8 | 2 |
-| `XAL1510-103MED` | Coilcraft | 1510 | 10 | –/6.8/9 | 26.3 | 22 | 10.1 |  | 8/8 | 2 |
-| `XAL1510-153MED` | Coilcraft | 1510 | 15 | –/9.17/12.4 | 23 | 18 | 8 |  | 8/8 | 2 |
-| `XAL1510-223MED` | Coilcraft | 1510 | 22 | –/14.5/16 | 18.7 | 14 | 6.3 |  | 8/8 | 2 |
-| `XAL1510-333MED` | Coilcraft | 1510 | 33 | –/18.7/20 | 16.7 | 12 | 5.8 |  | 8/8 | 2 |
-| `XAL1510-472MED` | Coilcraft | 1510 | 4.7 | –/3.35/3.8 | 39 | 29 | 12.7 |  | 8/8 | 2 |
-| `XAL1510-682MED` | Coilcraft | 1510 | 6.8 | –/4.17/4.6 | 36 | 26 | 11.5 |  | 8/8 | 2 |
-| `XAL1510-822MED` | Coilcraft | 1510 | 8.2 | –/6/7.5 | 30 | 24 | 10.8 |  | 8/8 | 2 |
-| `XAL1513-153MED` | Coilcraft | 1513 | 15 | –/6.8/7.5 | 25.5 | 22 | 8 |  | 8/8 | 2 |
-| `XAL1580-102MED` | Coilcraft | 1580 | 1 | –/0.93/1.12 | 73.5 | 57.5 | 30 |  | 8/8 | 2 |
-| `XAL1580-132MED` | Coilcraft | 1580 | 1.3 | –/1.15/1.38 | 65 | 46.7 | 26.2 |  | 8/8 | 2 |
-| `XAL1580-182MED` | Coilcraft | 1580 | 1.8 | –/1.61/1.93 | 57 | 43.8 | 21.3 |  | 8/8 | 2 |
-| `XAL1580-202MED` | Coilcraft | 1580 | 2 | –/1.91/2.29 | 51 | 39.9 | 20.1 |  | 8/8 | 2 |
-| `XAL1580-302MED` | Coilcraft | 1580 | 3 | –/2.62/3.1 | 43 | 34.4 | 16 |  | 8/8 | 2 |
-| `XAL1580-401MED` | Coilcraft | 1580 | 0.4 | –/0.5/0.7 | 111 | 60 | 53 |  | 8/8 | 2 |
-| `XAL1580-452MED` | Coilcraft | 1580 | 4.5 | –/3.82/4.58 | 34.2 | 27 | 12.5 |  | 8/8 | 2 |
-| `XAL1580-532MED` | Coilcraft | 1580 | 5.3 | –/4.35/5.22 | 33 | 26.5 | 11.8 |  | 8/8 | 2 |
-| `XAL1580-612MED` | Coilcraft | 1580 | 6.1 | –/5.66/6.79 | 31 | 22.6 | 11.7 |  | 8/8 | 2 |
-| `XAL1580-741MED` | Coilcraft | 1580 | 0.74 | –/0.72/0.86 | 86 | 59.7 | 35.1 |  | 8/8 | 2 |
-| `XAL4020-102MEC` | Coilcraft | 4020 | 1 | –/13.25/14.6 | 8.7 | 9.6 | 79 |  | 8/8 | 2 |
-| `XAL4020-122MEC` | Coilcraft | 4020 | 1.2 | –/17.75/19.5 | 7.9 | 9 | 69 |  | 8/8 | 2 |
-| `XAL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/21.45/23.6 | 7.1 | 7.5 | 64 |  | 8/8 | 2 |
-| `XAL4020-221MEC` | Coilcraft | 4020 | 0.22 | –/5.81/6.4 | 18.7 | 16.8 | 191 |  | 8/8 | 2 |
-| `XAL4020-222MEC` | Coilcraft | XAL4020 | 2.2 | –/35.2/38.7 | 5.6 | 5.5 | 52 | extended C3151182 | 8/8 | 2 |
-| `XAL4020-401MEC` | Coilcraft | 4020 | 0.4 | –/7.55/8.3 | 12.5 | 14 | 145 |  | 8/8 | 2 |
-| `XAL4020-601MEC` | Coilcraft | 4020 | 0.6 | –/9.5/10.45 | 10.4 | 11.7 | 106 |  | 8/8 | 2 |
-| `XAL4030-332MEC` | Coilcraft | 4030 | 3.3 | –/26/28.6 | 5.9 | 6.6 | 43 |  | 8/8 | 2 |
-| `XAL4030-472MEC` | Coilcraft | 4030 | 4.7 | –/40.1/44.1 | 4.6 | 5.1 | 36 |  | 8/8 | 2 |
-| `XAL4030-682MEC` | Coilcraft | 4030 | 6.8 | –/67.4/74.1 | 3.6 | 3.9 | 29 |  | 8/8 | 2 |
-| `XAL4040-103MEC` | Coilcraft | 4040 | 10 | –/84/92.4 | 3 | 3.1 | 24 |  | 8/8 | 2 |
-| `XAL4040-153MEC` | Coilcraft | 4040 | 15 | –/109/120 | 2.9 | 2.8 | 20 |  | 8/8 | 2 |
-| `XAL4040-822MEC` | Coilcraft | 4040 | 8.2 | –/60.8/66.9 | 4 | 3.4 | 27 |  | 8/8 | 2 |
-| `XAL5030-102MEC` | Coilcraft | 5030 | 1 | –/8.5/9.4 | 14 | 11.1 | 68 |  | 8/8 | 2 |
-| `XAL5030-122MEC` | Coilcraft | 5030 | 1.2 | –/11.4/12.4 | 12.5 | 10.4 | 45 |  | 8/8 | 2 |
-| `XAL5030-161MEC` | Coilcraft | 5030 | 0.16 | –/2.15/2.36 | 31 | 22.2 | 183 |  | 8/8 | 2 |
-| `XAL5030-222MEC` | Coilcraft | XAL5030 | 2.2 | –/13.2/14.5 | 9.2 | 9.7 | 38 | extended C920280 | 8/8 | 2 |
-| `XAL5030-331MEC` | Coilcraft | 5030 | 0.33 | –/3.2/3.52 | 26 | 19.2 | 108 |  | 8/8 | 2 |
-| `XAL5030-332MEC` | Coilcraft | XAL5030 | 3.3 | –/21.2/23.3 | 8.7 | 8.1 | 28 | extended C5342047 | 8/8 | 2 |
-| `XAL5030-472MEC` | Coilcraft | XAL5030 | 4.7 | –/36/40 | 6.7 | 5.9 | 23 | extended C7432409 | 8/8 | 2 |
-| `XAL5030-601MEC` | Coilcraft | 5030 | 0.6 | –/4.11/4.52 | 19.8 | 17.7 | 75 |  | 8/8 | 2 |
-| `XAL5030-801MEC` | Coilcraft | 5030 | 0.8 | –/5.14/5.65 | 18.5 | 13 | 63 |  | 8/8 | 2 |
-| `XAL5050-103MEC` | Coilcraft | XAL5050 | 10 | –/40.9/45 | 4.9 | 4.9 | 15 | extended C5441578 | 8/8 | 2 |
-| `XAL5050-153MEC` | Coilcraft | XAL5050 | 15 | –/69.7/76.7 | 3.7 | 3.9 | 13 | extended C5291298 | 8/8 | 2 |
-| `XAL5050-223MEC` | Coilcraft | XAL5050 | 22 | –/90.6/99.65 | 3.6 | 3.4 | 11 | extended C5148443 | 8/8 | 2 |
-| `XAL5050-472MEC` | Coilcraft | 5050 | 4.7 | –/21.95/24.15 | 6.6 | 8.2 | 29 |  | 8/8 | 2 |
-| `XAL5050-562MEC` | Coilcraft | 5050 | 5.6 | –/23.45/25.8 | 6.3 | 7.2 | 25 |  | 8/8 | 2 |
-| `XAL5050-682MEC` | Coilcraft | XAL5050 | 6.8 | –/26.75/29.45 | 6 | 6.4 | 21 | extended C2942217 | 8/8 | 2 |
-| `XAL5050-822MEC` | Coilcraft | XAL5050 | 8.2 | –/31.75/34.95 | 5.6 | 6.1 | 18 | extended C5309356 | 8/8 | 2 |
-| `XAL6020-112MEC` | Coilcraft | 6020 | 1.1 | –/12.6/13.1 | 17.1 | 12 | 50 |  | 7/8 | 1 |
-| `XAL6020-121MEC` | Coilcraft | 6020 | 0.12 | –/1.6/1.85 | 45 | 27 | 165 |  | 7/8 | 1 |
-| `XAL6020-161MEC` | Coilcraft | 6020 | 0.16 | –/2.35/2.7 | 41 | 26 | 152 |  | 7/8 | 1 |
-| `XAL6020-271MEC` | Coilcraft | 6020 | 0.27 | –/3.45/3.85 | 29.5 | 25 | 97 |  | 7/8 | 1 |
-| `XAL6020-451MEC` | Coilcraft | 6020 | 0.45 | –/4.6/5.05 | 24.5 | 22 | 73 |  | 7/8 | 1 |
-| `XAL6020-601MEC` | Coilcraft | 6020 | 0.6 | –/6.45/7.1 | 20.5 | 18.5 | 66 |  | 7/8 | 1 |
-| `XAL6020-901MEC` | Coilcraft | 6020 | 0.9 | –/10.63/11.1 | 19.1 | 15.2 | 56 |  | 7/8 | 1 |
-| `XAL6030-102MEC` | Coilcraft | 6030 | 1 | –/5.62/6.18 | 23 | 18 | 50 |  | 8/8 | 2 |
-| `XAL6030-122MEC` | Coilcraft | 6030 | 1.2 | –/6.82/7.5 | 22 | 16 | 43 |  | 8/8 | 2 |
-| `XAL6030-181MEC` | Coilcraft | 6030 | 0.18 | –/1.59/1.75 | 39 | 32 | 141 |  | 8/8 | 2 |
-| `XAL6030-182MEC` | Coilcraft | 6030 | 1.8 | –/9.57/10.52 | 18.2 | 14 | 34 |  | 8/8 | 2 |
-| `XAL6030-222MEC` | Coilcraft | XAL6030 | 2.2 | –/12.7/13.97 | 15.9 | 10 | 30 | extended C5440776 | 8/8 | 2 |
-| `XAL6030-331MEC` | Coilcraft | 6030 | 0.33 | –/2.3/2.53 | 30 | 25 | 89 |  | 8/8 | 2 |
-| `XAL6030-332MEC` | Coilcraft | XAL6030 | 3.3 | –/19.92/20.81 | 12.2 | 8 | 26 | extended C19191620 | 8/8 | 2 |
-| `XAL6030-561MEC` | Coilcraft | 6030 | 0.56 | –/3.01/3.31 | 29 | 22 | 61 |  | 7/8 | 1 |
-| `XAL6060-103MEC` | Coilcraft | XAL6060 | 10 | –/27/29.82 | 7.6 | 7 | 14 | extended C5329540 | 8/8 | 2 |
-| `XAL6060-153MEC` | Coilcraft | XAL6060 | 15 | –/39.77/43.75 | 5.8 | 6 | 11 | extended C19191628 | 8/8 | 2 |
-| `XAL6060-223MEC` | Coilcraft | XAL6060 | 22 | –/55.12/60.63 | 5.6 | 5 | 9 | extended C5366013 | 8/8 | 2 |
-| `XAL6060-333MEC` | Coilcraft | 6060 | 33 | –/95.68/105 | 3.7 | 3.6 | 7 |  | 8/8 | 2 |
-| `XAL6060-472MEC` | Coilcraft | XAL6060 | 4.7 | –/13.1/14.4 | 10.5 | 11 | 21 | extended C7421717 | 8/8 | 2 |
-| `XAL6060-562MEC` | Coilcraft | XAL6060 | 5.6 | –/14.46/15.9 | 9.9 | 10 | 20 | extended C7419740 | 8/8 | 2 |
-| `XAL6060-682MEC` | Coilcraft | XAL6060 | 6.8 | –/18.9/20.8 | 9.2 | 9 | 18 | extended C5355913 | 8/8 | 2 |
-| `XAL6060-822MEC` | Coilcraft | XAL6060 | 8.2 | –/24/26.4 | 8.4 | 8 | 16 | extended C19191627 | 8/8 | 2 |
-| `XAL7020-102MEC` | Coilcraft | 7020 | 1 | –/9.8/10.8 | 18 | 11 | 46 |  | 8/8 | 2 |
-| `XAL7020-122MEC` | Coilcraft | 7020 | 1.2 | –/11.5/12.8 | 17.6 | 10 | 42 |  | 8/8 | 2 |
-| `XAL7020-151MEC` | Coilcraft | 7020 | 0.15 | –/1.9/2.5 | 46 | 24 | 161 |  | 8/8 | 2 |
-| `XAL7020-152MEC` | Coilcraft | 7020 | 1.5 | –/17.6/19.3 | 15 | 9 | 37 |  | 8/8 | 2 |
-| `XAL7020-222MEC` | Coilcraft | 7020 | 2.2 | –/28.7/31.6 | 13.6 | 7 | 29 |  | 8/8 | 2 |
-| `XAL7020-271MEC` | Coilcraft | 7020 | 0.27 | –/2.9/3.8 | 30 | 21 | 112 |  | 8/8 | 2 |
-| `XAL7020-331MEC` | Coilcraft | 7020 | 0.33 | –/4/5.2 | 28 | 20 | 88 |  | 8/8 | 2 |
-| `XAL7020-471MEC` | Coilcraft | 7020 | 0.47 | –/5.3/6.4 | 24.3 | 17 | 72 |  | 8/8 | 2 |
-| `XAL7020-681MEC` | Coilcraft | 7020 | 0.68 | –/7.9/9.5 | 22.3 | 13 | 54 |  | 8/8 | 2 |
-| `XAL7030-102MEC` | Coilcraft | 7030 | 1 | –/4.55/5 | 28 | 21.8 | 52 |  | 8/8 | 2 |
-| `XAL7030-103MEC` | Coilcraft | XAL7030 | 10 | –/60.4/69.46 | 7.7 | 5.3 | 12 | extended C19191652 | 8/8 | 2 |
-| `XAL7030-152MEC` | Coilcraft | 7030 | 1.5 | –/7.6/8.36 | 23.5 | 15 | 39 |  | 8/8 | 2 |
-| `XAL7030-161MEC` | Coilcraft | 7030 | 0.16 | –/1.15/1.26 | 60 | 32.5 | 158 |  | 8/8 | 2 |
-| `XAL7030-222MEC` | Coilcraft | XAL7030 | 2.2 | –/13.7/15.07 | 18 | 12.9 | 29 | extended C19191686 | 8/8 | 2 |
-| `XAL7030-272MEC` | Coilcraft | 7030 | 2.7 | –/15.7/17.3 | 12.8 | 11.4 | 32 |  | 8/8 | 2 |
-| `XAL7030-301MEC` | Coilcraft | 7030 | 0.3 | –/1.75/1.92 | 41 | 27.6 | 101 |  | 8/8 | 2 |
-| `XAL7030-332MEC` | Coilcraft | XAL7030 | 3.3 | –/19.5/21.45 | 12.3 | 10 | 25 | extended C5448588 | 8/8 | 2 |
-| `XAL7030-472MEC` | Coilcraft | XAL7030 | 4.7 | –/26.1/30 | 10.1 | 9 | 21 | extended C19191671 | 8/8 | 2 |
-| `XAL7030-562MEC` | Coilcraft | XAL7030 | 5.6 | –/28.1/32.32 | 9.8 | 7.3 | 17 | extended C22410833 | 8/8 | 2 |
-| `XAL7030-601MEC` | Coilcraft | 7030 | 0.6 | –/3/3.3 | 36 | 23 | 72 |  | 8/8 | 2 |
-| `XAL7030-682MEC` | Coilcraft | 7030 | 6.8 | –/45/51.75 | 8.7 | 6.8 | 15 |  | 8/8 | 2 |
-| `XAL7030-822MEC` | Coilcraft | 7030 | 8.2 | –/53/60.94 | 8.4 | 5.9 | 13 |  | 8/8 | 2 |
-| `XAL7050-103MEC` | Coilcraft | 7050 | 10 | –/25/29 | 7.1 | 8.5 | 12.1 |  | 7/8 | 1 |
-| `XAL7050-153MEC` | Coilcraft | 7050 | 15 | –/35/41 | 6.4 | 7 | 10.3 |  | 7/8 | 1 |
-| `XAL7050-183MEC` | Coilcraft | 7050 | 18 | –/43/50 | 6.2 | 6.2 | 9.3 |  | 7/8 | 1 |
-| `XAL7050-223MEC` | Coilcraft | 7050 | 22 | –/60/70 | 5.5 | 5 | 8.6 |  | 7/8 | 1 |
-| `XAL7050-333MEC` | Coilcraft | 7050 | 33 | –/75/85 | 4.1 | 4.6 | 6.7 |  | 7/8 | 1 |
-| `XAL7050-473MEC` | Coilcraft | 7050 | 47 | –/105/120 | 3.5 | 3.5 | 6 |  | 7/8 | 1 |
-| `XAL7070-102MEC` | Coilcraft | 7070 | 1 | –/2.55/2.81 | 34.8 | 25 | 64 |  | 8/8 | 2 |
-| `XAL7070-103MEC` | Coilcraft | 7070 | 10 | –/17.54/20.17 | 7.5 | 9.3 | 11.5 |  | 8/8 | 2 |
-| `XAL7070-122MEC` | Coilcraft | 7070 | 1.2 | –/3.1/3.41 | 31.2 | 21.6 | 43 |  | 8/8 | 2 |
-| `XAL7070-123MEC` | Coilcraft | 7070 | 12 | –/19.33/22.23 | 7.4 | 8.2 | 11.2 |  | 8/8 | 2 |
-| `XAL7070-153MEC` | Coilcraft | XAL7070 | 15 | –/25.67/29.52 | 7 | 7.4 | 9.7 | extended C56136460 | 8/8 | 2 |
-| `XAL7070-161MEC` | Coilcraft | 7070 | 0.16 | –/0.75/0.83 | 78 | 36.1 | 207 |  | 8/8 | 2 |
-| `XAL7070-182MEC` | Coilcraft | 7070 | 1.8 | –/4.05/4.46 | 25 | 21 | 43 |  | 8/8 | 2 |
-| `XAL7070-183MEC` | Coilcraft | 7070 | 18 | –/28.54/32.82 | 6.3 | 6.8 | 8.9 |  | 8/8 | 2 |
-| `XAL7070-222MEC` | Coilcraft | XAL7070 | 2.2 | –/5.73/6.33 | 19.6 | 17.8 | 35 | extended C3911470 | 8/8 | 2 |
-| `XAL7070-223MEC` | Coilcraft | 7070 | 22 | –/34.51/39.69 | 5.6 | 6.5 | 8.1 |  | 8/8 | 2 |
-| `XAL7070-301MEC` | Coilcraft | 7070 | 0.3 | –/1.06/1.17 | 55.6 | 33.4 | 135 |  | 8/8 | 2 |
-| `XAL7070-332MEC` | Coilcraft | XAL7070 | 3.3 | –/8.56/9.42 | 19.4 | 15.1 | 32 | extended C3911435 | 8/8 | 2 |
-| `XAL7070-333MEC` | Coilcraft | 7070 | 33 | –/53.98/62.08 | 4.4 | 4.9 | 6.7 |  | 8/8 | 2 |
-| `XAL7070-472MEC` | Coilcraft | XAL7070 | 4.7 | –/12.96/14.26 | 15.2 | 13.6 | 26 | extended C3911513 | 8/8 | 2 |
-| `XAL7070-473MEC` | Coilcraft | 7070 | 47 | –/84.41/97.07 | 4.2 | 4.1 | 5.7 |  | 8/8 | 2 |
-| `XAL7070-551MEC` | Coilcraft | 7070 | 0.55 | –/1.42/1.56 | 43 | 29 | 89 |  | 8/8 | 2 |
-| `XAL7070-562MEC` | Coilcraft | XAL7070 | 5.6 | –/13.67/15.03 | 13 | 11.4 | 21 | extended C3911666 | 8/8 | 2 |
-| `XAL7070-651MEC` | Coilcraft | 7070 | 0.65 | –/1.75/1.93 | 40 | 26.5 | 74 |  | 8/8 | 2 |
-| `XAL7070-682MEC` | Coilcraft | XAL7070 | 6.8 | –/17.84/19.62 | 12.8 | 9.2 | 20 | extended C3911753 | 8/8 | 2 |
-| `XAL7070-801MEC` | Coilcraft | 7070 | 0.8 | –/2.08/2.29 | 37.8 | 25.8 | 67 |  | 8/8 | 2 |
-| `XAL8050-223MEC` | Coilcraft | 8050 | 22 | –/50.4/71 | 6.2 | 5.2 | 7.5 |  | 7/8 | 1 |
-| `XAL8080-102MED` | Coilcraft | 8080 | 1 | –/2.11/2.33 | 31.3 | 34.1 | 49.2 |  | 7/8 | 1 |
-| `XAL8080-103MED` | Coilcraft | 8080 | 10 | –/21/23.1 | 10.9 | 8.7 | 15.6 |  | 7/8 | 1 |
-| `XAL8080-123MED` | Coilcraft | 8080 | 12 | –/16.4/18.2 | 8.6 | 10.5 | 11.3 |  | 7/8 | 1 |
-| `XAL8080-153MED` | Coilcraft | 8080 | 15 | –/20.3/22.5 | 7.7 | 9.4 | 10.5 |  | 7/8 | 1 |
-| `XAL8080-183MED` | Coilcraft | 8080 | 18 | –/25.2/28 | 6.6 | 8.3 | 9.1 |  | 7/8 | 1 |
-| `XAL8080-222MED` | Coilcraft | XAL8080 | 2.2 | –/4.08/4.49 | 24 | 21.5 | 36.7 | extended C20417081 | 7/8 | 1 |
-| `XAL8080-223MED` | Coilcraft | XAL8080 | 22 | –/29.6/32.9 | 6.4 | 7.6 | 8.2 | extended C40897141 | 7/8 | 1 |
-| `XAL8080-333MED` | Coilcraft | 8080 | 33 | –/43.7/48.5 | 5 | 6 | 6.8 |  | 7/8 | 1 |
-| `XAL8080-472MED` | Coilcraft | XAL8080 | 4.7 | –/8.89/9.77 | 17.4 | 14.6 | 24.1 | extended C7432408 | 7/8 | 1 |
-| `XAL8080-473MED` | Coilcraft | 8080 | 47 | –/64.7/71.8 | 4.4 | 4.8 | 5.9 |  | 7/8 | 1 |
-| `XAL8080-681MED` | Coilcraft | 8080 | 0.68 | –/1.38/1.65 | 43 | 37 | 70 |  | 7/8 | 1 |
-| `XAL8080-682MED` | Coilcraft | XAL8080 | 6.8 | –/13.2/14.5 | 14 | 11.3 | 20.6 | extended C7495106 | 7/8 | 1 |
-| `XAL8080-841MED` | Coilcraft | 8080 | 0.84 | –/1.6/1.9 | 41 | 35 | 55.2 |  | 7/8 | 1 |
-| `XEL3515-151MEC` | Coilcraft | 3515 | 0.15 | –/4.8/5.3 | 12.5 | 17.5 | 270 |  | 8/8 | 2 |
-| `XEL3515-221MEC` | Coilcraft | 3515 | 0.22 | –/7.8/8.6 | 10 | 12.7 | 220 |  | 8/8 | 2 |
-| `XEL3515-351MEC` | Coilcraft | 3515 | 0.35 | –/11.8/13 | 8 | 11.4 | 150 |  | 8/8 | 2 |
-| `XEL3515-561MEC` | Coilcraft | 3515 | 0.56 | –/21.5/23.7 | 6.5 | 8.1 | 120 |  | 8/8 | 2 |
-| `XEL3515-720MEC` | Coilcraft | 3515 | 0.072 | –/2.85/3.15 | 16 | 23.6 | 465 |  | 8/8 | 2 |
-| `XEL3520-112MEC` | Coilcraft | 3520 | 1.1 | –/31.5/36.25 | 5 | 5.4 | 80 |  | 8/8 | 2 |
-| `XEL3520-122MEC` | Coilcraft | 3520 | 1.2 | –/35/40.25 | 4.8 | 5.2 | 70 |  | 8/8 | 2 |
-| `XEL3520-131MEC` | Coilcraft | 3520 | 0.13 | –/3.5/4.05 | 13.8 | 25.4 | 294 |  | 8/8 | 2 |
-| `XEL3520-201MEC` | Coilcraft | 3520 | 0.2 | –/4.9/5.65 | 11.8 | 19.9 | 227 |  | 8/8 | 2 |
-| `XEL3520-331MEC` | Coilcraft | 3520 | 0.33 | –/8/9.2 | 8.7 | 13.7 | 158 |  | 8/8 | 2 |
-| `XEL3520-471MEC` | Coilcraft | 3520 | 0.47 | –/9.44/10.85 | 8 | 12.1 | 135 |  | 8/8 | 2 |
-| `XEL3520-561MEC` | Coilcraft | 3520 | 0.56 | –/14.5/16.7 | 7.3 | 10.1 | 129 |  | 8/8 | 2 |
-| `XEL3520-700MEC` | Coilcraft | 3520 | 0.07 | –/2.45/2.85 | 18.5 | 27.2 | 471 |  | 8/8 | 2 |
-| `XEL3520-801MEC` | Coilcraft | 3520 | 0.8 | –/20.5/23.55 | 5.6 | 8.3 | 94 |  | 8/8 | 2 |
-| `XEL3530-122MEC` | Coilcraft | 3530 | 1.2 | –/17.8/20.5 | 5.2 | 6 | 79 |  | 7/8 | 1 |
-| `XEL3530-231MEC` | Coilcraft | 3530 | 0.23 | –/4.2/4.85 | 10.6 | 17.2 | 211 |  | 7/8 | 1 |
-| `XEL3530-301MEC` | Coilcraft | 3530 | 0.3 | –/5.2/6 | 9.2 | 15.3 | 173 |  | 7/8 | 1 |
-| `XEL3530-401MEC` | Coilcraft | 3530 | 0.4 | –/6.1/7.1 | 8.3 | 12.7 | 149 |  | 7/8 | 1 |
-| `XEL3530-501MEC` | Coilcraft | 3530 | 0.5 | –/7.2/8.35 | 7.9 | 11.4 | 129 |  | 7/8 | 1 |
-| `XEL3530-681MEC` | Coilcraft | 3530 | 0.68 | –/10.3/11.85 | 6.2 | 9.2 | 110 |  | 7/8 | 1 |
-| `XEL3530-901MEC` | Coilcraft | 3530 | 0.9 | –/12.7/14.6 | 5.9 | 8.4 | 95 |  | 7/8 | 1 |
-| `XEL4012-221NEC` | Coilcraft | 4012 | 0.22 | –/9.7/10.6 | 16 | 9 | 146 |  | 7/8 | 1 |
-| `XEL4012-920NEC` | Coilcraft | 4012 | 0.092 | –/5.2/5.7 | 24 | 16.5 | 279 |  | 7/8 | 1 |
-| `XEL4014-221MEC` | Coilcraft | 4014 | 0.22 | –/7.5/9.5 | 18.2 | 12 | 150 |  | 7/8 | 1 |
-| `XEL4014-331MEC` | Coilcraft | 4014 | 0.33 | –/9.9/12 | 14.6 | 9 | 110 |  | 7/8 | 1 |
-| `XEL4014-561MEC` | Coilcraft | 4014 | 0.56 | –/16.5/18.4 | 11.6 | 7.5 | 80 |  | 7/8 | 1 |
-| `XEL4014-781MEC` | Coilcraft | 4014 | 0.78 | –/20.3/22.8 | 9.8 | 6.5 | 70 |  | 7/8 | 1 |
-| `XEL4020-101MEC` | Coilcraft | 4020 | 0.1 | –/2.04/2.5 | 28.5 | 19.9 | 280 |  | 8/8 | 2 |
-| `XEL4020-102MEC` | Coilcraft | 4020 | 1 | –/13.25/14.6 | 9 | 9.6 | 68 |  | 8/8 | 2 |
-| `XEL4020-122MEC` | Coilcraft | 4020 | 1.2 | –/17.75/19.5 | 8.1 | 9 | 59 |  | 8/8 | 2 |
-| `XEL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/21.45/23.6 | 7.4 | 7.5 | 54 |  | 8/8 | 2 |
-| `XEL4020-201MEC` | Coilcraft | 4020 | 0.2 | –/3.04/3.35 | 19.7 | 17.2 | 180 |  | 8/8 | 2 |
-| `XEL4020-222MEC` | Coilcraft | XEL4020 | 2.2 | –/35.2/38.7 | 5.9 | 5.5 | 41 | extended C5369025 | 8/8 | 2 |
-| `XEL4020-331MEC` | Coilcraft | 4020 | 0.33 | –/5.18/5.7 | 15.7 | 15.4 | 124 |  | 8/8 | 2 |
-| `XEL4020-561MEC` | Coilcraft | 4020 | 0.56 | –/8/8.8 | 11.3 | 13.8 | 90 |  | 8/8 | 2 |
-| `XEL4020-800MEC` | Coilcraft | 4020 | 0.08 | –/1.5/1.8 | 33.2 | 21.4 | 305 |  | 7/8 | 1 |
-| `XEL4020-821MEC` | Coilcraft | 4020 | 0.82 | –/11.8/13 | 10.2 | 11.5 | 69 |  | 8/8 | 2 |
-| `XEL4030-101MEC` | Coilcraft | 4030 | 0.1 | –/1.5/1.8 | 30 | 25.8 | 240 |  | 7/8 | 1 |
-| `XEL4030-102MEC` | Coilcraft | 4030 | 1 | –/8.89/9.78 | 9 | 10.7 | 65 |  | 7/8 | 1 |
-| `XEL4030-122MEC` | Coilcraft | 4030 | 1.2 | –/10.4/11.5 | 8.7 | 9.8 | 60 |  | 7/8 | 1 |
-| `XEL4030-152MEC` | Coilcraft | 4030 | 1.5 | –/15.1/16.6 | 8.5 | 8.1 | 58 |  | 7/8 | 1 |
-| `XEL4030-201MEC` | Coilcraft | 4030 | 0.2 | –/2.15/2.4 | 22 | 21.6 | 155 |  | 7/8 | 1 |
-| `XEL4030-222MEC` | Coilcraft | XEL4030 | 2.2 | –/20.1/22.1 | 6.1 | 7.8 | 40 | extended C19191629 | 7/8 | 1 |
-| `XEL4030-301MEC` | Coilcraft | 4030 | 0.3 | –/2.8/3.1 | 19 | 18.9 | 115 |  | 7/8 | 1 |
-| `XEL4030-332MEC` | Coilcraft | XEL4030 | 3.3 | –/26.1/28.6 | 5.9 | 6.6 | 35 | extended C19191691 | 7/8 | 1 |
-| `XEL4030-471MEC` | Coilcraft | 4030 | 0.47 | –/4.1/4.6 | 15.5 | 15.6 | 95 |  | 7/8 | 1 |
-| `XEL4030-472MEC` | Coilcraft | 4030 | 4.7 | –/40/44.1 | 4.6 | 5.1 | 30 |  | 7/8 | 1 |
-| `XEL4030-641MEC` | Coilcraft | 4030 | 0.64 | –/5.3/5.9 | 13.5 | 13.7 | 80 |  | 7/8 | 1 |
-| `XEL4030-682MEC` | Coilcraft | 4030 | 6.8 | –/67.4/74.1 | 3.6 | 3.9 | 20 |  | 7/8 | 1 |
-| `XEL4030-901MEC` | Coilcraft | 4030 | 0.9 | –/8/8.8 | 10 | 11.2 | 68 |  | 7/8 | 1 |
-| `XEL5020-101MEC` | Coilcraft | 5020 | 0.1 | –/1.9/2.2 | 39 | 25 | 209 |  | 8/8 | 2 |
-| `XEL5020-102MEC` | Coilcraft | 5020 | 1 | –/12.6/14.5 | 12.4 | 9.6 | 53 |  | 8/8 | 2 |
-| `XEL5020-221MEC` | Coilcraft | 5020 | 0.22 | –/3.5/4.05 | 28 | 21 | 129 |  | 8/8 | 2 |
-| `XEL5020-381MEC` | Coilcraft | 5020 | 0.38 | –/4.8/5.5 | 22 | 15 | 89 |  | 8/8 | 2 |
-| `XEL5020-681MEC` | Coilcraft | 5020 | 0.68 | –/8.9/10.25 | 16.3 | 12 | 65 |  | 8/8 | 2 |
-| `XEL5020-901MEC` | Coilcraft | 5020 | 0.9 | –/10.9/12.53 | 13.9 | 10 | 57 |  | 8/8 | 2 |
-| `XEL5030-102MEC` | Coilcraft | 5030 | 1 | –/7/8.4 | 16.9 | 15.4 | 51 |  | 8/8 | 2 |
-| `XEL5030-122MEC` | Coilcraft | 5030 | 1.2 | –/8.8/10.5 | 15.3 | 14.4 | 49 |  | 8/8 | 2 |
-| `XEL5030-131MEC` | Coilcraft | 5030 | 0.13 | –/1.53/1.83 | 44 | 35 | 187 |  | 8/8 | 2 |
-| `XEL5030-152MEC` | Coilcraft | 5030 | 1.5 | –/9.9/11.9 | 15 | 12.2 | 45 |  | 8/8 | 2 |
-| `XEL5030-222MEC` | Coilcraft | 5030 | 2.2 | –/13.2/14.5 | 10.5 | 9.7 | 36 |  | 8/8 | 2 |
-| `XEL5030-261MEC` | Coilcraft | 5030 | 0.26 | –/2.16/2.6 | 31 | 30.5 | 117 |  | 8/8 | 2 |
-| `XEL5030-332MEC` | Coilcraft | 5030 | 3.3 | –/21.2/23.3 | 8.4 | 8.1 | 28 |  | 8/8 | 2 |
-| `XEL5030-421MEC` | Coilcraft | 5030 | 0.42 | –/3/3.6 | 23.5 | 25 | 84 |  | 8/8 | 2 |
-| `XEL5030-472MEC` | Coilcraft | 5030 | 4.7 | –/36/40 | 6.7 | 5.9 | 23 |  | 8/8 | 2 |
-| `XEL5030-601MEC` | Coilcraft | 5030 | 0.6 | –/4.44/5.33 | 22 | 21.4 | 64 |  | 8/8 | 2 |
-| `XEL5050-103MEC` | Coilcraft | 5050 | 10 | –/40.9/45 | 4.9 | 4.9 | 15 |  | 8/8 | 2 |
-| `XEL5050-122MEC` | Coilcraft | 5050 | 1.2 | –/5.4/6.48 | 15.2 | 17.3 | 51 |  | 8/8 | 2 |
-| `XEL5050-141MEC` | Coilcraft | 5050 | 0.14 | –/1.48/1.78 | 39 | 35.1 | 189 |  | 8/8 | 2 |
-| `XEL5050-153MEC` | Coilcraft | 5050 | 15 | –/69.7/76.7 | 3.7 | 3.9 | 13 |  | 8/8 | 2 |
-| `XEL5050-182MEC` | Coilcraft | 5050 | 1.8 | –/7.78/9.34 | 12.8 | 14.4 | 43 |  | 8/8 | 2 |
-| `XEL5050-222MEC` | Coilcraft | 5050 | 2.2 | –/10.36/12.43 | 9.5 | 12.1 | 38 |  | 8/8 | 2 |
-| `XEL5050-223MEC` | Coilcraft | 5050 | 22 | –/90.6/99.65 | 3.6 | 3.4 | 11 |  | 8/8 | 2 |
-| `XEL5050-281MEC` | Coilcraft | 5050 | 0.28 | –/2.2/2.64 | 28 | 30.1 | 117 |  | 8/8 | 2 |
-| `XEL5050-332MEC` | Coilcraft | 5050 | 3.3 | –/13.3/14.6 | 8.4 | 10.6 | 31 |  | 8/8 | 2 |
-| `XEL5050-471MEC` | Coilcraft | 5050 | 0.47 | –/3/3.6 | 21 | 26 | 78 |  | 8/8 | 2 |
-| `XEL5050-472MEC` | Coilcraft | 5050 | 4.7 | –/19.6/21.5 | 7.4 | 8.1 | 24 |  | 8/8 | 2 |
-| `XEL5050-562MEC` | Coilcraft | 5050 | 5.6 | –/22.6/24.8 | 6.6 | 7.6 | 23 |  | 8/8 | 2 |
-| `XEL5050-681MEC` | Coilcraft | 5050 | 0.68 | –/3.79/4.55 | 18.2 | 22 | 68 |  | 8/8 | 2 |
-| `XEL5050-682MEC` | Coilcraft | 5050 | 6.8 | –/26.75/29.45 | 6 | 6.4 | 21 |  | 8/8 | 2 |
-| `XEL5050-822MEC` | Coilcraft | 5050 | 8.2 | –/31.75/34.95 | 5.6 | 6.1 | 18 |  | 8/8 | 2 |
-| `XEL5050-901MEC` | Coilcraft | 5050 | 0.9 | –/4.67/5.6 | 17.2 | 19.6 | 60 |  | 8/8 | 2 |
-| `XEL6030-102MEC` | Coilcraft | 6030 | 1 | –/6.32/6.95 | 18 | 16 | 43 |  | 7/8 | 1 |
-| `XEL6030-151MEC` | Coilcraft | 6030 | 0.15 | –/1.35/1.49 | 45 | 33.3 | 147 |  | 7/8 | 1 |
-| `XEL6030-152MEC` | Coilcraft | 6030 | 1.5 | –/9.57/10.52 | 15 | 14 | 34 |  | 7/8 | 1 |
-| `XEL6030-222MEC` | Coilcraft | 6030 | 2.2 | –/12.7/13.97 | 13 | 10 | 30 |  | 7/8 | 1 |
-| `XEL6030-281MEC` | Coilcraft | 6030 | 0.28 | –/2.1/2.35 | 38 | 26.7 | 97 |  | 7/8 | 1 |
-| `XEL6030-332MEC` | Coilcraft | 6030 | 3.3 | –/19.92/20.81 | 10.5 | 8 | 26 |  | 7/8 | 1 |
-| `XEL6030-471MEC` | Coilcraft | 6030 | 0.47 | –/3.01/3.31 | 28 | 22.3 | 63 |  | 7/8 | 1 |
-| `XEL6030-821MEC` | Coilcraft | 6030 | 0.82 | –/5.09/5.6 | 21 | 16 | 52 |  | 7/8 | 1 |
-| `XEL6060-102MEC` | Coilcraft | 6060 | 1 | –/3.7/4.07 | 20 | 23.2 | 47 |  | 8/8 | 2 |
-| `XEL6060-123MEC` | Coilcraft | 6060 | 12 | –/36.66/40.33 | 5.8 | 7.4 | 12 |  | 8/8 | 2 |
-| `XEL6060-152MEC` | Coilcraft | 6060 | 1.5 | –/4.28/4.71 | 19 | 21.6 | 41 |  | 8/8 | 2 |
-| `XEL6060-222MEC` | Coilcraft | 6060 | 2.2 | –/6.1/6.7 | 16 | 18.1 | 33 |  | 8/8 | 2 |
-| `XEL6060-272MEC` | Coilcraft | 6060 | 2.7 | –/6.94/7.63 | 13.8 | 17 | 26 |  | 8/8 | 2 |
-| `XEL6060-331MEC` | Coilcraft | 6060 | 0.33 | –/1.98/2.2 | 30 | 31.8 | 79 |  | 8/8 | 2 |
-| `XEL6060-333MEC` | Coilcraft | 6060 | 33 | –/83.2/91.5 | 3.8 | 4.1 | 7.8 |  | 8/8 | 2 |
-| `XEL6060-472MEC` | Coilcraft | 6060 | 4.7 | –/13.65/15.02 | 11.4 | 12.1 | 23 |  | 8/8 | 2 |
-| `XEL6060-561MEC` | Coilcraft | 6060 | 0.56 | –/2.6/2.9 | 23 | 27.7 | 59 |  | 8/8 | 2 |
-| `XEL6060-682MEC` | Coilcraft | 6060 | 6.8 | –/20.82/22.9 | 7.9 | 9.8 | 16 |  | 8/8 | 2 |
-| `XEL6060-821MEC` | Coilcraft | 6060 | 0.82 | –/3.03/3.33 | 20 | 25.7 | 52 |  | 8/8 | 2 |
-| `XEL6060-822MEC` | Coilcraft | 6060 | 8.2 | –/22.71/24.98 | 7.6 | 9.4 | 15 |  | 8/8 | 2 |
-| `XFL3012-102MEC` | Coilcraft | 3012 | 1 | –/39/46 | 2.3 | 2.6 | 115 |  | 8/8 | 2 |
-| `XFL3012-103MEC` | Coilcraft | 3012 | 10 | –/255/306 | 0.74 | 1.2 | 34.6 |  | 7/8 | 1 |
-| `XFL3012-104MEC` | Coilcraft | 3012 | 100 | –/2630/3000 | 0.28 | 0.39 | 9.4 |  | 7/8 | 1 |
-| `XFL3012-152MEC` | Coilcraft | 3012 | 1.5 | –/60/72 | 2.2 | 2.2 | 94.4 |  | 8/8 | 2 |
-| `XFL3012-153MEC` | Coilcraft | 3012 | 15 | –/394/483 | 0.65 | 1 | 25.8 |  | 7/8 | 1 |
-| `XFL3012-222MEC` | Coilcraft | 3012 | 2.2 | –/81/97 | 1.6 | 1.9 | 73.2 |  | 8/8 | 2 |
-| `XFL3012-223MEC` | Coilcraft | 3012 | 22 | –/608/630 | 0.52 | 0.8 | 22.2 |  | 7/8 | 1 |
-| `XFL3012-224MEC` | Coilcraft | 3012 | 220 | –/6830/8000 | 0.16 | 0.23 | 6.1 |  | 7/8 | 1 |
-| `XFL3012-331MEC` | Coilcraft | 3012 | 0.33 | –/23/27 | 3.4 | 3.5 | 293 |  | 7/8 | 1 |
-| `XFL3012-332MEC` | Coilcraft | 3012 | 3.3 | –/106/127 | 1.4 | 1.6 | 61.6 |  | 8/8 | 2 |
-| `XFL3012-333MEC` | Coilcraft | 3012 | 33 | –/855/896 | 0.38 | 0.57 | 16.6 |  | 7/8 | 1 |
-| `XFL3012-393MEC` | Coilcraft | 3012 | 39 | –/919/985 | 0.37 | 0.54 | 15.9 |  | 7/8 | 1 |
-| `XFL3012-472MEC` | Coilcraft | 3012 | 4.7 | –/143/171 | 1.2 | 1.4 | 52.6 |  | 8/8 | 2 |
-| `XFL3012-473MEC` | Coilcraft | 3012 | 47 | –/1220/1320 | 0.32 | 0.46 | 13.7 |  | 7/8 | 1 |
-| `XFL3012-561MEC` | Coilcraft | 3012 | 0.56 | –/28/32 | 2.9 | 3 | 203 |  | 7/8 | 1 |
-| `XFL3012-563MEC` | Coilcraft | 3012 | 56 | –/1430/1520 | 0.3 | 0.44 | 12.1 |  | 7/8 | 1 |
-| `XFL3012-681MEC` | Coilcraft | 3012 | 0.68 | –/34/40 | 2.7 | 2.8 | 164 |  | 7/8 | 1 |
-| `XFL3012-682MEC` | Coilcraft | 3012 | 6.8 | –/166/200 | 0.97 | 1.3 | 39.9 |  | 7/8 | 1 |
-| `XFL3012-683MEC` | Coilcraft | 3012 | 68 | –/2160/2370 | 0.25 | 0.42 | 10.9 |  | 7/8 | 1 |
-| `XFL3012-823MEC` | Coilcraft | 3012 | 82 | –/2300/2440 | 0.24 | 0.34 | 10.8 |  | 7/8 | 1 |
-| `XFL4012-121MEC` | Coilcraft | 4012 | 0.12 | –/5.2/5.88 | 11.3 | 13.2 | 220 |  | 8/8 | 2 |
-| `XFL4012-251MEC` | Coilcraft | 4012 | 0.25 | –/7.64/8.4 | 9.7 | 11.45 | 150 |  | 8/8 | 2 |
-| `XFL4012-471MEC` | Coilcraft | 4012 | 0.47 | –/14.07/15.48 | 6.7 | 8.7 | 115 |  | 8/8 | 2 |
-| `XFL4012-601MEC` | Coilcraft | 4012 | 0.6 | –/17.4/19.14 | 6.5 | 7.65 | 95 |  | 8/8 | 2 |
-| `XFL4015-122MEC` | Coilcraft | 4015 | 1.2 | –/18.8/20.7 | 4.5 | 7.1 | 61 |  | 8/8 | 2 |
-| `XFL4015-181MEC` | Coilcraft | 4015 | 0.18 | –/4.2/4.7 | 8.5 | 14.5 | 150 |  | 8/8 | 2 |
-| `XFL4015-331MEC` | Coilcraft | 4015 | 0.33 | –/6.8/7.5 | 7.5 | 13.2 | 112 |  | 8/8 | 2 |
-| `XFL4015-471MEC` | Coilcraft | 4015 | 0.47 | –/7.6/8.36 | 6.6 | 11.2 | 89 |  | 8/8 | 2 |
-| `XFL4015-701MEC` | Coilcraft | 4015 | 0.7 | –/9.5/10.45 | 6.3 | 10.1 | 70 |  | 8/8 | 2 |
-| `XFL4020-102MEC` | Coilcraft | 4020 | 1 | –/10.8/11.9 | 5.4 | 11 | 64 |  | 8/8 | 2 |
-| `XFL4020-121MEC` | Coilcraft | 4020 | 0.12 | –/1.45/1.6 | 13.7 | 22 | 210 |  | 8/8 | 2 |
-| `XFL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/14.4/15.8 | 4.6 | 9.1 | 59 |  | 8/8 | 2 |
-| `XFL4020-222MEC` | Coilcraft | XFL4020 | 2.2 | –/21.35/23.5 | 3.7 | 8 | 38 | extended C122469 | 8/8 | 2 |
-| `XFL4020-241MEC` | Coilcraft | 4020 | 0.24 | –/2.45/2.7 | 10.2 | 20 | 125 |  | 8/8 | 2 |
-| `XFL4020-331MEC` | Coilcraft | 4020 | 0.33 | –/3.2/3.85 | 7.8 | 17.5 | 98 |  | 8/8 | 2 |
-| `XFL4020-332MEC` | Coilcraft | XFL4020 | 3.3 | –/34.8/38.3 | 2.9 | 5.2 | 33 | extended C19191633 | 8/8 | 2 |
-| `XFL4020-471MEC` | Coilcraft | 4020 | 0.47 | –/4.4/5.1 | 7.5 | 17 | 83 |  | 8/8 | 2 |
-| `XFL4020-472MEC` | Coilcraft | XFL4020 | 4.7 | –/52.2/57.4 | 2.7 | 5 | 26 | extended C5156236 | 8/8 | 2 |
-| `XFL4020-561MEC` | Coilcraft | 4020 | 0.56 | –/5.53/6.15 | 6.3 | 13 | 78 |  | 8/8 | 2 |
-| `XFL4030-102MEC` | Coilcraft | 4030 | 1 | –/5.5/6.6 | 4.1 | 14.5 | 67 |  | 7/8 | 1 |
-| `XFL4030-202MEC` | Coilcraft | 4030 | 2 | –/9.5/11.5 | 3 | 11.8 | 46 |  | 7/8 | 1 |
-| `XFL4030-302MEC` | Coilcraft | 4030 | 3 | –/17/20.5 | 2.2 | 8 | 39 |  | 7/8 | 1 |
-| `XFL4030-471MEC` | Coilcraft | 4030 | 0.47 | –/3.6/4.4 | 5.2 | 18 | 110 |  | 7/8 | 1 |
-| `XFL4030-472MEC` | Coilcraft | 4030 | 4.7 | –/25/30 | 2.1 | 7.5 | 34 |  | 7/8 | 1 |
-| `XFL5015-122MEC` | Coilcraft | 5015 | 1.2 | –/15.1/16.6 | 6.1 | 9.2 | 51 |  | 7/8 | 1 |
-| `XFL5015-152MEC` | Coilcraft | 5015 | 1.5 | –/18.3/20.1 | 5.8 | 8 | 48 |  | 7/8 | 1 |
-| `XFL5015-221MEC` | Coilcraft | 5015 | 0.22 | –/4.2/4.83 | 13.3 | 16.2 | 155 |  | 7/8 | 1 |
-| `XFL5015-421MEC` | Coilcraft | 5015 | 0.42 | –/6.25/7.19 | 10.1 | 12.7 | 92 |  | 7/8 | 1 |
-| `XFL5015-681MEC` | Coilcraft | 5015 | 0.68 | –/8.25/9.4 | 8.5 | 11.3 | 70 |  | 7/8 | 1 |
-| `XFL5018-222MEC` | Coilcraft | 5018 | 2.2 | –/21.3/24.5 | 4.5 | 9.2 | 48 |  | 7/8 | 1 |
-| `XFL5018-332MEC` | Coilcraft | 5018 | 3.3 | –/32/37 | 3.4 | 8 | 32 |  | 7/8 | 1 |
-| `XFL5030-102MEC` | Coilcraft | 5030 | 1 | –/4.2/5 | 6.5 | 18 | 60 |  | 7/8 | 1 |
-| `XFL5030-222MEC` | Coilcraft | 5030 | 2.2 | –/10.5/12 | 4.3 | 11.5 | 37.4 |  | 7/8 | 1 |
-| `XFL5030-271MEC` | Coilcraft | 5030 | 0.27 | –/2.15/2.55 | 11.5 | 25.5 | 132 |  | 7/8 | 1 |
-| `XFL5030-332MEC` | Coilcraft | 5030 | 3.3 | –/13.5/16 | 4.2 | 10 | 28.7 |  | 7/8 | 1 |
-| `XFL5030-472MEC` | Coilcraft | 5030 | 4.7 | –/18.5/22 | 3.3 | 8.7 | 24.5 |  | 7/8 | 1 |
-| `XFL5030-561MEC` | Coilcraft | 5030 | 0.56 | –/3.2/3.8 | 9 | 21 | 77 |  | 7/8 | 1 |
-| `XFL6012-102MEC` | Coilcraft | 6012 | 1 | –/21.9/25.2 | 8 | 8 | 52 |  | 7/8 | 1 |
-| `XFL6012-181MEC` | Coilcraft | 6012 | 0.18 | –/7.06/8.12 | 14.3 | 13.2 | 130 |  | 7/8 | 1 |
-| `XFL6012-391MEC` | Coilcraft | 6012 | 0.39 | –/10.5/12.1 | 11.2 | 12.5 | 83 |  | 7/8 | 1 |
-| `XFL6012-601MEC` | Coilcraft | 6012 | 0.6 | –/13.5/15.5 | 10.4 | 11.2 | 65 |  | 7/8 | 1 |
-| `XFL6012-801MEC` | Coilcraft | 6012 | 0.8 | –/18/20.7 | 9.3 | 9.4 | 58 |  | 7/8 | 1 |
-| `XGL4020-102MEC` | Coilcraft | 4020 | 1 | –/8.2/9 | 8.8 | 12 | 60 |  | 8/8 | 2 |
-| `XGL4020-111MEC` | Coilcraft | 4020 | 0.11 | –/1.4/1.7 | 29 | 29 | 250 |  | 8/8 | 2 |
-| `XGL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/13/14.3 | 7.5 | 11.1 | 45 |  | 8/8 | 2 |
-| `XGL4020-222MEC` | Coilcraft | XGL4020 | 2.2 | –/19.5/21.5 | 6.2 | 8.9 | 40 | extended C6012410 | 8/8 | 2 |
-| `XGL4020-251MEC` | Coilcraft | 4020 | 0.25 | –/2.5/3 | 16.5 | 24 | 130 |  | 8/8 | 2 |
-| `XGL4020-331MEC` | Coilcraft | 4020 | 0.33 | –/3/3.6 | 15.2 | 23 | 110 |  | 8/8 | 2 |
-| `XGL4020-332MEC` | Coilcraft | XGL4020 | 3.3 | –/30.8/34 | 4.8 | 6.6 | 30 | extended C6937839 | 8/8 | 2 |
-| `XGL4020-400MEC` | Coilcraft | 4020 | 0.04 | –/0.66/0.78 | 41 | 45 | 770 |  | 7/8 | 1 |
-| `XGL4020-471MEC` | Coilcraft | 4020 | 0.47 | –/4.2/5.1 | 13.4 | 19.7 | 95 |  | 8/8 | 2 |
-| `XGL4020-472MEC` | Coilcraft | XGL4020 | 4.7 | –/43/47.3 | 4.1 | 5.6 | 23 | extended C6012418 | 8/8 | 2 |
-| `XGL4020-562MEC` | Coilcraft | XGL4020 | 5.6 | –/48.7/53.6 | 3.7 | 5.3 | 22 | extended C6362334 | 8/8 | 2 |
-| `XGL4020-601MEC` | Coilcraft | 4020 | 0.6 | –/5.1/5.9 | 11.7 | 18.4 | 80 |  | 8/8 | 2 |
-| `XGL4020-682MEC` | Coilcraft | XGL4020 | 6.8 | –/63.6/70 | 3.4 | 4.2 | 21 | extended C7159268 | 8/8 | 2 |
-| `XGL4020-821MEC` | Coilcraft | 4020 | 0.82 | –/7.7/8.6 | 9.4 | 14 | 65 |  | 8/8 | 2 |
-| `XGL4020-822MEC` | Coilcraft | XGL4020 | 8.2 | –/71/78.1 | 3.2 | 4.1 | 20 | extended C7159269 | 8/8 | 2 |
-| `XGL4030-102MEC` | Coilcraft | 4030 | 1 | –/6.5/7.2 | 10.3 | 13 | 65 |  | 7/8 | 1 |
-| `XGL4030-103MEC` | Coilcraft | 4030 | 10 | –/63/69.5 | 3.1 | 3.9 | 18.5 |  | 7/8 | 1 |
-| `XGL4030-122MEC` | Coilcraft | 4030 | 1.2 | –/8.5/9.4 | 9.2 | 12.2 | 55 |  | 7/8 | 1 |
-| `XGL4030-123MEC` | Coilcraft | 4030 | 12 | –/78.5/86.5 | 2.7 | 3.4 | 17 |  | 7/8 | 1 |
-| `XGL4030-131MEC` | Coilcraft | 4030 | 0.13 | –/1.5/1.8 | 26.5 | 27 | 265 |  | 7/8 | 1 |
-| `XGL4030-152MEC` | Coilcraft | 4030 | 1.5 | –/9.5/10.5 | 8.8 | 10.2 | 50 |  | 7/8 | 1 |
-| `XGL4030-222MEC` | Coilcraft | XGL4030 | 2.2 | –/13.5/15 | 7 | 8.7 | 40 | extended C6616463 | 7/8 | 3 |
-| `XGL4030-271MEC` | Coilcraft | 4030 | 0.27 | –/2.2/2.4 | 19.3 | 24.2 | 160 |  | 7/8 | 1 |
-| `XGL4030-301MEC` | Coilcraft | 4030 | 0.3 | –/2.5/2.9 | 17 | 24 | 130 |  | 7/8 | 1 |
-| `XGL4030-332MEC` | Coilcraft | XGL4030 | 3.3 | –/19.9/21.9 | 5.3 | 7.5 | 30 | extended C5837789 | 7/8 | 3 |
-| `XGL4030-401MEC` | Coilcraft | 4030 | 0.4 | –/2.8/3.2 | 15.5 | 22.5 | 120 |  | 7/8 | 1 |
-| `XGL4030-450MEC` | Coilcraft | 4030 | 0.045 | –/0.67/0.8 | 42.5 | 36 | 680 |  | 7/8 | 1 |
-| `XGL4030-471MEC` | Coilcraft | 4030 | 0.47 | –/3.4/3.9 | 14.2 | 21.2 | 100 |  | 7/8 | 1 |
-| `XGL4030-472MEC` | Coilcraft | XGL4030 | 4.7 | –/28.5/31.5 | 4.4 | 6.6 | 26 | extended C7159276 | 7/8 | 3 |
-| `XGL4030-562MEC` | Coilcraft | XGL4030 | 5.6 | –/31.5/34.7 | 4.2 | 5.5 | 25 | extended C5837793 | 7/8 | 3 |
-| `XGL4030-621MEC` | Coilcraft | 4030 | 0.62 | –/4.1/4.6 | 12.7 | 15 | 82 |  | 7/8 | 1 |
-| `XGL4030-682MEC` | Coilcraft | 4030 | 6.8 | –/43.5/47.9 | 3.7 | 4.7 | 22 |  | 7/8 | 1 |
-| `XGL4030-761MEC` | Coilcraft | 4030 | 0.76 | –/4.9/5.5 | 11.8 | 14.2 | 72 |  | 7/8 | 1 |
-| `XGL4030-822MEC` | Coilcraft | 4030 | 8.2 | –/50.6/55.7 | 3.5 | 4.2 | 20 |  | 7/8 | 1 |
-| `XGL6060-102MEC` | Coilcraft | 6060 | 1 | –/2.5/2.9 | 23 | 28 | 46 |  | 8/8 | 2 |
-| `XGL6060-103MEC` | Coilcraft | XGL6060 | 10 | –/18.5/20.4 | 7.3 | 10 | 14 | extended C3911721 | 8/8 | 3 |
-| `XGL6060-122MEC` | Coilcraft | 6060 | 1.2 | –/2.9/3.4 | 20.5 | 26.5 | 41 |  | 8/8 | 2 |
-| `XGL6060-123MEC` | Coilcraft | 6060 | 12 | –/22/24.2 | 6.7 | 9.4 | 13 |  | 8/8 | 2 |
-| `XGL6060-152MEC` | Coilcraft | 6060 | 1.5 | –/3.3/3.8 | 18.3 | 26 | 41 |  | 8/8 | 2 |
-| `XGL6060-153MEC` | Coilcraft | XGL6060 | 15 | –/28.2/31.1 | 5.8 | 7.8 | 11 | extended C3911489 | 8/8 | 3 |
-| `XGL6060-182MEC` | Coilcraft | 6060 | 1.8 | –/3.8/4.3 | 16.9 | 23.5 | 35 |  | 8/8 | 2 |
-| `XGL6060-183MEC` | Coilcraft | 6060 | 18 | –/33.9/37.3 | 5.5 | 7 | 10 |  | 8/8 | 2 |
-| `XGL6060-221MEC` | Coilcraft | 6060 | 0.22 | –/1.1/1.3 | 38 | 48 | 125 |  | 8/8 | 2 |
-| `XGL6060-222MEC` | Coilcraft | XGL6060 | 2.2 | –/4.3/4.8 | 16 | 20.7 | 30 | extended C3911671 | 8/8 | 2 |
-| `XGL6060-223MEC` | Coilcraft | XGL6060 | 22 | –/42.6/46.9 | 5.1 | 6.2 | 9 | extended C3911552 | 8/8 | 2 |
-| `XGL6060-332MEC` | Coilcraft | XGL6060 | 3.3 | –/5.9/6.5 | 13.4 | 17.2 | 24 | extended C3911776 | 8/8 | 2 |
-| `XGL6060-333MEC` | Coilcraft | 6060 | 33 | –/63.1/69.5 | 4 | 4.9 | 7 |  | 8/8 | 2 |
-| `XGL6060-471MEC` | Coilcraft | 6060 | 0.47 | –/1.5/1.8 | 29.5 | 35.5 | 75 |  | 8/8 | 2 |
-| `XGL6060-472MEC` | Coilcraft | XGL6060 | 4.7 | –/9.1/10.1 | 10.2 | 14.3 | 19 | extended C3911555 | 8/8 | 2 |
-| `XGL6060-473MEC` | Coilcraft | 6060 | 47 | –/97/107 | 3.2 | 3.7 | 6 |  | 8/8 | 2 |
-| `XGL6060-562MEC` | Coilcraft | 6060 | 5.6 | –/10.6/11.7 | 9.6 | 12.7 | 17 |  | 7/8 | 1 |
-| `XGL6060-681MEC` | Coilcraft | 6060 | 0.68 | –/2/2.3 | 26.5 | 32 | 60 |  | 8/8 | 2 |
-| `XGL6060-682MEC` | Coilcraft | XGL6060 | 6.8 | –/12.7/14 | 8.9 | 11.5 | 16 | extended C3911827 | 8/8 | 2 |
-| `XGL6060-822MEC` | Coilcraft | 6060 | 8.2 | –/15.2/16.8 | 8.1 | 11 | 14 |  | 8/8 | 2 |
-| `HCM1A0703V2-100-R` | Eaton | HCM1A0703V2 | 10 | –/65/75 | 4.4 | 3.3 | 12 | extended C2618827 | 8/8 | 0 |
-| `MPX1D0630L100` | KEMET | 0630 | 10 | 78 | 3.5 | 4.2 | 15 |  | 6/8 | 0 |
-| `MPX1D0630L150` | KEMET | 0630 | 15 | 130.2 | 3 | 3.3 | 13 |  | 6/8 | 0 |
-| `MPX1D0630L1R0` | KEMET | 0630 | 1 | 8.2 | 9 | 13.1 | 43 |  | 6/8 | 0 |
-| `MPX1D0630L1R5` | KEMET | 0630 | 1.5 | 12.7 | 7 | 10.5 | 38 |  | 6/8 | 0 |
-| `MPX1D0630L220` | KEMET | 0630 | 22 | 186.3 | 2.5 | 2.7 | 9.6 |  | 6/8 | 0 |
-| `MPX1D0630L2R2` | KEMET | 0630 | 2.2 | 18.3 | 6.5 | 8.7 | 30 |  | 6/8 | 0 |
-| `MPX1D0630L3R3` | KEMET | 0630 | 3.3 | 30.3 | 5 | 6.8 | 26 |  | 6/8 | 0 |
-| `MPX1D0630L4R7` | KEMET | 0630 | 4.7 | 36.7 | 4.5 | 6.2 | 21 |  | 6/8 | 0 |
-| `MPX1D0630L6R8` | KEMET | 0630 | 6.8 | 50.9 | 4 | 5.2 | 16 |  | 6/8 | 0 |
-| `MPX1D0630LR10` | KEMET | 0630 | 0.1 | 1.5 | 35 | 31.1 | 200 |  | 6/8 | 0 |
-| `MPX1D0630LR22` | KEMET | 0630 | 0.22 | 2.6 | 22 | 23.3 | 110 |  | 6/8 | 0 |
-| `MPX1D0630LR33` | KEMET | 0630 | 0.33 | 3.2 | 17 | 21.1 | 84 |  | 6/8 | 0 |
-| `MPX1D0630LR47` | KEMET | 0630 | 0.47 | 4 | 15 | 18.7 | 70 |  | 6/8 | 0 |
-| `MPX1D0630LR68` | KEMET | 0630 | 0.68 | 6.2 | 11.5 | 15.1 | 55 |  | 6/8 | 0 |
-| `MPX1D1040L100` | KEMET | 1040 | 10 | 34.1 | 7.5 | 7 | 11 |  | 6/8 | 0 |
-| `MPX1D1040L150` | KEMET | 1040 | 15 | 51.2 | 5.5 | 5.7 | 8 |  | 6/8 | 0 |
-| `MPX1D1040L1R0` | KEMET | 1040 | 1 | 3.8 | 19.5 | 21.1 | 35 |  | 6/8 | 0 |
-| `MPX1D1040L1R5` | KEMET | 1040 | 1.5 | 5.4 | 18 | 17.7 | 30 |  | 6/8 | 0 |
-| `MPX1D1040L220` | KEMET | 1040 | 22 | 76.1 | 5 | 4.7 | 7 |  | 6/8 | 0 |
-| `MPX1D1040L2R2` | KEMET | 1040 | 2.2 | 7.9 | 13 | 14.6 | 23 |  | 6/8 | 0 |
-| `MPX1D1040L330` | KEMET | 1040 | 33 | 119.7 | 3.5 | 3.7 | 5 |  | 6/8 | 0 |
-| `MPX1D1040L3R3` | KEMET | 1040 | 3.3 | 12.8 | 11 | 11.4 | 18 |  | 6/8 | 0 |
-| `MPX1D1040L470` | KEMET | 1040 | 47 | 182.6 | 3 | 3 | 4.5 |  | 6/8 | 0 |
-| `MPX1D1040L4R7` | KEMET | 1040 | 4.7 | 15.9 | 10 | 10.3 | 17 |  | 6/8 | 0 |
-| `MPX1D1040L6R8` | KEMET | 1040 | 6.8 | 24.1 | 8 | 8.3 | 14 |  | 6/8 | 0 |
-| `MPX1D1040LR22` | KEMET | 1040 | 0.22 | 1.6 | 40 | 32.7 | 108 |  | 6/8 | 0 |
-| `MPX1D1040LR33` | KEMET | 1040 | 0.33 | 1.9 | 31 | 29.7 | 75 |  | 6/8 | 0 |
-| `MPX1D1040LR47` | KEMET | 1040 | 0.47 | 2.4 | 29 | 26.4 | 65 |  | 6/8 | 0 |
-| `MPX1D1040LR68` | KEMET | 1040 | 0.68 | 3.2 | 23 | 23.1 | 47 |  | 6/8 | 0 |
-| `DFE18SAN1R0MG0L` | Murata | DFE18SAN G0 | 1 | –/107/128 | ≤2.1 | ≤1.7 | ≥99.03 |  | 8/8 | 1 |
-| `DFE18SANR47ME0L` | Murata | DFE18SAN E0 | 0.47 | –/53/64 | ≤3.1 | ≤2.4 | ≥110 |  | 8/8 | 1 |
-| `DFE18SANR47MG0L` | Murata | DFE18SAN G0 | 0.47 | –/45/54 | ≤3.3 | ≤2.6 | ≥110 |  | 8/8 | 1 |
-| `DFE18SBN1R0ME0L` | Murata | DFE18SBN E0 | 1 | –/100/120 | ≤1.9 | ≤1.8 | 86.1 |  | 8/8 | 1 |
-| `DFE201210U-1R0M=P2` | Murata | DFE201210U | 1 | –/79/95 | ≤3.1 | ≤2 | 81.7 |  | 8/8 | 1 |
-| `DFE201210U-1R5M=P2` | Murata | DFE201210U | 1.5 | –/115/138 | ≤2.5 | ≤1.6 | 64.3 |  | 8/8 | 1 |
-| `DFE201210U-2R2M=P2` | Murata | DFE201210U | 2.2 | –/190/228 | ≤2 | ≤1.2 | 48.6 |  | 8/8 | 1 |
-| `DFE201210U-R24M=P2` | Murata | DFE201210U | 0.24 | –/20/25 | ≤6.5 | ≤3.8 | 189 |  | 8/8 | 1 |
-| `DFE201210U-R33M=P2` | Murata | DFE201210U | 0.33 | –/25/31 | ≤5.2 | ≤3.4 | 149 |  | 8/8 | 1 |
-| `DFE201210U-R47M=P2` | Murata | DFE201210U | 0.47 | –/34/42 | ≤4.4 | ≤3 | 127 |  | 8/8 | 1 |
-| `DFE201210U-R68M=P2` | Murata | DFE201210U | 0.68 | –/50/60 | ≤3.6 | ≤2.4 | 99.8 |  | 8/8 | 1 |
-| `DFE201610E-100M=P2` | Murata | DFE201610E | 10 | –/650/780 | ≤1 | ≤0.65 | 21 |  | 8/8 | 1 |
-| `DFE201610E-1R0M=P2` | Murata | DFE201610E | 1 | –/48/57 | ≤3.6 | ≤2.7 | 81.7 |  | 8/8 | 1 |
-| `DFE201610E-1R5M=P2` | Murata | DFE201610E | 1.5 | –/76/91 | ≤2.9 | ≤2.1 | 64.3 |  | 8/8 | 1 |
-| `DFE201610E-2R2M=P2` | Murata | DFE201610E | 2.2 | –/117/140 | ≤2.4 | ≤1.7 | 50.6 |  | 8/8 | 1 |
-| `DFE201610E-4R7M=P2` | Murata | DFE201610E | 4.7 | –/240/288 | ≤1.6 | ≤1.1 | 30 |  | 8/8 | 1 |
-| `DFE201610E-R24M=P2` | Murata | DFE201610E | 0.24 | –/16/20 | ≤6.3 | ≤4.7 | 175 |  | 8/8 | 1 |
-| `DFE201610E-R33M=P2` | Murata | DFE201610E | 0.33 | –/21/26 | ≤5.5 | ≤4 | 155 |  | 8/8 | 1 |
-| `DFE201610E-R47M=P2` | Murata | DFE201610E | 0.47 | –/26/32 | ≤4.8 | ≤3.6 | 127 |  | 8/8 | 1 |
-| `DFE201610E-R68M=P2` | Murata | DFE201610E | 0.68 | –/36/43 | ≤4.3 | ≤3.1 | 104 |  | 8/8 | 1 |
-| `DFE201610P-1R0M=P2` | Murata | DFE201610P | 1 | –/58/70 | ≤3.1 | ≤2.2 | 85.1 |  | 8/8 | 1 |
-| `DFE201610P-1R5M=P2` | Murata | DFE201610P | 1.5 | –/92/110 | ≤2.5 | ≤1.8 | 66.9 |  | 8/8 | 1 |
-| `DFE201610P-2R2M=P2` | Murata | DFE201610P | 2.2 | –/140/168 | ≤2 | ≤1.4 | 52.6 |  | 8/8 | 1 |
-| `DFE201610P-R24M=P2` | Murata | DFE201610P | 0.24 | –/20/26 | ≤5.4 | ≤3.8 | 197 |  | 8/8 | 1 |
-| `DFE201610P-R33M=P2` | Murata | DFE201610P | 0.33 | –/26/34 | ≤4.7 | ≤3.5 | 155 |  | 8/8 | 1 |
-| `DFE201610P-R47M=P2` | Murata | DFE201610P | 0.47 | –/32/40 | ≤4 | ≤3.1 | 127 |  | 8/8 | 1 |
-| `DFE201610P-R68M=P2` | Murata | DFE201610P | 0.68 | –/40/48 | ≤3.6 | ≤2.7 | 104 |  | 8/8 | 1 |
-| `DFE201612E-1R0M=P2` | Murata | DFE201612E | 1 | –/40/48 | ≤4 | ≤2.9 | 75.4 |  | 8/8 | 1 |
-| `DFE201612E-1R5M=P2` | Murata | DFE201612E | 1.5 | –/60/72 | ≤3.2 | ≤2.3 | 59.3 |  | 8/8 | 1 |
-| `DFE201612E-2R2M=P2` | Murata | DFE201612E | 2.2 | –/97/116 | ≤2.4 | ≤1.8 | 44.8 |  | 8/8 | 1 |
-| `DFE201612E-4R7M=P2` | Murata | DFE201612E | 4.7 | –/210/252 | ≤1.8 | ≤1.2 | 30 |  | 8/8 | 1 |
-| `DFE201612E-R24M=P2` | Murata | DFE201612E | 0.24 | –/13/19 | ≤6.6 | ≤5 | 175 |  | 8/8 | 1 |
-| `DFE201612E-R33M=P2` | Murata | DFE201612E | 0.33 | –/15/21 | ≤6.3 | ≤4.8 | 138 |  | 8/8 | 1 |
-| `DFE201612E-R47M=P2` | Murata | DFE201612E | 0.47 | –/20/26 | ≤5.5 | ≤4.5 | 122 |  | 8/8 | 1 |
-| `DFE201612E-R68M=P2` | Murata | DFE201612E | 0.68 | –/27/33 | ≤4.3 | ≤3.5 | 99.8 |  | 8/8 | 1 |
-| `DFE252012F-100M=P2` | Murata | DFE252012F | 10 | –/400/480 | ≤1.4 | ≤0.95 | 16.5 |  | 8/8 | 1 |
-| `DFE252012F-1R0M=P2` | Murata | DFE252012F | 1 | –/33/40 | ≤4.7 | ≤3.3 | 66.9 |  | 8/8 | 1 |
-| `DFE252012F-1R5M=P2` | Murata | DFE252012F | 1.5 | –/48/58 | ≤3.8 | ≤2.7 | 50.6 |  | 8/8 | 1 |
-| `DFE252012F-2R2M=P2` | Murata | DFE252012F | 2.2 | –/68/82 | ≤3.3 | ≤2.3 | 41.4 |  | 8/8 | 1 |
-| `DFE252012F-3R3M=P2` | Murata | DFE252012F | 3.3 | –/110/135 | ≤2.5 | ≤1.8 | 32.5 |  | 8/8 | 1 |
-| `DFE252012F-4R7M=P2` | Murata | DFE252012F | 4.7 | –/160/190 | ≤2.1 | ≤1.5 | 25.6 |  | 8/8 | 1 |
-| `DFE252012F-6R8M=P2` | Murata | DFE252012F | 6.8 | –/270/330 | ≤1.7 | ≤1.2 | 20.1 |  | 8/8 | 1 |
-| `DFE252012F-8R2M=P2` | Murata | DFE252012F | 8.2 | –/340/410 | ≤1.5 | ≤1.1 | 18.6 |  | 8/8 | 1 |
-| `DFE252012F-R33M=P2` | Murata | DFE252012F | 0.33 | –/14/19 | ≤7.6 | ≤5.1 | 138 |  | 8/8 | 1 |
-| `DFE252012F-R47M=P2` | Murata | DFE252012F | 0.47 | –/17/23 | ≤6.7 | ≤4.9 | 113 |  | 8/8 | 1 |
-| `DFE252012F-R68M=P2` | Murata | DFE252012F | 0.68 | –/25/31 | ≤5.4 | ≤3.9 | 92.2 |  | 8/8 | 1 |
-| `DFE252012F-R82M=P2` | Murata | DFE252012F | 0.82 | –/29/35 | ≤4.9 | ≤3.6 | 78.5 |  | 8/8 | 1 |
-| `DFE252012P-1R0M=P2` | Murata | DFE252012P | 1 | –/35/42 | ≤4.3 | ≤3.2 | 69.6 |  | 8/8 | 1 |
-| `DFE252012P-1R5M=P2` | Murata | DFE252012P | 1.5 | –/50/60 | ≤3.5 | ≤2.6 | 54.8 |  | 8/8 | 1 |
-| `DFE252012P-2R2M=P2` | Murata | DFE252012P | 2.2 | –/70/84 | ≤3 | ≤2.2 | 43.1 |  | 8/8 | 1 |
-| `DFE252012P-3R3M=P2` | Murata | DFE252012P | 3.3 | –/115/140 | ≤2.3 | ≤1.7 | 36.7 |  | 8/8 | 1 |
-| `DFE252012P-4R7M=P2` | Murata | DFE252012P | 4.7 | –/165/200 | ≤2 | ≤1.4 | 26.6 |  | 8/8 | 1 |
-| `DFE252012P-R33M=P2` | Murata | DFE252012P | 0.33 | –/17/23 | ≤6.6 | ≤4.6 | 143 |  | 8/8 | 1 |
-| `DFE252012P-R47M=P2` | Murata | DFE252012P | 0.47 | –/21/27 | ≤5.7 | ≤4 | 117 |  | 8/8 | 1 |
-| `DFE252012P-R68M=P2` | Murata | DFE252012P | 0.68 | –/30/37 | ≤4.8 | ≤3.5 | 99.8 |  | 8/8 | 1 |
-| `DFE252012PD-100M=P2` | Murata | DFE252012P D | 10 | –/440/530 | ≤1.1 | ≤0.8 | 18.6 |  | 8/8 | 1 |
-| `DFE252012PD-1R0M=P2` | Murata | DFE252012P D | 1 | –/35/42 | ≤3.8 | ≤3.2 | 69.6 |  | 8/8 | 1 |
-| `DFE252012PD-1R5M=P2` | Murata | DFE252012P D | 1.5 | –/50/60 | ≤3.3 | ≤2.6 | 54.8 |  | 8/8 | 1 |
-| `DFE252012PD-2R2M=P2` | Murata | DFE252012P D | 2.2 | –/70/84 | ≤2.8 | ≤2.2 | 46.7 |  | 8/8 | 1 |
-| `DFE252012PD-3R3M=P2` | Murata | DFE252012P D | 3.3 | –/115/140 | ≤2.1 | ≤1.7 | 35.3 |  | 8/8 | 1 |
-| `DFE252012PD-4R7M=P2` | Murata | DFE252012P D | 4.7 | –/165/200 | ≤1.9 | ≤1.4 | 28.9 |  | 8/8 | 1 |
-| `DFE252012PD-6R8M=P2` | Murata | DFE252012P D | 6.8 | –/330/400 | ≤1.3 | ≤1 | 23.6 |  | 8/8 | 1 |
-| `DFE252012PD-R33M=P2` | Murata | DFE252012P D | 0.33 | –/17/23 | ≤6 | ≤4.6 | 155 |  | 8/8 | 1 |
-| `DFE252012PD-R47M=P2` | Murata | DFE252012P D | 0.47 | –/21/27 | ≤5.2 | ≤4 | 122 |  | 8/8 | 1 |
-| `DFE252012PD-R68M=P2` | Murata | DFE252012P D | 0.68 | –/30/37 | ≤4.3 | ≤3.5 | 95.9 |  | 8/8 | 1 |
-| `DFE322512F-100M=P2` | Murata | DFE322512F | 10 | –/270/324 | ≤1.7 | ≤1.1 | 15.8 |  | 8/8 | 1 |
-| `DFE322512F-1R0M=P2` | Murata | DFE322512F | 1 | –/26/32 | ≤4.8 | ≤3.8 | 66.9 |  | 8/8 | 1 |
-| `DFE322512F-1R5M=P2` | Murata | DFE322512F | 1.5 | –/40/48 | ≤3.9 | ≤3 | 48.6 |  | 8/8 | 1 |
-| `DFE322512F-2R2M=P2` | Murata | DFE322512F | 2.2 | –/55/66 | ≤3.4 | ≤2.6 | 36.7 |  | 8/8 | 1 |
-| `DFE322512F-3R3M=P2` | Murata | DFE322512F | 3.3 | –/90/108 | ≤2.6 | ≤2 | 31.3 |  | 8/8 | 1 |
-| `DFE322512F-4R7M=P2` | Murata | DFE322512F | 4.7 | –/131/157 | ≤2.3 | ≤1.6 | 23.6 |  | 8/8 | 1 |
-| `DFE322512F-6R8M=P2` | Murata | DFE322512F | 6.8 | –/183/220 | ≤2 | ≤1.2 | 20.1 |  | 8/8 | 1 |
-| `DFE322512F-R33M=P2` | Murata | DFE322512F | 0.33 | –/14/20 | ≤8.5 | ≤5.4 | 138 |  | 8/8 | 1 |
-| `DFE322512F-R47M=P2` | Murata | DFE322512F | 0.47 | –/17/23 | ≤6.7 | ≤4.8 | 99.8 |  | 8/8 | 1 |
-| `DFE322512F-R68M=P2` | Murata | DFE322512F | 0.68 | –/20/26 | ≤6.1 | ≤4.4 | 78.5 |  | 8/8 | 1 |
-| `DFE322520F-1R0M=P2` | Murata | DFE322520F | 1 | –/13/19 | ≤6.7 | ≤5.4 | 61.8 |  | 8/8 | 1 |
-| `DFE322520F-1R5M=P2` | Murata | DFE322520F | 1.5 | –/23/29 | ≤5.2 | ≤4 | 46.7 |  | 8/8 | 1 |
-| `DFE322520F-2R2M=P2` | Murata | DFE322520F | 2.2 | –/33/40 | ≤4.4 | ≤3.3 | 36.7 | extended C6021483 | 8/8 | 3 |
-| `DFE322520F-R47M=P2` | Murata | DFE322520F | 0.47 | –/10/16 | ≤8.5 | ≤6 | 92.2 |  | 8/8 | 1 |
-| `DFE322520FD-1R0M=P2` | Murata | DFE322520F D | 1 | –/16/22 | ≤7.5 | ≤4.1 | 57 |  | 8/8 | 1 |
-| `DFE322520FD-1R5M=P2` | Murata | DFE322520F D | 1.5 | –/24/31 | ≤6 | ≤3.4 | 44.8 |  | 8/8 | 1 |
-| `DFE322520FD-2R2M=P2` | Murata | DFE322520F D | 2.2 | –/35/46 | ≤5 | ≤2.9 | 38.2 |  | 8/8 | 1 |
-| `DFE322520FD-3R3M=P2` | Murata | DFE322520F D | 3.3 | –/50/65 | ≤4.2 | ≤2.3 | 30 |  | 8/8 | 1 |
-| `DFE322520FD-4R7M=P2` | Murata | DFE322520F D | 4.7 | –/75/98 | ≤3.4 | ≤2 | 23.6 |  | 8/8 | 1 |
-| `LQH2MCN100K02L` | Murata | LQH2MCN 02 | 10 | –/1200/1560 | 0.35 | ≤0.225 | 48/60.7/– |  | 8/8 | 1 |
-| `LQH2MCN120K02L` | Murata | LQH2MCN 02 | 12 | –/1400/1820 |  | ≤0.21 | 44/60.7/– |  | 7/8 | 1 |
-| `LQH2MCN150K02L` | Murata | LQH2MCN 02 | 15 | –/1600/2080 |  | ≤0.2 | 40/50.9/– |  | 7/8 | 1 |
-| `LQH2MCN180K02L` | Murata | LQH2MCN 02 | 18 | –/1800/2340 |  | ≤0.19 | 35/45.8/– |  | 7/8 | 1 |
-| `LQH2MCN1R0M02L` | Murata | LQH2MCN 02 | 1 | –/300/390 |  | ≤0.485 | 100/189/– |  | 7/8 | 1 |
-| `LQH2MCN1R5M02L` | Murata | LQH2MCN 02 | 1.5 | –/400/520 |  | ≤0.445 | 95/143/– |  | 7/8 | 1 |
-| `LQH2MCN220K02L` | Murata | LQH2MCN 02 | 22 | –/2100/2730 | 0.242 | ≤0.185 | 30/41.3/– |  | 8/8 | 1 |
-| `LQH2MCN270K02L` | Murata | LQH2MCN 02 | 27 | –/2500/3250 |  | ≤0.18 | 30/37.2/– |  | 7/8 | 1 |
-| `LQH2MCN2R2M02L` | Murata | LQH2MCN 02 | 2.2 | –/480/624 | 0.974 | ≤0.425 | 70/117/– |  | 8/8 | 1 |
-| `LQH2MCN330K02L` | Murata | LQH2MCN 02 | 33 | –/2800/3640 |  | ≤0.16 | 28/31.2/– |  | 7/8 | 1 |
-| `LQH2MCN390K02L` | Murata | LQH2MCN 02 | 39 | –/4400/5720 |  | ≤0.125 | 24/28.1/– |  | 7/8 | 1 |
-| `LQH2MCN3R3M02L` | Murata | LQH2MCN 02 | 3.3 | –/600/780 |  | ≤0.375 | 65/92.3/– |  | 7/8 | 1 |
-| `LQH2MCN470K02L` | Murata | LQH2MCN 02 | 47 | –/5100/6630 |  | ≤0.12 | 18/26.2/– |  | 7/8 | 1 |
-| `LQH2MCN4R7M02L` | Murata | LQH2MCN 02 | 4.7 | –/800/1040 | 0.462 | ≤0.3 | 60/92.3/– |  | 8/8 | 1 |
-| `LQH2MCN560K02L` | Murata | LQH2MCN 02 | 56 | –/5700/7410 |  | ≤0.11 | 17/24.4/– |  | 7/8 | 1 |
-| `LQH2MCN5R6M02L` | Murata | LQH2MCN 02 | 5.6 | –/900/1170 |  | ≤0.28 | 60/83.1/– |  | 7/8 | 1 |
-| `LQH2MCN680K02L` | Murata | LQH2MCN 02 | 68 | –/6600/8580 |  | ≤0.1 | 14/20.5/– |  | 7/8 | 1 |
-| `LQH2MCN6R8M02L` | Murata | LQH2MCN 02 | 6.8 | –/1000/1300 |  | ≤0.255 | 55/74.8/– |  | 7/8 | 1 |
-| `LQH2MCN820K02L` | Murata | LQH2MCN 02 | 82 | –/7500/9750 |  | ≤0.09 | 14/18.4/– |  | 7/8 | 1 |
-| `LQH2MCN8R2M02L` | Murata | LQH2MCN 02 | 8.2 | –/1100/1430 |  | ≤0.235 | 50/67.4/– |  | 7/8 | 1 |
-| `LQH32NH2R2J23L` | Murata | LQH32NH 23 | 2.2 | –/97/116.4 | 1.71 | ≤0.61 | 75/167/– |  | 8/8 | 1 |
-| `LQH32PN100MN0L` | Murata | LQH32PN N0 | 10 | –/380/456 | ≤0.75 | ≤0.7 | 30/39.8/– |  | 8/8 | 1 |
-| `LQH32PN101MN0L` | Murata | LQH32PN N0 | 100 | –/2700/3240 | ≤0.18 | ≤0.25 | 8/13.5/– |  | 8/8 | 1 |
-| `LQH32PN121MN0L` | Murata | LQH32PN N0 | 120 | –/4380/5260 | ≤0.17 | ≤0.2 | 8/11.7/– |  | 8/8 | 1 |
-| `LQH32PN150MN0L` | Murata | LQH32PN N0 | 15 | –/570/684 | ≤0.6 | ≤0.52 | 20/37.2/– |  | 6/8 | 1 |
-| `LQH32PN1R5NN0L` | Murata | LQH32PN N0 | 1.5 | –/57/68.4 | ≤1.75 | ≤1.75 | 70/132/– |  | 8/8 | 1 |
-| `LQH32PN220MN0L` | Murata | LQH32PN N0 | 22 | –/810/972 | ≤0.5 | ≤0.45 | 20/30.1/– |  | 8/8 | 1 |
-| `LQH32PN2R2NN0L` | Murata | LQH32PN N0 | 2.2 | –/76/91.2 | ≤1.55 | ≤1.6 | 70/110/– |  | 8/8 | 1 |
-| `LQH32PN330MN0L` | Murata | LQH32PN N0 | 33 | –/1150/1380 | ≤0.38 | ≤0.39 | 13/22.8/– |  | 8/8 | 1 |
-| `LQH32PN3R3NN0L` | Murata | LQH32PN N0 | 3.3 | –/120/144 | ≤1.25 | ≤1.2 | 50/86.1/– |  | 8/8 | 1 |
-| `LQH32PN470MN0L` | Murata | LQH32PN N0 | 47 | –/1780/2140 | ≤0.33 | ≤0.31 | 11/19.8/– |  | 8/8 | 1 |
-| `LQH32PN4R7NN0L` | Murata | LQH32PN N0 | 4.7 | –/180/216 | ≤1 | ≤1 | 40/74.8/– |  | 8/8 | 1 |
-| `LQH32PN680MN0L` | Murata | LQH32PN N0 | 68 | –/2280/2740 | ≤0.28 | ≤0.275 | 11/16.6/– |  | 7/8 | 1 |
-| `LQH32PN6R8NN0L` | Murata | LQH32PN N0 | 6.8 | –/240/288 | ≤0.85 | ≤0.85 | 40/58.6/– |  | 8/8 | 1 |
-| `LQH32PNR47NN0L` | Murata | LQH32PN N0 | 0.47 | –/30/36 | ≤3.4 | ≤2.55 | 100/241/– |  | 7/8 | 1 |
-| `LQH3NPN100MJRL` | Murata | LQH3NPN JR | 10 | –/240/288 | ≤0.81 | ≤1.2 | ≥30 |  | 8/8 | 1 |
-| `LQH3NPN150MJRL` | Murata | LQH3NPN JR | 15 | –/380/456 | ≤0.65 | ≤0.87 | 25/35.6/– |  | 8/8 | 1 |
-| `LQH3NPN1R0MJRL` | Murata | LQH3NPN JR | 1 | –/40/48 | ≤2.25 | ≤2.78 | 100/143/– |  | 8/8 | 1 |
-| `LQH3NPN1R5MJRL` | Murata | LQH3NPN JR | 1.5 | –/49/58.8 | ≤1.95 | ≤2.51 | 60/111/– |  | 8/8 | 1 |
-| `LQH3NPN220MJRL` | Murata | LQH3NPN JR | 22 | –/500/600 | ≤0.52 | ≤0.8 | 20/29/– |  | 8/8 | 1 |
-| `LQH3NPN2R2MJRL` | Murata | LQH3NPN JR | 2.2 | –/68/81.6 | ≤1.8 | ≤2.2 | 45/90.1/– |  | 8/8 | 1 |
-| `LQH3NPN330MJRL` | Murata | LQH3NPN JR | 33 | –/790/948 | ≤0.42 | ≤0.63 | 15/23.6/– |  | 8/8 | 1 |
-| `LQH3NPN3R3MJRL` | Murata | LQH3NPN JR | 3.3 | –/95/114 | ≤1.35 | ≤1.7 | 45/81.3/– |  | 8/8 | 1 |
-| `LQH3NPN470MJRL` | Murata | LQH3NPN JR | 47 | –/1000/1200 | ≤0.36 | ≤0.57 | 10/12.1/– |  | 8/8 | 1 |
-| `LQH3NPN4R7MJRL` | Murata | LQH3NPN JR | 4.7 | –/120/144 | ≤1.18 | ≤1.58 | 40/62.8/– |  | 8/8 | 1 |
-| `LQH3NPN6R8MJRL` | Murata | LQH3NPN JR | 6.8 | –/180/216 | ≤0.97 | ≤1.36 | 35/51.1/– |  | 8/8 | 1 |
-| `LQH3NPNR68NJRL` | Murata | LQH3NPN JR | 0.68 | –/32/38.4 | ≤2.7 | ≤2.86 | 130/206/– |  | 8/8 | 1 |
-| `LQH43NN561J03L` | Murata | LQH43NN 03 | 560 | –/11300/14500 |  | ≤0.07 | 2.7/4.39/– |  | 6/8 | 0 |
-| `LQH44PN100MPRL` | Murata | LQH44PN PR | 10 | –/150/180 | ≤1.45 | ≤1.25 | 25/32.3/– |  | 8/8 | 0 |
-| `LQH44PN101MPRL` | Murata | LQH44PN PR | 100 | –/1300/1560 | ≤0.46 | ≤0.4 | 6/10.2/– |  | 8/8 | 0 |
-| `LQH44PN150MPRL` | Murata | LQH44PN PR | 15 | –/200/240 | ≤1.3 | ≤1.1 | 18/26.2/– |  | 8/8 | 0 |
-| `LQH44PN151MPRL` | Murata | LQH44PN PR | 150 | –/2200/2640 | ≤0.4 | ≤0.33 | 5/7.96/– |  | 8/8 | 0 |
-| `LQH44PN1R0MPRL` | Murata | LQH44PN PR | 1 | –/25/30 | ≤4.3 | ≤3.2 | ≥85 |  | 8/8 | 0 |
-| `LQH44PN220MPRL` | Murata | LQH44PN PR | 22 | –/290/348 | ≤1.05 | ≤0.9 | 17/22/– |  | 8/8 | 0 |
-| `LQH44PN221MPRL` | Murata | LQH44PN PR | 220 | –/3150/3780 | ≤0.33 | ≤0.28 | 4/6.92/– |  | 8/8 | 0 |
-| `LQH44PN2R2MPRL` | Murata | LQH44PN PR | 2.2 | –/42/50.4 | ≤3.3 | ≤2.4 | 55/77.5/– |  | 8/8 | 0 |
-| `LQH44PN330MPRL` | Murata | LQH44PN PR | 33 | –/460/552 | ≤0.88 | ≤0.74 | 12/17.8/– |  | 8/8 | 0 |
-| `LQH44PN3R3MPRL` | Murata | LQH44PN PR | 3.3 | –/55/66 | ≤2.3 | ≤2 | 40/62.8/– |  | 8/8 | 0 |
-| `LQH44PN470MPRL` | Murata | LQH44PN PR | 47 | –/650/780 | ≤0.75 | ≤0.6 | 9/14.9/– |  | 8/8 | 0 |
-| `LQH44PN4R7MPRL` | Murata | LQH44PN | 4.7 | 52/65/78 | ≤2.05 | ≤1.9 | ≥40 | extended C5752196 | 8/8 | 2 |
-| `LQH44PN680MPRL` | Murata | LQH44PN PR | 68 | –/1000/1200 | ≤0.58 | ≤0.5 | 8/11.7/– |  | 8/8 | 0 |
-| `LQH5BPB100MT0L` | Murata | LQH5BPB T0 | 10 | –/106/127.2 | ≤2 | ≤1.6 | 25/35.9/– |  | 8/8 | 1 |
-| `LQH5BPB150MT0L` | Murata | LQH5BPB T0 | 15 | –/187/224.4 | ≤1.6 | ≤1.2 | 18/26.6/– |  | 8/8 | 1 |
-| `LQH5BPB1R0NT0L` | Murata | LQH5BPB T0 | 1 | –/19/22.8 | ≤5.8 | ≤3.1 | 90/117/– |  | 8/8 | 1 |
-| `LQH5BPB1R2NT0L` | Murata | LQH5BPB T0 | 1.2 | –/19/22.8 | ≤5.4 | ≤3.1 | 90/113/– |  | 8/8 | 1 |
-| `LQH5BPB1R5NT0L` | Murata | LQH5BPB T0 | 1.5 | –/24/28.8 | ≤5 | ≤3 | 70/95.6/– |  | 8/8 | 1 |
-| `LQH5BPB220MT0L` | Murata | LQH5BPB T0 | 22 | –/259/310.8 | ≤1.4 | ≤1.05 | 15/21.8/– |  | 8/8 | 1 |
-| `LQH5BPB2R2NT0L` | Murata | LQH5BPB T0 | 2.2 | –/30/36 | ≤4 | ≤2.6 | 55/77.5/– |  | 8/8 | 1 |
-| `LQH5BPB2R7NT0L` | Murata | LQH5BPB T0 | 2.7 | –/35/42 | ≤3.8 | ≤2.5 | 50/69.8/– |  | 8/8 | 1 |
-| `LQH5BPB3R3NT0L` | Murata | LQH5BPB T0 | 3.3 | –/44/52.8 | ≤3.5 | ≤2.3 | 40/62.8/– |  | 8/8 | 1 |
-| `LQH5BPB4R7NT0L` | Murata | LQH5BPB T0 | 4.7 | –/58/69.6 | ≤3 | ≤2 | 40/49.2/– |  | 8/8 | 1 |
-| `LQH5BPB6R8NT0L` | Murata | LQH5BPB T0 | 6.8 | –/83/99.6 | ≤2.5 | ≤1.65 | 30/41.3/– |  | 8/8 | 1 |
-| `LQH5BPBR47NT0L` | Murata | LQH5BPB T0 | 0.47 | –/12/14.4 | ≤7.7 | ≤4 | 220/261/– |  | 8/8 | 1 |
-| `LQH5BPN100MT0L` | Murata | LQH5BPN T0 | 10 | –/106/127.2 | ≤2 | ≤1.6 | 25/35.9/– |  | 8/8 | 1 |
-| `LQH5BPN150MT0L` | Murata | LQH5BPN T0 | 15 | –/187/224.4 | ≤1.6 | ≤1.2 | 18/26.6/– |  | 8/8 | 1 |
-| `LQH5BPN1R0NT0L` | Murata | LQH5BPN T0 | 1 | –/19/22.8 | ≤5.8 | ≤3.1 | 90/117/– |  | 8/8 | 1 |
-| `LQH5BPN1R2NT0L` | Murata | LQH5BPN T0 | 1.2 | –/19/22.8 | ≤5.4 | ≤3.1 | 90/113/– |  | 8/8 | 1 |
-| `LQH5BPN1R5NT0L` | Murata | LQH5BPN T0 | 1.5 | –/24/28.8 | ≤5 | ≤3 | 70/95.6/– |  | 8/8 | 1 |
-| `LQH5BPN220MT0L` | Murata | LQH5BPN T0 | 22 | –/259/310.8 | ≤1.4 | ≤1.05 | 15/21.8/– |  | 8/8 | 1 |
-| `LQH5BPN2R2NT0L` | Murata | LQH5BPN T0 | 2.2 | –/30/36 | ≤4 | ≤2.6 | 55/77.5/– |  | 8/8 | 1 |
-| `LQH5BPN2R7NT0L` | Murata | LQH5BPN T0 | 2.7 | –/35/42 | ≤3.8 | ≤2.5 | 50/69.8/– |  | 8/8 | 1 |
-| `LQH5BPN3R3NT0L` | Murata | LQH5BPN T0 | 3.3 | –/44/52.8 | ≤3.5 | ≤2.3 | 40/62.8/– |  | 8/8 | 1 |
-| `LQH5BPN4R7NT0L` | Murata | LQH5BPN T0 | 4.7 | –/58/69.6 | ≤3 | ≤2 | 40/49.2/– |  | 8/8 | 1 |
-| `LQH5BPN6R8NT0L` | Murata | LQH5BPN T0 | 6.8 | –/83/99.6 | ≤2.5 | ≤1.65 | 30/41.3/– |  | 8/8 | 1 |
-| `LQH5BPNR47NT0L` | Murata | LQH5BPN T0 | 0.47 | –/12/14.4 | ≤7.7 | ≤4 | 220/261/– |  | 8/8 | 1 |
-| `LQM18DH100M70L` | Murata | LQM18DH 70 | 10 | –/1050/1370 | ≤0.1 | ≤0.3 | 32/39.8/– |  | 8/8 | 1 |
-| `LQM18DH150M70L` | Murata | LQM18DH 70 | 15 | –/1950/2540 | ≤0.08 | ≤0.22 | 24/31.3/– |  | 8/8 | 1 |
-| `LQM18DH220M70L` | Murata | LQM18DH 70 | 22 | –/2400/3120 | ≤0.05 | ≤0.2 | 15/23.6/– |  | 8/8 | 1 |
-| `LQM18DH330M70L` | Murata | LQM18DH 70 | 33 | –/2400/3120 | ≤0.03 | ≤0.2 | 13/19.3/– |  | 8/8 | 1 |
-| `LQM18DH470M70L` | Murata | LQM18DH 70 | 47 | –/2550/3320 | ≤0.02 | ≤0.18 | 10/14.6/– |  | 7/8 | 1 |
-| `LQM18DH6R8M70L` | Murata | LQM18DH 70 | 6.8 | –/740/960 | ≤0.12 | ≤0.33 | 40/50.6/– |  | 8/8 | 1 |
-| `LQM18DN100M70L` | Murata | LQM18DN 70 | 10 | –/1050/1365 | ≤0.1 | ≤0.3 | 32/39.8/– |  | 8/8 | 1 |
-| `LQM18DN150M70L` | Murata | LQM18DN 70 | 15 | –/1950/2540 | ≤0.08 | ≤0.22 | 24/31.3/– |  | 8/8 | 1 |
-| `LQM18DN220M70L` | Murata | LQM18DN 70 | 22 | –/2400/3120 | ≤0.05 | ≤0.2 | 15/23.6/– |  | 8/8 | 1 |
-| `LQM18DN330M70L` | Murata | LQM18DN 70 | 33 | –/2400/3120 | ≤0.03 | ≤0.2 | 13/19.3/– |  | 8/8 | 1 |
-| `LQM18DN470M70L` | Murata | LQM18DN 70 | 47 | –/2550/3320 | ≤0.02 | ≤0.18 | 10/14.6/– |  | 7/8 | 1 |
-| `LQM18DN6R8M70L` | Murata | LQM18DN 70 | 6.8 | –/740/960 | ≤0.12 | ≤0.33 | 40/50.6/– |  | 8/8 | 1 |
-| `LQM18PN1R0MGHD` | Murata | LQM18PN GH | 1 | –/200/250 | ≤0.8 | ≤1.05 | ≥100 |  | 8/8 | 0 |
-| `LQM18PN2R2MGHD` | Murata | LQM18PN GH | 2.2 | –/200/250 | ≤0.25 | ≤1.05 | 70/86.1/– |  | 8/8 | 0 |
-| `LQM18PN3R3MGHD` | Murata | LQM18PN GH | 3.3 | –/200/250 | ≤0.15 | ≤1.05 | 30/65.6/– |  | 8/8 | 0 |
-| `LQM21PN1R0NGCD` | Murata | LQM21PN GC | 1 | –/100/125 |  | ≤0.9 | 50/99/– |  | 7/8 | 1 |
-| `LQM21PN1R0NGRD` | Murata | LQM21PN GR | 1 | –/66/82.5 | 0.446 | ≤1.3 | ≥50 |  | 8/8 | 1 |
-| `LQM21PN1R5MEHD` | Murata | LQM21PN EH | 1.5 | –/100/125 | ≤0.4 | ≤1.5 | ≥40 |  | 7/8 | 0 |
-| `LQM21PN2R2NGCD` | Murata | LQM21PN GC | 2.2 | –/230/288 | 0.631 | ≤0.8 | 40/83.1/– |  | 8/8 | 1 |
-| `LQM21PN3R3MGRD` | Murata | LQM21PN GR | 3.3 | –/150/188 | 0.113 | ≤1 | 30/67.4/– |  | 8/8 | 0 |
-| `LQM21PN3R3NGRD` | Murata | LQM21PN GR | 3.3 | –/150/188 | 0.113 | ≤1 | 30/67.4/– |  | 8/8 | 0 |
-| `LQM21PN4R7MGHL` | Murata | LQM21PN GH | 4.7 | –/220/275 | ≤0.25 | ≤1 | 20/45.8/– |  | 8/8 | 0 |
-| `LQM21PN4R7MGRD` | Murata | LQM21PN GR | 4.7 | –/230/288 | 0.0801 | ≤0.8 | 30/62.8/– |  | 8/8 | 1 |
-| `LQM21PN4R7NGRD` | Murata | LQM21PN GR | 4.7 | –/230/288 | 0.0801 | ≤0.8 | 30/62.8/– |  | 8/8 | 1 |
-| `LQM2HPN1R0MG0L` | Murata | LQM2HPN G0 | 1 | –/55/69 | 0.951 | ≤1.6 | 60/77.5/– |  | 8/8 | 1 |
-| `LQM2HPN1R0MJ0L` | Murata | LQM2HPN J0 | 1 | –/90/113 | 1.66 | ≤1.5 | 70/106.2/– |  | 8/8 | 1 |
-| `LQM2HPN1R0MJHL` | Murata | LQM2HPN JH | 1 | –/50/63 | ≤2.1 | ≤2.3 | 50/72.3/– |  | 8/8 | 0 |
-| `LQM2HPN1R5MG0L` | Murata | LQM2HPN G0 | 1.5 | –/70/88 | 0.534 | ≤1.5 | 50/65.1/– |  | 8/8 | 1 |
-| `LQM2HPN2R2MG0L` | Murata | LQM2HPN G0 | 2.2 | –/80/100 | 0.453 | ≤1.3 | 40/52.7/– |  | 8/8 | 1 |
-| `LQM2HPN2R2MJ0L` | Murata | LQM2HPN J0 | 2.2 | –/120/150 |  | ≤1 | 40/72.3/– |  | 7/8 | 1 |
-| `LQM2HPN3R3MG0L` | Murata | LQM2HPN G0 | 3.3 | –/100/125 | 0.258 | ≤1.2 | 30/41.3/– |  | 8/8 | 1 |
-| `LQM2HPN3R3MJ0L` | Murata | LQM2HPN J0 | 3.3 | –/120/150 | 0.423 | ≤1 | 30/56.6/– |  | 8/8 | 1 |
-| `LQM2HPN4R7MG0L` | Murata | LQM2HPN G0 | 4.7 | –/110/138 | 0.18 | ≤1.1 | 25/34.6/– |  | 8/8 | 1 |
-| `LQM2HPNR47MG0L` | Murata | LQM2HPN G0 | 0.47 | –/40/50 | 0.946 | ≤1.8 | ≥100 |  | 8/8 | 1 |
-| `LQM2MPN1R0NG0L` | Murata | LQM2MPN G0 | 1 | –/85/107 | 1.15 | ≤1.4 | 60/106.2/– |  | 8/8 | 1 |
-| `LQM2MPN1R5MG0L` | Murata | LQM2MPN G0 | 1.5 | –/110/138 | 0.875 | ≤1.2 | 50/89.2/– |  | 8/8 | 1 |
-| `LQM2MPN1R5NG0L` | Murata | LQM2MPN G0 | 1.5 | –/110/138 | 0.875 | ≤1.2 | 50/89.2/– |  | 8/8 | 1 |
-| `LQM2MPN2R2MG0L` | Murata | LQM2MPN G0 | 2.2 | –/110/138 | 0.45 | ≤1.2 | 40/69.8/– |  | 8/8 | 1 |
-| `LQM2MPN2R2NG0L` | Murata | LQM2MPN G0 | 2.2 | –/110/138 | 0.45 | ≤1.2 | 40/69.8/– |  | 8/8 | 1 |
-| `LQM2MPN3R3NG0L` | Murata | LQM2MPN G0 | 3.3 | –/120/150 | 0.275 | ≤1.2 | ≥30 |  | 8/8 | 1 |
-| `LQM2MPN4R7MG0L` | Murata | LQM2MPN G0 | 4.7 | –/140/175 | 0.155 | ≤1.1 | ≥20 |  | 8/8 | 1 |
-| `LQM2MPN4R7NG0L` | Murata | LQM2MPN G0 | 4.7 | –/140/175 | 0.155 | ≤1.1 | ≥20 |  | 8/8 | 1 |
-| `LQM2MPNR47MG0L` | Murata | LQM2MPN G0 | 0.47 | –/60/75 |  | ≤1.6 | ≥100 |  | 6/8 | 1 |
-| `LQM2MPNR47NG0L` | Murata | LQM2MPN G0 | 0.47 | –/60/75 |  | ≤1.6 | ≥100 |  | 6/8 | 1 |
-| `LQM31PN1R0M00L` | Murata | LQM31PN 00 | 1 | –/120/150 | 1.35 | ≤1.2 | 60/86.1/– |  | 8/8 | 1 |
-| `LQM31PN1R5M00L` | Murata | LQM31PN 00 | 1.5 | –/140/175 | 1.09 | ≤1 | 50/74.8/– |  | 8/8 | 1 |
-| `LQM31PN2R2M00L` | Murata | LQM31PN 00 | 2.2 | –/190/238 | 0.685 | ≤0.9 | 40/65.1/– |  | 8/8 | 1 |
-| `LQM31PN3R3M00L` | Murata | LQM31PN 00 | 3.3 | –/240/300 | 0.515 | ≤0.8 | 30/54.6/– |  | 8/8 | 1 |
-| `LQM31PN4R7M00L` | Murata | LQM31PN 00 | 4.7 | –/300/375 | 0.415 | ≤0.7 | 25/44.3/– |  | 8/8 | 1 |
-| `LQM31PNR47M00L` | Murata | LQM31PN 00 | 0.47 | –/70/87.5 |  | ≤1.4 | ≥80 |  | 7/8 | 1 |
-| `CDRH104RNP-100N` | Sumida | 104R | 10 | –/26/35 | 4.4 | 3.8 |  |  | 4/8 | 0 |
-| `CDRH104RNP-101N` | Sumida | 104R | 100 | –/225/304 | 1.35 | 1.25 |  |  | 4/8 | 0 |
-| `CDRH104RNP-120N` | Sumida | 104R | 12 | –/34/46 | 3.7 | 3.4 |  |  | 4/8 | 0 |
-| `CDRH104RNP-121N` | Sumida | 104R | 120 | –/278/375 | 1.2 | 1.08 |  |  | 4/8 | 0 |
-| `CDRH104RNP-150N` | Sumida | 104R | 15 | –/37/50 | 3.6 | 3.1 |  |  | 4/8 | 0 |
-| `CDRH104RNP-151N` | Sumida | 104R | 150 | –/375/506 | 1.15 | 0.85 |  |  | 4/8 | 0 |
-| `CDRH104RNP-180N` | Sumida | 104R | 18 | –/51/69 | 3.1 | 2.6 |  |  | 4/8 | 0 |
-| `CDRH104RNP-181N` | Sumida | 104R | 180 | –/421/568 | 1 | 0.75 |  |  | 4/8 | 0 |
-| `CDRH104RNP-1R5N` | Sumida | 104R | 1.5 | –/6/8.1 | 10 | 6.5 |  |  | 4/8 | 0 |
-| `CDRH104RNP-220N` | Sumida | 104R | 22 | –/54/73 | 2.9 | 2.5 |  |  | 4/8 | 0 |
-| `CDRH104RNP-221N` | Sumida | 104R | 220 | –/560/756 | 0.92 | 0.7 |  |  | 4/8 | 0 |
-| `CDRH104RNP-270N` | Sumida | 104R | 27 | –/65/88 | 2.6 | 2.3 |  |  | 4/8 | 0 |
-| `CDRH104RNP-271N` | Sumida | 104R | 270 | –/632/853 | 0.84 | 0.55 |  |  | 4/8 | 0 |
-| `CDRH104RNP-2R5N` | Sumida | 104R | 2.5 | –/7.8/10.5 | 7.5 | 6.1 |  |  | 4/8 | 0 |
-| `CDRH104RNP-330N` | Sumida | 104R | 33 | –/69/93 | 2.3 | 2.2 |  |  | 4/8 | 0 |
-| `CDRH104RNP-331N` | Sumida | 104R | 330 | –/810/1090 | 0.7 | 0.52 |  |  | 4/8 | 0 |
-| `CDRH104RNP-390N` | Sumida | 104R | 39 | –/94/127 | 2.2 | 2 |  |  | 4/8 | 0 |
-| `CDRH104RNP-3R8N` | Sumida | 104R | 3.8 | –/9.6/13 | 6 | 5.5 |  |  | 4/8 | 0 |
-| `CDRH104RNP-470N` | Sumida | 104R | 47 | –/95/128 | 2.1 | 1.9 |  |  | 4/8 | 0 |
-| `CDRH104RNP-560N` | Sumida | 104R | 56 | –/139/188 | 1.65 | 1.5 |  |  | 4/8 | 0 |
-| `CDRH104RNP-5R2N` | Sumida | 104R | 5.2 | –/16/22 | 5.5 | 5.4 |  |  | 4/8 | 0 |
-| `CDRH104RNP-680N` | Sumida | 104R | 68 | –/158/213 | 1.5 | 1.42 |  |  | 4/8 | 0 |
-| `CDRH104RNP-7R0N` | Sumida | 104R | 7 | –/20/27 | 4.8 | 4.5 |  |  | 4/8 | 0 |
-| `CDRH104RNP-820N` | Sumida | 104R | 82 | –/218/283 | 1.45 | 1.3 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-100N` | Sumida | 8D43 | 10 | –/44.4/53 | 4.3 | 2.5 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-150N` | Sumida | 8D43 | 15 | –/64.4/75 | 3.7 | 2 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-1R2N` | Sumida | 8D43 | 1.2 | –/12.3/16.5 | 12.6 | 5.6 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-220N` | Sumida | 8D43 | 22 | –/103/125 | 3 | 1.5 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-2R7N` | Sumida | 8D43 | 2.7 | –/15.9/19.5 | 8.6 | 5.1 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-330N` | Sumida | 8D43 | 33 | –/123/150 | 2.5 | 1.4 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-470N` | Sumida | 8D43 | 47 | –/183/238 | 2 | 1.2 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-4R7N` | Sumida | 8D43 | 4.7 | –/20.7/27 | 6.2 | 3.9 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-680N` | Sumida | 8D43 | 68 | –/294/363 | 1.6 | 0.8 |  |  | 4/8 | 0 |
-| `CDRH8D43HPNP-6R8N` | Sumida | 8D43 | 6.8 | –/31.2/36 | 5.6 | 3.3 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-100N` | Sumida | 8D43 | 10 | –/29/36 | 4 | 3.2 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-101N` | Sumida | 8D43 | 100 | –/290/360 | 1.3 | 0.8 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-150N` | Sumida | 8D43 | 15 | –/42/53 | 2.9 | 2.3 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-1R2N` | Sumida | 8D43 | 1.2 | –/9/12.2 | 8 | 6.2 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-220N` | Sumida | 8D43 | 22 | –/60/75 | 2.6 | 1.8 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-2R0N` | Sumida | 8D43 | 2 | –/11/14 | 7 | 5.5 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-330N` | Sumida | 8D43 | 33 | –/100/125 | 2.2 | 1.4 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-3R9N` | Sumida | 8D43 | 3.9 | –/15/19 | 5.9 | 4.5 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-470N` | Sumida | 8D43 | 47 | –/120/150 | 1.8 | 1.3 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-4R7N` | Sumida | 8D43 | 4.7 | –/17/22 | 5.6 | 4.1 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-680N` | Sumida | 8D43 | 68 | –/190/240 | 1.5 | 1 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-6R8N` | Sumida | 8D43 | 6.8 | –/20/25 | 4.4 | 3.9 |  |  | 4/8 | 0 |
-| `CDRH8D43NP-R68N` | Sumida | 8D43 | 0.68 | –/7/9.5 | 9 | 6.9 |  |  | 4/8 | 0 |
-| `SWRB1204S-100MT` | Sunlord | 1204 | 10 | ≤28 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-101MT` | Sunlord | 1204 | 100 | ≤310 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-120MT` | Sunlord | 1204 | 12 | ≤38 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-121MT` | Sunlord | 1204 | 120 | ≤380 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-150MT` | Sunlord | 1204 | 15 | ≤50 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-151MT` | Sunlord | 1204 | 150 | ≤530 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-180MT` | Sunlord | 1204 | 18 | ≤57 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-181MT` | Sunlord | 1204 | 180 | ≤620 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-1R0NT` | Sunlord | 1204 | 1 | ≤10 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-220MT` | Sunlord | 1204 | 22 | ≤66 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-221MT` | Sunlord | 1204 | 220 | ≤700 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-270MT` | Sunlord | 1204 | 27 | ≤80 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-271MT` | Sunlord | 1204 | 270 | ≤870 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-2R2NT` | Sunlord | 1204 | 2.2 | ≤14 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-330MT` | Sunlord | 1204 | 33 | ≤97 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-331MT` | Sunlord | 1204 | 330 | ≤990 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-390MT` | Sunlord | 1204 | 39 | ≤132 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-3R3NT` | Sunlord | 1204 | 3.3 | ≤15 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-470MT` | Sunlord | 1204 | 47 | ≤160 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-471MT` | Sunlord | 1204 | 470 | ≤1350 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-4R7NT` | Sunlord | 1204 | 4.7 | ≤18 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-560MT` | Sunlord | 1204 | 56 | ≤190 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-5R6NT` | Sunlord | 1204 | 5.6 | ≤20 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-680MT` | Sunlord | 1204 | 68 | ≤220 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-6R8NT` | Sunlord | 1204 | 6.8 | ≤23 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-820MT` | Sunlord | 1204 | 82 | ≤260 |  |  |  |  | 3/8 | 0 |
-| `SWRB1204S-8R2NT` | Sunlord | 1204 | 8.2 | ≤26 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-100MT` | Sunlord | 1205 | 10 | ≤25 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-101MT` | Sunlord | 1205 | 100 | ≤160 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-120MT` | Sunlord | 1205 | 12 | ≤27 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-121MT` | Sunlord | 1205 | 120 | ≤170 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-150MT` | Sunlord | 1205 | 15 | ≤30 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-151MT` | Sunlord | 1205 | 150 | ≤230 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-180MT` | Sunlord | 1205 | 18 | ≤34 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-181MT` | Sunlord | 1205 | 180 | ≤290 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-1R0NT` | Sunlord | 1205 | 1 | ≤10 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-220MT` | Sunlord | 1205 | 22 | ≤36 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-221MT` | Sunlord | 1205 | 220 | ≤400 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-270MT` | Sunlord | 1205 | 27 | ≤51 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-271MT` | Sunlord | 1205 | 270 | ≤460 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-2R2NT` | Sunlord | 1205 | 2.2 | ≤14 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-2R4NT` | Sunlord | 1205 | 2.4 | ≤14 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-330MT` | Sunlord | 1205 | 33 | ≤57 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-331MT` | Sunlord | 1205 | 330 | ≤510 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-390MT` | Sunlord | 1205 | 39 | ≤68 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-391MT` | Sunlord | 1205 | 390 | ≤690 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-3R3NT` | Sunlord | 1205 | 3.3 | ≤18 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-470MT` | Sunlord | 1205 | 47 | ≤75 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-471MT` | Sunlord | 1205 | 470 | ≤770 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-560MT` | Sunlord | 1205 | 56 | ≤110 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-561MT` | Sunlord | 1205 | 560 | ≤860 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-5R6NT` | Sunlord | 1205 | 5.6 | ≤20 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-680MT` | Sunlord | 1205 | 68 | ≤120 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-681MT` | Sunlord | 1205 | 680 | ≤1200 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-6R8NT` | Sunlord | 1205 | 6.8 | ≤20 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-820MT` | Sunlord | 1205 | 82 | ≤140 |  |  |  |  | 3/8 | 0 |
-| `SWRB1205S-8R2NT` | Sunlord | 1205 | 8.2 | ≤21 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-100MT` | Sunlord | 1207 | 10 | ≤21 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-101MT` | Sunlord | 1207 | 100 | ≤220 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-102MT` | Sunlord | 1207 | 1000 | ≤1820 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-120MT` | Sunlord | 1207 | 12 | ≤24 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-121MT` | Sunlord | 1207 | 120 | ≤250 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-150MT` | Sunlord | 1207 | 15 | ≤27 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-151MT` | Sunlord | 1207 | 150 | ≤280 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-180MT` | Sunlord | 1207 | 18 | ≤39 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-181MT` | Sunlord | 1207 | 180 | ≤350 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-1R0NT` | Sunlord | 1207 | 1 | ≤9 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-220MT` | Sunlord | 1207 | 22 | ≤43 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-221MT` | Sunlord | 1207 | 220 | ≤390 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-270MT` | Sunlord | 1207 | 27 | ≤46 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-271MT` | Sunlord | 1207 | 270 | ≤560 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-2R2NT` | Sunlord | 1207 | 2.2 | ≤12 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-330MT` | Sunlord | 1207 | 33 | ≤65 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-331MT` | Sunlord | 1207 | 330 | ≤640 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-390MT` | Sunlord | 1207 | 39 | ≤73 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-391MT` | Sunlord | 1207 | 390 | ≤700 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-3R3NT` | Sunlord | 1207 | 3.3 | ≤13 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-470MT` | Sunlord | 1207 | 47 | ≤100 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-471MT` | Sunlord | 1207 | 470 | ≤980 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-4R7NT` | Sunlord | 1207 | 4.7 | ≤16 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-560MT` | Sunlord | 1207 | 56 | ≤110 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-561MT` | Sunlord | 1207 | 560 | ≤1070 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-5R6NT` | Sunlord | 1207 | 5.6 | ≤18 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-680MT` | Sunlord | 1207 | 68 | ≤140 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-681MT` | Sunlord | 1207 | 680 | ≤1460 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-6R8NT` | Sunlord | 1207 | 6.8 | ≤19 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-820MT` | Sunlord | 1207 | 82 | ≤160 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-821MT` | Sunlord | 1207 | 820 | ≤1640 |  |  |  |  | 3/8 | 0 |
-| `SWRB1207S-8R2NT` | Sunlord | 1207 | 8.2 | ≤20 |  |  |  |  | 3/8 | 0 |
-| `MWSA0603S-100MT` | Sunlord | MWSA0603S | 10 | ≤68 | 5.5 | 4.5 |  | extended C132141 | 6/8 | 0 |
-| `MWSA0603S-6R8MT` | Sunlord | MWSA0603S | 6.8 | ≤48 | 6 | 5 |  | extended C408449 | 5/8 | 0 |
-| `SWPA4030S100MT` | Sunlord | SWPA4030S | 10 | –/100/130 | 2.4 | 1.6 | ≥21 | extended C38117 | 7/8 | 0 |
-| `SWPA4030S4R7MT` | Sunlord | SWPA4030S | 4.7 | –/60/78 | 3.2 | 2.3 | ≥31 | extended C57269 | 7/8 | 0 |
-| `SWPA6045S100MT` | Sunlord | SWPA6045S | 10 | –/48/62 | 3.5 | 2.7 | ≥15 | extended C79272 | 7/8 | 0 |
-| `SWPA6045S4R7MT` | Sunlord | SWPA6045S | 4.7 | –/26/34 | 5.5 | 3.6 | ≥24 | extended C78804 | 6/8 | 0 |
-| `SWPA6045S6R8MT` | Sunlord | SWPA6045S | 6.8 | –/31/40 | 4.3 | 3.3 | ≥20 | extended C57254 | 6/8 | 0 |
-| `SMNR4020-2.2UH` | SXN | SMNR4020 | 2.2 | 40 |  |  |  | extended C135262 | 3/8 | 0 |
-| `NR3010T100M` | Taiyo Yuden | 3010 | 10 | –/450/540 | ≤0.5 | ≤0.51 | ≥35 |  | 6/8 | 0 |
-| `NR3010T150M` | Taiyo Yuden | 3010 | 15 | –/740/888 | ≤0.4 | ≤0.4 | ≥30 |  | 6/8 | 0 |
-| `NR3010T1R0N` | Taiyo Yuden | 3010 | 1 | –/65/78 | ≤1.3 | ≤1.4 | ≥126 |  | 6/8 | 0 |
-| `NR3010T1R5N` | Taiyo Yuden | 3010 | 1.5 | –/80/96 | ≤1.2 | ≤1.3 | ≥98 |  | 6/8 | 0 |
-| `NR3010T220M` | Taiyo Yuden | 3010 | 22 | –/1030/1236 | ≤0.35 | ≤0.35 | ≥25 |  | 6/8 | 0 |
-| `NR3010T2R2M` | Taiyo Yuden | 3010 | 2.2 | –/95/114 | ≤1.1 | ≤1.1 | ≥82 |  | 6/8 | 0 |
-| `NR3010T330M` | Taiyo Yuden | 3010 | 33 | –/1550/1860 | ≤0.26 | ≤0.275 | ≥20 |  | 6/8 | 0 |
-| `NR3010T3R3M` | Taiyo Yuden | 3010 | 3.3 | –/140/168 | ≤0.87 | ≤0.94 | ≥63 |  | 6/8 | 0 |
-| `NR3010T470M` | Taiyo Yuden | 3010 | 47 | –/2050/2460 | ≤0.22 | ≤0.235 | ≥17 |  | 6/8 | 0 |
-| `NR3010T4R7M` | Taiyo Yuden | 3010 | 4.7 | –/190/228 | ≤0.75 | ≤0.78 | ≥56 |  | 6/8 | 0 |
-| `NR3010T6R8M` | Taiyo Yuden | 3010 | 6.8 | –/300/360 | ≤0.61 | ≤0.63 | ≥46 |  | 6/8 | 0 |
-| `NR3012T100M` | Taiyo Yuden | 3012 | 10 | –/290/348 | ≤0.54 | ≤0.63 | ≥32 |  | 6/8 | 0 |
-| `NR3012T150M` | Taiyo Yuden | 3012 | 15 | –/450/540 | ≤0.44 | ≤0.485 | ≥27 |  | 6/8 | 0 |
-| `NR3012T1R0N` | Taiyo Yuden | 3012 | 1 | –/50/60 | ≤1.5 | ≤1.49 | ≥110 |  | 6/8 | 0 |
-| `NR3012T1R5N` | Taiyo Yuden | 3012 | 1.5 | –/60/72 | ≤1.36 | ≤1.4 | ≥92 |  | 6/8 | 0 |
-| `NR3012T220M` | Taiyo Yuden | 3012 | 22 | –/630/756 | ≤0.375 | ≤0.42 | ≥22 |  | 6/8 | 0 |
-| `NR3012T2R2M` | Taiyo Yuden | 3012 | 2.2 | –/80/96 | ≤1.1 | ≤1.2 | ≥70 |  | 6/8 | 0 |
-| `NR3012T330M` | Taiyo Yuden | 3012 | 33 | –/1030/1236 | ≤0.31 | ≤0.33 | ≥19 |  | 6/8 | 0 |
-| `NR3012T3R3M` | Taiyo Yuden | 3012 | 3.3 | –/100/120 | ≤0.91 | ≤1.05 | ≥55 |  | 6/8 | 0 |
-| `NR3012T470M` | Taiyo Yuden | 3012 | 47 | –/1450/1740 | ≤0.25 | ≤0.28 | ≥17 |  | 6/8 | 0 |
-| `NR3012T4R7M` | Taiyo Yuden | NR3012 | 4.7 | –/130/156 | ≤0.77 | ≤0.98 | ≥48 |  | 6/8 | 0 |
-| `NR3012T6R8M` | Taiyo Yuden | 3012 | 6.8 | –/190/228 | ≤0.67 | ≤0.74 | ≥40 |  | 6/8 | 0 |
-| `NR3015T100M` | Taiyo Yuden | NR3015 | 10 | –/230/276 | ≤0.7 | ≤0.71 | ≥28 |  | 6/8 | 0 |
-| `NR3015T150M` | Taiyo Yuden | 3015 | 15 | –/360/432 | ≤0.56 | ≤0.56 | ≥23 |  | 6/8 | 0 |
-| `NR3015T1R0N` | Taiyo Yuden | 3015 | 1 | –/30/36 | ≤2.1 | ≤2.1 | ≥100 |  | 6/8 | 0 |
-| `NR3015T1R5N` | Taiyo Yuden | 3015 | 1.5 | –/40/48 | ≤1.8 | ≤1.82 | ≥87 |  | 6/8 | 0 |
-| `NR3015T220M` | Taiyo Yuden | 3015 | 22 | –/520/624 | ≤0.47 | ≤0.47 | ≥20 |  | 6/8 | 0 |
-| `NR3015T2R2M` | Taiyo Yuden | NR3015 | 2.2 | –/60/72 | ≤1.48 | ≤1.5 | ≥64 |  | 6/8 | 0 |
-| `NR3015T330M` | Taiyo Yuden | 3015 | 33 | –/840/1008 | ≤0.39 | ≤0.37 | ≥18 |  | 6/8 | 0 |
-| `NR3015T3R3M` | Taiyo Yuden | 3015 | 3.3 | –/80/96 | ≤1.21 | ≤1.23 | ≥49 |  | 6/8 | 0 |
-| `NR3015T470M` | Taiyo Yuden | 3015 | 47 | –/1340/1608 | ≤0.32 | ≤0.3 | ≥17 |  | 6/8 | 0 |
-| `NR3015T4R7M` | Taiyo Yuden | NR3015 | 4.7 | –/120/144 | ≤1.02 | ≤1.04 | ≥40 |  | 6/8 | 0 |
-| `NR3015T6R8M` | Taiyo Yuden | NR3015 | 6.8 | –/160/192 | ≤0.87 | ≤0.88 | ≥36 |  | 6/8 | 0 |
-| `NR4010T100M` | Taiyo Yuden | 4010 | 10 | –/380/456 | ≤0.56 | ≤0.6 | ≥31 |  | 6/8 | 0 |
-| `NR4010T150M` | Taiyo Yuden | 4010 | 15 | –/510/612 | ≤0.47 | ≤0.51 | ≥24 |  | 6/8 | 0 |
-| `NR4010T1R0N` | Taiyo Yuden | 4010 | 1 | –/100/120 | ≤1.8 | ≤1.05 | ≥116 |  | 6/8 | 0 |
-| `NR4010T220M` | Taiyo Yuden | 4010 | 22 | –/870/1044 | ≤0.36 | ≤0.4 | ≥19 |  | 6/8 | 0 |
-| `NR4010T2R2N` | Taiyo Yuden | 4010 | 2.2 | –/150/180 | ≤1.15 | ≤0.89 | ≥73 |  | 6/8 | 0 |
-| `NR4010T330M` | Taiyo Yuden | 4010 | 33 | –/1540/1848 | ≤0.28 | ≤0.3 | ≥15 |  | 6/8 | 0 |
-| `NR4010T3R3M` | Taiyo Yuden | 4010 | 3.3 | –/180/216 | ≤1.1 | ≤0.82 | ≥58 |  | 6/8 | 0 |
-| `NR4010T470M` | Taiyo Yuden | 4010 | 47 | –/1810/2172 | ≤0.24 | ≤0.28 | ≥13 |  | 6/8 | 0 |
-| `NR4010T4R7M` | Taiyo Yuden | 4010 | 4.7 | –/210/252 | ≤0.9 | ≤0.75 | ≥47 |  | 6/8 | 0 |
-| `NR4010T6R8M` | Taiyo Yuden | 4010 | 6.8 | –/300/360 | ≤0.74 | ≤0.62 | ≥38 |  | 6/8 | 0 |
-| `NR4012T100M` | Taiyo Yuden | 4012 | 10 | –/240/288 | ≤0.74 | ≤0.77 | ≥28 |  | 6/8 | 0 |
-| `NR4012T150M` | Taiyo Yuden | 4012 | 15 | –/400/480 | ≤0.56 | ≤0.6 | ≥23 |  | 6/8 | 0 |
-| `NR4012T1R0N` | Taiyo Yuden | 4012 | 1 | –/60/72 | ≤2.5 | ≤1.5 | ≥131 |  | 6/8 | 0 |
-| `NR4012T220M` | Taiyo Yuden | NR4012 | 22 | –/480/576 | ≤0.51 | ≤0.54 | ≥18 |  | 6/8 | 0 |
-| `NR4012T2R2M` | Taiyo Yuden | NR4012 | 2.2 | –/90/108 | ≤1.65 | ≤1.2 | ≥66 |  | 6/8 | 0 |
-| `NR4012T330M` | Taiyo Yuden | 4012 | 33 | –/810/972 | ≤0.4 | ≤0.42 | ≥15 |  | 6/8 | 0 |
-| `NR4012T3R3M` | Taiyo Yuden | 4012 | 3.3 | –/130/156 | ≤1.2 | ≤0.98 | ≥50 |  | 6/8 | 0 |
-| `NR4012T470M` | Taiyo Yuden | 4012 | 47 | –/1000/1200 | ≤0.35 | ≤0.37 | ≥12 |  | 6/8 | 0 |
-| `NR4012T4R7M` | Taiyo Yuden | 4012 | 4.7 | –/140/168 | ≤1.05 | ≤0.96 | ≥45 |  | 6/8 | 0 |
-| `NR4012T6R8M` | Taiyo Yuden | 4012 | 6.8 | –/180/216 | ≤0.9 | ≤0.84 | ≥35 |  | 6/8 | 0 |
-| `NR4018T100M` | Taiyo Yuden | 4018 | 10 | –/180/216 | ≤1.2 | ≤0.84 | ≥24 |  | 6/8 | 0 |
-| `NR4018T101M` | Taiyo Yuden | 4018 | 100 | –/1500/1800 | ≤0.4 | ≤0.27 | ≥6.5 |  | 6/8 | 0 |
-| `NR4018T150M` | Taiyo Yuden | 4018 | 15 | –/250/300 | ≤0.94 | ≤0.65 | ≥19 |  | 6/8 | 0 |
-| `NR4018T151M` | Taiyo Yuden | 4018 | 150 | –/2500/3000 | ≤0.31 | ≤0.22 | ≥5.5 |  | 6/8 | 0 |
-| `NR4018T1R0N` | Taiyo Yuden | 4018 | 1 | –/30/36 | ≤4 | ≤1.83 | ≥80 |  | 6/8 | 0 |
-| `NR4018T220M` | Taiyo Yuden | 4018 | 22 | –/360/432 | ≤0.8 | ≤0.59 | ≥16 |  | 6/8 | 0 |
-| `NR4018T221M` | Taiyo Yuden | 4018 | 220 | –/4000/4800 | ≤0.27 | ≤0.17 | ≥4 |  | 6/8 | 0 |
-| `NR4018T2R2M` | Taiyo Yuden | 4018 | 2.2 | –/60/72 | ≤2.7 | ≤1.44 | ≥52 |  | 6/8 | 0 |
-| `NR4018T330M` | Taiyo Yuden | 4018 | 33 | –/530/636 | ≤0.65 | ≤0.49 | ≥12 |  | 6/8 | 0 |
-| `NR4018T3R3M` | Taiyo Yuden | 4018 | 3.3 | –/70/84 | ≤2 | ≤1.23 | ≥44 |  | 6/8 | 0 |
-| `NR4018T470M` | Taiyo Yuden | NR4018 | 47 | –/650/780 | ≤0.57 | ≤0.42 | ≥10 |  | 6/8 | 0 |
-| `NR4018T4R7M` | Taiyo Yuden | 4018 | 4.7 | –/90/108 | ≤1.7 | ≤1.2 | ≥34 |  | 6/8 | 0 |
-| `NR4018T680M` | Taiyo Yuden | 4018 | 68 | –/1000/1200 | ≤0.47 | ≤0.32 | ≥8.3 |  | 6/8 | 0 |
-| `NR4018T6R8M` | Taiyo Yuden | 4018 | 6.8 | –/110/132 | ≤1.45 | ≤1.06 | ≥29 |  | 6/8 | 0 |
-| `NR5040T100M` | Taiyo Yuden | 5040 | 10 | –/56/72.8 | ≤2.3 | ≤2.1 | ≥18 |  | 6/8 | 0 |
-| `NR5040T150M` | Taiyo Yuden | 5040 | 15 | –/80/104 | ≤2 | ≤1.8 | ≥13 |  | 6/8 | 0 |
-| `NR5040T1R5N` | Taiyo Yuden | NR5040 | 1.5 | –/20/26 | ≤6 | ≤3.6 | ≥60 |  | 6/8 | 0 |
-| `NR5040T220M` | Taiyo Yuden | 5040 | 22 | –/126/163.8 | ≤1.6 | ≤1.4 | ≥9 |  | 6/8 | 0 |
-| `NR5040T2R2N` | Taiyo Yuden | 5040 | 2.2 | –/22/28.6 | ≤4.6 | ≤3.5 | ≥42 |  | 6/8 | 0 |
-| `NR5040T330M` | Taiyo Yuden | 5040 | 33 | –/180/234 | ≤1.3 | ≤1.2 | ≥7 |  | 6/8 | 0 |
-| `NR5040T3R3N` | Taiyo Yuden | 5040 | 3.3 | –/27/35.1 | ≤3.8 | ≤3.3 | ≥32 |  | 6/8 | 0 |
-| `NR5040T470M` | Taiyo Yuden | 5040 | 47 | –/310/403 | ≤1.1 | ≤0.9 | ≥6 |  | 6/8 | 0 |
-| `NR5040T4R7N` | Taiyo Yuden | 5040 | 4.7 | –/29/37.7 | ≤3.3 | ≤3.1 | ≥28 |  | 6/8 | 0 |
-| `NR5040T6R8M` | Taiyo Yuden | 5040 | 6.8 | –/49/63.7 | ≤2.6 | ≤2.3 | ≥21 |  | 6/8 | 0 |
-| `NR6012T100ME` | Taiyo Yuden | 6012 | 10 | –/235/282 | ≤1 | ≤1 | ≥22 |  | 6/8 | 0 |
-| `NR6012T101ME` | Taiyo Yuden | 6012 | 100 | –/2180/2616 | ≤0.35 | ≤0.32 | ≥1 |  | 6/8 | 0 |
-| `NR6012T150ME` | Taiyo Yuden | 6012 | 15 | –/330/396 | ≤0.8 | ≤0.79 | ≥18 |  | 6/8 | 0 |
-| `NR6012T220ME` | Taiyo Yuden | 6012 | 22 | –/530/636 | ≤0.76 | ≤0.63 | ≥12 |  | 6/8 | 0 |
-| `NR6012T2R5NE` | Taiyo Yuden | 6012 | 2.5 | –/90/108 | ≤2.1 | ≤1.73 | ≥45 |  | 6/8 | 0 |
-| `NR6012T330ME` | Taiyo Yuden | 6012 | 33 | –/700/840 | ≤0.59 | ≤0.53 | ≥8 |  | 6/8 | 0 |
-| `NR6012T470ME` | Taiyo Yuden | 6012 | 47 | –/1050/1260 | ≤0.52 | ≤0.46 | ≥6 |  | 6/8 | 0 |
-| `NR6012T4R0NE` | Taiyo Yuden | 6012 | 4 | –/105/126 | ≤1.8 | ≤1.57 | ≥39 |  | 6/8 | 0 |
-| `NR6012T5R3ME` | Taiyo Yuden | 6012 | 5.3 | –/125/150 | ≤1.5 | ≤1.4 | ≥34 |  | 6/8 | 0 |
-| `NR6012T680ME` | Taiyo Yuden | 6012 | 68 | –/1350/1620 | ≤0.44 | ≤0.41 | ≥3 |  | 6/8 | 0 |
-| `NR6012T6R8ME` | Taiyo Yuden | 6012 | 6.8 | –/165/198 | ≤1.3 | ≤1.18 | ≥30 |  | 6/8 | 0 |
-| `NR6020T0R8N` | Taiyo Yuden | 6020 | 0.8 | –/20/24 | ≤5.5 | ≤3.8 | ≥110 |  | 6/8 | 0 |
-| `NR6020T100M` | Taiyo Yuden | 6020 | 10 | –/125/150 | ≤1.7 | ≤1.4 | ≥18 |  | 6/8 | 0 |
-| `NR6020T1R5N` | Taiyo Yuden | 6020 | 1.5 | –/26/31.2 | ≤4 | ≤3.2 | ≥93 |  | 6/8 | 0 |
-| `NR6020T220M` | Taiyo Yuden | 6020 | 22 | –/290/348 | ≤1.05 | ≤0.95 | ≥11 |  | 6/8 | 0 |
-| `NR6020T2R2N` | Taiyo Yuden | 6020 | 2.2 | –/34/40.8 | ≤3.2 | ≤2.7 | ≥73 |  | 6/8 | 0 |
-| `NR6020T3R3N` | Taiyo Yuden | 6020 | 3.3 | –/40/48 | ≤2.8 | ≤2.6 | ≥55 |  | 6/8 | 0 |
-| `NR6020T4R7N` | Taiyo Yuden | 6020 | 4.7 | –/58/69.6 | ≤2.4 | ≤2 | ≥43 |  | 6/8 | 0 |
-| `NR6020T6R8N` | Taiyo Yuden | 6020 | 6.8 | –/85/102 | ≤2 | ≤1.8 | ≥30 |  | 6/8 | 0 |
-| `NR6028T0R9N` | Taiyo Yuden | 6028 | 0.9 | –/13/16.9 | ≤6.6 | ≤4.6 | ≥90 |  | 6/8 | 0 |
-| `NR6028T100M` | Taiyo Yuden | 6028 | 10 | –/65/84.5 | ≤1.9 | ≤1.9 | ≥20 |  | 6/8 | 0 |
-| `NR6028T101M` | Taiyo Yuden | 6028 | 100 | –/600/780 | ≤0.62 | ≤0.66 | ≥3 |  | 6/8 | 0 |
-| `NR6028T150M` | Taiyo Yuden | 6028 | 15 | –/95/123.5 | ≤1.6 | ≤1.8 | ≥17 |  | 6/8 | 0 |
-| `NR6028T1R5N` | Taiyo Yuden | 6028 | 1.5 | –/16/20.8 | ≤5 | ≤4.2 | ≥78 |  | 6/8 | 0 |
-| `NR6028T220M` | Taiyo Yuden | 6028 | 22 | –/135/175.5 | ≤1.3 | ≤1.4 | ≥12 |  | 6/8 | 0 |
-| `NR6028T2R2N` | Taiyo Yuden | NR6028 | 2.2 | –/20/26 | ≤4.2 | ≤3.7 | ≥68 |  | 6/8 | 0 |
-| `NR6028T330M` | Taiyo Yuden | 6028 | 33 | –/220/286 | ≤1.1 | ≤1.1 | ≥10 |  | 6/8 | 0 |
-| `NR6028T3R0N` | Taiyo Yuden | 6028 | 3 | –/23/29.9 | ≤3.6 | ≤3.4 | ≥55 |  | 6/8 | 0 |
-| `NR6028T470M` | Taiyo Yuden | 6028 | 47 | –/300/390 | ≤0.95 | ≤0.92 | ≥8 |  | 6/8 | 0 |
-| `NR6028T4R7M` | Taiyo Yuden | NR6028 | 4.7 | –/31/40.3 | ≤2.7 | ≤3 | ≥39 |  | 6/8 | 0 |
-| `NR6028T680M` | Taiyo Yuden | 6028 | 68 | –/420/546 | ≤0.76 | ≤0.77 | ≥5 |  | 6/8 | 0 |
-| `NR6028T6R0M` | Taiyo Yuden | NR6028 | 6 | –/40/52 | ≤2.5 | ≤2.5 | ≥30 |  | 6/8 | 0 |
-| `NR6045T100M` | Taiyo Yuden | NR6045 | 10 | –/47/61.1 | ≤3 | ≤2.5 | ≥12 |  | 6/8 | 0 |
-| `NR6045T101M` | Taiyo Yuden | 6045 | 100 | –/500/650 | ≤0.8 | ≤0.7 | ≥3 |  | 6/8 | 0 |
-| `NR6045T150M` | Taiyo Yuden | 6045 | 15 | –/77/100.1 | ≤2.3 | ≤1.9 | ≥10 |  | 6/8 | 0 |
-| `NR6045T1R0N` | Taiyo Yuden | 6045 | 1 | –/14/18.2 | ≤8.5 | ≤4.2 | ≥110 |  | 6/8 | 0 |
-| `NR6045T1R3N` | Taiyo Yuden | 6045 | 1.3 | –/16/20.8 | ≤8 | ≤4 | ≥95 |  | 6/8 | 0 |
-| `NR6045T1R8N` | Taiyo Yuden | 6045 | 1.8 | –/18/23.4 | ≤7 | ≤3.7 | ≥80 |  | 6/8 | 0 |
-| `NR6045T220M` | Taiyo Yuden | 6045 | 22 | –/115/149.5 | ≤1.9 | ≤1.5 | ≥7 |  | 6/8 | 0 |
-| `NR6045T2R3N` | Taiyo Yuden | 6045 | 2.3 | –/21/27.3 | ≤6 | ≤3.5 | ≥60 |  | 6/8 | 0 |
-| `NR6045T330M` | Taiyo Yuden | 6045 | 33 | –/145/188.5 | ≤1.5 | ≤1.4 | ≥6 |  | 6/8 | 0 |
-| `NR6045T3R0N` | Taiyo Yuden | 6045 | 3 | –/24/31.2 | ≤5 | ≤3.2 | ≥45 |  | 6/8 | 0 |
-| `NR6045T470M` | Taiyo Yuden | 6045 | 47 | –/220/286 | ≤1.3 | ≤1.1 | ≥5 |  | 6/8 | 0 |
-| `NR6045T4R5M` | Taiyo Yuden | 6045 | 4.5 | –/31/40.3 | ≤4 | ≤3 | ≥25 |  | 6/8 | 0 |
-| `NR6045T680M` | Taiyo Yuden | 6045 | 68 | –/330/429 | ≤1 | ≤0.9 | ≥4 |  | 6/8 | 0 |
-| `NR6045T6R3M` | Taiyo Yuden | 6045 | 6.3 | –/38/49.4 | ≤3.8 | ≤2.8 | ≥15 |  | 6/8 | 0 |
-| `NR8040T0R9N` | Taiyo Yuden | 8040 | 0.9 | –/6/7.8 | ≤11 | ≤7.8 | ≥85 |  | 6/8 | 0 |
-| `NR8040T100M` | Taiyo Yuden | 8040 | 10 | –/34/44.2 | ≤3.4 | ≤3.1 | ≥22 |  | 6/8 | 0 |
-| `NR8040T101M` | Taiyo Yuden | 8040 | 100 | –/290/377 | ≤1 | ≤1 | ≥6 |  | 6/8 | 0 |
-| `NR8040T150M` | Taiyo Yuden | 8040 | 15 | –/50/65 | ≤2.7 | ≤2.4 | ≥16 |  | 6/8 | 0 |
-| `NR8040T1R4N` | Taiyo Yuden | 8040 | 1.4 | –/7/9.1 | ≤9 | ≤7 | ≥63 |  | 6/8 | 0 |
-| `NR8040T220M` | Taiyo Yuden | 8040 | 22 | –/66/85.8 | ≤2.2 | ≤2.2 | ≥13 |  | 6/8 | 0 |
-| `NR8040T2R0N` | Taiyo Yuden | 8040 | 2 | –/9/11.7 | ≤7.4 | ≤6.3 | ≥50 |  | 6/8 | 0 |
-| `NR8040T330M` | Taiyo Yuden | 8040 | 33 | –/100/130 | ≤1.9 | ≤1.7 | ≥12 |  | 6/8 | 0 |
-| `NR8040T3R6N` | Taiyo Yuden | 8040 | 3.6 | –/15/19.5 | ≤5.3 | ≤4.9 | ≥34 |  | 6/8 | 0 |
-| `NR8040T470M` | Taiyo Yuden | 8040 | 47 | –/150/195 | ≤1.5 | ≤1.4 | ≥8 |  | 6/8 | 0 |
-| `NR8040T4R7N` | Taiyo Yuden | 8040 | 4.7 | –/18/23.4 | ≤4.7 | ≤4.1 | ≥30 |  | 6/8 | 0 |
-| `NR8040T680M` | Taiyo Yuden | 8040 | 68 | –/230/299 | ≤1.2 | ≤1.1 | ≥7 |  | 6/8 | 0 |
-| `NR8040T6R8N` | Taiyo Yuden | 8040 | 6.8 | –/25/32.5 | ≤4 | ≤3.7 | ≥24 |  | 6/8 | 0 |
-| `NRH2410T100MN` | Taiyo Yuden | 2410 | 10 | –/690/828 | 0.605 | 0.52 | ≥32 |  | 6/8 | 0 |
-| `NRH2410T150MN` | Taiyo Yuden | 2410 | 15 | –/1020/1224 | 0.52 | 0.43 | ≥27 |  | 6/8 | 0 |
-| `NRH2410T1R0NN4` | Taiyo Yuden | 2410 | 1 | –/70/84 | 1.95 | 1.64 | ≥106 |  | 6/8 | 0 |
-| `NRH2410T1R5MN` | Taiyo Yuden | 2410 | 1.5 | –/110/132 | 1.64 | 1.32 | ≥94 |  | 6/8 | 0 |
-| `NRH2410T220MN` | Taiyo Yuden | 2410 | 22 | –/1470/1764 | 0.405 | 0.34 | ≥22 |  | 6/8 | 0 |
-| `NRH2410T2R2MN` | Taiyo Yuden | 2410 | 2.2 | –/150/180 | 1.34 | 1.11 | ≥77 |  | 6/8 | 0 |
-| `NRH2410T3R3MN` | Taiyo Yuden | 2410 | 3.3 | –/220/264 | 1.14 | 0.89 | ≥56 |  | 6/8 | 0 |
-| `NRH2410T4R7MN` | Taiyo Yuden | 2410 | 4.7 | –/290/348 | 0.93 | 0.78 | ≥50 |  | 6/8 | 0 |
-| `NRH2410T6R8MN` | Taiyo Yuden | 2410 | 6.8 | –/410/492 | 0.765 | 0.65 | ≥43 |  | 6/8 | 0 |
-| `NRH2410TR68NN4` | Taiyo Yuden | 2410 | 0.68 | –/60/72 | 2.3 | 1.81 | ≥120 |  | 6/8 | 0 |
-| `NRH2412T100MNGH` | Taiyo Yuden | 2412 | 10 | –/600/720 | 0.9 | 0.51 | ≥29 |  | 6/8 | 0 |
-| `NRH2412T1R0NNGH` | Taiyo Yuden | 2412 | 1 | –/77/92.4 | 2.61 | 1.54 | ≥101 |  | 6/8 | 0 |
-| `NRH2412T1R5NNGH` | Taiyo Yuden | 2412 | 1.5 | –/100/120 | 2.29 | 1.39 | ≥89 |  | 6/8 | 0 |
-| `NRH2412T2R2MNGH` | Taiyo Yuden | NRH2412 | 2.2 | –/140/168 | 1.94 | 1.19 | ≥72 |  | 6/8 | 0 |
-| `NRH2412T3R3MNGH` | Taiyo Yuden | 2412 | 3.3 | –/225/270 | 1.6 | 0.89 | ≥56 |  | 6/8 | 0 |
-| `NRH2412T4R7MNGH` | Taiyo Yuden | 2412 | 4.7 | –/300/360 | 1.28 | 0.77 | ≥45 |  | 6/8 | 0 |
-| `NRH2412T6R8MNGH` | Taiyo Yuden | 2412 | 6.8 | –/420/504 | 1.1 | 0.635 | ≥34 |  | 6/8 | 0 |
-| `NRH2412TR47NNGJ` | Taiyo Yuden | 2412 | 0.47 | –/50/60 | 3.69 | 2.3 | ≥180 |  | 6/8 | 0 |
-| `NRH3010T100MN` | Taiyo Yuden | 3010 | 10 | –/350/420 | 0.65 | 0.78 | ≥34 |  | 6/8 | 0 |
-| `NRH3010T150MN` | Taiyo Yuden | 3010 | 15 | –/550/660 | 0.52 | 0.6 | ≥25 |  | 6/8 | 0 |
-| `NRH3010T1R2NN` | Taiyo Yuden | 3010 | 1.2 | –/65/78 | 1.74 | 1.85 | ≥120 |  | 6/8 | 0 |
-| `NRH3010T1R5NN` | Taiyo Yuden | 3010 | 1.5 | –/75/90 | 1.5 | 1.68 | ≥99 |  | 6/8 | 0 |
-| `NRH3010T220MN` | Taiyo Yuden | 3010 | 22 | –/770/924 | 0.44 | 0.51 | ≥22 |  | 6/8 | 0 |
-| `NRH3010T2R2MN` | Taiyo Yuden | 3010 | 2.2 | –/83/99.6 | 1.4 | 1.55 | ≥86 |  | 6/8 | 0 |
-| `NRH3010T330MN` | Taiyo Yuden | 3010 | 33 | –/1250/1500 | 0.36 | 0.44 | ≥20 |  | 6/8 | 0 |
-| `NRH3010T3R3MN` | Taiyo Yuden | 3010 | 3.3 | –/130/156 | 1.02 | 1.22 | ≥64 |  | 6/8 | 0 |
-| `NRH3010T470MN` | Taiyo Yuden | 3010 | 47 | –/2050/2460 | 0.3 | 0.32 | ≥17 |  | 6/8 | 0 |
-| `NRH3010T4R7MN` | Taiyo Yuden | 3010 | 4.7 | –/170/204 | 0.93 | 1.09 | ≥50 |  | 6/8 | 0 |
-| `NRH3010T6R8MN` | Taiyo Yuden | 3010 | 6.8 | –/250/300 | 0.75 | 0.92 | ≥44 |  | 6/8 | 0 |
-| `NRH3012T100MN` | Taiyo Yuden | 3012 | 10 | –/270/324 | 0.78 | 0.85 | ≥32 |  | 6/8 | 0 |
-| `NRH3012T150MN` | Taiyo Yuden | 3012 | 15 | –/450/540 | 0.65 | 0.68 | ≥26 |  | 6/8 | 0 |
-| `NRH3012T1R0NN` | Taiyo Yuden | 3012 | 1 | –/48/57.6 | 2.5 | 1.97 | ≥111 |  | 6/8 | 0 |
-| `NRH3012T1R5NN` | Taiyo Yuden | 3012 | 1.5 | –/55/66 | 1.9 | 1.75 | ≥95 |  | 6/8 | 0 |
-| `NRH3012T220MN` | Taiyo Yuden | 3012 | 22 | –/630/756 | 0.55 | 0.59 | ≥22 |  | 6/8 | 0 |
-| `NRH3012T2R2MN` | Taiyo Yuden | 3012 | 2.2 | –/75/90 | 1.75 | 1.6 | ≥78 |  | 6/8 | 0 |
-| `NRH3012T330MN` | Taiyo Yuden | 3012 | 33 | –/960/1152 | 0.43 | 0.51 | ≥18 |  | 6/8 | 0 |
-| `NRH3012T3R3MN` | Taiyo Yuden | 3012 | 3.3 | –/100/120 | 1.5 | 1.48 | ≥61 |  | 6/8 | 0 |
-| `NRH3012T470MN` | Taiyo Yuden | 3012 | 47 | –/1340/1608 | 0.38 | 0.43 | ≥16 |  | 6/8 | 0 |
-| `NRH3012T4R7MN` | Taiyo Yuden | 3012 | 4.7 | –/130/156 | 1.2 | 1.28 | ≥50 |  | 6/8 | 0 |
-| `NRH3012T6R8MN` | Taiyo Yuden | 3012 | 6.8 | –/190/228 | 0.91 | 1 | ≥43 |  | 6/8 | 0 |
-| `NRH3012TR47NN` | Taiyo Yuden | 3012 | 0.47 | –/33/39.6 | 3.2 | 2.28 | ≥160 |  | 6/8 | 0 |
-| `NRS2012T1R0NGJ` | Taiyo Yuden | 2012 | 1 | –/70/84 | 2.05 | 1.85 |  |  | 5/8 | 0 |
-| `NRS2012T1R5NGJ` | Taiyo Yuden | 2012 | 1.5 | –/90/108 | 1.8 | 1.65 |  |  | 5/8 | 0 |
-| `NRS2012T2R2MGJ` | Taiyo Yuden | 2012 | 2.2 | –/107/128.4 | 1.5 | 1.5 |  |  | 5/8 | 0 |
-| `NRS2012T3R3MGJ` | Taiyo Yuden | 2012 | 3.3 | –/190/228 | 1.15 | 1.1 |  |  | 5/8 | 0 |
-| `NRS2012T4R7MGJ` | Taiyo Yuden | 2012 | 4.7 | –/241/289.2 | 1.05 | 1 |  |  | 5/8 | 0 |
-| `NRS3015T100MNGH` | Taiyo Yuden | 3015 | 10 | –/220/264 | 0.75 | 0.84 | ≥28 |  | 6/8 | 0 |
-| `NRS3015T150MNGH` | Taiyo Yuden | 3015 | 15 | –/325/390 | 0.68 | 0.76 | ≥23 |  | 6/8 | 0 |
-| `NRS3015T1R0NNGH` | Taiyo Yuden | 3015 | 1 | –/30/36 | 2.4 | 2.35 | ≥100 |  | 6/8 | 0 |
-| `NRS3015T1R5NNGH` | Taiyo Yuden | 3015 | 1.5 | –/38/45.6 | 2.1 | 2.1 | ≥87 |  | 6/8 | 0 |
-| `NRS3015T220MNGH` | Taiyo Yuden | 3015 | 22 | –/520/624 | 0.54 | 0.53 | ≥20 |  | 6/8 | 0 |
-| `NRS3015T2R2MNGH` | Taiyo Yuden | NRS3015 | 2.2 | –/58/69.6 | 1.7 | 1.8 | ≥64 |  | 6/8 | 0 |
-| `NRS3015T330MNGH` | Taiyo Yuden | 3015 | 33 | –/780/936 | 0.44 | 0.49 | ≥18 |  | 6/8 | 0 |
-| `NRS3015T3R3MNGH` | Taiyo Yuden | 3015 | 3.3 | –/78/93.6 | 1.4 | 1.5 | ≥49 |  | 6/8 | 0 |
-| `NRS3015T470MNGH` | Taiyo Yuden | 3015 | 47 | –/1100/1320 | 0.38 | 0.38 | ≥17 |  | 6/8 | 0 |
-| `NRS3015T4R7MNGH` | Taiyo Yuden | 3015 | 4.7 | –/120/144 | 1.1 | 1.3 | ≥40 |  | 6/8 | 0 |
-| `NRS3015T6R8MNGH` | Taiyo Yuden | 3015 | 6.8 | –/160/192 | 0.92 | 1.1 | ≥36 |  | 6/8 | 0 |
-| `NRS4010T100MDGG` | Taiyo Yuden | 4010 | 10 | –/300/360 | 0.76 | 0.86 | ≥31 |  | 6/8 | 0 |
-| `NRS4010T150MDGG` | Taiyo Yuden | 4010 | 15 | –/430/516 | 0.635 | 0.7 | ≥24 |  | 6/8 | 0 |
-| `NRS4010T1R0NDGG` | Taiyo Yuden | 4010 | 1 | –/56/67.2 | 2.28 | 2.39 | ≥116 |  | 6/8 | 0 |
-| `NRS4010T220MDGG` | Taiyo Yuden | 4010 | 22 | –/570/684 | 0.54 | 0.6 | ≥19 |  | 6/8 | 0 |
-| `NRS4010T2R2MDGG` | Taiyo Yuden | 4010 | 2.2 | –/85/102 | 1.61 | 1.8 | ≥73 |  | 6/8 | 0 |
-| `NRS4010T330MDGG` | Taiyo Yuden | 4010 | 33 | –/900/1080 | 0.44 | 0.46 | ≥15 |  | 6/8 | 0 |
-| `NRS4010T3R3MDGG` | Taiyo Yuden | 4010 | 3.3 | –/100/120 | 1.3 | 1.7 | ≥58 |  | 6/8 | 0 |
-| `NRS4010T470MDGG` | Taiyo Yuden | 4010 | 47 | –/1250/1500 | 0.35 | 0.37 | ≥13 |  | 6/8 | 0 |
-| `NRS4010T4R7MDGG` | Taiyo Yuden | 4010 | 4.7 | –/140/168 | 1.1 | 1.45 | ≥47 |  | 6/8 | 0 |
-| `NRS4010T6R8MDGG` | Taiyo Yuden | 4010 | 6.8 | –/200/240 | 0.89 | 1.2 | ≥38 |  | 6/8 | 0 |
-| `NRS4012T100MDGJ` | Taiyo Yuden | 4012 | 10 | –/170/204 | 0.99 | 1.2 | ≥30 |  | 6/8 | 0 |
-| `NRS4012T150MDGJ` | Taiyo Yuden | 4012 | 15 | –/260/312 | 0.82 | 0.84 | ≥24 |  | 6/8 | 0 |
-| `NRS4012T1R0NDGG` | Taiyo Yuden | 4012 | 1 | –/42/50.4 | 2.9 | 2.67 | ≥100 |  | 6/8 | 0 |
-| `NRS4012T1R5NDGG` | Taiyo Yuden | 4012 | 1.5 | –/51/61.2 | 2.5 | 2.43 | ≥90 |  | 6/8 | 0 |
-| `NRS4012T220MDGJ` | Taiyo Yuden | NRS4012 | 22 | –/400/480 | 0.62 | 0.65 | ≥18 |  | 6/8 | 0 |
-| `NRS4012T2R2MDGJ` | Taiyo Yuden | 4012 | 2.2 | –/60/72 | 1.95 | 2.1 | ≥70 |  | 6/8 | 0 |
-| `NRS4012T330MDGJ` | Taiyo Yuden | 4012 | 33 | –/600/720 | 0.5 | 0.53 | ≥15 |  | 6/8 | 0 |
-| `NRS4012T3R3MDGJ` | Taiyo Yuden | 4012 | 3.3 | –/70/84 | 1.7 | 1.88 | ≥60 |  | 6/8 | 0 |
-| `NRS4012T470MDGJ` | Taiyo Yuden | 4012 | 47 | –/770/924 | 0.43 | 0.47 | ≥12 |  | 6/8 | 0 |
-| `NRS4012T4R7MDGJ` | Taiyo Yuden | 4012 | 4.7 | –/95/114 | 1.32 | 1.57 | ≥45 |  | 6/8 | 0 |
-| `NRS4012T6R8MDGJ` | Taiyo Yuden | 4012 | 6.8 | –/125/150 | 1.17 | 1.4 | ≥35 |  | 6/8 | 0 |
-| `NRS4018T100MDGJ` | Taiyo Yuden | NRS4018 | 10 | –/150/180 | 1.44 | 1.25 | ≥25 |  | 6/8 | 0 |
-| `NRS4018T101MDGJ` | Taiyo Yuden | 4018 | 100 | –/1450/1740 | 0.49 | 0.33 | ≥6.5 |  | 6/8 | 0 |
-| `NRS4018T150MDGJ` | Taiyo Yuden | 4018 | 15 | –/210/252 | 1.15 | 0.915 | ≥18 |  | 6/8 | 0 |
-| `NRS4018T151MDGJ` | Taiyo Yuden | 4018 | 150 | –/2300/2760 | 0.39 | 0.28 | ≥5.5 |  | 6/8 | 0 |
-| `NRS4018T1R0NDGJ` | Taiyo Yuden | 4018 | 1 | –/27/32.4 | 4.59 | 3.72 | ≥90 |  | 6/8 | 0 |
-| `NRS4018T1R5NDGJ` | Taiyo Yuden | 4018 | 1.5 | –/37/44.4 | 3.75 | 3 | ≥75 |  | 6/8 | 0 |
-| `NRS4018T220MDGJ` | Taiyo Yuden | NRS4018 | 22 | –/290/348 | 0.92 | 0.81 | ≥15 |  | 6/8 | 0 |
-| `NRS4018T221MDGJ` | Taiyo Yuden | 4018 | 220 | –/3800/4560 | 0.31 | 0.21 | ≥4 |  | 6/8 | 0 |
-| `NRS4018T2R2MDGJ` | Taiyo Yuden | NRS4018 | 2.2 | –/42/50.4 | 3.11 | 2.59 | ≥60 |  | 6/8 | 0 |
-| `NRS4018T330MDGJ` | Taiyo Yuden | 4018 | 33 | –/460/552 | 0.83 | 0.63 | ≥12 |  | 6/8 | 0 |
-| `NRS4018T3R3MDGJ` | Taiyo Yuden | NRS4018 | 3.3 | –/55/66 | 2.56 | 2.24 | ≥45 |  | 6/8 | 0 |
-| `NRS4018T470MDGJ` | Taiyo Yuden | 4018 | 47 | –/650/780 | 0.7 | 0.52 | ≥10 |  | 6/8 | 0 |
-| `NRS4018T4R7MDGJ` | Taiyo Yuden | NRS4018 | 4.7 | –/70/84 | 2.33 | 1.88 | ≥35 |  | 6/8 | 0 |
-| `NRS4018T680MDGJ` | Taiyo Yuden | 4018 | 68 | –/1000/1200 | 0.6 | 0.4 | ≥8.3 |  | 6/8 | 0 |
-| `NRS4018T6R8MDGJ` | Taiyo Yuden | 4018 | 6.8 | –/98/117.6 | 1.82 | 1.69 | ≥30 |  | 6/8 | 0 |
-| `NRS5010T100MMGF` | Taiyo Yuden | 5010 | 10 | –/250/300 | 0.97 | 0.95 | ≥23 |  | 6/8 | 0 |
-| `NRS5010T150MMGF` | Taiyo Yuden | 5010 | 15 | –/400/480 | 0.74 | 0.7 | ≥19 |  | 6/8 | 0 |
-| `NRS5010T1R0NMGF` | Taiyo Yuden | 5010 | 1 | –/70/84 | 2.51 | 2 | ≥95 |  | 6/8 | 0 |
-| `NRS5010T220MMGF` | Taiyo Yuden | 5010 | 22 | –/600/720 | 0.62 | 0.56 | ≥15 |  | 6/8 | 0 |
-| `NRS5010T2R2NMGF` | Taiyo Yuden | 5010 | 2.2 | –/105/126 | 1.71 | 1.6 | ≥65 |  | 6/8 | 0 |
-| `NRS5010T3R3MMGF` | Taiyo Yuden | 5010 | 3.3 | –/125/150 | 1.53 | 1.52 | ≥42 |  | 6/8 | 0 |
-| `NRS5010T4R7MMGF` | Taiyo Yuden | 5010 | 4.7 | –/145/174 | 1.34 | 1.39 | ≥37 |  | 6/8 | 0 |
-| `NRS5010T6R8MMGF` | Taiyo Yuden | 5010 | 6.8 | –/185/222 | 1.12 | 1.21 | ≥33 |  | 6/8 | 0 |
-| `NRS5012T100MMGF` | Taiyo Yuden | 5012 | 10 | –/420/504 | 1.55 | 1 | ≥26 |  | 6/8 | 0 |
-| `NRS5012T150MMGF` | Taiyo Yuden | 5012 | 15 | –/670/804 | 1.24 | 0.74 | ≥22 |  | 6/8 | 0 |
-| `NRS5012T1R0NMGF` | Taiyo Yuden | 5012 | 1 | –/53/63.6 | 4.67 | 2.75 | ≥100 |  | 6/8 | 0 |
-| `NRS5012T1R5NMGF` | Taiyo Yuden | 5012 | 1.5 | –/70/84 | 3.97 | 2.47 | ≥86 |  | 6/8 | 0 |
-| `NRS5012T2R2MMGF` | Taiyo Yuden | 5012 | 2.2 | –/85/102 | 3.51 | 2.3 | ≥70 |  | 6/8 | 0 |
-| `NRS5012T3R3MMGF` | Taiyo Yuden | 5012 | 3.3 | –/160/192 | 2.58 | 1.65 | ≥48 |  | 6/8 | 0 |
-| `NRS5012T4R7MMGF` | Taiyo Yuden | 5012 | 4.7 | –/180/216 | 2.32 | 1.56 | ≥40 |  | 6/8 | 0 |
-| `NRS5012T6R8MMGF` | Taiyo Yuden | 5012 | 6.8 | –/260/312 | 1.95 | 1.26 | ≥36 |  | 6/8 | 0 |
-| `NRS5014T100MMGG` | Taiyo Yuden | 5014 | 10 | –/200/240 | 1.6 | 1.25 | ≥27 |  | 6/8 | 0 |
-| `NRS5014T150MMGG` | Taiyo Yuden | 5014 | 15 | –/320/384 | 1.3 | 0.79 | ≥20 |  | 6/8 | 0 |
-| `NRS5014T1R2NMGG` | Taiyo Yuden | 5014 | 1.2 | –/45/54 | 4.2 | 3 | ≥86 |  | 6/8 | 0 |
-| `NRS5014T220MMGG` | Taiyo Yuden | 5014 | 22 | –/450/540 | 1 | 0.66 | ≥16 |  | 6/8 | 0 |
-| `NRS5014T2R2NMGG` | Taiyo Yuden | 5014 | 2.2 | –/65/78 | 3.1 | 2.4 | ≥56 |  | 6/8 | 0 |
-| `NRS5014T3R3NMGG` | Taiyo Yuden | 5014 | 3.3 | –/80/96 | 2.65 | 2.2 | ≥48 |  | 6/8 | 0 |
-| `NRS5014T4R7NMGG` | Taiyo Yuden | 5014 | 4.7 | –/100/120 | 2.4 | 1.9 | ≥41 |  | 6/8 | 0 |
-| `NRS5014T6R8MMGG` | Taiyo Yuden | 5014 | 6.8 | –/150/180 | 1.85 | 1.45 | ≥33 |  | 6/8 | 0 |
-| `NRS5014TR47NMGG` | Taiyo Yuden | 5014 | 0.47 | –/25/30 | 6.4 | 3.47 | ≥185 |  | 6/8 | 0 |
-| `NRS5020T100MMGJ` | Taiyo Yuden | NRS5020 | 10 | –/120/144 | 1.48 | 1.85 | ≥24 |  | 6/8 | 0 |
-| `NRS5020T101MMGJ` | Taiyo Yuden | 5020 | 100 | –/850/1020 | 0.51 | 0.45 | ≥7 |  | 6/8 | 0 |
-| `NRS5020T150MMGJ` | Taiyo Yuden | 5020 | 15 | –/165/198 | 1.26 | 1.48 | ≥20 |  | 6/8 | 0 |
-| `NRS5020T1R0NMGJ` | Taiyo Yuden | 5020 | 1 | –/21/25.2 | 4.5 | 3.71 | ≥81 |  | 6/8 | 0 |
-| `NRS5020T1R5NMGJ` | Taiyo Yuden | 5020 | 1.5 | –/26/31.2 | 3.8 | 3.54 | ≥68 |  | 6/8 | 0 |
-| `NRS5020T220MMGJ` | Taiyo Yuden | 5020 | 22 | –/260/312 | 1.1 | 1.23 | ≥17 |  | 6/8 | 0 |
-| `NRS5020T2R2NMGJ` | Taiyo Yuden | 5020 | 2.2 | –/35/42 | 3.2 | 3.2 | ≥57 |  | 6/8 | 0 |
-| `NRS5020T3R3NMGJ` | Taiyo Yuden | 5020 | 3.3 | –/48/57.6 | 2.7 | 3.08 | ≥46 |  | 6/8 | 0 |
-| `NRS5020T470MMGJ` | Taiyo Yuden | 5020 | 47 | –/435/522 | 0.75 | 0.61 | ≥12 |  | 6/8 | 0 |
-| `NRS5020T4R7MMGJ` | Taiyo Yuden | 5020 | 4.7 | –/60/72 | 2.27 | 2.37 | ≥37 |  | 6/8 | 0 |
-| `NRS5020T6R8MMGJ` | Taiyo Yuden | 5020 | 6.8 | –/90/108 | 1.85 | 2.2 | ≥30 |  | 6/8 | 0 |
-| `NRS5020TR47NMGJ` | Taiyo Yuden | 5020 | 0.47 | –/12/14.4 | 6.9 | 5.8 | ≥230 |  | 6/8 | 0 |
-| `NRS5024T100MMGJ` | Taiyo Yuden | 5024 | 10 | –/125/150 | 2.1 | 1.46 | ≥21 |  | 6/8 | 0 |
-| `NRS5024T150MMGJ` | Taiyo Yuden | 5024 | 15 | –/170/204 | 1.75 | 1.25 | ≥18 |  | 6/8 | 0 |
-| `NRS5024T1R0NMGJ` | Taiyo Yuden | 5024 | 1 | –/16/19.2 | 6.8 | 4.9 | ≥85 |  | 6/8 | 0 |
-| `NRS5024T1R5NMGJ` | Taiyo Yuden | 5024 | 1.5 | –/22/26.4 | 5.8 | 4.3 | ≥67 |  | 6/8 | 0 |
-| `NRS5024T220MMGJ` | Taiyo Yuden | 5024 | 22 | –/230/276 | 1.45 | 0.9 | ≥15 |  | 6/8 | 0 |
-| `NRS5024T2R2NMGJ` | Taiyo Yuden | 5024 | 2.2 | –/29/34.8 | 4.8 | 3.6 | ≥51 |  | 6/8 | 0 |
-| `NRS5024T330MMGJ` | Taiyo Yuden | 5024 | 33 | –/370/444 | 1.2 | 0.7 | ≥11 |  | 6/8 | 0 |
-| `NRS5024T3R3NMGJ` | Taiyo Yuden | 5024 | 3.3 | –/43/51.6 | 3.7 | 2.75 | ≥41 |  | 6/8 | 0 |
-| `NRS5024T4R7MMGJ` | Taiyo Yuden | 5024 | 4.7 | –/55/66 | 3.4 | 2.4 | ≥37 |  | 6/8 | 0 |
-| `NRS5024T6R8MMGJ` | Taiyo Yuden | 5024 | 6.8 | –/80/96 | 2.75 | 1.8 | ≥28 |  | 6/8 | 0 |
-| `NRS5030T100MMGJ` | Taiyo Yuden | 5030 | 10 | –/70/91 | 2.3 | 2 | ≥20 |  | 6/8 | 0 |
-| `NRS5030T150MMGJ` | Taiyo Yuden | 5030 | 15 | –/125/162.5 | 1.8 | 1.55 | ≥14 |  | 6/8 | 0 |
-| `NRS5030T1R0NMGJ` | Taiyo Yuden | NRS5030 | 1 | –/15/19.5 | 7.4 | 4.9 | ≥110 |  | 6/8 | 0 |
-| `NRS5030T220MMGJ` | Taiyo Yuden | 5030 | 22 | –/180/234 | 1.5 | 1.2 | ≥13 |  | 6/8 | 0 |
-| `NRS5030T2R2NMGJ` | Taiyo Yuden | NRS5030 | 2.2 | –/23/29.9 | 5 | 4.1 | ≥46 |  | 6/8 | 0 |
-| `NRS5030T330MMGJ` | Taiyo Yuden | 5030 | 33 | –/225/292.5 | 1.25 | 0.95 | ≥10 |  | 6/8 | 0 |
-| `NRS5030T3R3MMGJ` | Taiyo Yuden | NRS5030 | 3.3 | –/30/39 | 3.9 | 3.6 | ≥36 |  | 6/8 | 0 |
-| `NRS5030T470MMGJ` | Taiyo Yuden | 5030 | 47 | –/325/422.5 | 1.05 | 0.8 | ≥9 |  | 6/8 | 0 |
-| `NRS5030T4R7MMGJ` | Taiyo Yuden | 5030 | 4.7 | –/35/45.5 | 3.5 | 3 | ≥31 |  | 6/8 | 0 |
-| `NRS5030T6R8MMGJ` | Taiyo Yuden | 5030 | 6.8 | –/52/67.6 | 2.8 | 2.5 | ≥22 |  | 6/8 | 0 |
-| `NRS5030TR47NMGJ` | Taiyo Yuden | 5030 | 0.47 | –/10/13 | 9.4 | 5.9 | ≥185 |  | 6/8 | 0 |
-| `NRS5040T100MMGJ` | Taiyo Yuden | 5040 | 10 | –/56/72.8 | 2.47 | 2.21 | ≥18 |  | 6/8 | 0 |
-| `NRS5040T150MMGJ` | Taiyo Yuden | 5040 | 15 | –/80/104 | 2.15 | 1.92 | ≥13 |  | 6/8 | 0 |
-| `NRS5040T1R5NMGJ` | Taiyo Yuden | 5040 | 1.5 | –/17/22.1 | 6.53 | 4.73 | ≥60 |  | 6/8 | 0 |
-| `NRS5040T220MMGK` | Taiyo Yuden | 5040 | 22 | –/126/163.8 | 1.58 | 1.47 | ≥9 |  | 6/8 | 0 |
-| `NRS5040T2R2NMGJ` | Taiyo Yuden | 5040 | 2.2 | –/22/28.6 | 5.25 | 4.08 | ≥42 |  | 6/8 | 0 |
-| `NRS5040T330MMGJ` | Taiyo Yuden | 5040 | 33 | –/180/234 | 1.39 | 1.27 | ≥7 |  | 6/8 | 0 |
-| `NRS5040T3R3NMGJ` | Taiyo Yuden | NRS5040 | 3.3 | –/27/35.1 | 4.28 | 3.77 | ≥32 |  | 6/8 | 0 |
-| `NRS5040T470MMGJ` | Taiyo Yuden | 5040 | 47 | –/310/403 | 1.15 | 0.95 | ≥6 |  | 6/8 | 0 |
-| `NRS5040T4R7NMGK` | Taiyo Yuden | 5040 | 4.7 | –/29/37.7 | 3.47 | 3.5 | ≥28 |  | 6/8 | 0 |
-| `NRS5040T6R8MMGJ` | Taiyo Yuden | 5040 | 6.8 | –/49/63.7 | 2.91 | 2.47 | ≥21 |  | 6/8 | 0 |
-| `NRS6010T100MMGF` | Taiyo Yuden | 6010 | 10 | –/270/324 | 1.1 | 1.2 | ≥25 |  | 6/8 | 0 |
-| `NRS6010T1R5MMGF` | Taiyo Yuden | 6010 | 1.5 | –/90/108 | 2.65 | 2.15 | ≥77 |  | 6/8 | 0 |
-| `NRS6010T220MMGF` | Taiyo Yuden | 6010 | 22 | –/580/696 | 0.72 | 0.74 | ≥12 |  | 6/8 | 0 |
-| `NRS6010T2R2MMGF` | Taiyo Yuden | 6010 | 2.2 | –/110/132 | 2.12 | 1.95 | ≥56 |  | 6/8 | 0 |
-| `NRS6010T3R3MMGF` | Taiyo Yuden | 6010 | 3.3 | –/135/162 | 1.75 | 1.75 | ≥42 |  | 6/8 | 0 |
-| `NRS6010T4R7MMGF` | Taiyo Yuden | 6010 | 4.7 | –/165/198 | 1.47 | 1.6 | ≥36 |  | 6/8 | 0 |
-| `NRS6010T6R8MMGF` | Taiyo Yuden | 6010 | 6.8 | –/220/264 | 1.3 | 1.32 | ≥30 |  | 6/8 | 0 |
-| `NRS6012T100MMGJ` | Taiyo Yuden | 6012 | 10 | –/200/240 | 1.4 | 1.38 | ≥22 |  | 6/8 | 0 |
-| `NRS6012T101MMGJ` | Taiyo Yuden | 6012 | 100 | –/1670/2004 | 0.49 | 0.38 | ≥1 |  | 6/8 | 0 |
-| `NRS6012T150MMGJ` | Taiyo Yuden | 6012 | 15 | –/295/354 | 1.1 | 0.95 | ≥18 |  | 6/8 | 0 |
-| `NRS6012T1R0NMGJ` | Taiyo Yuden | 6012 | 1 | –/50/60 | 3.9 | 2.7 | ≥95 |  | 6/8 | 0 |
-| `NRS6012T1R5NMGG` | Taiyo Yuden | 6012 | 1.5 | –/67/80.4 | 3.5 | 2.3 | ≥69 |  | 6/8 | 0 |
-| `NRS6012T220MMGJ` | Taiyo Yuden | 6012 | 22 | –/465/558 | 0.9 | 0.75 | ≥12 |  | 6/8 | 0 |
-| `NRS6012T2R5NMGG` | Taiyo Yuden | 6012 | 2.5 | –/90/108 | 2.9 | 2.1 | ≥45 |  | 6/8 | 0 |
-| `NRS6012T330MMGJ` | Taiyo Yuden | 6012 | 33 | –/580/696 | 0.8 | 0.67 | ≥8 |  | 6/8 | 0 |
-| `NRS6012T3R3NMGG` | Taiyo Yuden | 6012 | 3.3 | –/105/126 | 2.5 | 1.95 | ≥42 |  | 6/8 | 0 |
-| `NRS6012T470MMGJ` | Taiyo Yuden | 6012 | 47 | –/965/1158 | 0.63 | 0.54 | ≥6 |  | 6/8 | 0 |
-| `NRS6012T4R7MMGG` | Taiyo Yuden | 6012 | 4.7 | –/125/150 | 2.1 | 1.75 | ≥36 |  | 6/8 | 0 |
-| `NRS6012T5R3MMGJ` | Taiyo Yuden | 6012 | 5.3 | –/125/150 | 1.75 | 1.75 | ≥34 |  | 6/8 | 0 |
-| `NRS6012T680MMGJ` | Taiyo Yuden | 6012 | 68 | –/1160/1392 | 0.56 | 0.45 | ≥3 |  | 6/8 | 0 |
-| `NRS6012T6R8MMGJ` | Taiyo Yuden | 6012 | 6.8 | –/165/198 | 1.6 | 1.6 | ≥30 |  | 6/8 | 0 |
-| `NRS6014T100MMGG` | Taiyo Yuden | 6014 | 10 | –/140/168 | 1.54 | 1.5 | ≥24 |  | 6/8 | 0 |
-| `NRS6014T150MMGG` | Taiyo Yuden | 6014 | 15 | –/210/252 | 1.3 | 1.28 | ≥20 |  | 6/8 | 0 |
-| `NRS6014T1R2NMGG` | Taiyo Yuden | 6014 | 1.2 | –/42/50.4 | 4.4 | 3.2 | ≥77 |  | 6/8 | 0 |
-| `NRS6014T220MMGG` | Taiyo Yuden | 6014 | 22 | –/300/360 | 1.1 | 1.09 | ≥16 |  | 6/8 | 0 |
-| `NRS6014T2R2NMGG` | Taiyo Yuden | 6014 | 2.2 | –/55/66 | 3.5 | 2.6 | ≥61 |  | 6/8 | 0 |
-| `NRS6014T3R3NMGG` | Taiyo Yuden | 6014 | 3.3 | –/75/90 | 2.6 | 2.2 | ≥41 |  | 6/8 | 0 |
-| `NRS6014T4R7MMGG` | Taiyo Yuden | 6014 | 4.7 | –/90/108 | 2.17 | 1.95 | ≥36 |  | 6/8 | 0 |
-| `NRS6014T6R8MMGG` | Taiyo Yuden | 6014 | 6.8 | –/115/138 | 1.88 | 1.7 | ≥30 |  | 6/8 | 0 |
-| `NRS6020T0R8NMGG` | Taiyo Yuden | 6020 | 0.8 | –/20/24 | 7.4 | 4.8 | ≥110 |  | 6/8 | 0 |
-| `NRS6020T100MMGG` | Taiyo Yuden | 6020 | 10 | –/125/150 | 2.24 | 1.7 | ≥18 |  | 6/8 | 0 |
-| `NRS6020T1R5NMGJ` | Taiyo Yuden | 6020 | 1.5 | –/26/31.2 | 5.3 | 4.2 | ≥93 |  | 6/8 | 0 |
-| `NRS6020T220MMGG` | Taiyo Yuden | 6020 | 22 | –/290/348 | 1.47 | 1.1 | ≥11 |  | 6/8 | 0 |
-| `NRS6020T2R2NMGJ` | Taiyo Yuden | 6020 | 2.2 | –/34/40.8 | 4 | 3.4 | ≥73 |  | 6/8 | 0 |
-| `NRS6020T3R3NMGJ` | Taiyo Yuden | 6020 | 3.3 | –/40/48 | 3.4 | 3.1 | ≥55 |  | 6/8 | 0 |
-| `NRS6020T4R7NMGJ` | Taiyo Yuden | 6020 | 4.7 | –/58/69.6 | 2.8 | 2.5 | ≥43 |  | 6/8 | 0 |
-| `NRS6020T6R8NMGJ` | Taiyo Yuden | 6020 | 6.8 | –/85/102 | 2.6 | 2.1 | ≥30 |  | 6/8 | 0 |
-| `NRS6028T0R9NMGJ` | Taiyo Yuden | 6028 | 0.9 | –/13/16.9 | 7.9 | 5.2 | ≥90 |  | 6/8 | 0 |
-| `NRS6028T100MMGK` | Taiyo Yuden | 6028 | 10 | –/65/84.5 | 2.2 | 2.2 | ≥20 |  | 6/8 | 0 |
-| `NRS6028T101MMGJ` | Taiyo Yuden | 6028 | 100 | –/600/780 | 0.75 | 0.75 | ≥3 |  | 6/8 | 0 |
-| `NRS6028T150MMGJ` | Taiyo Yuden | 6028 | 15 | –/95/123.5 | 1.9 | 1.9 | ≥17 |  | 6/8 | 0 |
-| `NRS6028T1R5NMGJ` | Taiyo Yuden | 6028 | 1.5 | –/16/20.8 | 6.1 | 4.7 | ≥78 |  | 6/8 | 0 |
-| `NRS6028T220MMGJ` | Taiyo Yuden | 6028 | 22 | –/135/175.5 | 1.6 | 1.6 | ≥12 |  | 6/8 | 0 |
-| `NRS6028T2R2NMGJ` | Taiyo Yuden | 6028 | 2.2 | –/20/26 | 5.1 | 4.2 | ≥68 |  | 6/8 | 0 |
-| `NRS6028T330MMGJ` | Taiyo Yuden | 6028 | 33 | –/220/286 | 1.3 | 1.25 | ≥10 |  | 6/8 | 0 |
-| `NRS6028T3R0NMGJ` | Taiyo Yuden | 6028 | 3 | –/23/29.9 | 4.3 | 3.9 | ≥55 |  | 6/8 | 0 |
-| `NRS6028T470MMGJ` | Taiyo Yuden | 6028 | 47 | –/300/390 | 1.15 | 1.05 | ≥8 |  | 6/8 | 0 |
-| `NRS6028T4R7MMGK` | Taiyo Yuden | 6028 | 4.7 | –/31/40.3 | 3.3 | 3.4 | ≥39 |  | 6/8 | 0 |
-| `NRS6028T680MMGJ` | Taiyo Yuden | 6028 | 68 | –/420/546 | 0.95 | 0.88 | ≥5 |  | 6/8 | 0 |
-| `NRS6028T6R8MMGJ` | Taiyo Yuden | 6028 | 6.8 | –/43/55.9 | 3 | 2.9 | ≥25 |  | 6/8 | 0 |
-| `NRS6045T100MMGK` | Taiyo Yuden | 6045 | 10 | –/46/59.8 | 3.6 | 2.8 | ≥12 |  | 6/8 | 0 |
-| `NRS6045T101MMGK` | Taiyo Yuden | 6045 | 100 | –/466/605.8 | 1.2 | 0.9 | ≥3 |  | 6/8 | 0 |
-| `NRS6045T150MMGK` | Taiyo Yuden | 6045 | 15 | –/70/91 | 3 | 2.3 | ≥10 |  | 6/8 | 0 |
-| `NRS6045T1R0NMGK` | Taiyo Yuden | 6045 | 1 | –/14/18.2 | 11 | 5.2 | ≥110 |  | 6/8 | 0 |
-| `NRS6045T1R3NMGK` | Taiyo Yuden | 6045 | 1.3 | –/16/20.8 | 9.3 | 4.8 | ≥95 |  | 6/8 | 0 |
-| `NRS6045T1R5NMGK` | Taiyo Yuden | 6045 | 1.5 | –/16/20.8 | 9.3 | 4.8 | ≥95 |  | 6/8 | 0 |
-| `NRS6045T1R8NMGK` | Taiyo Yuden | 6045 | 1.8 | –/19/24.7 | 8.1 | 4.4 | ≥80 |  | 6/8 | 0 |
-| `NRS6045T220MMGK` | Taiyo Yuden | 6045 | 22 | –/107/139.1 | 2.4 | 1.9 | ≥7 |  | 6/8 | 0 |
-| `NRS6045T2R2NMGK` | Taiyo Yuden | 6045 | 2.2 | –/22/28.6 | 7.3 | 4.1 | ≥60 |  | 6/8 | 0 |
-| `NRS6045T2R3NMGK` | Taiyo Yuden | 6045 | 2.3 | –/22/28.6 | 7.3 | 4.1 | ≥60 |  | 6/8 | 0 |
-| `NRS6045T330MMGK` | Taiyo Yuden | 6045 | 33 | –/141/183.3 | 2 | 1.6 | ≥6 |  | 6/8 | 0 |
-| `NRS6045T3R0NMGK` | Taiyo Yuden | 6045 | 3 | –/24/31.2 | 6.5 | 4 | ≥45 |  | 6/8 | 0 |
-| `NRS6045T3R3NMGK` | Taiyo Yuden | 6045 | 3.3 | –/24/31.2 | 6.5 | 4 | ≥45 |  | 6/8 | 0 |
-| `NRS6045T470MMGK` | Taiyo Yuden | 6045 | 47 | –/211/274.3 | 1.6 | 1.35 | ≥5 |  | 6/8 | 0 |
-| `NRS6045T4R5MMGK` | Taiyo Yuden | 6045 | 4.5 | –/30/39 | 5.4 | 3.6 | ≥25 |  | 6/8 | 0 |
-| `NRS6045T4R7NMGK` | Taiyo Yuden | 6045 | 4.7 | –/30/39 | 5.4 | 3.6 | ≥25 |  | 6/8 | 0 |
-| `NRS6045T680MMGK` | Taiyo Yuden | 6045 | 68 | –/304/395.2 | 1.3 | 1.1 | ≥4 |  | 6/8 | 0 |
-| `NRS6045T6R3MMGK` | Taiyo Yuden | 6045 | 6.3 | –/36/46.8 | 4.3 | 3.3 | ≥15 |  | 6/8 | 0 |
-| `NRS6045T6R8MMGK` | Taiyo Yuden | 6045 | 6.8 | –/36/46.8 | 4.3 | 3.3 | ≥15 |  | 6/8 | 0 |
-| `NRS8030T100MJGJ` | Taiyo Yuden | 8030 | 10 | –/33/42.9 | 2.9 | 3.6 | ≥27 |  | 6/8 | 0 |
-| `NRS8030T150MJGJ` | Taiyo Yuden | 8030 | 15 | –/60/78 | 2.3 | 2.6 | ≥20 |  | 6/8 | 0 |
-| `NRS8030T1R0NJGJ` | Taiyo Yuden | 8030 | 1 | –/9/11.7 | 9.3 | 7.6 | ≥120 |  | 6/8 | 0 |
-| `NRS8030T1R5NJGJ` | Taiyo Yuden | 8030 | 1.5 | –/12/15.6 | 7.8 | 6.4 | ≥80 |  | 6/8 | 0 |
-| `NRS8030T220MJGJ` | Taiyo Yuden | 8030 | 22 | –/70/91 | 2.2 | 2.3 | ≥16 |  | 6/8 | 0 |
-| `NRS8030T2R2NJGJ` | Taiyo Yuden | 8030 | 2.2 | –/15/19.5 | 6.1 | 5.6 | ≥60 |  | 6/8 | 0 |
-| `NRS8030T330MJGJ` | Taiyo Yuden | 8030 | 33 | –/120/156 | 1.6 | 1.8 | ≥13 |  | 6/8 | 0 |
-| `NRS8030T3R3MJGJ` | Taiyo Yuden | 8030 | 3.3 | –/19/24.7 | 5.2 | 5.1 | ≥50 |  | 6/8 | 0 |
-| `NRS8030T470MJGJ` | Taiyo Yuden | 8030 | 47 | –/170/221 | 1.4 | 1.5 | ≥11 |  | 6/8 | 0 |
-| `NRS8030T4R7MJGJ` | Taiyo Yuden | 8030 | 4.7 | –/22/28.6 | 4.4 | 4.7 | ≥40 |  | 6/8 | 0 |
-| `NRS8030T6R8MJGJ` | Taiyo Yuden | 8030 | 6.8 | –/29/37.7 | 3.6 | 4 | ≥32 |  | 6/8 | 0 |
-| `NRS8040T0R9NJGJ` | Taiyo Yuden | 8040 | 0.9 | –/6/7.8 | 14 | 9.6 | ≥85 |  | 6/8 | 0 |
-| `NRS8040T100MJGJ` | Taiyo Yuden | 8040 | 10 | –/34/44.2 | 4.1 | 3.5 | ≥22 |  | 6/8 | 0 |
-| `NRS8040T101MJGK` | Taiyo Yuden | 8040 | 100 | –/280/364 | 1.3 | 1.1 | ≥6 |  | 6/8 | 0 |
-| `NRS8040T150MJGJ` | Taiyo Yuden | 8040 | 15 | –/50/65 | 3.2 | 3 | ≥16 |  | 6/8 | 0 |
-| `NRS8040T151MJGK` | Taiyo Yuden | 8040 | 150 | –/420/546 | 0.98 | 0.89 | ≥5 |  | 6/8 | 0 |
-| `NRS8040T1R0NJGJ` | Taiyo Yuden | 8040 | 1 | –/6/7.8 | 14 | 9.6 | ≥85 |  | 6/8 | 0 |
-| `NRS8040T1R4NJGJ` | Taiyo Yuden | 8040 | 1.4 | –/7/9.1 | 11 | 8.4 | ≥63 |  | 6/8 | 0 |
-| `NRS8040T1R5NJGJ` | Taiyo Yuden | 8040 | 1.5 | –/7/9.1 | 11 | 8.4 | ≥63 |  | 6/8 | 0 |
-| `NRS8040T220MJGJ` | Taiyo Yuden | 8040 | 22 | –/66/85.8 | 2.7 | 2.6 | ≥13 |  | 6/8 | 0 |
-| `NRS8040T221MJGK` | Taiyo Yuden | 8040 | 220 | –/620/806 | 0.8 | 0.74 | ≥4 |  | 6/8 | 0 |
-| `NRS8040T2R0NJGJ` | Taiyo Yuden | 8040 | 2 | –/9/11.7 | 9.2 | 7.6 | ≥50 |  | 6/8 | 0 |
-| `NRS8040T2R2NJGJ` | Taiyo Yuden | 8040 | 2.2 | –/9/11.7 | 9.2 | 7.6 | ≥50 |  | 6/8 | 0 |
-| `NRS8040T330MJGK` | Taiyo Yuden | 8040 | 33 | –/100/130 | 2.3 | 1.9 | ≥12 |  | 6/8 | 0 |
-| `NRS8040T3R3NJGJ` | Taiyo Yuden | 8040 | 3.3 | –/15/19.5 | 6.8 | 6 | ≥34 |  | 6/8 | 0 |
-| `NRS8040T3R6NJGJ` | Taiyo Yuden | 8040 | 3.6 | –/15/19.5 | 6.8 | 6 | ≥34 |  | 6/8 | 0 |
-| `NRS8040T470MJGK` | Taiyo Yuden | 8040 | 47 | –/140/182 | 1.8 | 1.6 | ≥8 |  | 6/8 | 0 |
-| `NRS8040T4R7NJGJ` | Taiyo Yuden | NRS8040 | 4.7 | –/18/23.4 | 5.9 | 5.2 | ≥30 |  | 6/8 | 0 |
-| `NRS8040T680MJGK` | Taiyo Yuden | 8040 | 68 | –/210/273 | 1.5 | 1.3 | ≥7 |  | 6/8 | 0 |
-| `NRS8040T6R8NJGJ` | Taiyo Yuden | 8040 | 6.8 | –/25/32.5 | 4.8 | 4.4 | ≥24 |  | 6/8 | 0 |
-| `NRV2010T1R0NGF` | Taiyo Yuden | 2010 | 1 | –/80/96 | 1.7 | 1.85 |  |  | 5/8 | 0 |
-| `NRV2010T1R5MGF` | Taiyo Yuden | 2010 | 1.5 | –/100/120 | 1.45 | 1.65 |  |  | 5/8 | 0 |
-| `NRV2010T2R2MGF` | Taiyo Yuden | NRV2010 | 2.2 | –/175/210 | 1.2 | 1.2 |  |  | 5/8 | 0 |
-| `NRV2010T3R3MGF` | Taiyo Yuden | 2010 | 3.3 | –/250/300 | 0.95 | 1.1 |  |  | 5/8 | 0 |
-| `NRV2010T4R7MGF` | Taiyo Yuden | 2010 | 4.7 | –/320/384 | 0.81 | 0.93 |  |  | 5/8 | 0 |
-| `NRV2010TR47NGF` | Taiyo Yuden | 2010 | 0.47 | –/52/62.4 | 2.25 | 2.3 |  |  | 5/8 | 0 |
-| `NRV2010TR68NGF` | Taiyo Yuden | 2010 | 0.68 | –/60/72 | 2 | 2.1 |  |  | 5/8 | 0 |
-| `NRV2012T1R0NGF` | Taiyo Yuden | 2012 | 1 | –/73/87.6 | 2.35 | 1.83 |  |  | 5/8 | 0 |
-| `NRV2012T1R5NGF` | Taiyo Yuden | 2012 | 1.5 | –/100/120 | 1.95 | 1.55 |  |  | 5/8 | 0 |
-| `NRV2012T2R2MGF` | Taiyo Yuden | 2012 | 2.2 | –/129/154.8 | 1.7 | 1.35 |  |  | 5/8 | 0 |
-| `NRV2012T3R3MGF` | Taiyo Yuden | 2012 | 3.3 | –/227/272.4 | 1.35 | 1.04 |  |  | 5/8 | 0 |
-| `NRV2012T4R7MGF` | Taiyo Yuden | 2012 | 4.7 | –/325/390 | 1.15 | 0.85 |  |  | 5/8 | 0 |
-| `NRV3012T100M` | Taiyo Yuden | 3012 | 10 | –/470/564 | 0.99 | 0.64 | ≥32 |  | 6/8 | 0 |
-| `NRV3012T1R0N` | Taiyo Yuden | 3012 | 1 | –/65/78 | 3 | 1.97 | ≥110 |  | 6/8 | 0 |
-| `NRV3012T1R5N` | Taiyo Yuden | 3012 | 1.5 | –/75/90 | 2.5 | 1.61 | ≥92 |  | 6/8 | 0 |
-| `NRV3012T2R2M` | Taiyo Yuden | 3012 | 2.2 | –/120/144 | 2.1 | 1.33 | ≥70 |  | 6/8 | 0 |
-| `NRV3012T3R3M` | Taiyo Yuden | 3012 | 3.3 | –/150/180 | 1.9 | 1.26 | ≥55 |  | 6/8 | 0 |
-| `NRV3012T4R7M` | Taiyo Yuden | 3012 | 4.7 | –/190/228 | 1.5 | 1.04 | ≥48 |  | 6/8 | 0 |
-| `NRV3012T6R8M` | Taiyo Yuden | 3012 | 6.8 | –/300/360 | 1.2 | 0.8 | ≥40 |  | 6/8 | 0 |
-| `SPM5030T-4R7M-HZ` | TDK | SPM5030-HZ | 4.7 | –/45/49.5 | 4 | 4.7 | ≥23.4 | extended C435271 | 7/8 | 0 |
-| `VLS5045EX-100M` | TDK | VLS5045EX | 10 | 42.7/61/79.3 | ≤3.1 | 2.5 | ≥20.2 | extended C404485 | 7/8 | 0 |
-| `VLS6045EX-100M` | TDK | VLS6045EX | 10 | 32.9/47/61.1 | ≤3.9 | 3.4 | ≥22.6 | extended C360734 | 7/8 | 0 |
-| `IHLP2020CZER1R0M01` | Vishay Dale | IHLP-2020 | 1 | –/13.1/13.7 | 12 | 9.2 | 59 |  | 8/8 | 2 |
-| `IHLP2020CZER1R5M01` | Vishay Dale | IHLP-2020 | 1.5 | –/19.7/20.7 | 11 | 7.2 | 42 |  | 8/8 | 2 |
-| `IHLP2020CZER2R2M01` | Vishay Dale | IHLP-2020 | 2.2 | –/27.8/29.2 | 10 | 5.8 | 39 |  | 8/8 | 2 |
-| `IHLP2020CZER3R3M01` | Vishay Dale | IHLP-2020 | 3.3 | –/52.1/54.7 | 8.5 | 5 | 31 | extended C553993 | 8/8 | 2 |
-| `IHLP2020CZER4R7M01` | Vishay Dale | IHLP-2020 | 4.7 | –/73.8/77.5 | 8.2 | 3.5 | 25 | extended C845006 | 8/8 | 2 |
-| `IHLP2020CZERR22M01` | Vishay Dale | IHLP-2020 | 0.22 | –/4.3/4.52 | 21 | 15.5 | 160 |  | 8/8 | 2 |
-| `IHLP2020CZERR33M01` | Vishay Dale | IHLP-2020 | 0.33 | –/5.7/6.1 | 19 | 13.7 | 128 |  | 8/8 | 2 |
-| `IHLP2020CZERR47M01` | Vishay Dale | IHLP-2020 | 0.47 | –/6.7/7.04 | 16 | 12.2 | 84 |  | 8/8 | 2 |
-| `IHLP2020CZERR68M01` | Vishay Dale | IHLP-2020 | 0.68 | –/8.53/8.96 | 13.5 | 10.2 | 80 |  | 8/8 | 2 |
-| `IHLP2020CZERR82M01` | Vishay Dale | IHLP-2020 | 0.82 | –/11.3/11.9 | 13 | 9.3 | 73 |  | 8/8 | 2 |
-| `IHLP2525CZER100M01` | Vishay Dale | IHLP-2525 | 10 | –/102/105 | 7 | 3 | 16 | extended C540965 | 8/8 | 2 |
-| `IHLP2525CZER1R0M01` | Vishay Dale | IHLP-2525 | 1 | –/9/10 | 22 | 11 | 55 |  | 8/8 | 2 |
-| `IHLP2525CZER1R5M01` | Vishay Dale | IHLP-2525 | 1.5 | –/14/15 | 18 | 9 | 40 |  | 8/8 | 2 |
-| `IHLP2525CZER2R2M01` | Vishay Dale | IHLP-2525 | 2.2 | –/18/20 | 14 | 8 | 38 | extended C540967 | 8/8 | 2 |
-| `IHLP2525CZER3R3M01` | Vishay Dale | IHLP-2525 | 3.3 | –/28/30 | 13.5 | 6 | 30 | extended C506574 | 8/8 | 2 |
-| `IHLP2525CZER4R7M01` | Vishay Dale | IHLP-2525 | 4.7 | –/37/40 | 10 | 5.5 | 25 | extended C553961 | 8/8 | 2 |
-| `IHLP2525CZER6R8M01` | Vishay Dale | IHLP-2525 | 6.8 | –/54/60 | 8 | 4.5 | 21 |  | 8/8 | 2 |
-| `IHLP2525CZER8R2M01` | Vishay Dale | IHLP-2525 | 8.2 | –/64/68 | 7.5 | 4 | 17 |  | 8/8 | 2 |
-| `IHLP2525CZERR22M01` | Vishay Dale | IHLP-2525 | 0.22 | –/2.5/2.8 | 40 | 23 | 126 |  | 8/8 | 2 |
-| `IHLP2525CZERR33M01` | Vishay Dale | IHLP-2525 | 0.33 | –/3.5/3.9 | 30 | 20 | 100 |  | 8/8 | 2 |
-| `IHLP2525CZERR47M01` | Vishay Dale | IHLP-2525 | 0.47 | –/4/4.2 | 26 | 17.5 | 75 |  | 8/8 | 2 |
-| `IHLP2525CZERR68M01` | Vishay Dale | IHLP-2525 | 0.68 | –/5/5.5 | 25 | 15.5 | 62 |  | 8/8 | 2 |
-| `IHLP2525CZERR82M01` | Vishay Dale | IHLP-2525 | 0.82 | –/6.7/8 | 24 | 13 | 60 |  | 8/8 | 2 |
-| `744393465100` | Würth Elektronik | WE-XHMI 6060 | 10 | –/18/19.4 | 9.9 | ≤10 | 12 | extended C49303197 | 7/8 | 2 |
-| `744393465150` | Würth Elektronik | WE-XHMI 6060 | 15 | –/28.6/31.1 | 7.8 | ≤8.5 | 8 | extended C49303145 | 7/8 | 2 |
+| MPN | Maker | Package | L µH | DCR mΩ | Isat A | Isat rated A | Irms A | Irms rated A | SRF MHz | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `AOTA-B201610S3R3-101-T` | Abracon LLC | AOTA-B201610S | 3.3 | –/115/140 | 2.8 | ≤2.4 | 2.3 | ≤2.1 | ≥21 |  | 7/8 | 0 |
+| `ASPI-0630LR-4R7M-T15` | Abracon LLC | ASPI-0630LR | 4.7 | ≤35 | 6.5 |  | 5.5 |  |  | extended C2052652 | 6/8 | 0 |
+| `SRN1060-100M` | Bourns | 1060 | 10 | ≤29 | 5.2 |  | 5.4 |  | 14 |  | 6/8 | 0 |
+| `SRN1060-101M` | Bourns | 1060 | 100 | ≤210 | 1.7 |  | 1.7 |  | 4 |  | 6/8 | 0 |
+| `SRN1060-151M` | Bourns | 1060 | 150 | ≤300 | 1.35 |  | 1.25 |  | 3.5 |  | 6/8 | 0 |
+| `SRN1060-180M` | Bourns | 1060 | 18 | ≤43 | 3.8 |  | 3.85 |  | 10 |  | 6/8 | 0 |
+| `SRN1060-220M` | Bourns | 1060 | 22 | ≤53 | 3.4 |  | 3.4 |  | 8 |  | 6/8 | 0 |
+| `SRN1060-221M` | Bourns | 1060 | 220 | ≤460 | 1.2 |  | 1 |  | 3 |  | 6/8 | 0 |
+| `SRN1060-330M` | Bourns | 1060 | 33 | ≤72 | 2.8 |  | 3.15 |  | 7 |  | 6/8 | 0 |
+| `SRN1060-331M` | Bourns | 1060 | 330 | ≤620 | 0.9 |  | 0.9 |  | 2.5 |  | 6/8 | 0 |
+| `SRN1060-470M` | Bourns | 1060 | 47 | ≤110 | 2.3 |  | 2.5 |  | 6 |  | 6/8 | 0 |
+| `SRN1060-471M` | Bourns | 1060 | 470 | ≤950 | 0.8 |  | 0.8 |  | 2 |  | 6/8 | 0 |
+| `SRN4018TA-100M` | Bourns | 4018 | 10 | 120/150/180 | 1.5 |  | 1.5 |  | 35 |  | 7/8 | 0 |
+| `SRN4018TA-101M` | Bourns | 4018 | 100 | 1104/1380/1656 | 0.45 |  | 0.45 |  | 8 |  | 7/8 | 0 |
+| `SRN4018TA-150M` | Bourns | 4018 | 15 | 152/190/228 | 1.1 |  | 1.1 |  | 25 |  | 7/8 | 0 |
+| `SRN4018TA-151M` | Bourns | 4018 | 150 | 1576/1970/2364 | 0.35 |  | 0.35 |  | 5 |  | 7/8 | 0 |
+| `SRN4018TA-1R0M` | Bourns | 4018 | 1 | 21.6/27/32.4 | 4 |  | 3.7 |  | 160 |  | 7/8 | 0 |
+| `SRN4018TA-1R2M` | Bourns | 4018 | 1.2 | 22.4/28/33.6 | 3.6 |  | 3.5 |  | 150 |  | 7/8 | 0 |
+| `SRN4018TA-1R5M` | Bourns | 4018 | 1.5 | 25.6/32/38.4 | 3.3 |  | 3.3 |  | 110 |  | 7/8 | 0 |
+| `SRN4018TA-220M` | Bourns | 4018 | 22 | 232/290/348 | 0.9 |  | 0.9 |  | 20 |  | 7/8 | 0 |
+| `SRN4018TA-221M` | Bourns | 4018 | 220 | 2400/3000/3600 | 0.3 |  | 0.3 |  | 5 |  | 7/8 | 0 |
+| `SRN4018TA-2R2M` | Bourns | 4018 | 2.2 | 33.6/42/50.4 | 3 |  | 2.9 |  | 70 |  | 7/8 | 0 |
+| `SRN4018TA-330M` | Bourns | 4018 | 33 | 324/405/486 | 0.75 |  | 0.75 |  | 12 |  | 7/8 | 0 |
+| `SRN4018TA-3R3M` | Bourns | 4018 | 3.3 | 44/55/66 | 2.3 |  | 2.3 |  | 60 |  | 7/8 | 0 |
+| `SRN4018TA-470M` | Bourns | 4018 | 47 | 440/550/660 | 0.6 |  | 0.6 |  | 10 |  | 7/8 | 0 |
+| `SRN4018TA-4R7M` | Bourns | 4018 | 4.7 | 56/70/84 | 2 |  | 2 |  | 50 |  | 7/8 | 0 |
+| `SRN4018TA-680M` | Bourns | 4018 | 68 | 712/890/1068 | 0.55 |  | 0.55 |  | 10 |  | 7/8 | 0 |
+| `SRN4018TA-6R8M` | Bourns | 4018 | 6.8 | 78.4/98/117.6 | 1.7 |  | 1.7 |  | 40 |  | 7/8 | 0 |
+| `SRN5020TA-100M` | Bourns | 5020 | 10 | 88/110/132 | 1.7 |  | 1.6 |  | 41 |  | 7/8 | 0 |
+| `SRN5020TA-120M` | Bourns | 5020 | 12 | 108/135/162 | 1.4 |  | 1.4 |  | 36 |  | 7/8 | 0 |
+| `SRN5020TA-150M` | Bourns | 5020 | 15 | 132/165/198 | 1.3 |  | 1.25 |  | 32 |  | 7/8 | 0 |
+| `SRN5020TA-180M` | Bourns | 5020 | 18 | 152/190/228 | 1.2 |  | 1.17 |  | 28 |  | 7/8 | 0 |
+| `SRN5020TA-1R0Y` | Bourns | 5020 | 1 | 16/20/24 | 5 |  | 4.1 |  | 143 |  | 7/8 | 0 |
+| `SRN5020TA-1R2Y` | Bourns | 5020 | 1.2 | 16/20/24 | 4.8 |  | 3.8 |  | 132 |  | 7/8 | 0 |
+| `SRN5020TA-1R5Y` | Bourns | 5020 | 1.5 | 20/25/30 | 4.5 |  | 3.5 |  | 112 |  | 7/8 | 0 |
+| `SRN5020TA-220M` | Bourns | 5020 | 22 | 180/225/270 | 1.1 |  | 1.1 |  | 25 |  | 7/8 | 0 |
+| `SRN5020TA-2R2M` | Bourns | 5020 | 2.2 | 25.6/32/38.4 | 4.1 |  | 3.3 |  | 86 |  | 7/8 | 0 |
+| `SRN5020TA-330M` | Bourns | 5020 | 33 | 268/335/402 | 0.8 |  | 0.8 |  | 20 |  | 7/8 | 0 |
+| `SRN5020TA-3R3M` | Bourns | 5020 | 3.3 | 34.4/43/51.6 | 3.5 |  | 2.8 |  | 75 |  | 7/8 | 0 |
+| `SRN5020TA-470M` | Bourns | 5020 | 47 | 368/460/552 | 0.7 |  | 0.7 |  | 16 |  | 7/8 | 0 |
+| `SRN5020TA-4R7M` | Bourns | 5020 | 4.7 | 48/60/72 | 2.7 |  | 2.4 |  | 58 |  | 7/8 | 0 |
+| `SRN5020TA-5R6M` | Bourns | 5020 | 5.6 | 55.2/69/82.8 | 2.4 |  | 2.1 |  | 50 |  | 7/8 | 0 |
+| `SRN5020TA-6R8M` | Bourns | 5020 | 6.8 | 72/90/108 | 2.1 |  | 1.9 |  | 46 |  | 7/8 | 0 |
+| `SRN5020TA-8R2M` | Bourns | 5020 | 8.2 | 78.4/98/117.6 | 1.9 |  | 1.75 |  | 43 |  | 7/8 | 0 |
+| `SRN5040TA-100M` | Bourns | 5040 | 10 | 44.8/56/67.2 | 2.52 |  | 2.2 |  | 26 |  | 7/8 | 0 |
+| `SRN5040TA-101K` | Bourns | 5040 | 100 | 448/560/672 | 0.75 |  | 0.72 |  | 7 |  | 7/8 | 0 |
+| `SRN5040TA-150M` | Bourns | 5040 | 15 | 64/80/96 | 2 |  | 1.8 |  | 22 |  | 7/8 | 0 |
+| `SRN5040TA-1R0M` | Bourns | 5040 | 1 | 9.6/12/14.4 | 7.5 |  | 5 |  | 140 |  | 7/8 | 0 |
+| `SRN5040TA-1R5M` | Bourns | 5040 | 1.5 | 12/15/18 | 6.5 |  | 4.5 |  | 112 |  | 7/8 | 0 |
+| `SRN5040TA-220M` | Bourns | 5040 | 22 | 98.4/123/147.6 | 1.62 |  | 1.5 |  | 16 |  | 7/8 | 0 |
+| `SRN5040TA-2R2M` | Bourns | 5040 | 2.2 | 16.8/21/25.2 | 5.7 |  | 3.8 |  | 62 |  | 7/8 | 0 |
+| `SRN5040TA-330M` | Bourns | 5040 | 33 | 144/180/216 | 1.3 |  | 1.2 |  | 13 |  | 7/8 | 0 |
+| `SRN5040TA-3R3M` | Bourns | 5040 | 3.3 | 19.2/24/28.8 | 4.4 |  | 3.5 |  | 48 |  | 7/8 | 0 |
+| `SRN5040TA-470K` | Bourns | 5040 | 47 | 216/270/324 | 1.1 |  | 1 |  | 11 |  | 7/8 | 0 |
+| `SRN5040TA-4R7M` | Bourns | 5040 | 4.7 | 25.6/32/38.4 | 3.9 |  | 3.2 |  | 36 |  | 7/8 | 0 |
+| `SRN5040TA-680K` | Bourns | 5040 | 68 | 320/400/480 | 0.9 |  | 0.8 |  | 10 |  | 7/8 | 0 |
+| `SRN5040TA-6R8M` | Bourns | 5040 | 6.8 | 34.4/43/51.6 | 3.3 |  | 2.5 |  | 32 |  | 7/8 | 0 |
+| `SRN5040TA-R60M` | Bourns | 5040 | 0.6 | 6.4/8/9.6 | 11 |  | 8 |  | 250 |  | 7/8 | 0 |
+| `SRN6045TA-100M` | Bourns | SRN6045TA | 10 | 41.6/52/62.4 | 4.6 |  | 3.2 |  | 25 | extended C2046332 | 7/8 | 0 |
+| `SRN6045TA-101M` | Bourns | 6045 | 100 | 364.8/456/547.2 | 1.33 |  | 0.92 |  | 8.5 |  | 7/8 | 0 |
+| `SRN6045TA-120M` | Bourns | 6045 | 12 | 52/65/78 | 4 |  | 3 |  | 22 |  | 7/8 | 0 |
+| `SRN6045TA-121M` | Bourns | 6045 | 120 | 400/500/600 | 1.2 |  | 0.85 |  | 7 |  | 7/8 | 0 |
+| `SRN6045TA-150M` | Bourns | 6045 | 15 | 56.8/71/85.2 | 3.8 |  | 2.8 |  | 20 |  | 7/8 | 0 |
+| `SRN6045TA-151M` | Bourns | 6045 | 150 | 500.8/626/751.2 | 1.1 |  | 0.75 |  | 6.5 |  | 7/8 | 0 |
+| `SRN6045TA-181M` | Bourns | 6045 | 180 | 596/745/894 | 1 |  | 0.68 |  | 6 |  | 7/8 | 0 |
+| `SRN6045TA-1R0Y` | Bourns | 6045 | 1 | 8/10/12 | 13.5 |  | 8 |  | 110 |  | 7/8 | 0 |
+| `SRN6045TA-1R2Y` | Bourns | 6045 | 1.2 | 8.4/10.5/12.6 | 12.5 |  | 7.5 |  | 90 |  | 7/8 | 0 |
+| `SRN6045TA-1R5Y` | Bourns | 6045 | 1.5 | 9.36/11.7/14.04 | 12 |  | 7 |  | 75 |  | 7/8 | 0 |
+| `SRN6045TA-220M` | Bourns | SRN6045TA | 22 | 76.8/96/115.2 | 3.3 |  | 2.3 |  | 17 | extended C2044314 | 7/8 | 0 |
+| `SRN6045TA-221M` | Bourns | 6045 | 220 | 720/900/1080 | 0.88 |  | 0.6 |  | 5 |  | 7/8 | 0 |
+| `SRN6045TA-2R2Y` | Bourns | 6045 | 2.2 | 12/15/18 | 9.5 |  | 6 |  | 55 |  | 7/8 | 0 |
+| `SRN6045TA-330M` | Bourns | 6045 | 33 | 116/145/174 | 2.5 |  | 1.8 |  | 13 |  | 7/8 | 0 |
+| `SRN6045TA-331K` | Bourns | 6045 | 330 | 1120/1400/1680 | 0.6 |  | 0.55 |  | 4 |  | 6/8 | 0 |
+| `SRN6045TA-3R3Y` | Bourns | 6045 | 3.3 | 16.8/21/25.2 | 7.8 |  | 5 |  | 45 |  | 7/8 | 0 |
+| `SRN6045TA-3R6Y` | Bourns | 6045 | 3.6 | 18/22.5/27 | 7.4 |  | 4.9 |  | 42 |  | 7/8 | 0 |
+| `SRN6045TA-470M` | Bourns | 6045 | 47 | 160/200/240 | 2 |  | 1.6 |  | 12 |  | 7/8 | 0 |
+| `SRN6045TA-471K` | Bourns | 6045 | 470 | 1640/2050/2460 | 0.5 |  | 0.4 |  | 3 |  | 6/8 | 0 |
+| `SRN6045TA-4R7M` | Bourns | SRN6045TA | 4.7 | 20.8/26/31.2 | 6.8 |  | 4.5 |  | 40 | extended C2044594 | 7/8 | 0 |
+| `SRN6045TA-560M` | Bourns | 6045 | 56 | 184/230/276 | 1.8 |  | 1.4 |  | 11 |  | 7/8 | 0 |
+| `SRN6045TA-680M` | Bourns | 6045 | 68 | 244/305/366 | 1.6 |  | 1.1 |  | 10 |  | 7/8 | 0 |
+| `SRN6045TA-6R3M` | Bourns | 6045 | 6.3 | 26.4/33/39.6 | 5.9 |  | 3.8 |  | 35 |  | 7/8 | 0 |
+| `SRN6045TA-6R8M` | Bourns | 6045 | 6.8 | 27.2/34/40.8 | 5.7 |  | 3.6 |  | 30 |  | 7/8 | 0 |
+| `SRN6045TA-820M` | Bourns | 6045 | 82 | 292/365/438 | 1.5 |  | 0.98 |  | 9 |  | 7/8 | 0 |
+| `SRN6045TA-8R2M` | Bourns | 6045 | 8.2 | 36.8/46/55.2 | 5.1 |  | 3.4 |  | 27 |  | 7/8 | 0 |
+| `SRN8040TA-100M` | Bourns | 8040 | 10 | 26.4/33/39.6 | 5 |  | 4.6 |  | 25 |  | 7/8 | 0 |
+| `SRN8040TA-101M` | Bourns | 8040 | 100 | 240/300/360 | 1.45 |  | 1.2 |  | 8 |  | 7/8 | 0 |
+| `SRN8040TA-121M` | Bourns | 8040 | 120 | 280/350/420 | 1.3 |  | 1.1 |  | 7.5 |  | 7/8 | 0 |
+| `SRN8040TA-150M` | Bourns | 8040 | 15 | 40/50/60 | 4 |  | 3.6 |  | 20 |  | 7/8 | 0 |
+| `SRN8040TA-151M` | Bourns | 8040 | 150 | 328/410/492 | 1.2 |  | 0.98 |  | 7 |  | 7/8 | 0 |
+| `SRN8040TA-181M` | Bourns | 8040 | 180 | 392/490/588 | 1.04 |  | 0.91 |  | 6.5 |  | 7/8 | 0 |
+| `SRN8040TA-1R0Y` | Bourns | 8040 | 1 | 6.56/8.2/9.84 | 13.8 |  | 8.5 |  | 85 |  | 7/8 | 0 |
+| `SRN8040TA-1R2Y` | Bourns | 8040 | 1.2 | 6.56/8.2/9.84 | 12.8 |  | 8.3 |  | 80 |  | 7/8 | 0 |
+| `SRN8040TA-1R4Y` | Bourns | 8040 | 1.4 | 8/10/12 | 11.8 |  | 8.2 |  | 78 |  | 7/8 | 0 |
+| `SRN8040TA-1R5Y` | Bourns | 8040 | 1.5 | 8/10/12 | 11.5 |  | 8 |  | 66 |  | 7/8 | 0 |
+| `SRN8040TA-220M` | Bourns | 8040 | 22 | 58.4/73/87.6 | 3.1 |  | 2.9 |  | 18 |  | 7/8 | 0 |
+| `SRN8040TA-221M` | Bourns | 8040 | 220 | 488/610/732 | 0.99 |  | 0.85 |  | 5.5 |  | 7/8 | 0 |
+| `SRN8040TA-2R0Y` | Bourns | 8040 | 2 | 8.8/11/13.2 | 10.2 |  | 7.5 |  | 61 |  | 7/8 | 0 |
+| `SRN8040TA-2R2Y` | Bourns | 8040 | 2.2 | 9.2/11.5/13.8 | 9.8 |  | 7.4 |  | 57 |  | 7/8 | 0 |
+| `SRN8040TA-330M` | Bourns | 8040 | 33 | 80/100/120 | 2.6 |  | 2.3 |  | 15 |  | 7/8 | 0 |
+| `SRN8040TA-331M` | Bourns | 8040 | 330 | 680/850/1020 | 0.75 |  | 0.7 |  | 5 |  | 7/8 | 0 |
+| `SRN8040TA-3R3Y` | Bourns | 8040 | 3.3 | 12/15/18 | 8 |  | 6.6 |  | 48 |  | 7/8 | 0 |
+| `SRN8040TA-3R6Y` | Bourns | 8040 | 3.6 | 12/15/18 | 7.6 |  | 6.4 |  | 42 |  | 7/8 | 0 |
+| `SRN8040TA-470M` | Bourns | 8040 | 47 | 108/135/162 | 2.2 |  | 2 |  | 12 |  | 7/8 | 0 |
+| `SRN8040TA-471M` | Bourns | 8040 | 470 | 1040/1300/1560 | 0.6 |  | 0.63 |  | 3.4 |  | 7/8 | 0 |
+| `SRN8040TA-4R7M` | Bourns | 8040 | 4.7 | 15.6/19.5/23.4 | 6.7 |  | 5.8 |  | 38 |  | 7/8 | 0 |
+| `SRN8040TA-560M` | Bourns | 8040 | 56 | 128/160/192 | 1.9 |  | 1.75 |  | 10.5 |  | 7/8 | 0 |
+| `SRN8040TA-5R6M` | Bourns | 8040 | 5.6 | 17.6/22/26.4 | 6.2 |  | 5.4 |  | 33 |  | 7/8 | 0 |
+| `SRN8040TA-680M` | Bourns | 8040 | 68 | 164/205/246 | 1.75 |  | 1.65 |  | 9.5 |  | 7/8 | 0 |
+| `SRN8040TA-6R8M` | Bourns | 8040 | 6.8 | 20/25/30 | 5.6 |  | 5.1 |  | 29 |  | 7/8 | 0 |
+| `SRN8040TA-820M` | Bourns | 8040 | 82 | 184/230/276 | 1.6 |  | 1.4 |  | 8.5 |  | 7/8 | 0 |
+| `SRN8040TA-8R2M` | Bourns | 8040 | 8.2 | 24/30/36 | 5.3 |  | 4.8 |  | 27 |  | 7/8 | 0 |
+| `SRN8040TA-R50Y` | Bourns | 8040 | 0.5 | 4.4/5.5/6.6 | 17 |  | 12 |  | 165 |  | 7/8 | 0 |
+| `SRP4020TA-100M` | Bourns | SRP4020TA | 10 | –/215/243 | 2.3 |  | 1.8 |  | 19 | extended C189929 | 7/8 | 0 |
+| `SRP4020TA-150M` | Bourns | 4020 | 15 | –/325/374 | 1.9 |  | 1.5 |  | 17 |  | 7/8 | 0 |
+| `SRP4020TA-1R0M` | Bourns | 4020 | 1 | –/22/27 | 8.5 |  | 5 |  | 65 |  | 7/8 | 0 |
+| `SRP4020TA-1R2M` | Bourns | 4020 | 1.2 | –/25/30 | 7.8 |  | 4.8 |  | 64 |  | 7/8 | 0 |
+| `SRP4020TA-1R5M` | Bourns | 4020 | 1.5 | –/34.8/42 | 7 |  | 4.5 |  | 62 |  | 7/8 | 0 |
+| `SRP4020TA-220M` | Bourns | 4020 | 22 | –/470/500 | 1.4 |  | 1.2 |  | 12 |  | 7/8 | 0 |
+| `SRP4020TA-2R2M` | Bourns | SRP4020TA | 2.2 | –/51/61 | 6 |  | 4 |  | 45 | extended C719179 | 7/8 | 0 |
+| `SRP4020TA-3R3M` | Bourns | 4020 | 3.3 | –/69/76 | 4 |  | 3.5 |  | 40 |  | 7/8 | 0 |
+| `SRP4020TA-4R7M` | Bourns | 4020 | 4.7 | –/95/105 | 3.5 |  | 2.6 |  | 27 |  | 7/8 | 0 |
+| `SRP4020TA-5R6M` | Bourns | 4020 | 5.6 | –/112/125 | 3 |  | 2.2 |  | 25 |  | 7/8 | 0 |
+| `SRP4020TA-6R8M` | Bourns | 4020 | 6.8 | –/150/172 | 2.8 |  | 2.1 |  | 24 |  | 7/8 | 0 |
+| `SRP4020TA-8R2M` | Bourns | 4020 | 8.2 | –/158/180 | 2.5 |  | 2 |  | 21 |  | 7/8 | 0 |
+| `SRP4020TA-R10Y` | Bourns | 4020 | 0.1 | –/3.2/4 | 35 |  | 12 |  | 300 |  | 7/8 | 0 |
+| `SRP4020TA-R22Y` | Bourns | 4020 | 0.22 | –/6.6/7.3 | 24 |  | 11 |  | 270 |  | 7/8 | 0 |
+| `SRP4020TA-R33M` | Bourns | 4020 | 0.33 | –/7.8/8.6 | 18 |  | 10 |  | 130 |  | 7/8 | 0 |
+| `SRP4020TA-R47M` | Bourns | 4020 | 0.47 | –/11.2/14 | 12 |  | 8 |  | 120 |  | 7/8 | 0 |
+| `SRP4020TA-R56M` | Bourns | 4020 | 0.56 | –/13.5/16 | 10 |  | 7.3 |  | 105 |  | 7/8 | 0 |
+| `SRP4020TA-R68M` | Bourns | 4020 | 0.68 | –/16/19 | 10 |  | 7 |  | 100 |  | 7/8 | 0 |
+| `SRP7028A-100M` | Bourns | 7028 | 10 | –/75/85 | 6 |  | 3.5 |  | 14 |  | 7/8 | 0 |
+| `SRP7028A-150M` | Bourns | 7028 | 15 | –/107/123 | 4 |  | 3 |  | 12 |  | 7/8 | 0 |
+| `SRP7028A-1R0M` | Bourns | 7028 | 1 | –/8.3/10 | 22 |  | 11 |  | 58 |  | 7/8 | 0 |
+| `SRP7028A-1R5M` | Bourns | 7028 | 1.5 | –/13/15 | 18 |  | 9 |  | 38 |  | 7/8 | 0 |
+| `SRP7028A-1R8M` | Bourns | 7028 | 1.8 | –/14/17 | 16 |  | 8.5 |  | 36 |  | 7/8 | 0 |
+| `SRP7028A-220M` | Bourns | 7028 | 22 | –/165/190 | 3.5 |  | 2 |  | 10 |  | 7/8 | 0 |
+| `SRP7028A-2R2M` | Bourns | 7028 | 2.2 | –/18/20 | 14 |  | 8 |  | 32 |  | 7/8 | 0 |
+| `SRP7028A-2R5M` | Bourns | 7028 | 2.5 | –/20/22 | 13 |  | 7 |  | 30 |  | 7/8 | 0 |
+| `SRP7028A-330M` | Bourns | 7028 | 33 | –/200/240 | 2.5 |  | 2 |  | 8 |  | 7/8 | 0 |
+| `SRP7028A-3R3M` | Bourns | 7028 | 3.3 | –/28/30 | 12 |  | 6 |  | 25 |  | 7/8 | 0 |
+| `SRP7028A-4R7M` | Bourns | 7028 | 4.7 | –/37/40 | 10 |  | 5.5 |  | 21 |  | 7/8 | 0 |
+| `SRP7028A-5R6M` | Bourns | 7028 | 5.6 | –/43/48 | 9 |  | 5 |  | 19 |  | 7/8 | 0 |
+| `SRP7028A-6R8M` | Bourns | 7028 | 6.8 | –/54/60 | 8 |  | 4.5 |  | 18 |  | 7/8 | 0 |
+| `SRP7028A-8R2M` | Bourns | 7028 | 8.2 | –/64/68 | 7.5 |  | 4 |  | 17 |  | 7/8 | 0 |
+| `SRP7028A-R10M` | Bourns | 7028 | 0.1 | –/1.2/1.7 | 60 |  | 32.5 |  | 300 |  | 7/8 | 0 |
+| `SRP7028A-R15Y` | Bourns | 7028 | 0.15 | –/1.5/1.9 | 45 |  | 27 |  | 220 |  | 7/8 | 0 |
+| `SRP7028A-R22Y` | Bourns | 7028 | 0.22 | –/2.1/2.8 | 40 |  | 23 |  | 150 |  | 7/8 | 0 |
+| `SRP7028A-R33M` | Bourns | 7028 | 0.33 | –/3.5/3.9 | 32 |  | 20 |  | 140 |  | 7/8 | 0 |
+| `SRP7028A-R47M` | Bourns | 7028 | 0.47 | –/4/4.2 | 26 |  | 17.5 |  | 80 |  | 7/8 | 0 |
+| `SRP7028A-R56M` | Bourns | 7028 | 0.56 | –/4.7/5 | 25.5 |  | 16.5 |  | 70 |  | 7/8 | 0 |
+| `SRP7028A-R68M` | Bourns | 7028 | 0.68 | –/4.8/5.5 | 25 |  | 15.5 |  | 67 |  | 7/8 | 0 |
+| `SRP7028A-R75M` | Bourns | 7028 | 0.75 | –/5.5/6.6 | 24.5 |  | 14.5 |  | 65 |  | 7/8 | 0 |
+| `SRP7028A-R82M` | Bourns | 7028 | 0.82 | –/6.7/8 | 24 |  | 13 |  | 61 |  | 7/8 | 0 |
+| `SRR1260-100M` | Bourns | 1260 | 10 | ≤20 | 5.5 |  | ≤5.5 |  | 21 |  | 7/8 | 0 |
+| `SRR1260-101M` | Bourns | 1260 | 100 | ≤180 | 1.7 |  | ≤1.7 |  | 6.07 |  | 7/8 | 0 |
+| `SRR1260-102K` | Bourns | 1260 | 1000 | ≤1700 | 0.6 |  | ≤0.68 |  | 1.8 |  | 7/8 | 0 |
+| `SRR1260-120M` | Bourns | 1260 | 12 | ≤23 | 5 |  | ≤5.2 |  | 19.4 |  | 7/8 | 0 |
+| `SRR1260-121K` | Bourns | 1260 | 120 | ≤210 | 1.65 |  | ≤1.65 |  | 5.5 |  | 7/8 | 0 |
+| `SRR1260-150M` | Bourns | 1260 | 15 | ≤27 | 4.6 |  | ≤5 |  | 17.6 |  | 7/8 | 0 |
+| `SRR1260-151K` | Bourns | 1260 | 150 | ≤260 | 1.55 |  | ≤1.55 |  | 5 |  | 7/8 | 0 |
+| `SRR1260-180M` | Bourns | 1260 | 18 | ≤36 | 3.9 |  | ≤4.2 |  | 15.5 |  | 7/8 | 0 |
+| `SRR1260-181K` | Bourns | 1260 | 180 | ≤320 | 1.4 |  | ≤1.4 |  | 4.5 |  | 7/8 | 0 |
+| `SRR1260-1R0Y` | Bourns | 1260 | 1 | ≤7.8 | 10 |  | ≤9.4 |  | 100 |  | 7/8 | 0 |
+| `SRR1260-1R2Y` | Bourns | 1260 | 1.2 | ≤8 | 9.8 |  | ≤9.2 |  | 91.1 |  | 7/8 | 0 |
+| `SRR1260-1R5Y` | Bourns | 1260 | 1.5 | ≤9.5 | 9 |  | ≤8.8 |  | 86 |  | 7/8 | 0 |
+| `SRR1260-220M` | Bourns | 1260 | 22 | ≤43 | 3.7 |  | ≤4 |  | 13.4 |  | 7/8 | 0 |
+| `SRR1260-221K` | Bourns | 1260 | 220 | ≤380 | 1.3 |  | ≤1.38 |  | 4.2 |  | 7/8 | 0 |
+| `SRR1260-270M` | Bourns | 1260 | 27 | ≤45 | 3.3 |  | ≤3.6 |  | 12.7 |  | 7/8 | 0 |
+| `SRR1260-271K` | Bourns | 1260 | 270 | ≤450 | 1.2 |  | ≤1.3 |  | 3.6 |  | 7/8 | 0 |
+| `SRR1260-2R2Y` | Bourns | 1260 | 2.2 | ≤10.5 | 8.5 |  | ≤8.2 |  | 70 |  | 7/8 | 0 |
+| `SRR1260-2R4Y` | Bourns | 1260 | 2.4 | ≤11.5 | 8 |  | ≤7.8 |  | 63.8 |  | 7/8 | 0 |
+| `SRR1260-330M` | Bourns | 1260 | 33 | ≤60 | 2.8 |  | ≤3 |  | 9.97 |  | 7/8 | 0 |
+| `SRR1260-331K` | Bourns | 1260 | 330 | ≤580 | 1.1 |  | ≤1.15 |  | 3.2 |  | 7/8 | 0 |
+| `SRR1260-390M` | Bourns | 1260 | 39 | ≤70 | 2.7 |  | ≤2.8 |  | 10.4 |  | 7/8 | 0 |
+| `SRR1260-391K` | Bourns | 1260 | 390 | ≤700 | 1 |  | ≤1.08 |  | 2.8 |  | 7/8 | 0 |
+| `SRR1260-3R3Y` | Bourns | 1260 | 3.3 | ≤12 | 7.8 |  | ≤7.6 |  | 40 |  | 7/8 | 0 |
+| `SRR1260-3R5Y` | Bourns | 1260 | 3.5 | ≤13 | 7.6 |  | ≤7.5 |  | 37.6 |  | 7/8 | 0 |
+| `SRR1260-470M` | Bourns | 1260 | 47 | ≤86 | 2.5 |  | ≤2.6 |  | 7.63 |  | 7/8 | 0 |
+| `SRR1260-471K` | Bourns | 1260 | 470 | ≤820 | 0.9 |  | ≤0.95 |  | 2.6 |  | 7/8 | 0 |
+| `SRR1260-4R7Y` | Bourns | 1260 | 4.7 | ≤15.5 | 7 |  | ≤6.8 |  | 36.7 |  | 7/8 | 0 |
+| `SRR1260-560M` | Bourns | 1260 | 56 | ≤100 | 2.2 |  | ≤2.3 |  | 7.92 |  | 7/8 | 0 |
+| `SRR1260-561K` | Bourns | 1260 | 560 | ≤1000 | 0.8 |  | ≤0.88 |  | 2.4 |  | 7/8 | 0 |
+| `SRR1260-5R6Y` | Bourns | 1260 | 5.6 | ≤16.2 | 6.9 |  | ≤6.7 |  | 33 |  | 7/8 | 0 |
+| `SRR1260-680M` | Bourns | 1260 | 68 | ≤110 | 2.1 |  | ≤2.1 |  | 7.43 |  | 7/8 | 0 |
+| `SRR1260-681K` | Bourns | 1260 | 680 | ≤1150 | 0.75 |  | ≤0.8 |  | 2.2 |  | 7/8 | 0 |
+| `SRR1260-6R1Y` | Bourns | 1260 | 6.1 | ≤17 | 6.8 |  | ≤6.6 |  | 29.8 |  | 7/8 | 0 |
+| `SRR1260-6R8Y` | Bourns | 1260 | 6.8 | ≤18 | 6.5 |  | ≤6.3 |  | 28.2 |  | 7/8 | 0 |
+| `SRR1260-7R6Y` | Bourns | 1260 | 7.6 | ≤19 | 6.2 |  | ≤6 |  | 27.9 |  | 7/8 | 0 |
+| `SRR1260-820M` | Bourns | 1260 | 82 | ≤145 | 1.9 |  | ≤1.95 |  | 6.85 |  | 7/8 | 0 |
+| `SRR1260-821K` | Bourns | 1260 | 820 | ≤1500 | 0.63 |  | ≤0.73 |  | 2 |  | 7/8 | 0 |
+| `SRR1260-8R2Y` | Bourns | 1260 | 8.2 | ≤19.5 | 5.8 |  | ≤5.7 |  | 24 |  | 7/8 | 0 |
+| `FNR4030S100MT` | Changjiang Microelectronics Tech | FNR4030S | 10 | –/100/130 | 2.4 | ≤1.95 | 1.6 | ≤1.5 | ≥21 | extended C167879 | 6/8 | 0 |
+| `FNR4030S4R7MT` | Changjiang Microelectronics Tech | FNR4030S | 4.7 | –/60/78 | 3.2 | ≤2.9 | 2.3 | ≤2 | ≥31 | extended C167874 | 6/8 | 0 |
+| `FXL0420-100-M` | Changjiang Microelectronics Tech | FXL0420 | 10 | ≤282 | 2.2 | ≤1.6 | 1.6 | ≤1.3 | ≥13 |  | 7/8 | 0 |
+| `FXL0420-1R0-M` | Changjiang Microelectronics Tech | FXL0420 | 1 | ≤27 | 7 | ≤5.6 | 6 | ≤5.4 | ≥45 |  | 7/8 | 0 |
+| `FXL0420-1R2-M` | Changjiang Microelectronics Tech | FXL0420 | 1.2 | ≤27 | 7 | ≤5.2 | 6 | ≤5.4 | ≥45 |  | 7/8 | 0 |
+| `FXL0420-1R5-M` | Changjiang Microelectronics Tech | FXL0420 | 1.5 | ≤46 | 6 | ≤4.4 | 5 | ≤4.3 | ≥37 |  | 7/8 | 0 |
+| `FXL0420-220-M` | Changjiang Microelectronics Tech | FXL0420 | 22 | ≤363 | 1.4 | ≤1.12 | 1.2 | ≤0.9 | ≥7.4 |  | 7/8 | 0 |
+| `FXL0420-2R2-M` | Changjiang Microelectronics Tech | FXL0420 | 2.2 | ≤58 | 5 | ≤4 | 4.5 | ≤3.8 | ≥27 |  | 7/8 | 0 |
+| `FXL0420-3R3-M` | Changjiang Microelectronics Tech | FXL0420 | 3.3 | ≤87 | 4 | ≤2.8 | 3.3 | ≤2.8 | ≥24 |  | 7/8 | 0 |
+| `FXL0420-4R7-M` | Changjiang Microelectronics Tech | FXL0420 | 4.7 | ≤105 | 3 | ≤2.4 | 2.8 | ≤2.2 | ≥17 |  | 7/8 | 0 |
+| `FXL0420-6R8-M` | Changjiang Microelectronics Tech | FXL0420 | 6.8 | ≤175 | 2.5 | ≤2 | 2.4 | ≤1.9 | ≥16 |  | 7/8 | 0 |
+| `FXL0630-100-M` | Changjiang Microelectronics Tech | FXL0630 | 10 | ≤68 | 5.5 | ≤4.9 | 4.5 | ≤3.8 | ≥10 |  | 7/8 | 0 |
+| `FXL0630-150-M` | Changjiang Microelectronics Tech | FXL0630 | 15 | ≤115 | 4 | ≤3.5 | 3 | ≤2.6 | ≥7.1 |  | 7/8 | 0 |
+| `FXL0630-1R0-M` | Changjiang Microelectronics Tech | FXL0630 | 1 | ≤7.4 | 15 | ≤13.5 | 12 | ≤11.2 | ≥33 |  | 7/8 | 0 |
+| `FXL0630-1R5-M` | Changjiang Microelectronics Tech | FXL0630 | 1.5 | ≤12.1 | 14 | ≤12 | 12 | ≤9.5 | ≥26 |  | 7/8 | 0 |
+| `FXL0630-220-M` | Changjiang Microelectronics Tech | FXL0630 | 22 | ≤200 | 3 | ≤2.5 | 2.5 | ≤2.2 | ≥6.3 |  | 7/8 | 0 |
+| `FXL0630-2R2-M` | Changjiang Microelectronics Tech | FXL0630 | 2.2 | ≤15 | 12 | ≤10.5 | 9.5 | ≤8.5 | ≥21 |  | 7/8 | 0 |
+| `FXL0630-330-M` | Changjiang Microelectronics Tech | FXL0630 | 33 | ≤310 | 2.5 | ≤2.1 | 2 | ≤1.8 | ≥4.4 |  | 7/8 | 0 |
+| `FXL0630-3R3-M` | Changjiang Microelectronics Tech | FXL0630 | 3.3 | ≤22 | 9.5 | ≤8.7 | 8.5 | ≤8 | ≥16 |  | 7/8 | 0 |
+| `FXL0630-4R7-M` | Changjiang Microelectronics Tech | FXL0630 | 4.7 | ≤33 | 9 | ≤7.5 | 6 | ≤5.5 | ≥12 |  | 7/8 | 0 |
+| `FXL0630-5R6-M` | Changjiang Microelectronics Tech | FXL0630 | 5.6 | ≤42 | 6.5 | ≤5.5 | 5.5 | ≤5 | ≥13 |  | 7/8 | 0 |
+| `FXL0630-6R8-M` | Changjiang Microelectronics Tech | FXL0630 | 6.8 | ≤48 | 6 | ≤5.2 | 5 | ≤4.5 | ≥12 |  | 7/8 | 0 |
+| `FXL0630-8R2-M` | Changjiang Microelectronics Tech | FXL0630 | 8.2 | ≤60 | 6 | ≤5 | 5 | ≤4 | ≥10 |  | 7/8 | 0 |
+| `FXL1040-100-M` | Changjiang Microelectronics Tech | FXL1040 | 10 | ≤30 | 8.5 | ≤6.8 | 7.8 | ≤6.9 | ≥7.1 |  | 7/8 | 0 |
+| `FXL1040-101-M` | Changjiang Microelectronics Tech | FXL1040 | 100 | ≤340 | 2.3 | ≤2.1 | 2 | ≤1.8 | ≥2.1 |  | 7/8 | 0 |
+| `FXL1040-150-M` | Changjiang Microelectronics Tech | FXL1040 | 15 | ≤45 | 7 | ≤5.6 | 6.5 | ≤5.6 | ≥6.5 |  | 7/8 | 0 |
+| `FXL1040-1R0-M` | Changjiang Microelectronics Tech | FXL1040 | 1 | ≤3.3 | 28 | ≤22.4 | 19 | ≤16 | ≥35 |  | 7/8 | 0 |
+| `FXL1040-1R5-M` | Changjiang Microelectronics Tech | FXL1040 | 1.5 | ≤4.2 | 26 | ≤19.2 | 16 | ≤14 | ≥27 |  | 7/8 | 0 |
+| `FXL1040-220-M` | Changjiang Microelectronics Tech | FXL1040 | 22 | ≤66 | 5.5 | ≤4.4 | 5 | ≤4.2 | ≥5 |  | 7/8 | 0 |
+| `FXL1040-2R2-M` | Changjiang Microelectronics Tech | FXL1040 | 2.2 | ≤7 | 18 | ≤13.2 | 12 | ≤10 | ≥18 |  | 7/8 | 0 |
+| `FXL1040-330-M` | Changjiang Microelectronics Tech | FXL1040 | 33 | ≤92 | 5 | ≤3.84 | 4.4 | ≤3.8 | ≥3.8 |  | 7/8 | 0 |
+| `FXL1040-3R3-M` | Changjiang Microelectronics Tech | FXL1040 | 3.3 | ≤11.8 | 16 | ≤12.8 | 11 | ≤9.5 | ≥13 |  | 7/8 | 0 |
+| `FXL1040-470-M` | Changjiang Microelectronics Tech | FXL1040 | 47 | ≤145 | 3.5 | ≤3.1 | 3.3 | ≤2.8 | ≥3.4 |  | 7/8 | 0 |
+| `FXL1040-4R7-M` | Changjiang Microelectronics Tech | FXL1040 | 4.7 | ≤20 | 15 | ≤10.4 | 9 | ≤7.5 | ≥10 |  | 7/8 | 0 |
+| `FXL1040-680-M` | Changjiang Microelectronics Tech | FXL1040 | 68 | ≤195 | 3 | ≤2.4 | 2.5 | ≤2 | ≥2.7 |  | 7/8 | 0 |
+| `FXL1040-6R8-M` | Changjiang Microelectronics Tech | FXL1040 | 6.8 | ≤25 | 12 | ≤9.6 | 8.5 | ≤7 | ≥9 |  | 7/8 | 0 |
+| `FXL1040-8R2-M` | Changjiang Microelectronics Tech | FXL1040 | 8.2 | ≤27 | 9 | ≤7.2 | 8 | ≤6.8 | ≥9.2 |  | 7/8 | 0 |
+| `MHCC06030-100M-R7` | Chilisin | 06030 | 10 | ≤68 | 5.5 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCC06030-8R2M-R7` | Chilisin | 06030 | 8.2 | ≤60 | 6 |  | 4.5 |  |  |  | 6/8 | 0 |
+| `MHCC10030-1R0M-R7A` | Chilisin | 10030 | 1 | ≤6 | 21 |  | 15 |  |  |  | 6/8 | 0 |
+| `MHCC10030-3R3M-R7A` | Chilisin | 10030 | 3.3 | ≤16 | 14 |  | 9 |  |  |  | 6/8 | 0 |
+| `MHCC10030-R33M-R7A` | Chilisin | 10030 | 0.33 | ≤1.6 | 32 |  | 23 |  |  |  | 5/8 | 0 |
+| `MHCC10040-100M-R7` | Chilisin | 10040 | 10 | ≤30 | 7 |  | 6.5 |  |  |  | 6/8 | 0 |
+| `MHCC10040-150M-R7` | Chilisin | 10040 | 15 | ≤45 | 6 |  | 6.25 |  |  |  | 5/8 | 0 |
+| `MHCC10040-1R0M-R7` | Chilisin | 10040 | 1 | ≤3.1 | 26 |  | 20 |  |  |  | 5/8 | 0 |
+| `MHCC10040-1R5M-R7` | Chilisin | 10040 | 1.5 | ≤4.2 | 22 |  | 16 |  |  |  | 5/8 | 0 |
+| `MHCC10040-1R8M-R7` | Chilisin | 10040 | 1.8 | ≤5 | 16 |  | 15.3 |  |  |  | 5/8 | 0 |
+| `MHCC10040-220M-R7` | Chilisin | 10040 | 22 | ≤72 | 5.5 |  | 5 |  |  |  | 6/8 | 0 |
+| `MHCC10040-2R2M-R7` | Chilisin | 10040 | 2.2 | ≤7 | 16 |  | 14 |  |  |  | 5/8 | 0 |
+| `MHCC10040-3R3M-R7` | Chilisin | 10040 | 3.3 | ≤13.2 | 12 |  | 11 |  |  |  | 6/8 | 0 |
+| `MHCC10040-4R7M-R7` | Chilisin | 10040 | 4.7 | ≤16.5 | 12 |  | 9 |  |  |  | 6/8 | 0 |
+| `MHCC10040-6R8M-R7` | Chilisin | 10040 | 6.8 | ≤25 | 10 |  | 6 |  |  |  | 6/8 | 0 |
+| `MHCC10040-8R2M-R7` | Chilisin | 10040 | 8.2 | ≤30 | 9 |  | 6 |  |  |  | 5/8 | 0 |
+| `MHCC10040-R22M-R7` | Chilisin | 10040 | 0.22 | ≤0.6 | 45 |  | 35 |  |  |  | 5/8 | 0 |
+| `MHCC10040-R36M-R7` | Chilisin | 10040 | 0.36 | ≤1.2 | 42 |  | 34 |  |  |  | 5/8 | 0 |
+| `MHCC10040-R45M-R7` | Chilisin | 10040 | 0.45 | ≤1.2 | 38 |  | 33 |  |  |  | 5/8 | 0 |
+| `MHCC10040-R47M-R7` | Chilisin | 10040 | 0.47 | ≤1.2 | 38 |  | 33 |  |  |  | 5/8 | 0 |
+| `MHCC10040-R56M-R7` | Chilisin | 10040 | 0.56 | ≤1.55 | 32 |  | 27 |  |  |  | 5/8 | 0 |
+| `MHCC10040-R68M-R7` | Chilisin | 10040 | 0.68 | ≤1.55 | 30 |  | 27 |  |  |  | 5/8 | 0 |
+| `MHCC12050-100M-R7` | Chilisin | 12050 | 10 | ≤35 | 13 |  | 7 |  |  |  | 6/8 | 0 |
+| `MHCC12050-1R0M-R7` | Chilisin | 12050 | 1 | ≤2.5 | 37 |  | 29 |  |  |  | 5/8 | 0 |
+| `MHCC12050-1R5M-R7` | Chilisin | 12050 | 1.5 | ≤3 | 28 |  | 28 |  |  |  | 5/8 | 0 |
+| `MHCC12050-4R7M-R7` | Chilisin | 12050 | 4.7 | ≤11.5 | 16 |  | 11 |  |  |  | 6/8 | 0 |
+| `MHCC12050-6R8M-R7` | Chilisin | 12050 | 6.8 | ≤22 | 14 |  | 9 |  |  |  | 6/8 | 0 |
+| `MHCC12050-R47M-R7` | Chilisin | 12050 | 0.47 | ≤1.2 | 46 |  | 37 |  |  |  | 5/8 | 0 |
+| `MHCC12060-100M-R7A` | Chilisin | 12060 | 10 | ≤20.7 | 12.5 |  | 10 |  |  |  | 6/8 | 0 |
+| `MHCC12060-150M-R7A` | Chilisin | 12060 | 15 | ≤29 | 9 |  | 6 |  |  |  | 6/8 | 0 |
+| `MHCC12060-220M-R7A` | Chilisin | 12060 | 22 | ≤39.5 | 7.5 |  | 5 |  |  |  | 6/8 | 0 |
+| `MHCC12060-330M-R7A` | Chilisin | 12060 | 33 | ≤75 | 6 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI04012-1R0M-R8` | Chilisin | 04012 | 1 | ≤47 | 5.2 |  | 4.2 |  |  |  | 6/8 | 0 |
+| `MHCI04012-1R5M-R8` | Chilisin | 04012 | 1.5 | ≤75 | 4 |  | 3.25 |  |  |  | 6/8 | 0 |
+| `MHCI04012-2R2M-R8` | Chilisin | 04012 | 2.2 | ≤83.5 | 3.5 |  | 2.75 |  |  |  | 6/8 | 0 |
+| `MHCI04012-3R3M-R8` | Chilisin | 04012 | 3.3 | ≤165 | 3 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI04012-4R7M-R8` | Chilisin | 04012 | 4.7 | ≤195 | 2.8 |  | 1.8 |  |  |  | 6/8 | 0 |
+| `MHCI04012-R22M-R8` | Chilisin | 04012 | 0.22 | ≤12 | 11.5 |  | 8.5 |  |  |  | 5/8 | 0 |
+| `MHCI04012-R33M-R8` | Chilisin | 04012 | 0.33 | ≤19 | 8.5 |  | 6.5 |  |  |  | 5/8 | 0 |
+| `MHCI04012-R47M-R8` | Chilisin | 04012 | 0.47 | ≤25 | 7 |  | 5 |  |  |  | 5/8 | 0 |
+| `MHCI04012-R68M-R8` | Chilisin | 04012 | 0.68 | ≤36 | 6 |  | 4.5 |  |  |  | 6/8 | 0 |
+| `MHCI04015-1R0M-R8` | Chilisin | 04015 | 1 | ≤42 | 7 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI04015-1R5M-R8` | Chilisin | 04015 | 1.5 | ≤50 | 6 |  | 3.5 |  |  |  | 6/8 | 0 |
+| `MHCI04015-2R2M-R8` | Chilisin | 04015 | 2.2 | ≤79 | 5 |  | 3 |  |  |  | 6/8 | 0 |
+| `MHCI04015-3R3M-R8` | Chilisin | 04015 | 3.3 | ≤132 | 4.5 |  | 2.3 |  |  |  | 6/8 | 0 |
+| `MHCI04015-4R7M-R8` | Chilisin | 04015 | 4.7 | ≤146 | 4 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI04020-100M-R8` | Chilisin | 04020 | 10 | ≤258 | 2 |  | 1.6 |  |  |  | 6/8 | 0 |
+| `MHCI04020-1R0M-R8` | Chilisin | 04020 | 1 | ≤27 | 7 |  | 4.5 |  |  |  | 5/8 | 0 |
+| `MHCI04020-1R5M-R8` | Chilisin | 04020 | 1.5 | ≤46 | 6 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI04020-2R2M-R8` | Chilisin | 04020 | 2.2 | ≤58 | 5 |  | 3 |  |  |  | 6/8 | 0 |
+| `MHCI04020-3R3M-R8` | Chilisin | 04020 | 3.3 | ≤87 | 4 |  | 2.5 |  |  |  | 6/8 | 0 |
+| `MHCI04020-4R7M-R8` | Chilisin | 04020 | 4.7 | ≤126 | 3 |  | 2.2 |  |  |  | 6/8 | 0 |
+| `MHCI04020-6R8M-R8` | Chilisin | 04020 | 6.8 | ≤135 | 2.5 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI04020-8R2M-R8` | Chilisin | 04020 | 8.2 | ≤216 | 2.5 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI04020-R10M-R8` | Chilisin | 04020 | 0.1 | ≤4 | 25 |  | 12 |  |  |  | 5/8 | 0 |
+| `MHCI04020-R22M-R8` | Chilisin | 04020 | 0.22 | ≤6.6 | 12.5 |  | 9 |  |  |  | 5/8 | 0 |
+| `MHCI04020-R47M-R8` | Chilisin | 04020 | 0.47 | ≤14 | 9.5 |  | 7 |  |  |  | 5/8 | 0 |
+| `MHCI04020-R56M-R8` | Chilisin | 04020 | 0.56 | ≤16 | 10 |  | 6.5 |  |  |  | 5/8 | 0 |
+| `MHCI04020-R68M-R8` | Chilisin | 04020 | 0.68 | ≤21 | 8 |  | 5.2 |  |  |  | 5/8 | 0 |
+| `MHCI05012-1R0M-R8A` | Chilisin | 05012 | 1 | ≤30 | 6 |  | 5 |  |  |  | 6/8 | 0 |
+| `MHCI05012-2R2M-R8A` | Chilisin | 05012 | 2.2 | ≤76 | 4 |  | 3.5 |  |  |  | 6/8 | 0 |
+| `MHCI05012-6R8M-R8A` | Chilisin | 05012 | 6.8 | ≤250 | 2.3 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI05015-100M-R8` | Chilisin | 05015 | 10 | ≤195 | 2 |  | 1.5 |  |  |  | 6/8 | 0 |
+| `MHCI05015-100M-R8A` | Chilisin | 05015 | 10 | ≤170 | 3 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI05015-1R0M-R8` | Chilisin | 05015 | 1 | ≤33 | 8 |  | 5 |  |  |  | 5/8 | 0 |
+| `MHCI05015-1R0M-R8A` | Chilisin | 05015 | 1 | ≤23 | 9 |  | 6.5 |  |  |  | 5/8 | 0 |
+| `MHCI05015-1R5M-R8` | Chilisin | 05015 | 1.5 | ≤50 | 6 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI05015-2R2M-R8` | Chilisin | 05015 | 2.2 | ≤68 | 6 |  | 3.3 |  |  |  | 6/8 | 0 |
+| `MHCI05015-2R2M-R8A` | Chilisin | 05015 | 2.2 | ≤64 | 6 |  | 3.3 |  |  |  | 6/8 | 0 |
+| `MHCI05015-3R3M-R8` | Chilisin | 05015 | 3.3 | ≤84 | 5 |  | 3 |  |  |  | 6/8 | 0 |
+| `MHCI05015-4R7M-R8` | Chilisin | 05015 | 4.7 | ≤135 | 4 |  | 2.5 |  |  |  | 6/8 | 0 |
+| `MHCI05015-4R7M-R8A` | Chilisin | 05015 | 4.7 | ≤106 | 4 |  | 3 |  |  |  | 6/8 | 0 |
+| `MHCI05015-5R6M-R8` | Chilisin | 05015 | 5.6 | ≤175 | 3.5 |  | 2.2 |  |  |  | 6/8 | 0 |
+| `MHCI05015-6R8M-R8` | Chilisin | 05015 | 6.8 | ≤192 | 3 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI05015-R47M-R8` | Chilisin | 05015 | 0.47 | ≤16 | 12 |  | 8 |  |  |  | 5/8 | 0 |
+| `MHCI05015-R68M-R8` | Chilisin | 05015 | 0.68 | ≤23 | 10 |  | 6 |  |  |  | 5/8 | 0 |
+| `MHCI05018-100M-R8A` | Chilisin | 05018 | 10 | ≤155 | 3 |  | 2.5 |  |  |  | 6/8 | 0 |
+| `MHCI05018-1R0M-R8A` | Chilisin | 05018 | 1 | ≤17 | 9 |  | 8 |  |  |  | 6/8 | 0 |
+| `MHCI05018-2R2M-R8A` | Chilisin | 05018 | 2.2 | ≤35 | 6.5 |  | 5 |  |  |  | 6/8 | 0 |
+| `MHCI05018-3R3M-R8A` | Chilisin | 05018 | 3.3 | ≤58 | 5 |  | 4.5 |  |  |  | 6/8 | 0 |
+| `MHCI05018-4R7M-R8A` | Chilisin | 05018 | 4.7 | ≤85 | 4 |  | 3.5 |  |  |  | 6/8 | 0 |
+| `MHCI05018-6R8M-R8A` | Chilisin | 05018 | 6.8 | ≤120 | 3.4 |  | 2.8 |  |  |  | 6/8 | 0 |
+| `MHCI05018-R47M-R8A` | Chilisin | 05018 | 0.47 | ≤9 | 15.5 |  | 10.5 |  |  |  | 5/8 | 0 |
+| `MHCI05020-100M-R8` | Chilisin | 05020 | 10 | ≤180 | 4 |  | 2.3 |  |  |  | 6/8 | 0 |
+| `MHCI05020-1R0M-R8` | Chilisin | 05020 | 1 | ≤30 | 7 |  | 6 |  |  |  | 5/8 | 0 |
+| `MHCI05020-1R5M-R8` | Chilisin | 05020 | 1.5 | ≤35 | 6.5 |  | 5.5 |  |  |  | 6/8 | 0 |
+| `MHCI05020-2R2M-R8` | Chilisin | 05020 | 2.2 | ≤45 | 6 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI05020-3R3M-R8` | Chilisin | 05020 | 3.3 | ≤60 | 5.5 |  | 3.5 |  |  |  | 6/8 | 0 |
+| `MHCI05020-4R7M-R8` | Chilisin | 05020 | 4.7 | ≤90 | 5 |  | 3 |  |  |  | 6/8 | 0 |
+| `MHCI05020-5R6M-R8` | Chilisin | 05020 | 5.6 | ≤120 | 4.5 |  | 2.8 |  |  |  | 6/8 | 0 |
+| `MHCI05020-6R8M-R8` | Chilisin | 05020 | 6.8 | ≤125 | 4.5 |  | 2.8 |  |  |  | 6/8 | 0 |
+| `MHCI05020-R47M-R8` | Chilisin | 05020 | 0.47 | ≤9 | 15.5 |  | 10.5 |  |  |  | 5/8 | 0 |
+| `MHCI05030-100M-R8` | Chilisin | 05030 | 10 | ≤126 | 4.5 |  | 1.5 |  |  |  | 5/8 | 0 |
+| `MHCI05030-1R0M-R8` | Chilisin | 05030 | 1 | ≤15 | 11 |  | 7 |  |  |  | 6/8 | 0 |
+| `MHCI05030-1R2M-R8` | Chilisin | 05030 | 1.2 | ≤15 | 11 |  | 6.5 |  |  |  | 6/8 | 0 |
+| `MHCI05030-1R5M-R8` | Chilisin | 05030 | 1.5 | ≤25 | 10 |  | 6 |  |  |  | 6/8 | 0 |
+| `MHCI05030-2R2M-R8` | Chilisin | 05030 | 2.2 | ≤35 | 8 |  | 5 |  |  |  | 6/8 | 0 |
+| `MHCI05030-3R3M-R8` | Chilisin | 05030 | 3.3 | ≤46 | 7 |  | 4.5 |  |  |  | 6/8 | 0 |
+| `MHCI05030-4R7M-R8` | Chilisin | 05030 | 4.7 | ≤60 | 6 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI05030-6R8M-R8` | Chilisin | 05030 | 6.8 | ≤110 | 5 |  | 3 |  |  |  | 6/8 | 0 |
+| `MHCI05030-R20M-R8` | Chilisin | 05030 | 0.2 | ≤3.9 | 14.5 |  | 17 |  |  |  | 5/8 | 0 |
+| `MHCI05030-R47M-R8` | Chilisin | 05030 | 0.47 | ≤8 | 14 |  | 10 |  |  |  | 5/8 | 0 |
+| `MHCI05030-R68M-R8` | Chilisin | 05030 | 0.68 | ≤12 | 14 |  | 8 |  |  |  | 6/8 | 0 |
+| `MHCI06012-4R7M-R8A` | Chilisin | 06012 | 4.7 | ≤122 | 3.5 |  | 2.5 |  |  |  | 6/8 | 0 |
+| `MHCI06012-6R8M-R8A` | Chilisin | 06012 | 6.8 | ≤210 | 2.8 |  | 2.2 |  |  |  | 6/8 | 0 |
+| `MHCI06015-100M-R8A` | Chilisin | 06015 | 10 | ≤175 | 3 |  | 2 |  |  |  | 6/8 | 0 |
+| `MHCI06015-1R0M-R8A` | Chilisin | 06015 | 1 | ≤21 | 9 |  | 5.5 |  |  |  | 5/8 | 0 |
+| `MHCI06015-2R2M-R8` | Chilisin | 06015 | 2.2 | ≤54 | 6 |  | 3.5 |  |  |  | 6/8 | 0 |
+| `MHCI06015-3R3M-R8` | Chilisin | 06015 | 3.3 | ≤63 | 5.5 |  | 3.3 |  |  |  | 6/8 | 0 |
+| `MHCI06015-3R3M-R8A` | Chilisin | 06015 | 3.3 | ≤63 | 5.5 |  | 3.3 |  |  |  | 6/8 | 0 |
+| `MHCI06015-4R7M-R8` | Chilisin | 06015 | 4.7 | ≤105 | 4.5 |  | 3.2 |  |  |  | 6/8 | 0 |
+| `MHCI06015-6R8M-R8` | Chilisin | 06015 | 6.8 | ≤140 | 4 |  | 2.5 |  |  |  | 6/8 | 0 |
+| `MHCI06018-100M-R8A` | Chilisin | 06018 | 10 | ≤155 | 2.5 |  | 2.3 |  |  |  | 6/8 | 0 |
+| `MHCI06018-1R0M-R8A` | Chilisin | 06018 | 1 | ≤17 | 14 |  | 7 |  |  |  | 5/8 | 0 |
+| `MHCI06018-1R5M-R8A` | Chilisin | 06018 | 1.5 | ≤26 | 12 |  | 6.5 |  |  |  | 6/8 | 0 |
+| `MHCI06018-2R2M-R8A` | Chilisin | 06018 | 2.2 | ≤35 | 10 |  | 6 |  |  |  | 6/8 | 0 |
+| `MHCI06018-4R7M-R8A` | Chilisin | 06018 | 4.7 | ≤70 | 5 |  | 3.5 |  |  |  | 6/8 | 0 |
+| `MHCI06018-6R8M-R8A` | Chilisin | 06018 | 6.8 | ≤110 | 3.5 |  | 2.8 |  |  |  | 6/8 | 0 |
+| `MHCI06018-R22M-R8A` | Chilisin | 06018 | 0.22 | ≤5.2 | 29 |  | 14 |  |  |  | 5/8 | 0 |
+| `MHCI06018-R33M-R8A` | Chilisin | 06018 | 0.33 | ≤6.8 | 22 |  | 12 |  |  |  | 5/8 | 0 |
+| `MHCI06018-R47M-R8A` | Chilisin | 06018 | 0.47 | ≤8.4 | 18 |  | 11 |  |  |  | 5/8 | 0 |
+| `MHCI06018-R68M-R8A` | Chilisin | 06018 | 0.68 | ≤12.7 | 17 |  | 9 |  |  |  | 5/8 | 0 |
+| `MHCI06024-100M-R8A` | Chilisin | 06024 | 10 | ≤101 | 4 |  | 3.1 |  |  |  | 6/8 | 0 |
+| `MHCI06024-150M-R8A` | Chilisin | 06024 | 15 | ≤160 | 3.3 |  | 2.5 |  |  |  | 6/8 | 0 |
+| `MHCI06024-1R0M-R8A` | Chilisin | 06024 | 1 | ≤13.5 | 16 |  | 9 |  |  |  | 5/8 | 0 |
+| `MHCI06024-1R5M-R8A` | Chilisin | 06024 | 1.5 | ≤20 | 15 |  | 9 |  |  |  | 5/8 | 0 |
+| `MHCI06024-2R2M-R8A` | Chilisin | 06024 | 2.2 | ≤28 | 14 |  | 7 |  |  |  | 6/8 | 0 |
+| `MHCI06024-3R3M-R8A` | Chilisin | 06024 | 3.3 | ≤39 | 10 |  | 5.5 |  |  |  | 6/8 | 0 |
+| `MHCI06024-4R7M-R8A` | Chilisin | 06024 | 4.7 | ≤50 | 10 |  | 5 |  |  |  | 6/8 | 0 |
+| `MHCI06024-6R8M-R8A` | Chilisin | 06024 | 6.8 | ≤70 | 6 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI06024-R22M-R8A` | Chilisin | 06024 | 0.22 | ≤3.2 | 34 |  | 21 |  |  |  | 5/8 | 0 |
+| `MHCI06024-R33M-R8A` | Chilisin | 06024 | 0.33 | ≤4.1 | 24.5 |  | 18 |  |  |  | 5/8 | 0 |
+| `MHCI06024-R47M-R8A` | Chilisin | 06024 | 0.47 | ≤5.1 | 22 |  | 15 |  |  |  | 5/8 | 0 |
+| `MHCI06030-100M-R8A` | Chilisin | 06030 | 10 | ≤68 | 5.5 |  | 4 |  |  |  | 6/8 | 0 |
+| `MHCI06030-150M-R8` | Chilisin | 06030 | 15 | ≤122 | 5 |  | 3 |  |  |  | 5/8 | 0 |
+| `MHCI06030-1R0M-R8` | Chilisin | 06030 | 1 | ≤10 | 22 |  | 12 |  |  |  | 5/8 | 0 |
+| `MHCI06030-1R0M-R8A` | Chilisin | 06030 | 1 | ≤7.4 | 15 |  | 12 |  |  |  | 5/8 | 0 |
+| `MHCI06030-1R2M-R8A` | Chilisin | 06030 | 1.2 | ≤10 | 14 |  | 10 |  |  |  | 5/8 | 0 |
+| `MHCI06030-1R5M-R8` | Chilisin | 06030 | 1.5 | ≤15 | 18 |  | 9.5 |  |  |  | 5/8 | 0 |
+| `MHCI06030-1R5M-R8A` | Chilisin | 06030 | 1.5 | ≤12.1 | 14 |  | 10 |  |  |  | 6/8 | 0 |
+| `MHCI06030-1R8M-R8` | Chilisin | 06030 | 1.8 | ≤15 | 14 |  | 9.5 |  |  |  | 5/8 | 0 |
+| `MHCI06030-220M-R8` | Chilisin | 06030 | 22 | ≤145 | 3.2 |  | 3 |  |  |  | 5/8 | 0 |
+| `MHCI06030-2R2M-R8` | Chilisin | 06030 | 2.2 | ≤20 | 14 |  | 8.5 |  |  |  | 6/8 | 0 |
+| `MHCI06030-2R2M-R8A` | Chilisin | 06030 | 2.2 | ≤15 | 10 |  | 8 |  |  |  | 6/8 | 0 |
+| `MHCI06030-330M-R8` | Chilisin | 06030 | 33 | ≤270 | 3 |  | 2 |  |  |  | 5/8 | 0 |
+| `MHCI06030-3R3M-R8` | Chilisin | 06030 | 3.3 | ≤35 | 12 |  | 6 |  |  |  | 6/8 | 0 |
+| `MHCI06030-3R3M-R8A` | Chilisin | 06030 | 3.3 | ≤22 | 9.5 |  | 6.5 |  |  |  | 6/8 | 0 |
+| `MHCI06030-4R7M-R8A` | Chilisin | 06030 | 4.7 | ≤33 | 6.5 |  | 5.5 |  |  |  | 6/8 | 0 |
+| `MHCI06030-5R6M-R8` | Chilisin | 06030 | 5.6 | ≤40 | 8 |  | 5.5 |  |  |  | 5/8 | 0 |
+| `MHCI06030-6R8M-R8` | Chilisin | 06030 | 6.8 | ≤60 | 8 |  | 4.5 |  |  |  | 6/8 | 0 |
+| `MHCI06030-6R8M-R8A` | Chilisin | 06030 | 6.8 | ≤50 | 6 |  | 4.5 |  |  |  | 6/8 | 0 |
+| `MHCI06030-R10M-R8` | Chilisin | 06030 | 0.1 | ≤1.5 | 45 |  | 37 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R10M-R8A` | Chilisin | 06030 | 0.1 | ≤1.7 | 60 |  | 32.5 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R15M-R8A` | Chilisin | 06030 | 0.15 | ≤2.5 | 40 |  | 30 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R22M-R8` | Chilisin | 06030 | 0.22 | ≤2.8 | 40 |  | 23 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R22M-R8A` | Chilisin | 06030 | 0.22 | ≤3 | 34 |  | 23 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R33M-R8` | Chilisin | 06030 | 0.33 | ≤4.2 | 33 |  | 20 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R33M-R8A` | Chilisin | 06030 | 0.33 | ≤3.5 | 25 |  | 21 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R36M-R8A` | Chilisin | 06030 | 0.36 | ≤3.9 | 24 |  | 20 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R47M-R8` | Chilisin | 06030 | 0.47 | ≤5.5 | 27 |  | 16.5 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R47M-R8A` | Chilisin | 06030 | 0.47 | ≤4.1 | 20 |  | 18 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R56M-R8` | Chilisin | 06030 | 0.56 | ≤5.5 | 27 |  | 16.5 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R56M-R8A` | Chilisin | 06030 | 0.56 | ≤4.5 | 18 |  | 16.5 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R68M-R8` | Chilisin | 06030 | 0.68 | ≤6.3 | 24 |  | 15 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R68M-R8A` | Chilisin | 06030 | 0.68 | ≤5.3 | 17 |  | 16 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R82M-R8` | Chilisin | 06030 | 0.82 | ≤8 | 23 |  | 13 |  |  |  | 5/8 | 0 |
+| `MHCI06030-R82M-R8A` | Chilisin | 06030 | 0.82 | ≤6 | 16 |  | 14 |  |  |  | 5/8 | 0 |
+| `MHCI06050-1R0M-R8A` | Chilisin | 06050 | 1 | ≤6.5 | 15 |  | 13 |  |  |  | 6/8 | 0 |
+| `MHCI06050-2R2M-R8A` | Chilisin | 06050 | 2.2 | ≤12.5 | 12 |  | 8 |  |  |  | 6/8 | 0 |
+| `MHCI06050-3R3M-R8A` | Chilisin | 06050 | 3.3 | ≤20.9 | 9 |  | 7 |  |  |  | 6/8 | 0 |
+| `MHCI06050-4R7M-R8A` | Chilisin | 06050 | 4.7 | ≤25 | 7 |  | 6.5 |  |  |  | 6/8 | 0 |
+| `MHCI06050-R56M-R8A` | Chilisin | 06050 | 0.56 | ≤3.3 | 20 |  | 20 |  |  |  | 6/8 | 0 |
+| `MHCI06030-4R7M-R8` | Chilisin Electronics | MHCI06030 | 4.7 | ≤40 | 9 |  | 5.5 |  |  | extended C108295 | 6/8 | 0 |
+| `LPS3010-102MRC` | Coilcraft | 3010 | 1 | ≤85 | 1.6 |  | 1.5 |  | 230 |  | 8/8 | 2 |
+| `LPS3010-103MRC` | Coilcraft | 3010 | 10 | ≤540 | 0.55 |  | 0.64 |  | 58 |  | 8/8 | 2 |
+| `LPS3010-104MRC` | Coilcraft | 3010 | 100 | ≤5250 | 0.17 |  | 0.24 |  | 14 |  | 8/8 | 2 |
+| `LPS3010-123MRC` | Coilcraft | 3010 | 12 | ≤700 | 0.5 |  | 0.58 |  | 47 |  | 8/8 | 2 |
+| `LPS3010-124MRC` | Coilcraft | 3010 | 120 | ≤6100 | 0.15 |  | 0.19 |  | 12 |  | 8/8 | 2 |
+| `LPS3010-152MRC` | Coilcraft | 3010 | 1.5 | ≤120 | 1.4 |  | 1.4 |  | 165 |  | 8/8 | 2 |
+| `LPS3010-153MRC` | Coilcraft | 3010 | 15 | ≤950 | 0.44 |  | 0.48 |  | 43 |  | 8/8 | 2 |
+| `LPS3010-154MRC` | Coilcraft | 3010 | 150 | ≤9150 | 0.14 |  | 0.17 |  | 11 |  | 8/8 | 2 |
+| `LPS3010-182MRC` | Coilcraft | 3010 | 1.8 | ≤150 | 1.3 |  | 1.4 |  | 150 |  | 8/8 | 2 |
+| `LPS3010-183MRC` | Coilcraft | 3010 | 18 | ≤1100 | 0.41 |  | 0.47 |  | 40 |  | 8/8 | 2 |
+| `LPS3010-184MRC` | Coilcraft | 3010 | 180 | ≤10100 | 0.13 |  | 0.15 |  | 9 |  | 8/8 | 2 |
+| `LPS3010-222MRC` | Coilcraft | 3010 | 2.2 | ≤220 | 1.4 |  | 1.1 |  | 130 |  | 8/8 | 2 |
+| `LPS3010-223MRC` | Coilcraft | 3010 | 22 | ≤1200 | 0.36 |  | 0.41 |  | 36 |  | 8/8 | 2 |
+| `LPS3010-224MRC` | Coilcraft | 3010 | 220 | ≤12500 | 0.12 |  | 0.13 |  | 8 |  | 8/8 | 2 |
+| `LPS3010-332MRC` | Coilcraft | 3010 | 3.3 | ≤220 | 0.9 |  | 1.1 |  | 110 |  | 8/8 | 2 |
+| `LPS3010-333MRC` | Coilcraft | 3010 | 33 | ≤2000 | 0.28 |  | 0.35 |  | 27 |  | 8/8 | 2 |
+| `LPS3010-471MRC` | Coilcraft | 3010 | 0.47 | ≤70 | 2 |  | 1.8 |  | 370 |  | 8/8 | 2 |
+| `LPS3010-472MRC` | Coilcraft | 3010 | 4.7 | ≤300 | 0.77 |  | 0.95 |  | 92 |  | 8/8 | 2 |
+| `LPS3010-473MRC` | Coilcraft | 3010 | 47 | ≤3200 | 0.25 |  | 0.31 |  | 21 |  | 8/8 | 2 |
+| `LPS3010-562MRC` | Coilcraft | 3010 | 5.6 | ≤400 | 0.71 |  | 0.78 |  | 80 |  | 8/8 | 2 |
+| `LPS3010-681MRC` | Coilcraft | 3010 | 0.68 | ≤80 | 1.7 |  | 1.75 |  | 270 |  | 8/8 | 2 |
+| `LPS3010-682MRC` | Coilcraft | 3010 | 6.8 | ≤450 | 0.64 |  | 0.74 |  | 70 |  | 8/8 | 2 |
+| `LPS3010-683MRC` | Coilcraft | 3010 | 68 | ≤3500 | 0.22 |  | 0.28 |  | 21 |  | 8/8 | 2 |
+| `LPS3010-822MRC` | Coilcraft | 3010 | 8.2 | ≤520 | 0.59 |  | 0.7 |  | 62 |  | 8/8 | 2 |
+| `LPS3015-102MRC` | Coilcraft | 3015 | 1 | ≤75 | 2.5 |  | 2 |  | 190 |  | 8/8 | 2 |
+| `LPS3015-103MRC` | Coilcraft | 3015 | 10 | ≤440 | 0.73 |  | 0.75 |  | 48 |  | 8/8 | 2 |
+| `LPS3015-104MRC` | Coilcraft | 3015 | 100 | ≤3400 | 0.26 |  | 0.26 |  | 11 |  | 8/8 | 2 |
+| `LPS3015-124MRC` | Coilcraft | 3015 | 120 | ≤4650 | 0.22 |  | 0.23 |  | 9 |  | 8/8 | 2 |
+| `LPS3015-152MRC` | Coilcraft | 3015 | 1.5 | ≤100 | 2.3 |  | 1.7 |  | 140 |  | 8/8 | 2 |
+| `LPS3015-153MRC` | Coilcraft | 3015 | 15 | ≤700 | 0.62 |  | 0.59 |  | 35 |  | 8/8 | 2 |
+| `LPS3015-154MRC` | Coilcraft | 3015 | 150 | ≤6250 | 0.2 |  | 0.2 |  | 8 |  | 8/8 | 2 |
+| `LPS3015-182MRC` | Coilcraft | 3015 | 1.8 | ≤100 | 2.3 |  | 1.4 |  | 135 |  | 8/8 | 2 |
+| `LPS3015-183MRC` | Coilcraft | 3015 | 18 | ≤750 | 0.59 |  | 0.58 |  | 33 |  | 8/8 | 2 |
+| `LPS3015-184MRC` | Coilcraft | 3015 | 180 | ≤8600 | 0.17 |  | 0.175 |  | 7.5 |  | 8/8 | 2 |
+| `LPS3015-222MRC` | Coilcraft | 3015 | 2.2 | ≤110 | 2.1 |  | 1.4 |  | 110 |  | 8/8 | 2 |
+| `LPS3015-223MRC` | Coilcraft | 3015 | 22 | ≤825 | 0.5 |  | 0.57 |  | 30 |  | 8/8 | 2 |
+| `LPS3015-224MRC` | Coilcraft | 3015 | 220 | ≤9500 | 0.16 |  | 0.155 |  | 6 |  | 8/8 | 2 |
+| `LPS3015-332MRC` | Coilcraft | 3015 | 3.3 | ≤130 | 1.5 |  | 1.4 |  | 90 |  | 8/8 | 2 |
+| `LPS3015-333MRC` | Coilcraft | 3015 | 33 | ≤1300 | 0.42 |  | 0.48 |  | 23 |  | 8/8 | 2 |
+| `LPS3015-472MRC` | Coilcraft | 3015 | 4.7 | ≤200 | 1.2 |  | 1.2 |  | 79 |  | 8/8 | 2 |
+| `LPS3015-473MRC` | Coilcraft | 3015 | 47 | ≤1550 | 0.39 |  | 0.4 |  | 17 |  | 8/8 | 2 |
+| `LPS3015-682MRC` | Coilcraft | 3015 | 6.8 | ≤300 | 0.89 |  | 0.9 |  | 58 |  | 8/8 | 2 |
+| `LPS3015-683MRC` | Coilcraft | 3015 | 68 | ≤2350 | 0.31 |  | 0.33 |  | 14 |  | 8/8 | 2 |
+| `LPS3314-102MRC` | Coilcraft | 3314 | 1 | ≤62 | 2 |  | 2.1 |  | 215 |  | 8/8 | 2 |
+| `LPS3314-103MRC` | Coilcraft | 3314 | 10 | ≤330 | 0.7 |  | 0.87 |  | 55 |  | 8/8 | 2 |
+| `LPS3314-104MRC` | Coilcraft | 3314 | 100 | ≤2750 | 0.24 |  | 0.32 |  | 13 |  | 8/8 | 2 |
+| `LPS3314-124MRC` | Coilcraft | 3314 | 120 | ≤3450 | 0.22 |  | 0.3 |  | 11 |  | 8/8 | 2 |
+| `LPS3314-153MRC` | Coilcraft | 3314 | 15 | ≤440 | 0.59 |  | 0.82 |  | 45 |  | 8/8 | 2 |
+| `LPS3314-154MRC` | Coilcraft | 3314 | 150 | ≤4100 | 0.2 |  | 0.27 |  | 10 |  | 8/8 | 2 |
+| `LPS3314-183MRC` | Coilcraft | 3314 | 18 | ≤575 | 0.54 |  | 0.68 |  | 37 |  | 8/8 | 2 |
+| `LPS3314-184MRC` | Coilcraft | 3314 | 180 | ≤4800 | 0.18 |  | 0.25 |  | 9 |  | 8/8 | 2 |
+| `LPS3314-222MRC` | Coilcraft | 3314 | 2.2 | ≤100 | 1.5 |  | 1.6 |  | 140 |  | 8/8 | 2 |
+| `LPS3314-223MRC` | Coilcraft | 3314 | 22 | ≤720 | 0.49 |  | 0.6 |  | 34 |  | 8/8 | 2 |
+| `LPS3314-224MRC` | Coilcraft | 3314 | 220 | ≤6000 | 0.17 |  | 0.22 |  | 7 |  | 8/8 | 2 |
+| `LPS3314-332MRC` | Coilcraft | 3314 | 3.3 | ≤145 | 1.3 |  | 1.35 |  | 115 |  | 8/8 | 2 |
+| `LPS3314-333MRC` | Coilcraft | 3314 | 33 | ≤920 | 0.4 |  | 0.58 |  | 27 |  | 8/8 | 2 |
+| `LPS3314-334MRC` | Coilcraft | 3314 | 330 | ≤9300 | 0.13 |  | 0.18 |  | 6 |  | 8/8 | 2 |
+| `LPS3314-472MRC` | Coilcraft | 3314 | 4.7 | ≤175 | 1 |  | 1.25 |  | 86 |  | 8/8 | 2 |
+| `LPS3314-473MRC` | Coilcraft | 3314 | 47 | ≤1400 | 0.34 |  | 0.47 |  | 22 |  | 8/8 | 2 |
+| `LPS3314-474MRC` | Coilcraft | 3314 | 470 | ≤12000 | 0.11 |  | 0.16 |  | 4.5 |  | 8/8 | 2 |
+| `LPS3314-562MRC` | Coilcraft | 3314 | 5.6 | ≤220 | 0.98 |  | 1.1 |  | 74 |  | 8/8 | 2 |
+| `LPS3314-563MRC` | Coilcraft | 3314 | 56 | ≤1550 | 0.31 |  | 0.42 |  | 19 |  | 8/8 | 2 |
+| `LPS3314-564MRC` | Coilcraft | 3314 | 560 | ≤14000 | 0.11 |  | 0.145 |  | 4.5 |  | 8/8 | 2 |
+| `LPS3314-682MRC` | Coilcraft | 3314 | 6.8 | ≤240 | 0.91 |  | 1.1 |  | 72 |  | 8/8 | 2 |
+| `LPS3314-683MRC` | Coilcraft | 3314 | 68 | ≤1800 | 0.29 |  | 0.4 |  | 17 |  | 8/8 | 2 |
+| `LPS3314-684MRC` | Coilcraft | 3314 | 680 | ≤18500 | 0.105 |  | 0.125 |  | 4 |  | 8/8 | 2 |
+| `LPS3314-822MRC` | Coilcraft | 3314 | 8.2 | ≤270 | 0.78 |  | 1 |  | 60 |  | 8/8 | 2 |
+| `LPS3314-823MRC` | Coilcraft | 3314 | 82 | ≤2000 | 0.26 |  | 0.39 |  | 14 |  | 8/8 | 2 |
+| `LPS3314-824MRC` | Coilcraft | 3314 | 820 | ≤24000 | 0.1 |  | 0.11 |  | 3.7 |  | 8/8 | 2 |
+| `LPS4018-102NRC` | Coilcraft | 4018 | 1 | ≤42 | 4 |  | 2.5 |  | 180 |  | 8/8 | 2 |
+| `LPS4018-103MRC` | Coilcraft | LPS4018 | 10 | ≤200 | 1.3 |  | 1.25 |  | 40 | extended C6127589 | 8/8 | 2 |
+| `LPS4018-104MRC` | Coilcraft | 4018 | 100 | ≤1400 | 0.37 |  | 0.5 |  | 10 |  | 8/8 | 2 |
+| `LPS4018-105MRC` | Coilcraft | 4018 | 1000 | ≤18000 | 0.11 |  | 0.125 |  | 2.8 |  | 8/8 | 2 |
+| `LPS4018-124MRC` | Coilcraft | 4018 | 120 | ≤1600 | 0.34 |  | 0.45 |  | 9 |  | 8/8 | 2 |
+| `LPS4018-153MRC` | Coilcraft | LPS4018 | 15 | ≤260 | 0.94 |  | 1.12 |  | 32 | extended C3725409 | 8/8 | 2 |
+| `LPS4018-154MRC` | Coilcraft | 4018 | 150 | ≤2000 | 0.3 |  | 0.4 |  | 8 |  | 8/8 | 2 |
+| `LPS4018-183MRC` | Coilcraft | LPS4018 | 18 | ≤270 | 0.85 |  | 1 |  | 27 | extended C17248524 | 8/8 | 2 |
+| `LPS4018-184MRC` | Coilcraft | 4018 | 180 | ≤2500 | 0.27 |  | 0.36 |  | 7.5 |  | 8/8 | 2 |
+| `LPS4018-222MRC` | Coilcraft | LPS4018 | 2.2 | ≤70 | 2.9 |  | 2 |  | 90 | extended C4354938 | 8/8 | 2 |
+| `LPS4018-223MRC` | Coilcraft | LPS4018 | 22 | ≤360 | 0.83 |  | 0.9 |  | 26 | extended C5278935 | 8/8 | 2 |
+| `LPS4018-224MRC` | Coilcraft | 4018 | 220 | ≤3700 | 0.235 |  | 0.3 |  | 6.5 |  | 8/8 | 2 |
+| `LPS4018-332MRC` | Coilcraft | LPS4018 | 3.3 | ≤80 | 2 |  | 1.9 |  | 75 | extended C5350136 | 8/8 | 2 |
+| `LPS4018-333MRC` | Coilcraft | 4018 | 33 | ≤420 | 0.68 |  | 0.8 |  | 20 |  | 8/8 | 2 |
+| `LPS4018-334MRC` | Coilcraft | 4018 | 330 | ≤5900 | 0.2 |  | 0.23 |  | 5.5 |  | 8/8 | 2 |
+| `LPS4018-472MRC` | Coilcraft | LPS4018 | 4.7 | ≤125 | 1.9 |  | 1.8 |  | 65 | extended C4153163 | 8/8 | 2 |
+| `LPS4018-473MRC` | Coilcraft | 4018 | 47 | ≤650 | 0.56 |  | 0.68 |  | 16 |  | 8/8 | 2 |
+| `LPS4018-474MRC` | Coilcraft | 4018 | 470 | ≤7800 | 0.17 |  | 0.2 |  | 4.5 |  | 8/8 | 2 |
+| `LPS4018-561MRC` | Coilcraft | 4018 | 0.56 | ≤33 | 5.3 |  | 2.8 |  | 250 |  | 8/8 | 2 |
+| `LPS4018-564MRC` | Coilcraft | 4018 | 560 | ≤10000 | 0.15 |  | 0.18 |  | 4 |  | 8/8 | 2 |
+| `LPS4018-682MRC` | Coilcraft | LPS4018 | 6.8 | ≤150 | 1.3 |  | 1.5 |  | 50 | extended C17633972 | 8/8 | 2 |
+| `LPS4018-683MRC` | Coilcraft | 4018 | 68 | ≤950 | 0.46 |  | 0.56 |  | 13 |  | 8/8 | 2 |
+| `LPS4018-684MRC` | Coilcraft | 4018 | 680 | ≤11500 | 0.14 |  | 0.16 |  | 3.5 |  | 8/8 | 2 |
+| `LPS4018-824MRC` | Coilcraft | 4018 | 820 | ≤14000 | 0.13 |  | 0.14 |  | 2.9 |  | 8/8 | 2 |
+| `LPS5010-103MRC` | Coilcraft | 5010 | 10 | ≤350 | 0.74 |  | 0.8 |  | 51 |  | 8/8 | 2 |
+| `LPS5010-104MRC` | Coilcraft | 5010 | 100 | ≤3100 | 0.24 |  | 0.28 |  | 12 |  | 8/8 | 2 |
+| `LPS5010-124MRC` | Coilcraft | 5010 | 120 | ≤3500 | 0.23 |  | 0.25 |  | 11 |  | 8/8 | 2 |
+| `LPS5010-152MRC` | Coilcraft | 5010 | 1.5 | ≤72 | 1.9 |  | 1.4 |  | 168 |  | 8/8 | 2 |
+| `LPS5010-153MRC` | Coilcraft | 5010 | 15 | ≤500 | 0.62 |  | 0.75 |  | 39 |  | 8/8 | 2 |
+| `LPS5010-154MRC` | Coilcraft | 5010 | 150 | ≤4250 | 0.21 |  | 0.23 |  | 9 |  | 8/8 | 2 |
+| `LPS5010-222MRC` | Coilcraft | 5010 | 2.2 | ≤100 | 1.6 |  | 1.2 |  | 144 |  | 8/8 | 2 |
+| `LPS5010-223MRC` | Coilcraft | 5010 | 22 | ≤670 | 0.53 |  | 0.62 |  | 32 |  | 8/8 | 2 |
+| `LPS5010-224MRC` | Coilcraft | 5010 | 220 | ≤6250 | 0.17 |  | 0.2 |  | 7 |  | 8/8 | 2 |
+| `LPS5010-332MRC` | Coilcraft | 5010 | 3.3 | ≤125 | 1.3 |  | 1.1 |  | 105 |  | 8/8 | 2 |
+| `LPS5010-333MRC` | Coilcraft | 5010 | 33 | ≤1050 | 0.43 |  | 0.55 |  | 26 |  | 8/8 | 2 |
+| `LPS5010-334MRC` | Coilcraft | 5010 | 330 | ≤8600 | 0.14 |  | 0.185 |  | 5.5 |  | 8/8 | 2 |
+| `LPS5010-471MRC` | Coilcraft | 5010 | 0.47 | ≤38 | 3.4 |  | 2.7 |  | 290 |  | 8/8 | 2 |
+| `LPS5010-472MRC` | Coilcraft | 5010 | 4.7 | ≤175 | 1.1 |  | 0.98 |  | 76 |  | 8/8 | 2 |
+| `LPS5010-473MRC` | Coilcraft | 5010 | 47 | ≤1450 | 0.36 |  | 0.44 |  | 20 |  | 8/8 | 2 |
+| `LPS5010-474MRC` | Coilcraft | 5010 | 470 | ≤12700 | 0.11 |  | 0.15 |  | 4.5 |  | 8/8 | 2 |
+| `LPS5010-562MRC` | Coilcraft | 5010 | 5.6 | ≤240 | 1 |  | 0.92 |  | 75 |  | 8/8 | 2 |
+| `LPS5010-564MRC` | Coilcraft | 5010 | 560 | ≤15700 | 0.1 |  | 0.135 |  | 4 |  | 8/8 | 2 |
+| `LPS5010-682MRC` | Coilcraft | 5010 | 6.8 | ≤255 | 0.93 |  | 0.85 |  | 71 |  | 8/8 | 2 |
+| `LPS5010-683MRC` | Coilcraft | 5010 | 68 | ≤2000 | 0.3 |  | 0.35 |  | 15 |  | 8/8 | 2 |
+| `LPS5010-684MRC` | Coilcraft | 5010 | 680 | ≤20000 | 0.1 |  | 0.125 |  | 3.7 |  | 8/8 | 2 |
+| `LPS5010-821MRC` | Coilcraft | 5010 | 0.82 | ≤58 | 2.6 |  | 1.5 |  | 195 |  | 8/8 | 2 |
+| `LPS5015-102MRC` | Coilcraft | 5015 | 1 | ≤50 | 3.9 |  | 2.65 |  | 183 |  | 8/8 | 2 |
+| `LPS5015-103MRC` | Coilcraft | 5015 | 10 | ≤300 | 1.3 |  | 0.95 |  | 44 |  | 8/8 | 2 |
+| `LPS5015-104MRC` | Coilcraft | 5015 | 100 | ≤1950 | 0.34 |  | 0.42 |  | 12 |  | 8/8 | 2 |
+| `LPS5015-105MRC` | Coilcraft | 5015 | 1000 | ≤15000 | 0.093 |  | 0.15 |  | 3.2 |  | 8/8 | 2 |
+| `LPS5015-123MRC` | Coilcraft | 5015 | 12 | ≤350 | 1.2 |  | 0.84 |  | 40 |  | 8/8 | 2 |
+| `LPS5015-124MRC` | Coilcraft | 5015 | 120 | ≤2500 | 0.3 |  | 0.37 |  | 10 |  | 8/8 | 2 |
+| `LPS5015-132MRC` | Coilcraft | 5015 | 1.3 | ≤65 | 2.8 |  | 2.35 |  | 150 |  | 8/8 | 2 |
+| `LPS5015-153MRC` | Coilcraft | 5015 | 15 | ≤360 | 0.86 |  | 0.84 |  | 38 |  | 8/8 | 2 |
+| `LPS5015-154MRC` | Coilcraft | 5015 | 150 | ≤3400 | 0.26 |  | 0.33 |  | 9.3 |  | 8/8 | 2 |
+| `LPS5015-155MRC` | Coilcraft | 5015 | 1500 | ≤25000 | 0.088 |  | 0.14 |  | 2.5 |  | 8/8 | 2 |
+| `LPS5015-182MRC` | Coilcraft | 5015 | 1.8 | ≤75 | 2.9 |  | 2.15 |  | 128 |  | 8/8 | 2 |
+| `LPS5015-183MRC` | Coilcraft | 5015 | 18 | ≤550 | 0.8 |  | 0.83 |  | 35 |  | 8/8 | 2 |
+| `LPS5015-185MRC` | Coilcraft | 5015 | 1800 | ≤28000 | 0.086 |  | 0.13 |  | 2.2 |  | 8/8 | 2 |
+| `LPS5015-222MRC` | Coilcraft | 5015 | 2.2 | ≤90 | 2.7 |  | 2 |  | 116 |  | 8/8 | 2 |
+| `LPS5015-223MRC` | Coilcraft | 5015 | 22 | ≤675 | 0.75 |  | 0.82 |  | 31 |  | 8/8 | 2 |
+| `LPS5015-224MRC` | Coilcraft | 5015 | 220 | ≤4500 | 0.22 |  | 0.29 |  | 7.3 |  | 8/8 | 2 |
+| `LPS5015-225MRC` | Coilcraft | 5015 | 2200 | ≤36000 | 0.08 |  | 0.09 |  | 2.1 |  | 8/8 | 2 |
+| `LPS5015-332MRC` | Coilcraft | 5015 | 3.3 | ≤125 | 2 |  | 1.8 |  | 88 |  | 8/8 | 2 |
+| `LPS5015-333MRC` | Coilcraft | 5015 | 33 | ≤750 | 0.6 |  | 0.7 |  | 24 |  | 8/8 | 2 |
+| `LPS5015-334MRC` | Coilcraft | 5015 | 330 | ≤7400 | 0.18 |  | 0.22 |  | 5.7 |  | 8/8 | 2 |
+| `LPS5015-472MRC` | Coilcraft | 5015 | 4.7 | ≤150 | 1.8 |  | 1.62 |  | 73 |  | 8/8 | 2 |
+| `LPS5015-473MRC` | Coilcraft | 5015 | 47 | ≤1000 | 0.49 |  | 0.57 |  | 18 |  | 8/8 | 2 |
+| `LPS5015-474MRC` | Coilcraft | 5015 | 470 | ≤7500 | 0.13 |  | 0.21 |  | 4.9 |  | 8/8 | 2 |
+| `LPS5015-562MRC` | Coilcraft | 5015 | 5.6 | ≤175 | 1.6 |  | 1.45 |  | 67 |  | 8/8 | 2 |
+| `LPS5015-563MRC` | Coilcraft | 5015 | 56 | ≤1130 | 0.45 |  | 0.52 |  | 17 |  | 8/8 | 2 |
+| `LPS5015-564MRC` | Coilcraft | 5015 | 560 | ≤8500 | 0.12 |  | 0.19 |  | 4.3 |  | 8/8 | 2 |
+| `LPS5015-682MRC` | Coilcraft | 5015 | 6.8 | ≤225 | 1.5 |  | 1.25 |  | 57 |  | 8/8 | 2 |
+| `LPS5015-683MRC` | Coilcraft | 5015 | 68 | ≤1450 | 0.39 |  | 0.47 |  | 15 |  | 8/8 | 2 |
+| `LPS5015-684MRC` | Coilcraft | 5015 | 680 | ≤10600 | 0.11 |  | 0.175 |  | 4 |  | 8/8 | 2 |
+| `LPS5015-822MRC` | Coilcraft | 5015 | 8.2 | ≤280 | 1.4 |  | 1.05 |  | 49 |  | 8/8 | 2 |
+| `LPS5030-103MRC` | Coilcraft | LPS5030 | 10 | ≤127 | 1.4 |  | 1.5 |  | 30 | extended C20417074 | 8/8 | 2 |
+| `LPS5030-104MRC` | Coilcraft | 5030 | 100 | ≤600 | 0.32 |  | 0.75 |  | 10 |  | 8/8 | 2 |
+| `LPS5030-105MRC` | Coilcraft | 5030 | 1000 | ≤5100 | 0.11 |  | 0.25 |  | 2.5 |  | 8/8 | 2 |
+| `LPS5030-122MRC` | Coilcraft | 5030 | 1.2 | ≤43 | 3.7 |  | 2.65 |  | 210 |  | 8/8 | 2 |
+| `LPS5030-123MRC` | Coilcraft | LPS5030 | 12 | ≤155 | 1.4 |  | 1.4 |  | 24 | extended C22385343 | 8/8 | 2 |
+| `LPS5030-124MRC` | Coilcraft | 5030 | 120 | ≤800 | 0.3 |  | 0.66 |  | 9 |  | 8/8 | 2 |
+| `LPS5030-153MRC` | Coilcraft | 5030 | 15 | ≤160 | 0.9 |  | 1.4 |  | 32 |  | 8/8 | 2 |
+| `LPS5030-154MRC` | Coilcraft | 5030 | 150 | ≤860 | 0.263 |  | 0.57 |  | 7.5 |  | 8/8 | 2 |
+| `LPS5030-155MRC` | Coilcraft | 5030 | 1500 | ≤7600 | 0.089 |  | 0.21 |  | 2 |  | 8/8 | 2 |
+| `LPS5030-172MRC` | Coilcraft | 5030 | 1.7 | ≤51 | 3.3 |  | 2.5 |  | 190 |  | 8/8 | 2 |
+| `LPS5030-183MRC` | Coilcraft | 5030 | 18 | ≤170 | 0.87 |  | 1.3 |  | 27 |  | 8/8 | 2 |
+| `LPS5030-185MRC` | Coilcraft | 5030 | 1800 | ≤10000 | 0.086 |  | 0.17 |  | 1.8 |  | 8/8 | 2 |
+| `LPS5030-222MRC` | Coilcraft | LPS5030 | 2.2 | ≤57 | 3.2 |  | 2.15 |  | 168 | extended C20417021 | 8/8 | 2 |
+| `LPS5030-223MRC` | Coilcraft | 5030 | 22 | ≤190 | 0.78 |  | 1.25 |  | 24 |  | 8/8 | 2 |
+| `LPS5030-224MRC` | Coilcraft | 5030 | 220 | ≤1350 | 0.245 |  | 0.5 |  | 6 |  | 8/8 | 2 |
+| `LPS5030-225MRC` | Coilcraft | 5030 | 2200 | ≤11000 | 0.08 |  | 0.15 |  | 1.6 |  | 8/8 | 2 |
+| `LPS5030-332MRC` | Coilcraft | 5030 | 3.3 | ≤66 | 2.6 |  | 1.8 |  | 125 |  | 8/8 | 2 |
+| `LPS5030-333MRC` | Coilcraft | 5030 | 33 | ≤260 | 0.64 |  | 1.2 |  | 19 |  | 8/8 | 2 |
+| `LPS5030-334MRC` | Coilcraft | 5030 | 330 | ≤1800 | 0.2 |  | 0.42 |  | 5 |  | 8/8 | 2 |
+| `LPS5030-335MRC` | Coilcraft | 5030 | 3300 | ≤19500 | 0.067 |  | 0.125 |  | 1.3 |  | 8/8 | 2 |
+| `LPS5030-472MRC` | Coilcraft | 5030 | 4.7 | ≤83 | 2 |  | 1.75 |  | 84 |  | 8/8 | 2 |
+| `LPS5030-473MRC` | Coilcraft | 5030 | 47 | ≤330 | 0.55 |  | 1 |  | 16 |  | 8/8 | 2 |
+| `LPS5030-474MRC` | Coilcraft | 5030 | 470 | ≤2800 | 0.146 |  | 0.37 |  | 4 |  | 8/8 | 2 |
+| `LPS5030-475MRC` | Coilcraft | 5030 | 4700 | ≤26000 | 0.059 |  | 0.11 |  | 1.1 |  | 8/8 | 2 |
+| `LPS5030-562MRC` | Coilcraft | 5030 | 5.6 | ≤89 | 1.9 |  | 1.65 |  | 70 |  | 8/8 | 2 |
+| `LPS5030-564MRC` | Coilcraft | 5030 | 560 | ≤3200 | 0.14 |  | 0.32 |  | 3.6 |  | 8/8 | 2 |
+| `LPS5030-682MRC` | Coilcraft | LPS5030 | 6.8 | ≤99 | 1.7 |  | 1.6 |  | 56 | extended C22421763 | 8/8 | 2 |
+| `LPS5030-683MRC` | Coilcraft | 5030 | 68 | ≤440 | 0.44 |  | 0.9 |  | 12 |  | 8/8 | 2 |
+| `LPS5030-684MRC` | Coilcraft | 5030 | 680 | ≤3800 | 0.126 |  | 0.29 |  | 3 |  | 8/8 | 2 |
+| `LPS5030-822MRC` | Coilcraft | LPS5030 | 8.2 | ≤125 | 1.7 |  | 1.55 |  | 45 | extended C22421831 | 8/8 | 2 |
+| `LPS5030-823MRC` | Coilcraft | 5030 | 82 | ≤470 | 0.4 |  | 0.83 |  | 11 |  | 8/8 | 2 |
+| `LPS5030-901MRC` | Coilcraft | 5030 | 0.9 | ≤40 | 4.1 |  | 2.8 |  | 250 |  | 8/8 | 2 |
+| `LPS6225-102MRC` | Coilcraft | 6225 | 1 | ≤40 | 5.4 |  | 1.65 |  | 178 |  | 8/8 | 2 |
+| `LPS6225-103MRC` | Coilcraft | 6225 | 10 | ≤105 | 2.7 |  | 1.3 |  | 35 |  | 8/8 | 2 |
+| `LPS6225-104MRC` | Coilcraft | 6225 | 100 | ≤610 | 0.52 |  | 0.64 |  | 7.7 |  | 8/8 | 2 |
+| `LPS6225-105MRC` | Coilcraft | 6225 | 1000 | ≤6000 | 0.17 |  | 0.24 |  | 2.3 |  | 8/8 | 2 |
+| `LPS6225-106MRC` | Coilcraft | 6225 | 10000 | ≤70000 | 0.087 |  | 0.065 |  | 0.68 |  | 7/8 | 2 |
+| `LPS6225-124MRC` | Coilcraft | 6225 | 120 | ≤750 | 0.46 |  | 0.58 |  | 7.4 |  | 8/8 | 2 |
+| `LPS6225-153MRC` | Coilcraft | 6225 | 15 | ≤170 | 2.2 |  | 1.2 |  | 23 |  | 8/8 | 2 |
+| `LPS6225-154MRC` | Coilcraft | 6225 | 150 | ≤920 | 0.42 |  | 0.54 |  | 6.4 |  | 8/8 | 2 |
+| `LPS6225-155MRC` | Coilcraft | 6225 | 1500 | ≤9000 | 0.13 |  | 0.2 |  | 1.8 |  | 8/8 | 2 |
+| `LPS6225-185MRC` | Coilcraft | 6225 | 1800 | ≤11700 | 0.12 |  | 0.14 |  | 1.7 |  | 8/8 | 2 |
+| `LPS6225-222MRC` | Coilcraft | 6225 | 2.2 | ≤45 | 4.1 |  | 1.4 |  | 100 |  | 8/8 | 2 |
+| `LPS6225-223MRC` | Coilcraft | 6225 | 22 | ≤175 | 1.6 |  | 1.1 |  | 17 |  | 8/8 | 2 |
+| `LPS6225-224MRC` | Coilcraft | 6225 | 220 | ≤1300 | 0.35 |  | 0.5 |  | 5 |  | 8/8 | 2 |
+| `LPS6225-225MRC` | Coilcraft | 6225 | 2200 | ≤13500 | 0.11 |  | 0.13 |  | 1.3 |  | 8/8 | 2 |
+| `LPS6225-332MRC` | Coilcraft | 6225 | 3.3 | ≤55 | 3.6 |  | 1.35 |  | 68 |  | 8/8 | 2 |
+| `LPS6225-333MRC` | Coilcraft | 6225 | 33 | ≤260 | 1.2 |  | 0.9 |  | 14 |  | 8/8 | 2 |
+| `LPS6225-334MRC` | Coilcraft | 6225 | 330 | ≤2000 | 0.28 |  | 0.39 |  | 3.8 |  | 8/8 | 2 |
+| `LPS6225-335MRC` | Coilcraft | 6225 | 3300 | ≤21000 | 0.11 |  | 0.11 |  | 1.1 |  | 8/8 | 2 |
+| `LPS6225-472MRC` | Coilcraft | 6225 | 4.7 | ≤65 | 3.2 |  | 1.3 |  | 53 |  | 8/8 | 2 |
+| `LPS6225-473MRC` | Coilcraft | 6225 | 47 | ≤360 | 1 |  | 0.8 |  | 10 |  | 8/8 | 2 |
+| `LPS6225-474MRC` | Coilcraft | 6225 | 470 | ≤2600 | 0.24 |  | 0.37 |  | 3.2 |  | 8/8 | 2 |
+| `LPS6225-475MRC` | Coilcraft | 6225 | 4700 | ≤30000 | 0.1 |  | 0.09 |  | 0.9 |  | 8/8 | 2 |
+| `LPS6225-565MRC` | Coilcraft | 6225 | 5600 | ≤36000 | 0.096 |  | 0.09 |  | 0.72 |  | 7/8 | 2 |
+| `LPS6225-682MRC` | Coilcraft | 6225 | 6.8 | ≤95 | 2.8 |  | 1.3 |  | 40 |  | 8/8 | 2 |
+| `LPS6225-683MRC` | Coilcraft | 6225 | 68 | ≤420 | 0.62 |  | 0.74 |  | 9.6 |  | 8/8 | 2 |
+| `LPS6225-684MRC` | Coilcraft | 6225 | 680 | ≤4000 | 0.2 |  | 0.26 |  | 2.8 |  | 8/8 | 2 |
+| `LPS6225-685MRC` | Coilcraft | 6225 | 6800 | ≤43000 | 0.089 |  | 0.08 |  | 0.7 |  | 7/8 | 2 |
+| `LPS6225-825MRC` | Coilcraft | 6225 | 8200 | ≤54000 | 0.088 |  | 0.075 |  | 0.69 |  | 7/8 | 2 |
+| `LPS6235-103MRC` | Coilcraft | LPS6235 | 10 | ≤100 | 2.5 |  | 1.8 |  | 37 | extended C3911615 | 8/8 | 2 |
+| `LPS6235-104MRC` | Coilcraft | 6235 | 100 | ≤375 | 0.54 |  | 0.9 |  | 9 |  | 8/8 | 2 |
+| `LPS6235-105MRC` | Coilcraft | 6235 | 1000 | ≤3400 | 0.18 |  | 0.3 |  | 2.2 |  | 8/8 | 2 |
+| `LPS6235-106MRC` | Coilcraft | 6235 | 10000 | ≤29500 | 0.06 |  | 0.095 |  | 0.61 |  | 7/8 | 2 |
+| `LPS6235-123MRC` | Coilcraft | 6235 | 12 | ≤110 | 2.3 |  | 1.75 |  | 29 |  | 8/8 | 2 |
+| `LPS6235-124MRC` | Coilcraft | 6235 | 120 | ≤435 | 0.51 |  | 0.8 |  | 8.3 |  | 8/8 | 2 |
+| `LPS6235-153MRC` | Coilcraft | LPS6235 | 15 | ≤125 | 2 |  | 1.7 |  | 25 | extended C3033031 | 8/8 | 2 |
+| `LPS6235-154MRC` | Coilcraft | 6235 | 150 | ≤535 | 0.45 |  | 0.73 |  | 7.3 |  | 8/8 | 2 |
+| `LPS6235-155MRC` | Coilcraft | 6235 | 1500 | ≤4600 | 0.14 |  | 0.26 |  | 1.9 |  | 8/8 | 2 |
+| `LPS6235-183MRC` | Coilcraft | LPS6235 | 18 | ≤140 | 1.9 |  | 1.65 |  | 24 | extended C88023 | 8/8 | 2 |
+| `LPS6235-185MRC` | Coilcraft | 6235 | 1800 | ≤5420 | 0.13 |  | 0.23 |  | 1.7 |  | 8/8 | 2 |
+| `LPS6235-223MRC` | Coilcraft | LPS6235 | 22 | ≤145 | 1.7 |  | 1.6 |  | 24 | extended C3911466 | 8/8 | 2 |
+| `LPS6235-224MRC` | Coilcraft | 6235 | 220 | ≤820 | 0.37 |  | 0.64 |  | 5.6 |  | 8/8 | 2 |
+| `LPS6235-225MRC` | Coilcraft | 6235 | 2200 | ≤6700 | 0.11 |  | 0.22 |  | 1.5 |  | 8/8 | 2 |
+| `LPS6235-333MRC` | Coilcraft | 6235 | 33 | ≤180 | 1.5 |  | 1.3 |  | 16 |  | 8/8 | 2 |
+| `LPS6235-334MRC` | Coilcraft | 6235 | 330 | ≤1200 | 0.3 |  | 0.5 |  | 4.4 |  | 8/8 | 2 |
+| `LPS6235-335MRC` | Coilcraft | 6235 | 3300 | ≤9500 | 0.1 |  | 0.18 |  | 1.1 |  | 8/8 | 2 |
+| `LPS6235-473MRC` | Coilcraft | 6235 | 47 | ≤245 | 1.2 |  | 1.15 |  | 13 |  | 8/8 | 2 |
+| `LPS6235-474MRC` | Coilcraft | 6235 | 470 | ≤1600 | 0.26 |  | 0.43 |  | 3.6 |  | 8/8 | 2 |
+| `LPS6235-475MRC` | Coilcraft | 6235 | 4700 | ≤14500 | 0.084 |  | 0.15 |  | 0.94 |  | 7/8 | 2 |
+| `LPS6235-563MRC` | Coilcraft | 6235 | 56 | ≤280 | 1.1 |  | 1.07 |  | 12 |  | 8/8 | 2 |
+| `LPS6235-564MRC` | Coilcraft | 6235 | 560 | ≤2000 | 0.23 |  | 0.38 |  | 3.1 |  | 8/8 | 2 |
+| `LPS6235-565MRC` | Coilcraft | 6235 | 5600 | ≤16400 | 0.08 |  | 0.13 |  | 0.86 |  | 7/8 | 2 |
+| `LPS6235-682MRC` | Coilcraft | LPS6235 | 6.8 | ≤75 | 2.8 |  | 1.9 |  | 55 | extended C19272844 | 8/8 | 2 |
+| `LPS6235-683MRC` | Coilcraft | 6235 | 68 | ≤345 | 0.96 |  | 1 |  | 10.8 |  | 8/8 | 2 |
+| `LPS6235-684MRC` | Coilcraft | 6235 | 680 | ≤2200 | 0.21 |  | 0.37 |  | 2.8 |  | 8/8 | 2 |
+| `LPS6235-685MRC` | Coilcraft | 6235 | 6800 | ≤21400 | 0.069 |  | 0.12 |  | 0.8 |  | 7/8 | 2 |
+| `LPS6235-822MRC` | Coilcraft | 6235 | 8.2 | ≤95 | 2.7 |  | 1.85 |  | 48 |  | 8/8 | 2 |
+| `LPS6235-823MRC` | Coilcraft | 6235 | 82 | ≤315 | 0.55 |  | 0.95 |  | 10 |  | 8/8 | 2 |
+| `LPS6235-824MRC` | Coilcraft | 6235 | 820 | ≤2700 | 0.19 |  | 0.33 |  | 2.5 |  | 8/8 | 2 |
+| `LPS6235-825MRC` | Coilcraft | 6235 | 8200 | ≤24500 | 0.067 |  | 0.115 |  | 0.7 |  | 7/8 | 2 |
+| `MSS1038-102NLC` | Coilcraft | 1038 | 1 | ≤6 | 12.1 |  | 10 |  | 138 |  | 7/8 | 1 |
+| `MSS1038-103NLC` | Coilcraft | 1038 | 10 | ≤35 | 4.52 |  | 4.05 |  | 29 |  | 8/8 | 2 |
+| `MSS1038-104MLC` | Coilcraft | 1038 | 100 | ≤304 | 1.46 |  | 1.45 |  | 6 |  | 8/8 | 2 |
+| `MSS1038-105KLC` | Coilcraft | 1038 | 1000 | ≤2853 | 0.46 |  | 0.45 |  | 3 |  | 8/8 | 2 |
+| `MSS1038-123MLC` | Coilcraft | 1038 | 12 | ≤41 | 4.04 |  | 4 |  | 25 |  | 8/8 | 2 |
+| `MSS1038-124KLC` | Coilcraft | 1038 | 120 | ≤380 | 1.34 |  | 1.25 |  | 6 |  | 8/8 | 2 |
+| `MSS1038-152NLC` | Coilcraft | 1038 | 1.5 | ≤8.1 | 11.06 |  | 7.85 |  | 81 |  | 8/8 | 2 |
+| `MSS1038-153MLC` | Coilcraft | 1038 | 15 | ≤50 | 3.86 |  | 3.8 |  | 21 |  | 8/8 | 2 |
+| `MSS1038-154KLC` | Coilcraft | 1038 | 150 | ≤506 | 1.22 |  | 1.2 |  | 6 |  | 8/8 | 2 |
+| `MSS1038-183MLC` | Coilcraft | 1038 | 18 | ≤65 | 3.52 |  | 3.35 |  | 18 |  | 8/8 | 2 |
+| `MSS1038-184KLC` | Coilcraft | 1038 | 180 | ≤582 | 1.16 |  | 0.98 |  | 5 |  | 8/8 | 2 |
+| `MSS1038-223MLC` | Coilcraft | 1038 | 22 | ≤73 | 3.3 |  | 2.85 |  | 15 |  | 8/8 | 2 |
+| `MSS1038-224KLC` | Coilcraft | 1038 | 220 | ≤756 | 0.99 |  | 0.97 |  | 5 |  | 8/8 | 2 |
+| `MSS1038-252NLC` | Coilcraft | 1038 | 2.5 | ≤10 | 9.26 |  | 6.65 |  | 61 |  | 8/8 | 2 |
+| `MSS1038-273MLC` | Coilcraft | 1038 | 27 | ≤89 | 2.84 |  | 2.35 |  | 15 |  | 8/8 | 2 |
+| `MSS1038-274KLC` | Coilcraft | 1038 | 270 | ≤926 | 0.91 |  | 0.86 |  | 4 |  | 8/8 | 2 |
+| `MSS1038-333MLC` | Coilcraft | 1038 | 33 | ≤93 | 2.62 |  | 2.3 |  | 13 |  | 8/8 | 2 |
+| `MSS1038-334KLC` | Coilcraft | 1038 | 330 | ≤1090 | 0.82 |  | 0.69 |  | 4 |  | 8/8 | 2 |
+| `MSS1038-382NLC` | Coilcraft | 1038 | 3.8 | ≤13 | 7.64 |  | 6.05 |  | 45 |  | 8/8 | 2 |
+| `MSS1038-393MLC` | Coilcraft | 1038 | 39 | ≤112 | 2.34 |  | 2.25 |  | 12 |  | 8/8 | 2 |
+| `MSS1038-394KLC` | Coilcraft | 1038 | 390 | ≤1141 | 0.74 |  | 0.65 |  | 4 |  | 8/8 | 2 |
+| `MSS1038-473MLC` | Coilcraft | 1038 | 47 | ≤128 | 2.22 |  | 2.2 |  | 11 |  | 8/8 | 2 |
+| `MSS1038-474KLC` | Coilcraft | 1038 | 470 | ≤1243 | 0.7 |  | 0.63 |  | 3 |  | 8/8 | 2 |
+| `MSS1038-522NLC` | Coilcraft | 1038 | 5.2 | ≤22 | 6.14 |  | 5.1 |  | 37 |  | 8/8 | 2 |
+| `MSS1038-563MLC` | Coilcraft | 1038 | 56 | ≤180 | 2.04 |  | 1.85 |  | 11 |  | 8/8 | 2 |
+| `MSS1038-564KLC` | Coilcraft | 1038 | 560 | ≤1696 | 0.56 |  | 0.59 |  | 3 |  | 8/8 | 2 |
+| `MSS1038-683MLC` | Coilcraft | 1038 | 68 | ≤213 | 1.82 |  | 1.75 |  | 10 |  | 8/8 | 2 |
+| `MSS1038-684KLC` | Coilcraft | 1038 | 680 | ≤1926 | 0.52 |  | 0.5 |  | 3 |  | 8/8 | 2 |
+| `MSS1038-702NLC` | Coilcraft | 1038 | 7 | ≤27 | 5.6 |  | 4.35 |  | 33 |  | 8/8 | 2 |
+| `MSS1038-823MLC` | Coilcraft | 1038 | 82 | ≤261 | 1.6 |  | 1.5 |  | 8 |  | 8/8 | 2 |
+| `MSS1038-824KLC` | Coilcraft | 1038 | 820 | ≤2596 | 0.49 |  | 0.47 |  | 3 |  | 8/8 | 2 |
+| `MSS1048-103MLC` | Coilcraft | MSS1048 | 10 | ≤23 | 4.32 |  | 4.79 |  | 24 | extended C39544543 | 8/8 | 2 |
+| `MSS1048-104MLC` | Coilcraft | 1048 | 100 | ≤224 | 1.36 |  | 1.48 |  | 6 |  | 8/8 | 2 |
+| `MSS1048-152NLC` | Coilcraft | 1048 | 1.5 | ≤5.1 | 10.5 |  | 10.8 |  | 90 |  | 8/8 | 2 |
+| `MSS1048-153MLC` | Coilcraft | MSS1048 | 15 | ≤36 | 3.44 |  | 4.26 |  | 20 | extended C39650452 | 8/8 | 2 |
+| `MSS1048-154KLC` | Coilcraft | 1048 | 150 | ≤330 | 1.16 |  | 1.33 |  | 5 |  | 8/8 | 2 |
+| `MSS1048-184KLC` | Coilcraft | 1048 | 180 | ≤360 | 1.02 |  | 1.24 |  | 4.5 |  | 8/8 | 2 |
+| `MSS1048-222NLC` | Coilcraft | MSS1048 | 2.2 | ≤7.2 | 8.4 |  | 9.78 |  | 70 | extended C364452 | 8/8 | 2 |
+| `MSS1048-223MLC` | Coilcraft | 1048 | 22 | ≤50 | 3.28 |  | 3.58 |  | 12 |  | 8/8 | 2 |
+| `MSS1048-224KLC` | Coilcraft | 1048 | 220 | ≤394 | 0.95 |  | 1.18 |  | 4.5 |  | 8/8 | 2 |
+| `MSS1048-332NLC` | Coilcraft | 1048 | 3.3 | ≤10 | 7.38 |  | 7.22 |  | 50 |  | 8/8 | 2 |
+| `MSS1048-333MLC` | Coilcraft | 1048 | 33 | ≤68 | 2.42 |  | 2.8 |  | 11 |  | 8/8 | 2 |
+| `MSS1048-334KLC` | Coilcraft | 1048 | 330 | ≤748 | 0.76 |  | 0.82 |  | 3 |  | 8/8 | 2 |
+| `MSS1048-472NLC` | Coilcraft | MSS1048 | 4.7 | ≤11.5 | 6.46 |  | 6.9 |  | 38 | extended C19276046 | 8/8 | 2 |
+| `MSS1048-473MLC` | Coilcraft | 1048 | 47 | ≤120 | 2.2 |  | 2.42 |  | 10 |  | 8/8 | 2 |
+| `MSS1048-474KLC` | Coilcraft | 1048 | 470 | ≤886 | 0.62 |  | 0.72 |  | 2.7 |  | 7/8 | 1 |
+| `MSS1048-563MLC` | Coilcraft | 1048 | 56 | ≤126 | 1.9 |  | 2.28 |  | 10 |  | 8/8 | 2 |
+| `MSS1048-682NLC` | Coilcraft | 1048 | 6.8 | ≤16.3 | 5.94 |  | 6.01 |  | 35 |  | 8/8 | 2 |
+| `MSS1048-683MLC` | Coilcraft | 1048 | 68 | ≤176 | 1.7 |  | 1.88 |  | 7 |  | 8/8 | 2 |
+| `MSS1048-801NLC` | Coilcraft | 1048 | 0.8 | ≤4.3 | 14.1 |  | 12 |  | 180 |  | 8/8 | 2 |
+| `MSS1048-822NLC` | Coilcraft | MSS1048 | 8.2 | ≤20 | 4.84 |  | 5.71 |  | 28 | extended C38220170 | 8/8 | 2 |
+| `MSS1048-823MLC` | Coilcraft | 1048 | 82 | ≤196 | 1.64 |  | 1.67 |  | 6 |  | 8/8 | 2 |
+| `MSS1210-103MED` | Coilcraft | 1210 | 10 | –/14/16 | 12.5 |  | 6.5 |  | 15 |  | 8/8 | 2 |
+| `MSS1210-104KED` | Coilcraft | 1210 | 100 | –/106/125 | 4 |  | 2.4 |  | 3.6 |  | 8/8 | 2 |
+| `MSS1210-105KED` | Coilcraft | 1210 | 1000 | –/816/960 | 1.3 |  | 0.83 |  | 1.1 |  | 8/8 | 2 |
+| `MSS1210-106KED` | Coilcraft | 1210 | 10000 | –/7390/8690 | 0.4 |  | 0.24 |  | 0.31 |  | 7/8 | 2 |
+| `MSS1210-124KED` | Coilcraft | 1210 | 120 | –/115/135 | 3.7 |  | 2.3 |  | 3.3 |  | 8/8 | 2 |
+| `MSS1210-125KED` | Coilcraft | 1210 | 1200 | –/1070/1260 | 1.2 |  | 0.67 |  | 1 |  | 8/8 | 2 |
+| `MSS1210-153MED` | Coilcraft | 1210 | 15 | –/19/22 | 10.7 |  | 5.7 |  | 12 |  | 8/8 | 2 |
+| `MSS1210-154KED` | Coilcraft | 1210 | 150 | –/157/185 | 3.4 |  | 1.75 |  | 2.9 |  | 8/8 | 2 |
+| `MSS1210-155KED` | Coilcraft | 1210 | 1500 | –/1230/1450 | 1 |  | 0.65 |  | 0.85 |  | 7/8 | 2 |
+| `MSS1210-184KED` | Coilcraft | 1210 | 180 | –/173/203 | 3 |  | 1.7 |  | 2.8 |  | 8/8 | 2 |
+| `MSS1210-185KED` | Coilcraft | 1210 | 1800 | –/1390/1630 | 0.95 |  | 0.63 |  | 0.85 |  | 7/8 | 2 |
+| `MSS1210-223MED` | Coilcraft | 1210 | 22 | –/26/30 | 8.8 |  | 4.4 |  | 9.5 |  | 8/8 | 2 |
+| `MSS1210-224KED` | Coilcraft | 1210 | 220 | –/191/225 | 2.8 |  | 1.5 |  | 2.7 |  | 8/8 | 2 |
+| `MSS1210-225KED` | Coilcraft | 1210 | 2200 | –/1820/2140 | 0.86 |  | 0.52 |  | 0.7 |  | 7/8 | 2 |
+| `MSS1210-275KED` | Coilcraft | 1210 | 2700 | –/2020/2380 | 0.77 |  | 0.5 |  | 0.65 |  | 7/8 | 2 |
+| `MSS1210-333MED` | Coilcraft | 1210 | 33 | –/33/39 | 6.9 |  | 3.8 |  | 7.5 |  | 8/8 | 2 |
+| `MSS1210-334KED` | Coilcraft | 1210 | 330 | –/289/340 | 2.2 |  | 1.2 |  | 1.8 |  | 8/8 | 2 |
+| `MSS1210-335KED` | Coilcraft | 1210 | 3300 | –/2690/3170 | 0.7 |  | 0.43 |  | 0.56 |  | 7/8 | 2 |
+| `MSS1210-395KED` | Coilcraft | 1210 | 3900 | –/2980/3500 | 0.64 |  | 0.41 |  | 0.54 |  | 7/8 | 2 |
+| `MSS1210-473MED` | Coilcraft | 1210 | 47 | –/48/56 | 5.8 |  | 3 |  | 6 |  | 8/8 | 2 |
+| `MSS1210-474KED` | Coilcraft | 1210 | 470 | –/434/510 | 1.8 |  | 0.98 |  | 1.6 |  | 8/8 | 2 |
+| `MSS1210-475KED` | Coilcraft | 1210 | 4700 | –/3340/3930 | 0.58 |  | 0.39 |  | 0.51 |  | 7/8 | 2 |
+| `MSS1210-565KED` | Coilcraft | 1210 | 5600 | –/3710/4370 | 0.54 |  | 0.38 |  | 0.45 |  | 7/8 | 2 |
+| `MSS1210-683MED` | Coilcraft | 1210 | 68 | –/68/80 | 4.9 |  | 2.8 |  | 4.5 |  | 8/8 | 2 |
+| `MSS1210-684KED` | Coilcraft | 1210 | 680 | –/536/630 | 1.6 |  | 0.91 |  | 1.4 |  | 8/8 | 2 |
+| `MSS1210-685KED` | Coilcraft | 1210 | 6800 | –/4970/5850 | 0.49 |  | 0.31 |  | 0.4 |  | 7/8 | 2 |
+| `MSS1210-825KED` | Coilcraft | 1210 | 8200 | –/5510/6480 | 0.45 |  | 0.28 |  | 0.38 |  | 7/8 | 2 |
+| `MSS1246-102MLC` | Coilcraft | 1246 | 1 | –/5.84/6.6 | 19.9 |  | 8 |  | 100 |  | 8/8 | 2 |
+| `MSS1246-103MLC` | Coilcraft | 1246 | 10 | –/36.8/40.9 | 6.84 |  | 4.2 |  | 27 |  | 8/8 | 2 |
+| `MSS1246-104MLC` | Coilcraft | 1246 | 100 | –/216.8/240.9 | 2.04 |  | 1.6 |  | 8 |  | 8/8 | 2 |
+| `MSS1246-105KLC` | Coilcraft | 1246 | 1000 | –/2090/2323 | 0.68 |  | 0.5 |  | 2.4 |  | 8/8 | 2 |
+| `MSS1246-123MLC` | Coilcraft | 1246 | 12 | –/38.9/43.3 | 6.22 |  | 3.95 |  | 24 |  | 8/8 | 2 |
+| `MSS1246-124KLC` | Coilcraft | 1246 | 120 | –/287.2/319.2 | 1.92 |  | 1.42 |  | 7.2 |  | 8/8 | 2 |
+| `MSS1246-153MLC` | Coilcraft | 1246 | 15 | –/48.6/54.1 | 5.54 |  | 3.8 |  | 22 |  | 8/8 | 2 |
+| `MSS1246-154KLC` | Coilcraft | 1246 | 150 | –/326.7/363 | 1.7 |  | 1.3 |  | 6.6 |  | 8/8 | 2 |
+| `MSS1246-183MLC` | Coilcraft | 1246 | 18 | –/51/56.7 | 5.14 |  | 3.52 |  | 19 |  | 8/8 | 2 |
+| `MSS1246-184KLC` | Coilcraft | 1246 | 180 | –/379.5/421.7 | 1.6 |  | 1.21 |  | 5.9 |  | 8/8 | 2 |
+| `MSS1246-223MLC` | Coilcraft | 1246 | 22 | –/60.3/67 | 4.5 |  | 3.4 |  | 18 |  | 8/8 | 2 |
+| `MSS1246-224KLC` | Coilcraft | 1246 | 220 | –/488.2/542.5 | 1.4 |  | 1 |  | 5.3 |  | 8/8 | 2 |
+| `MSS1246-273MLC` | Coilcraft | 1246 | 27 | –/67.5/75 | 4.18 |  | 2.96 |  | 16 |  | 8/8 | 2 |
+| `MSS1246-274KLC` | Coilcraft | 1246 | 270 | –/560.1/622.4 | 1.24 |  | 0.95 |  | 4.7 |  | 8/8 | 2 |
+| `MSS1246-332MLC` | Coilcraft | 1246 | 3.3 | –/12.1/13.6 | 11.76 |  | 6.3 |  | 51 |  | 7/8 | 1 |
+| `MSS1246-333MLC` | Coilcraft | 1246 | 33 | –/81.7/90.8 | 3.78 |  | 2.6 |  | 15 |  | 8/8 | 2 |
+| `MSS1246-334KLC` | Coilcraft | 1246 | 330 | –/731.4/812.7 | 1.2 |  | 0.87 |  | 4.1 |  | 8/8 | 2 |
+| `MSS1246-393MLC` | Coilcraft | 1246 | 39 | –/95.2/105.8 | 3.38 |  | 2.39 |  | 13.3 |  | 8/8 | 2 |
+| `MSS1246-394KLC` | Coilcraft | 1246 | 390 | –/813.7/904.2 | 1.08 |  | 0.79 |  | 3.8 |  | 8/8 | 2 |
+| `MSS1246-472MLC` | Coilcraft | 1246 | 4.7 | –/19.1/21.3 | 9.86 |  | 6 |  | 42 |  | 8/8 | 2 |
+| `MSS1246-473MLC` | Coilcraft | 1246 | 47 | –/120.6/134 | 3.24 |  | 2.1 |  | 12 |  | 8/8 | 2 |
+| `MSS1246-474KLC` | Coilcraft | 1246 | 470 | –/935.1/1039 | 0.98 |  | 0.76 |  | 3.5 |  | 8/8 | 2 |
+| `MSS1246-562MLC` | Coilcraft | 1246 | 5.6 | –/22.1/24.6 | 9.28 |  | 5.75 |  | 37 |  | 8/8 | 2 |
+| `MSS1246-563MLC` | Coilcraft | 1246 | 56 | –/133.8/148.7 | 2.8 |  | 2.01 |  | 10.6 |  | 8/8 | 2 |
+| `MSS1246-564KLC` | Coilcraft | 1246 | 560 | –/1193/1326 | 0.9 |  | 0.67 |  | 3 |  | 8/8 | 2 |
+| `MSS1246-682MLC` | Coilcraft | 1246 | 6.8 | –/24.9/27.7 | 7.82 |  | 5.2 |  | 33 |  | 8/8 | 2 |
+| `MSS1246-683MLC` | Coilcraft | 1246 | 68 | –/167.3/185.9 | 2.56 |  | 1.8 |  | 9.7 |  | 8/8 | 2 |
+| `MSS1246-684KLC` | Coilcraft | 1246 | 680 | –/1370/1523 | 0.82 |  | 0.62 |  | 2.8 |  | 8/8 | 2 |
+| `MSS1246-822MLC` | Coilcraft | 1246 | 8.2 | –/27.4/30.5 | 7.34 |  | 4.87 |  | 31 |  | 8/8 | 2 |
+| `MSS1246-823MLC` | Coilcraft | 1246 | 82 | –/188.5/209.5 | 2.24 |  | 1.72 |  | 8.8 |  | 8/8 | 2 |
+| `MSS1246-824KLC` | Coilcraft | 1246 | 820 | –/1590/1767 | 0.75 |  | 0.58 |  | 2.6 |  | 8/8 | 2 |
+| `MSS1260-102NLD` | Coilcraft | 1260 | 1 | –/5.8/6.5 | 22.7 |  | 8 |  | 100 |  | 7/8 | 1 |
+| `MSS1260-103MLD` | Coilcraft | 1260 | 10 | –/21.5/23.9 | 7.4 |  | 4 |  | 22 |  | 8/8 | 2 |
+| `MSS1260-104MLD` | Coilcraft | 1260 | 100 | –/139/146 | 2.32 |  | 2.1 |  | 7.8 |  | 8/8 | 2 |
+| `MSS1260-105KLD` | Coilcraft | 1260 | 1000 | –/1295/1335 | 0.74 |  | 0.68 |  | 2.4 |  | 7/8 | 2 |
+| `MSS1260-123MLD` | Coilcraft | 1260 | 12 | –/24.5/27.3 | 6.42 |  | 3.7 |  | 20 |  | 8/8 | 2 |
+| `MSS1260-124KLD` | Coilcraft | 1260 | 120 | –/193/195 | 2.1 |  | 1.85 |  | 6.8 |  | 8/8 | 2 |
+| `MSS1260-152NLD` | Coilcraft | 1260 | 1.5 | –/8.8/9.8 | 17.6 |  | 7.5 |  | 80 |  | 8/8 | 2 |
+| `MSS1260-153MLD` | Coilcraft | 1260 | 15 | –/27/32 | 5.78 |  | 3.5 |  | 18 |  | 8/8 | 2 |
+| `MSS1260-154KLD` | Coilcraft | 1260 | 150 | –/209/216 | 1.98 |  | 1.66 |  | 6.4 |  | 7/8 | 1 |
+| `MSS1260-183MLD` | Coilcraft | 1260 | 18 | –/30/33 | 5.62 |  | 3.3 |  | 16 |  | 8/8 | 2 |
+| `MSS1260-184KLD` | Coilcraft | 1260 | 180 | –/234/246 | 1.72 |  | 1.58 |  | 6.1 |  | 8/8 | 2 |
+| `MSS1260-222NLD` | Coilcraft | 1260 | 2.2 | –/11.5/12.8 | 13.9 |  | 7 |  | 55 |  | 8/8 | 2 |
+| `MSS1260-223MLD` | Coilcraft | 1260 | 22 | –/36.6/40.7 | 4.96 |  | 3.1 |  | 15 |  | 8/8 | 2 |
+| `MSS1260-224KLD` | Coilcraft | 1260 | 220 | –/306/335 | 1.56 |  | 1.42 |  | 5.5 |  | 8/8 | 2 |
+| `MSS1260-273MLD` | Coilcraft | 1260 | 27 | –/48/52 | 4.28 |  | 2.9 |  | 13 |  | 8/8 | 2 |
+| `MSS1260-274KLD` | Coilcraft | 1260 | 270 | –/349/355 | 1.38 |  | 1.45 |  | 4.3 |  | 8/8 | 2 |
+| `MSS1260-332NLD` | Coilcraft | 1260 | 3.3 | –/12.6/14 | 12.5 |  | 7 |  | 42 |  | 8/8 | 2 |
+| `MSS1260-333MLD` | Coilcraft | 1260 | 33 | –/54/57 | 4.02 |  | 2.7 |  | 12.4 |  | 8/8 | 2 |
+| `MSS1260-334KLD` | Coilcraft | 1260 | 330 | –/482/494 | 1.24 |  | 1.16 |  | 4 |  | 8/8 | 2 |
+| `MSS1260-393MLD` | Coilcraft | 1260 | 39 | –/58/64.5 | 3.8 |  | 2.6 |  | 12 |  | 8/8 | 2 |
+| `MSS1260-394KLD` | Coilcraft | 1260 | 390 | –/515/533 | 1.15 |  | 1.08 |  | 3.6 |  | 8/8 | 2 |
+| `MSS1260-472MLD` | Coilcraft | 1260 | 4.7 | –/13.9/15.5 | 10.8 |  | 7 |  | 33 |  | 8/8 | 2 |
+| `MSS1260-473MLD` | Coilcraft | 1260 | 47 | –/75/82 | 3.3 |  | 2.5 |  | 11.6 |  | 8/8 | 2 |
+| `MSS1260-474KLD` | Coilcraft | 1260 | 470 | –/705/733 | 1.06 |  | 0.96 |  | 3 |  | 8/8 | 2 |
+| `MSS1260-562MLD` | Coilcraft | 1260 | 5.6 | –/14.9/16.6 | 9.74 |  | 6.4 |  | 30 |  | 8/8 | 2 |
+| `MSS1260-563MLD` | Coilcraft | 1260 | 56 | –/85/89 | 3.14 |  | 2.4 |  | 10.5 |  | 8/8 | 2 |
+| `MSS1260-564KLD` | Coilcraft | 1260 | 560 | –/776/800 | 1 |  | 0.88 |  | 2.8 |  | 7/8 | 2 |
+| `MSS1260-682MLD` | Coilcraft | 1260 | 6.8 | –/16.6/18.5 | 8.8 |  | 5.9 |  | 27 |  | 8/8 | 2 |
+| `MSS1260-683MLD` | Coilcraft | 1260 | 68 | –/94.5/105 | 2.94 |  | 2.3 |  | 10 |  | 8/8 | 2 |
+| `MSS1260-684KLD` | Coilcraft | 1260 | 680 | –/887/910 | 0.92 |  | 0.8 |  | 2.6 |  | 7/8 | 2 |
+| `MSS1260-822MLD` | Coilcraft | 1260 | 8.2 | –/17/20 | 8.5 |  | 4.8 |  | 26 |  | 8/8 | 2 |
+| `MSS1260-823MLD` | Coilcraft | 1260 | 82 | –/120/129 | 2.64 |  | 2.2 |  | 8.6 |  | 8/8 | 2 |
+| `MSS1260-824KLD` | Coilcraft | 1260 | 820 | –/1130/1152 | 0.81 |  | 0.73 |  | 2.5 |  | 7/8 | 2 |
+| `MSS1278-103MLD` | Coilcraft | 1278 | 10 | –/21.8/24.3 | 11.2 |  | 5.7 |  | 17 |  | 8/8 | 2 |
+| `MSS1278-104MLD` | Coilcraft | 1278 | 100 | –/135.1/150.2 | 3.52 |  | 2.2 |  | 4.5 |  | 8/8 | 2 |
+| `MSS1278-105KLD` | Coilcraft | 1278 | 1000 | –/1334/1483 | 1.14 |  | 0.68 |  | 1.3 |  | 8/8 | 2 |
+| `MSS1278-123MLD` | Coilcraft | 1278 | 12 | –/23.2/25.8 | 10.7 |  | 5.2 |  | 15 |  | 8/8 | 2 |
+| `MSS1278-124KLD` | Coilcraft | 1278 | 120 | –/182.3/202.6 | 3.24 |  | 1.9 |  | 4.3 |  | 8/8 | 2 |
+| `MSS1278-142MLD` | Coilcraft | 1278 | 1.4 | –/8.8/9.8 | 30.6 |  | 10 |  | 80 |  | 8/8 | 2 |
+| `MSS1278-153MLD` | Coilcraft | 1278 | 15 | –/27.9/31 | 9 |  | 4.9 |  | 13 |  | 8/8 | 2 |
+| `MSS1278-154KLD` | Coilcraft | 1278 | 150 | –/216.5/240.6 | 3.02 |  | 1.8 |  | 4.1 |  | 8/8 | 2 |
+| `MSS1278-183MLD` | Coilcraft | 1278 | 18 | –/30.8/34.3 | 7.74 |  | 4.5 |  | 12 |  | 7/8 | 1 |
+| `MSS1278-184KLD` | Coilcraft | 1278 | 180 | –/229/254.5 | 2.74 |  | 1.7 |  | 4 |  | 8/8 | 2 |
+| `MSS1278-223MLD` | Coilcraft | 1278 | 22 | –/35.5/39.5 | 7.24 |  | 4 |  | 11 |  | 8/8 | 2 |
+| `MSS1278-224KLD` | Coilcraft | 1278 | 220 | –/323.6/359.6 | 2.36 |  | 1.6 |  | 3.4 |  | 8/8 | 2 |
+| `MSS1278-273MLD` | Coilcraft | 1278 | 27 | –/45/50 | 7.02 |  | 3.6 |  | 10 |  | 8/8 | 2 |
+| `MSS1278-274KLD` | Coilcraft | 1278 | 270 | –/415.6/461.8 | 2.18 |  | 1.2 |  | 3.1 |  | 8/8 | 2 |
+| `MSS1278-333MLD` | Coilcraft | 1278 | 33 | –/61.9/68.8 | 6.3 |  | 3.1 |  | 9.5 |  | 8/8 | 2 |
+| `MSS1278-334KLD` | Coilcraft | 1278 | 330 | –/487.3/541.5 | 2 |  | 1 |  | 2.9 |  | 8/8 | 2 |
+| `MSS1278-393MLD` | Coilcraft | 1278 | 39 | –/69.1/76.8 | 5.8 |  | 3 |  | 8.5 |  | 8/8 | 2 |
+| `MSS1278-394KLD` | Coilcraft | 1278 | 390 | –/533.6/592.9 | 1.88 |  | 1 |  | 2.7 |  | 8/8 | 2 |
+| `MSS1278-472MLD` | Coilcraft | 1278 | 4.7 | –/13.9/15.5 | 15.9 |  | 6.2 |  | 30 |  | 8/8 | 2 |
+| `MSS1278-473MLD` | Coilcraft | 1278 | 47 | –/72.3/80.4 | 5.32 |  | 2.9 |  | 7.5 |  | 8/8 | 2 |
+| `MSS1278-474KLD` | Coilcraft | 1278 | 470 | –/707.5/786.2 | 1.64 |  | 0.9 |  | 2.2 |  | 8/8 | 2 |
+| `MSS1278-562MLD` | Coilcraft | 1278 | 5.6 | –/15.7/17.5 | 14.6 |  | 6.2 |  | 24 |  | 8/8 | 2 |
+| `MSS1278-563MLD` | Coilcraft | 1278 | 56 | –/80.2/89.2 | 4.9 |  | 2.7 |  | 7 |  | 8/8 | 2 |
+| `MSS1278-564KLD` | Coilcraft | 1278 | 560 | –/777.4/863.8 | 1.5 |  | 0.8 |  | 2 |  | 8/8 | 2 |
+| `MSS1278-682MLD` | Coilcraft | 1278 | 6.8 | –/19.1/21.3 | 13.7 |  | 6 |  | 21 |  | 8/8 | 2 |
+| `MSS1278-683MLD` | Coilcraft | 1278 | 68 | –/91.3/101.5 | 4.26 |  | 2.6 |  | 6.5 |  | 8/8 | 2 |
+| `MSS1278-684KLD` | Coilcraft | 1278 | 680 | –/1045/1162 | 1.38 |  | 0.75 |  | 1.7 |  | 8/8 | 2 |
+| `MSS1278-822MLD` | Coilcraft | 1278 | 8.2 | –/20.3/22.6 | 12.3 |  | 5.9 |  | 20 |  | 8/8 | 2 |
+| `MSS1278-823MLD` | Coilcraft | 1278 | 82 | –/125.9/139.9 | 3.8 |  | 2.3 |  | 5 |  | 8/8 | 2 |
+| `MSS1278-824KLD` | Coilcraft | 1278 | 820 | –/1166/1296 | 1.26 |  | 0.7 |  | 1.4 |  | 8/8 | 2 |
+| `MSS1583-103MED` | Coilcraft | 1583 | 10 | –/14/15 | 14.7 |  | 7.4 |  | 17 |  | 7/8 | 1 |
+| `MSS1583-104KED` | Coilcraft | 1583 | 100 | –/90/103 | 4.8 |  | 2.8 |  | 4.8 |  | 7/8 | 1 |
+| `MSS1583-105KED` | Coilcraft | 1583 | 1000 | –/860/990 | 1.4 |  | 0.86 |  | 1.5 |  | 7/8 | 1 |
+| `MSS1583-123MED` | Coilcraft | 1583 | 12 | –/14/17 | 14.2 |  | 6.3 |  | 14.5 |  | 7/8 | 1 |
+| `MSS1583-153MED` | Coilcraft | 1583 | 15 | –/18/21 | 12.4 |  | 6.1 |  | 13.5 |  | 7/8 | 1 |
+| `MSS1583-154KED` | Coilcraft | 1583 | 150 | –/138/159 | 3.9 |  | 2.2 |  | 3.7 |  | 7/8 | 1 |
+| `MSS1583-183MED` | Coilcraft | 1583 | 18 | –/20/23 | 11.2 |  | 5.5 |  | 12 |  | 7/8 | 1 |
+| `MSS1583-223MED` | Coilcraft | 1583 | 22 | –/23/26 | 10.4 |  | 5.3 |  | 10.5 |  | 7/8 | 1 |
+| `MSS1583-224KED` | Coilcraft | 1583 | 220 | –/205/235 | 3.3 |  | 1.8 |  | 3 |  | 7/8 | 1 |
+| `MSS1583-333MED` | Coilcraft | 1583 | 33 | –/33/38 | 8.6 |  | 4.8 |  | 8.5 |  | 7/8 | 1 |
+| `MSS1583-334KED` | Coilcraft | 1583 | 330 | –/300/345 | 2.5 |  | 1.45 |  | 2.7 |  | 7/8 | 1 |
+| `MSS1583-473MED` | Coilcraft | 1583 | 47 | –/48/55 | 7.3 |  | 3.7 |  | 7.3 |  | 7/8 | 1 |
+| `MSS1583-474KED` | Coilcraft | 1583 | 470 | –/386/445 | 2.2 |  | 1.35 |  | 2.2 |  | 7/8 | 1 |
+| `MSS1583-683MED` | Coilcraft | 1583 | 68 | –/61/70 | 6 |  | 3.4 |  | 6 |  | 7/8 | 1 |
+| `MSS1583-684KED` | Coilcraft | 1583 | 680 | –/570/655 | 1.8 |  | 1.1 |  | 1.8 |  | 7/8 | 1 |
+| `MSS1583-824KED` | Coilcraft | 1583 | 820 | –/640/736 | 1.6 |  | 1 |  | 1.6 |  | 7/8 | 1 |
+| `MSS5121-103MLC` | Coilcraft | 5121 | 10 | ≤160 | 1.18 |  | 1.3 |  | 47 |  | 7/8 | 1 |
+| `MSS5121-104MLC` | Coilcraft | 5121 | 100 | ≤1400 | 0.35 |  | 0.44 |  | 13.5 |  | 7/8 | 1 |
+| `MSS5121-123MLC` | Coilcraft | 5121 | 12 | ≤190 | 1.05 |  | 1.2 |  | 41 |  | 7/8 | 1 |
+| `MSS5121-124MLC` | Coilcraft | 5121 | 120 | ≤1600 | 0.32 |  | 0.42 |  | 12 |  | 7/8 | 1 |
+| `MSS5121-153MLC` | Coilcraft | 5121 | 15 | ≤280 | 0.9 |  | 1.1 |  | 37 |  | 7/8 | 1 |
+| `MSS5121-154MLC` | Coilcraft | 5121 | 150 | ≤2100 | 0.31 |  | 0.38 |  | 9 |  | 7/8 | 1 |
+| `MSS5121-183MLC` | Coilcraft | 5121 | 18 | ≤300 | 0.87 |  | 1 |  | 35 |  | 7/8 | 1 |
+| `MSS5121-184MLC` | Coilcraft | 5121 | 180 | ≤2310 | 0.27 |  | 0.34 |  | 8.5 |  | 7/8 | 1 |
+| `MSS5121-222MLC` | Coilcraft | 5121 | 2.2 | ≤50 | 2.3 |  | 2.9 |  | 120 |  | 7/8 | 1 |
+| `MSS5121-223MLC` | Coilcraft | 5121 | 22 | ≤330 | 0.82 |  | 0.97 |  | 32 |  | 7/8 | 1 |
+| `MSS5121-224MLC` | Coilcraft | 5121 | 220 | ≤3100 | 0.25 |  | 0.29 |  | 7.5 |  | 7/8 | 1 |
+| `MSS5121-273MLC` | Coilcraft | 5121 | 27 | ≤420 | 0.74 |  | 0.85 |  | 27 |  | 7/8 | 1 |
+| `MSS5121-274MLC` | Coilcraft | 5121 | 270 | ≤3500 | 0.22 |  | 0.27 |  | 7 |  | 7/8 | 1 |
+| `MSS5121-332MLC` | Coilcraft | 5121 | 3.3 | ≤70 | 2 |  | 2.3 |  | 90 |  | 7/8 | 1 |
+| `MSS5121-333MLC` | Coilcraft | 5121 | 33 | ≤480 | 0.67 |  | 0.76 |  | 25 |  | 7/8 | 1 |
+| `MSS5121-334MLC` | Coilcraft | 5121 | 330 | ≤4000 | 0.2 |  | 0.26 |  | 6.5 |  | 7/8 | 1 |
+| `MSS5121-393MLC` | Coilcraft | 5121 | 39 | ≤530 | 0.58 |  | 0.73 |  | 23 |  | 7/8 | 1 |
+| `MSS5121-394MLC` | Coilcraft | 5121 | 390 | ≤5000 | 0.19 |  | 0.21 |  | 5.8 |  | 7/8 | 1 |
+| `MSS5121-472MLC` | Coilcraft | 5121 | 4.7 | ≤95 | 1.66 |  | 1.9 |  | 80 |  | 7/8 | 1 |
+| `MSS5121-473MLC` | Coilcraft | 5121 | 47 | ≤750 | 0.54 |  | 0.63 |  | 22 |  | 7/8 | 1 |
+| `MSS5121-562MLC` | Coilcraft | 5121 | 5.6 | ≤100 | 1.54 |  | 1.8 |  | 73 |  | 7/8 | 1 |
+| `MSS5121-563MLC` | Coilcraft | 5121 | 56 | ≤860 | 0.49 |  | 0.6 |  | 19 |  | 7/8 | 1 |
+| `MSS5121-682MLC` | Coilcraft | 5121 | 6.8 | ≤110 | 1.38 |  | 1.6 |  | 65 |  | 7/8 | 1 |
+| `MSS5121-683MLC` | Coilcraft | 5121 | 68 | ≤1000 | 0.46 |  | 0.56 |  | 18 |  | 7/8 | 1 |
+| `MSS5121-822MLC` | Coilcraft | 5121 | 8.2 | ≤135 | 1.32 |  | 1.5 |  | 55 |  | 7/8 | 1 |
+| `MSS5121-823MLC` | Coilcraft | 5121 | 82 | ≤1200 | 0.42 |  | 0.47 |  | 15 |  | 7/8 | 1 |
+| `MSS5131-103MLC` | Coilcraft | 5131 | 10 | ≤70 | 1.13 |  | 1.9 |  | 38 |  | 8/8 | 2 |
+| `MSS5131-104MLC` | Coilcraft | 5131 | 100 | ≤580 | 0.33 |  | 0.69 |  | 11.5 |  | 8/8 | 2 |
+| `MSS5131-123MLC` | Coilcraft | 5131 | 12 | ≤80 | 0.94 |  | 1.6 |  | 35 |  | 8/8 | 2 |
+| `MSS5131-124MLC` | Coilcraft | 5131 | 120 | ≤610 | 0.3 |  | 0.62 |  | 11 |  | 8/8 | 2 |
+| `MSS5131-153MLC` | Coilcraft | 5131 | 15 | ≤100 | 0.86 |  | 1.5 |  | 32 |  | 8/8 | 2 |
+| `MSS5131-154MLC` | Coilcraft | 5131 | 150 | ≤820 | 0.28 |  | 0.58 |  | 10 |  | 8/8 | 2 |
+| `MSS5131-183MLC` | Coilcraft | 5131 | 18 | ≤120 | 0.79 |  | 1.4 |  | 26 |  | 8/8 | 2 |
+| `MSS5131-184MLC` | Coilcraft | 5131 | 180 | ≤1000 | 0.25 |  | 0.54 |  | 9 |  | 8/8 | 2 |
+| `MSS5131-222MLC` | Coilcraft | 5131 | 2.2 | ≤20 | 2.3 |  | 3.3 |  | 65 |  | 8/8 | 2 |
+| `MSS5131-223MLC` | Coilcraft | 5131 | 22 | ≤145 | 0.7 |  | 1.3 |  | 22 |  | 8/8 | 2 |
+| `MSS5131-224MLC` | Coilcraft | 5131 | 220 | ≤1100 | 0.23 |  | 0.5 |  | 8 |  | 8/8 | 2 |
+| `MSS5131-273MLC` | Coilcraft | 5131 | 27 | ≤161 | 0.62 |  | 1.2 |  | 19 |  | 8/8 | 2 |
+| `MSS5131-274MLC` | Coilcraft | 5131 | 270 | ≤1430 | 0.2 |  | 0.45 |  | 7.5 |  | 8/8 | 2 |
+| `MSS5131-332MLC` | Coilcraft | 5131 | 3.3 | ≤28 | 1.73 |  | 2.9 |  | 60 |  | 8/8 | 2 |
+| `MSS5131-333MLC` | Coilcraft | 5131 | 33 | ≤200 | 0.58 |  | 1.1 |  | 18 |  | 8/8 | 2 |
+| `MSS5131-334MLC` | Coilcraft | 5131 | 330 | ≤1580 | 0.19 |  | 0.42 |  | 6.8 |  | 8/8 | 2 |
+| `MSS5131-393MLC` | Coilcraft | 5131 | 39 | ≤215 | 0.55 |  | 1 |  | 17 |  | 8/8 | 2 |
+| `MSS5131-394MLC` | Coilcraft | 5131 | 390 | ≤1800 | 0.16 |  | 0.38 |  | 5.4 |  | 8/8 | 2 |
+| `MSS5131-472MLC` | Coilcraft | 5131 | 4.7 | ≤38 | 1.42 |  | 2.5 |  | 48 |  | 8/8 | 2 |
+| `MSS5131-473MLC` | Coilcraft | 5131 | 47 | ≤270 | 0.51 |  | 0.95 |  | 16 |  | 8/8 | 2 |
+| `MSS5131-562MLC` | Coilcraft | 5131 | 5.6 | ≤42 | 1.3 |  | 2.3 |  | 44 |  | 8/8 | 2 |
+| `MSS5131-563MLC` | Coilcraft | 5131 | 56 | ≤280 | 0.47 |  | 0.9 |  | 15 |  | 8/8 | 2 |
+| `MSS5131-682MLC` | Coilcraft | 5131 | 6.8 | ≤50 | 1.24 |  | 2.16 |  | 42 |  | 8/8 | 2 |
+| `MSS5131-683MLC` | Coilcraft | 5131 | 68 | ≤368 | 0.42 |  | 0.85 |  | 12.5 |  | 8/8 | 2 |
+| `MSS5131-822MLC` | Coilcraft | 5131 | 8.2 | ≤58 | 1.18 |  | 2 |  | 40 |  | 8/8 | 2 |
+| `MSS5131-823MLC` | Coilcraft | 5131 | 82 | ≤420 | 0.35 |  | 0.8 |  | 12 |  | 8/8 | 2 |
+| `MSS6122-103MLC` | Coilcraft | 6122 | 10 | ≤150 | 1.2 |  | 1.7 |  | 42 |  | 8/8 | 2 |
+| `MSS6122-104MLC` | Coilcraft | 6122 | 100 | ≤1370 | 0.4 |  | 0.5 |  | 12.5 |  | 8/8 | 2 |
+| `MSS6122-123MLC` | Coilcraft | 6122 | 12 | ≤176 | 1.14 |  | 1.6 |  | 40 |  | 8/8 | 2 |
+| `MSS6122-153MLC` | Coilcraft | 6122 | 15 | ≤210 | 1.04 |  | 1.5 |  | 38 |  | 8/8 | 2 |
+| `MSS6122-183MLC` | Coilcraft | 6122 | 18 | ≤280 | 0.97 |  | 1.4 |  | 35 |  | 8/8 | 2 |
+| `MSS6122-223MLC` | Coilcraft | 6122 | 22 | ≤310 | 0.82 |  | 1.3 |  | 32 |  | 8/8 | 2 |
+| `MSS6122-273MLC` | Coilcraft | 6122 | 27 | ≤350 | 0.77 |  | 1.2 |  | 26 |  | 8/8 | 2 |
+| `MSS6122-333MLC` | Coilcraft | 6122 | 33 | ≤460 | 0.74 |  | 1.1 |  | 22 |  | 8/8 | 2 |
+| `MSS6122-393MLC` | Coilcraft | 6122 | 39 | ≤540 | 0.64 |  | 1 |  | 19 |  | 8/8 | 2 |
+| `MSS6122-472MLC` | Coilcraft | 6122 | 4.7 | ≤65 | 1.82 |  | 2.3 |  | 65 |  | 8/8 | 2 |
+| `MSS6122-473MLC` | Coilcraft | 6122 | 47 | ≤680 | 0.6 |  | 0.9 |  | 18 |  | 8/8 | 2 |
+| `MSS6122-562MLC` | Coilcraft | 6122 | 5.6 | ≤83 | 1.6 |  | 2.1 |  | 60 |  | 8/8 | 2 |
+| `MSS6122-563MLC` | Coilcraft | 6122 | 56 | ≤740 | 0.54 |  | 0.8 |  | 17 |  | 8/8 | 2 |
+| `MSS6122-682MLC` | Coilcraft | 6122 | 6.8 | ≤100 | 1.5 |  | 2 |  | 48 |  | 8/8 | 2 |
+| `MSS6122-683MLC` | Coilcraft | 6122 | 68 | ≤1000 | 0.5 |  | 0.7 |  | 16 |  | 8/8 | 2 |
+| `MSS6122-822MLC` | Coilcraft | 6122 | 8.2 | ≤120 | 1.36 |  | 1.8 |  | 44 |  | 8/8 | 2 |
+| `MSS6122-823MLC` | Coilcraft | 6122 | 82 | ≤1200 | 0.46 |  | 0.6 |  | 15 |  | 8/8 | 2 |
+| `MSS6132-103MLC` | Coilcraft | 6132 | 10 | ≤70 | 1.84 |  | 2.5 |  | 39 |  | 8/8 | 2 |
+| `MSS6132-104MLC` | Coilcraft | 6132 | 100 | ≤660 | 0.59 |  | 0.69 |  | 9 |  | 8/8 | 2 |
+| `MSS6132-123MLC` | Coilcraft | 6132 | 12 | ≤79 | 1.7 |  | 2.35 |  | 33 |  | 8/8 | 2 |
+| `MSS6132-153MLC` | Coilcraft | 6132 | 15 | ≤106 | 1.56 |  | 2.2 |  | 27 |  | 8/8 | 2 |
+| `MSS6132-183MLC` | Coilcraft | 6132 | 18 | ≤118 | 1.36 |  | 2.05 |  | 24 |  | 8/8 | 2 |
+| `MSS6132-223MLC` | Coilcraft | 6132 | 22 | ≤158 | 1.22 |  | 1.9 |  | 21 |  | 8/8 | 2 |
+| `MSS6132-273MLC` | Coilcraft | 6132 | 27 | ≤180 | 1.18 |  | 1.75 |  | 19 |  | 8/8 | 2 |
+| `MSS6132-333MLC` | Coilcraft | 6132 | 33 | ≤250 | 1.1 |  | 1.6 |  | 18 |  | 8/8 | 2 |
+| `MSS6132-393MLC` | Coilcraft | 6132 | 39 | ≤275 | 0.99 |  | 1.45 |  | 17 |  | 8/8 | 2 |
+| `MSS6132-472MLC` | Coilcraft | 6132 | 4.7 | ≤43 | 2.84 |  | 3.1 |  | 65 |  | 8/8 | 2 |
+| `MSS6132-473MLC` | Coilcraft | 6132 | 47 | ≤300 | 0.93 |  | 1.3 |  | 16 |  | 8/8 | 2 |
+| `MSS6132-562MLC` | Coilcraft | 6132 | 5.6 | ≤48 | 2.74 |  | 2.95 |  | 60 |  | 8/8 | 2 |
+| `MSS6132-563MLC` | Coilcraft | 6132 | 56 | ≤380 | 0.79 |  | 1.15 |  | 14 |  | 8/8 | 2 |
+| `MSS6132-682MLC` | Coilcraft | 6132 | 6.8 | ≤52 | 2.3 |  | 2.8 |  | 47 |  | 8/8 | 2 |
+| `MSS6132-683MLC` | Coilcraft | 6132 | 68 | ≤410 | 0.69 |  | 1 |  | 12 |  | 8/8 | 2 |
+| `MSS6132-822MLC` | Coilcraft | 6132 | 8.2 | ≤55 | 2.22 |  | 2.65 |  | 45 |  | 8/8 | 2 |
+| `MSS6132-823MLC` | Coilcraft | 6132 | 82 | ≤510 | 0.67 |  | 0.85 |  | 10 |  | 8/8 | 2 |
+| `MSS7331-103MLC` | Coilcraft | 7331 | 10 | –/46/52 | 1.9 |  | 3.2 |  | 30 |  | 7/8 | 1 |
+| `MSS7331-104MLC` | Coilcraft | 7331 | 100 | –/419/495 | 0.61 |  | 1.1 |  | 8.5 |  | 7/8 | 1 |
+| `MSS7331-123MLC` | Coilcraft | 7331 | 12 | –/58/66 | 1.7 |  | 2.8 |  | 26 |  | 7/8 | 1 |
+| `MSS7331-152NLC` | Coilcraft | 7331 | 1.5 | –/9/12 | 5.1 |  | 6.9 |  | 80 |  | 7/8 | 1 |
+| `MSS7331-153MLC` | Coilcraft | 7331 | 15 | –/67/75 | 1.6 |  | 2.7 |  | 24 |  | 7/8 | 1 |
+| `MSS7331-183MLC` | Coilcraft | 7331 | 18 | –/71/88 | 1.4 |  | 2.6 |  | 22 |  | 7/8 | 1 |
+| `MSS7331-223MLC` | Coilcraft | 7331 | 22 | –/95/113 | 1.3 |  | 2.2 |  | 21 |  | 7/8 | 1 |
+| `MSS7331-273MLC` | Coilcraft | 7331 | 27 | –/105/132 | 1.2 |  | 2 |  | 17 |  | 7/8 | 1 |
+| `MSS7331-302NLC` | Coilcraft | 7331 | 3 | –/14/20 | 3.5 |  | 6 |  | 55 |  | 7/8 | 1 |
+| `MSS7331-333MLC` | Coilcraft | 7331 | 33 | –/123/150 | 1.1 |  | 1.9 |  | 16 |  | 7/8 | 1 |
+| `MSS7331-392NLC` | Coilcraft | 7331 | 3.9 | –/17/23 | 3.2 |  | 5.7 |  | 45 |  | 7/8 | 1 |
+| `MSS7331-393MLC` | Coilcraft | 7331 | 39 | –/161/180 | 0.96 |  | 1.6 |  | 14.5 |  | 7/8 | 1 |
+| `MSS7331-473MLC` | Coilcraft | 7331 | 47 | –/180/215 | 0.89 |  | 1.6 |  | 12.5 |  | 7/8 | 1 |
+| `MSS7331-502MLC` | Coilcraft | 7331 | 5 | –/22/30 | 2.8 |  | 4.5 |  | 40 |  | 7/8 | 1 |
+| `MSS7331-563MLC` | Coilcraft | 7331 | 56 | –/240/270 | 0.8 |  | 1.4 |  | 11.5 |  | 7/8 | 1 |
+| `MSS7331-602MLC` | Coilcraft | 7331 | 6 | –/25/33 | 2.6 |  | 4.6 |  | 38 |  | 7/8 | 1 |
+| `MSS7331-683MLC` | Coilcraft | 7331 | 68 | –/273/300 | 0.74 |  | 1.2 |  | 10.5 |  | 7/8 | 1 |
+| `MSS7331-732MLC` | Coilcraft | 7331 | 7.3 | –/35/45 | 2.5 |  | 3.8 |  | 35 |  | 7/8 | 1 |
+| `MSS7331-823MLC` | Coilcraft | 7331 | 82 | –/304/370 | 0.67 |  | 1.2 |  | 9.5 |  | 7/8 | 1 |
+| `MSS7331-862MLC` | Coilcraft | 7331 | 8.6 | –/38/48 | 2.2 |  | 3.4 |  | 33.5 |  | 7/8 | 1 |
+| `MSS7341-103MLC` | Coilcraft | 7341 | 10 | –/32/38 | 2.1 |  | 3.8 |  | 32 |  | 8/8 | 2 |
+| `MSS7341-104MLC` | Coilcraft | 7341 | 100 | –/286/310 | 0.71 |  | 1.15 |  | 7.2 |  | 8/8 | 2 |
+| `MSS7341-123MLC` | Coilcraft | 7341 | 12 | –/40/50 | 1.92 |  | 3.3 |  | 27 |  | 8/8 | 2 |
+| `MSS7341-153MLC` | Coilcraft | 7341 | 15 | –/47/55 | 1.78 |  | 3 |  | 26 |  | 8/8 | 2 |
+| `MSS7341-154MLC` | Coilcraft | 7341 | 150 | –/438/475 | 0.58 |  | 1.14 |  | 6 |  | 7/8 | 1 |
+| `MSS7341-183MLC` | Coilcraft | 7341 | 18 | –/65/75 | 1.62 |  | 2.65 |  | 25 |  | 8/8 | 2 |
+| `MSS7341-223MLC` | Coilcraft | 7341 | 22 | –/74/82 | 1.42 |  | 2.35 |  | 22 |  | 8/8 | 2 |
+| `MSS7341-224MLC` | Coilcraft | 7341 | 220 | –/660/710 | 0.47 |  | 0.78 |  | 5 |  | 7/8 | 1 |
+| `MSS7341-273MLC` | Coilcraft | 7341 | 27 | –/91/109 | 1.22 |  | 2.1 |  | 19 |  | 8/8 | 2 |
+| `MSS7341-332NLD` | Coilcraft | MSS7341 | 3.3 | –/14/18 | 3.72 |  | 5 |  | 85 | extended C17316261 | 8/8 | 2 |
+| `MSS7341-333MLC` | Coilcraft | 7341 | 33 | –/104/124 | 1.16 |  | 1.95 |  | 17 |  | 8/8 | 2 |
+| `MSS7341-393MLC` | Coilcraft | 7341 | 39 | –/115/130 | 1.12 |  | 1.9 |  | 15 |  | 8/8 | 2 |
+| `MSS7341-473MLC` | Coilcraft | 7341 | 47 | –/127/155 | 1 |  | 1.85 |  | 14 |  | 8/8 | 2 |
+| `MSS7341-474MLC` | Coilcraft | 7341 | 470 | –/1210/1450 | 0.32 |  | 0.57 |  | 3 |  | 7/8 | 1 |
+| `MSS7341-563MLC` | Coilcraft | 7341 | 56 | –/174/202 | 0.87 |  | 1.6 |  | 11 |  | 8/8 | 2 |
+| `MSS7341-683MLC` | Coilcraft | 7341 | 68 | –/236/250 | 0.8 |  | 1.35 |  | 9.6 |  | 8/8 | 2 |
+| `MSS7341-684KLC` | Coilcraft | 7341 | 680 | –/1850/1980 | 0.29 |  | 0.56 |  | 2.5 |  | 7/8 | 1 |
+| `MSS7341-823MLC` | Coilcraft | 7341 | 82 | –/257/290 | 0.72 |  | 1.25 |  | 8.5 |  | 8/8 | 2 |
+| `MSS7348-103MEC` | Coilcraft | 7348 | 10 | –/38/45 | 2.9 |  | 3 |  | 27 |  | 7/8 | 1 |
+| `MSS7348-104MEC` | Coilcraft | 7348 | 100 | –/297/320 | 0.92 |  | 1 |  | 7 |  | 7/8 | 1 |
+| `MSS7348-105MEC` | Coilcraft | 7348 | 1000 | –/2500/2730 | 0.29 |  | 0.35 |  | 2.2 |  | 7/8 | 1 |
+| `MSS7348-153MEC` | Coilcraft | 7348 | 15 | –/47/56 | 2.4 |  | 2.7 |  | 23 |  | 7/8 | 1 |
+| `MSS7348-154MEC` | Coilcraft | 7348 | 150 | –/461/520 | 0.75 |  | 0.84 |  | 5.6 |  | 7/8 | 1 |
+| `MSS7348-223MEC` | Coilcraft | 7348 | 22 | –/67/80 | 2 |  | 2.3 |  | 18 |  | 7/8 | 1 |
+| `MSS7348-224MEC` | Coilcraft | 7348 | 220 | –/586/624 | 0.64 |  | 0.74 |  | 4.8 |  | 7/8 | 1 |
+| `MSS7348-332MEC` | Coilcraft | 7348 | 3.3 | –/15/18 | 5.7 |  | 4.4 |  | 92 |  | 7/8 | 1 |
+| `MSS7348-333MEC` | Coilcraft | 7348 | 33 | –/106/120 | 1.7 |  | 1.7 |  | 13 |  | 7/8 | 1 |
+| `MSS7348-334MEC` | Coilcraft | 7348 | 330 | –/886/980 | 0.51 |  | 0.6 |  | 3.7 |  | 7/8 | 1 |
+| `MSS7348-472MEC` | Coilcraft | 7348 | 4.7 | –/24/29 | 4.2 |  | 3.4 |  | 87 |  | 7/8 | 1 |
+| `MSS7348-473MEC` | Coilcraft | 7348 | 47 | –/132/150 | 1.4 |  | 1.6 |  | 12 |  | 7/8 | 1 |
+| `MSS7348-474MEC` | Coilcraft | 7348 | 470 | –/1280/1380 | 0.45 |  | 0.5 |  | 3.1 |  | 7/8 | 1 |
+| `MSS7348-682MEC` | Coilcraft | 7348 | 6.8 | –/29/35 | 3.6 |  | 3.1 |  | 43 |  | 7/8 | 1 |
+| `MSS7348-683MEC` | Coilcraft | 7348 | 68 | –/196/225 | 1.1 |  | 1.2 |  | 8.1 |  | 7/8 | 1 |
+| `MSS7348-684MEC` | Coilcraft | 7348 | 680 | –/1640/1820 | 0.36 |  | 0.42 |  | 2.6 |  | 7/8 | 1 |
+| `SER1052-102MLC` | Coilcraft | 1052 | 1 | ≤4 | 17.5 |  | 16.3 |  | 95 |  | 7/8 | 1 |
+| `SER1052-122MLC` | Coilcraft | 1052 | 1.2 | ≤6 | 21.3 |  | 15 |  | 91 |  | 7/8 | 1 |
+| `SER1052-132MLC` | Coilcraft | 1052 | 1.3 | ≤4 | 17.2 |  | 16.3 |  | 81 |  | 7/8 | 1 |
+| `SER1052-152MLC` | Coilcraft | 1052 | 1.5 | ≤4 | 14.5 |  | 15 |  | 75 |  | 7/8 | 1 |
+| `SER1052-182MLC` | Coilcraft | 1052 | 1.8 | ≤6 | 14.3 |  | 15 |  | 70 |  | 7/8 | 1 |
+| `SER1052-202MLC` | Coilcraft | 1052 | 2 | ≤9 | 16.2 |  | 11.5 |  | 65 |  | 7/8 | 1 |
+| `SER1052-222MLC` | Coilcraft | 1052 | 2.2 | ≤4 | 10 |  | 16.3 |  | 58 |  | 7/8 | 1 |
+| `SER1052-252MLC` | Coilcraft | 1052 | 2.5 | ≤7.5 | 12.1 |  | 12 |  | 55 |  | 7/8 | 1 |
+| `SER1052-322MLC` | Coilcraft | 1052 | 3.2 | ≤6 | 8.5 |  | 15 |  | 53 |  | 7/8 | 1 |
+| `SER1052-402MLC` | Coilcraft | 1052 | 4 | ≤9 | 8.8 |  | 11.5 |  | 47 |  | 7/8 | 1 |
+| `SER1052-432MLC` | Coilcraft | 1052 | 4.3 | ≤7.5 | 7 |  | 12 |  | 44 |  | 7/8 | 1 |
+| `SER1052-572MLC` | Coilcraft | 1052 | 5.7 | ≤9 | 6 |  | 11.5 |  | 35 |  | 7/8 | 1 |
+| `SER1052-801MLC` | Coilcraft | 1052 | 0.8 | ≤4 | 25.6 |  | 16.3 |  | 100 |  | 7/8 | 1 |
+| `SER1360-102KLD` | Coilcraft | 1360 | 1 | –/2.36/2.6 | 33.5 |  | 13 |  | 75 |  | 7/8 | 1 |
+| `SER1360-103KLD` | Coilcraft | 1360 | 10 | –/9.83/10.81 | 7.5 |  | 7.2 |  | 24 |  | 7/8 | 1 |
+| `SER1360-182KLD` | Coilcraft | 1360 | 1.8 | –/2.36/2.6 | 20 |  | 13 |  | 50 |  | 7/8 | 1 |
+| `SER1360-272KLD` | Coilcraft | 1360 | 2.7 | –/2.36/2.6 | 14 |  | 13 |  | 42 |  | 7/8 | 1 |
+| `SER1360-331KLD` | Coilcraft | 1360 | 0.33 | –/0.77/0.85 | 43 |  | 16.9 |  | 200 |  | 7/8 | 1 |
+| `SER1360-402KLD` | Coilcraft | 1360 | 4 | –/5.5/6.05 | 13 |  | 9.4 |  | 34 |  | 7/8 | 1 |
+| `SER1360-472KLD` | Coilcraft | 1360 | 4.7 | –/5.5/6.05 | 12 |  | 9.4 |  | 32 |  | 7/8 | 1 |
+| `SER1360-602KLD` | Coilcraft | 1360 | 6 | –/5.5/6.05 | 9.5 |  | 9.4 |  | 28 |  | 7/8 | 1 |
+| `SER1360-651KLD` | Coilcraft | 1360 | 0.65 | –/0.77/0.85 | 28 |  | 16.9 |  | 160 |  | 7/8 | 1 |
+| `SER1360-802KLD` | Coilcraft | 1360 | 8 | –/9.83/10.81 | 9 |  | 7.6 |  | 26 |  | 7/8 | 1 |
+| `SER1390-103MLD` | Coilcraft | 1390 | 10 | –/13.7/15 | 13.16 |  | 9.2 |  | 26.9 |  | 7/8 | 1 |
+| `SER1390-153MLD` | Coilcraft | 1390 | 15 | –/13.7/15 | 8.6 |  | 9.2 |  | 24.3 |  | 7/8 | 1 |
+| `SER1390-223MLD` | Coilcraft | 1390 | 22 | –/21/23.1 | 7.36 |  | 7.7 |  | 20.3 |  | 7/8 | 1 |
+| `SER1390-333MLD` | Coilcraft | 1390 | 33 | –/21/23.1 | 4.76 |  | 7.7 |  | 15.7 |  | 7/8 | 1 |
+| `SER1390-473MLD` | Coilcraft | 1390 | 47 | –/21/23.1 | 3.2 |  | 7.7 |  | 13.2 |  | 7/8 | 1 |
+| `SER1408-102MED` | Coilcraft | 1408 | 1 | –/0.48/0.55 | 16.1 |  | 42 |  | 48 |  | 7/8 | 1 |
+| `SER1408-301MED` | Coilcraft | 1408 | 0.3 | –/0.48/0.55 | 53 |  | 42 |  | 140 |  | 7/8 | 1 |
+| `SER1408-501MED` | Coilcraft | 1408 | 0.5 | –/0.48/0.55 | 31.4 |  | 42 |  | 83 |  | 7/8 | 1 |
+| `SER1408-681MED` | Coilcraft | 1408 | 0.68 | –/0.48/0.55 | 23.2 |  | 42 |  | 63 |  | 7/8 | 1 |
+| `SER1410-152MED` | Coilcraft | 1410 | 1.5 | –/0.9/0.99 | 20.3 |  | 39 |  | 53 |  | 7/8 | 1 |
+| `SER1410-202MED` | Coilcraft | 1410 | 2 | –/0.9/0.99 | 15 |  | 39 |  | 45 |  | 7/8 | 1 |
+| `SER1412-102MED` | Coilcraft | 1412 | 1 | –/1.3/1.43 | 32.2 |  | 37 |  | 78 |  | 7/8 | 1 |
+| `SER1412-152MED` | Coilcraft | 1412 | 1.5 | –/1.3/1.43 | 24.6 |  | 37 |  | 62 |  | 7/8 | 1 |
+| `SER1412-202MED` | Coilcraft | 1412 | 2 | –/1.3/1.43 | 19.4 |  | 37 |  | 50 |  | 7/8 | 1 |
+| `SER1412-301MED` | Coilcraft | 1412 | 0.3 | –/1.3/1.43 | 105.9 |  | 37 |  | 154 |  | 7/8 | 1 |
+| `SER1412-362MED` | Coilcraft | 1412 | 3.6 | –/1.3/1.43 | 12.1 |  | 37 |  | 35 |  | 7/8 | 1 |
+| `SER1412-501MED` | Coilcraft | 1412 | 0.5 | –/1.3/1.43 | 62.5 |  | 37 |  | 122 |  | 7/8 | 1 |
+| `SER1412-681MED` | Coilcraft | 1412 | 0.68 | –/1.3/1.43 | 45.8 |  | 37 |  | 100 |  | 7/8 | 1 |
+| `SER1590-102MLD` | Coilcraft | 1590 | 1 | –/0.87/0.94 | 23 |  | 27 |  | 115 |  | 7/8 | 1 |
+| `SER1590-122MLD` | Coilcraft | 1590 | 1.2 | –/1.08/1.15 | 23 |  | 22 |  | 90 |  | 7/8 | 1 |
+| `SER1590-152MLD` | Coilcraft | 1590 | 1.5 | –/1.08/1.15 | 19 |  | 22 |  | 73 |  | 7/8 | 1 |
+| `SER1590-301MLD` | Coilcraft | 1590 | 0.3 | –/0.66/0.72 | 57 |  | 32 |  | 260 |  | 7/8 | 1 |
+| `SER1590-501MLD` | Coilcraft | 1590 | 0.5 | –/0.87/0.94 | 44 |  | 27 |  | 202 |  | 7/8 | 1 |
+| `SER1590-601MLD` | Coilcraft | 1590 | 0.6 | –/0.87/0.94 | 36 |  | 27 |  | 182 |  | 7/8 | 1 |
+| `SER1590-681MLD` | Coilcraft | 1590 | 0.68 | –/0.87/0.94 | 33 |  | 27 |  | 160 |  | 7/8 | 1 |
+| `SER1590-801MLD` | Coilcraft | 1590 | 0.8 | –/0.87/0.94 | 27 |  | 27 |  | 123 |  | 7/8 | 1 |
+| `SER1590-901MLD` | Coilcraft | 1590 | 0.9 | –/1.08/1.15 | 29 |  | 22 |  | 160 |  | 7/8 | 1 |
+| `SER2009-102MLD` | Coilcraft | 2009 | 1 | –/0.63/0.74 | 29 |  | 54 |  | 488 |  | 8/8 | 2 |
+| `SER2009-122MLD` | Coilcraft | 2009 | 1.2 | –/0.63/0.74 | 28 |  | 54 |  | 81 |  | 8/8 | 2 |
+| `SER2009-202MLD` | Coilcraft | 2009 | 2 | –/0.63/0.74 | 16 |  | 54 |  | 40 |  | 8/8 | 2 |
+| `SER2009-301MLD` | Coilcraft | 2009 | 0.3 | –/0.63/0.74 | 100 |  | 54 |  | 550 |  | 8/8 | 2 |
+| `SER2009-501MLD` | Coilcraft | 2009 | 0.5 | –/0.63/0.74 | 60 |  | 54 |  | 544 |  | 8/8 | 2 |
+| `SER2009-601MLD` | Coilcraft | 2009 | 0.6 | –/0.63/0.74 | 49 |  | 54 |  | 648 |  | 8/8 | 2 |
+| `SER2009-681MLD` | Coilcraft | 2009 | 0.68 | –/0.63/0.74 | 45 |  | 54 |  | 454 |  | 8/8 | 2 |
+| `SER2009-801MLD` | Coilcraft | 2009 | 0.8 | –/0.63/0.74 | 38 |  | 54 |  | 567 |  | 8/8 | 2 |
+| `SER2009-901MLD` | Coilcraft | 2009 | 0.9 | –/0.63/0.74 | 33 |  | 54 |  | 557 |  | 8/8 | 2 |
+| `SER2010-102MLD` | Coilcraft | 2010 | 1 | –/0.9/1 | 42 |  | 45 |  | 81 |  | 8/8 | 2 |
+| `SER2010-122MLD` | Coilcraft | 2010 | 1.2 | –/0.9/1 | 37 |  | 45 |  | 69 |  | 8/8 | 2 |
+| `SER2010-202MLD` | Coilcraft | 2010 | 2 | –/0.9/1 | 27 |  | 45 |  | 48 |  | 8/8 | 2 |
+| `SER2010-301MLD` | Coilcraft | 2010 | 0.3 | –/0.9/1 | 100 |  | 45 |  | 182 |  | 8/8 | 2 |
+| `SER2010-501MLD` | Coilcraft | 2010 | 0.5 | –/0.9/1 | 81 |  | 45 |  | 148 |  | 8/8 | 2 |
+| `SER2010-601MLD` | Coilcraft | 2010 | 0.6 | –/0.9/1 | 70 |  | 45 |  | 115 |  | 8/8 | 2 |
+| `SER2010-681MLD` | Coilcraft | 2010 | 0.68 | –/0.9/1 | 62 |  | 45 |  | 136 |  | 8/8 | 2 |
+| `SER2010-801MLD` | Coilcraft | 2010 | 0.8 | –/0.9/1 | 53 |  | 45 |  | 92 |  | 8/8 | 2 |
+| `SER2010-901MLD` | Coilcraft | 2010 | 0.9 | –/0.9/1 | 48 |  | 45 |  | 96 |  | 8/8 | 2 |
+| `SER2011-102MLD` | Coilcraft | 2011 | 1 | –/1.2/1.34 | 56 |  | 40 |  | 97 |  | 7/8 | 1 |
+| `SER2011-122MLD` | Coilcraft | 2011 | 1.2 | –/1.2/1.34 | 49 |  | 40 |  | 81 |  | 8/8 | 2 |
+| `SER2011-202MLD` | Coilcraft | 2011 | 2 | –/1.2/1.34 | 37 |  | 40 |  | 56 |  | 8/8 | 2 |
+| `SER2011-501MLD` | Coilcraft | 2011 | 0.5 | –/1.2/1.34 | 100 |  | 40 |  | 161 |  | 8/8 | 2 |
+| `SER2011-601MLD` | Coilcraft | 2011 | 0.6 | –/1.2/1.34 | 90 |  | 40 |  | 124 |  | 8/8 | 2 |
+| `SER2011-681MLD` | Coilcraft | 2011 | 0.68 | –/1.2/1.34 | 78 |  | 40 |  | 135 |  | 8/8 | 2 |
+| `SER2011-801MLD` | Coilcraft | 2011 | 0.8 | –/1.2/1.34 | 70 |  | 40 |  | 113 |  | 8/8 | 2 |
+| `SER2011-901MLD` | Coilcraft | 2011 | 0.9 | –/1.2/1.34 | 62 |  | 40 |  | 104 |  | 8/8 | 2 |
+| `SER2012-102MLD` | Coilcraft | 2012 | 1 | –/1.44/1.6 | 64 |  | 35 |  | 75 |  | 8/8 | 2 |
+| `SER2012-122MLD` | Coilcraft | 2012 | 1.2 | –/1.44/1.6 | 54 |  | 35 |  | 73 |  | 8/8 | 2 |
+| `SER2012-202MLD` | Coilcraft | 2012 | 2 | –/1.44/1.6 | 35 |  | 35 |  | 51 |  | 8/8 | 2 |
+| `SER2012-601MLD` | Coilcraft | 2012 | 0.6 | –/1.44/1.6 | 97 |  | 35 |  | 115 |  | 8/8 | 2 |
+| `SER2012-681MLD` | Coilcraft | 2012 | 0.68 | –/1.44/1.6 | 85 |  | 35 |  | 103 |  | 8/8 | 2 |
+| `SER2012-801MLD` | Coilcraft | 2012 | 0.8 | –/1.44/1.6 | 75 |  | 35 |  | 91 |  | 8/8 | 2 |
+| `SER2012-901MLD` | Coilcraft | 2012 | 0.9 | –/1.44/1.6 | 69 |  | 35 |  | 85 |  | 8/8 | 2 |
+| `SER2013-102MLD` | Coilcraft | 2013 | 1 | –/1.7/1.82 | 68 |  | 30 |  | 98 |  | 8/8 | 2 |
+| `SER2013-122MLD` | Coilcraft | 2013 | 1.2 | –/1.7/1.82 | 58 |  | 30 |  | 82 |  | 8/8 | 2 |
+| `SER2013-202MLD` | Coilcraft | 2013 | 2 | –/1.7/1.82 | 40 |  | 30 |  | 61 |  | 8/8 | 2 |
+| `SER2013-362MLD` | Coilcraft | 2013 | 3.6 | –/1.7/1.82 | 25 |  | 30 |  | 38 |  | 8/8 | 2 |
+| `SER2013-402MLD` | Coilcraft | 2013 | 4 | –/1.7/1.82 | 20 |  | 30 |  | 35 |  | 7/8 | 2 |
+| `SER2013-472MLD` | Coilcraft | 2013 | 4.7 | –/1.7/1.82 | 18 |  | 30 |  | 30 |  | 8/8 | 2 |
+| `SER2013-681MLD` | Coilcraft | 2013 | 0.68 | –/1.7/1.82 | 98 |  | 30 |  | 104 |  | 8/8 | 2 |
+| `SER2013-801MLD` | Coilcraft | 2013 | 0.8 | –/1.7/1.82 | 85 |  | 30 |  | 93 |  | 8/8 | 2 |
+| `SER2013-901MLD` | Coilcraft | 2013 | 0.9 | –/1.7/1.82 | 73 |  | 30 |  | 98 |  | 8/8 | 2 |
+| `SER2014-102MLD` | Coilcraft | 2014 | 1 | –/1.94/2.15 | 70 |  | 27 |  | 88 |  | 8/8 | 2 |
+| `SER2014-122MLD` | Coilcraft | 2014 | 1.2 | –/1.94/2.15 | 63 |  | 27 |  | 78 |  | 8/8 | 2 |
+| `SER2014-202MLD` | Coilcraft | 2014 | 2 | –/1.94/2.15 | 45 |  | 27 |  | 62 |  | 8/8 | 2 |
+| `SER2014-402MLD` | Coilcraft | 2014 | 4 | –/1.94/2.15 | 25 |  | 27 |  | 36 |  | 8/8 | 2 |
+| `SER2014-801MLD` | Coilcraft | 2014 | 0.8 | –/1.94/2.15 | 98 |  | 27 |  | 104 |  | 8/8 | 2 |
+| `SER2014-901MLD` | Coilcraft | 2014 | 0.9 | –/1.94/2.15 | 87 |  | 27 |  | 102 |  | 8/8 | 2 |
+| `SER2211-123MED` | Coilcraft | 2211 | 12 | –/3.15/3.78 | 13 |  | 16 |  | 15 |  | 7/8 | 1 |
+| `SER2211-273MED` | Coilcraft | 2211 | 27 | –/6.84/8.21 | 8.9 |  | 13.1 |  | 12 |  | 7/8 | 1 |
+| `SER2211-302MED` | Coilcraft | 2211 | 3 | –/1.05/1.2 | 27.5 |  | 35 |  | 29 |  | 7/8 | 1 |
+| `SER2211-333MED` | Coilcraft | 2211 | 33 | –/8.95/10.7 | 8.3 |  | 10.6 |  | 11 |  | 7/8 | 1 |
+| `SER2211-473MED` | Coilcraft | 2211 | 47 | –/8.95/10.7 | 5.6 |  | 10.6 |  | 8 |  | 7/8 | 1 |
+| `SER2211-532MED` | Coilcraft | 2211 | 5.3 | –/1.63/1.8 | 19 |  | 26 |  | 24 |  | 7/8 | 1 |
+| `SER2211-822MED` | Coilcraft | 2211 | 8.2 | –/2.3/2.76 | 15.8 |  | 18.5 |  | 18 |  | 7/8 | 1 |
+| `SER2915H-103KL` | Coilcraft | 2915 | 10 | –/1.86/2.05 | 23.4 |  | 30 |  | 15 |  | 7/8 | 1 |
+| `SER2915H-153KL` | Coilcraft | 2915 | 15 | –/1.86/2.05 | 15.2 |  | 30 |  | 12 |  | 7/8 | 1 |
+| `SER2915H-222KL` | Coilcraft | 2915 | 2.2 | –/1.86/2.05 | 100 |  | 30 |  | 40 |  | 7/8 | 1 |
+| `SER2915H-223KL` | Coilcraft | 2915 | 22 | –/1.86/2.05 | 9.6 |  | 30 |  | 10 |  | 7/8 | 1 |
+| `SER2915H-332KL` | Coilcraft | 2915 | 3.3 | –/1.86/2.05 | 68.4 |  | 30 |  | 30 |  | 7/8 | 1 |
+| `SER2915H-333KL` | Coilcraft | 2915 | 33 | –/1.86/2.05 | 5.9 |  | 30 |  | 8 |  | 7/8 | 1 |
+| `SER2915H-472KL` | Coilcraft | 2915 | 4.7 | –/1.86/2.05 | 50.1 |  | 30 |  | 25 |  | 7/8 | 1 |
+| `SER2915H-682KL` | Coilcraft | 2915 | 6.8 | –/1.86/2.05 | 36.2 |  | 30 |  | 20 |  | 7/8 | 1 |
+| `SER2915L-103KL` | Coilcraft | 2915 | 10 | –/1.5/1.65 | 17.6 |  | 30 |  | 20 |  | 7/8 | 1 |
+| `SER2915L-152KL` | Coilcraft | 2915 | 1.5 | –/1.5/1.65 | 100 |  | 30 |  | 60 |  | 7/8 | 1 |
+| `SER2915L-153KL` | Coilcraft | 2915 | 15 | –/1.5/1.65 | 11 |  | 30 |  | 15 |  | 7/8 | 1 |
+| `SER2915L-222KL` | Coilcraft | 2915 | 2.2 | –/1.5/1.65 | 84.8 |  | 30 |  | 50 |  | 7/8 | 1 |
+| `SER2915L-223KL` | Coilcraft | 2915 | 22 | –/1.5/1.65 | 6.8 |  | 30 |  | 10 |  | 7/8 | 1 |
+| `SER2915L-332KL` | Coilcraft | 2915 | 3.3 | –/1.5/1.65 | 57 |  | 30 |  | 40 |  | 7/8 | 1 |
+| `SER2915L-333KL` | Coilcraft | 2915 | 33 | –/1.5/1.65 | 3.3 |  | 30 |  | 7 |  | 7/8 | 1 |
+| `SER2915L-472KL` | Coilcraft | 2915 | 4.7 | –/1.5/1.65 | 39 |  | 30 |  | 30 |  | 7/8 | 1 |
+| `SER2915L-682KL` | Coilcraft | 2915 | 6.8 | –/1.5/1.65 | 27.8 |  | 30 |  | 25 |  | 7/8 | 1 |
+| `SER2918H-103KL` | Coilcraft | 2918 | 10 | –/2.6/2.86 | 32.1 |  | 28 |  | 20 |  | 7/8 | 1 |
+| `SER2918H-153KL` | Coilcraft | 2918 | 15 | –/2.6/2.86 | 21.9 |  | 28 |  | 16 |  | 7/8 | 1 |
+| `SER2918H-223KL` | Coilcraft | 2918 | 22 | –/2.6/2.86 | 15 |  | 28 |  | 15 |  | 7/8 | 1 |
+| `SER2918H-332KL` | Coilcraft | 2918 | 3.3 | –/2.6/2.86 | 93.6 |  | 28 |  | 40 |  | 7/8 | 1 |
+| `SER2918H-333KL` | Coilcraft | 2918 | 33 | –/2.6/2.86 | 9.6 |  | 28 |  | 10 |  | 7/8 | 1 |
+| `SER2918H-472KL` | Coilcraft | 2918 | 4.7 | –/2.6/2.86 | 62.4 |  | 28 |  | 30 |  | 7/8 | 1 |
+| `SER2918H-682KL` | Coilcraft | 2918 | 6.8 | –/2.6/2.86 | 45.9 |  | 28 |  | 25 |  | 7/8 | 1 |
+| `XAL1010-102MED` | Coilcraft | 1010 | 1 | –/1/1.1 | 55 |  | 43.5 |  | 42 |  | 8/8 | 2 |
+| `XAL1010-103MED` | Coilcraft | XAL1010 | 10 | –/13.4/14.75 | 17.5 |  | 15.5 |  | 11 | extended C6358489 | 8/8 | 2 |
+| `XAL1010-152MED` | Coilcraft | 1010 | 1.5 | –/1.6/1.76 | 36.6 |  | 40.5 |  | 33 |  | 8/8 | 2 |
+| `XAL1010-153MED` | Coilcraft | XAL1010 | 15 | –/16.9/18.6 | 15.5 |  | 13.8 |  | 9 | extended C2802562 | 8/8 | 2 |
+| `XAL1010-221MED` | Coilcraft | 1010 | 0.22 | –/0.45/0.5 | 98.8 |  | 55.5 |  | 115 |  | 8/8 | 2 |
+| `XAL1010-222MED` | Coilcraft | XAL1010 | 2.2 | –/2.55/2.8 | 34 |  | 32 |  | 22 | extended C5125746 | 8/8 | 2 |
+| `XAL1010-332MED` | Coilcraft | XAL1010 | 3.3 | –/3.7/4.1 | 27.4 |  | 25 |  | 21 | extended C3911672 | 8/8 | 2 |
+| `XAL1010-451MED` | Coilcraft | 1010 | 0.45 | –/0.65/0.72 | 70.5 |  | 53 |  | 66 |  | 8/8 | 2 |
+| `XAL1010-472MED` | Coilcraft | XAL1010 | 4.7 | –/5.2/5.7 | 25.4 |  | 24 |  | 19 | extended C19271849 | 8/8 | 2 |
+| `XAL1010-562MED` | Coilcraft | XAL1010 | 5.6 | –/6.3/6.93 | 23.6 |  | 21.2 |  | 16 | extended C3911493 | 8/8 | 2 |
+| `XAL1010-681MED` | Coilcraft | 1010 | 0.68 | –/0.87/0.96 | 62 |  | 48 |  | 53 |  | 8/8 | 2 |
+| `XAL1010-682MED` | Coilcraft | XAL1010 | 6.8 | –/8.1/8.9 | 21.8 |  | 18.5 |  | 14 | extended C3911637 | 8/8 | 2 |
+| `XAL1010-822MED` | Coilcraft | XAL1010 | 8.2 | –/11.7/12.9 | 18.3 |  | 17.1 |  | 12 | extended C3911590 | 8/8 | 2 |
+| `XAL1030-102MEC` | Coilcraft | 1030 | 1 | –/4.5/4.95 | 35 |  | 23 |  | 41 |  | 8/8 | 2 |
+| `XAL1030-161MEC` | Coilcraft | 1030 | 0.16 | –/1.1/1.21 | 88 |  | 42 |  | 120 |  | 8/8 | 2 |
+| `XAL1030-301MEC` | Coilcraft | 1030 | 0.3 | –/1.55/1.7 | 68 |  | 35 |  | 78 |  | 8/8 | 2 |
+| `XAL1030-561MEC` | Coilcraft | 1030 | 0.56 | –/2.5/2.75 | 44 |  | 32 |  | 53 |  | 8/8 | 2 |
+| `XAL1060-122MEC` | Coilcraft | 1060 | 1.2 | –/2.5/2.75 | 43 |  | 26.3 |  | 44 |  | 8/8 | 2 |
+| `XAL1060-152MEC` | Coilcraft | 1060 | 1.5 | –/3/3.3 | 36 |  | 24.4 |  | 36 |  | 8/8 | 2 |
+| `XAL1060-181MEC` | Coilcraft | 1060 | 0.18 | –/0.5/0.55 | 120 |  | 46 |  | 68 |  | 8/8 | 2 |
+| `XAL1060-222MEC` | Coilcraft | 1060 | 2.2 | –/4.5/4.95 | 32 |  | 20 |  | 25 |  | 8/8 | 2 |
+| `XAL1060-332MEC` | Coilcraft | 1060 | 3.3 | –/7.2/7.92 | 26 |  | 16.8 |  | 19 |  | 8/8 | 2 |
+| `XAL1060-401MEC` | Coilcraft | 1060 | 0.4 | –/0.8/0.88 | 82 |  | 36.8 |  | 60 |  | 8/8 | 2 |
+| `XAL1060-472MEC` | Coilcraft | 1060 | 4.7 | –/9.75/10.72 | 25 |  | 14 |  | 16 |  | 8/8 | 2 |
+| `XAL1060-681MEC` | Coilcraft | 1060 | 0.68 | –/1.35/1.5 | 52 |  | 33.9 |  | 51 |  | 8/8 | 2 |
+| `XAL1350-132MED` | Coilcraft | 1350 | 1.3 | –/2.5/2.7 | 56 |  | 32 |  | 33 |  | 7/8 | 1 |
+| `XAL1350-222MED` | Coilcraft | 1350 | 2.2 | –/4.16/4.8 | 46 |  | 24 |  | 23 |  | 7/8 | 1 |
+| `XAL1350-302MED` | Coilcraft | 1350 | 3 | –/5.86/6.8 | 37 |  | 21 |  | 19 |  | 8/8 | 2 |
+| `XAL1350-631MED` | Coilcraft | 1350 | 0.63 | –/1.5/1.7 | 74 |  | 38 |  | 50 |  | 8/8 | 2 |
+| `XAL1350-931MED` | Coilcraft | 1350 | 0.93 | –/2/2.2 | 60 |  | 33 |  | 42 |  | 8/8 | 2 |
+| `XAL1510-103MED` | Coilcraft | 1510 | 10 | –/6.8/9 | 26.3 |  | 22 |  | 10.1 |  | 8/8 | 2 |
+| `XAL1510-153MED` | Coilcraft | 1510 | 15 | –/9.17/12.4 | 23 |  | 18 |  | 8 |  | 8/8 | 2 |
+| `XAL1510-223MED` | Coilcraft | 1510 | 22 | –/14.5/16 | 18.7 |  | 14 |  | 6.3 |  | 8/8 | 2 |
+| `XAL1510-333MED` | Coilcraft | 1510 | 33 | –/18.7/20 | 16.7 |  | 12 |  | 5.8 |  | 8/8 | 2 |
+| `XAL1510-472MED` | Coilcraft | 1510 | 4.7 | –/3.35/3.8 | 39 |  | 29 |  | 12.7 |  | 8/8 | 2 |
+| `XAL1510-682MED` | Coilcraft | 1510 | 6.8 | –/4.17/4.6 | 36 |  | 26 |  | 11.5 |  | 8/8 | 2 |
+| `XAL1510-822MED` | Coilcraft | 1510 | 8.2 | –/6/7.5 | 30 |  | 24 |  | 10.8 |  | 8/8 | 2 |
+| `XAL1513-153MED` | Coilcraft | 1513 | 15 | –/6.8/7.5 | 25.5 |  | 22 |  | 8 |  | 8/8 | 2 |
+| `XAL1580-102MED` | Coilcraft | 1580 | 1 | –/0.93/1.12 | 73.5 |  | 57.5 |  | 30 |  | 8/8 | 2 |
+| `XAL1580-132MED` | Coilcraft | 1580 | 1.3 | –/1.15/1.38 | 65 |  | 46.7 |  | 26.2 |  | 8/8 | 2 |
+| `XAL1580-182MED` | Coilcraft | 1580 | 1.8 | –/1.61/1.93 | 57 |  | 43.8 |  | 21.3 |  | 8/8 | 2 |
+| `XAL1580-202MED` | Coilcraft | 1580 | 2 | –/1.91/2.29 | 51 |  | 39.9 |  | 20.1 |  | 8/8 | 2 |
+| `XAL1580-302MED` | Coilcraft | 1580 | 3 | –/2.62/3.1 | 43 |  | 34.4 |  | 16 |  | 8/8 | 2 |
+| `XAL1580-401MED` | Coilcraft | 1580 | 0.4 | –/0.5/0.7 | 111 |  | 60 |  | 53 |  | 8/8 | 2 |
+| `XAL1580-452MED` | Coilcraft | 1580 | 4.5 | –/3.82/4.58 | 34.2 |  | 27 |  | 12.5 |  | 8/8 | 2 |
+| `XAL1580-532MED` | Coilcraft | 1580 | 5.3 | –/4.35/5.22 | 33 |  | 26.5 |  | 11.8 |  | 8/8 | 2 |
+| `XAL1580-612MED` | Coilcraft | 1580 | 6.1 | –/5.66/6.79 | 31 |  | 22.6 |  | 11.7 |  | 8/8 | 2 |
+| `XAL1580-741MED` | Coilcraft | 1580 | 0.74 | –/0.72/0.86 | 86 |  | 59.7 |  | 35.1 |  | 8/8 | 2 |
+| `XAL4020-102MEC` | Coilcraft | 4020 | 1 | –/13.25/14.6 | 8.7 |  | 9.6 |  | 79 |  | 8/8 | 2 |
+| `XAL4020-122MEC` | Coilcraft | 4020 | 1.2 | –/17.75/19.5 | 7.9 |  | 9 |  | 69 |  | 8/8 | 2 |
+| `XAL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/21.45/23.6 | 7.1 |  | 7.5 |  | 64 |  | 8/8 | 2 |
+| `XAL4020-221MEC` | Coilcraft | 4020 | 0.22 | –/5.81/6.4 | 18.7 |  | 16.8 |  | 191 |  | 8/8 | 2 |
+| `XAL4020-222MEC` | Coilcraft | XAL4020 | 2.2 | –/35.2/38.7 | 5.6 |  | 5.5 |  | 52 | extended C3151182 | 8/8 | 2 |
+| `XAL4020-401MEC` | Coilcraft | 4020 | 0.4 | –/7.55/8.3 | 12.5 |  | 14 |  | 145 |  | 8/8 | 2 |
+| `XAL4020-601MEC` | Coilcraft | 4020 | 0.6 | –/9.5/10.45 | 10.4 |  | 11.7 |  | 106 |  | 8/8 | 2 |
+| `XAL4030-332MEC` | Coilcraft | 4030 | 3.3 | –/26/28.6 | 5.9 |  | 6.6 |  | 43 |  | 8/8 | 2 |
+| `XAL4030-472MEC` | Coilcraft | 4030 | 4.7 | –/40.1/44.1 | 4.6 |  | 5.1 |  | 36 |  | 8/8 | 2 |
+| `XAL4030-682MEC` | Coilcraft | 4030 | 6.8 | –/67.4/74.1 | 3.6 |  | 3.9 |  | 29 |  | 8/8 | 2 |
+| `XAL4040-103MEC` | Coilcraft | 4040 | 10 | –/84/92.4 | 3 |  | 3.1 |  | 24 |  | 8/8 | 2 |
+| `XAL4040-153MEC` | Coilcraft | 4040 | 15 | –/109/120 | 2.9 |  | 2.8 |  | 20 |  | 8/8 | 2 |
+| `XAL4040-822MEC` | Coilcraft | 4040 | 8.2 | –/60.8/66.9 | 4 |  | 3.4 |  | 27 |  | 8/8 | 2 |
+| `XAL5030-102MEC` | Coilcraft | 5030 | 1 | –/8.5/9.4 | 14 |  | 11.1 |  | 68 |  | 8/8 | 2 |
+| `XAL5030-122MEC` | Coilcraft | 5030 | 1.2 | –/11.4/12.4 | 12.5 |  | 10.4 |  | 45 |  | 8/8 | 2 |
+| `XAL5030-161MEC` | Coilcraft | 5030 | 0.16 | –/2.15/2.36 | 31 |  | 22.2 |  | 183 |  | 8/8 | 2 |
+| `XAL5030-222MEC` | Coilcraft | XAL5030 | 2.2 | –/13.2/14.5 | 9.2 |  | 9.7 |  | 38 | extended C920280 | 8/8 | 2 |
+| `XAL5030-331MEC` | Coilcraft | 5030 | 0.33 | –/3.2/3.52 | 26 |  | 19.2 |  | 108 |  | 8/8 | 2 |
+| `XAL5030-332MEC` | Coilcraft | XAL5030 | 3.3 | –/21.2/23.3 | 8.7 |  | 8.1 |  | 28 | extended C5342047 | 8/8 | 2 |
+| `XAL5030-472MEC` | Coilcraft | XAL5030 | 4.7 | –/36/40 | 6.7 |  | 5.9 |  | 23 | extended C7432409 | 8/8 | 2 |
+| `XAL5030-601MEC` | Coilcraft | 5030 | 0.6 | –/4.11/4.52 | 19.8 |  | 17.7 |  | 75 |  | 8/8 | 2 |
+| `XAL5030-801MEC` | Coilcraft | 5030 | 0.8 | –/5.14/5.65 | 18.5 |  | 13 |  | 63 |  | 8/8 | 2 |
+| `XAL5050-103MEC` | Coilcraft | XAL5050 | 10 | –/40.9/45 | 4.9 |  | 4.9 |  | 15 | extended C5441578 | 8/8 | 2 |
+| `XAL5050-153MEC` | Coilcraft | XAL5050 | 15 | –/69.7/76.7 | 3.7 |  | 3.9 |  | 13 | extended C5291298 | 8/8 | 2 |
+| `XAL5050-223MEC` | Coilcraft | XAL5050 | 22 | –/90.6/99.65 | 3.6 |  | 3.4 |  | 11 | extended C5148443 | 8/8 | 2 |
+| `XAL5050-472MEC` | Coilcraft | 5050 | 4.7 | –/21.95/24.15 | 6.6 |  | 8.2 |  | 29 |  | 8/8 | 2 |
+| `XAL5050-562MEC` | Coilcraft | 5050 | 5.6 | –/23.45/25.8 | 6.3 |  | 7.2 |  | 25 |  | 8/8 | 2 |
+| `XAL5050-682MEC` | Coilcraft | XAL5050 | 6.8 | –/26.75/29.45 | 6 |  | 6.4 |  | 21 | extended C2942217 | 8/8 | 2 |
+| `XAL5050-822MEC` | Coilcraft | XAL5050 | 8.2 | –/31.75/34.95 | 5.6 |  | 6.1 |  | 18 | extended C5309356 | 8/8 | 2 |
+| `XAL6020-112MEC` | Coilcraft | 6020 | 1.1 | –/12.6/13.1 | 17.1 |  | 12 |  | 50 |  | 7/8 | 1 |
+| `XAL6020-121MEC` | Coilcraft | 6020 | 0.12 | –/1.6/1.85 | 45 |  | 27 |  | 165 |  | 7/8 | 1 |
+| `XAL6020-161MEC` | Coilcraft | 6020 | 0.16 | –/2.35/2.7 | 41 |  | 26 |  | 152 |  | 7/8 | 1 |
+| `XAL6020-271MEC` | Coilcraft | 6020 | 0.27 | –/3.45/3.85 | 29.5 |  | 25 |  | 97 |  | 7/8 | 1 |
+| `XAL6020-451MEC` | Coilcraft | 6020 | 0.45 | –/4.6/5.05 | 24.5 |  | 22 |  | 73 |  | 7/8 | 1 |
+| `XAL6020-601MEC` | Coilcraft | 6020 | 0.6 | –/6.45/7.1 | 20.5 |  | 18.5 |  | 66 |  | 7/8 | 1 |
+| `XAL6020-901MEC` | Coilcraft | 6020 | 0.9 | –/10.63/11.1 | 19.1 |  | 15.2 |  | 56 |  | 7/8 | 1 |
+| `XAL6030-102MEC` | Coilcraft | 6030 | 1 | –/5.62/6.18 | 23 |  | 18 |  | 50 |  | 8/8 | 2 |
+| `XAL6030-122MEC` | Coilcraft | 6030 | 1.2 | –/6.82/7.5 | 22 |  | 16 |  | 43 |  | 8/8 | 2 |
+| `XAL6030-181MEC` | Coilcraft | 6030 | 0.18 | –/1.59/1.75 | 39 |  | 32 |  | 141 |  | 8/8 | 2 |
+| `XAL6030-182MEC` | Coilcraft | 6030 | 1.8 | –/9.57/10.52 | 18.2 |  | 14 |  | 34 |  | 8/8 | 2 |
+| `XAL6030-222MEC` | Coilcraft | XAL6030 | 2.2 | –/12.7/13.97 | 15.9 |  | 10 |  | 30 | extended C5440776 | 8/8 | 2 |
+| `XAL6030-331MEC` | Coilcraft | 6030 | 0.33 | –/2.3/2.53 | 30 |  | 25 |  | 89 |  | 8/8 | 2 |
+| `XAL6030-332MEC` | Coilcraft | XAL6030 | 3.3 | –/19.92/20.81 | 12.2 |  | 8 |  | 26 | extended C19191620 | 8/8 | 2 |
+| `XAL6030-561MEC` | Coilcraft | 6030 | 0.56 | –/3.01/3.31 | 29 |  | 22 |  | 61 |  | 7/8 | 1 |
+| `XAL6060-103MEC` | Coilcraft | XAL6060 | 10 | –/27/29.82 | 7.6 |  | 7 |  | 14 | extended C5329540 | 8/8 | 2 |
+| `XAL6060-153MEC` | Coilcraft | XAL6060 | 15 | –/39.77/43.75 | 5.8 |  | 6 |  | 11 | extended C19191628 | 8/8 | 2 |
+| `XAL6060-223MEC` | Coilcraft | XAL6060 | 22 | –/55.12/60.63 | 5.6 |  | 5 |  | 9 | extended C5366013 | 8/8 | 2 |
+| `XAL6060-333MEC` | Coilcraft | 6060 | 33 | –/95.68/105 | 3.7 |  | 3.6 |  | 7 |  | 8/8 | 2 |
+| `XAL6060-472MEC` | Coilcraft | XAL6060 | 4.7 | –/13.1/14.4 | 10.5 |  | 11 |  | 21 | extended C7421717 | 8/8 | 2 |
+| `XAL6060-562MEC` | Coilcraft | XAL6060 | 5.6 | –/14.46/15.9 | 9.9 |  | 10 |  | 20 | extended C7419740 | 8/8 | 2 |
+| `XAL6060-682MEC` | Coilcraft | XAL6060 | 6.8 | –/18.9/20.8 | 9.2 |  | 9 |  | 18 | extended C5355913 | 8/8 | 2 |
+| `XAL6060-822MEC` | Coilcraft | XAL6060 | 8.2 | –/24/26.4 | 8.4 |  | 8 |  | 16 | extended C19191627 | 8/8 | 2 |
+| `XAL7020-102MEC` | Coilcraft | 7020 | 1 | –/9.8/10.8 | 18 |  | 11 |  | 46 |  | 8/8 | 2 |
+| `XAL7020-122MEC` | Coilcraft | 7020 | 1.2 | –/11.5/12.8 | 17.6 |  | 10 |  | 42 |  | 8/8 | 2 |
+| `XAL7020-151MEC` | Coilcraft | 7020 | 0.15 | –/1.9/2.5 | 46 |  | 24 |  | 161 |  | 8/8 | 2 |
+| `XAL7020-152MEC` | Coilcraft | 7020 | 1.5 | –/17.6/19.3 | 15 |  | 9 |  | 37 |  | 8/8 | 2 |
+| `XAL7020-222MEC` | Coilcraft | 7020 | 2.2 | –/28.7/31.6 | 13.6 |  | 7 |  | 29 |  | 8/8 | 2 |
+| `XAL7020-271MEC` | Coilcraft | 7020 | 0.27 | –/2.9/3.8 | 30 |  | 21 |  | 112 |  | 8/8 | 2 |
+| `XAL7020-331MEC` | Coilcraft | 7020 | 0.33 | –/4/5.2 | 28 |  | 20 |  | 88 |  | 8/8 | 2 |
+| `XAL7020-471MEC` | Coilcraft | 7020 | 0.47 | –/5.3/6.4 | 24.3 |  | 17 |  | 72 |  | 8/8 | 2 |
+| `XAL7020-681MEC` | Coilcraft | 7020 | 0.68 | –/7.9/9.5 | 22.3 |  | 13 |  | 54 |  | 8/8 | 2 |
+| `XAL7030-102MEC` | Coilcraft | 7030 | 1 | –/4.55/5 | 28 |  | 21.8 |  | 52 |  | 8/8 | 2 |
+| `XAL7030-103MEC` | Coilcraft | XAL7030 | 10 | –/60.4/69.46 | 7.7 |  | 5.3 |  | 12 | extended C19191652 | 8/8 | 2 |
+| `XAL7030-152MEC` | Coilcraft | 7030 | 1.5 | –/7.6/8.36 | 23.5 |  | 15 |  | 39 |  | 8/8 | 2 |
+| `XAL7030-161MEC` | Coilcraft | 7030 | 0.16 | –/1.15/1.26 | 60 |  | 32.5 |  | 158 |  | 8/8 | 2 |
+| `XAL7030-222MEC` | Coilcraft | XAL7030 | 2.2 | –/13.7/15.07 | 18 |  | 12.9 |  | 29 | extended C19191686 | 8/8 | 2 |
+| `XAL7030-272MEC` | Coilcraft | 7030 | 2.7 | –/15.7/17.3 | 12.8 |  | 11.4 |  | 32 |  | 8/8 | 2 |
+| `XAL7030-301MEC` | Coilcraft | 7030 | 0.3 | –/1.75/1.92 | 41 |  | 27.6 |  | 101 |  | 8/8 | 2 |
+| `XAL7030-332MEC` | Coilcraft | XAL7030 | 3.3 | –/19.5/21.45 | 12.3 |  | 10 |  | 25 | extended C5448588 | 8/8 | 2 |
+| `XAL7030-472MEC` | Coilcraft | XAL7030 | 4.7 | –/26.1/30 | 10.1 |  | 9 |  | 21 | extended C19191671 | 8/8 | 2 |
+| `XAL7030-562MEC` | Coilcraft | XAL7030 | 5.6 | –/28.1/32.32 | 9.8 |  | 7.3 |  | 17 | extended C22410833 | 8/8 | 2 |
+| `XAL7030-601MEC` | Coilcraft | 7030 | 0.6 | –/3/3.3 | 36 |  | 23 |  | 72 |  | 8/8 | 2 |
+| `XAL7030-682MEC` | Coilcraft | 7030 | 6.8 | –/45/51.75 | 8.7 |  | 6.8 |  | 15 |  | 8/8 | 2 |
+| `XAL7030-822MEC` | Coilcraft | 7030 | 8.2 | –/53/60.94 | 8.4 |  | 5.9 |  | 13 |  | 8/8 | 2 |
+| `XAL7050-103MEC` | Coilcraft | 7050 | 10 | –/25/29 | 7.1 |  | 8.5 |  | 12.1 |  | 7/8 | 1 |
+| `XAL7050-153MEC` | Coilcraft | 7050 | 15 | –/35/41 | 6.4 |  | 7 |  | 10.3 |  | 7/8 | 1 |
+| `XAL7050-183MEC` | Coilcraft | 7050 | 18 | –/43/50 | 6.2 |  | 6.2 |  | 9.3 |  | 7/8 | 1 |
+| `XAL7050-223MEC` | Coilcraft | 7050 | 22 | –/60/70 | 5.5 |  | 5 |  | 8.6 |  | 7/8 | 1 |
+| `XAL7050-333MEC` | Coilcraft | 7050 | 33 | –/75/85 | 4.1 |  | 4.6 |  | 6.7 |  | 7/8 | 1 |
+| `XAL7050-473MEC` | Coilcraft | 7050 | 47 | –/105/120 | 3.5 |  | 3.5 |  | 6 |  | 7/8 | 1 |
+| `XAL7070-102MEC` | Coilcraft | 7070 | 1 | –/2.55/2.81 | 34.8 |  | 25 |  | 64 |  | 8/8 | 2 |
+| `XAL7070-103MEC` | Coilcraft | 7070 | 10 | –/17.54/20.17 | 7.5 |  | 9.3 |  | 11.5 |  | 8/8 | 2 |
+| `XAL7070-122MEC` | Coilcraft | 7070 | 1.2 | –/3.1/3.41 | 31.2 |  | 21.6 |  | 43 |  | 8/8 | 2 |
+| `XAL7070-123MEC` | Coilcraft | 7070 | 12 | –/19.33/22.23 | 7.4 |  | 8.2 |  | 11.2 |  | 8/8 | 2 |
+| `XAL7070-153MEC` | Coilcraft | XAL7070 | 15 | –/25.67/29.52 | 7 |  | 7.4 |  | 9.7 | extended C56136460 | 8/8 | 2 |
+| `XAL7070-161MEC` | Coilcraft | 7070 | 0.16 | –/0.75/0.83 | 78 |  | 36.1 |  | 207 |  | 8/8 | 2 |
+| `XAL7070-182MEC` | Coilcraft | 7070 | 1.8 | –/4.05/4.46 | 25 |  | 21 |  | 43 |  | 8/8 | 2 |
+| `XAL7070-183MEC` | Coilcraft | 7070 | 18 | –/28.54/32.82 | 6.3 |  | 6.8 |  | 8.9 |  | 8/8 | 2 |
+| `XAL7070-222MEC` | Coilcraft | XAL7070 | 2.2 | –/5.73/6.33 | 19.6 |  | 17.8 |  | 35 | extended C3911470 | 8/8 | 2 |
+| `XAL7070-223MEC` | Coilcraft | 7070 | 22 | –/34.51/39.69 | 5.6 |  | 6.5 |  | 8.1 |  | 8/8 | 2 |
+| `XAL7070-301MEC` | Coilcraft | 7070 | 0.3 | –/1.06/1.17 | 55.6 |  | 33.4 |  | 135 |  | 8/8 | 2 |
+| `XAL7070-332MEC` | Coilcraft | XAL7070 | 3.3 | –/8.56/9.42 | 19.4 |  | 15.1 |  | 32 | extended C3911435 | 8/8 | 2 |
+| `XAL7070-333MEC` | Coilcraft | 7070 | 33 | –/53.98/62.08 | 4.4 |  | 4.9 |  | 6.7 |  | 8/8 | 2 |
+| `XAL7070-472MEC` | Coilcraft | XAL7070 | 4.7 | –/12.96/14.26 | 15.2 |  | 13.6 |  | 26 | extended C3911513 | 8/8 | 2 |
+| `XAL7070-473MEC` | Coilcraft | 7070 | 47 | –/84.41/97.07 | 4.2 |  | 4.1 |  | 5.7 |  | 8/8 | 2 |
+| `XAL7070-551MEC` | Coilcraft | 7070 | 0.55 | –/1.42/1.56 | 43 |  | 29 |  | 89 |  | 8/8 | 2 |
+| `XAL7070-562MEC` | Coilcraft | XAL7070 | 5.6 | –/13.67/15.03 | 13 |  | 11.4 |  | 21 | extended C3911666 | 8/8 | 2 |
+| `XAL7070-651MEC` | Coilcraft | 7070 | 0.65 | –/1.75/1.93 | 40 |  | 26.5 |  | 74 |  | 8/8 | 2 |
+| `XAL7070-682MEC` | Coilcraft | XAL7070 | 6.8 | –/17.84/19.62 | 12.8 |  | 9.2 |  | 20 | extended C3911753 | 8/8 | 2 |
+| `XAL7070-801MEC` | Coilcraft | 7070 | 0.8 | –/2.08/2.29 | 37.8 |  | 25.8 |  | 67 |  | 8/8 | 2 |
+| `XAL8050-223MEC` | Coilcraft | 8050 | 22 | –/50.4/71 | 6.2 |  | 5.2 |  | 7.5 |  | 7/8 | 1 |
+| `XAL8080-102MED` | Coilcraft | 8080 | 1 | –/2.11/2.33 | 31.3 |  | 34.1 |  | 49.2 |  | 7/8 | 1 |
+| `XAL8080-103MED` | Coilcraft | 8080 | 10 | –/21/23.1 | 10.9 |  | 8.7 |  | 15.6 |  | 7/8 | 1 |
+| `XAL8080-123MED` | Coilcraft | 8080 | 12 | –/16.4/18.2 | 8.6 |  | 10.5 |  | 11.3 |  | 7/8 | 1 |
+| `XAL8080-153MED` | Coilcraft | 8080 | 15 | –/20.3/22.5 | 7.7 |  | 9.4 |  | 10.5 |  | 7/8 | 1 |
+| `XAL8080-183MED` | Coilcraft | 8080 | 18 | –/25.2/28 | 6.6 |  | 8.3 |  | 9.1 |  | 7/8 | 1 |
+| `XAL8080-222MED` | Coilcraft | XAL8080 | 2.2 | –/4.08/4.49 | 24 |  | 21.5 |  | 36.7 | extended C20417081 | 7/8 | 1 |
+| `XAL8080-223MED` | Coilcraft | XAL8080 | 22 | –/29.6/32.9 | 6.4 |  | 7.6 |  | 8.2 | extended C40897141 | 7/8 | 1 |
+| `XAL8080-333MED` | Coilcraft | 8080 | 33 | –/43.7/48.5 | 5 |  | 6 |  | 6.8 |  | 7/8 | 1 |
+| `XAL8080-472MED` | Coilcraft | XAL8080 | 4.7 | –/8.89/9.77 | 17.4 |  | 14.6 |  | 24.1 | extended C7432408 | 7/8 | 1 |
+| `XAL8080-473MED` | Coilcraft | 8080 | 47 | –/64.7/71.8 | 4.4 |  | 4.8 |  | 5.9 |  | 7/8 | 1 |
+| `XAL8080-681MED` | Coilcraft | 8080 | 0.68 | –/1.38/1.65 | 43 |  | 37 |  | 70 |  | 7/8 | 1 |
+| `XAL8080-682MED` | Coilcraft | XAL8080 | 6.8 | –/13.2/14.5 | 14 |  | 11.3 |  | 20.6 | extended C7495106 | 7/8 | 1 |
+| `XAL8080-841MED` | Coilcraft | 8080 | 0.84 | –/1.6/1.9 | 41 |  | 35 |  | 55.2 |  | 7/8 | 1 |
+| `XEL3515-151MEC` | Coilcraft | 3515 | 0.15 | –/4.8/5.3 | 12.5 |  | 17.5 |  | 270 |  | 8/8 | 2 |
+| `XEL3515-221MEC` | Coilcraft | 3515 | 0.22 | –/7.8/8.6 | 10 |  | 12.7 |  | 220 |  | 8/8 | 2 |
+| `XEL3515-351MEC` | Coilcraft | 3515 | 0.35 | –/11.8/13 | 8 |  | 11.4 |  | 150 |  | 8/8 | 2 |
+| `XEL3515-561MEC` | Coilcraft | 3515 | 0.56 | –/21.5/23.7 | 6.5 |  | 8.1 |  | 120 |  | 8/8 | 2 |
+| `XEL3515-720MEC` | Coilcraft | 3515 | 0.072 | –/2.85/3.15 | 16 |  | 23.6 |  | 465 |  | 8/8 | 2 |
+| `XEL3520-112MEC` | Coilcraft | 3520 | 1.1 | –/31.5/36.25 | 5 |  | 5.4 |  | 80 |  | 8/8 | 2 |
+| `XEL3520-122MEC` | Coilcraft | 3520 | 1.2 | –/35/40.25 | 4.8 |  | 5.2 |  | 70 |  | 8/8 | 2 |
+| `XEL3520-131MEC` | Coilcraft | 3520 | 0.13 | –/3.5/4.05 | 13.8 |  | 25.4 |  | 294 |  | 8/8 | 2 |
+| `XEL3520-201MEC` | Coilcraft | 3520 | 0.2 | –/4.9/5.65 | 11.8 |  | 19.9 |  | 227 |  | 8/8 | 2 |
+| `XEL3520-331MEC` | Coilcraft | 3520 | 0.33 | –/8/9.2 | 8.7 |  | 13.7 |  | 158 |  | 8/8 | 2 |
+| `XEL3520-471MEC` | Coilcraft | 3520 | 0.47 | –/9.44/10.85 | 8 |  | 12.1 |  | 135 |  | 8/8 | 2 |
+| `XEL3520-561MEC` | Coilcraft | 3520 | 0.56 | –/14.5/16.7 | 7.3 |  | 10.1 |  | 129 |  | 8/8 | 2 |
+| `XEL3520-700MEC` | Coilcraft | 3520 | 0.07 | –/2.45/2.85 | 18.5 |  | 27.2 |  | 471 |  | 8/8 | 2 |
+| `XEL3520-801MEC` | Coilcraft | 3520 | 0.8 | –/20.5/23.55 | 5.6 |  | 8.3 |  | 94 |  | 8/8 | 2 |
+| `XEL3530-122MEC` | Coilcraft | 3530 | 1.2 | –/17.8/20.5 | 5.2 |  | 6 |  | 79 |  | 7/8 | 1 |
+| `XEL3530-231MEC` | Coilcraft | 3530 | 0.23 | –/4.2/4.85 | 10.6 |  | 17.2 |  | 211 |  | 7/8 | 1 |
+| `XEL3530-301MEC` | Coilcraft | 3530 | 0.3 | –/5.2/6 | 9.2 |  | 15.3 |  | 173 |  | 7/8 | 1 |
+| `XEL3530-401MEC` | Coilcraft | 3530 | 0.4 | –/6.1/7.1 | 8.3 |  | 12.7 |  | 149 |  | 7/8 | 1 |
+| `XEL3530-501MEC` | Coilcraft | 3530 | 0.5 | –/7.2/8.35 | 7.9 |  | 11.4 |  | 129 |  | 7/8 | 1 |
+| `XEL3530-681MEC` | Coilcraft | 3530 | 0.68 | –/10.3/11.85 | 6.2 |  | 9.2 |  | 110 |  | 7/8 | 1 |
+| `XEL3530-901MEC` | Coilcraft | 3530 | 0.9 | –/12.7/14.6 | 5.9 |  | 8.4 |  | 95 |  | 7/8 | 1 |
+| `XEL4012-221NEC` | Coilcraft | 4012 | 0.22 | –/9.7/10.6 | 16 |  | 9 |  | 146 |  | 7/8 | 1 |
+| `XEL4012-920NEC` | Coilcraft | 4012 | 0.092 | –/5.2/5.7 | 24 |  | 16.5 |  | 279 |  | 7/8 | 1 |
+| `XEL4014-221MEC` | Coilcraft | 4014 | 0.22 | –/7.5/9.5 | 18.2 |  | 12 |  | 150 |  | 7/8 | 1 |
+| `XEL4014-331MEC` | Coilcraft | 4014 | 0.33 | –/9.9/12 | 14.6 |  | 9 |  | 110 |  | 7/8 | 1 |
+| `XEL4014-561MEC` | Coilcraft | 4014 | 0.56 | –/16.5/18.4 | 11.6 |  | 7.5 |  | 80 |  | 7/8 | 1 |
+| `XEL4014-781MEC` | Coilcraft | 4014 | 0.78 | –/20.3/22.8 | 9.8 |  | 6.5 |  | 70 |  | 7/8 | 1 |
+| `XEL4020-101MEC` | Coilcraft | 4020 | 0.1 | –/2.04/2.5 | 28.5 |  | 19.9 |  | 280 |  | 8/8 | 2 |
+| `XEL4020-102MEC` | Coilcraft | 4020 | 1 | –/13.25/14.6 | 9 |  | 9.6 |  | 68 |  | 8/8 | 2 |
+| `XEL4020-122MEC` | Coilcraft | 4020 | 1.2 | –/17.75/19.5 | 8.1 |  | 9 |  | 59 |  | 8/8 | 2 |
+| `XEL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/21.45/23.6 | 7.4 |  | 7.5 |  | 54 |  | 8/8 | 2 |
+| `XEL4020-201MEC` | Coilcraft | 4020 | 0.2 | –/3.04/3.35 | 19.7 |  | 17.2 |  | 180 |  | 8/8 | 2 |
+| `XEL4020-222MEC` | Coilcraft | XEL4020 | 2.2 | –/35.2/38.7 | 5.9 |  | 5.5 |  | 41 | extended C5369025 | 8/8 | 2 |
+| `XEL4020-331MEC` | Coilcraft | 4020 | 0.33 | –/5.18/5.7 | 15.7 |  | 15.4 |  | 124 |  | 8/8 | 2 |
+| `XEL4020-561MEC` | Coilcraft | 4020 | 0.56 | –/8/8.8 | 11.3 |  | 13.8 |  | 90 |  | 8/8 | 2 |
+| `XEL4020-800MEC` | Coilcraft | 4020 | 0.08 | –/1.5/1.8 | 33.2 |  | 21.4 |  | 305 |  | 7/8 | 1 |
+| `XEL4020-821MEC` | Coilcraft | 4020 | 0.82 | –/11.8/13 | 10.2 |  | 11.5 |  | 69 |  | 8/8 | 2 |
+| `XEL4030-101MEC` | Coilcraft | 4030 | 0.1 | –/1.5/1.8 | 30 |  | 25.8 |  | 240 |  | 7/8 | 1 |
+| `XEL4030-102MEC` | Coilcraft | 4030 | 1 | –/8.89/9.78 | 9 |  | 10.7 |  | 65 |  | 7/8 | 1 |
+| `XEL4030-122MEC` | Coilcraft | 4030 | 1.2 | –/10.4/11.5 | 8.7 |  | 9.8 |  | 60 |  | 7/8 | 1 |
+| `XEL4030-152MEC` | Coilcraft | 4030 | 1.5 | –/15.1/16.6 | 8.5 |  | 8.1 |  | 58 |  | 7/8 | 1 |
+| `XEL4030-201MEC` | Coilcraft | 4030 | 0.2 | –/2.15/2.4 | 22 |  | 21.6 |  | 155 |  | 7/8 | 1 |
+| `XEL4030-222MEC` | Coilcraft | XEL4030 | 2.2 | –/20.1/22.1 | 6.1 |  | 7.8 |  | 40 | extended C19191629 | 7/8 | 1 |
+| `XEL4030-301MEC` | Coilcraft | 4030 | 0.3 | –/2.8/3.1 | 19 |  | 18.9 |  | 115 |  | 7/8 | 1 |
+| `XEL4030-332MEC` | Coilcraft | XEL4030 | 3.3 | –/26.1/28.6 | 5.9 |  | 6.6 |  | 35 | extended C19191691 | 7/8 | 1 |
+| `XEL4030-471MEC` | Coilcraft | 4030 | 0.47 | –/4.1/4.6 | 15.5 |  | 15.6 |  | 95 |  | 7/8 | 1 |
+| `XEL4030-472MEC` | Coilcraft | 4030 | 4.7 | –/40/44.1 | 4.6 |  | 5.1 |  | 30 |  | 7/8 | 1 |
+| `XEL4030-641MEC` | Coilcraft | 4030 | 0.64 | –/5.3/5.9 | 13.5 |  | 13.7 |  | 80 |  | 7/8 | 1 |
+| `XEL4030-682MEC` | Coilcraft | 4030 | 6.8 | –/67.4/74.1 | 3.6 |  | 3.9 |  | 20 |  | 7/8 | 1 |
+| `XEL4030-901MEC` | Coilcraft | 4030 | 0.9 | –/8/8.8 | 10 |  | 11.2 |  | 68 |  | 7/8 | 1 |
+| `XEL5020-101MEC` | Coilcraft | 5020 | 0.1 | –/1.9/2.2 | 39 |  | 25 |  | 209 |  | 8/8 | 2 |
+| `XEL5020-102MEC` | Coilcraft | 5020 | 1 | –/12.6/14.5 | 12.4 |  | 9.6 |  | 53 |  | 8/8 | 2 |
+| `XEL5020-221MEC` | Coilcraft | 5020 | 0.22 | –/3.5/4.05 | 28 |  | 21 |  | 129 |  | 8/8 | 2 |
+| `XEL5020-381MEC` | Coilcraft | 5020 | 0.38 | –/4.8/5.5 | 22 |  | 15 |  | 89 |  | 8/8 | 2 |
+| `XEL5020-681MEC` | Coilcraft | 5020 | 0.68 | –/8.9/10.25 | 16.3 |  | 12 |  | 65 |  | 8/8 | 2 |
+| `XEL5020-901MEC` | Coilcraft | 5020 | 0.9 | –/10.9/12.53 | 13.9 |  | 10 |  | 57 |  | 8/8 | 2 |
+| `XEL5030-102MEC` | Coilcraft | 5030 | 1 | –/7/8.4 | 16.9 |  | 15.4 |  | 51 |  | 8/8 | 2 |
+| `XEL5030-122MEC` | Coilcraft | 5030 | 1.2 | –/8.8/10.5 | 15.3 |  | 14.4 |  | 49 |  | 8/8 | 2 |
+| `XEL5030-131MEC` | Coilcraft | 5030 | 0.13 | –/1.53/1.83 | 44 |  | 35 |  | 187 |  | 8/8 | 2 |
+| `XEL5030-152MEC` | Coilcraft | 5030 | 1.5 | –/9.9/11.9 | 15 |  | 12.2 |  | 45 |  | 8/8 | 2 |
+| `XEL5030-222MEC` | Coilcraft | 5030 | 2.2 | –/13.2/14.5 | 10.5 |  | 9.7 |  | 36 |  | 8/8 | 2 |
+| `XEL5030-261MEC` | Coilcraft | 5030 | 0.26 | –/2.16/2.6 | 31 |  | 30.5 |  | 117 |  | 8/8 | 2 |
+| `XEL5030-332MEC` | Coilcraft | 5030 | 3.3 | –/21.2/23.3 | 8.4 |  | 8.1 |  | 28 |  | 8/8 | 2 |
+| `XEL5030-421MEC` | Coilcraft | 5030 | 0.42 | –/3/3.6 | 23.5 |  | 25 |  | 84 |  | 8/8 | 2 |
+| `XEL5030-472MEC` | Coilcraft | 5030 | 4.7 | –/36/40 | 6.7 |  | 5.9 |  | 23 |  | 8/8 | 2 |
+| `XEL5030-601MEC` | Coilcraft | 5030 | 0.6 | –/4.44/5.33 | 22 |  | 21.4 |  | 64 |  | 8/8 | 2 |
+| `XEL5050-103MEC` | Coilcraft | 5050 | 10 | –/40.9/45 | 4.9 |  | 4.9 |  | 15 |  | 8/8 | 2 |
+| `XEL5050-122MEC` | Coilcraft | 5050 | 1.2 | –/5.4/6.48 | 15.2 |  | 17.3 |  | 51 |  | 8/8 | 2 |
+| `XEL5050-141MEC` | Coilcraft | 5050 | 0.14 | –/1.48/1.78 | 39 |  | 35.1 |  | 189 |  | 8/8 | 2 |
+| `XEL5050-153MEC` | Coilcraft | 5050 | 15 | –/69.7/76.7 | 3.7 |  | 3.9 |  | 13 |  | 8/8 | 2 |
+| `XEL5050-182MEC` | Coilcraft | 5050 | 1.8 | –/7.78/9.34 | 12.8 |  | 14.4 |  | 43 |  | 8/8 | 2 |
+| `XEL5050-222MEC` | Coilcraft | 5050 | 2.2 | –/10.36/12.43 | 9.5 |  | 12.1 |  | 38 |  | 8/8 | 2 |
+| `XEL5050-223MEC` | Coilcraft | 5050 | 22 | –/90.6/99.65 | 3.6 |  | 3.4 |  | 11 |  | 8/8 | 2 |
+| `XEL5050-281MEC` | Coilcraft | 5050 | 0.28 | –/2.2/2.64 | 28 |  | 30.1 |  | 117 |  | 8/8 | 2 |
+| `XEL5050-332MEC` | Coilcraft | 5050 | 3.3 | –/13.3/14.6 | 8.4 |  | 10.6 |  | 31 |  | 8/8 | 2 |
+| `XEL5050-471MEC` | Coilcraft | 5050 | 0.47 | –/3/3.6 | 21 |  | 26 |  | 78 |  | 8/8 | 2 |
+| `XEL5050-472MEC` | Coilcraft | 5050 | 4.7 | –/19.6/21.5 | 7.4 |  | 8.1 |  | 24 |  | 8/8 | 2 |
+| `XEL5050-562MEC` | Coilcraft | 5050 | 5.6 | –/22.6/24.8 | 6.6 |  | 7.6 |  | 23 |  | 8/8 | 2 |
+| `XEL5050-681MEC` | Coilcraft | 5050 | 0.68 | –/3.79/4.55 | 18.2 |  | 22 |  | 68 |  | 8/8 | 2 |
+| `XEL5050-682MEC` | Coilcraft | 5050 | 6.8 | –/26.75/29.45 | 6 |  | 6.4 |  | 21 |  | 8/8 | 2 |
+| `XEL5050-822MEC` | Coilcraft | 5050 | 8.2 | –/31.75/34.95 | 5.6 |  | 6.1 |  | 18 |  | 8/8 | 2 |
+| `XEL5050-901MEC` | Coilcraft | 5050 | 0.9 | –/4.67/5.6 | 17.2 |  | 19.6 |  | 60 |  | 8/8 | 2 |
+| `XEL6030-102MEC` | Coilcraft | 6030 | 1 | –/6.32/6.95 | 18 |  | 16 |  | 43 |  | 7/8 | 1 |
+| `XEL6030-151MEC` | Coilcraft | 6030 | 0.15 | –/1.35/1.49 | 45 |  | 33.3 |  | 147 |  | 7/8 | 1 |
+| `XEL6030-152MEC` | Coilcraft | 6030 | 1.5 | –/9.57/10.52 | 15 |  | 14 |  | 34 |  | 7/8 | 1 |
+| `XEL6030-222MEC` | Coilcraft | 6030 | 2.2 | –/12.7/13.97 | 13 |  | 10 |  | 30 |  | 7/8 | 1 |
+| `XEL6030-281MEC` | Coilcraft | 6030 | 0.28 | –/2.1/2.35 | 38 |  | 26.7 |  | 97 |  | 7/8 | 1 |
+| `XEL6030-332MEC` | Coilcraft | 6030 | 3.3 | –/19.92/20.81 | 10.5 |  | 8 |  | 26 |  | 7/8 | 1 |
+| `XEL6030-471MEC` | Coilcraft | 6030 | 0.47 | –/3.01/3.31 | 28 |  | 22.3 |  | 63 |  | 7/8 | 1 |
+| `XEL6030-821MEC` | Coilcraft | 6030 | 0.82 | –/5.09/5.6 | 21 |  | 16 |  | 52 |  | 7/8 | 1 |
+| `XEL6060-102MEC` | Coilcraft | 6060 | 1 | –/3.7/4.07 | 20 |  | 23.2 |  | 47 |  | 8/8 | 2 |
+| `XEL6060-123MEC` | Coilcraft | 6060 | 12 | –/36.66/40.33 | 5.8 |  | 7.4 |  | 12 |  | 8/8 | 2 |
+| `XEL6060-152MEC` | Coilcraft | 6060 | 1.5 | –/4.28/4.71 | 19 |  | 21.6 |  | 41 |  | 8/8 | 2 |
+| `XEL6060-222MEC` | Coilcraft | 6060 | 2.2 | –/6.1/6.7 | 16 |  | 18.1 |  | 33 |  | 8/8 | 2 |
+| `XEL6060-272MEC` | Coilcraft | 6060 | 2.7 | –/6.94/7.63 | 13.8 |  | 17 |  | 26 |  | 8/8 | 2 |
+| `XEL6060-331MEC` | Coilcraft | 6060 | 0.33 | –/1.98/2.2 | 30 |  | 31.8 |  | 79 |  | 8/8 | 2 |
+| `XEL6060-333MEC` | Coilcraft | 6060 | 33 | –/83.2/91.5 | 3.8 |  | 4.1 |  | 7.8 |  | 8/8 | 2 |
+| `XEL6060-472MEC` | Coilcraft | 6060 | 4.7 | –/13.65/15.02 | 11.4 |  | 12.1 |  | 23 |  | 8/8 | 2 |
+| `XEL6060-561MEC` | Coilcraft | 6060 | 0.56 | –/2.6/2.9 | 23 |  | 27.7 |  | 59 |  | 8/8 | 2 |
+| `XEL6060-682MEC` | Coilcraft | 6060 | 6.8 | –/20.82/22.9 | 7.9 |  | 9.8 |  | 16 |  | 8/8 | 2 |
+| `XEL6060-821MEC` | Coilcraft | 6060 | 0.82 | –/3.03/3.33 | 20 |  | 25.7 |  | 52 |  | 8/8 | 2 |
+| `XEL6060-822MEC` | Coilcraft | 6060 | 8.2 | –/22.71/24.98 | 7.6 |  | 9.4 |  | 15 |  | 8/8 | 2 |
+| `XFL3012-102MEC` | Coilcraft | 3012 | 1 | –/39/46 | 2.3 |  | 2.6 |  | 115 |  | 8/8 | 2 |
+| `XFL3012-103MEC` | Coilcraft | 3012 | 10 | –/255/306 | 0.74 |  | 1.2 |  | 34.6 |  | 7/8 | 1 |
+| `XFL3012-104MEC` | Coilcraft | 3012 | 100 | –/2630/3000 | 0.28 |  | 0.39 |  | 9.4 |  | 7/8 | 1 |
+| `XFL3012-152MEC` | Coilcraft | 3012 | 1.5 | –/60/72 | 2.2 |  | 2.2 |  | 94.4 |  | 8/8 | 2 |
+| `XFL3012-153MEC` | Coilcraft | 3012 | 15 | –/394/483 | 0.65 |  | 1 |  | 25.8 |  | 7/8 | 1 |
+| `XFL3012-222MEC` | Coilcraft | 3012 | 2.2 | –/81/97 | 1.6 |  | 1.9 |  | 73.2 |  | 8/8 | 2 |
+| `XFL3012-223MEC` | Coilcraft | 3012 | 22 | –/608/630 | 0.52 |  | 0.8 |  | 22.2 |  | 7/8 | 1 |
+| `XFL3012-224MEC` | Coilcraft | 3012 | 220 | –/6830/8000 | 0.16 |  | 0.23 |  | 6.1 |  | 7/8 | 1 |
+| `XFL3012-331MEC` | Coilcraft | 3012 | 0.33 | –/23/27 | 3.4 |  | 3.5 |  | 293 |  | 7/8 | 1 |
+| `XFL3012-332MEC` | Coilcraft | 3012 | 3.3 | –/106/127 | 1.4 |  | 1.6 |  | 61.6 |  | 8/8 | 2 |
+| `XFL3012-333MEC` | Coilcraft | 3012 | 33 | –/855/896 | 0.38 |  | 0.57 |  | 16.6 |  | 7/8 | 1 |
+| `XFL3012-393MEC` | Coilcraft | 3012 | 39 | –/919/985 | 0.37 |  | 0.54 |  | 15.9 |  | 7/8 | 1 |
+| `XFL3012-472MEC` | Coilcraft | 3012 | 4.7 | –/143/171 | 1.2 |  | 1.4 |  | 52.6 |  | 8/8 | 2 |
+| `XFL3012-473MEC` | Coilcraft | 3012 | 47 | –/1220/1320 | 0.32 |  | 0.46 |  | 13.7 |  | 7/8 | 1 |
+| `XFL3012-561MEC` | Coilcraft | 3012 | 0.56 | –/28/32 | 2.9 |  | 3 |  | 203 |  | 7/8 | 1 |
+| `XFL3012-563MEC` | Coilcraft | 3012 | 56 | –/1430/1520 | 0.3 |  | 0.44 |  | 12.1 |  | 7/8 | 1 |
+| `XFL3012-681MEC` | Coilcraft | 3012 | 0.68 | –/34/40 | 2.7 |  | 2.8 |  | 164 |  | 7/8 | 1 |
+| `XFL3012-682MEC` | Coilcraft | 3012 | 6.8 | –/166/200 | 0.97 |  | 1.3 |  | 39.9 |  | 7/8 | 1 |
+| `XFL3012-683MEC` | Coilcraft | 3012 | 68 | –/2160/2370 | 0.25 |  | 0.42 |  | 10.9 |  | 7/8 | 1 |
+| `XFL3012-823MEC` | Coilcraft | 3012 | 82 | –/2300/2440 | 0.24 |  | 0.34 |  | 10.8 |  | 7/8 | 1 |
+| `XFL4012-121MEC` | Coilcraft | 4012 | 0.12 | –/5.2/5.88 | 11.3 |  | 13.2 |  | 220 |  | 8/8 | 2 |
+| `XFL4012-251MEC` | Coilcraft | 4012 | 0.25 | –/7.64/8.4 | 9.7 |  | 11.45 |  | 150 |  | 8/8 | 2 |
+| `XFL4012-471MEC` | Coilcraft | 4012 | 0.47 | –/14.07/15.48 | 6.7 |  | 8.7 |  | 115 |  | 8/8 | 2 |
+| `XFL4012-601MEC` | Coilcraft | 4012 | 0.6 | –/17.4/19.14 | 6.5 |  | 7.65 |  | 95 |  | 8/8 | 2 |
+| `XFL4015-122MEC` | Coilcraft | 4015 | 1.2 | –/18.8/20.7 | 4.5 |  | 7.1 |  | 61 |  | 8/8 | 2 |
+| `XFL4015-181MEC` | Coilcraft | 4015 | 0.18 | –/4.2/4.7 | 8.5 |  | 14.5 |  | 150 |  | 8/8 | 2 |
+| `XFL4015-331MEC` | Coilcraft | 4015 | 0.33 | –/6.8/7.5 | 7.5 |  | 13.2 |  | 112 |  | 8/8 | 2 |
+| `XFL4015-471MEC` | Coilcraft | 4015 | 0.47 | –/7.6/8.36 | 6.6 |  | 11.2 |  | 89 |  | 8/8 | 2 |
+| `XFL4015-701MEC` | Coilcraft | 4015 | 0.7 | –/9.5/10.45 | 6.3 |  | 10.1 |  | 70 |  | 8/8 | 2 |
+| `XFL4020-102MEC` | Coilcraft | 4020 | 1 | –/10.8/11.9 | 5.4 |  | 11 |  | 64 |  | 8/8 | 2 |
+| `XFL4020-121MEC` | Coilcraft | 4020 | 0.12 | –/1.45/1.6 | 13.7 |  | 22 |  | 210 |  | 8/8 | 2 |
+| `XFL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/14.4/15.8 | 4.6 |  | 9.1 |  | 59 |  | 8/8 | 2 |
+| `XFL4020-222MEC` | Coilcraft | XFL4020 | 2.2 | –/21.35/23.5 | 3.7 |  | 8 |  | 38 | extended C122469 | 8/8 | 2 |
+| `XFL4020-241MEC` | Coilcraft | 4020 | 0.24 | –/2.45/2.7 | 10.2 |  | 20 |  | 125 |  | 8/8 | 2 |
+| `XFL4020-331MEC` | Coilcraft | 4020 | 0.33 | –/3.2/3.85 | 7.8 |  | 17.5 |  | 98 |  | 8/8 | 2 |
+| `XFL4020-332MEC` | Coilcraft | XFL4020 | 3.3 | –/34.8/38.3 | 2.9 |  | 5.2 |  | 33 | extended C19191633 | 8/8 | 2 |
+| `XFL4020-471MEC` | Coilcraft | 4020 | 0.47 | –/4.4/5.1 | 7.5 |  | 17 |  | 83 |  | 8/8 | 2 |
+| `XFL4020-472MEC` | Coilcraft | XFL4020 | 4.7 | –/52.2/57.4 | 2.7 |  | 5 |  | 26 | extended C5156236 | 8/8 | 2 |
+| `XFL4020-561MEC` | Coilcraft | 4020 | 0.56 | –/5.53/6.15 | 6.3 |  | 13 |  | 78 |  | 8/8 | 2 |
+| `XFL4030-102MEC` | Coilcraft | 4030 | 1 | –/5.5/6.6 | 4.1 |  | 14.5 |  | 67 |  | 7/8 | 1 |
+| `XFL4030-202MEC` | Coilcraft | 4030 | 2 | –/9.5/11.5 | 3 |  | 11.8 |  | 46 |  | 7/8 | 1 |
+| `XFL4030-302MEC` | Coilcraft | 4030 | 3 | –/17/20.5 | 2.2 |  | 8 |  | 39 |  | 7/8 | 1 |
+| `XFL4030-471MEC` | Coilcraft | 4030 | 0.47 | –/3.6/4.4 | 5.2 |  | 18 |  | 110 |  | 7/8 | 1 |
+| `XFL4030-472MEC` | Coilcraft | 4030 | 4.7 | –/25/30 | 2.1 |  | 7.5 |  | 34 |  | 7/8 | 1 |
+| `XFL5015-122MEC` | Coilcraft | 5015 | 1.2 | –/15.1/16.6 | 6.1 |  | 9.2 |  | 51 |  | 7/8 | 1 |
+| `XFL5015-152MEC` | Coilcraft | 5015 | 1.5 | –/18.3/20.1 | 5.8 |  | 8 |  | 48 |  | 7/8 | 1 |
+| `XFL5015-221MEC` | Coilcraft | 5015 | 0.22 | –/4.2/4.83 | 13.3 |  | 16.2 |  | 155 |  | 7/8 | 1 |
+| `XFL5015-421MEC` | Coilcraft | 5015 | 0.42 | –/6.25/7.19 | 10.1 |  | 12.7 |  | 92 |  | 7/8 | 1 |
+| `XFL5015-681MEC` | Coilcraft | 5015 | 0.68 | –/8.25/9.4 | 8.5 |  | 11.3 |  | 70 |  | 7/8 | 1 |
+| `XFL5018-222MEC` | Coilcraft | 5018 | 2.2 | –/21.3/24.5 | 4.5 |  | 9.2 |  | 48 |  | 7/8 | 1 |
+| `XFL5018-332MEC` | Coilcraft | 5018 | 3.3 | –/32/37 | 3.4 |  | 8 |  | 32 |  | 7/8 | 1 |
+| `XFL5030-102MEC` | Coilcraft | 5030 | 1 | –/4.2/5 | 6.5 |  | 18 |  | 60 |  | 7/8 | 1 |
+| `XFL5030-222MEC` | Coilcraft | 5030 | 2.2 | –/10.5/12 | 4.3 |  | 11.5 |  | 37.4 |  | 7/8 | 1 |
+| `XFL5030-271MEC` | Coilcraft | 5030 | 0.27 | –/2.15/2.55 | 11.5 |  | 25.5 |  | 132 |  | 7/8 | 1 |
+| `XFL5030-332MEC` | Coilcraft | 5030 | 3.3 | –/13.5/16 | 4.2 |  | 10 |  | 28.7 |  | 7/8 | 1 |
+| `XFL5030-472MEC` | Coilcraft | 5030 | 4.7 | –/18.5/22 | 3.3 |  | 8.7 |  | 24.5 |  | 7/8 | 1 |
+| `XFL5030-561MEC` | Coilcraft | 5030 | 0.56 | –/3.2/3.8 | 9 |  | 21 |  | 77 |  | 7/8 | 1 |
+| `XFL6012-102MEC` | Coilcraft | 6012 | 1 | –/21.9/25.2 | 8 |  | 8 |  | 52 |  | 7/8 | 1 |
+| `XFL6012-181MEC` | Coilcraft | 6012 | 0.18 | –/7.06/8.12 | 14.3 |  | 13.2 |  | 130 |  | 7/8 | 1 |
+| `XFL6012-391MEC` | Coilcraft | 6012 | 0.39 | –/10.5/12.1 | 11.2 |  | 12.5 |  | 83 |  | 7/8 | 1 |
+| `XFL6012-601MEC` | Coilcraft | 6012 | 0.6 | –/13.5/15.5 | 10.4 |  | 11.2 |  | 65 |  | 7/8 | 1 |
+| `XFL6012-801MEC` | Coilcraft | 6012 | 0.8 | –/18/20.7 | 9.3 |  | 9.4 |  | 58 |  | 7/8 | 1 |
+| `XGL4020-102MEC` | Coilcraft | 4020 | 1 | –/8.2/9 | 8.8 |  | 12 |  | 60 |  | 8/8 | 2 |
+| `XGL4020-111MEC` | Coilcraft | 4020 | 0.11 | –/1.4/1.7 | 29 |  | 29 |  | 250 |  | 8/8 | 2 |
+| `XGL4020-152MEC` | Coilcraft | 4020 | 1.5 | –/13/14.3 | 7.5 |  | 11.1 |  | 45 |  | 8/8 | 2 |
+| `XGL4020-222MEC` | Coilcraft | XGL4020 | 2.2 | –/19.5/21.5 | 6.2 |  | 8.9 |  | 40 | extended C6012410 | 8/8 | 2 |
+| `XGL4020-251MEC` | Coilcraft | 4020 | 0.25 | –/2.5/3 | 16.5 |  | 24 |  | 130 |  | 8/8 | 2 |
+| `XGL4020-331MEC` | Coilcraft | 4020 | 0.33 | –/3/3.6 | 15.2 |  | 23 |  | 110 |  | 8/8 | 2 |
+| `XGL4020-332MEC` | Coilcraft | XGL4020 | 3.3 | –/30.8/34 | 4.8 |  | 6.6 |  | 30 | extended C6937839 | 8/8 | 2 |
+| `XGL4020-400MEC` | Coilcraft | 4020 | 0.04 | –/0.66/0.78 | 41 |  | 45 |  | 770 |  | 7/8 | 1 |
+| `XGL4020-471MEC` | Coilcraft | 4020 | 0.47 | –/4.2/5.1 | 13.4 |  | 19.7 |  | 95 |  | 8/8 | 2 |
+| `XGL4020-472MEC` | Coilcraft | XGL4020 | 4.7 | –/43/47.3 | 4.1 |  | 5.6 |  | 23 | extended C6012418 | 8/8 | 2 |
+| `XGL4020-562MEC` | Coilcraft | XGL4020 | 5.6 | –/48.7/53.6 | 3.7 |  | 5.3 |  | 22 | extended C6362334 | 8/8 | 2 |
+| `XGL4020-601MEC` | Coilcraft | 4020 | 0.6 | –/5.1/5.9 | 11.7 |  | 18.4 |  | 80 |  | 8/8 | 2 |
+| `XGL4020-682MEC` | Coilcraft | XGL4020 | 6.8 | –/63.6/70 | 3.4 |  | 4.2 |  | 21 | extended C7159268 | 8/8 | 2 |
+| `XGL4020-821MEC` | Coilcraft | 4020 | 0.82 | –/7.7/8.6 | 9.4 |  | 14 |  | 65 |  | 8/8 | 2 |
+| `XGL4020-822MEC` | Coilcraft | XGL4020 | 8.2 | –/71/78.1 | 3.2 |  | 4.1 |  | 20 | extended C7159269 | 8/8 | 2 |
+| `XGL4030-102MEC` | Coilcraft | 4030 | 1 | –/6.5/7.2 | 10.3 |  | 13 |  | 65 |  | 7/8 | 1 |
+| `XGL4030-103MEC` | Coilcraft | 4030 | 10 | –/63/69.5 | 3.1 |  | 3.9 |  | 18.5 |  | 7/8 | 1 |
+| `XGL4030-122MEC` | Coilcraft | 4030 | 1.2 | –/8.5/9.4 | 9.2 |  | 12.2 |  | 55 |  | 7/8 | 1 |
+| `XGL4030-123MEC` | Coilcraft | 4030 | 12 | –/78.5/86.5 | 2.7 |  | 3.4 |  | 17 |  | 7/8 | 1 |
+| `XGL4030-131MEC` | Coilcraft | 4030 | 0.13 | –/1.5/1.8 | 26.5 |  | 27 |  | 265 |  | 7/8 | 1 |
+| `XGL4030-152MEC` | Coilcraft | 4030 | 1.5 | –/9.5/10.5 | 8.8 |  | 10.2 |  | 50 |  | 7/8 | 1 |
+| `XGL4030-222MEC` | Coilcraft | XGL4030 | 2.2 | –/13.5/15 | 7 |  | 8.7 |  | 40 | extended C6616463 | 7/8 | 3 |
+| `XGL4030-271MEC` | Coilcraft | 4030 | 0.27 | –/2.2/2.4 | 19.3 |  | 24.2 |  | 160 |  | 7/8 | 1 |
+| `XGL4030-301MEC` | Coilcraft | 4030 | 0.3 | –/2.5/2.9 | 17 |  | 24 |  | 130 |  | 7/8 | 1 |
+| `XGL4030-332MEC` | Coilcraft | XGL4030 | 3.3 | –/19.9/21.9 | 5.3 |  | 7.5 |  | 30 | extended C5837789 | 7/8 | 3 |
+| `XGL4030-401MEC` | Coilcraft | 4030 | 0.4 | –/2.8/3.2 | 15.5 |  | 22.5 |  | 120 |  | 7/8 | 1 |
+| `XGL4030-450MEC` | Coilcraft | 4030 | 0.045 | –/0.67/0.8 | 42.5 |  | 36 |  | 680 |  | 7/8 | 1 |
+| `XGL4030-471MEC` | Coilcraft | 4030 | 0.47 | –/3.4/3.9 | 14.2 |  | 21.2 |  | 100 |  | 7/8 | 1 |
+| `XGL4030-472MEC` | Coilcraft | XGL4030 | 4.7 | –/28.5/31.5 | 4.4 |  | 6.6 |  | 26 | extended C7159276 | 7/8 | 3 |
+| `XGL4030-562MEC` | Coilcraft | XGL4030 | 5.6 | –/31.5/34.7 | 4.2 |  | 5.5 |  | 25 | extended C5837793 | 7/8 | 3 |
+| `XGL4030-621MEC` | Coilcraft | 4030 | 0.62 | –/4.1/4.6 | 12.7 |  | 15 |  | 82 |  | 7/8 | 1 |
+| `XGL4030-682MEC` | Coilcraft | 4030 | 6.8 | –/43.5/47.9 | 3.7 |  | 4.7 |  | 22 |  | 7/8 | 1 |
+| `XGL4030-761MEC` | Coilcraft | 4030 | 0.76 | –/4.9/5.5 | 11.8 |  | 14.2 |  | 72 |  | 7/8 | 1 |
+| `XGL4030-822MEC` | Coilcraft | 4030 | 8.2 | –/50.6/55.7 | 3.5 |  | 4.2 |  | 20 |  | 7/8 | 1 |
+| `XGL6060-102MEC` | Coilcraft | 6060 | 1 | –/2.5/2.9 | 23 |  | 28 |  | 46 |  | 8/8 | 2 |
+| `XGL6060-103MEC` | Coilcraft | XGL6060 | 10 | –/18.5/20.4 | 7.3 |  | 10 |  | 14 | extended C3911721 | 8/8 | 3 |
+| `XGL6060-122MEC` | Coilcraft | 6060 | 1.2 | –/2.9/3.4 | 20.5 |  | 26.5 |  | 41 |  | 8/8 | 2 |
+| `XGL6060-123MEC` | Coilcraft | 6060 | 12 | –/22/24.2 | 6.7 |  | 9.4 |  | 13 |  | 8/8 | 2 |
+| `XGL6060-152MEC` | Coilcraft | 6060 | 1.5 | –/3.3/3.8 | 18.3 |  | 26 |  | 41 |  | 8/8 | 2 |
+| `XGL6060-153MEC` | Coilcraft | XGL6060 | 15 | –/28.2/31.1 | 5.8 |  | 7.8 |  | 11 | extended C3911489 | 8/8 | 3 |
+| `XGL6060-182MEC` | Coilcraft | 6060 | 1.8 | –/3.8/4.3 | 16.9 |  | 23.5 |  | 35 |  | 8/8 | 2 |
+| `XGL6060-183MEC` | Coilcraft | 6060 | 18 | –/33.9/37.3 | 5.5 |  | 7 |  | 10 |  | 8/8 | 2 |
+| `XGL6060-221MEC` | Coilcraft | 6060 | 0.22 | –/1.1/1.3 | 38 |  | 48 |  | 125 |  | 8/8 | 2 |
+| `XGL6060-222MEC` | Coilcraft | XGL6060 | 2.2 | –/4.3/4.8 | 16 |  | 20.7 |  | 30 | extended C3911671 | 8/8 | 2 |
+| `XGL6060-223MEC` | Coilcraft | XGL6060 | 22 | –/42.6/46.9 | 5.1 |  | 6.2 |  | 9 | extended C3911552 | 8/8 | 2 |
+| `XGL6060-332MEC` | Coilcraft | XGL6060 | 3.3 | –/5.9/6.5 | 13.4 |  | 17.2 |  | 24 | extended C3911776 | 8/8 | 2 |
+| `XGL6060-333MEC` | Coilcraft | 6060 | 33 | –/63.1/69.5 | 4 |  | 4.9 |  | 7 |  | 8/8 | 2 |
+| `XGL6060-471MEC` | Coilcraft | 6060 | 0.47 | –/1.5/1.8 | 29.5 |  | 35.5 |  | 75 |  | 8/8 | 2 |
+| `XGL6060-472MEC` | Coilcraft | XGL6060 | 4.7 | –/9.1/10.1 | 10.2 |  | 14.3 |  | 19 | extended C3911555 | 8/8 | 2 |
+| `XGL6060-473MEC` | Coilcraft | 6060 | 47 | –/97/107 | 3.2 |  | 3.7 |  | 6 |  | 8/8 | 2 |
+| `XGL6060-562MEC` | Coilcraft | 6060 | 5.6 | –/10.6/11.7 | 9.6 |  | 12.7 |  | 17 |  | 7/8 | 1 |
+| `XGL6060-681MEC` | Coilcraft | 6060 | 0.68 | –/2/2.3 | 26.5 |  | 32 |  | 60 |  | 8/8 | 2 |
+| `XGL6060-682MEC` | Coilcraft | XGL6060 | 6.8 | –/12.7/14 | 8.9 |  | 11.5 |  | 16 | extended C3911827 | 8/8 | 2 |
+| `XGL6060-822MEC` | Coilcraft | 6060 | 8.2 | –/15.2/16.8 | 8.1 |  | 11 |  | 14 |  | 8/8 | 2 |
+| `HCM1A0703V2-100-R` | Eaton | HCM1A0703V2 | 10 | –/65/75 | 4.4 |  | 3.3 |  | 12 | extended C2618827 | 8/8 | 0 |
+| `MPX1D0630L100` | KEMET | 0630 | 10 | 78 | 3.5 |  | 4.2 |  | 15 |  | 6/8 | 0 |
+| `MPX1D0630L150` | KEMET | 0630 | 15 | 130.2 | 3 |  | 3.3 |  | 13 |  | 6/8 | 0 |
+| `MPX1D0630L1R0` | KEMET | 0630 | 1 | 8.2 | 9 |  | 13.1 |  | 43 |  | 6/8 | 0 |
+| `MPX1D0630L1R5` | KEMET | 0630 | 1.5 | 12.7 | 7 |  | 10.5 |  | 38 |  | 6/8 | 0 |
+| `MPX1D0630L220` | KEMET | 0630 | 22 | 186.3 | 2.5 |  | 2.7 |  | 9.6 |  | 6/8 | 0 |
+| `MPX1D0630L2R2` | KEMET | 0630 | 2.2 | 18.3 | 6.5 |  | 8.7 |  | 30 |  | 6/8 | 0 |
+| `MPX1D0630L3R3` | KEMET | 0630 | 3.3 | 30.3 | 5 |  | 6.8 |  | 26 |  | 6/8 | 0 |
+| `MPX1D0630L4R7` | KEMET | 0630 | 4.7 | 36.7 | 4.5 |  | 6.2 |  | 21 |  | 6/8 | 0 |
+| `MPX1D0630L6R8` | KEMET | 0630 | 6.8 | 50.9 | 4 |  | 5.2 |  | 16 |  | 6/8 | 0 |
+| `MPX1D0630LR10` | KEMET | 0630 | 0.1 | 1.5 | 35 |  | 31.1 |  | 200 |  | 6/8 | 0 |
+| `MPX1D0630LR22` | KEMET | 0630 | 0.22 | 2.6 | 22 |  | 23.3 |  | 110 |  | 6/8 | 0 |
+| `MPX1D0630LR33` | KEMET | 0630 | 0.33 | 3.2 | 17 |  | 21.1 |  | 84 |  | 6/8 | 0 |
+| `MPX1D0630LR47` | KEMET | 0630 | 0.47 | 4 | 15 |  | 18.7 |  | 70 |  | 6/8 | 0 |
+| `MPX1D0630LR68` | KEMET | 0630 | 0.68 | 6.2 | 11.5 |  | 15.1 |  | 55 |  | 6/8 | 0 |
+| `MPX1D1040L100` | KEMET | 1040 | 10 | 34.1 | 7.5 |  | 7 |  | 11 |  | 6/8 | 0 |
+| `MPX1D1040L150` | KEMET | 1040 | 15 | 51.2 | 5.5 |  | 5.7 |  | 8 |  | 6/8 | 0 |
+| `MPX1D1040L1R0` | KEMET | 1040 | 1 | 3.8 | 19.5 |  | 21.1 |  | 35 |  | 6/8 | 0 |
+| `MPX1D1040L1R5` | KEMET | 1040 | 1.5 | 5.4 | 18 |  | 17.7 |  | 30 |  | 6/8 | 0 |
+| `MPX1D1040L220` | KEMET | 1040 | 22 | 76.1 | 5 |  | 4.7 |  | 7 |  | 6/8 | 0 |
+| `MPX1D1040L2R2` | KEMET | 1040 | 2.2 | 7.9 | 13 |  | 14.6 |  | 23 |  | 6/8 | 0 |
+| `MPX1D1040L330` | KEMET | 1040 | 33 | 119.7 | 3.5 |  | 3.7 |  | 5 |  | 6/8 | 0 |
+| `MPX1D1040L3R3` | KEMET | 1040 | 3.3 | 12.8 | 11 |  | 11.4 |  | 18 |  | 6/8 | 0 |
+| `MPX1D1040L470` | KEMET | 1040 | 47 | 182.6 | 3 |  | 3 |  | 4.5 |  | 6/8 | 0 |
+| `MPX1D1040L4R7` | KEMET | 1040 | 4.7 | 15.9 | 10 |  | 10.3 |  | 17 |  | 6/8 | 0 |
+| `MPX1D1040L6R8` | KEMET | 1040 | 6.8 | 24.1 | 8 |  | 8.3 |  | 14 |  | 6/8 | 0 |
+| `MPX1D1040LR22` | KEMET | 1040 | 0.22 | 1.6 | 40 |  | 32.7 |  | 108 |  | 6/8 | 0 |
+| `MPX1D1040LR33` | KEMET | 1040 | 0.33 | 1.9 | 31 |  | 29.7 |  | 75 |  | 6/8 | 0 |
+| `MPX1D1040LR47` | KEMET | 1040 | 0.47 | 2.4 | 29 |  | 26.4 |  | 65 |  | 6/8 | 0 |
+| `MPX1D1040LR68` | KEMET | 1040 | 0.68 | 3.2 | 23 |  | 23.1 |  | 47 |  | 6/8 | 0 |
+| `DFE18SAN1R0MG0L` | Murata | DFE18SAN G0 | 1 | –/107/128 | ≤2.1 |  | ≤1.7 |  | ≥99.03 |  | 8/8 | 1 |
+| `DFE18SANR47ME0L` | Murata | DFE18SAN E0 | 0.47 | –/53/64 | ≤3.1 |  | ≤2.4 |  | ≥110 |  | 8/8 | 1 |
+| `DFE18SANR47MG0L` | Murata | DFE18SAN G0 | 0.47 | –/45/54 | ≤3.3 |  | ≤2.6 |  | ≥110 |  | 8/8 | 1 |
+| `DFE18SBN1R0ME0L` | Murata | DFE18SBN E0 | 1 | –/100/120 | ≤1.9 |  | ≤1.8 |  | 86.1 |  | 8/8 | 1 |
+| `DFE201210U-1R0M=P2` | Murata | DFE201210U | 1 | –/79/95 | ≤3.1 |  | ≤2 |  | 81.7 |  | 8/8 | 1 |
+| `DFE201210U-1R5M=P2` | Murata | DFE201210U | 1.5 | –/115/138 | ≤2.5 |  | ≤1.6 |  | 64.3 |  | 8/8 | 1 |
+| `DFE201210U-2R2M=P2` | Murata | DFE201210U | 2.2 | –/190/228 | ≤2 |  | ≤1.2 |  | 48.6 |  | 8/8 | 1 |
+| `DFE201210U-R24M=P2` | Murata | DFE201210U | 0.24 | –/20/25 | ≤6.5 |  | ≤3.8 |  | 189 |  | 8/8 | 1 |
+| `DFE201210U-R33M=P2` | Murata | DFE201210U | 0.33 | –/25/31 | ≤5.2 |  | ≤3.4 |  | 149 |  | 8/8 | 1 |
+| `DFE201210U-R47M=P2` | Murata | DFE201210U | 0.47 | –/34/42 | ≤4.4 |  | ≤3 |  | 127 |  | 8/8 | 1 |
+| `DFE201210U-R68M=P2` | Murata | DFE201210U | 0.68 | –/50/60 | ≤3.6 |  | ≤2.4 |  | 99.8 |  | 8/8 | 1 |
+| `DFE201610E-100M=P2` | Murata | DFE201610E | 10 | –/650/780 | ≤1 |  | ≤0.65 |  | 21 |  | 8/8 | 1 |
+| `DFE201610E-1R0M=P2` | Murata | DFE201610E | 1 | –/48/57 | ≤3.6 |  | ≤2.7 |  | 81.7 |  | 8/8 | 1 |
+| `DFE201610E-1R5M=P2` | Murata | DFE201610E | 1.5 | –/76/91 | ≤2.9 |  | ≤2.1 |  | 64.3 |  | 8/8 | 1 |
+| `DFE201610E-2R2M=P2` | Murata | DFE201610E | 2.2 | –/117/140 | ≤2.4 |  | ≤1.7 |  | 50.6 |  | 8/8 | 1 |
+| `DFE201610E-4R7M=P2` | Murata | DFE201610E | 4.7 | –/240/288 | ≤1.6 |  | ≤1.1 |  | 30 |  | 8/8 | 1 |
+| `DFE201610E-R24M=P2` | Murata | DFE201610E | 0.24 | –/16/20 | ≤6.3 |  | ≤4.7 |  | 175 |  | 8/8 | 1 |
+| `DFE201610E-R33M=P2` | Murata | DFE201610E | 0.33 | –/21/26 | ≤5.5 |  | ≤4 |  | 155 |  | 8/8 | 1 |
+| `DFE201610E-R47M=P2` | Murata | DFE201610E | 0.47 | –/26/32 | ≤4.8 |  | ≤3.6 |  | 127 |  | 8/8 | 1 |
+| `DFE201610E-R68M=P2` | Murata | DFE201610E | 0.68 | –/36/43 | ≤4.3 |  | ≤3.1 |  | 104 |  | 8/8 | 1 |
+| `DFE201610P-1R0M=P2` | Murata | DFE201610P | 1 | –/58/70 | ≤3.1 |  | ≤2.2 |  | 85.1 |  | 8/8 | 1 |
+| `DFE201610P-1R5M=P2` | Murata | DFE201610P | 1.5 | –/92/110 | ≤2.5 |  | ≤1.8 |  | 66.9 |  | 8/8 | 1 |
+| `DFE201610P-2R2M=P2` | Murata | DFE201610P | 2.2 | –/140/168 | ≤2 |  | ≤1.4 |  | 52.6 |  | 8/8 | 1 |
+| `DFE201610P-R24M=P2` | Murata | DFE201610P | 0.24 | –/20/26 | ≤5.4 |  | ≤3.8 |  | 197 |  | 8/8 | 1 |
+| `DFE201610P-R33M=P2` | Murata | DFE201610P | 0.33 | –/26/34 | ≤4.7 |  | ≤3.5 |  | 155 |  | 8/8 | 1 |
+| `DFE201610P-R47M=P2` | Murata | DFE201610P | 0.47 | –/32/40 | ≤4 |  | ≤3.1 |  | 127 |  | 8/8 | 1 |
+| `DFE201610P-R68M=P2` | Murata | DFE201610P | 0.68 | –/40/48 | ≤3.6 |  | ≤2.7 |  | 104 |  | 8/8 | 1 |
+| `DFE201612E-1R0M=P2` | Murata | DFE201612E | 1 | –/40/48 | ≤4 |  | ≤2.9 |  | 75.4 |  | 8/8 | 1 |
+| `DFE201612E-1R5M=P2` | Murata | DFE201612E | 1.5 | –/60/72 | ≤3.2 |  | ≤2.3 |  | 59.3 |  | 8/8 | 1 |
+| `DFE201612E-2R2M=P2` | Murata | DFE201612E | 2.2 | –/97/116 | ≤2.4 |  | ≤1.8 |  | 44.8 |  | 8/8 | 1 |
+| `DFE201612E-4R7M=P2` | Murata | DFE201612E | 4.7 | –/210/252 | ≤1.8 |  | ≤1.2 |  | 30 |  | 8/8 | 1 |
+| `DFE201612E-R24M=P2` | Murata | DFE201612E | 0.24 | –/13/19 | ≤6.6 |  | ≤5 |  | 175 |  | 8/8 | 1 |
+| `DFE201612E-R33M=P2` | Murata | DFE201612E | 0.33 | –/15/21 | ≤6.3 |  | ≤4.8 |  | 138 |  | 8/8 | 1 |
+| `DFE201612E-R47M=P2` | Murata | DFE201612E | 0.47 | –/20/26 | ≤5.5 |  | ≤4.5 |  | 122 |  | 8/8 | 1 |
+| `DFE201612E-R68M=P2` | Murata | DFE201612E | 0.68 | –/27/33 | ≤4.3 |  | ≤3.5 |  | 99.8 |  | 8/8 | 1 |
+| `DFE252012F-100M=P2` | Murata | DFE252012F | 10 | –/400/480 | ≤1.4 |  | ≤0.95 |  | 16.5 |  | 8/8 | 1 |
+| `DFE252012F-1R0M=P2` | Murata | DFE252012F | 1 | –/33/40 | ≤4.7 |  | ≤3.3 |  | 66.9 |  | 8/8 | 1 |
+| `DFE252012F-1R5M=P2` | Murata | DFE252012F | 1.5 | –/48/58 | ≤3.8 |  | ≤2.7 |  | 50.6 |  | 8/8 | 1 |
+| `DFE252012F-2R2M=P2` | Murata | DFE252012F | 2.2 | –/68/82 | ≤3.3 |  | ≤2.3 |  | 41.4 |  | 8/8 | 1 |
+| `DFE252012F-3R3M=P2` | Murata | DFE252012F | 3.3 | –/110/135 | ≤2.5 |  | ≤1.8 |  | 32.5 |  | 8/8 | 1 |
+| `DFE252012F-4R7M=P2` | Murata | DFE252012F | 4.7 | –/160/190 | ≤2.1 |  | ≤1.5 |  | 25.6 |  | 8/8 | 1 |
+| `DFE252012F-6R8M=P2` | Murata | DFE252012F | 6.8 | –/270/330 | ≤1.7 |  | ≤1.2 |  | 20.1 |  | 8/8 | 1 |
+| `DFE252012F-8R2M=P2` | Murata | DFE252012F | 8.2 | –/340/410 | ≤1.5 |  | ≤1.1 |  | 18.6 |  | 8/8 | 1 |
+| `DFE252012F-R33M=P2` | Murata | DFE252012F | 0.33 | –/14/19 | ≤7.6 |  | ≤5.1 |  | 138 |  | 8/8 | 1 |
+| `DFE252012F-R47M=P2` | Murata | DFE252012F | 0.47 | –/17/23 | ≤6.7 |  | ≤4.9 |  | 113 |  | 8/8 | 1 |
+| `DFE252012F-R68M=P2` | Murata | DFE252012F | 0.68 | –/25/31 | ≤5.4 |  | ≤3.9 |  | 92.2 |  | 8/8 | 1 |
+| `DFE252012F-R82M=P2` | Murata | DFE252012F | 0.82 | –/29/35 | ≤4.9 |  | ≤3.6 |  | 78.5 |  | 8/8 | 1 |
+| `DFE252012P-1R0M=P2` | Murata | DFE252012P | 1 | –/35/42 | ≤4.3 |  | ≤3.2 |  | 69.6 |  | 8/8 | 1 |
+| `DFE252012P-1R5M=P2` | Murata | DFE252012P | 1.5 | –/50/60 | ≤3.5 |  | ≤2.6 |  | 54.8 |  | 8/8 | 1 |
+| `DFE252012P-2R2M=P2` | Murata | DFE252012P | 2.2 | –/70/84 | ≤3 |  | ≤2.2 |  | 43.1 |  | 8/8 | 1 |
+| `DFE252012P-3R3M=P2` | Murata | DFE252012P | 3.3 | –/115/140 | ≤2.3 |  | ≤1.7 |  | 36.7 |  | 8/8 | 1 |
+| `DFE252012P-4R7M=P2` | Murata | DFE252012P | 4.7 | –/165/200 | ≤2 |  | ≤1.4 |  | 26.6 |  | 8/8 | 1 |
+| `DFE252012P-R33M=P2` | Murata | DFE252012P | 0.33 | –/17/23 | ≤6.6 |  | ≤4.6 |  | 143 |  | 8/8 | 1 |
+| `DFE252012P-R47M=P2` | Murata | DFE252012P | 0.47 | –/21/27 | ≤5.7 |  | ≤4 |  | 117 |  | 8/8 | 1 |
+| `DFE252012P-R68M=P2` | Murata | DFE252012P | 0.68 | –/30/37 | ≤4.8 |  | ≤3.5 |  | 99.8 |  | 8/8 | 1 |
+| `DFE252012PD-100M=P2` | Murata | DFE252012P D | 10 | –/440/530 | ≤1.1 |  | ≤0.8 |  | 18.6 |  | 8/8 | 1 |
+| `DFE252012PD-1R0M=P2` | Murata | DFE252012P D | 1 | –/35/42 | ≤3.8 |  | ≤3.2 |  | 69.6 |  | 8/8 | 1 |
+| `DFE252012PD-1R5M=P2` | Murata | DFE252012P D | 1.5 | –/50/60 | ≤3.3 |  | ≤2.6 |  | 54.8 |  | 8/8 | 1 |
+| `DFE252012PD-2R2M=P2` | Murata | DFE252012P D | 2.2 | –/70/84 | ≤2.8 |  | ≤2.2 |  | 46.7 |  | 8/8 | 1 |
+| `DFE252012PD-3R3M=P2` | Murata | DFE252012P D | 3.3 | –/115/140 | ≤2.1 |  | ≤1.7 |  | 35.3 |  | 8/8 | 1 |
+| `DFE252012PD-4R7M=P2` | Murata | DFE252012P D | 4.7 | –/165/200 | ≤1.9 |  | ≤1.4 |  | 28.9 |  | 8/8 | 1 |
+| `DFE252012PD-6R8M=P2` | Murata | DFE252012P D | 6.8 | –/330/400 | ≤1.3 |  | ≤1 |  | 23.6 |  | 8/8 | 1 |
+| `DFE252012PD-R33M=P2` | Murata | DFE252012P D | 0.33 | –/17/23 | ≤6 |  | ≤4.6 |  | 155 |  | 8/8 | 1 |
+| `DFE252012PD-R47M=P2` | Murata | DFE252012P D | 0.47 | –/21/27 | ≤5.2 |  | ≤4 |  | 122 |  | 8/8 | 1 |
+| `DFE252012PD-R68M=P2` | Murata | DFE252012P D | 0.68 | –/30/37 | ≤4.3 |  | ≤3.5 |  | 95.9 |  | 8/8 | 1 |
+| `DFE322512F-100M=P2` | Murata | DFE322512F | 10 | –/270/324 | ≤1.7 |  | ≤1.1 |  | 15.8 |  | 8/8 | 1 |
+| `DFE322512F-1R0M=P2` | Murata | DFE322512F | 1 | –/26/32 | ≤4.8 |  | ≤3.8 |  | 66.9 |  | 8/8 | 1 |
+| `DFE322512F-1R5M=P2` | Murata | DFE322512F | 1.5 | –/40/48 | ≤3.9 |  | ≤3 |  | 48.6 |  | 8/8 | 1 |
+| `DFE322512F-2R2M=P2` | Murata | DFE322512F | 2.2 | –/55/66 | ≤3.4 |  | ≤2.6 |  | 36.7 |  | 8/8 | 1 |
+| `DFE322512F-3R3M=P2` | Murata | DFE322512F | 3.3 | –/90/108 | ≤2.6 |  | ≤2 |  | 31.3 |  | 8/8 | 1 |
+| `DFE322512F-4R7M=P2` | Murata | DFE322512F | 4.7 | –/131/157 | ≤2.3 |  | ≤1.6 |  | 23.6 |  | 8/8 | 1 |
+| `DFE322512F-6R8M=P2` | Murata | DFE322512F | 6.8 | –/183/220 | ≤2 |  | ≤1.2 |  | 20.1 |  | 8/8 | 1 |
+| `DFE322512F-R33M=P2` | Murata | DFE322512F | 0.33 | –/14/20 | ≤8.5 |  | ≤5.4 |  | 138 |  | 8/8 | 1 |
+| `DFE322512F-R47M=P2` | Murata | DFE322512F | 0.47 | –/17/23 | ≤6.7 |  | ≤4.8 |  | 99.8 |  | 8/8 | 1 |
+| `DFE322512F-R68M=P2` | Murata | DFE322512F | 0.68 | –/20/26 | ≤6.1 |  | ≤4.4 |  | 78.5 |  | 8/8 | 1 |
+| `DFE322520F-1R0M=P2` | Murata | DFE322520F | 1 | –/13/19 | ≤6.7 |  | ≤5.4 |  | 61.8 |  | 8/8 | 1 |
+| `DFE322520F-1R5M=P2` | Murata | DFE322520F | 1.5 | –/23/29 | ≤5.2 |  | ≤4 |  | 46.7 |  | 8/8 | 1 |
+| `DFE322520F-2R2M=P2` | Murata | DFE322520F | 2.2 | –/33/40 | ≤4.4 |  | ≤3.3 |  | 36.7 | extended C6021483 | 8/8 | 3 |
+| `DFE322520F-R47M=P2` | Murata | DFE322520F | 0.47 | –/10/16 | ≤8.5 |  | ≤6 |  | 92.2 |  | 8/8 | 1 |
+| `DFE322520FD-1R0M=P2` | Murata | DFE322520F D | 1 | –/16/22 | ≤7.5 |  | ≤4.1 |  | 57 |  | 8/8 | 1 |
+| `DFE322520FD-1R5M=P2` | Murata | DFE322520F D | 1.5 | –/24/31 | ≤6 |  | ≤3.4 |  | 44.8 |  | 8/8 | 1 |
+| `DFE322520FD-2R2M=P2` | Murata | DFE322520F D | 2.2 | –/35/46 | ≤5 |  | ≤2.9 |  | 38.2 |  | 8/8 | 1 |
+| `DFE322520FD-3R3M=P2` | Murata | DFE322520F D | 3.3 | –/50/65 | ≤4.2 |  | ≤2.3 |  | 30 |  | 8/8 | 1 |
+| `DFE322520FD-4R7M=P2` | Murata | DFE322520F D | 4.7 | –/75/98 | ≤3.4 |  | ≤2 |  | 23.6 |  | 8/8 | 1 |
+| `LQH2MCN100K02L` | Murata | LQH2MCN 02 | 10 | –/1200/1560 | 0.35 |  | ≤0.225 |  | 48/60.7/– |  | 8/8 | 1 |
+| `LQH2MCN120K02L` | Murata | LQH2MCN 02 | 12 | –/1400/1820 |  |  | ≤0.21 |  | 44/60.7/– |  | 7/8 | 1 |
+| `LQH2MCN150K02L` | Murata | LQH2MCN 02 | 15 | –/1600/2080 |  |  | ≤0.2 |  | 40/50.9/– |  | 7/8 | 1 |
+| `LQH2MCN180K02L` | Murata | LQH2MCN 02 | 18 | –/1800/2340 |  |  | ≤0.19 |  | 35/45.8/– |  | 7/8 | 1 |
+| `LQH2MCN1R0M02L` | Murata | LQH2MCN 02 | 1 | –/300/390 |  |  | ≤0.485 |  | 100/189/– |  | 7/8 | 1 |
+| `LQH2MCN1R5M02L` | Murata | LQH2MCN 02 | 1.5 | –/400/520 |  |  | ≤0.445 |  | 95/143/– |  | 7/8 | 1 |
+| `LQH2MCN220K02L` | Murata | LQH2MCN 02 | 22 | –/2100/2730 | 0.242 |  | ≤0.185 |  | 30/41.3/– |  | 8/8 | 1 |
+| `LQH2MCN270K02L` | Murata | LQH2MCN 02 | 27 | –/2500/3250 |  |  | ≤0.18 |  | 30/37.2/– |  | 7/8 | 1 |
+| `LQH2MCN2R2M02L` | Murata | LQH2MCN 02 | 2.2 | –/480/624 | 0.974 |  | ≤0.425 |  | 70/117/– |  | 8/8 | 1 |
+| `LQH2MCN330K02L` | Murata | LQH2MCN 02 | 33 | –/2800/3640 |  |  | ≤0.16 |  | 28/31.2/– |  | 7/8 | 1 |
+| `LQH2MCN390K02L` | Murata | LQH2MCN 02 | 39 | –/4400/5720 |  |  | ≤0.125 |  | 24/28.1/– |  | 7/8 | 1 |
+| `LQH2MCN3R3M02L` | Murata | LQH2MCN 02 | 3.3 | –/600/780 |  |  | ≤0.375 |  | 65/92.3/– |  | 7/8 | 1 |
+| `LQH2MCN470K02L` | Murata | LQH2MCN 02 | 47 | –/5100/6630 |  |  | ≤0.12 |  | 18/26.2/– |  | 7/8 | 1 |
+| `LQH2MCN4R7M02L` | Murata | LQH2MCN 02 | 4.7 | –/800/1040 | 0.462 |  | ≤0.3 |  | 60/92.3/– |  | 8/8 | 1 |
+| `LQH2MCN560K02L` | Murata | LQH2MCN 02 | 56 | –/5700/7410 |  |  | ≤0.11 |  | 17/24.4/– |  | 7/8 | 1 |
+| `LQH2MCN5R6M02L` | Murata | LQH2MCN 02 | 5.6 | –/900/1170 |  |  | ≤0.28 |  | 60/83.1/– |  | 7/8 | 1 |
+| `LQH2MCN680K02L` | Murata | LQH2MCN 02 | 68 | –/6600/8580 |  |  | ≤0.1 |  | 14/20.5/– |  | 7/8 | 1 |
+| `LQH2MCN6R8M02L` | Murata | LQH2MCN 02 | 6.8 | –/1000/1300 |  |  | ≤0.255 |  | 55/74.8/– |  | 7/8 | 1 |
+| `LQH2MCN820K02L` | Murata | LQH2MCN 02 | 82 | –/7500/9750 |  |  | ≤0.09 |  | 14/18.4/– |  | 7/8 | 1 |
+| `LQH2MCN8R2M02L` | Murata | LQH2MCN 02 | 8.2 | –/1100/1430 |  |  | ≤0.235 |  | 50/67.4/– |  | 7/8 | 1 |
+| `LQH32NH2R2J23L` | Murata | LQH32NH 23 | 2.2 | –/97/116.4 | 1.71 |  | ≤0.61 |  | 75/167/– |  | 8/8 | 1 |
+| `LQH32PN100MN0L` | Murata | LQH32PN N0 | 10 | –/380/456 | ≤0.75 |  | ≤0.7 |  | 30/39.8/– |  | 8/8 | 1 |
+| `LQH32PN101MN0L` | Murata | LQH32PN N0 | 100 | –/2700/3240 | ≤0.18 |  | ≤0.25 |  | 8/13.5/– |  | 8/8 | 1 |
+| `LQH32PN121MN0L` | Murata | LQH32PN N0 | 120 | –/4380/5260 | ≤0.17 |  | ≤0.2 |  | 8/11.7/– |  | 8/8 | 1 |
+| `LQH32PN150MN0L` | Murata | LQH32PN N0 | 15 | –/570/684 | ≤0.6 |  | ≤0.52 |  | 20/37.2/– |  | 6/8 | 1 |
+| `LQH32PN1R5NN0L` | Murata | LQH32PN N0 | 1.5 | –/57/68.4 | ≤1.75 |  | ≤1.75 |  | 70/132/– |  | 8/8 | 1 |
+| `LQH32PN220MN0L` | Murata | LQH32PN N0 | 22 | –/810/972 | ≤0.5 |  | ≤0.45 |  | 20/30.1/– |  | 8/8 | 1 |
+| `LQH32PN2R2NN0L` | Murata | LQH32PN N0 | 2.2 | –/76/91.2 | ≤1.55 |  | ≤1.6 |  | 70/110/– |  | 8/8 | 1 |
+| `LQH32PN330MN0L` | Murata | LQH32PN N0 | 33 | –/1150/1380 | ≤0.38 |  | ≤0.39 |  | 13/22.8/– |  | 8/8 | 1 |
+| `LQH32PN3R3NN0L` | Murata | LQH32PN N0 | 3.3 | –/120/144 | ≤1.25 |  | ≤1.2 |  | 50/86.1/– |  | 8/8 | 1 |
+| `LQH32PN470MN0L` | Murata | LQH32PN N0 | 47 | –/1780/2140 | ≤0.33 |  | ≤0.31 |  | 11/19.8/– |  | 8/8 | 1 |
+| `LQH32PN4R7NN0L` | Murata | LQH32PN N0 | 4.7 | –/180/216 | ≤1 |  | ≤1 |  | 40/74.8/– |  | 8/8 | 1 |
+| `LQH32PN680MN0L` | Murata | LQH32PN N0 | 68 | –/2280/2740 | ≤0.28 |  | ≤0.275 |  | 11/16.6/– |  | 7/8 | 1 |
+| `LQH32PN6R8NN0L` | Murata | LQH32PN N0 | 6.8 | –/240/288 | ≤0.85 |  | ≤0.85 |  | 40/58.6/– |  | 8/8 | 1 |
+| `LQH32PNR47NN0L` | Murata | LQH32PN N0 | 0.47 | –/30/36 | ≤3.4 |  | ≤2.55 |  | 100/241/– |  | 7/8 | 1 |
+| `LQH3NPN100MJRL` | Murata | LQH3NPN JR | 10 | –/240/288 | ≤0.81 |  | ≤1.2 |  | ≥30 |  | 8/8 | 1 |
+| `LQH3NPN150MJRL` | Murata | LQH3NPN JR | 15 | –/380/456 | ≤0.65 |  | ≤0.87 |  | 25/35.6/– |  | 8/8 | 1 |
+| `LQH3NPN1R0MJRL` | Murata | LQH3NPN JR | 1 | –/40/48 | ≤2.25 |  | ≤2.78 |  | 100/143/– |  | 8/8 | 1 |
+| `LQH3NPN1R5MJRL` | Murata | LQH3NPN JR | 1.5 | –/49/58.8 | ≤1.95 |  | ≤2.51 |  | 60/111/– |  | 8/8 | 1 |
+| `LQH3NPN220MJRL` | Murata | LQH3NPN JR | 22 | –/500/600 | ≤0.52 |  | ≤0.8 |  | 20/29/– |  | 8/8 | 1 |
+| `LQH3NPN2R2MJRL` | Murata | LQH3NPN JR | 2.2 | –/68/81.6 | ≤1.8 |  | ≤2.2 |  | 45/90.1/– |  | 8/8 | 1 |
+| `LQH3NPN330MJRL` | Murata | LQH3NPN JR | 33 | –/790/948 | ≤0.42 |  | ≤0.63 |  | 15/23.6/– |  | 8/8 | 1 |
+| `LQH3NPN3R3MJRL` | Murata | LQH3NPN JR | 3.3 | –/95/114 | ≤1.35 |  | ≤1.7 |  | 45/81.3/– |  | 8/8 | 1 |
+| `LQH3NPN470MJRL` | Murata | LQH3NPN JR | 47 | –/1000/1200 | ≤0.36 |  | ≤0.57 |  | 10/12.1/– |  | 8/8 | 1 |
+| `LQH3NPN4R7MJRL` | Murata | LQH3NPN JR | 4.7 | –/120/144 | ≤1.18 |  | ≤1.58 |  | 40/62.8/– |  | 8/8 | 1 |
+| `LQH3NPN6R8MJRL` | Murata | LQH3NPN JR | 6.8 | –/180/216 | ≤0.97 |  | ≤1.36 |  | 35/51.1/– |  | 8/8 | 1 |
+| `LQH3NPNR68NJRL` | Murata | LQH3NPN JR | 0.68 | –/32/38.4 | ≤2.7 |  | ≤2.86 |  | 130/206/– |  | 8/8 | 1 |
+| `LQH43NN561J03L` | Murata | LQH43NN 03 | 560 | –/11300/14500 |  |  | ≤0.07 |  | 2.7/4.39/– |  | 6/8 | 0 |
+| `LQH44PN100MPRL` | Murata | LQH44PN PR | 10 | –/150/180 | ≤1.45 |  | ≤1.25 |  | 25/32.3/– |  | 8/8 | 0 |
+| `LQH44PN101MPRL` | Murata | LQH44PN PR | 100 | –/1300/1560 | ≤0.46 |  | ≤0.4 |  | 6/10.2/– |  | 8/8 | 0 |
+| `LQH44PN150MPRL` | Murata | LQH44PN PR | 15 | –/200/240 | ≤1.3 |  | ≤1.1 |  | 18/26.2/– |  | 8/8 | 0 |
+| `LQH44PN151MPRL` | Murata | LQH44PN PR | 150 | –/2200/2640 | ≤0.4 |  | ≤0.33 |  | 5/7.96/– |  | 8/8 | 0 |
+| `LQH44PN1R0MPRL` | Murata | LQH44PN PR | 1 | –/25/30 | ≤4.3 |  | ≤3.2 |  | ≥85 |  | 8/8 | 0 |
+| `LQH44PN220MPRL` | Murata | LQH44PN PR | 22 | –/290/348 | ≤1.05 |  | ≤0.9 |  | 17/22/– |  | 8/8 | 0 |
+| `LQH44PN221MPRL` | Murata | LQH44PN PR | 220 | –/3150/3780 | ≤0.33 |  | ≤0.28 |  | 4/6.92/– |  | 8/8 | 0 |
+| `LQH44PN2R2MPRL` | Murata | LQH44PN PR | 2.2 | –/42/50.4 | ≤3.3 |  | ≤2.4 |  | 55/77.5/– |  | 8/8 | 0 |
+| `LQH44PN330MPRL` | Murata | LQH44PN PR | 33 | –/460/552 | ≤0.88 |  | ≤0.74 |  | 12/17.8/– |  | 8/8 | 0 |
+| `LQH44PN3R3MPRL` | Murata | LQH44PN PR | 3.3 | –/55/66 | ≤2.3 |  | ≤2 |  | 40/62.8/– |  | 8/8 | 0 |
+| `LQH44PN470MPRL` | Murata | LQH44PN PR | 47 | –/650/780 | ≤0.75 |  | ≤0.6 |  | 9/14.9/– |  | 8/8 | 0 |
+| `LQH44PN4R7MPRL` | Murata | LQH44PN | 4.7 | 52/65/78 | ≤2.05 |  | ≤1.9 |  | ≥40 | extended C5752196 | 8/8 | 2 |
+| `LQH44PN680MPRL` | Murata | LQH44PN PR | 68 | –/1000/1200 | ≤0.58 |  | ≤0.5 |  | 8/11.7/– |  | 8/8 | 0 |
+| `LQH5BPB100MT0L` | Murata | LQH5BPB T0 | 10 | –/106/127.2 | ≤2 |  | ≤1.6 |  | 25/35.9/– |  | 8/8 | 1 |
+| `LQH5BPB150MT0L` | Murata | LQH5BPB T0 | 15 | –/187/224.4 | ≤1.6 |  | ≤1.2 |  | 18/26.6/– |  | 8/8 | 1 |
+| `LQH5BPB1R0NT0L` | Murata | LQH5BPB T0 | 1 | –/19/22.8 | ≤5.8 |  | ≤3.1 |  | 90/117/– |  | 8/8 | 1 |
+| `LQH5BPB1R2NT0L` | Murata | LQH5BPB T0 | 1.2 | –/19/22.8 | ≤5.4 |  | ≤3.1 |  | 90/113/– |  | 8/8 | 1 |
+| `LQH5BPB1R5NT0L` | Murata | LQH5BPB T0 | 1.5 | –/24/28.8 | ≤5 |  | ≤3 |  | 70/95.6/– |  | 8/8 | 1 |
+| `LQH5BPB220MT0L` | Murata | LQH5BPB T0 | 22 | –/259/310.8 | ≤1.4 |  | ≤1.05 |  | 15/21.8/– |  | 8/8 | 1 |
+| `LQH5BPB2R2NT0L` | Murata | LQH5BPB T0 | 2.2 | –/30/36 | ≤4 |  | ≤2.6 |  | 55/77.5/– |  | 8/8 | 1 |
+| `LQH5BPB2R7NT0L` | Murata | LQH5BPB T0 | 2.7 | –/35/42 | ≤3.8 |  | ≤2.5 |  | 50/69.8/– |  | 8/8 | 1 |
+| `LQH5BPB3R3NT0L` | Murata | LQH5BPB T0 | 3.3 | –/44/52.8 | ≤3.5 |  | ≤2.3 |  | 40/62.8/– |  | 8/8 | 1 |
+| `LQH5BPB4R7NT0L` | Murata | LQH5BPB T0 | 4.7 | –/58/69.6 | ≤3 |  | ≤2 |  | 40/49.2/– |  | 8/8 | 1 |
+| `LQH5BPB6R8NT0L` | Murata | LQH5BPB T0 | 6.8 | –/83/99.6 | ≤2.5 |  | ≤1.65 |  | 30/41.3/– |  | 8/8 | 1 |
+| `LQH5BPBR47NT0L` | Murata | LQH5BPB T0 | 0.47 | –/12/14.4 | ≤7.7 |  | ≤4 |  | 220/261/– |  | 8/8 | 1 |
+| `LQH5BPN100MT0L` | Murata | LQH5BPN T0 | 10 | –/106/127.2 | ≤2 |  | ≤1.6 |  | 25/35.9/– |  | 8/8 | 1 |
+| `LQH5BPN150MT0L` | Murata | LQH5BPN T0 | 15 | –/187/224.4 | ≤1.6 |  | ≤1.2 |  | 18/26.6/– |  | 8/8 | 1 |
+| `LQH5BPN1R0NT0L` | Murata | LQH5BPN T0 | 1 | –/19/22.8 | ≤5.8 |  | ≤3.1 |  | 90/117/– |  | 8/8 | 1 |
+| `LQH5BPN1R2NT0L` | Murata | LQH5BPN T0 | 1.2 | –/19/22.8 | ≤5.4 |  | ≤3.1 |  | 90/113/– |  | 8/8 | 1 |
+| `LQH5BPN1R5NT0L` | Murata | LQH5BPN T0 | 1.5 | –/24/28.8 | ≤5 |  | ≤3 |  | 70/95.6/– |  | 8/8 | 1 |
+| `LQH5BPN220MT0L` | Murata | LQH5BPN T0 | 22 | –/259/310.8 | ≤1.4 |  | ≤1.05 |  | 15/21.8/– |  | 8/8 | 1 |
+| `LQH5BPN2R2NT0L` | Murata | LQH5BPN T0 | 2.2 | –/30/36 | ≤4 |  | ≤2.6 |  | 55/77.5/– |  | 8/8 | 1 |
+| `LQH5BPN2R7NT0L` | Murata | LQH5BPN T0 | 2.7 | –/35/42 | ≤3.8 |  | ≤2.5 |  | 50/69.8/– |  | 8/8 | 1 |
+| `LQH5BPN3R3NT0L` | Murata | LQH5BPN T0 | 3.3 | –/44/52.8 | ≤3.5 |  | ≤2.3 |  | 40/62.8/– |  | 8/8 | 1 |
+| `LQH5BPN4R7NT0L` | Murata | LQH5BPN T0 | 4.7 | –/58/69.6 | ≤3 |  | ≤2 |  | 40/49.2/– |  | 8/8 | 1 |
+| `LQH5BPN6R8NT0L` | Murata | LQH5BPN T0 | 6.8 | –/83/99.6 | ≤2.5 |  | ≤1.65 |  | 30/41.3/– |  | 8/8 | 1 |
+| `LQH5BPNR47NT0L` | Murata | LQH5BPN T0 | 0.47 | –/12/14.4 | ≤7.7 |  | ≤4 |  | 220/261/– |  | 8/8 | 1 |
+| `LQM18DH100M70L` | Murata | LQM18DH 70 | 10 | –/1050/1370 | ≤0.1 |  | ≤0.3 |  | 32/39.8/– |  | 8/8 | 1 |
+| `LQM18DH150M70L` | Murata | LQM18DH 70 | 15 | –/1950/2540 | ≤0.08 |  | ≤0.22 |  | 24/31.3/– |  | 8/8 | 1 |
+| `LQM18DH220M70L` | Murata | LQM18DH 70 | 22 | –/2400/3120 | ≤0.05 |  | ≤0.2 |  | 15/23.6/– |  | 8/8 | 1 |
+| `LQM18DH330M70L` | Murata | LQM18DH 70 | 33 | –/2400/3120 | ≤0.03 |  | ≤0.2 |  | 13/19.3/– |  | 8/8 | 1 |
+| `LQM18DH470M70L` | Murata | LQM18DH 70 | 47 | –/2550/3320 | ≤0.02 |  | ≤0.18 |  | 10/14.6/– |  | 7/8 | 1 |
+| `LQM18DH6R8M70L` | Murata | LQM18DH 70 | 6.8 | –/740/960 | ≤0.12 |  | ≤0.33 |  | 40/50.6/– |  | 8/8 | 1 |
+| `LQM18DN100M70L` | Murata | LQM18DN 70 | 10 | –/1050/1365 | ≤0.1 |  | ≤0.3 |  | 32/39.8/– |  | 8/8 | 1 |
+| `LQM18DN150M70L` | Murata | LQM18DN 70 | 15 | –/1950/2540 | ≤0.08 |  | ≤0.22 |  | 24/31.3/– |  | 8/8 | 1 |
+| `LQM18DN220M70L` | Murata | LQM18DN 70 | 22 | –/2400/3120 | ≤0.05 |  | ≤0.2 |  | 15/23.6/– |  | 8/8 | 1 |
+| `LQM18DN330M70L` | Murata | LQM18DN 70 | 33 | –/2400/3120 | ≤0.03 |  | ≤0.2 |  | 13/19.3/– |  | 8/8 | 1 |
+| `LQM18DN470M70L` | Murata | LQM18DN 70 | 47 | –/2550/3320 | ≤0.02 |  | ≤0.18 |  | 10/14.6/– |  | 7/8 | 1 |
+| `LQM18DN6R8M70L` | Murata | LQM18DN 70 | 6.8 | –/740/960 | ≤0.12 |  | ≤0.33 |  | 40/50.6/– |  | 8/8 | 1 |
+| `LQM18PN1R0MGHD` | Murata | LQM18PN GH | 1 | –/200/250 | ≤0.8 |  | ≤1.05 |  | ≥100 |  | 8/8 | 0 |
+| `LQM18PN2R2MGHD` | Murata | LQM18PN GH | 2.2 | –/200/250 | ≤0.25 |  | ≤1.05 |  | 70/86.1/– |  | 8/8 | 0 |
+| `LQM18PN3R3MGHD` | Murata | LQM18PN GH | 3.3 | –/200/250 | ≤0.15 |  | ≤1.05 |  | 30/65.6/– |  | 8/8 | 0 |
+| `LQM21PN1R0NGCD` | Murata | LQM21PN GC | 1 | –/100/125 |  |  | ≤0.9 |  | 50/99/– |  | 7/8 | 1 |
+| `LQM21PN1R0NGRD` | Murata | LQM21PN GR | 1 | –/66/82.5 | 0.446 |  | ≤1.3 |  | ≥50 |  | 8/8 | 1 |
+| `LQM21PN1R5MEHD` | Murata | LQM21PN EH | 1.5 | –/100/125 | ≤0.4 |  | ≤1.5 |  | ≥40 |  | 7/8 | 0 |
+| `LQM21PN2R2NGCD` | Murata | LQM21PN GC | 2.2 | –/230/288 | 0.631 |  | ≤0.8 |  | 40/83.1/– |  | 8/8 | 1 |
+| `LQM21PN3R3MGRD` | Murata | LQM21PN GR | 3.3 | –/150/188 | 0.113 |  | ≤1 |  | 30/67.4/– |  | 8/8 | 0 |
+| `LQM21PN3R3NGRD` | Murata | LQM21PN GR | 3.3 | –/150/188 | 0.113 |  | ≤1 |  | 30/67.4/– |  | 8/8 | 0 |
+| `LQM21PN4R7MGHL` | Murata | LQM21PN GH | 4.7 | –/220/275 | ≤0.25 |  | ≤1 |  | 20/45.8/– |  | 8/8 | 0 |
+| `LQM21PN4R7MGRD` | Murata | LQM21PN GR | 4.7 | –/230/288 | 0.0801 |  | ≤0.8 |  | 30/62.8/– |  | 8/8 | 1 |
+| `LQM21PN4R7NGRD` | Murata | LQM21PN GR | 4.7 | –/230/288 | 0.0801 |  | ≤0.8 |  | 30/62.8/– |  | 8/8 | 1 |
+| `LQM2HPN1R0MG0L` | Murata | LQM2HPN G0 | 1 | –/55/69 | 0.951 |  | ≤1.6 |  | 60/77.5/– |  | 8/8 | 1 |
+| `LQM2HPN1R0MJ0L` | Murata | LQM2HPN J0 | 1 | –/90/113 | 1.66 |  | ≤1.5 |  | 70/106.2/– |  | 8/8 | 1 |
+| `LQM2HPN1R0MJHL` | Murata | LQM2HPN JH | 1 | –/50/63 | ≤2.1 |  | ≤2.3 |  | 50/72.3/– |  | 8/8 | 0 |
+| `LQM2HPN1R5MG0L` | Murata | LQM2HPN G0 | 1.5 | –/70/88 | 0.534 |  | ≤1.5 |  | 50/65.1/– |  | 8/8 | 1 |
+| `LQM2HPN2R2MG0L` | Murata | LQM2HPN G0 | 2.2 | –/80/100 | 0.453 |  | ≤1.3 |  | 40/52.7/– |  | 8/8 | 1 |
+| `LQM2HPN2R2MJ0L` | Murata | LQM2HPN J0 | 2.2 | –/120/150 |  |  | ≤1 |  | 40/72.3/– |  | 7/8 | 1 |
+| `LQM2HPN3R3MG0L` | Murata | LQM2HPN G0 | 3.3 | –/100/125 | 0.258 |  | ≤1.2 |  | 30/41.3/– |  | 8/8 | 1 |
+| `LQM2HPN3R3MJ0L` | Murata | LQM2HPN J0 | 3.3 | –/120/150 | 0.423 |  | ≤1 |  | 30/56.6/– |  | 8/8 | 1 |
+| `LQM2HPN4R7MG0L` | Murata | LQM2HPN G0 | 4.7 | –/110/138 | 0.18 |  | ≤1.1 |  | 25/34.6/– |  | 8/8 | 1 |
+| `LQM2HPNR47MG0L` | Murata | LQM2HPN G0 | 0.47 | –/40/50 | 0.946 |  | ≤1.8 |  | ≥100 |  | 8/8 | 1 |
+| `LQM2MPN1R0NG0L` | Murata | LQM2MPN G0 | 1 | –/85/107 | 1.15 |  | ≤1.4 |  | 60/106.2/– |  | 8/8 | 1 |
+| `LQM2MPN1R5MG0L` | Murata | LQM2MPN G0 | 1.5 | –/110/138 | 0.875 |  | ≤1.2 |  | 50/89.2/– |  | 8/8 | 1 |
+| `LQM2MPN1R5NG0L` | Murata | LQM2MPN G0 | 1.5 | –/110/138 | 0.875 |  | ≤1.2 |  | 50/89.2/– |  | 8/8 | 1 |
+| `LQM2MPN2R2MG0L` | Murata | LQM2MPN G0 | 2.2 | –/110/138 | 0.45 |  | ≤1.2 |  | 40/69.8/– |  | 8/8 | 1 |
+| `LQM2MPN2R2NG0L` | Murata | LQM2MPN G0 | 2.2 | –/110/138 | 0.45 |  | ≤1.2 |  | 40/69.8/– |  | 8/8 | 1 |
+| `LQM2MPN3R3NG0L` | Murata | LQM2MPN G0 | 3.3 | –/120/150 | 0.275 |  | ≤1.2 |  | ≥30 |  | 8/8 | 1 |
+| `LQM2MPN4R7MG0L` | Murata | LQM2MPN G0 | 4.7 | –/140/175 | 0.155 |  | ≤1.1 |  | ≥20 |  | 8/8 | 1 |
+| `LQM2MPN4R7NG0L` | Murata | LQM2MPN G0 | 4.7 | –/140/175 | 0.155 |  | ≤1.1 |  | ≥20 |  | 8/8 | 1 |
+| `LQM2MPNR47MG0L` | Murata | LQM2MPN G0 | 0.47 | –/60/75 |  |  | ≤1.6 |  | ≥100 |  | 6/8 | 1 |
+| `LQM2MPNR47NG0L` | Murata | LQM2MPN G0 | 0.47 | –/60/75 |  |  | ≤1.6 |  | ≥100 |  | 6/8 | 1 |
+| `LQM31PN1R0M00L` | Murata | LQM31PN 00 | 1 | –/120/150 | 1.35 |  | ≤1.2 |  | 60/86.1/– |  | 8/8 | 1 |
+| `LQM31PN1R5M00L` | Murata | LQM31PN 00 | 1.5 | –/140/175 | 1.09 |  | ≤1 |  | 50/74.8/– |  | 8/8 | 1 |
+| `LQM31PN2R2M00L` | Murata | LQM31PN 00 | 2.2 | –/190/238 | 0.685 |  | ≤0.9 |  | 40/65.1/– |  | 8/8 | 1 |
+| `LQM31PN3R3M00L` | Murata | LQM31PN 00 | 3.3 | –/240/300 | 0.515 |  | ≤0.8 |  | 30/54.6/– |  | 8/8 | 1 |
+| `LQM31PN4R7M00L` | Murata | LQM31PN 00 | 4.7 | –/300/375 | 0.415 |  | ≤0.7 |  | 25/44.3/– |  | 8/8 | 1 |
+| `LQM31PNR47M00L` | Murata | LQM31PN 00 | 0.47 | –/70/87.5 |  |  | ≤1.4 |  | ≥80 |  | 7/8 | 1 |
+| `CDRH104RNP-100N` | Sumida | 104R | 10 | –/26/35 | 4.4 |  | 3.8 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-101N` | Sumida | 104R | 100 | –/225/304 | 1.35 |  | 1.25 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-120N` | Sumida | 104R | 12 | –/34/46 | 3.7 |  | 3.4 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-121N` | Sumida | 104R | 120 | –/278/375 | 1.2 |  | 1.08 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-150N` | Sumida | 104R | 15 | –/37/50 | 3.6 |  | 3.1 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-151N` | Sumida | 104R | 150 | –/375/506 | 1.15 |  | 0.85 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-180N` | Sumida | 104R | 18 | –/51/69 | 3.1 |  | 2.6 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-181N` | Sumida | 104R | 180 | –/421/568 | 1 |  | 0.75 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-1R5N` | Sumida | 104R | 1.5 | –/6/8.1 | 10 |  | 6.5 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-220N` | Sumida | 104R | 22 | –/54/73 | 2.9 |  | 2.5 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-221N` | Sumida | 104R | 220 | –/560/756 | 0.92 |  | 0.7 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-270N` | Sumida | 104R | 27 | –/65/88 | 2.6 |  | 2.3 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-271N` | Sumida | 104R | 270 | –/632/853 | 0.84 |  | 0.55 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-2R5N` | Sumida | 104R | 2.5 | –/7.8/10.5 | 7.5 |  | 6.1 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-330N` | Sumida | 104R | 33 | –/69/93 | 2.3 |  | 2.2 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-331N` | Sumida | 104R | 330 | –/810/1090 | 0.7 |  | 0.52 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-390N` | Sumida | 104R | 39 | –/94/127 | 2.2 |  | 2 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-3R8N` | Sumida | 104R | 3.8 | –/9.6/13 | 6 |  | 5.5 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-470N` | Sumida | 104R | 47 | –/95/128 | 2.1 |  | 1.9 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-560N` | Sumida | 104R | 56 | –/139/188 | 1.65 |  | 1.5 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-5R2N` | Sumida | 104R | 5.2 | –/16/22 | 5.5 |  | 5.4 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-680N` | Sumida | 104R | 68 | –/158/213 | 1.5 |  | 1.42 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-7R0N` | Sumida | 104R | 7 | –/20/27 | 4.8 |  | 4.5 |  |  |  | 4/8 | 0 |
+| `CDRH104RNP-820N` | Sumida | 104R | 82 | –/218/283 | 1.45 |  | 1.3 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-100N` | Sumida | 8D43 | 10 | –/44.4/53 | 4.3 |  | 2.5 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-150N` | Sumida | 8D43 | 15 | –/64.4/75 | 3.7 |  | 2 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-1R2N` | Sumida | 8D43 | 1.2 | –/12.3/16.5 | 12.6 |  | 5.6 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-220N` | Sumida | 8D43 | 22 | –/103/125 | 3 |  | 1.5 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-2R7N` | Sumida | 8D43 | 2.7 | –/15.9/19.5 | 8.6 |  | 5.1 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-330N` | Sumida | 8D43 | 33 | –/123/150 | 2.5 |  | 1.4 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-470N` | Sumida | 8D43 | 47 | –/183/238 | 2 |  | 1.2 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-4R7N` | Sumida | 8D43 | 4.7 | –/20.7/27 | 6.2 |  | 3.9 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-680N` | Sumida | 8D43 | 68 | –/294/363 | 1.6 |  | 0.8 |  |  |  | 4/8 | 0 |
+| `CDRH8D43HPNP-6R8N` | Sumida | 8D43 | 6.8 | –/31.2/36 | 5.6 |  | 3.3 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-100N` | Sumida | 8D43 | 10 | –/29/36 | 4 |  | 3.2 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-101N` | Sumida | 8D43 | 100 | –/290/360 | 1.3 |  | 0.8 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-150N` | Sumida | 8D43 | 15 | –/42/53 | 2.9 |  | 2.3 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-1R2N` | Sumida | 8D43 | 1.2 | –/9/12.2 | 8 |  | 6.2 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-220N` | Sumida | 8D43 | 22 | –/60/75 | 2.6 |  | 1.8 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-2R0N` | Sumida | 8D43 | 2 | –/11/14 | 7 |  | 5.5 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-330N` | Sumida | 8D43 | 33 | –/100/125 | 2.2 |  | 1.4 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-3R9N` | Sumida | 8D43 | 3.9 | –/15/19 | 5.9 |  | 4.5 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-470N` | Sumida | 8D43 | 47 | –/120/150 | 1.8 |  | 1.3 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-4R7N` | Sumida | 8D43 | 4.7 | –/17/22 | 5.6 |  | 4.1 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-680N` | Sumida | 8D43 | 68 | –/190/240 | 1.5 |  | 1 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-6R8N` | Sumida | 8D43 | 6.8 | –/20/25 | 4.4 |  | 3.9 |  |  |  | 4/8 | 0 |
+| `CDRH8D43NP-R68N` | Sumida | 8D43 | 0.68 | –/7/9.5 | 9 |  | 6.9 |  |  |  | 4/8 | 0 |
+| `SWRB1204S-100MT` | Sunlord | 1204 | 10 | ≤28 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-101MT` | Sunlord | 1204 | 100 | ≤310 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-120MT` | Sunlord | 1204 | 12 | ≤38 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-121MT` | Sunlord | 1204 | 120 | ≤380 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-150MT` | Sunlord | 1204 | 15 | ≤50 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-151MT` | Sunlord | 1204 | 150 | ≤530 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-180MT` | Sunlord | 1204 | 18 | ≤57 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-181MT` | Sunlord | 1204 | 180 | ≤620 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-1R0NT` | Sunlord | 1204 | 1 | ≤10 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-220MT` | Sunlord | 1204 | 22 | ≤66 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-221MT` | Sunlord | 1204 | 220 | ≤700 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-270MT` | Sunlord | 1204 | 27 | ≤80 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-271MT` | Sunlord | 1204 | 270 | ≤870 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-2R2NT` | Sunlord | 1204 | 2.2 | ≤14 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-330MT` | Sunlord | 1204 | 33 | ≤97 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-331MT` | Sunlord | 1204 | 330 | ≤990 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-390MT` | Sunlord | 1204 | 39 | ≤132 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-3R3NT` | Sunlord | 1204 | 3.3 | ≤15 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-470MT` | Sunlord | 1204 | 47 | ≤160 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-471MT` | Sunlord | 1204 | 470 | ≤1350 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-4R7NT` | Sunlord | 1204 | 4.7 | ≤18 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-560MT` | Sunlord | 1204 | 56 | ≤190 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-5R6NT` | Sunlord | 1204 | 5.6 | ≤20 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-680MT` | Sunlord | 1204 | 68 | ≤220 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-6R8NT` | Sunlord | 1204 | 6.8 | ≤23 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-820MT` | Sunlord | 1204 | 82 | ≤260 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1204S-8R2NT` | Sunlord | 1204 | 8.2 | ≤26 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-100MT` | Sunlord | 1205 | 10 | ≤25 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-101MT` | Sunlord | 1205 | 100 | ≤160 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-120MT` | Sunlord | 1205 | 12 | ≤27 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-121MT` | Sunlord | 1205 | 120 | ≤170 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-150MT` | Sunlord | 1205 | 15 | ≤30 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-151MT` | Sunlord | 1205 | 150 | ≤230 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-180MT` | Sunlord | 1205 | 18 | ≤34 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-181MT` | Sunlord | 1205 | 180 | ≤290 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-1R0NT` | Sunlord | 1205 | 1 | ≤10 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-220MT` | Sunlord | 1205 | 22 | ≤36 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-221MT` | Sunlord | 1205 | 220 | ≤400 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-270MT` | Sunlord | 1205 | 27 | ≤51 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-271MT` | Sunlord | 1205 | 270 | ≤460 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-2R2NT` | Sunlord | 1205 | 2.2 | ≤14 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-2R4NT` | Sunlord | 1205 | 2.4 | ≤14 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-330MT` | Sunlord | 1205 | 33 | ≤57 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-331MT` | Sunlord | 1205 | 330 | ≤510 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-390MT` | Sunlord | 1205 | 39 | ≤68 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-391MT` | Sunlord | 1205 | 390 | ≤690 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-3R3NT` | Sunlord | 1205 | 3.3 | ≤18 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-470MT` | Sunlord | 1205 | 47 | ≤75 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-471MT` | Sunlord | 1205 | 470 | ≤770 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-560MT` | Sunlord | 1205 | 56 | ≤110 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-561MT` | Sunlord | 1205 | 560 | ≤860 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-5R6NT` | Sunlord | 1205 | 5.6 | ≤20 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-680MT` | Sunlord | 1205 | 68 | ≤120 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-681MT` | Sunlord | 1205 | 680 | ≤1200 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-6R8NT` | Sunlord | 1205 | 6.8 | ≤20 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-820MT` | Sunlord | 1205 | 82 | ≤140 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1205S-8R2NT` | Sunlord | 1205 | 8.2 | ≤21 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-100MT` | Sunlord | 1207 | 10 | ≤21 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-101MT` | Sunlord | 1207 | 100 | ≤220 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-102MT` | Sunlord | 1207 | 1000 | ≤1820 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-120MT` | Sunlord | 1207 | 12 | ≤24 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-121MT` | Sunlord | 1207 | 120 | ≤250 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-150MT` | Sunlord | 1207 | 15 | ≤27 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-151MT` | Sunlord | 1207 | 150 | ≤280 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-180MT` | Sunlord | 1207 | 18 | ≤39 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-181MT` | Sunlord | 1207 | 180 | ≤350 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-1R0NT` | Sunlord | 1207 | 1 | ≤9 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-220MT` | Sunlord | 1207 | 22 | ≤43 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-221MT` | Sunlord | 1207 | 220 | ≤390 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-270MT` | Sunlord | 1207 | 27 | ≤46 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-271MT` | Sunlord | 1207 | 270 | ≤560 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-2R2NT` | Sunlord | 1207 | 2.2 | ≤12 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-330MT` | Sunlord | 1207 | 33 | ≤65 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-331MT` | Sunlord | 1207 | 330 | ≤640 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-390MT` | Sunlord | 1207 | 39 | ≤73 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-391MT` | Sunlord | 1207 | 390 | ≤700 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-3R3NT` | Sunlord | 1207 | 3.3 | ≤13 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-470MT` | Sunlord | 1207 | 47 | ≤100 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-471MT` | Sunlord | 1207 | 470 | ≤980 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-4R7NT` | Sunlord | 1207 | 4.7 | ≤16 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-560MT` | Sunlord | 1207 | 56 | ≤110 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-561MT` | Sunlord | 1207 | 560 | ≤1070 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-5R6NT` | Sunlord | 1207 | 5.6 | ≤18 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-680MT` | Sunlord | 1207 | 68 | ≤140 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-681MT` | Sunlord | 1207 | 680 | ≤1460 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-6R8NT` | Sunlord | 1207 | 6.8 | ≤19 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-820MT` | Sunlord | 1207 | 82 | ≤160 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-821MT` | Sunlord | 1207 | 820 | ≤1640 |  |  |  |  |  |  | 3/8 | 0 |
+| `SWRB1207S-8R2NT` | Sunlord | 1207 | 8.2 | ≤20 |  |  |  |  |  |  | 3/8 | 0 |
+| `MWSA0603S-100MT` | Sunlord | MWSA0603S | 10 | ≤68 | 5.5 |  | 4.5 |  |  | extended C132141 | 6/8 | 0 |
+| `MWSA0603S-6R8MT` | Sunlord | MWSA0603S | 6.8 | ≤48 | 6 |  | 5 |  |  | extended C408449 | 5/8 | 0 |
+| `SWPA4030S100MT` | Sunlord | SWPA4030S | 10 | –/100/130 | 2.4 | ≤1.95 | 1.6 | ≤1.5 | ≥21 | extended C38117 | 7/8 | 0 |
+| `SWPA4030S4R7MT` | Sunlord | SWPA4030S | 4.7 | –/60/78 | 3.2 | ≤2.9 | 2.3 | ≤2 | ≥31 | extended C57269 | 7/8 | 0 |
+| `SWPA6045S100MT` | Sunlord | SWPA6045S | 10 | –/48/62 | 3.5 | ≤3.2 | 2.7 | ≤2.45 | ≥15 | extended C79272 | 7/8 | 0 |
+| `SWPA6045S4R7MT` | Sunlord | SWPA6045S | 4.7 | –/26/34 | 5.5 | ≤4.97 | 3.6 | ≤3.3 | ≥24 | extended C78804 | 6/8 | 0 |
+| `SWPA6045S6R8MT` | Sunlord | SWPA6045S | 6.8 | –/31/40 | 4.3 | ≤3.9 | 3.3 | ≤3 | ≥20 | extended C57254 | 6/8 | 0 |
+| `SMNR4020-2.2UH` | SXN | SMNR4020 | 2.2 | 40 |  |  |  |  |  | extended C135262 | 3/8 | 0 |
+| `NR3010T100M` | Taiyo Yuden | 3010 | 10 | –/450/540 | ≤0.5 |  | ≤0.51 |  | ≥35 |  | 6/8 | 0 |
+| `NR3010T150M` | Taiyo Yuden | 3010 | 15 | –/740/888 | ≤0.4 |  | ≤0.4 |  | ≥30 |  | 6/8 | 0 |
+| `NR3010T1R0N` | Taiyo Yuden | 3010 | 1 | –/65/78 | ≤1.3 |  | ≤1.4 |  | ≥126 |  | 6/8 | 0 |
+| `NR3010T1R5N` | Taiyo Yuden | 3010 | 1.5 | –/80/96 | ≤1.2 |  | ≤1.3 |  | ≥98 |  | 6/8 | 0 |
+| `NR3010T220M` | Taiyo Yuden | 3010 | 22 | –/1030/1236 | ≤0.35 |  | ≤0.35 |  | ≥25 |  | 6/8 | 0 |
+| `NR3010T2R2M` | Taiyo Yuden | 3010 | 2.2 | –/95/114 | ≤1.1 |  | ≤1.1 |  | ≥82 |  | 6/8 | 0 |
+| `NR3010T330M` | Taiyo Yuden | 3010 | 33 | –/1550/1860 | ≤0.26 |  | ≤0.275 |  | ≥20 |  | 6/8 | 0 |
+| `NR3010T3R3M` | Taiyo Yuden | 3010 | 3.3 | –/140/168 | ≤0.87 |  | ≤0.94 |  | ≥63 |  | 6/8 | 0 |
+| `NR3010T470M` | Taiyo Yuden | 3010 | 47 | –/2050/2460 | ≤0.22 |  | ≤0.235 |  | ≥17 |  | 6/8 | 0 |
+| `NR3010T4R7M` | Taiyo Yuden | 3010 | 4.7 | –/190/228 | ≤0.75 |  | ≤0.78 |  | ≥56 |  | 6/8 | 0 |
+| `NR3010T6R8M` | Taiyo Yuden | 3010 | 6.8 | –/300/360 | ≤0.61 |  | ≤0.63 |  | ≥46 |  | 6/8 | 0 |
+| `NR3012T100M` | Taiyo Yuden | 3012 | 10 | –/290/348 | ≤0.54 |  | ≤0.63 |  | ≥32 |  | 6/8 | 0 |
+| `NR3012T150M` | Taiyo Yuden | 3012 | 15 | –/450/540 | ≤0.44 |  | ≤0.485 |  | ≥27 |  | 6/8 | 0 |
+| `NR3012T1R0N` | Taiyo Yuden | 3012 | 1 | –/50/60 | ≤1.5 |  | ≤1.49 |  | ≥110 |  | 6/8 | 0 |
+| `NR3012T1R5N` | Taiyo Yuden | 3012 | 1.5 | –/60/72 | ≤1.36 |  | ≤1.4 |  | ≥92 |  | 6/8 | 0 |
+| `NR3012T220M` | Taiyo Yuden | 3012 | 22 | –/630/756 | ≤0.375 |  | ≤0.42 |  | ≥22 |  | 6/8 | 0 |
+| `NR3012T2R2M` | Taiyo Yuden | 3012 | 2.2 | –/80/96 | ≤1.1 |  | ≤1.2 |  | ≥70 |  | 6/8 | 0 |
+| `NR3012T330M` | Taiyo Yuden | 3012 | 33 | –/1030/1236 | ≤0.31 |  | ≤0.33 |  | ≥19 |  | 6/8 | 0 |
+| `NR3012T3R3M` | Taiyo Yuden | 3012 | 3.3 | –/100/120 | ≤0.91 |  | ≤1.05 |  | ≥55 |  | 6/8 | 0 |
+| `NR3012T470M` | Taiyo Yuden | 3012 | 47 | –/1450/1740 | ≤0.25 |  | ≤0.28 |  | ≥17 |  | 6/8 | 0 |
+| `NR3012T4R7M` | Taiyo Yuden | NR3012 | 4.7 | –/130/156 | ≤0.77 |  | ≤0.98 |  | ≥48 |  | 6/8 | 0 |
+| `NR3012T6R8M` | Taiyo Yuden | 3012 | 6.8 | –/190/228 | ≤0.67 |  | ≤0.74 |  | ≥40 |  | 6/8 | 0 |
+| `NR3015T100M` | Taiyo Yuden | NR3015 | 10 | –/230/276 | ≤0.7 |  | ≤0.71 |  | ≥28 |  | 6/8 | 0 |
+| `NR3015T150M` | Taiyo Yuden | 3015 | 15 | –/360/432 | ≤0.56 |  | ≤0.56 |  | ≥23 |  | 6/8 | 0 |
+| `NR3015T1R0N` | Taiyo Yuden | 3015 | 1 | –/30/36 | ≤2.1 |  | ≤2.1 |  | ≥100 |  | 6/8 | 0 |
+| `NR3015T1R5N` | Taiyo Yuden | 3015 | 1.5 | –/40/48 | ≤1.8 |  | ≤1.82 |  | ≥87 |  | 6/8 | 0 |
+| `NR3015T220M` | Taiyo Yuden | 3015 | 22 | –/520/624 | ≤0.47 |  | ≤0.47 |  | ≥20 |  | 6/8 | 0 |
+| `NR3015T2R2M` | Taiyo Yuden | NR3015 | 2.2 | –/60/72 | ≤1.48 |  | ≤1.5 |  | ≥64 |  | 6/8 | 0 |
+| `NR3015T330M` | Taiyo Yuden | 3015 | 33 | –/840/1008 | ≤0.39 |  | ≤0.37 |  | ≥18 |  | 6/8 | 0 |
+| `NR3015T3R3M` | Taiyo Yuden | 3015 | 3.3 | –/80/96 | ≤1.21 |  | ≤1.23 |  | ≥49 |  | 6/8 | 0 |
+| `NR3015T470M` | Taiyo Yuden | 3015 | 47 | –/1340/1608 | ≤0.32 |  | ≤0.3 |  | ≥17 |  | 6/8 | 0 |
+| `NR3015T4R7M` | Taiyo Yuden | NR3015 | 4.7 | –/120/144 | ≤1.02 |  | ≤1.04 |  | ≥40 |  | 6/8 | 0 |
+| `NR3015T6R8M` | Taiyo Yuden | NR3015 | 6.8 | –/160/192 | ≤0.87 |  | ≤0.88 |  | ≥36 |  | 6/8 | 0 |
+| `NR4010T100M` | Taiyo Yuden | 4010 | 10 | –/380/456 | ≤0.56 |  | ≤0.6 |  | ≥31 |  | 6/8 | 0 |
+| `NR4010T150M` | Taiyo Yuden | 4010 | 15 | –/510/612 | ≤0.47 |  | ≤0.51 |  | ≥24 |  | 6/8 | 0 |
+| `NR4010T1R0N` | Taiyo Yuden | 4010 | 1 | –/100/120 | ≤1.8 |  | ≤1.05 |  | ≥116 |  | 6/8 | 0 |
+| `NR4010T220M` | Taiyo Yuden | 4010 | 22 | –/870/1044 | ≤0.36 |  | ≤0.4 |  | ≥19 |  | 6/8 | 0 |
+| `NR4010T2R2N` | Taiyo Yuden | 4010 | 2.2 | –/150/180 | ≤1.15 |  | ≤0.89 |  | ≥73 |  | 6/8 | 0 |
+| `NR4010T330M` | Taiyo Yuden | 4010 | 33 | –/1540/1848 | ≤0.28 |  | ≤0.3 |  | ≥15 |  | 6/8 | 0 |
+| `NR4010T3R3M` | Taiyo Yuden | 4010 | 3.3 | –/180/216 | ≤1.1 |  | ≤0.82 |  | ≥58 |  | 6/8 | 0 |
+| `NR4010T470M` | Taiyo Yuden | 4010 | 47 | –/1810/2172 | ≤0.24 |  | ≤0.28 |  | ≥13 |  | 6/8 | 0 |
+| `NR4010T4R7M` | Taiyo Yuden | 4010 | 4.7 | –/210/252 | ≤0.9 |  | ≤0.75 |  | ≥47 |  | 6/8 | 0 |
+| `NR4010T6R8M` | Taiyo Yuden | 4010 | 6.8 | –/300/360 | ≤0.74 |  | ≤0.62 |  | ≥38 |  | 6/8 | 0 |
+| `NR4012T100M` | Taiyo Yuden | 4012 | 10 | –/240/288 | ≤0.74 |  | ≤0.77 |  | ≥28 |  | 6/8 | 0 |
+| `NR4012T150M` | Taiyo Yuden | 4012 | 15 | –/400/480 | ≤0.56 |  | ≤0.6 |  | ≥23 |  | 6/8 | 0 |
+| `NR4012T1R0N` | Taiyo Yuden | 4012 | 1 | –/60/72 | ≤2.5 |  | ≤1.5 |  | ≥131 |  | 6/8 | 0 |
+| `NR4012T220M` | Taiyo Yuden | NR4012 | 22 | –/480/576 | ≤0.51 |  | ≤0.54 |  | ≥18 |  | 6/8 | 0 |
+| `NR4012T2R2M` | Taiyo Yuden | NR4012 | 2.2 | –/90/108 | ≤1.65 |  | ≤1.2 |  | ≥66 |  | 6/8 | 0 |
+| `NR4012T330M` | Taiyo Yuden | 4012 | 33 | –/810/972 | ≤0.4 |  | ≤0.42 |  | ≥15 |  | 6/8 | 0 |
+| `NR4012T3R3M` | Taiyo Yuden | 4012 | 3.3 | –/130/156 | ≤1.2 |  | ≤0.98 |  | ≥50 |  | 6/8 | 0 |
+| `NR4012T470M` | Taiyo Yuden | 4012 | 47 | –/1000/1200 | ≤0.35 |  | ≤0.37 |  | ≥12 |  | 6/8 | 0 |
+| `NR4012T4R7M` | Taiyo Yuden | 4012 | 4.7 | –/140/168 | ≤1.05 |  | ≤0.96 |  | ≥45 |  | 6/8 | 0 |
+| `NR4012T6R8M` | Taiyo Yuden | 4012 | 6.8 | –/180/216 | ≤0.9 |  | ≤0.84 |  | ≥35 |  | 6/8 | 0 |
+| `NR4018T100M` | Taiyo Yuden | 4018 | 10 | –/180/216 | ≤1.2 |  | ≤0.84 |  | ≥24 |  | 6/8 | 0 |
+| `NR4018T101M` | Taiyo Yuden | 4018 | 100 | –/1500/1800 | ≤0.4 |  | ≤0.27 |  | ≥6.5 |  | 6/8 | 0 |
+| `NR4018T150M` | Taiyo Yuden | 4018 | 15 | –/250/300 | ≤0.94 |  | ≤0.65 |  | ≥19 |  | 6/8 | 0 |
+| `NR4018T151M` | Taiyo Yuden | 4018 | 150 | –/2500/3000 | ≤0.31 |  | ≤0.22 |  | ≥5.5 |  | 6/8 | 0 |
+| `NR4018T1R0N` | Taiyo Yuden | 4018 | 1 | –/30/36 | ≤4 |  | ≤1.83 |  | ≥80 |  | 6/8 | 0 |
+| `NR4018T220M` | Taiyo Yuden | 4018 | 22 | –/360/432 | ≤0.8 |  | ≤0.59 |  | ≥16 |  | 6/8 | 0 |
+| `NR4018T221M` | Taiyo Yuden | 4018 | 220 | –/4000/4800 | ≤0.27 |  | ≤0.17 |  | ≥4 |  | 6/8 | 0 |
+| `NR4018T2R2M` | Taiyo Yuden | 4018 | 2.2 | –/60/72 | ≤2.7 |  | ≤1.44 |  | ≥52 |  | 6/8 | 0 |
+| `NR4018T330M` | Taiyo Yuden | 4018 | 33 | –/530/636 | ≤0.65 |  | ≤0.49 |  | ≥12 |  | 6/8 | 0 |
+| `NR4018T3R3M` | Taiyo Yuden | 4018 | 3.3 | –/70/84 | ≤2 |  | ≤1.23 |  | ≥44 |  | 6/8 | 0 |
+| `NR4018T470M` | Taiyo Yuden | NR4018 | 47 | –/650/780 | ≤0.57 |  | ≤0.42 |  | ≥10 |  | 6/8 | 0 |
+| `NR4018T4R7M` | Taiyo Yuden | 4018 | 4.7 | –/90/108 | ≤1.7 |  | ≤1.2 |  | ≥34 |  | 6/8 | 0 |
+| `NR4018T680M` | Taiyo Yuden | 4018 | 68 | –/1000/1200 | ≤0.47 |  | ≤0.32 |  | ≥8.3 |  | 6/8 | 0 |
+| `NR4018T6R8M` | Taiyo Yuden | 4018 | 6.8 | –/110/132 | ≤1.45 |  | ≤1.06 |  | ≥29 |  | 6/8 | 0 |
+| `NR5040T100M` | Taiyo Yuden | 5040 | 10 | –/56/72.8 | ≤2.3 |  | ≤2.1 |  | ≥18 |  | 6/8 | 0 |
+| `NR5040T150M` | Taiyo Yuden | 5040 | 15 | –/80/104 | ≤2 |  | ≤1.8 |  | ≥13 |  | 6/8 | 0 |
+| `NR5040T1R5N` | Taiyo Yuden | NR5040 | 1.5 | –/20/26 | ≤6 |  | ≤3.6 |  | ≥60 |  | 6/8 | 0 |
+| `NR5040T220M` | Taiyo Yuden | 5040 | 22 | –/126/163.8 | ≤1.6 |  | ≤1.4 |  | ≥9 |  | 6/8 | 0 |
+| `NR5040T2R2N` | Taiyo Yuden | 5040 | 2.2 | –/22/28.6 | ≤4.6 |  | ≤3.5 |  | ≥42 |  | 6/8 | 0 |
+| `NR5040T330M` | Taiyo Yuden | 5040 | 33 | –/180/234 | ≤1.3 |  | ≤1.2 |  | ≥7 |  | 6/8 | 0 |
+| `NR5040T3R3N` | Taiyo Yuden | 5040 | 3.3 | –/27/35.1 | ≤3.8 |  | ≤3.3 |  | ≥32 |  | 6/8 | 0 |
+| `NR5040T470M` | Taiyo Yuden | 5040 | 47 | –/310/403 | ≤1.1 |  | ≤0.9 |  | ≥6 |  | 6/8 | 0 |
+| `NR5040T4R7N` | Taiyo Yuden | 5040 | 4.7 | –/29/37.7 | ≤3.3 |  | ≤3.1 |  | ≥28 |  | 6/8 | 0 |
+| `NR5040T6R8M` | Taiyo Yuden | 5040 | 6.8 | –/49/63.7 | ≤2.6 |  | ≤2.3 |  | ≥21 |  | 6/8 | 0 |
+| `NR6012T100ME` | Taiyo Yuden | 6012 | 10 | –/235/282 | ≤1 |  | ≤1 |  | ≥22 |  | 6/8 | 0 |
+| `NR6012T101ME` | Taiyo Yuden | 6012 | 100 | –/2180/2616 | ≤0.35 |  | ≤0.32 |  | ≥1 |  | 6/8 | 0 |
+| `NR6012T150ME` | Taiyo Yuden | 6012 | 15 | –/330/396 | ≤0.8 |  | ≤0.79 |  | ≥18 |  | 6/8 | 0 |
+| `NR6012T220ME` | Taiyo Yuden | 6012 | 22 | –/530/636 | ≤0.76 |  | ≤0.63 |  | ≥12 |  | 6/8 | 0 |
+| `NR6012T2R5NE` | Taiyo Yuden | 6012 | 2.5 | –/90/108 | ≤2.1 |  | ≤1.73 |  | ≥45 |  | 6/8 | 0 |
+| `NR6012T330ME` | Taiyo Yuden | 6012 | 33 | –/700/840 | ≤0.59 |  | ≤0.53 |  | ≥8 |  | 6/8 | 0 |
+| `NR6012T470ME` | Taiyo Yuden | 6012 | 47 | –/1050/1260 | ≤0.52 |  | ≤0.46 |  | ≥6 |  | 6/8 | 0 |
+| `NR6012T4R0NE` | Taiyo Yuden | 6012 | 4 | –/105/126 | ≤1.8 |  | ≤1.57 |  | ≥39 |  | 6/8 | 0 |
+| `NR6012T5R3ME` | Taiyo Yuden | 6012 | 5.3 | –/125/150 | ≤1.5 |  | ≤1.4 |  | ≥34 |  | 6/8 | 0 |
+| `NR6012T680ME` | Taiyo Yuden | 6012 | 68 | –/1350/1620 | ≤0.44 |  | ≤0.41 |  | ≥3 |  | 6/8 | 0 |
+| `NR6012T6R8ME` | Taiyo Yuden | 6012 | 6.8 | –/165/198 | ≤1.3 |  | ≤1.18 |  | ≥30 |  | 6/8 | 0 |
+| `NR6020T0R8N` | Taiyo Yuden | 6020 | 0.8 | –/20/24 | ≤5.5 |  | ≤3.8 |  | ≥110 |  | 6/8 | 0 |
+| `NR6020T100M` | Taiyo Yuden | 6020 | 10 | –/125/150 | ≤1.7 |  | ≤1.4 |  | ≥18 |  | 6/8 | 0 |
+| `NR6020T1R5N` | Taiyo Yuden | 6020 | 1.5 | –/26/31.2 | ≤4 |  | ≤3.2 |  | ≥93 |  | 6/8 | 0 |
+| `NR6020T220M` | Taiyo Yuden | 6020 | 22 | –/290/348 | ≤1.05 |  | ≤0.95 |  | ≥11 |  | 6/8 | 0 |
+| `NR6020T2R2N` | Taiyo Yuden | 6020 | 2.2 | –/34/40.8 | ≤3.2 |  | ≤2.7 |  | ≥73 |  | 6/8 | 0 |
+| `NR6020T3R3N` | Taiyo Yuden | 6020 | 3.3 | –/40/48 | ≤2.8 |  | ≤2.6 |  | ≥55 |  | 6/8 | 0 |
+| `NR6020T4R7N` | Taiyo Yuden | 6020 | 4.7 | –/58/69.6 | ≤2.4 |  | ≤2 |  | ≥43 |  | 6/8 | 0 |
+| `NR6020T6R8N` | Taiyo Yuden | 6020 | 6.8 | –/85/102 | ≤2 |  | ≤1.8 |  | ≥30 |  | 6/8 | 0 |
+| `NR6028T0R9N` | Taiyo Yuden | 6028 | 0.9 | –/13/16.9 | ≤6.6 |  | ≤4.6 |  | ≥90 |  | 6/8 | 0 |
+| `NR6028T100M` | Taiyo Yuden | 6028 | 10 | –/65/84.5 | ≤1.9 |  | ≤1.9 |  | ≥20 |  | 6/8 | 0 |
+| `NR6028T101M` | Taiyo Yuden | 6028 | 100 | –/600/780 | ≤0.62 |  | ≤0.66 |  | ≥3 |  | 6/8 | 0 |
+| `NR6028T150M` | Taiyo Yuden | 6028 | 15 | –/95/123.5 | ≤1.6 |  | ≤1.8 |  | ≥17 |  | 6/8 | 0 |
+| `NR6028T1R5N` | Taiyo Yuden | 6028 | 1.5 | –/16/20.8 | ≤5 |  | ≤4.2 |  | ≥78 |  | 6/8 | 0 |
+| `NR6028T220M` | Taiyo Yuden | 6028 | 22 | –/135/175.5 | ≤1.3 |  | ≤1.4 |  | ≥12 |  | 6/8 | 0 |
+| `NR6028T2R2N` | Taiyo Yuden | NR6028 | 2.2 | –/20/26 | ≤4.2 |  | ≤3.7 |  | ≥68 |  | 6/8 | 0 |
+| `NR6028T330M` | Taiyo Yuden | 6028 | 33 | –/220/286 | ≤1.1 |  | ≤1.1 |  | ≥10 |  | 6/8 | 0 |
+| `NR6028T3R0N` | Taiyo Yuden | 6028 | 3 | –/23/29.9 | ≤3.6 |  | ≤3.4 |  | ≥55 |  | 6/8 | 0 |
+| `NR6028T470M` | Taiyo Yuden | 6028 | 47 | –/300/390 | ≤0.95 |  | ≤0.92 |  | ≥8 |  | 6/8 | 0 |
+| `NR6028T4R7M` | Taiyo Yuden | NR6028 | 4.7 | –/31/40.3 | ≤2.7 |  | ≤3 |  | ≥39 |  | 6/8 | 0 |
+| `NR6028T680M` | Taiyo Yuden | 6028 | 68 | –/420/546 | ≤0.76 |  | ≤0.77 |  | ≥5 |  | 6/8 | 0 |
+| `NR6028T6R0M` | Taiyo Yuden | NR6028 | 6 | –/40/52 | ≤2.5 |  | ≤2.5 |  | ≥30 |  | 6/8 | 0 |
+| `NR6045T100M` | Taiyo Yuden | NR6045 | 10 | –/47/61.1 | ≤3 |  | ≤2.5 |  | ≥12 |  | 6/8 | 0 |
+| `NR6045T101M` | Taiyo Yuden | 6045 | 100 | –/500/650 | ≤0.8 |  | ≤0.7 |  | ≥3 |  | 6/8 | 0 |
+| `NR6045T150M` | Taiyo Yuden | 6045 | 15 | –/77/100.1 | ≤2.3 |  | ≤1.9 |  | ≥10 |  | 6/8 | 0 |
+| `NR6045T1R0N` | Taiyo Yuden | 6045 | 1 | –/14/18.2 | ≤8.5 |  | ≤4.2 |  | ≥110 |  | 6/8 | 0 |
+| `NR6045T1R3N` | Taiyo Yuden | 6045 | 1.3 | –/16/20.8 | ≤8 |  | ≤4 |  | ≥95 |  | 6/8 | 0 |
+| `NR6045T1R8N` | Taiyo Yuden | 6045 | 1.8 | –/18/23.4 | ≤7 |  | ≤3.7 |  | ≥80 |  | 6/8 | 0 |
+| `NR6045T220M` | Taiyo Yuden | 6045 | 22 | –/115/149.5 | ≤1.9 |  | ≤1.5 |  | ≥7 |  | 6/8 | 0 |
+| `NR6045T2R3N` | Taiyo Yuden | 6045 | 2.3 | –/21/27.3 | ≤6 |  | ≤3.5 |  | ≥60 |  | 6/8 | 0 |
+| `NR6045T330M` | Taiyo Yuden | 6045 | 33 | –/145/188.5 | ≤1.5 |  | ≤1.4 |  | ≥6 |  | 6/8 | 0 |
+| `NR6045T3R0N` | Taiyo Yuden | 6045 | 3 | –/24/31.2 | ≤5 |  | ≤3.2 |  | ≥45 |  | 6/8 | 0 |
+| `NR6045T470M` | Taiyo Yuden | 6045 | 47 | –/220/286 | ≤1.3 |  | ≤1.1 |  | ≥5 |  | 6/8 | 0 |
+| `NR6045T4R5M` | Taiyo Yuden | 6045 | 4.5 | –/31/40.3 | ≤4 |  | ≤3 |  | ≥25 |  | 6/8 | 0 |
+| `NR6045T680M` | Taiyo Yuden | 6045 | 68 | –/330/429 | ≤1 |  | ≤0.9 |  | ≥4 |  | 6/8 | 0 |
+| `NR6045T6R3M` | Taiyo Yuden | 6045 | 6.3 | –/38/49.4 | ≤3.8 |  | ≤2.8 |  | ≥15 |  | 6/8 | 0 |
+| `NR8040T0R9N` | Taiyo Yuden | 8040 | 0.9 | –/6/7.8 | ≤11 |  | ≤7.8 |  | ≥85 |  | 6/8 | 0 |
+| `NR8040T100M` | Taiyo Yuden | 8040 | 10 | –/34/44.2 | ≤3.4 |  | ≤3.1 |  | ≥22 |  | 6/8 | 0 |
+| `NR8040T101M` | Taiyo Yuden | 8040 | 100 | –/290/377 | ≤1 |  | ≤1 |  | ≥6 |  | 6/8 | 0 |
+| `NR8040T150M` | Taiyo Yuden | 8040 | 15 | –/50/65 | ≤2.7 |  | ≤2.4 |  | ≥16 |  | 6/8 | 0 |
+| `NR8040T1R4N` | Taiyo Yuden | 8040 | 1.4 | –/7/9.1 | ≤9 |  | ≤7 |  | ≥63 |  | 6/8 | 0 |
+| `NR8040T220M` | Taiyo Yuden | 8040 | 22 | –/66/85.8 | ≤2.2 |  | ≤2.2 |  | ≥13 |  | 6/8 | 0 |
+| `NR8040T2R0N` | Taiyo Yuden | 8040 | 2 | –/9/11.7 | ≤7.4 |  | ≤6.3 |  | ≥50 |  | 6/8 | 0 |
+| `NR8040T330M` | Taiyo Yuden | 8040 | 33 | –/100/130 | ≤1.9 |  | ≤1.7 |  | ≥12 |  | 6/8 | 0 |
+| `NR8040T3R6N` | Taiyo Yuden | 8040 | 3.6 | –/15/19.5 | ≤5.3 |  | ≤4.9 |  | ≥34 |  | 6/8 | 0 |
+| `NR8040T470M` | Taiyo Yuden | 8040 | 47 | –/150/195 | ≤1.5 |  | ≤1.4 |  | ≥8 |  | 6/8 | 0 |
+| `NR8040T4R7N` | Taiyo Yuden | 8040 | 4.7 | –/18/23.4 | ≤4.7 |  | ≤4.1 |  | ≥30 |  | 6/8 | 0 |
+| `NR8040T680M` | Taiyo Yuden | 8040 | 68 | –/230/299 | ≤1.2 |  | ≤1.1 |  | ≥7 |  | 6/8 | 0 |
+| `NR8040T6R8N` | Taiyo Yuden | 8040 | 6.8 | –/25/32.5 | ≤4 |  | ≤3.7 |  | ≥24 |  | 6/8 | 0 |
+| `NRH2410T100MN` | Taiyo Yuden | 2410 | 10 | –/690/828 | 0.605 | ≤0.55 | 0.52 | ≤0.45 | ≥32 |  | 6/8 | 0 |
+| `NRH2410T150MN` | Taiyo Yuden | 2410 | 15 | –/1020/1224 | 0.52 | ≤0.47 | 0.43 | ≤0.37 | ≥27 |  | 6/8 | 0 |
+| `NRH2410T1R0NN4` | Taiyo Yuden | 2410 | 1 | –/70/84 | 1.95 | ≤1.8 | 1.64 | ≤1.41 | ≥106 |  | 6/8 | 0 |
+| `NRH2410T1R5MN` | Taiyo Yuden | 2410 | 1.5 | –/110/132 | 1.64 | ≤1.55 | 1.32 | ≤1.16 | ≥94 |  | 6/8 | 0 |
+| `NRH2410T220MN` | Taiyo Yuden | 2410 | 22 | –/1470/1764 | 0.405 | ≤0.39 | 0.34 | ≤0.3 | ≥22 |  | 6/8 | 0 |
+| `NRH2410T2R2MN` | Taiyo Yuden | 2410 | 2.2 | –/150/180 | 1.34 | ≤1.29 | 1.11 | ≤0.97 | ≥77 |  | 6/8 | 0 |
+| `NRH2410T3R3MN` | Taiyo Yuden | 2410 | 3.3 | –/220/264 | 1.14 | ≤1 | 0.89 | ≤0.77 | ≥56 |  | 6/8 | 0 |
+| `NRH2410T4R7MN` | Taiyo Yuden | 2410 | 4.7 | –/290/348 | 0.93 | ≤0.88 | 0.78 | ≤0.67 | ≥50 |  | 6/8 | 0 |
+| `NRH2410T6R8MN` | Taiyo Yuden | 2410 | 6.8 | –/410/492 | 0.765 | ≤0.75 | 0.65 | ≤0.57 | ≥43 |  | 6/8 | 0 |
+| `NRH2410TR68NN4` | Taiyo Yuden | 2410 | 0.68 | –/60/72 | 2.3 | ≤2.2 | 1.81 | ≤1.57 | ≥120 |  | 6/8 | 0 |
+| `NRH2412T100MNGH` | Taiyo Yuden | 2412 | 10 | –/600/720 | 0.9 | ≤0.81 | 0.51 | ≤0.45 | ≥29 |  | 6/8 | 0 |
+| `NRH2412T1R0NNGH` | Taiyo Yuden | 2412 | 1 | –/77/92.4 | 2.61 | ≤2.35 | 1.54 | ≤1.3 | ≥101 |  | 6/8 | 0 |
+| `NRH2412T1R5NNGH` | Taiyo Yuden | 2412 | 1.5 | –/100/120 | 2.29 | ≤2.1 | 1.39 | ≤1.15 | ≥89 |  | 6/8 | 0 |
+| `NRH2412T2R2MNGH` | Taiyo Yuden | NRH2412 | 2.2 | –/140/168 | 1.94 | ≤1.7 | 1.19 | ≤1 | ≥72 |  | 6/8 | 0 |
+| `NRH2412T3R3MNGH` | Taiyo Yuden | 2412 | 3.3 | –/225/270 | 1.6 | ≤1.4 | 0.89 | ≤0.75 | ≥56 |  | 6/8 | 0 |
+| `NRH2412T4R7MNGH` | Taiyo Yuden | 2412 | 4.7 | –/300/360 | 1.28 | ≤1.15 | 0.77 | ≤0.65 | ≥45 |  | 6/8 | 0 |
+| `NRH2412T6R8MNGH` | Taiyo Yuden | 2412 | 6.8 | –/420/504 | 1.1 | ≤0.95 | 0.635 | ≤0.55 | ≥34 |  | 6/8 | 0 |
+| `NRH2412TR47NNGJ` | Taiyo Yuden | 2412 | 0.47 | –/50/60 | 3.69 | ≤2.9 | 2.3 | ≤2.1 | ≥180 |  | 6/8 | 0 |
+| `NRH3010T100MN` | Taiyo Yuden | 3010 | 10 | –/350/420 | 0.65 | ≤0.6 | 0.78 | ≤0.62 | ≥34 |  | 6/8 | 0 |
+| `NRH3010T150MN` | Taiyo Yuden | 3010 | 15 | –/550/660 | 0.52 | ≤0.45 | 0.6 | ≤0.48 | ≥25 |  | 6/8 | 0 |
+| `NRH3010T1R2NN` | Taiyo Yuden | 3010 | 1.2 | –/65/78 | 1.74 | ≤1.7 | 1.85 | ≤1.48 | ≥120 |  | 6/8 | 0 |
+| `NRH3010T1R5NN` | Taiyo Yuden | 3010 | 1.5 | –/75/90 | 1.5 | ≤1.44 | 1.68 | ≤1.37 | ≥99 |  | 6/8 | 0 |
+| `NRH3010T220MN` | Taiyo Yuden | 3010 | 22 | –/770/924 | 0.44 | ≤0.38 | 0.51 | ≤0.41 | ≥22 |  | 6/8 | 0 |
+| `NRH3010T2R2MN` | Taiyo Yuden | 3010 | 2.2 | –/83/99.6 | 1.4 | ≤1.3 | 1.55 | ≤1.3 | ≥86 |  | 6/8 | 0 |
+| `NRH3010T330MN` | Taiyo Yuden | 3010 | 33 | –/1250/1500 | 0.36 | ≤0.29 | 0.44 | ≤0.35 | ≥20 |  | 6/8 | 0 |
+| `NRH3010T3R3MN` | Taiyo Yuden | 3010 | 3.3 | –/130/156 | 1.02 | ≤1 | 1.22 | ≤1.03 | ≥64 |  | 6/8 | 0 |
+| `NRH3010T470MN` | Taiyo Yuden | 3010 | 47 | –/2050/2460 | 0.3 | ≤0.25 | 0.32 | ≤0.285 | ≥17 |  | 6/8 | 0 |
+| `NRH3010T4R7MN` | Taiyo Yuden | 3010 | 4.7 | –/170/204 | 0.93 | ≤0.85 | 1.09 | ≤0.9 | ≥50 |  | 6/8 | 0 |
+| `NRH3010T6R8MN` | Taiyo Yuden | 3010 | 6.8 | –/250/300 | 0.75 | ≤0.7 | 0.92 | ≤0.745 | ≥44 |  | 6/8 | 0 |
+| `NRH3012T100MN` | Taiyo Yuden | 3012 | 10 | –/270/324 | 0.78 | ≤0.73 | 0.85 | ≤0.72 | ≥32 |  | 6/8 | 0 |
+| `NRH3012T150MN` | Taiyo Yuden | 3012 | 15 | –/450/540 | 0.65 | ≤0.53 | 0.68 | ≤0.57 | ≥26 |  | 6/8 | 0 |
+| `NRH3012T1R0NN` | Taiyo Yuden | 3012 | 1 | –/48/57.6 | 2.5 | ≤2.2 | 1.97 | ≤1.71 | ≥111 |  | 6/8 | 0 |
+| `NRH3012T1R5NN` | Taiyo Yuden | 3012 | 1.5 | –/55/66 | 1.9 | ≤1.7 | 1.75 | ≤1.6 | ≥95 |  | 6/8 | 0 |
+| `NRH3012T220MN` | Taiyo Yuden | 3012 | 22 | –/630/756 | 0.55 | ≤0.5 | 0.59 | ≤0.5 | ≥22 |  | 6/8 | 0 |
+| `NRH3012T2R2MN` | Taiyo Yuden | 3012 | 2.2 | –/75/90 | 1.75 | ≤1.5 | 1.6 | ≤1.37 | ≥78 |  | 6/8 | 0 |
+| `NRH3012T330MN` | Taiyo Yuden | 3012 | 33 | –/960/1152 | 0.43 | ≤0.36 | 0.51 | ≤0.45 | ≥18 |  | 6/8 | 0 |
+| `NRH3012T3R3MN` | Taiyo Yuden | 3012 | 3.3 | –/100/120 | 1.5 | ≤1.2 | 1.48 | ≤1.21 | ≥61 |  | 6/8 | 0 |
+| `NRH3012T470MN` | Taiyo Yuden | 3012 | 47 | –/1340/1608 | 0.38 | ≤0.28 | 0.43 | ≤0.38 | ≥16 |  | 6/8 | 0 |
+| `NRH3012T4R7MN` | Taiyo Yuden | 3012 | 4.7 | –/130/156 | 1.2 | ≤1 | 1.28 | ≤1.06 | ≥50 |  | 6/8 | 0 |
+| `NRH3012T6R8MN` | Taiyo Yuden | 3012 | 6.8 | –/190/228 | 0.91 | ≤0.85 | 1 | ≤0.89 | ≥43 |  | 6/8 | 0 |
+| `NRH3012TR47NN` | Taiyo Yuden | 3012 | 0.47 | –/33/39.6 | 3.2 | ≤2.6 | 2.28 | ≤1.9 | ≥160 |  | 6/8 | 0 |
+| `NRS2012T1R0NGJ` | Taiyo Yuden | 2012 | 1 | –/70/84 | 2.05 | ≤1.9 | 1.85 | ≤1.7 |  |  | 5/8 | 0 |
+| `NRS2012T1R5NGJ` | Taiyo Yuden | 2012 | 1.5 | –/90/108 | 1.8 | ≤1.65 | 1.65 | ≤1.5 |  |  | 5/8 | 0 |
+| `NRS2012T2R2MGJ` | Taiyo Yuden | 2012 | 2.2 | –/107/128.4 | 1.5 | ≤1.35 | 1.5 | ≤1.37 |  |  | 5/8 | 0 |
+| `NRS2012T3R3MGJ` | Taiyo Yuden | 2012 | 3.3 | –/190/228 | 1.15 | ≤1 | 1.1 | ≤1.02 |  |  | 5/8 | 0 |
+| `NRS2012T4R7MGJ` | Taiyo Yuden | 2012 | 4.7 | –/241/289.2 | 1.05 | ≤0.9 | 1 | ≤0.91 |  |  | 5/8 | 0 |
+| `NRS3015T100MNGH` | Taiyo Yuden | 3015 | 10 | –/220/264 | 0.75 | ≤0.7 | 0.84 | ≤0.71 | ≥28 |  | 6/8 | 0 |
+| `NRS3015T150MNGH` | Taiyo Yuden | 3015 | 15 | –/325/390 | 0.68 | ≤0.58 | 0.76 | ≤0.68 | ≥23 |  | 6/8 | 0 |
+| `NRS3015T1R0NNGH` | Taiyo Yuden | 3015 | 1 | –/30/36 | 2.4 | ≤2.1 | 2.35 | ≤2.1 | ≥100 |  | 6/8 | 0 |
+| `NRS3015T1R5NNGH` | Taiyo Yuden | 3015 | 1.5 | –/38/45.6 | 2.1 | ≤1.8 | 2.1 | ≤1.82 | ≥87 |  | 6/8 | 0 |
+| `NRS3015T220MNGH` | Taiyo Yuden | 3015 | 22 | –/520/624 | 0.54 | ≤0.47 | 0.53 | ≤0.47 | ≥20 |  | 6/8 | 0 |
+| `NRS3015T2R2MNGH` | Taiyo Yuden | NRS3015 | 2.2 | –/58/69.6 | 1.7 | ≤1.48 | 1.8 | ≤1.5 | ≥64 |  | 6/8 | 0 |
+| `NRS3015T330MNGH` | Taiyo Yuden | 3015 | 33 | –/780/936 | 0.44 | ≤0.4 | 0.49 | ≤0.44 | ≥18 |  | 6/8 | 0 |
+| `NRS3015T3R3MNGH` | Taiyo Yuden | 3015 | 3.3 | –/78/93.6 | 1.4 | ≤1.21 | 1.5 | ≤1.23 | ≥49 |  | 6/8 | 0 |
+| `NRS3015T470MNGH` | Taiyo Yuden | 3015 | 47 | –/1100/1320 | 0.38 | ≤0.325 | 0.38 | ≤0.35 | ≥17 |  | 6/8 | 0 |
+| `NRS3015T4R7MNGH` | Taiyo Yuden | 3015 | 4.7 | –/120/144 | 1.1 | ≤1.02 | 1.3 | ≤1.04 | ≥40 |  | 6/8 | 0 |
+| `NRS3015T6R8MNGH` | Taiyo Yuden | 3015 | 6.8 | –/160/192 | 0.92 | ≤0.87 | 1.1 | ≤0.88 | ≥36 |  | 6/8 | 0 |
+| `NRS4010T100MDGG` | Taiyo Yuden | 4010 | 10 | –/300/360 | 0.76 | ≤0.62 | 0.86 | ≤0.75 | ≥31 |  | 6/8 | 0 |
+| `NRS4010T150MDGG` | Taiyo Yuden | 4010 | 15 | –/430/516 | 0.635 | ≤0.54 | 0.7 | ≤0.6 | ≥24 |  | 6/8 | 0 |
+| `NRS4010T1R0NDGG` | Taiyo Yuden | 4010 | 1 | –/56/67.2 | 2.28 | ≤2 | 2.39 | ≤1.9 | ≥116 |  | 6/8 | 0 |
+| `NRS4010T220MDGG` | Taiyo Yuden | 4010 | 22 | –/570/684 | 0.54 | ≤0.45 | 0.6 | ≤0.5 | ≥19 |  | 6/8 | 0 |
+| `NRS4010T2R2MDGG` | Taiyo Yuden | 4010 | 2.2 | –/85/102 | 1.61 | ≤1.2 | 1.8 | ≤1.5 | ≥73 |  | 6/8 | 0 |
+| `NRS4010T330MDGG` | Taiyo Yuden | 4010 | 33 | –/900/1080 | 0.44 | ≤0.35 | 0.46 | ≤0.4 | ≥15 |  | 6/8 | 0 |
+| `NRS4010T3R3MDGG` | Taiyo Yuden | 4010 | 3.3 | –/100/120 | 1.3 | ≤1.1 | 1.7 | ≤1.4 | ≥58 |  | 6/8 | 0 |
+| `NRS4010T470MDGG` | Taiyo Yuden | 4010 | 47 | –/1250/1500 | 0.35 | ≤0.3 | 0.37 | ≤0.35 | ≥13 |  | 6/8 | 0 |
+| `NRS4010T4R7MDGG` | Taiyo Yuden | 4010 | 4.7 | –/140/168 | 1.1 | ≤0.95 | 1.45 | ≤1.2 | ≥47 |  | 6/8 | 0 |
+| `NRS4010T6R8MDGG` | Taiyo Yuden | 4010 | 6.8 | –/200/240 | 0.89 | ≤0.8 | 1.2 | ≤1 | ≥38 |  | 6/8 | 0 |
+| `NRS4012T100MDGJ` | Taiyo Yuden | 4012 | 10 | –/170/204 | 0.99 | ≤0.8 | 1.2 | ≤1.1 | ≥30 |  | 6/8 | 0 |
+| `NRS4012T150MDGJ` | Taiyo Yuden | 4012 | 15 | –/260/312 | 0.82 | ≤0.65 | 0.84 | ≤0.75 | ≥24 |  | 6/8 | 0 |
+| `NRS4012T1R0NDGG` | Taiyo Yuden | 4012 | 1 | –/42/50.4 | 2.9 | ≤2.8 | 2.67 | ≤2.2 | ≥100 |  | 6/8 | 0 |
+| `NRS4012T1R5NDGG` | Taiyo Yuden | 4012 | 1.5 | –/51/61.2 | 2.5 | ≤2.3 | 2.43 | ≤2 | ≥90 |  | 6/8 | 0 |
+| `NRS4012T220MDGJ` | Taiyo Yuden | NRS4012 | 22 | –/400/480 | 0.62 | ≤0.5 | 0.65 | ≤0.62 | ≥18 |  | 6/8 | 0 |
+| `NRS4012T2R2MDGJ` | Taiyo Yuden | 4012 | 2.2 | –/60/72 | 1.95 | ≤1.65 | 2.1 | ≤1.9 | ≥70 |  | 6/8 | 0 |
+| `NRS4012T330MDGJ` | Taiyo Yuden | 4012 | 33 | –/600/720 | 0.5 | ≤0.4 | 0.53 | ≤0.48 | ≥15 |  | 6/8 | 0 |
+| `NRS4012T3R3MDGJ` | Taiyo Yuden | 4012 | 3.3 | –/70/84 | 1.7 | ≤1.4 | 1.88 | ≤1.7 | ≥60 |  | 6/8 | 0 |
+| `NRS4012T470MDGJ` | Taiyo Yuden | 4012 | 47 | –/770/924 | 0.43 | ≤0.35 | 0.47 | ≤0.42 | ≥12 |  | 6/8 | 0 |
+| `NRS4012T4R7MDGJ` | Taiyo Yuden | 4012 | 4.7 | –/95/114 | 1.32 | ≤1.2 | 1.57 | ≤1.5 | ≥45 |  | 6/8 | 0 |
+| `NRS4012T6R8MDGJ` | Taiyo Yuden | 4012 | 6.8 | –/125/150 | 1.17 | ≤0.9 | 1.4 | ≤1.3 | ≥35 |  | 6/8 | 0 |
+| `NRS4018T100MDGJ` | Taiyo Yuden | NRS4018 | 10 | –/150/180 | 1.44 | ≤1.3 | 1.25 | ≤1.2 | ≥25 |  | 6/8 | 0 |
+| `NRS4018T101MDGJ` | Taiyo Yuden | 4018 | 100 | –/1450/1740 | 0.49 | ≤0.42 | 0.33 | ≤0.28 | ≥6.5 |  | 6/8 | 0 |
+| `NRS4018T150MDGJ` | Taiyo Yuden | 4018 | 15 | –/210/252 | 1.15 | ≤1.1 | 0.915 | ≤0.85 | ≥18 |  | 6/8 | 0 |
+| `NRS4018T151MDGJ` | Taiyo Yuden | 4018 | 150 | –/2300/2760 | 0.39 | ≤0.34 | 0.28 | ≤0.22 | ≥5.5 |  | 6/8 | 0 |
+| `NRS4018T1R0NDGJ` | Taiyo Yuden | 4018 | 1 | –/27/32.4 | 4.59 | ≤4 | 3.72 | ≤3.2 | ≥90 |  | 6/8 | 0 |
+| `NRS4018T1R5NDGJ` | Taiyo Yuden | 4018 | 1.5 | –/37/44.4 | 3.75 | ≤3.3 | 3 | ≤2.4 | ≥75 |  | 6/8 | 0 |
+| `NRS4018T220MDGJ` | Taiyo Yuden | NRS4018 | 22 | –/290/348 | 0.92 | ≤0.9 | 0.81 | ≤0.72 | ≥15 |  | 6/8 | 0 |
+| `NRS4018T221MDGJ` | Taiyo Yuden | 4018 | 220 | –/3800/4560 | 0.31 | ≤0.275 | 0.21 | ≤0.17 | ≥4 |  | 6/8 | 0 |
+| `NRS4018T2R2MDGJ` | Taiyo Yuden | NRS4018 | 2.2 | –/42/50.4 | 3.11 | ≤3 | 2.59 | ≤2.2 | ≥60 |  | 6/8 | 0 |
+| `NRS4018T330MDGJ` | Taiyo Yuden | 4018 | 33 | –/460/552 | 0.83 | ≤0.7 | 0.63 | ≤0.55 | ≥12 |  | 6/8 | 0 |
+| `NRS4018T3R3MDGJ` | Taiyo Yuden | NRS4018 | 3.3 | –/55/66 | 2.56 | ≤2.3 | 2.24 | ≤2 | ≥45 |  | 6/8 | 0 |
+| `NRS4018T470MDGJ` | Taiyo Yuden | 4018 | 47 | –/650/780 | 0.7 | ≤0.6 | 0.52 | ≤0.44 | ≥10 |  | 6/8 | 0 |
+| `NRS4018T4R7MDGJ` | Taiyo Yuden | NRS4018 | 4.7 | –/70/84 | 2.33 | ≤2 | 1.88 | ≤1.7 | ≥35 |  | 6/8 | 0 |
+| `NRS4018T680MDGJ` | Taiyo Yuden | 4018 | 68 | –/1000/1200 | 0.6 | ≤0.52 | 0.4 | ≤0.32 | ≥8.3 |  | 6/8 | 0 |
+| `NRS4018T6R8MDGJ` | Taiyo Yuden | 4018 | 6.8 | –/98/117.6 | 1.82 | ≤1.6 | 1.69 | ≤1.45 | ≥30 |  | 6/8 | 0 |
+| `NRS5010T100MMGF` | Taiyo Yuden | 5010 | 10 | –/250/300 | 0.97 | ≤0.85 | 0.95 | ≤0.9 | ≥23 |  | 6/8 | 0 |
+| `NRS5010T150MMGF` | Taiyo Yuden | 5010 | 15 | –/400/480 | 0.74 | ≤0.68 | 0.7 | ≤0.65 | ≥19 |  | 6/8 | 0 |
+| `NRS5010T1R0NMGF` | Taiyo Yuden | 5010 | 1 | –/70/84 | 2.51 | ≤2.35 | 2 | ≤1.75 | ≥95 |  | 6/8 | 0 |
+| `NRS5010T220MMGF` | Taiyo Yuden | 5010 | 22 | –/600/720 | 0.62 | ≤0.55 | 0.56 | ≤0.45 | ≥15 |  | 6/8 | 0 |
+| `NRS5010T2R2NMGF` | Taiyo Yuden | 5010 | 2.2 | –/105/126 | 1.71 | ≤1.5 | 1.6 | ≤1.4 | ≥65 |  | 6/8 | 0 |
+| `NRS5010T3R3MMGF` | Taiyo Yuden | 5010 | 3.3 | –/125/150 | 1.53 | ≤1.4 | 1.52 | ≤1.25 | ≥42 |  | 6/8 | 0 |
+| `NRS5010T4R7MMGF` | Taiyo Yuden | 5010 | 4.7 | –/145/174 | 1.34 | ≤1.2 | 1.39 | ≤1.15 | ≥37 |  | 6/8 | 0 |
+| `NRS5010T6R8MMGF` | Taiyo Yuden | 5010 | 6.8 | –/185/222 | 1.12 | ≤1 | 1.21 | ≤1 | ≥33 |  | 6/8 | 0 |
+| `NRS5012T100MMGF` | Taiyo Yuden | 5012 | 10 | –/420/504 | 1.55 | ≤1.4 | 1 | ≤0.85 | ≥26 |  | 6/8 | 0 |
+| `NRS5012T150MMGF` | Taiyo Yuden | 5012 | 15 | –/670/804 | 1.24 | ≤1.2 | 0.74 | ≤0.64 | ≥22 |  | 6/8 | 0 |
+| `NRS5012T1R0NMGF` | Taiyo Yuden | 5012 | 1 | –/53/63.6 | 4.67 | ≤4.5 | 2.75 | ≤2.3 | ≥100 |  | 6/8 | 0 |
+| `NRS5012T1R5NMGF` | Taiyo Yuden | 5012 | 1.5 | –/70/84 | 3.97 | ≤3.8 | 2.47 | ≤2.2 | ≥86 |  | 6/8 | 0 |
+| `NRS5012T2R2MMGF` | Taiyo Yuden | 5012 | 2.2 | –/85/102 | 3.51 | ≤3.1 | 2.3 | ≤2 | ≥70 |  | 6/8 | 0 |
+| `NRS5012T3R3MMGF` | Taiyo Yuden | 5012 | 3.3 | –/160/192 | 2.58 | ≤2.4 | 1.65 | ≤1.45 | ≥48 |  | 6/8 | 0 |
+| `NRS5012T4R7MMGF` | Taiyo Yuden | 5012 | 4.7 | –/180/216 | 2.32 | ≤2.2 | 1.56 | ≤1.4 | ≥40 |  | 6/8 | 0 |
+| `NRS5012T6R8MMGF` | Taiyo Yuden | 5012 | 6.8 | –/260/312 | 1.95 | ≤1.7 | 1.26 | ≤1.1 | ≥36 |  | 6/8 | 0 |
+| `NRS5014T100MMGG` | Taiyo Yuden | 5014 | 10 | –/200/240 | 1.6 | ≤1.4 | 1.25 | ≤1.05 | ≥27 |  | 6/8 | 0 |
+| `NRS5014T150MMGG` | Taiyo Yuden | 5014 | 15 | –/320/384 | 1.3 | ≤1.1 | 0.79 | ≤0.65 | ≥20 |  | 6/8 | 0 |
+| `NRS5014T1R2NMGG` | Taiyo Yuden | 5014 | 1.2 | –/45/54 | 4.2 | ≤3.8 | 3 | ≤2.4 | ≥86 |  | 6/8 | 0 |
+| `NRS5014T220MMGG` | Taiyo Yuden | 5014 | 22 | –/450/540 | 1 | ≤0.9 | 0.66 | ≤0.55 | ≥16 |  | 6/8 | 0 |
+| `NRS5014T2R2NMGG` | Taiyo Yuden | 5014 | 2.2 | –/65/78 | 3.1 | ≤2.8 | 2.4 | ≤2 | ≥56 |  | 6/8 | 0 |
+| `NRS5014T3R3NMGG` | Taiyo Yuden | 5014 | 3.3 | –/80/96 | 2.65 | ≤2.35 | 2.2 | ≤1.7 | ≥48 |  | 6/8 | 0 |
+| `NRS5014T4R7NMGG` | Taiyo Yuden | 5014 | 4.7 | –/100/120 | 2.4 | ≤2.05 | 1.9 | ≤1.4 | ≥41 |  | 6/8 | 0 |
+| `NRS5014T6R8MMGG` | Taiyo Yuden | 5014 | 6.8 | –/150/180 | 1.85 | ≤1.6 | 1.45 | ≤1.2 | ≥33 |  | 6/8 | 0 |
+| `NRS5014TR47NMGG` | Taiyo Yuden | 5014 | 0.47 | –/25/30 | 6.4 | ≤5.8 | 3.47 | ≤3.3 | ≥185 |  | 6/8 | 0 |
+| `NRS5020T100MMGJ` | Taiyo Yuden | NRS5020 | 10 | –/120/144 | 1.48 | ≤1.3 | 1.85 | ≤1.45 | ≥24 |  | 6/8 | 0 |
+| `NRS5020T101MMGJ` | Taiyo Yuden | 5020 | 100 | –/850/1020 | 0.51 | ≤0.42 | 0.45 | ≤0.4 | ≥7 |  | 6/8 | 0 |
+| `NRS5020T150MMGJ` | Taiyo Yuden | 5020 | 15 | –/165/198 | 1.26 | ≤1.1 | 1.48 | ≤1.2 | ≥20 |  | 6/8 | 0 |
+| `NRS5020T1R0NMGJ` | Taiyo Yuden | 5020 | 1 | –/21/25.2 | 4.5 | ≤4 | 3.71 | ≤3.6 | ≥81 |  | 6/8 | 0 |
+| `NRS5020T1R5NMGJ` | Taiyo Yuden | 5020 | 1.5 | –/26/31.2 | 3.8 | ≤3.35 | 3.54 | ≤3.2 | ≥68 |  | 6/8 | 0 |
+| `NRS5020T220MMGJ` | Taiyo Yuden | 5020 | 22 | –/260/312 | 1.1 | ≤0.9 | 1.23 | ≤1 | ≥17 |  | 6/8 | 0 |
+| `NRS5020T2R2NMGJ` | Taiyo Yuden | 5020 | 2.2 | –/35/42 | 3.2 | ≤2.9 | 3.2 | ≤2.9 | ≥57 |  | 6/8 | 0 |
+| `NRS5020T3R3NMGJ` | Taiyo Yuden | 5020 | 3.3 | –/48/57.6 | 2.7 | ≤2.4 | 3.08 | ≤2.4 | ≥46 |  | 6/8 | 0 |
+| `NRS5020T470MMGJ` | Taiyo Yuden | 5020 | 47 | –/435/522 | 0.75 | ≤0.63 | 0.61 | ≤0.56 | ≥12 |  | 6/8 | 0 |
+| `NRS5020T4R7MMGJ` | Taiyo Yuden | 5020 | 4.7 | –/60/72 | 2.27 | ≤2 | 2.37 | ≤2 | ≥37 |  | 6/8 | 0 |
+| `NRS5020T6R8MMGJ` | Taiyo Yuden | 5020 | 6.8 | –/90/108 | 1.85 | ≤1.6 | 2.2 | ≤1.65 | ≥30 |  | 6/8 | 0 |
+| `NRS5020TR47NMGJ` | Taiyo Yuden | 5020 | 0.47 | –/12/14.4 | 6.9 | ≤6.1 | 5.8 | ≤5 | ≥230 |  | 6/8 | 0 |
+| `NRS5024T100MMGJ` | Taiyo Yuden | 5024 | 10 | –/125/150 | 2.1 | ≤1.7 | 1.46 | ≤1.2 | ≥21 |  | 6/8 | 0 |
+| `NRS5024T150MMGJ` | Taiyo Yuden | 5024 | 15 | –/170/204 | 1.75 | ≤1.4 | 1.25 | ≤1 | ≥18 |  | 6/8 | 0 |
+| `NRS5024T1R0NMGJ` | Taiyo Yuden | 5024 | 1 | –/16/19.2 | 6.8 | ≤5.8 | 4.9 | ≤4.4 | ≥85 |  | 6/8 | 0 |
+| `NRS5024T1R5NMGJ` | Taiyo Yuden | 5024 | 1.5 | –/22/26.4 | 5.8 | ≤5.2 | 4.3 | ≤3.6 | ≥67 |  | 6/8 | 0 |
+| `NRS5024T220MMGJ` | Taiyo Yuden | 5024 | 22 | –/230/276 | 1.45 | ≤1.2 | 0.9 | ≤0.82 | ≥15 |  | 6/8 | 0 |
+| `NRS5024T2R2NMGJ` | Taiyo Yuden | 5024 | 2.2 | –/29/34.8 | 4.8 | ≤4.1 | 3.6 | ≤3.1 | ≥51 |  | 6/8 | 0 |
+| `NRS5024T330MMGJ` | Taiyo Yuden | 5024 | 33 | –/370/444 | 1.2 | ≤1 | 0.7 | ≤0.63 | ≥11 |  | 6/8 | 0 |
+| `NRS5024T3R3NMGJ` | Taiyo Yuden | 5024 | 3.3 | –/43/51.6 | 3.7 | ≤3.1 | 2.75 | ≤2.4 | ≥41 |  | 6/8 | 0 |
+| `NRS5024T4R7MMGJ` | Taiyo Yuden | 5024 | 4.7 | –/55/66 | 3.4 | ≤2.7 | 2.4 | ≤2 | ≥37 |  | 6/8 | 0 |
+| `NRS5024T6R8MMGJ` | Taiyo Yuden | 5024 | 6.8 | –/80/96 | 2.75 | ≤2.2 | 1.8 | ≤1.6 | ≥28 |  | 6/8 | 0 |
+| `NRS5030T100MMGJ` | Taiyo Yuden | 5030 | 10 | –/70/91 | 2.3 | ≤2.1 | 2 | ≤1.7 | ≥20 |  | 6/8 | 0 |
+| `NRS5030T150MMGJ` | Taiyo Yuden | 5030 | 15 | –/125/162.5 | 1.8 | ≤1.6 | 1.55 | ≤1.4 | ≥14 |  | 6/8 | 0 |
+| `NRS5030T1R0NMGJ` | Taiyo Yuden | NRS5030 | 1 | –/15/19.5 | 7.4 | ≤6.6 | 4.9 | ≤4 | ≥110 |  | 6/8 | 0 |
+| `NRS5030T220MMGJ` | Taiyo Yuden | 5030 | 22 | –/180/234 | 1.5 | ≤1.4 | 1.2 | ≤1.05 | ≥13 |  | 6/8 | 0 |
+| `NRS5030T2R2NMGJ` | Taiyo Yuden | NRS5030 | 2.2 | –/23/29.9 | 5 | ≤4.2 | 4.1 | ≤3.5 | ≥46 |  | 6/8 | 0 |
+| `NRS5030T330MMGJ` | Taiyo Yuden | 5030 | 33 | –/225/292.5 | 1.25 | ≤1.15 | 0.95 | ≤0.8 | ≥10 |  | 6/8 | 0 |
+| `NRS5030T3R3MMGJ` | Taiyo Yuden | NRS5030 | 3.3 | –/30/39 | 3.9 | ≤3.6 | 3.6 | ≤3 | ≥36 |  | 6/8 | 0 |
+| `NRS5030T470MMGJ` | Taiyo Yuden | 5030 | 47 | –/325/422.5 | 1.05 | ≤0.95 | 0.8 | ≤0.7 | ≥9 |  | 6/8 | 0 |
+| `NRS5030T4R7MMGJ` | Taiyo Yuden | 5030 | 4.7 | –/35/45.5 | 3.5 | ≤3.1 | 3 | ≤2.6 | ≥31 |  | 6/8 | 0 |
+| `NRS5030T6R8MMGJ` | Taiyo Yuden | 5030 | 6.8 | –/52/67.6 | 2.8 | ≤2.5 | 2.5 | ≤2.3 | ≥22 |  | 6/8 | 0 |
+| `NRS5030TR47NMGJ` | Taiyo Yuden | 5030 | 0.47 | –/10/13 | 9.4 | ≤9 | 5.9 | ≤5 | ≥185 |  | 6/8 | 0 |
+| `NRS5040T100MMGJ` | Taiyo Yuden | 5040 | 10 | –/56/72.8 | 2.47 | ≤2.3 | 2.21 | ≤2.1 | ≥18 |  | 6/8 | 0 |
+| `NRS5040T150MMGJ` | Taiyo Yuden | 5040 | 15 | –/80/104 | 2.15 | ≤2 | 1.92 | ≤1.8 | ≥13 |  | 6/8 | 0 |
+| `NRS5040T1R5NMGJ` | Taiyo Yuden | 5040 | 1.5 | –/17/22.1 | 6.53 | ≤6.4 | 4.73 | ≤4.5 | ≥60 |  | 6/8 | 0 |
+| `NRS5040T220MMGK` | Taiyo Yuden | 5040 | 22 | –/126/163.8 | 1.58 | ≤1.5 | 1.47 | ≤1.4 | ≥9 |  | 6/8 | 0 |
+| `NRS5040T2R2NMGJ` | Taiyo Yuden | 5040 | 2.2 | –/22/28.6 | 5.25 | ≤5 | 4.08 | ≤3.7 | ≥42 |  | 6/8 | 0 |
+| `NRS5040T330MMGJ` | Taiyo Yuden | 5040 | 33 | –/180/234 | 1.39 | ≤1.3 | 1.27 | ≤1.2 | ≥7 |  | 6/8 | 0 |
+| `NRS5040T3R3NMGJ` | Taiyo Yuden | NRS5040 | 3.3 | –/27/35.1 | 4.28 | ≤4 | 3.77 | ≤3.3 | ≥32 |  | 6/8 | 0 |
+| `NRS5040T470MMGJ` | Taiyo Yuden | 5040 | 47 | –/310/403 | 1.15 | ≤1.1 | 0.95 | ≤0.9 | ≥6 |  | 6/8 | 0 |
+| `NRS5040T4R7NMGK` | Taiyo Yuden | 5040 | 4.7 | –/29/37.7 | 3.47 | ≤3.3 | 3.5 | ≤3.1 | ≥28 |  | 6/8 | 0 |
+| `NRS5040T6R8MMGJ` | Taiyo Yuden | 5040 | 6.8 | –/49/63.7 | 2.91 | ≤2.8 | 2.47 | ≤2.4 | ≥21 |  | 6/8 | 0 |
+| `NRS6010T100MMGF` | Taiyo Yuden | 6010 | 10 | –/270/324 | 1.1 | ≤1 | 1.2 | ≤1.1 | ≥25 |  | 6/8 | 0 |
+| `NRS6010T1R5MMGF` | Taiyo Yuden | 6010 | 1.5 | –/90/108 | 2.65 | ≤2.4 | 2.15 | ≤1.9 | ≥77 |  | 6/8 | 0 |
+| `NRS6010T220MMGF` | Taiyo Yuden | 6010 | 22 | –/580/696 | 0.72 | ≤0.65 | 0.74 | ≤0.7 | ≥12 |  | 6/8 | 0 |
+| `NRS6010T2R2MMGF` | Taiyo Yuden | 6010 | 2.2 | –/110/132 | 2.12 | ≤1.9 | 1.95 | ≤1.7 | ≥56 |  | 6/8 | 0 |
+| `NRS6010T3R3MMGF` | Taiyo Yuden | 6010 | 3.3 | –/135/162 | 1.75 | ≤1.6 | 1.75 | ≤1.5 | ≥42 |  | 6/8 | 0 |
+| `NRS6010T4R7MMGF` | Taiyo Yuden | 6010 | 4.7 | –/165/198 | 1.47 | ≤1.3 | 1.6 | ≤1.4 | ≥36 |  | 6/8 | 0 |
+| `NRS6010T6R8MMGF` | Taiyo Yuden | 6010 | 6.8 | –/220/264 | 1.3 | ≤1.2 | 1.32 | ≤1.2 | ≥30 |  | 6/8 | 0 |
+| `NRS6012T100MMGJ` | Taiyo Yuden | 6012 | 10 | –/200/240 | 1.4 | ≤1 | 1.38 | ≤1.2 | ≥22 |  | 6/8 | 0 |
+| `NRS6012T101MMGJ` | Taiyo Yuden | 6012 | 100 | –/1670/2004 | 0.49 | ≤0.35 | 0.38 | ≤0.32 | ≥1 |  | 6/8 | 0 |
+| `NRS6012T150MMGJ` | Taiyo Yuden | 6012 | 15 | –/295/354 | 1.1 | ≤0.8 | 0.95 | ≤0.8 | ≥18 |  | 6/8 | 0 |
+| `NRS6012T1R0NMGJ` | Taiyo Yuden | 6012 | 1 | –/50/60 | 3.9 | ≤3 | 2.7 | ≤2.4 | ≥95 |  | 6/8 | 0 |
+| `NRS6012T1R5NMGG` | Taiyo Yuden | 6012 | 1.5 | –/67/80.4 | 3.5 | ≤2.6 | 2.3 | ≤2.1 | ≥69 |  | 6/8 | 0 |
+| `NRS6012T220MMGJ` | Taiyo Yuden | 6012 | 22 | –/465/558 | 0.9 | ≤0.76 | 0.75 | ≤0.65 | ≥12 |  | 6/8 | 0 |
+| `NRS6012T2R5NMGG` | Taiyo Yuden | 6012 | 2.5 | –/90/108 | 2.9 | ≤2.1 | 2.1 | ≤1.8 | ≥45 |  | 6/8 | 0 |
+| `NRS6012T330MMGJ` | Taiyo Yuden | 6012 | 33 | –/580/696 | 0.8 | ≤0.59 | 0.67 | ≤0.55 | ≥8 |  | 6/8 | 0 |
+| `NRS6012T3R3NMGG` | Taiyo Yuden | 6012 | 3.3 | –/105/126 | 2.5 | ≤1.8 | 1.95 | ≤1.7 | ≥42 |  | 6/8 | 0 |
+| `NRS6012T470MMGJ` | Taiyo Yuden | 6012 | 47 | –/965/1158 | 0.63 | ≤0.52 | 0.54 | ≤0.46 | ≥6 |  | 6/8 | 0 |
+| `NRS6012T4R7MMGG` | Taiyo Yuden | 6012 | 4.7 | –/125/150 | 2.1 | ≤1.6 | 1.75 | ≤1.55 | ≥36 |  | 6/8 | 0 |
+| `NRS6012T5R3MMGJ` | Taiyo Yuden | 6012 | 5.3 | –/125/150 | 1.75 | ≤1.5 | 1.75 | ≤1.55 | ≥34 |  | 6/8 | 0 |
+| `NRS6012T680MMGJ` | Taiyo Yuden | 6012 | 68 | –/1160/1392 | 0.56 | ≤0.44 | 0.45 | ≤0.41 | ≥3 |  | 6/8 | 0 |
+| `NRS6012T6R8MMGJ` | Taiyo Yuden | 6012 | 6.8 | –/165/198 | 1.6 | ≤1.3 | 1.6 | ≤1.35 | ≥30 |  | 6/8 | 0 |
+| `NRS6014T100MMGG` | Taiyo Yuden | 6014 | 10 | –/140/168 | 1.54 | ≤1.4 | 1.5 | ≤1.4 | ≥24 |  | 6/8 | 0 |
+| `NRS6014T150MMGG` | Taiyo Yuden | 6014 | 15 | –/210/252 | 1.3 | ≤1.15 | 1.28 | ≤1.2 | ≥20 |  | 6/8 | 0 |
+| `NRS6014T1R2NMGG` | Taiyo Yuden | 6014 | 1.2 | –/42/50.4 | 4.4 | ≤4 | 3.2 | ≤2.75 | ≥77 |  | 6/8 | 0 |
+| `NRS6014T220MMGG` | Taiyo Yuden | 6014 | 22 | –/300/360 | 1.1 | ≤0.95 | 1.09 | ≤1 | ≥16 |  | 6/8 | 0 |
+| `NRS6014T2R2NMGG` | Taiyo Yuden | 6014 | 2.2 | –/55/66 | 3.5 | ≤3 | 2.6 | ≤2.3 | ≥61 |  | 6/8 | 0 |
+| `NRS6014T3R3NMGG` | Taiyo Yuden | 6014 | 3.3 | –/75/90 | 2.6 | ≤2.5 | 2.2 | ≤2 | ≥41 |  | 6/8 | 0 |
+| `NRS6014T4R7MMGG` | Taiyo Yuden | 6014 | 4.7 | –/90/108 | 2.17 | ≤2 | 1.95 | ≤1.9 | ≥36 |  | 6/8 | 0 |
+| `NRS6014T6R8MMGG` | Taiyo Yuden | 6014 | 6.8 | –/115/138 | 1.88 | ≤1.7 | 1.7 | ≤1.65 | ≥30 |  | 6/8 | 0 |
+| `NRS6020T0R8NMGG` | Taiyo Yuden | 6020 | 0.8 | –/20/24 | 7.4 | ≤6.4 | 4.8 | ≤4.1 | ≥110 |  | 6/8 | 0 |
+| `NRS6020T100MMGG` | Taiyo Yuden | 6020 | 10 | –/125/150 | 2.24 | ≤1.9 | 1.7 | ≤1.5 | ≥18 |  | 6/8 | 0 |
+| `NRS6020T1R5NMGJ` | Taiyo Yuden | 6020 | 1.5 | –/26/31.2 | 5.3 | ≤4.3 | 4.2 | ≤3.6 | ≥93 |  | 6/8 | 0 |
+| `NRS6020T220MMGG` | Taiyo Yuden | 6020 | 22 | –/290/348 | 1.47 | ≤1.25 | 1.1 | ≤0.95 | ≥11 |  | 6/8 | 0 |
+| `NRS6020T2R2NMGJ` | Taiyo Yuden | 6020 | 2.2 | –/34/40.8 | 4 | ≤3.2 | 3.4 | ≤2.9 | ≥73 |  | 6/8 | 0 |
+| `NRS6020T3R3NMGJ` | Taiyo Yuden | 6020 | 3.3 | –/40/48 | 3.4 | ≤2.8 | 3.1 | ≤2.75 | ≥55 |  | 6/8 | 0 |
+| `NRS6020T4R7NMGJ` | Taiyo Yuden | 6020 | 4.7 | –/58/69.6 | 2.8 | ≤2.4 | 2.5 | ≤2.15 | ≥43 |  | 6/8 | 0 |
+| `NRS6020T6R8NMGJ` | Taiyo Yuden | 6020 | 6.8 | –/85/102 | 2.6 | ≤2 | 2.1 | ≤1.8 | ≥30 |  | 6/8 | 0 |
+| `NRS6028T0R9NMGJ` | Taiyo Yuden | 6028 | 0.9 | –/13/16.9 | 7.9 | ≤6.7 | 5.2 | ≤4.6 | ≥90 |  | 6/8 | 0 |
+| `NRS6028T100MMGK` | Taiyo Yuden | 6028 | 10 | –/65/84.5 | 2.2 | ≤1.9 | 2.2 | ≤1.9 | ≥20 |  | 6/8 | 0 |
+| `NRS6028T101MMGJ` | Taiyo Yuden | 6028 | 100 | –/600/780 | 0.75 | ≤0.65 | 0.75 | ≤0.66 | ≥3 |  | 6/8 | 0 |
+| `NRS6028T150MMGJ` | Taiyo Yuden | 6028 | 15 | –/95/123.5 | 1.9 | ≤1.6 | 1.9 | ≤1.8 | ≥17 |  | 6/8 | 0 |
+| `NRS6028T1R5NMGJ` | Taiyo Yuden | 6028 | 1.5 | –/16/20.8 | 6.1 | ≤5.1 | 4.7 | ≤4.2 | ≥78 |  | 6/8 | 0 |
+| `NRS6028T220MMGJ` | Taiyo Yuden | 6028 | 22 | –/135/175.5 | 1.6 | ≤1.3 | 1.6 | ≤1.4 | ≥12 |  | 6/8 | 0 |
+| `NRS6028T2R2NMGJ` | Taiyo Yuden | 6028 | 2.2 | –/20/26 | 5.1 | ≤4.2 | 4.2 | ≤3.7 | ≥68 |  | 6/8 | 0 |
+| `NRS6028T330MMGJ` | Taiyo Yuden | 6028 | 33 | –/220/286 | 1.3 | ≤1.1 | 1.25 | ≤1.1 | ≥10 |  | 6/8 | 0 |
+| `NRS6028T3R0NMGJ` | Taiyo Yuden | 6028 | 3 | –/23/29.9 | 4.3 | ≤3.6 | 3.9 | ≤3.4 | ≥55 |  | 6/8 | 0 |
+| `NRS6028T470MMGJ` | Taiyo Yuden | 6028 | 47 | –/300/390 | 1.15 | ≤1 | 1.05 | ≤0.92 | ≥8 |  | 6/8 | 0 |
+| `NRS6028T4R7MMGK` | Taiyo Yuden | 6028 | 4.7 | –/31/40.3 | 3.3 | ≤2.7 | 3.4 | ≤3 | ≥39 |  | 6/8 | 0 |
+| `NRS6028T680MMGJ` | Taiyo Yuden | 6028 | 68 | –/420/546 | 0.95 | ≤0.8 | 0.88 | ≤0.77 | ≥5 |  | 6/8 | 0 |
+| `NRS6028T6R8MMGJ` | Taiyo Yuden | 6028 | 6.8 | –/43/55.9 | 3 | ≤2.6 | 2.9 | ≤2.5 | ≥25 |  | 6/8 | 0 |
+| `NRS6045T100MMGK` | Taiyo Yuden | 6045 | 10 | –/46/59.8 | 3.6 | ≤3.1 | 2.8 | ≤2.4 | ≥12 |  | 6/8 | 0 |
+| `NRS6045T101MMGK` | Taiyo Yuden | 6045 | 100 | –/466/605.8 | 1.2 | ≤0.9 | 0.9 | ≤0.75 | ≥3 |  | 6/8 | 0 |
+| `NRS6045T150MMGK` | Taiyo Yuden | 6045 | 15 | –/70/91 | 3 | ≤2.5 | 2.3 | ≤1.9 | ≥10 |  | 6/8 | 0 |
+| `NRS6045T1R0NMGK` | Taiyo Yuden | 6045 | 1 | –/14/18.2 | 11 | ≤9.8 | 5.2 | ≤4.5 | ≥110 |  | 6/8 | 0 |
+| `NRS6045T1R3NMGK` | Taiyo Yuden | 6045 | 1.3 | –/16/20.8 | 9.3 | ≤8.2 | 4.8 | ≤4.2 | ≥95 |  | 6/8 | 0 |
+| `NRS6045T1R5NMGK` | Taiyo Yuden | 6045 | 1.5 | –/16/20.8 | 9.3 | ≤8.2 | 4.8 | ≤4.2 | ≥95 |  | 6/8 | 0 |
+| `NRS6045T1R8NMGK` | Taiyo Yuden | 6045 | 1.8 | –/19/24.7 | 8.1 | ≤7.2 | 4.4 | ≤3.9 | ≥80 |  | 6/8 | 0 |
+| `NRS6045T220MMGK` | Taiyo Yuden | 6045 | 22 | –/107/139.1 | 2.4 | ≤2 | 1.9 | ≤1.6 | ≥7 |  | 6/8 | 0 |
+| `NRS6045T2R2NMGK` | Taiyo Yuden | 6045 | 2.2 | –/22/28.6 | 7.3 | ≤6.4 | 4.1 | ≤3.6 | ≥60 |  | 6/8 | 0 |
+| `NRS6045T2R3NMGK` | Taiyo Yuden | 6045 | 2.3 | –/22/28.6 | 7.3 | ≤6.4 | 4.1 | ≤3.6 | ≥60 |  | 6/8 | 0 |
+| `NRS6045T330MMGK` | Taiyo Yuden | 6045 | 33 | –/141/183.3 | 2 | ≤1.65 | 1.6 | ≤1.4 | ≥6 |  | 6/8 | 0 |
+| `NRS6045T3R0NMGK` | Taiyo Yuden | 6045 | 3 | –/24/31.2 | 6.5 | ≤5.6 | 4 | ≤3.3 | ≥45 |  | 6/8 | 0 |
+| `NRS6045T3R3NMGK` | Taiyo Yuden | 6045 | 3.3 | –/24/31.2 | 6.5 | ≤5.6 | 4 | ≤3.3 | ≥45 |  | 6/8 | 0 |
+| `NRS6045T470MMGK` | Taiyo Yuden | 6045 | 47 | –/211/274.3 | 1.6 | ≤1.4 | 1.35 | ≤1.15 | ≥5 |  | 6/8 | 0 |
+| `NRS6045T4R5MMGK` | Taiyo Yuden | 6045 | 4.5 | –/30/39 | 5.4 | ≤4.4 | 3.6 | ≤3.1 | ≥25 |  | 6/8 | 0 |
+| `NRS6045T4R7NMGK` | Taiyo Yuden | 6045 | 4.7 | –/30/39 | 5.4 | ≤4.4 | 3.6 | ≤3.1 | ≥25 |  | 6/8 | 0 |
+| `NRS6045T680MMGK` | Taiyo Yuden | 6045 | 68 | –/304/395.2 | 1.3 | ≤1.1 | 1.1 | ≤0.95 | ≥4 |  | 6/8 | 0 |
+| `NRS6045T6R3MMGK` | Taiyo Yuden | 6045 | 6.3 | –/36/46.8 | 4.3 | ≤3.6 | 3.3 | ≤3 | ≥15 |  | 6/8 | 0 |
+| `NRS6045T6R8MMGK` | Taiyo Yuden | 6045 | 6.8 | –/36/46.8 | 4.3 | ≤3.6 | 3.3 | ≤3 | ≥15 |  | 6/8 | 0 |
+| `NRS8030T100MJGJ` | Taiyo Yuden | 8030 | 10 | –/33/42.9 | 2.9 | ≤2.4 | 3.6 | ≤3 | ≥27 |  | 6/8 | 0 |
+| `NRS8030T150MJGJ` | Taiyo Yuden | 8030 | 15 | –/60/78 | 2.3 | ≤2 | 2.6 | ≤2.2 | ≥20 |  | 6/8 | 0 |
+| `NRS8030T1R0NJGJ` | Taiyo Yuden | 8030 | 1 | –/9/11.7 | 9.3 | ≤7.8 | 7.6 | ≤6.2 | ≥120 |  | 6/8 | 0 |
+| `NRS8030T1R5NJGJ` | Taiyo Yuden | 8030 | 1.5 | –/12/15.6 | 7.8 | ≤6.2 | 6.4 | ≤5.3 | ≥80 |  | 6/8 | 0 |
+| `NRS8030T220MJGJ` | Taiyo Yuden | 8030 | 22 | –/70/91 | 2.2 | ≤1.75 | 2.3 | ≤1.9 | ≥16 |  | 6/8 | 0 |
+| `NRS8030T2R2NJGJ` | Taiyo Yuden | 8030 | 2.2 | –/15/19.5 | 6.1 | ≤4.9 | 5.6 | ≤4.8 | ≥60 |  | 6/8 | 0 |
+| `NRS8030T330MJGJ` | Taiyo Yuden | 8030 | 33 | –/120/156 | 1.6 | ≤1.3 | 1.8 | ≤1.5 | ≥13 |  | 6/8 | 0 |
+| `NRS8030T3R3MJGJ` | Taiyo Yuden | 8030 | 3.3 | –/19/24.7 | 5.2 | ≤4.2 | 5.1 | ≤4.3 | ≥50 |  | 6/8 | 0 |
+| `NRS8030T470MJGJ` | Taiyo Yuden | 8030 | 47 | –/170/221 | 1.4 | ≤1.1 | 1.5 | ≤1.3 | ≥11 |  | 6/8 | 0 |
+| `NRS8030T4R7MJGJ` | Taiyo Yuden | 8030 | 4.7 | –/22/28.6 | 4.4 | ≤3.6 | 4.7 | ≤4 | ≥40 |  | 6/8 | 0 |
+| `NRS8030T6R8MJGJ` | Taiyo Yuden | 8030 | 6.8 | –/29/37.7 | 3.6 | ≤3 | 4 | ≤3.4 | ≥32 |  | 6/8 | 0 |
+| `NRS8040T0R9NJGJ` | Taiyo Yuden | 8040 | 0.9 | –/6/7.8 | 14 | ≤13 | 9.6 | ≤7.8 | ≥85 |  | 6/8 | 0 |
+| `NRS8040T100MJGJ` | Taiyo Yuden | 8040 | 10 | –/34/44.2 | 4.1 | ≤3.8 | 3.5 | ≤3.1 | ≥22 |  | 6/8 | 0 |
+| `NRS8040T101MJGK` | Taiyo Yuden | 8040 | 100 | –/280/364 | 1.3 | ≤1.1 | 1.1 | ≤1 | ≥6 |  | 6/8 | 0 |
+| `NRS8040T150MJGJ` | Taiyo Yuden | 8040 | 15 | –/50/65 | 3.2 | ≤2.9 | 3 | ≤2.4 | ≥16 |  | 6/8 | 0 |
+| `NRS8040T151MJGK` | Taiyo Yuden | 8040 | 150 | –/420/546 | 0.98 | ≤0.9 | 0.89 | ≤0.8 | ≥5 |  | 6/8 | 0 |
+| `NRS8040T1R0NJGJ` | Taiyo Yuden | 8040 | 1 | –/6/7.8 | 14 | ≤13 | 9.6 | ≤7.8 | ≥85 |  | 6/8 | 0 |
+| `NRS8040T1R4NJGJ` | Taiyo Yuden | 8040 | 1.4 | –/7/9.1 | 11 | ≤10 | 8.4 | ≤7 | ≥63 |  | 6/8 | 0 |
+| `NRS8040T1R5NJGJ` | Taiyo Yuden | 8040 | 1.5 | –/7/9.1 | 11 | ≤10 | 8.4 | ≤7 | ≥63 |  | 6/8 | 0 |
+| `NRS8040T220MJGJ` | Taiyo Yuden | 8040 | 22 | –/66/85.8 | 2.7 | ≤2.4 | 2.6 | ≤2.2 | ≥13 |  | 6/8 | 0 |
+| `NRS8040T221MJGK` | Taiyo Yuden | 8040 | 220 | –/620/806 | 0.8 | ≤0.7 | 0.74 | ≤0.67 | ≥4 |  | 6/8 | 0 |
+| `NRS8040T2R0NJGJ` | Taiyo Yuden | 8040 | 2 | –/9/11.7 | 9.2 | ≤8.1 | 7.6 | ≤6.3 | ≥50 |  | 6/8 | 0 |
+| `NRS8040T2R2NJGJ` | Taiyo Yuden | 8040 | 2.2 | –/9/11.7 | 9.2 | ≤8.1 | 7.6 | ≤6.3 | ≥50 |  | 6/8 | 0 |
+| `NRS8040T330MJGK` | Taiyo Yuden | 8040 | 33 | –/100/130 | 2.3 | ≤2 | 1.9 | ≤1.7 | ≥12 |  | 6/8 | 0 |
+| `NRS8040T3R3NJGJ` | Taiyo Yuden | 8040 | 3.3 | –/15/19.5 | 6.8 | ≤6.4 | 6 | ≤4.9 | ≥34 |  | 6/8 | 0 |
+| `NRS8040T3R6NJGJ` | Taiyo Yuden | 8040 | 3.6 | –/15/19.5 | 6.8 | ≤6.4 | 6 | ≤4.9 | ≥34 |  | 6/8 | 0 |
+| `NRS8040T470MJGK` | Taiyo Yuden | 8040 | 47 | –/140/182 | 1.8 | ≤1.5 | 1.6 | ≤1.5 | ≥8 |  | 6/8 | 0 |
+| `NRS8040T4R7NJGJ` | Taiyo Yuden | NRS8040 | 4.7 | –/18/23.4 | 5.9 | ≤5.4 | 5.2 | ≤4.1 | ≥30 |  | 6/8 | 0 |
+| `NRS8040T680MJGK` | Taiyo Yuden | 8040 | 68 | –/210/273 | 1.5 | ≤1.3 | 1.3 | ≤1.2 | ≥7 |  | 6/8 | 0 |
+| `NRS8040T6R8NJGJ` | Taiyo Yuden | 8040 | 6.8 | –/25/32.5 | 4.8 | ≤4.4 | 4.4 | ≤3.7 | ≥24 |  | 6/8 | 0 |
+| `NRV2010T1R0NGF` | Taiyo Yuden | 2010 | 1 | –/80/96 | 1.7 | ≤1.55 | 1.85 | ≤1.6 |  |  | 5/8 | 0 |
+| `NRV2010T1R5MGF` | Taiyo Yuden | 2010 | 1.5 | –/100/120 | 1.45 | ≤1.35 | 1.65 | ≤1.45 |  |  | 5/8 | 0 |
+| `NRV2010T2R2MGF` | Taiyo Yuden | NRV2010 | 2.2 | –/175/210 | 1.2 | ≤1.1 | 1.2 | ≤1.1 |  |  | 5/8 | 0 |
+| `NRV2010T3R3MGF` | Taiyo Yuden | 2010 | 3.3 | –/250/300 | 0.95 | ≤0.88 | 1.1 | ≤1 |  |  | 5/8 | 0 |
+| `NRV2010T4R7MGF` | Taiyo Yuden | 2010 | 4.7 | –/320/384 | 0.81 | ≤0.76 | 0.93 | ≤0.82 |  |  | 5/8 | 0 |
+| `NRV2010TR47NGF` | Taiyo Yuden | 2010 | 0.47 | –/52/62.4 | 2.25 | ≤2.1 | 2.3 | ≤2 |  |  | 5/8 | 0 |
+| `NRV2010TR68NGF` | Taiyo Yuden | 2010 | 0.68 | –/60/72 | 2 | ≤1.85 | 2.1 | ≤1.85 |  |  | 5/8 | 0 |
+| `NRV2012T1R0NGF` | Taiyo Yuden | 2012 | 1 | –/73/87.6 | 2.35 | ≤2.2 | 1.83 | ≤1.65 |  |  | 5/8 | 0 |
+| `NRV2012T1R5NGF` | Taiyo Yuden | 2012 | 1.5 | –/100/120 | 1.95 | ≤1.8 | 1.55 | ≤1.4 |  |  | 5/8 | 0 |
+| `NRV2012T2R2MGF` | Taiyo Yuden | 2012 | 2.2 | –/129/154.8 | 1.7 | ≤1.6 | 1.35 | ≤1.2 |  |  | 5/8 | 0 |
+| `NRV2012T3R3MGF` | Taiyo Yuden | 2012 | 3.3 | –/227/272.4 | 1.35 | ≤1.25 | 1.04 | ≤0.9 |  |  | 5/8 | 0 |
+| `NRV2012T4R7MGF` | Taiyo Yuden | 2012 | 4.7 | –/325/390 | 1.15 | ≤1.1 | 0.85 | ≤0.75 |  |  | 5/8 | 0 |
+| `NRV3012T100M` | Taiyo Yuden | 3012 | 10 | –/470/564 | 0.99 | ≤0.8 | 0.64 | ≤0.55 | ≥32 |  | 6/8 | 0 |
+| `NRV3012T1R0N` | Taiyo Yuden | 3012 | 1 | –/65/78 | 3 | ≤2.5 | 1.97 | ≤1.6 | ≥110 |  | 6/8 | 0 |
+| `NRV3012T1R5N` | Taiyo Yuden | 3012 | 1.5 | –/75/90 | 2.5 | ≤2.1 | 1.61 | ≤1.4 | ≥92 |  | 6/8 | 0 |
+| `NRV3012T2R2M` | Taiyo Yuden | 3012 | 2.2 | –/120/144 | 2.1 | ≤1.8 | 1.33 | ≤1.1 | ≥70 |  | 6/8 | 0 |
+| `NRV3012T3R3M` | Taiyo Yuden | 3012 | 3.3 | –/150/180 | 1.9 | ≤1.6 | 1.26 | ≤1 | ≥55 |  | 6/8 | 0 |
+| `NRV3012T4R7M` | Taiyo Yuden | 3012 | 4.7 | –/190/228 | 1.5 | ≤1.25 | 1.04 | ≤0.85 | ≥48 |  | 6/8 | 0 |
+| `NRV3012T6R8M` | Taiyo Yuden | 3012 | 6.8 | –/300/360 | 1.2 | ≤0.95 | 0.8 | ≤0.65 | ≥40 |  | 6/8 | 0 |
+| `SPM5030T-4R7M-HZ` | TDK | SPM5030-HZ | 4.7 | –/45/49.5 | 4 |  | 4.7 |  | ≥23.4 | extended C435271 | 7/8 | 0 |
+| `VLS5045EX-100M` | TDK | VLS5045EX | 10 | 42.7/61/79.3 | ≤3.1 |  | 2.5 |  | ≥20.2 | extended C404485 | 7/8 | 0 |
+| `VLS6045EX-100M` | TDK | VLS6045EX | 10 | 32.9/47/61.1 | ≤3.9 |  | 3.4 |  | ≥22.6 | extended C360734 | 7/8 | 0 |
+| `IHLP2020CZER1R0M01` | Vishay Dale | IHLP-2020 | 1 | –/13.1/13.7 | 12 |  | 9.2 |  | 59 |  | 8/8 | 2 |
+| `IHLP2020CZER1R5M01` | Vishay Dale | IHLP-2020 | 1.5 | –/19.7/20.7 | 11 |  | 7.2 |  | 42 |  | 8/8 | 2 |
+| `IHLP2020CZER2R2M01` | Vishay Dale | IHLP-2020 | 2.2 | –/27.8/29.2 | 10 |  | 5.8 |  | 39 |  | 8/8 | 2 |
+| `IHLP2020CZER3R3M01` | Vishay Dale | IHLP-2020 | 3.3 | –/52.1/54.7 | 8.5 |  | 5 |  | 31 | extended C553993 | 8/8 | 2 |
+| `IHLP2020CZER4R7M01` | Vishay Dale | IHLP-2020 | 4.7 | –/73.8/77.5 | 8.2 |  | 3.5 |  | 25 | extended C845006 | 8/8 | 2 |
+| `IHLP2020CZERR22M01` | Vishay Dale | IHLP-2020 | 0.22 | –/4.3/4.52 | 21 |  | 15.5 |  | 160 |  | 8/8 | 2 |
+| `IHLP2020CZERR33M01` | Vishay Dale | IHLP-2020 | 0.33 | –/5.7/6.1 | 19 |  | 13.7 |  | 128 |  | 8/8 | 2 |
+| `IHLP2020CZERR47M01` | Vishay Dale | IHLP-2020 | 0.47 | –/6.7/7.04 | 16 |  | 12.2 |  | 84 |  | 8/8 | 2 |
+| `IHLP2020CZERR68M01` | Vishay Dale | IHLP-2020 | 0.68 | –/8.53/8.96 | 13.5 |  | 10.2 |  | 80 |  | 8/8 | 2 |
+| `IHLP2020CZERR82M01` | Vishay Dale | IHLP-2020 | 0.82 | –/11.3/11.9 | 13 |  | 9.3 |  | 73 |  | 8/8 | 2 |
+| `IHLP2525CZER100M01` | Vishay Dale | IHLP-2525 | 10 | –/102/105 | 7 |  | 3 |  | 16 | extended C540965 | 8/8 | 2 |
+| `IHLP2525CZER1R0M01` | Vishay Dale | IHLP-2525 | 1 | –/9/10 | 22 |  | 11 |  | 55 |  | 8/8 | 2 |
+| `IHLP2525CZER1R5M01` | Vishay Dale | IHLP-2525 | 1.5 | –/14/15 | 18 |  | 9 |  | 40 |  | 8/8 | 2 |
+| `IHLP2525CZER2R2M01` | Vishay Dale | IHLP-2525 | 2.2 | –/18/20 | 14 |  | 8 |  | 38 | extended C540967 | 8/8 | 2 |
+| `IHLP2525CZER3R3M01` | Vishay Dale | IHLP-2525 | 3.3 | –/28/30 | 13.5 |  | 6 |  | 30 | extended C506574 | 8/8 | 2 |
+| `IHLP2525CZER4R7M01` | Vishay Dale | IHLP-2525 | 4.7 | –/37/40 | 10 |  | 5.5 |  | 25 | extended C553961 | 8/8 | 2 |
+| `IHLP2525CZER6R8M01` | Vishay Dale | IHLP-2525 | 6.8 | –/54/60 | 8 |  | 4.5 |  | 21 |  | 8/8 | 2 |
+| `IHLP2525CZER8R2M01` | Vishay Dale | IHLP-2525 | 8.2 | –/64/68 | 7.5 |  | 4 |  | 17 |  | 8/8 | 2 |
+| `IHLP2525CZERR22M01` | Vishay Dale | IHLP-2525 | 0.22 | –/2.5/2.8 | 40 |  | 23 |  | 126 |  | 8/8 | 2 |
+| `IHLP2525CZERR33M01` | Vishay Dale | IHLP-2525 | 0.33 | –/3.5/3.9 | 30 |  | 20 |  | 100 |  | 8/8 | 2 |
+| `IHLP2525CZERR47M01` | Vishay Dale | IHLP-2525 | 0.47 | –/4/4.2 | 26 |  | 17.5 |  | 75 |  | 8/8 | 2 |
+| `IHLP2525CZERR68M01` | Vishay Dale | IHLP-2525 | 0.68 | –/5/5.5 | 25 |  | 15.5 |  | 62 |  | 8/8 | 2 |
+| `IHLP2525CZERR82M01` | Vishay Dale | IHLP-2525 | 0.82 | –/6.7/8 | 24 |  | 13 |  | 60 |  | 8/8 | 2 |
+| `744393465100` | Würth Elektronik | WE-XHMI 6060 | 10 | –/18/19.4 | 9.9 |  | ≤10 |  | 12 | extended C49303197 | 7/8 | 2 |
+| `744393465150` | Würth Elektronik | WE-XHMI 6060 | 15 | –/28.6/31.1 | 7.8 |  | ≤8.5 |  | 8 | extended C49303145 | 7/8 | 2 |
 
 ### Capacitors (170)
 
-| MPN | Maker | Package | C µF | rated V | C(5 V) µF | C(12 V) µF | ESR 500 kHz mΩ | ESL nH | JLC | req | models |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `1206B106K250NT` | Guangdong Fenghua Advanced Technology | 1206 | 9/10/11 | ≤25 |  |  |  |  | extended C90538 | 3/8 | 0 |
-| `1206B106K500NT` | Guangdong Fenghua Advanced Technology | 1206 | 9/10/11 | ≤50 |  |  |  |  | extended C303950 | 3/8 | 0 |
-| `1206B475K500NT` | Guangdong Fenghua Advanced Technology | 1206 | 4.23/4.7/5.17 | ≤50 |  |  |  |  | basic C29823 | 3/8 | 0 |
-| `1210B226K160NT` | Guangdong Fenghua Advanced Technology | 1210 | 19.8/22/24.2 | ≤16 |  |  |  |  | extended C20616236 | 3/8 | 0 |
-| `C1206C106K3RACAUTO` | KEMET | 1206 | 9/10/11 | ≤25 |  |  | 8.102 | 0.715 | extended C2171160 | 8/8 | 1 |
-| `A765EB476M1ELAE040` | KEMET | KEMET A765 size code EB | 37.6/47/56.4 | ≤25 |  |  |  |  | extended C2161586 | 3/8 | 1 |
-| `T491B107M010AT` | KEMET | KEMET case B | 80/100/120 | ≤10 |  |  | 195.8 | 1.24 | extended C90975 | 7/8 | 1 |
-| `T491X476K035AT` | KEMET | KEMET case X | 42.3/47/51.7 | ≤35 |  |  | 106.4 | 1.82 | extended C87110 | 7/8 | 1 |
-| `T520B107M006ATE040` | KEMET | KEMET case B | 80/100/120 | ≤6.3 |  |  | 26.38 | 1.08 | extended C116740 | 7/8 | 1 |
-| `T520B107M010ATE070` | KEMET | KEMET case B | 80/100/120 | ≤10 |  |  | 19.01 | 1.64 | extended C600583 | 7/8 | 1 |
-| `T520D227M010ATE025` | KEMET | KEMET case D | 176/220/264 | ≤10 |  |  | 18.09 | 1.35 | extended C116743 | 7/8 | 1 |
-| `12065C475KAT2A` | KYOCERA AVX | 1206 | 4.23/4.7/5.17 | ≤50 |  |  | 3.8208 | 1.16 | extended C141667 | 8/8 | 3 |
-| `TAJA106K016RNJ` | KYOCERA AVX | KYOCERA AVX case A | 9/10/11 | ≤16 |  |  |  |  | basic C7171 | 3/8 | 0 |
-| `TAJB107K006RNJ` | KYOCERA AVX | KYOCERA AVX case B | 90/100/110 | ≤6.3 |  |  |  |  | basic C16133 | 3/8 | 0 |
-| `GRM032R60J105ME05` | Murata | 0201 | 0.8/1/1.2 | ≤6.3 | 0.1842 |  | 20.49 | 0.305 |  | 8/8 | 1 |
-| `GRM033C70J104KE14` | Murata | 0201 | 0.09/0.1/0.11 | ≤6.3 | 0.05063 |  | 146.5 | 0.255 |  | 8/8 | 1 |
-| `GRM033R71E102KA01` | Murata | 0201 | 0.0009/0.001/0.0011 | ≤25 | 0.0009656 | 0.0009023 | 3167 | 0.281 |  | 8/8 | 1 |
-| `GRM033R71E103KE14` | Murata | 0201 | 0.009/0.01/0.011 | ≤25 | 0.008771 | 0.005609 | 396.4 | 0.284 |  | 8/8 | 1 |
-| `GRM1555C1H100JA01` | Murata | 0402 | 9.5e-06/1e-05/1.05e-05 | ≤50 |  |  |  | 0.404 |  | 8/8 | 1 |
-| `GRM1555C1H101JA01` | Murata | 0402 | 9.5e-05/0.0001/0.000105 | ≤50 |  |  |  | 0.382 |  | 8/8 | 1 |
-| `GRM1555C1H120JA01` | Murata | 0402 | 1.14e-05/1.2e-05/1.26e-05 | ≤50 |  |  |  | 0.355 |  | 8/8 | 1 |
-| `GRM1555C1H150JA01` | Murata | 0402 | 1.425e-05/1.5e-05/1.575e-05 | ≤50 |  |  |  | 0.392 |  | 8/8 | 1 |
-| `GRM1555C1H180JA01` | Murata | 0402 | 1.71e-05/1.8e-05/1.89e-05 | ≤50 |  |  |  | 0.387 |  | 8/8 | 1 |
-| `GRM1555C1H200JA01` | Murata | 0402 | 1.9e-05/2e-05/2.1e-05 | ≤50 |  |  |  | 0.38 |  | 8/8 | 1 |
-| `GRM1555C1H220JA01` | Murata | 0402 | 2.09e-05/2.2e-05/2.31e-05 | ≤50 |  |  |  | 0.383 |  | 8/8 | 1 |
-| `GRM1555C1H221JA01` | Murata | 0402 | 0.000209/0.00022/0.000231 | ≤50 |  |  |  | 0.443 |  | 8/8 | 1 |
-| `GRM1555C1H270JA01` | Murata | 0402 | 2.565e-05/2.7e-05/2.835e-05 | ≤50 |  |  |  | 0.373 |  | 8/8 | 1 |
-| `GRM1555C1H300JA01` | Murata | 0402 | 2.85e-05/3e-05/3.15e-05 | ≤50 |  |  |  | 0.36 |  | 8/8 | 1 |
-| `GRM1555C1H330JA01` | Murata | 0402 | 3.135e-05/3.3e-05/3.465e-05 | ≤50 |  |  |  | 0.37 |  | 8/8 | 1 |
-| `GRM1555C1H470JA01` | Murata | 0402 | 4.465e-05/4.7e-05/4.935e-05 | ≤50 |  |  |  | 0.356 |  | 8/8 | 1 |
-| `GRM1555C1H471JA01` | Murata | 0402 | 0.0004465/0.00047/0.0004935 | ≤50 |  |  |  | 0.364 |  | 8/8 | 1 |
-| `GRM155R60J226ME11` | Murata | 0402 | 17.6/22/26.4 | ≤6.3 | 3.498 |  | 2.712 | 0.52 |  | 8/8 | 1 |
-| `GRM155R61E105KA12` | Murata | 0402 | 0.9/1/1.1 | ≤25 | 0.3186 | 0.1477 | 31.68 | 0.37 |  | 8/8 | 1 |
-| `GRM155R71A474KE01` | Murata | 0402 | 0.423/0.47/0.517 | ≤10 | 0.1964 |  | 57.68 | 0.409 |  | 8/8 | 1 |
-| `GRM155R71C104KA88` | Murata | 0402 | 0.09/0.1/0.11 | ≤16 | 0.09236 | 0.0671 | 44.55 | 0.377 |  | 8/8 | 1 |
-| `GRM155R71E473JA88` | Murata | 0402 | 0.04465/0.047/0.04935 | ≤25 | 0.04484 | 0.03942 | 81.88 | 0.362 |  | 8/8 | 1 |
-| `GRM155R71H102KA01` | Murata | 0402 | 0.0009/0.001/0.0011 | ≤50 | 0.0009865 | 0.0009632 | 3532 | 0.365 |  | 8/8 | 1 |
-| `GRM155R71H103JA88` | Murata | 0402 | 0.0095/0.01/0.0105 | ≤50 | 0.009695 | 0.009412 | 417.8 | 0.341 |  | 8/8 | 1 |
-| `GRM155R71H222JA01` | Murata | 0402 | 0.00209/0.0022/0.00231 | ≤50 | 0.002165 | 0.002111 | 1401 | 0.366 |  | 8/8 | 1 |
-| `GRM155R71H223JA12` | Murata | 0402 | 0.0209/0.022/0.0231 | ≤50 | 0.02145 | 0.02013 | 173.7 | 0.35 |  | 8/8 | 1 |
-| `GRM155R71H332KA01` | Murata | 0402 | 0.00297/0.0033/0.00363 | ≤50 | 0.003384 | 0.003309 | 1003 | 0.352 |  | 8/8 | 1 |
-| `GRM155R71H333KE14` | Murata | 0402 | 0.0297/0.033/0.0363 | ≤50 | 0.03014 | 0.02614 | 125 | 0.36 |  | 8/8 | 1 |
-| `GRM155R71H472JA01` | Murata | 0402 | 0.004465/0.0047/0.004935 | ≤50 | 0.004497 | 0.00438 | 742.8 | 0.347 |  | 8/8 | 1 |
-| `GRM1885C1H101JA01` | Murata | 0603 | 9.5e-05/0.0001/0.000105 | ≤50 |  |  |  | 0.617 |  | 8/8 | 1 |
-| `GRM1885C1H102JA01` | Murata | 0603 | 0.00095/0.001/0.00105 | ≤50 |  |  |  | 0.5 |  | 8/8 | 1 |
-| `GRM1885C1H200JA01` | Murata | 0603 | 1.9e-05/2e-05/2.1e-05 | ≤50 |  |  |  | 0.543 |  | 8/8 | 1 |
-| `GRM1885C1H221JA01` | Murata | 0603 | 0.000209/0.00022/0.000231 | ≤50 |  |  |  | 0.641 |  | 8/8 | 1 |
-| `GRM1885C1H331JA01` | Murata | 0603 | 0.0003135/0.00033/0.0003465 | ≤50 |  |  |  | 0.605 |  | 8/8 | 1 |
-| `GRM1885C1H471JA01` | Murata | 0603 | 0.0004465/0.00047/0.0004935 | ≤50 |  |  |  | 0.543 |  | 8/8 | 1 |
-| `GRM1885C1H680JA01` | Murata | 0603 | 6.46e-05/6.8e-05/7.14e-05 | ≤50 |  |  |  | 0.601 |  | 8/8 | 1 |
-| `GRM1885C2E100JW07` | Murata | 0603 | 9.5e-06/1e-05/1.05e-05 | ≤250 |  |  |  | 0.601 |  | 8/8 | 1 |
-| `GRM1885C2E120JW07` | Murata | 0603 | 1.14e-05/1.2e-05/1.26e-05 | ≤250 |  |  |  | 0.599 |  | 8/8 | 1 |
-| `GRM1885C2E150JW07` | Murata | 0603 | 1.425e-05/1.5e-05/1.575e-05 | ≤250 |  |  |  | 0.575 |  | 8/8 | 1 |
-| `GRM1885C2E180JW07` | Murata | 0603 | 1.71e-05/1.8e-05/1.89e-05 | ≤250 |  |  |  | 0.528 |  | 8/8 | 1 |
-| `GRM1885C2E220JW07` | Murata | 0603 | 2.09e-05/2.2e-05/2.31e-05 | ≤250 |  |  |  | 0.565 |  | 8/8 | 1 |
-| `GRM1885C2E270JW07` | Murata | 0603 | 2.565e-05/2.7e-05/2.835e-05 | ≤250 |  |  |  | 0.533 |  | 8/8 | 1 |
-| `GRM1885C2E330JW07` | Murata | 0603 | 3.135e-05/3.3e-05/3.465e-05 | ≤250 |  |  |  | 0.535 |  | 8/8 | 1 |
-| `GRM1885C2E470JW07` | Murata | 0603 | 4.465e-05/4.7e-05/4.935e-05 | ≤250 |  |  |  | 0.519 |  | 8/8 | 1 |
-| `GRM188R60J226MEA0` | Murata | 0603 | 17.6/22/26.4 | ≤6.3 | 4.844 |  | 2.9 | 0.725 |  | 8/8 | 1 |
-| `GRM188R60J476ME01` | Murata | 0603 | 37.6/47/56.4 | ≤6.3 | 8.499 |  | 2.283 | 0.829 |  | 8/8 | 1 |
-| `GRM188R61A226ME15` | Murata | 0603 | 17.6/22/26.4 | ≤10 | 5.222 |  | 2.642 | 0.696 | extended C84419 | 8/8 | 2 |
-| `GRM188R61E106KA73` | Murata | 0603 | 9/10/11 | ≤25 | 3.55 | 1.494 | 3.615 | 0.673 | extended C344022 | 8/8 | 2 |
-| `GRM188R61H105KAAL` | Murata | 0603 | 0.9/1/1.1 | ≤50 | 0.6474 | 0.3966 | 25.85 | 0.566 |  | 8/8 | 1 |
-| `GRM188R71C334KA01` | Murata | 0603 | 0.297/0.33/0.363 | ≤16 | 0.2958 | 0.2378 | 18.54 | 0.554 |  | 8/8 | 1 |
-| `GRM188R71H104KA93` | Murata | 0603 | 0.09/0.1/0.11 | ≤50 | 0.0976 | 0.09432 | 38.27 | 0.493 |  | 8/8 | 1 |
-| `GRM188R71H152KA01` | Murata | 0603 | 0.00135/0.0015/0.00165 | ≤50 | 0.001507 | 0.001496 | 2458 | 0.508 |  | 8/8 | 1 |
-| `GRM188R71H222KA01` | Murata | 0603 | 0.00198/0.0022/0.00242 | ≤50 | 0.002179 | 0.002163 | 1623 | 0.518 |  | 8/8 | 1 |
-| `GRM188R71H332KA01` | Murata | 0603 | 0.00297/0.0033/0.00363 | ≤50 | 0.003394 | 0.003364 | 1175 | 0.575 |  | 8/8 | 1 |
-| `GRM188R71H333KA61` | Murata | 0603 | 0.0297/0.033/0.0363 | ≤50 | 0.03268 | 0.03239 | 102.8 | 0.546 |  | 8/8 | 1 |
-| `GRM188R71H472JA01` | Murata | 0603 | 0.004465/0.0047/0.004935 | ≤50 | 0.004612 | 0.004582 | 665.8 | 0.493 |  | 8/8 | 1 |
-| `GRM188R71H473KA61` | Murata | 0603 | 0.0423/0.047/0.0517 | ≤50 | 0.04683 | 0.04622 | 72.86 | 0.479 |  | 8/8 | 1 |
-| `GRM188R71H682KA01` | Murata | 0603 | 0.00612/0.0068/0.00748 | ≤50 | 0.006618 | 0.006516 | 555.3 | 0.558 |  | 8/8 | 1 |
-| `GRM188R72A103KA01` | Murata | 0603 | 0.009/0.01/0.011 | ≤100 | 0.00987 | 0.009714 | 439.6 | 0.572 |  | 8/8 | 1 |
-| `GRM188R72A104KA35` | Murata | 0603 | 0.09/0.1/0.11 | ≤100 | 0.09885 | 0.09463 | 35.47 | 0.482 |  | 8/8 | 1 |
-| `GRM188R72A223JAC4` | Murata | 0603 | 0.0209/0.022/0.0231 | ≤100 | 0.02145 | 0.021 | 163.1 | 0.524 |  | 8/8 | 1 |
-| `GRM2165C1H332JA01` | Murata | 0805 | 0.003135/0.0033/0.003465 | ≤50 |  |  |  | 0.557 |  | 8/8 | 1 |
-| `GRM2165C2A102JA01` | Murata | 0805 | 0.00095/0.001/0.00105 | ≤100 |  |  |  | 0.539 |  | 8/8 | 1 |
-| `GRM2165C2A222JA01` | Murata | 0805 | 0.00209/0.0022/0.00231 | ≤100 |  |  |  | 0.566 |  | 8/8 | 1 |
-| `GRM216R71H472KA01` | Murata | 0805 | 0.00423/0.0047/0.00517 | ≤50 | 0.004727 | 0.004705 | 727.9 | 0.457 |  | 8/8 | 1 |
-| `GRM219R71H103KA01` | Murata | 0805 | 0.009/0.01/0.011 | ≤50 | 0.01006 | 0.009907 | 344.5 | 0.579 |  | 8/8 | 1 |
-| `GRM219R71H223KA17` | Murata | 0805 | 0.0198/0.022/0.0242 | ≤50 | 0.02217 | 0.0218 | 148.8 | 0.578 |  | 8/8 | 1 |
-| `GRM219R71H333KA01` | Murata | 0805 | 0.0297/0.033/0.0363 | ≤50 | 0.03259 | 0.03207 | 121.7 | 0.544 |  | 8/8 | 1 |
-| `GRM21A5C2E100JW01` | Murata | 0805 | 9.5e-06/1e-05/1.05e-05 | ≤250 |  |  |  | 0.736 |  | 8/8 | 1 |
-| `GRM21A5C2E101JW01` | Murata | 0805 | 9.5e-05/0.0001/0.000105 | ≤250 |  |  |  | 0.69 |  | 8/8 | 1 |
-| `GRM21A5C2E150JW01` | Murata | 0805 | 1.425e-05/1.5e-05/1.575e-05 | ≤250 |  |  |  | 0.675 |  | 8/8 | 1 |
-| `GRM21A5C2E151JW01` | Murata | 0805 | 0.0001425/0.00015/0.0001575 | ≤250 |  |  |  | 0.557 |  | 8/8 | 1 |
-| `GRM21A5C2E180JW01` | Murata | 0805 | 1.71e-05/1.8e-05/1.89e-05 | ≤250 |  |  |  | 0.731 |  | 8/8 | 1 |
-| `GRM21A5C2E220JW01` | Murata | 0805 | 2.09e-05/2.2e-05/2.31e-05 | ≤250 |  |  |  | 0.672 |  | 8/8 | 1 |
-| `GRM21A5C2E221JW01` | Murata | 0805 | 0.000209/0.00022/0.000231 | ≤250 |  |  |  | 0.521 |  | 8/8 | 1 |
-| `GRM21A5C2E330JW01` | Murata | 0805 | 3.135e-05/3.3e-05/3.465e-05 | ≤250 |  |  |  | 0.634 |  | 8/8 | 1 |
-| `GRM21A5C2E331JW01` | Murata | 0805 | 0.0003135/0.00033/0.0003465 | ≤250 |  |  |  | 0.481 |  | 8/8 | 1 |
-| `GRM21A5C2E470JW01` | Murata | 0805 | 4.465e-05/4.7e-05/4.935e-05 | ≤250 |  |  |  | 0.716 |  | 8/8 | 1 |
-| `GRM21A5C2E471JWA1` | Murata | 0805 | 0.0004465/0.00047/0.0004935 | ≤250 |  |  |  | 0.573 |  | 8/8 | 1 |
-| `GRM21BC71E106KE11` | Murata | 0805 | 9/10/11 | ≤25 | 5.692 | 2.742 | 3.076 | 0.753 |  | 8/8 | 1 |
-| `GRM21BC8YA106KE11` | Murata | 0805 | 9/10/11 | ≤35 | 5.667 | 2.75 | 3.499 | 0.781 |  | 8/8 | 1 |
-| `GRM21BR60J107ME15` | Murata | 0805 | 80/100/120 | ≤6.3 | 20.32 |  | 1.878 | 0.895 |  | 8/8 | 1 |
-| `GRM21BR61C226ME44` | Murata | 0805 | 17.6/22/26.4 | ≤16 | 9.545 | 3.922 | 2.374 | 0.702 | extended C86817 | 8/8 | 2 |
-| `GRM21BR61E106KA73` | Murata | 0805 | 9/10/11 | ≤25 | 3.895 | 1.71 | 4.032 | 0.71 | extended C3909351 | 8/8 | 2 |
-| `GRM21BR71E334KA01` | Murata | 0805 | 0.297/0.33/0.363 | ≤25 | 0.3233 | 0.3065 | 10.94 | 0.656 |  | 8/8 | 1 |
-| `GRM21BR71E475KA73` | Murata | 0805 | 4.23/4.7/5.17 | ≤25 | 2.606 | 1.412 | 6.896 | 0.642 | extended C162427 | 8/8 | 2 |
-| `GRM21BR71H105KA12` | Murata | 0805 | 0.9/1/1.1 | ≤50 | 0.9855 | 0.8806 | 5.473 | 0.667 |  | 8/8 | 1 |
-| `GRM21BR72A473JA01` | Murata | 0805 | 0.04465/0.047/0.04935 | ≤100 | 0.04603 | 0.04534 | 81.46 | 0.587 |  | 8/8 | 1 |
-| `GRM3195C2A103JA01` | Murata | 1206 | 0.0095/0.01/0.0105 | ≤100 |  |  |  | 0.857 |  | 8/8 | 1 |
-| `GRM319R72A104KA01` | Murata | 1206 | 0.09/0.1/0.11 | ≤100 | 0.09429 | 0.09247 | 53.03 | 0.832 |  | 8/8 | 1 |
-| `GRM31A5C2J101JW01` | Murata | 1206 | 9.5e-05/0.0001/0.000105 | ≤630 |  |  |  | 0.845 |  | 8/8 | 1 |
-| `GRM31A5C2J220JW01` | Murata | 1206 | 2.09e-05/2.2e-05/2.31e-05 | ≤630 |  |  |  | 0.834 |  | 8/8 | 1 |
-| `GRM31CR61A476KE15` | Murata | 1206 | 42.3/47/51.7 | ≤10 | 17.64 |  | 2.246 | 1.33 | extended C426659 | 8/8 | 2 |
-| `GRM31CR61C476ME44` | Murata | 1206 | 37.6/47/56.4 | ≤16 | 21.58 | 9.679 | 2.166 | 0.819 | extended C385047 | 8/8 | 2 |
-| `GRM31CR61E106KA12` | Murata | 1206 | 9/10/11 | ≤25 | 6.688 | 3.702 | 3.64 | 1.14 | extended C77090 | 8/8 | 2 |
-| `GRM31CR61E226KE15` | Murata | 1206 | 19.8/22/24.2 | ≤25 | 11.97 | 5.147 | 2.739 | 1.23 | extended C77091 | 8/8 | 2 |
-| `GRM31CR61H106KA12` | Murata | 1206 | 9/10/11 | ≤50 | 6.309 | 3.638 | 4.144 | 1.07 |  | 8/8 | 1 |
-| `GRM31CR71E106KA12` | Murata | 1206 | 9/10/11 | ≤25 | 6.293 | 3.722 | 4.365 | 1.09 | extended C77093 | 8/8 | 2 |
-| `GRM31CR71H475KA12` | Murata | 1206 | 4.23/4.7/5.17 | ≤50 | 4.446 | 3.9 | 3.143 | 1.14 | extended C77096 | 8/8 | 2 |
-| `GRM31CR72A105KA01` | Murata | 1206 | 0.9/1/1.1 | ≤100 | 0.981 | 0.9395 | 5.895 | 0.995 |  | 8/8 | 1 |
-| `GRM32DC72A475KE01` | Murata | 1210 | 4.23/4.7/5.17 | ≤100 | 4.386 | 3.956 | 2.814 | 0.97 |  | 8/8 | 1 |
-| `GRM32EC72A106KE05` | Murata | 1210 | 9/10/11 | ≤100 | 9.166 | 8.002 | 1.829 | 1.15 |  | 8/8 | 1 |
-| `GRM32ER60G337ME05` | Murata | 1210 | 264/330/396 | ≤4 |  |  | 3.208 | 1.48 |  | 8/8 | 1 |
-| `GRM32ER60J107ME20` | Murata | 1210 | 80/100/120 | ≤6.3 | 39.59 |  | 1.691 | 1.3 |  | 8/8 | 1 |
-| `GRM32ER61E226KE15` | Murata | 1210 | 19.8/22/24.2 | ≤25 | 15.15 | 8.439 | 1.889 | 1.16 | extended C65428 | 8/8 | 2 |
-| `GRM32ER71E226KE15` | Murata | 1210 | 19.8/22/24.2 | ≤25 | 15.54 | 9.082 | 2.073 | 1.2 | extended C21397 | 8/8 | 2 |
-| `GRM32ER71J106KA12` | Murata | 1210 | 9/10/11 | ≤63 | 9.629 | 8.531 | 1.59 | 1.23 |  | 8/8 | 1 |
-| `GRM32ER72A225KA35` | Murata | 1210 | 1.98/2.2/2.42 | ≤100 | 2.091 | 2.002 | 3.428 | 1.06 |  | 8/8 | 1 |
-| `CL05A105KA5NQNC` | Samsung Electro-Mechanics | 0402 | 0.9/1/1.1 | ≤25 | 0.5332 | 0.2204 | 14.53 | 0.364 | basic C52923 | 8/8 | 2 |
-| `CL05A106MQ5NUNC` | Samsung Electro-Mechanics | 0402 | 8/10/12 | ≤6.3 | 1.989 |  | 3.471 | 0.434 | basic C15525 | 8/8 | 2 |
-| `CL05A225MQ5NSNC` | Samsung Electro-Mechanics | 0402 | 1.76/2.2/2.64 | ≤6.3 | 0.4858 |  | 11.52 | 0.366 | basic C12530 | 8/8 | 2 |
-| `CL05A475MP5NRNC` | Samsung Electro-Mechanics | 0402 | 3.76/4.7/5.64 | ≤10 | 0.9431 |  | 6.163 | 0.402 | basic C23733 | 8/8 | 2 |
-| `CL05B104KB54PNC` | Samsung Electro-Mechanics | 0402 | 0.09/0.1/0.11 | ≤50 | 0.09313 | 0.07252 | 83.41 | 0.289 | basic C307331 | 8/8 | 2 |
-| `CL05B104KO5NNNC` | Samsung Electro-Mechanics | 0402 | 0.09/0.1/0.11 | ≤16 | 0.08338 | 0.06595 | 85.61 | 0.3 | basic C1525 | 8/8 | 2 |
-| `CL05B224KO5NNNC` | Samsung Electro-Mechanics | 0402 | 0.198/0.22/0.242 | ≤16 | 0.1626 | 0.09958 | 37.25 | 0.296 | basic C16772 | 8/8 | 2 |
-| `CL10A105KB8NNNC` | Samsung Electro-Mechanics | 0603 | 0.9/1/1.1 | ≤50 |  |  | 15.77 | 0.485 | basic C15849 | 8/8 | 2 |
-| `CL10A106KP8NNNC` | Samsung Electro-Mechanics | 0603 | 9/10/11 | ≤10 | 2.504 |  | 3.577 | 0.577 | basic C19702 | 8/8 | 2 |
-| `CL10A106MA8NRNC` | Samsung Electro-Mechanics | 0603 | 8/10/12 | ≤25 | 4.225 | 1.566 | 2.719 | 0.64 | basic C96446 | 8/8 | 2 |
-| `CL10A225KO8NNNC` | Samsung Electro-Mechanics | 0603 | 1.98/2.2/2.42 | ≤16 |  |  | 10.02 | 0.525 | basic C23630 | 8/8 | 2 |
-| `CL10A226MQ8NRNC` | Samsung Electro-Mechanics | 0603 | 17.6/22/26.4 | ≤6.3 | 4.395 |  | 2.428 | 0.687 | basic C59461 | 8/8 | 2 |
-| `CL10A475KO8NNNC` | Samsung Electro-Mechanics | 0603 | 4.23/4.7/5.17 | ≤16 | 1.693 | 0.6068 | 7.391 | 0.552 | basic C19666 | 8/8 | 2 |
-| `CL10B104KB8NNNC` | Samsung Electro-Mechanics | 0603 | 0.09/0.1/0.11 | ≤50 | 0.09677 | 0.0919 | 64.45 | 0.448 | extended C1591 | 8/8 | 2 |
-| `CL10B105KA8NNNC` | Samsung Electro-Mechanics | 0603 | 0.9/1/1.1 | ≤25 | 0.7052 | 0.4453 | 15.77 | 0.485 | extended C29936 | 8/8 | 2 |
-| `CL10B105KO8NNNC` | Samsung Electro-Mechanics | 0603 | 0.9/1/1.1 | ≤16 | 0.7052 | 0.4453 | 15.77 | 0.485 | extended C59782 | 8/8 | 2 |
-| `CL10B224KA8NNNC` | Samsung Electro-Mechanics | 0603 | 0.198/0.22/0.242 | ≤25 | 0.202 | 0.1757 | 33.27 | 0.431 | basic C21120 | 8/8 | 2 |
-| `CL10B474KA8NNNC` | Samsung Electro-Mechanics | 0603 | 0.423/0.47/0.517 | ≤25 | 0.3983 | 0.2999 | 18.55 | 0.477 | basic C1623 | 8/8 | 2 |
-| `CL21A106KAYNNNE` | Samsung Electro-Mechanics | 0805 | 9/10/11 | ≤25 | 4.979 | 1.897 | 2.967 | 0.724 | basic C15850 | 8/8 | 2 |
-| `CL21A225KBQNNNE` | Samsung Electro-Mechanics | 0805 | 1.98/2.2/2.42 | ≤50 | 1.836 | 1.311 | 5.337 | 0.583 | basic C377773 | 8/8 | 2 |
-| `CL21A226MAQNNNE` | Samsung Electro-Mechanics | 0805 | 17.6/22/26.4 | ≤25 | 9.126 | 3.373 | 2.681 | 0.694 | basic C45783 | 8/8 | 2 |
-| `CL21A475KAQNNNE` | Samsung Electro-Mechanics | 0805 | 4.23/4.7/5.17 | ≤25 | 2.797 | 1.445 | 5.482 | 0.607 | basic C1779 | 8/8 | 2 |
-| `CL21A476MQYNNNE` | Samsung Electro-Mechanics | 0805 | 37.6/47/56.4 | ≤6.3 | 12.51 |  | 2.129 | 0.9 | basic C16780 | 8/8 | 2 |
-| `CL21B104KCFNNNE` | Samsung Electro-Mechanics | 0805 | 0.09/0.1/0.11 | ≤100 | 0.08975 | 0.08669 | 78.5 | 0.533 | basic C28233 | 8/8 | 2 |
-| `CL21B105KBFNNNE` | Samsung Electro-Mechanics | 0805 | 0.9/1/1.1 | ≤50 | 0.8765 | 0.7779 | 9.546 | 0.548 | basic C28323 | 8/8 | 2 |
-| `CL21B106KOQNNNE` | Samsung Electro-Mechanics | 0805 | 9/10/11 | ≤16 | 4.401 | 1.744 | 3.464 | 0.714 | extended C95841 | 8/8 | 2 |
-| `CL21B224KBFNNNE` | Samsung Electro-Mechanics | 0805 | 0.198/0.22/0.242 | ≤50 |  |  | 29.59 | 0.57 | basic C5378 | 8/8 | 2 |
-| `CL21B474KBFNNNE` | Samsung Electro-Mechanics | 0805 | 0.423/0.47/0.517 | ≤50 | 0.4812 | 0.4193 | 18.86 | 0.484 | basic C13967 | 8/8 | 2 |
-| `CL31A106KBHNNNE` | Samsung Electro-Mechanics | 1206 | 9/10/11 | ≤50 |  |  | 3.562 | 1.05 | basic C13585 | 8/8 | 2 |
-| `CL31A107MQHNNNE` | Samsung Electro-Mechanics | 1206 | 80/100/120 | ≤6.3 | 28.09 |  | 2.621 | 1.41 | basic C15008 | 8/8 | 2 |
-| `CL31A226KAHNNNE` | Samsung Electro-Mechanics | 1206 | 19.8/22/24.2 | ≤25 | 11.87 | 4.866 | 3.142 | 1.06 | basic C12891 | 8/8 | 2 |
-| `CL31A226KPHNNNE` | Samsung Electro-Mechanics | 1206 | 19.8/22/24.2 | ≤10 |  |  | 2.861 | 1.11 | preferred C5672 | 8/8 | 2 |
-| `CL31A476MPHNNNE` | Samsung Electro-Mechanics | 1206 | 37.6/47/56.4 | ≤10 | 16.38 |  | 2.541 | 1.14 | basic C96123 | 8/8 | 2 |
-| `CL31B105KBHNNNE` | Samsung Electro-Mechanics | 1206 | 0.9/1/1.1 | ≤50 | 0.9203 | 0.8724 | 11.72 | 0.936 | basic C1848 | 8/8 | 2 |
-| `CL31B106KAHNNNE` | Samsung Electro-Mechanics | 1206 | 9/10/11 | ≤25 | 6.774 | 3.3 | 3.562 | 1.06 | extended C14860 | 8/8 | 2 |
-| `CL31B106KBHNNNE` | Samsung Electro-Mechanics | 1206 | 9/10/11 | ≤50 | 7.944 | 4.464 | 2.996 | 1.22 | extended C89632 | 8/8 | 2 |
-| `CL31B225KBHNNNE` | Samsung Electro-Mechanics | 1206 | 1.98/2.2/2.42 | ≤50 | 1.947 | 1.733 | 6.614 | 0.913 | basic C50254 | 8/8 | 2 |
-| `CL32A107MPVNNNE` | Samsung Electro-Mechanics | 1210 | 80/100/120 | ≤10 | 38.56 |  | 2.356 | 1.42 | extended C23742 | 8/8 | 2 |
-| `CL32A107MQVNNNE` | Samsung Electro-Mechanics | 1210 | 80/100/120 | ≤6.3 | 38.56 |  | 2.356 | 1.42 | extended C49066 | 8/8 | 2 |
-| `CL32A476KOJNNNE` | Samsung Electro-Mechanics | 1210 | 42.3/47/51.7 | ≤16 | 26.22 | 11.36 | 2.426 | 1.22 | extended C2932477 | 8/8 | 2 |
-| `CL32B226KLV6PNE` | Samsung Electro-Mechanics | 1210 | 19.8/22/24.2 | ≤35 | 19.29 | 13.63 | 2.317 | 1.43 | extended C52749910 | 8/8 | 2 |
-| `EMK316BJ226ML-T` | Taiyo Yuden | 1206 | 17.6/22/26.4 | ≤16 |  |  |  |  | extended C87162 | 3/8 | 2 |
-| `LMK316ABJ476ML-T` | Taiyo Yuden | 1206 | 37.6/47/56.4 | ≤10 |  |  |  |  | extended C268024 | 3/8 | 2 |
-| `TMK316BJ106KL-T` | Taiyo Yuden | 1206 | 9/10/11 | ≤25 |  |  |  |  | extended C87161 | 3/8 | 2 |
-| `C3216X5R1E476M160AC` | TDK | 1206 | 37.6/47/56.4 | ≤25 |  |  |  |  | extended C2167787 | 3/8 | 1 |
-| `C3216X5R1V226M160AC` | TDK | 1206 | 17.6/22/26.4 | ≤35 |  |  | 2.17 |  | extended C69612 | 5/8 | 1 |
-| `CGA5L1X7R1H106K160AC` | TDK | 1206 | 9/10/11 | ≤50 |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
-| `0805B475K250CT` | Walsin Technology | 0805 | 4.23/4.7/5.17 | ≤25 |  |  |  |  | extended C2443252 | 3/8 | 0 |
+| MPN | Maker | Package | type | C µF | rated V | C(5 V) µF | C(12 V) µF | ESR 100 kHz mΩ | ESR 500 kHz mΩ | ESL nH | JLC | req | models |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `1206B106K250NT` | Guangdong Fenghua Advanced Technology | 1206 | ceramic | 9/10/11 | ≤25 |  |  |  |  |  | extended C90538 | 3/8 | 0 |
+| `1206B106K500NT` | Guangdong Fenghua Advanced Technology | 1206 | ceramic | 9/10/11 | ≤50 |  |  |  |  |  | extended C303950 | 3/8 | 0 |
+| `1206B475K500NT` | Guangdong Fenghua Advanced Technology | 1206 | ceramic | 4.23/4.7/5.17 | ≤50 |  |  |  |  |  | basic C29823 | 3/8 | 0 |
+| `1210B226K160NT` | Guangdong Fenghua Advanced Technology | 1210 | ceramic | 19.8/22/24.2 | ≤16 |  |  |  |  |  | extended C20616236 | 3/8 | 0 |
+| `C1206C106K3RACAUTO` | KEMET | 1206 | ceramic | 9/10/11 | ≤25 |  |  | 11.01 | 8.102 | 0.715 | extended C2171160 | 8/8 | 1 |
+| `A765EB476M1ELAE040` | KEMET | KEMET A765 size code EB | aluminium polymer | 37.6/47/56.4 | ≤25 |  |  | ≤40 |  |  | extended C2161586 | 7/8 | 1 |
+| `T491B107M010AT` | KEMET | KEMET case B | tantalum | 80/100/120 | ≤10 |  |  | ≤1200 | 195.8 | 1.24 | extended C90975 | 8/8 | 1 |
+| `T491X476K035AT` | KEMET | KEMET case X | tantalum | 42.3/47/51.7 | ≤35 |  |  | ≤600 | 106.4 | 1.82 | extended C87110 | 8/8 | 1 |
+| `T520B107M006ATE040` | KEMET | KEMET case B | tantalum polymer | 80/100/120 | ≤6.3 |  |  | ≤40 | 26.38 | 1.08 | extended C116740 | 8/8 | 1 |
+| `T520B107M010ATE070` | KEMET | KEMET case B | tantalum polymer | 80/100/120 | ≤10 |  |  | ≤70 | 19.01 | 1.64 | extended C600583 | 8/8 | 1 |
+| `T520D227M010ATE025` | KEMET | KEMET case D | tantalum polymer | 176/220/264 | ≤10 |  |  | ≤25 | 18.09 | 1.35 | extended C116743 | 8/8 | 1 |
+| `12065C475KAT2A` | KYOCERA AVX | 1206 | ceramic | 4.23/4.7/5.17 | ≤50 |  |  | 7.1552 | 3.8208 | 1.16 | extended C141667 | 8/8 | 3 |
+| `TAJA106K016RNJ` | KYOCERA AVX | KYOCERA AVX case A | tantalum | 9/10/11 | ≤16 |  |  | ≤3000 |  |  | basic C7171 | 8/8 | 0 |
+| `TAJB107K006RNJ` | KYOCERA AVX | KYOCERA AVX case B | tantalum | 90/100/110 | ≤6.3 |  |  | ≤1700 |  |  | basic C16133 | 8/8 | 0 |
+| `GRM032R60J105ME05` | Murata | 0201 | ceramic | 0.8/1/1.2 | ≤6.3 | 0.1842 |  |  | 20.49 | 0.305 |  | 8/8 | 1 |
+| `GRM033C70J104KE14` | Murata | 0201 | ceramic | 0.09/0.1/0.11 | ≤6.3 | 0.05063 |  |  | 146.5 | 0.255 |  | 8/8 | 1 |
+| `GRM033R71E102KA01` | Murata | 0201 | ceramic | 0.0009/0.001/0.0011 | ≤25 | 0.0009656 | 0.0009023 |  | 3167 | 0.281 |  | 8/8 | 1 |
+| `GRM033R71E103KE14` | Murata | 0201 | ceramic | 0.009/0.01/0.011 | ≤25 | 0.008771 | 0.005609 |  | 396.4 | 0.284 |  | 8/8 | 1 |
+| `GRM1555C1H100JA01` | Murata | 0402 | ceramic | 9.5e-06/1e-05/1.05e-05 | ≤50 |  |  |  |  | 0.404 |  | 8/8 | 1 |
+| `GRM1555C1H101JA01` | Murata | 0402 | ceramic | 9.5e-05/0.0001/0.000105 | ≤50 |  |  |  |  | 0.382 |  | 8/8 | 1 |
+| `GRM1555C1H120JA01` | Murata | 0402 | ceramic | 1.14e-05/1.2e-05/1.26e-05 | ≤50 |  |  |  |  | 0.355 |  | 8/8 | 1 |
+| `GRM1555C1H150JA01` | Murata | 0402 | ceramic | 1.425e-05/1.5e-05/1.575e-05 | ≤50 |  |  |  |  | 0.392 |  | 8/8 | 1 |
+| `GRM1555C1H180JA01` | Murata | 0402 | ceramic | 1.71e-05/1.8e-05/1.89e-05 | ≤50 |  |  |  |  | 0.387 |  | 8/8 | 1 |
+| `GRM1555C1H200JA01` | Murata | 0402 | ceramic | 1.9e-05/2e-05/2.1e-05 | ≤50 |  |  |  |  | 0.38 |  | 8/8 | 1 |
+| `GRM1555C1H220JA01` | Murata | 0402 | ceramic | 2.09e-05/2.2e-05/2.31e-05 | ≤50 |  |  |  |  | 0.383 |  | 8/8 | 1 |
+| `GRM1555C1H221JA01` | Murata | 0402 | ceramic | 0.000209/0.00022/0.000231 | ≤50 |  |  |  |  | 0.443 |  | 8/8 | 1 |
+| `GRM1555C1H270JA01` | Murata | 0402 | ceramic | 2.565e-05/2.7e-05/2.835e-05 | ≤50 |  |  |  |  | 0.373 |  | 8/8 | 1 |
+| `GRM1555C1H300JA01` | Murata | 0402 | ceramic | 2.85e-05/3e-05/3.15e-05 | ≤50 |  |  |  |  | 0.36 |  | 8/8 | 1 |
+| `GRM1555C1H330JA01` | Murata | 0402 | ceramic | 3.135e-05/3.3e-05/3.465e-05 | ≤50 |  |  |  |  | 0.37 |  | 8/8 | 1 |
+| `GRM1555C1H470JA01` | Murata | 0402 | ceramic | 4.465e-05/4.7e-05/4.935e-05 | ≤50 |  |  |  |  | 0.356 |  | 8/8 | 1 |
+| `GRM1555C1H471JA01` | Murata | 0402 | ceramic | 0.0004465/0.00047/0.0004935 | ≤50 |  |  |  |  | 0.364 |  | 8/8 | 1 |
+| `GRM155R60J226ME11` | Murata | 0402 | ceramic | 17.6/22/26.4 | ≤6.3 | 3.498 |  |  | 2.712 | 0.52 |  | 8/8 | 1 |
+| `GRM155R61E105KA12` | Murata | 0402 | ceramic | 0.9/1/1.1 | ≤25 | 0.3186 | 0.1477 |  | 31.68 | 0.37 |  | 8/8 | 1 |
+| `GRM155R71A474KE01` | Murata | 0402 | ceramic | 0.423/0.47/0.517 | ≤10 | 0.1964 |  |  | 57.68 | 0.409 |  | 8/8 | 1 |
+| `GRM155R71C104KA88` | Murata | 0402 | ceramic | 0.09/0.1/0.11 | ≤16 | 0.09236 | 0.0671 |  | 44.55 | 0.377 |  | 8/8 | 1 |
+| `GRM155R71E473JA88` | Murata | 0402 | ceramic | 0.04465/0.047/0.04935 | ≤25 | 0.04484 | 0.03942 |  | 81.88 | 0.362 |  | 8/8 | 1 |
+| `GRM155R71H102KA01` | Murata | 0402 | ceramic | 0.0009/0.001/0.0011 | ≤50 | 0.0009865 | 0.0009632 |  | 3532 | 0.365 |  | 8/8 | 1 |
+| `GRM155R71H103JA88` | Murata | 0402 | ceramic | 0.0095/0.01/0.0105 | ≤50 | 0.009695 | 0.009412 |  | 417.8 | 0.341 |  | 8/8 | 1 |
+| `GRM155R71H222JA01` | Murata | 0402 | ceramic | 0.00209/0.0022/0.00231 | ≤50 | 0.002165 | 0.002111 |  | 1401 | 0.366 |  | 8/8 | 1 |
+| `GRM155R71H223JA12` | Murata | 0402 | ceramic | 0.0209/0.022/0.0231 | ≤50 | 0.02145 | 0.02013 |  | 173.7 | 0.35 |  | 8/8 | 1 |
+| `GRM155R71H332KA01` | Murata | 0402 | ceramic | 0.00297/0.0033/0.00363 | ≤50 | 0.003384 | 0.003309 |  | 1003 | 0.352 |  | 8/8 | 1 |
+| `GRM155R71H333KE14` | Murata | 0402 | ceramic | 0.0297/0.033/0.0363 | ≤50 | 0.03014 | 0.02614 |  | 125 | 0.36 |  | 8/8 | 1 |
+| `GRM155R71H472JA01` | Murata | 0402 | ceramic | 0.004465/0.0047/0.004935 | ≤50 | 0.004497 | 0.00438 |  | 742.8 | 0.347 |  | 8/8 | 1 |
+| `GRM1885C1H101JA01` | Murata | 0603 | ceramic | 9.5e-05/0.0001/0.000105 | ≤50 |  |  |  |  | 0.617 |  | 8/8 | 1 |
+| `GRM1885C1H102JA01` | Murata | 0603 | ceramic | 0.00095/0.001/0.00105 | ≤50 |  |  |  |  | 0.5 |  | 8/8 | 1 |
+| `GRM1885C1H200JA01` | Murata | 0603 | ceramic | 1.9e-05/2e-05/2.1e-05 | ≤50 |  |  |  |  | 0.543 |  | 8/8 | 1 |
+| `GRM1885C1H221JA01` | Murata | 0603 | ceramic | 0.000209/0.00022/0.000231 | ≤50 |  |  |  |  | 0.641 |  | 8/8 | 1 |
+| `GRM1885C1H331JA01` | Murata | 0603 | ceramic | 0.0003135/0.00033/0.0003465 | ≤50 |  |  |  |  | 0.605 |  | 8/8 | 1 |
+| `GRM1885C1H471JA01` | Murata | 0603 | ceramic | 0.0004465/0.00047/0.0004935 | ≤50 |  |  |  |  | 0.543 |  | 8/8 | 1 |
+| `GRM1885C1H680JA01` | Murata | 0603 | ceramic | 6.46e-05/6.8e-05/7.14e-05 | ≤50 |  |  |  |  | 0.601 |  | 8/8 | 1 |
+| `GRM1885C2E100JW07` | Murata | 0603 | ceramic | 9.5e-06/1e-05/1.05e-05 | ≤250 |  |  |  |  | 0.601 |  | 8/8 | 1 |
+| `GRM1885C2E120JW07` | Murata | 0603 | ceramic | 1.14e-05/1.2e-05/1.26e-05 | ≤250 |  |  |  |  | 0.599 |  | 8/8 | 1 |
+| `GRM1885C2E150JW07` | Murata | 0603 | ceramic | 1.425e-05/1.5e-05/1.575e-05 | ≤250 |  |  |  |  | 0.575 |  | 8/8 | 1 |
+| `GRM1885C2E180JW07` | Murata | 0603 | ceramic | 1.71e-05/1.8e-05/1.89e-05 | ≤250 |  |  |  |  | 0.528 |  | 8/8 | 1 |
+| `GRM1885C2E220JW07` | Murata | 0603 | ceramic | 2.09e-05/2.2e-05/2.31e-05 | ≤250 |  |  |  |  | 0.565 |  | 8/8 | 1 |
+| `GRM1885C2E270JW07` | Murata | 0603 | ceramic | 2.565e-05/2.7e-05/2.835e-05 | ≤250 |  |  |  |  | 0.533 |  | 8/8 | 1 |
+| `GRM1885C2E330JW07` | Murata | 0603 | ceramic | 3.135e-05/3.3e-05/3.465e-05 | ≤250 |  |  |  |  | 0.535 |  | 8/8 | 1 |
+| `GRM1885C2E470JW07` | Murata | 0603 | ceramic | 4.465e-05/4.7e-05/4.935e-05 | ≤250 |  |  |  |  | 0.519 |  | 8/8 | 1 |
+| `GRM188R60J226MEA0` | Murata | 0603 | ceramic | 17.6/22/26.4 | ≤6.3 | 4.844 |  |  | 2.9 | 0.725 |  | 8/8 | 1 |
+| `GRM188R60J476ME01` | Murata | 0603 | ceramic | 37.6/47/56.4 | ≤6.3 | 8.499 |  |  | 2.283 | 0.829 |  | 8/8 | 1 |
+| `GRM188R61A226ME15` | Murata | 0603 | ceramic | 17.6/22/26.4 | ≤10 | 5.222 |  |  | 2.642 | 0.696 | extended C84419 | 8/8 | 2 |
+| `GRM188R61E106KA73` | Murata | 0603 | ceramic | 9/10/11 | ≤25 | 3.55 | 1.494 |  | 3.615 | 0.673 | extended C344022 | 8/8 | 2 |
+| `GRM188R61H105KAAL` | Murata | 0603 | ceramic | 0.9/1/1.1 | ≤50 | 0.6474 | 0.3966 |  | 25.85 | 0.566 |  | 8/8 | 1 |
+| `GRM188R71C334KA01` | Murata | 0603 | ceramic | 0.297/0.33/0.363 | ≤16 | 0.2958 | 0.2378 |  | 18.54 | 0.554 |  | 8/8 | 1 |
+| `GRM188R71H104KA93` | Murata | 0603 | ceramic | 0.09/0.1/0.11 | ≤50 | 0.0976 | 0.09432 |  | 38.27 | 0.493 |  | 8/8 | 1 |
+| `GRM188R71H152KA01` | Murata | 0603 | ceramic | 0.00135/0.0015/0.00165 | ≤50 | 0.001507 | 0.001496 |  | 2458 | 0.508 |  | 8/8 | 1 |
+| `GRM188R71H222KA01` | Murata | 0603 | ceramic | 0.00198/0.0022/0.00242 | ≤50 | 0.002179 | 0.002163 |  | 1623 | 0.518 |  | 8/8 | 1 |
+| `GRM188R71H332KA01` | Murata | 0603 | ceramic | 0.00297/0.0033/0.00363 | ≤50 | 0.003394 | 0.003364 |  | 1175 | 0.575 |  | 8/8 | 1 |
+| `GRM188R71H333KA61` | Murata | 0603 | ceramic | 0.0297/0.033/0.0363 | ≤50 | 0.03268 | 0.03239 |  | 102.8 | 0.546 |  | 8/8 | 1 |
+| `GRM188R71H472JA01` | Murata | 0603 | ceramic | 0.004465/0.0047/0.004935 | ≤50 | 0.004612 | 0.004582 |  | 665.8 | 0.493 |  | 8/8 | 1 |
+| `GRM188R71H473KA61` | Murata | 0603 | ceramic | 0.0423/0.047/0.0517 | ≤50 | 0.04683 | 0.04622 |  | 72.86 | 0.479 |  | 8/8 | 1 |
+| `GRM188R71H682KA01` | Murata | 0603 | ceramic | 0.00612/0.0068/0.00748 | ≤50 | 0.006618 | 0.006516 |  | 555.3 | 0.558 |  | 8/8 | 1 |
+| `GRM188R72A103KA01` | Murata | 0603 | ceramic | 0.009/0.01/0.011 | ≤100 | 0.00987 | 0.009714 |  | 439.6 | 0.572 |  | 8/8 | 1 |
+| `GRM188R72A104KA35` | Murata | 0603 | ceramic | 0.09/0.1/0.11 | ≤100 | 0.09885 | 0.09463 |  | 35.47 | 0.482 |  | 8/8 | 1 |
+| `GRM188R72A223JAC4` | Murata | 0603 | ceramic | 0.0209/0.022/0.0231 | ≤100 | 0.02145 | 0.021 |  | 163.1 | 0.524 |  | 8/8 | 1 |
+| `GRM2165C1H332JA01` | Murata | 0805 | ceramic | 0.003135/0.0033/0.003465 | ≤50 |  |  |  |  | 0.557 |  | 8/8 | 1 |
+| `GRM2165C2A102JA01` | Murata | 0805 | ceramic | 0.00095/0.001/0.00105 | ≤100 |  |  |  |  | 0.539 |  | 8/8 | 1 |
+| `GRM2165C2A222JA01` | Murata | 0805 | ceramic | 0.00209/0.0022/0.00231 | ≤100 |  |  |  |  | 0.566 |  | 8/8 | 1 |
+| `GRM216R71H472KA01` | Murata | 0805 | ceramic | 0.00423/0.0047/0.00517 | ≤50 | 0.004727 | 0.004705 |  | 727.9 | 0.457 |  | 8/8 | 1 |
+| `GRM219R71H103KA01` | Murata | 0805 | ceramic | 0.009/0.01/0.011 | ≤50 | 0.01006 | 0.009907 |  | 344.5 | 0.579 |  | 8/8 | 1 |
+| `GRM219R71H223KA17` | Murata | 0805 | ceramic | 0.0198/0.022/0.0242 | ≤50 | 0.02217 | 0.0218 |  | 148.8 | 0.578 |  | 8/8 | 1 |
+| `GRM219R71H333KA01` | Murata | 0805 | ceramic | 0.0297/0.033/0.0363 | ≤50 | 0.03259 | 0.03207 |  | 121.7 | 0.544 |  | 8/8 | 1 |
+| `GRM21A5C2E100JW01` | Murata | 0805 | ceramic | 9.5e-06/1e-05/1.05e-05 | ≤250 |  |  |  |  | 0.736 |  | 8/8 | 1 |
+| `GRM21A5C2E101JW01` | Murata | 0805 | ceramic | 9.5e-05/0.0001/0.000105 | ≤250 |  |  |  |  | 0.69 |  | 8/8 | 1 |
+| `GRM21A5C2E150JW01` | Murata | 0805 | ceramic | 1.425e-05/1.5e-05/1.575e-05 | ≤250 |  |  |  |  | 0.675 |  | 8/8 | 1 |
+| `GRM21A5C2E151JW01` | Murata | 0805 | ceramic | 0.0001425/0.00015/0.0001575 | ≤250 |  |  |  |  | 0.557 |  | 8/8 | 1 |
+| `GRM21A5C2E180JW01` | Murata | 0805 | ceramic | 1.71e-05/1.8e-05/1.89e-05 | ≤250 |  |  |  |  | 0.731 |  | 8/8 | 1 |
+| `GRM21A5C2E220JW01` | Murata | 0805 | ceramic | 2.09e-05/2.2e-05/2.31e-05 | ≤250 |  |  |  |  | 0.672 |  | 8/8 | 1 |
+| `GRM21A5C2E221JW01` | Murata | 0805 | ceramic | 0.000209/0.00022/0.000231 | ≤250 |  |  |  |  | 0.521 |  | 8/8 | 1 |
+| `GRM21A5C2E330JW01` | Murata | 0805 | ceramic | 3.135e-05/3.3e-05/3.465e-05 | ≤250 |  |  |  |  | 0.634 |  | 8/8 | 1 |
+| `GRM21A5C2E331JW01` | Murata | 0805 | ceramic | 0.0003135/0.00033/0.0003465 | ≤250 |  |  |  |  | 0.481 |  | 8/8 | 1 |
+| `GRM21A5C2E470JW01` | Murata | 0805 | ceramic | 4.465e-05/4.7e-05/4.935e-05 | ≤250 |  |  |  |  | 0.716 |  | 8/8 | 1 |
+| `GRM21A5C2E471JWA1` | Murata | 0805 | ceramic | 0.0004465/0.00047/0.0004935 | ≤250 |  |  |  |  | 0.573 |  | 8/8 | 1 |
+| `GRM21BC71E106KE11` | Murata | 0805 | ceramic | 9/10/11 | ≤25 | 5.692 | 2.742 |  | 3.076 | 0.753 |  | 8/8 | 1 |
+| `GRM21BC8YA106KE11` | Murata | 0805 | ceramic | 9/10/11 | ≤35 | 5.667 | 2.75 |  | 3.499 | 0.781 |  | 8/8 | 1 |
+| `GRM21BR60J107ME15` | Murata | 0805 | ceramic | 80/100/120 | ≤6.3 | 20.32 |  |  | 1.878 | 0.895 |  | 8/8 | 1 |
+| `GRM21BR61C226ME44` | Murata | 0805 | ceramic | 17.6/22/26.4 | ≤16 | 9.545 | 3.922 |  | 2.374 | 0.702 | extended C86817 | 8/8 | 2 |
+| `GRM21BR61E106KA73` | Murata | 0805 | ceramic | 9/10/11 | ≤25 | 3.895 | 1.71 |  | 4.032 | 0.71 | extended C3909351 | 8/8 | 2 |
+| `GRM21BR71E334KA01` | Murata | 0805 | ceramic | 0.297/0.33/0.363 | ≤25 | 0.3233 | 0.3065 |  | 10.94 | 0.656 |  | 8/8 | 1 |
+| `GRM21BR71E475KA73` | Murata | 0805 | ceramic | 4.23/4.7/5.17 | ≤25 | 2.606 | 1.412 |  | 6.896 | 0.642 | extended C162427 | 8/8 | 2 |
+| `GRM21BR71H105KA12` | Murata | 0805 | ceramic | 0.9/1/1.1 | ≤50 | 0.9855 | 0.8806 |  | 5.473 | 0.667 |  | 8/8 | 1 |
+| `GRM21BR72A473JA01` | Murata | 0805 | ceramic | 0.04465/0.047/0.04935 | ≤100 | 0.04603 | 0.04534 |  | 81.46 | 0.587 |  | 8/8 | 1 |
+| `GRM3195C2A103JA01` | Murata | 1206 | ceramic | 0.0095/0.01/0.0105 | ≤100 |  |  |  |  | 0.857 |  | 8/8 | 1 |
+| `GRM319R72A104KA01` | Murata | 1206 | ceramic | 0.09/0.1/0.11 | ≤100 | 0.09429 | 0.09247 |  | 53.03 | 0.832 |  | 8/8 | 1 |
+| `GRM31A5C2J101JW01` | Murata | 1206 | ceramic | 9.5e-05/0.0001/0.000105 | ≤630 |  |  |  |  | 0.845 |  | 8/8 | 1 |
+| `GRM31A5C2J220JW01` | Murata | 1206 | ceramic | 2.09e-05/2.2e-05/2.31e-05 | ≤630 |  |  |  |  | 0.834 |  | 8/8 | 1 |
+| `GRM31CR61A476KE15` | Murata | 1206 | ceramic | 42.3/47/51.7 | ≤10 | 17.64 |  |  | 2.246 | 1.33 | extended C426659 | 8/8 | 2 |
+| `GRM31CR61C476ME44` | Murata | 1206 | ceramic | 37.6/47/56.4 | ≤16 | 21.58 | 9.679 |  | 2.166 | 0.819 | extended C385047 | 8/8 | 2 |
+| `GRM31CR61E106KA12` | Murata | 1206 | ceramic | 9/10/11 | ≤25 | 6.688 | 3.702 |  | 3.64 | 1.14 | extended C77090 | 8/8 | 2 |
+| `GRM31CR61E226KE15` | Murata | 1206 | ceramic | 19.8/22/24.2 | ≤25 | 11.97 | 5.147 |  | 2.739 | 1.23 | extended C77091 | 8/8 | 2 |
+| `GRM31CR61H106KA12` | Murata | 1206 | ceramic | 9/10/11 | ≤50 | 6.309 | 3.638 |  | 4.144 | 1.07 |  | 8/8 | 1 |
+| `GRM31CR71E106KA12` | Murata | 1206 | ceramic | 9/10/11 | ≤25 | 6.293 | 3.722 |  | 4.365 | 1.09 | extended C77093 | 8/8 | 2 |
+| `GRM31CR71H475KA12` | Murata | 1206 | ceramic | 4.23/4.7/5.17 | ≤50 | 4.446 | 3.9 |  | 3.143 | 1.14 | extended C77096 | 8/8 | 2 |
+| `GRM31CR72A105KA01` | Murata | 1206 | ceramic | 0.9/1/1.1 | ≤100 | 0.981 | 0.9395 |  | 5.895 | 0.995 |  | 8/8 | 1 |
+| `GRM32DC72A475KE01` | Murata | 1210 | ceramic | 4.23/4.7/5.17 | ≤100 | 4.386 | 3.956 |  | 2.814 | 0.97 |  | 8/8 | 1 |
+| `GRM32EC72A106KE05` | Murata | 1210 | ceramic | 9/10/11 | ≤100 | 9.166 | 8.002 |  | 1.829 | 1.15 |  | 8/8 | 1 |
+| `GRM32ER60G337ME05` | Murata | 1210 | ceramic | 264/330/396 | ≤4 |  |  |  | 3.208 | 1.48 |  | 8/8 | 1 |
+| `GRM32ER60J107ME20` | Murata | 1210 | ceramic | 80/100/120 | ≤6.3 | 39.59 |  |  | 1.691 | 1.3 |  | 8/8 | 1 |
+| `GRM32ER61E226KE15` | Murata | 1210 | ceramic | 19.8/22/24.2 | ≤25 | 15.15 | 8.439 |  | 1.889 | 1.16 | extended C65428 | 8/8 | 2 |
+| `GRM32ER71E226KE15` | Murata | 1210 | ceramic | 19.8/22/24.2 | ≤25 | 15.54 | 9.082 |  | 2.073 | 1.2 | extended C21397 | 8/8 | 2 |
+| `GRM32ER71J106KA12` | Murata | 1210 | ceramic | 9/10/11 | ≤63 | 9.629 | 8.531 |  | 1.59 | 1.23 |  | 8/8 | 1 |
+| `GRM32ER72A225KA35` | Murata | 1210 | ceramic | 1.98/2.2/2.42 | ≤100 | 2.091 | 2.002 |  | 3.428 | 1.06 |  | 8/8 | 1 |
+| `CL05A105KA5NQNC` | Samsung Electro-Mechanics | 0402 | ceramic | 0.9/1/1.1 | ≤25 | 0.5332 | 0.2204 |  | 14.53 | 0.364 | basic C52923 | 8/8 | 2 |
+| `CL05A106MQ5NUNC` | Samsung Electro-Mechanics | 0402 | ceramic | 8/10/12 | ≤6.3 | 1.989 |  |  | 3.471 | 0.434 | basic C15525 | 8/8 | 2 |
+| `CL05A225MQ5NSNC` | Samsung Electro-Mechanics | 0402 | ceramic | 1.76/2.2/2.64 | ≤6.3 | 0.4858 |  |  | 11.52 | 0.366 | basic C12530 | 8/8 | 2 |
+| `CL05A475MP5NRNC` | Samsung Electro-Mechanics | 0402 | ceramic | 3.76/4.7/5.64 | ≤10 | 0.9431 |  |  | 6.163 | 0.402 | basic C23733 | 8/8 | 2 |
+| `CL05B104KB54PNC` | Samsung Electro-Mechanics | 0402 | ceramic | 0.09/0.1/0.11 | ≤50 | 0.09313 | 0.07252 |  | 83.41 | 0.289 | basic C307331 | 8/8 | 2 |
+| `CL05B104KO5NNNC` | Samsung Electro-Mechanics | 0402 | ceramic | 0.09/0.1/0.11 | ≤16 | 0.08338 | 0.06595 |  | 85.61 | 0.3 | basic C1525 | 8/8 | 2 |
+| `CL05B224KO5NNNC` | Samsung Electro-Mechanics | 0402 | ceramic | 0.198/0.22/0.242 | ≤16 | 0.1626 | 0.09958 |  | 37.25 | 0.296 | basic C16772 | 8/8 | 2 |
+| `CL10A105KB8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 0.9/1/1.1 | ≤50 |  |  |  | 15.77 | 0.485 | basic C15849 | 8/8 | 2 |
+| `CL10A106KP8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 9/10/11 | ≤10 | 2.504 |  |  | 3.577 | 0.577 | basic C19702 | 8/8 | 2 |
+| `CL10A106MA8NRNC` | Samsung Electro-Mechanics | 0603 | ceramic | 8/10/12 | ≤25 | 4.225 | 1.566 |  | 2.719 | 0.64 | basic C96446 | 8/8 | 2 |
+| `CL10A225KO8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 1.98/2.2/2.42 | ≤16 |  |  |  | 10.02 | 0.525 | basic C23630 | 8/8 | 2 |
+| `CL10A226MQ8NRNC` | Samsung Electro-Mechanics | 0603 | ceramic | 17.6/22/26.4 | ≤6.3 | 4.395 |  |  | 2.428 | 0.687 | basic C59461 | 8/8 | 2 |
+| `CL10A475KO8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 4.23/4.7/5.17 | ≤16 | 1.693 | 0.6068 |  | 7.391 | 0.552 | basic C19666 | 8/8 | 2 |
+| `CL10B104KB8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 0.09/0.1/0.11 | ≤50 | 0.09677 | 0.0919 |  | 64.45 | 0.448 | extended C1591 | 8/8 | 2 |
+| `CL10B105KA8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 0.9/1/1.1 | ≤25 | 0.7052 | 0.4453 |  | 15.77 | 0.485 | extended C29936 | 8/8 | 2 |
+| `CL10B105KO8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 0.9/1/1.1 | ≤16 | 0.7052 | 0.4453 |  | 15.77 | 0.485 | extended C59782 | 8/8 | 2 |
+| `CL10B224KA8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 0.198/0.22/0.242 | ≤25 | 0.202 | 0.1757 |  | 33.27 | 0.431 | basic C21120 | 8/8 | 2 |
+| `CL10B474KA8NNNC` | Samsung Electro-Mechanics | 0603 | ceramic | 0.423/0.47/0.517 | ≤25 | 0.3983 | 0.2999 |  | 18.55 | 0.477 | basic C1623 | 8/8 | 2 |
+| `CL21A106KAYNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 9/10/11 | ≤25 | 4.979 | 1.897 |  | 2.967 | 0.724 | basic C15850 | 8/8 | 2 |
+| `CL21A225KBQNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 1.98/2.2/2.42 | ≤50 | 1.836 | 1.311 |  | 5.337 | 0.583 | basic C377773 | 8/8 | 2 |
+| `CL21A226MAQNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 17.6/22/26.4 | ≤25 | 9.126 | 3.373 |  | 2.681 | 0.694 | basic C45783 | 8/8 | 2 |
+| `CL21A475KAQNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 4.23/4.7/5.17 | ≤25 | 2.797 | 1.445 |  | 5.482 | 0.607 | basic C1779 | 8/8 | 2 |
+| `CL21A476MQYNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 37.6/47/56.4 | ≤6.3 | 12.51 |  |  | 2.129 | 0.9 | basic C16780 | 8/8 | 2 |
+| `CL21B104KCFNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 0.09/0.1/0.11 | ≤100 | 0.08975 | 0.08669 |  | 78.5 | 0.533 | basic C28233 | 8/8 | 2 |
+| `CL21B105KBFNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 0.9/1/1.1 | ≤50 | 0.8765 | 0.7779 |  | 9.546 | 0.548 | basic C28323 | 8/8 | 2 |
+| `CL21B106KOQNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 9/10/11 | ≤16 | 4.401 | 1.744 |  | 3.464 | 0.714 | extended C95841 | 8/8 | 2 |
+| `CL21B224KBFNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 0.198/0.22/0.242 | ≤50 |  |  |  | 29.59 | 0.57 | basic C5378 | 8/8 | 2 |
+| `CL21B474KBFNNNE` | Samsung Electro-Mechanics | 0805 | ceramic | 0.423/0.47/0.517 | ≤50 | 0.4812 | 0.4193 |  | 18.86 | 0.484 | basic C13967 | 8/8 | 2 |
+| `CL31A106KBHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 9/10/11 | ≤50 |  |  |  | 3.562 | 1.05 | basic C13585 | 8/8 | 2 |
+| `CL31A107MQHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 80/100/120 | ≤6.3 | 28.09 |  |  | 2.621 | 1.41 | basic C15008 | 8/8 | 2 |
+| `CL31A226KAHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 19.8/22/24.2 | ≤25 | 11.87 | 4.866 |  | 3.142 | 1.06 | basic C12891 | 8/8 | 2 |
+| `CL31A226KPHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 19.8/22/24.2 | ≤10 |  |  |  | 2.861 | 1.11 | preferred C5672 | 8/8 | 2 |
+| `CL31A476MPHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 37.6/47/56.4 | ≤10 | 16.38 |  |  | 2.541 | 1.14 | basic C96123 | 8/8 | 2 |
+| `CL31B105KBHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 0.9/1/1.1 | ≤50 | 0.9203 | 0.8724 |  | 11.72 | 0.936 | basic C1848 | 8/8 | 2 |
+| `CL31B106KAHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 9/10/11 | ≤25 | 6.774 | 3.3 |  | 3.562 | 1.06 | extended C14860 | 8/8 | 2 |
+| `CL31B106KBHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 9/10/11 | ≤50 | 7.944 | 4.464 |  | 2.996 | 1.22 | extended C89632 | 8/8 | 2 |
+| `CL31B225KBHNNNE` | Samsung Electro-Mechanics | 1206 | ceramic | 1.98/2.2/2.42 | ≤50 | 1.947 | 1.733 |  | 6.614 | 0.913 | basic C50254 | 8/8 | 2 |
+| `CL32A107MPVNNNE` | Samsung Electro-Mechanics | 1210 | ceramic | 80/100/120 | ≤10 | 38.56 |  |  | 2.356 | 1.42 | extended C23742 | 8/8 | 2 |
+| `CL32A107MQVNNNE` | Samsung Electro-Mechanics | 1210 | ceramic | 80/100/120 | ≤6.3 | 38.56 |  |  | 2.356 | 1.42 | extended C49066 | 8/8 | 2 |
+| `CL32A476KOJNNNE` | Samsung Electro-Mechanics | 1210 | ceramic | 42.3/47/51.7 | ≤16 | 26.22 | 11.36 |  | 2.426 | 1.22 | extended C2932477 | 8/8 | 2 |
+| `CL32B226KLV6PNE` | Samsung Electro-Mechanics | 1210 | ceramic | 19.8/22/24.2 | ≤35 | 19.29 | 13.63 |  | 2.317 | 1.43 | extended C52749910 | 8/8 | 2 |
+| `EMK316BJ226ML-T` | Taiyo Yuden | 1206 | ceramic | 17.6/22/26.4 | ≤16 |  |  |  |  |  | extended C87162 | 3/8 | 2 |
+| `LMK316ABJ476ML-T` | Taiyo Yuden | 1206 | ceramic | 37.6/47/56.4 | ≤10 |  |  |  |  |  | extended C268024 | 3/8 | 2 |
+| `TMK316BJ106KL-T` | Taiyo Yuden | 1206 | ceramic | 9/10/11 | ≤25 |  |  |  |  |  | extended C87161 | 3/8 | 2 |
+| `C3216X5R1E476M160AC` | TDK | 1206 | ceramic | 37.6/47/56.4 | ≤25 |  |  |  |  |  | extended C2167787 | 3/8 | 1 |
+| `C3216X5R1V226M160AC` | TDK | 1206 | ceramic | 17.6/22/26.4 | ≤35 |  |  |  | 2.17 |  | extended C69612 | 5/8 | 1 |
+| `CGA5L1X7R1H106K160AC` | TDK | 1206 | ceramic | 9/10/11 | ≤50 |  |  |  | 1.51 |  | extended C2167742 | 5/8 | 1 |
+| `0805B475K250CT` | Walsin Technology | 0805 | ceramic | 4.23/4.7/5.17 | ≤25 |  |  |  |  |  | extended C2443252 | 3/8 | 0 |
 
 ### MOSFETs (227)
 
 | MPN | Maker | Package | ch | VDS V | Rds mΩ | Rds 10 V mΩ | Qg nC | Qgd nC | Qoss nC | Qrr nC | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `AO3400A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/19/32 | –/18/26.5 | –/6/7 | 1.8 | 1.86 | 2.6 | basic C20917 | 14/15 | 1 |
-| `AO3401A` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/47/60 | –/41/50 | 7 | 2.5 | 2.1 | 3.5 |  | 14/15 | 0 |
-| `AO3402` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/65 | –/43/52 | 4.7 | 1.6 | 0.809 | –/2.6/3.5 |  | 14/15 | 0 |
-| `AO3404A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/24.5/35 | –/18.4/25 | 3.3 | 1.7 | 1.57 | 4.5 |  | 13/15 | 0 |
-| `AO3406` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/48/70 | –/36/50 | –/2/6 | 1 | 0.807 | 2.5 |  | 14/15 | 0 |
-| `AO3407A` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/54/78 | –/34/48 | –/4.6/6 | 2.2 | 2.23 | 5.3 |  | 14/15 | 0 |
-| `AO3409` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/125/180 | –/77/110 | –/2.2/3 | 1.1 | 0.98 | 4.4 |  | 14/15 | 0 |
-| `AO3413` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/56/80 |  | –/8.5/11 | 2.1 | 1.72 | 27 |  | 14/15 | 0 |
-| `AO3414` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/51/62 |  | –/2.9/3.8 | 0.6 | 0.721 | 3.8 |  | 14/15 | 0 |
-| `AO3415A` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/34/41 |  | 7.4/9.3/11 | 1.3/2.2/3.1 | 2.07 | 40/51/62 |  | 14/15 | 0 |
-| `AO3416` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/16/22 |  | 10 | 2.6 | 2.44 | 6.8 |  | 14/15 | 0 |
-| `AO3418` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/65 | –/43/55 | 4.7 | 1.6 | 0.809 | –/2.6/3.5 |  | 14/15 | 0 |
-| `AO3419` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/85/102 | –/71/85 | –/3.1/4.4 | 1.1 | 0.974 | 4.3 |  | 14/15 | 0 |
-| `AO3420` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/18/27 | –/16/24 | 6 | 2 | 1.7 | 6 |  | 14/15 | 0 |
-| `AO3421E` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/120/160 | –/78/95 | –/2.2/4 | 1.2 | 1.05 | 16 |  | 14/15 | 0 |
-| `AO3422` | Alpha & Omega Semiconductor | SOT23 | N | ≤55 | –/125/160 |  | –/2.6/3.3 | 0.8 | 0.989 | 17 |  | 14/15 | 0 |
-| `AO3423` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/94/118 | –/76/92 | –/3.2/4.5 | 0.9 | 0.974 | 1.4 |  | 14/15 | 0 |
-| `AO3434A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/60 | –/42/52 | –/2.6/5 | 1 | 0.825 | 7.5 |  | 14/15 | 0 |
-| `AO4403` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/45/57 | –/40/48 | 7 | 2.5 | 2.1 | 3.5 |  | 14/15 | 0 |
-| `AO4404B` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/19/30 | –/17.7/24 | –/6/7 | 1.8 | 1.86 | 2.6 |  | 14/15 | 0 |
-| `AO4407A` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/10/13 |  | –/30/39 | 10 | 8.87 | 22 |  | 13/15 | 0 |
-| `AO4409` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/9.5/12 | –/6.2/7.5 | 51.5 | 23 |  | 28 |  | 11/15 | 0 |
-| `AO4419` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/26/35 | –/16.5/20 | 9.6 | 4.6 | 4.55 | 25 |  | 14/15 | 0 |
-| `AO4421` | Alpha & Omega Semiconductor | SO-8 | P | ≤60 | –/40/50 | –/32/40 | 22.7 | 9.2 | 8.88 | 47 |  | 14/15 | 0 |
-| `AO4435` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/15/18 |  | –/18/24 | 3.3 | 5.3 | 12 |  | 14/15 | 0 |
-| `AO4468` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/18/23 | –/14/17 | 7.5 | 3 | 2.88 | –/9/12 |  | 14/15 | 0 |
-| `AO4484` | Alpha & Omega Semiconductor | SO-8 | N | ≤40 | –/10/12.5 | –/8.2/10 | –/13.6/18 | 6.4 | 7.13 | 19 |  | 14/15 | 0 |
-| `AO6401A` | Alpha & Omega Semiconductor | TSOP-6 | P | ≤30 | –/45/64 | –/39/47 | –/7/8.5 | 2.5 | 2.1 | 3.5 |  | 14/15 | 0 |
-| `AOD2922` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/140/176 | –/117/140 | –/1.8/6 | 0.8 | 2.69 | 52 |  | 15/15 | 0 |
-| `AOD407` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/114/150 | –/91/115 | –/7.4/12 | 3.5 | 4.06 | 30 |  | 15/15 | 0 |
-| `AOD409` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/43/55 | –/32/40 | –/22.2/28 | 10 | 8.74 | 59 |  | 15/15 | 0 |
-| `AOD4184A` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/7.6/9.5 | –/5.8/7 | 10/14/17 | 3/6/9 | 7.46 | 18/26/34 |  | 15/15 | 0 |
-| `AOD4186` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/14.5/19 | –/12.4/15 | 7/9/11 | 2.7/4.5/6.3 | 4.26 | 24/31/38 |  | 15/15 | 0 |
-| `AOD442` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/20/25 | –/16/20 | 20/24.2/30 | 8.5/14.4/20 | 8.62 | 46 |  | 15/15 | 0 |
-| `AOD444` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/67/85 | –/47/60 | –/3.8/5 | 1.9 | 3.02 | 30 |  | 15/15 | 0 |
-| `AOD482` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/32/42 | –/30/37 | 14/18/22 | 5/9/13 | 9.86 | 140/200/260 |  | 15/15 | 0 |
-| `AON6236` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤40 | –/8/10.5 | –/5.6/7 | –/8.2/12 | 2.5 | 11.8 | 32.5 |  | 15/15 | 0 |
-| `AON6240` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤40 | –/1.8/2.4 | –/1.3/1.6 | 24/31/44 | 10.8 | 51.9 | 59/84.6/110 |  | 15/15 | 0 |
-| `AON6260` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤60 | –/2.8/3.5 | –/1.95/2.4 | –/37/52 | 12 | 76.1 | 130 |  | 15/15 | 0 |
-| `AON6290` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤100 | –/3.8/4.6 |  | –/63/90 | 10 | 66.7 | 230 |  | 15/15 | 0 |
-| `AON6354` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤30 | –/4/5.2 | –/2.75/3.3 | –/10/18 | 3.5 | 9.48 | 17 | extended C404363 | 15/15 | 1 |
-| `AON6403` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤30 | –/3.5/4.3 | –/2.6/3.1 | 63/79/95 | 20/33/46 | 31.2 | 63/78/94 |  | 15/15 | 0 |
-| `AON6407` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤30 | –/3.3/4.5 |  | –/75/105 | 23 | 21.1 | 75 |  | 15/15 | 0 |
-| `AON6411` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤20 | –/2/2.5 | –/1.7/2.1 | –/100/140 | 36 | 30.8 | 178 |  | 15/15 | 0 |
-| `AON6413` | Alpha & Omega Semiconductor | DFN 5x6 mm | P | ≤30 | –/12.9/17 | –/6.9/8.5 | –/18.5/27 | 6 |  | 44.5 |  | 12/15 | 0 |
-| `AON6508` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/3.6/5 | –/2.6/3.2 | –/17/23 | 8 |  | 20.3 |  | 12/15 | 0 |
-| `AON6516` | Alpha & Omega Semiconductor | DFN 5x6 mm | N | ≤30 | –/6.4/8 | –/4/5 | –/12/17 | 5.5 | 12.5 | 15.2 |  | 15/15 | 0 |
-| `AON7232` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤100 | –/13/16.5 | –/11/13.5 | –/12/20 | 4.5 |  | 96 |  | 12/15 | 0 |
-| `AON7246` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤60 | –/15/19 | –/12/15 | 7/9/11 | 2.6 |  | 38.5/55.5/72.5 |  | 12/15 | 0 |
-| `AON7254` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤150 | –/52.5/66 | –/45/54 | –/5.5/10 | 2.5 | 24 | 210 |  | 15/15 | 0 |
-| `AON7264E` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤60 | –/10.3/13.3 | –/7.7/9.5 | –/7/13 | 3.5 | 9.42 | 65 | extended C431191 | 15/15 | 1 |
-| `AON7296` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤100 | –/72/90 | –/54/66 | –/3/6 | 1.5 | 4.8 | 44 |  | 15/15 | 0 |
-| `AON7400A` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/8.4/10.5 | –/6.2/7.5 | 7.6/9.5/11.4 | 3/5/7 | 3.93 | 11/13.5/16 | extended C85734 | 15/15 | 1 |
-| `AON7401` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤30 | –/11/14 |  | –/30/39 | 10 | 8.91 | 35 |  | 14/15 | 0 |
-| `AON7403` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤30 | –/14/18 |  | –/18/24 | 3.3 | 5.3 | 26 |  | 15/15 | 0 |
-| `AON7405` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | P | ≤30 | –/5.1/6.2 |  | 33/42/51 | 7/12/17 |  | 37/47/57 |  | 12/15 | 0 |
-| `AON7407` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤20 | –/7.6/9.5 |  | 35/44/53 | 11 | 9.52 | 80/100/120 |  | 15/15 | 0 |
-| `AON7408` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | –/22.7/32 | –/15.3/20 | –/3.5/6 | 1.6 | 1.57 | 4.5 |  | 15/15 | 0 |
-| `AON7410` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/21/26 | –/16/20 | 3.6/4.6/5.5 | 1.3/2.2/3 | 2.6 | 12/15/18 | extended C269266 | 15/15 | 1 |
-| `AON7418` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤30 | –/2.2/2.8 | –/1.4/1.7 | –/23/31 | 10 | 31.2 | 46 |  | 15/15 | 0 |
-| `AON7421` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | P | ≤20 | –/4.5/5.8 | –/3.7/4.6 | –/44/62 | 14 | 13.2 | 75 |  | 15/15 | 0 |
-| `AON7423` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | P | ≤20 | –/3.95/5 |  | –/70/100 | 18.4 | 16.6 | 495 |  | 15/15 | 0 |
-| `AON7430` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | –/13/16 | –/10/12 | 5/6.6/8 | 1.8/3/4.2 | 2.79 | 6.4/8/9.6 |  | 15/15 | 0 |
-| `AON7506` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤30 | 10.2/13/15.8 | 6.2/8/9.8 | –/4.3/5.8 | 1.7 | 5.86 | 11.5 |  | 15/15 | 0 |
-| `AON7524` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/3/4 | –/2.6/3.3 | –/16/22 | 5.2 | 20.21 | 23 | extended C431195 | 15/15 | 1 |
-| `AON7528` | Alpha & Omega Semiconductor | DFN 3.3x3.3 mm | N | ≤30 | –/2.6/3.4 | –/1.6/2 | –/21.3/29 | 9 | 34.3 | 54 |  | 15/15 | 0 |
-| `AON7534` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/6.7/8.5 | –/4.1/5 | –/6.8/10 | 3.6 | 10.62 | 17.2 | extended C115844 | 15/15 | 1 |
-| `AONR21307` | Alpha & Omega Semiconductor | DFN 3x3 mm | P | ≤30 | –/14.7/18.5 | –/9.2/11 | –/17/25 | 8.8 | 6.66 | 20 |  | 15/15 | 0 |
-| `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 15/15 | 1 |
-| `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 15/15 | 1 |
-| `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 15/15 | 1 |
+| `AO3400A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/19/32 | –/18/26.5 | –/6/7 | 1.8 | 1.86 | 2.6 | basic C20917 | 13/15 | 1 |
+| `AO3401A` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/47/60 | –/41/50 | 7 | 2.5 | 2.1 | 3.5 |  | 13/15 | 0 |
+| `AO3402` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/65 | –/43/52 | 4.7 | 1.6 | 0.809 | –/2.6/3.5 |  | 13/15 | 0 |
+| `AO3404A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/24.5/35 | –/18.4/25 | 3.3 | 1.7 | 1.57 | 4.5 |  | 12/15 | 0 |
+| `AO3406` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/48/70 | –/36/50 | –/2/6 | 1 | 0.807 | 2.5 |  | 13/15 | 0 |
+| `AO3407A` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/54/78 | –/34/48 | –/4.6/6 | 2.2 | 2.23 | 5.3 |  | 13/15 | 0 |
+| `AO3409` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/125/180 | –/77/110 | –/2.2/3 | 1.1 | 0.98 | 4.4 |  | 13/15 | 0 |
+| `AO3413` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/56/80 |  | –/8.5/11 | 2.1 | 1.72 | 27 |  | 13/15 | 0 |
+| `AO3414` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/51/62 |  | –/2.9/3.8 | 0.6 | 0.721 | 3.8 |  | 13/15 | 0 |
+| `AO3415A` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/34/41 |  | 7.4/9.3/11 | 1.3/2.2/3.1 | 2.07 | 40/51/62 |  | 13/15 | 0 |
+| `AO3416` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/16/22 |  | 10 | 2.6 | 2.44 | 6.8 |  | 13/15 | 0 |
+| `AO3418` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/65 | –/43/55 | 4.7 | 1.6 | 0.809 | –/2.6/3.5 |  | 13/15 | 0 |
+| `AO3419` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/85/102 | –/71/85 | –/3.1/4.4 | 1.1 | 0.974 | 4.3 |  | 13/15 | 0 |
+| `AO3420` | Alpha & Omega Semiconductor | SOT23 | N | ≤20 | –/18/27 | –/16/24 | 6 | 2 | 1.7 | 6 |  | 13/15 | 0 |
+| `AO3421E` | Alpha & Omega Semiconductor | SOT23 | P | ≤30 | –/120/160 | –/78/95 | –/2.2/4 | 1.2 | 1.05 | 16 |  | 13/15 | 0 |
+| `AO3422` | Alpha & Omega Semiconductor | SOT23 | N | ≤55 | –/125/160 |  | –/2.6/3.3 | 0.8 | 0.989 | 17 |  | 13/15 | 0 |
+| `AO3423` | Alpha & Omega Semiconductor | SOT23 | P | ≤20 | –/94/118 | –/76/92 | –/3.2/4.5 | 0.9 | 0.974 | 1.4 |  | 13/15 | 0 |
+| `AO3434A` | Alpha & Omega Semiconductor | SOT23 | N | ≤30 | –/47/60 | –/42/52 | –/2.6/5 | 1 | 0.825 | 7.5 |  | 13/15 | 0 |
+| `AO4403` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/45/57 | –/40/48 | 7 | 2.5 | 2.1 | 3.5 |  | 13/15 | 0 |
+| `AO4404B` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/19/30 | –/17.7/24 | –/6/7 | 1.8 | 1.86 | 2.6 |  | 13/15 | 0 |
+| `AO4407A` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/10/13 |  | –/30/39 | 10 | 8.87 | 22 |  | 12/15 | 0 |
+| `AO4409` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/9.5/12 | –/6.2/7.5 | 51.5 | 23 |  | 28 |  | 10/15 | 0 |
+| `AO4419` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/26/35 | –/16.5/20 | 9.6 | 4.6 | 4.55 | 25 |  | 13/15 | 0 |
+| `AO4421` | Alpha & Omega Semiconductor | SO-8 | P | ≤60 | –/40/50 | –/32/40 | 22.7 | 9.2 | 8.88 | 47 |  | 13/15 | 0 |
+| `AO4435` | Alpha & Omega Semiconductor | SO-8 | P | ≤30 | –/15/18 |  | –/18/24 | 3.3 | 5.3 | 12 |  | 13/15 | 0 |
+| `AO4468` | Alpha & Omega Semiconductor | SO-8 | N | ≤30 | –/18/23 | –/14/17 | 7.5 | 3 | 2.88 | –/9/12 |  | 13/15 | 0 |
+| `AO4484` | Alpha & Omega Semiconductor | SO-8 | N | ≤40 | –/10/12.5 | –/8.2/10 | –/13.6/18 | 6.4 | 7.13 | 19 |  | 13/15 | 0 |
+| `AO6401A` | Alpha & Omega Semiconductor | TSOP-6 | P | ≤30 | –/45/64 | –/39/47 | –/7/8.5 | 2.5 | 2.1 | 3.5 |  | 13/15 | 0 |
+| `AOD2922` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/140/176 | –/117/140 | –/1.8/6 | 0.8 | 2.69 | 52 |  | 14/15 | 0 |
+| `AOD407` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/114/150 | –/91/115 | –/7.4/12 | 3.5 | 4.06 | 30 |  | 14/15 | 0 |
+| `AOD409` | Alpha & Omega Semiconductor | TO-252 | P | ≤60 | –/43/55 | –/32/40 | –/22.2/28 | 10 | 8.74 | 59 |  | 14/15 | 0 |
+| `AOD4184A` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/7.6/9.5 | –/5.8/7 | 10/14/17 | 3/6/9 | 7.46 | 18/26/34 |  | 14/15 | 0 |
+| `AOD4186` | Alpha & Omega Semiconductor | TO-252 | N | ≤40 | –/14.5/19 | –/12.4/15 | 7/9/11 | 2.7/4.5/6.3 | 4.26 | 24/31/38 |  | 14/15 | 0 |
+| `AOD442` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/20/25 | –/16/20 | 20/24.2/30 | 8.5/14.4/20 | 8.62 | 46 |  | 14/15 | 0 |
+| `AOD444` | Alpha & Omega Semiconductor | TO-252 | N | ≤60 | –/67/85 | –/47/60 | –/3.8/5 | 1.9 | 3.02 | 30 |  | 14/15 | 0 |
+| `AOD482` | Alpha & Omega Semiconductor | TO-252 | N | ≤100 | –/32/42 | –/30/37 | 14/18/22 | 5/9/13 | 9.86 | 140/200/260 |  | 14/15 | 0 |
+| `AON6236` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤40 | –/8/10.5 | –/5.6/7 | –/8.2/12 | 2.5 | 11.8 | 32.5 |  | 14/15 | 0 |
+| `AON6240` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤40 | –/1.8/2.4 | –/1.3/1.6 | 24/31/44 | 10.8 | 51.9 | 59/84.6/110 |  | 14/15 | 0 |
+| `AON6260` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤60 | –/2.8/3.5 | –/1.95/2.4 | –/37/52 | 12 | 76.1 | 130 |  | 14/15 | 0 |
+| `AON6290` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤100 | –/3.8/4.6 |  | –/63/90 | 10 | 66.7 | 230 |  | 14/15 | 0 |
+| `AON6354` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤30 | –/4/5.2 | –/2.75/3.3 | –/10/18 | 3.5 | 9.48 | 17 | extended C404363 | 14/15 | 1 |
+| `AON6403` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤30 | –/3.5/4.3 | –/2.6/3.1 | 63/79/95 | 20/33/46 | 31.2 | 63/78/94 |  | 14/15 | 0 |
+| `AON6407` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤30 | –/3.3/4.5 |  | –/75/105 | 23 | 21.1 | 75 |  | 14/15 | 0 |
+| `AON6411` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤20 | –/2/2.5 | –/1.7/2.1 | –/100/140 | 36 | 30.8 | 178 |  | 14/15 | 0 |
+| `AON6413` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | P | ≤30 | –/12.9/17 | –/6.9/8.5 | –/18.5/27 | 6 |  | 44.5 |  | 11/15 | 0 |
+| `AON6508` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/3.6/5 | –/2.6/3.2 | –/17/23 | 8 |  | 20.3 |  | 11/15 | 0 |
+| `AON6516` | Alpha & Omega Semiconductor | DFN 5 x 6 mm | N | ≤30 | –/6.4/8 | –/4/5 | –/12/17 | 5.5 | 12.5 | 15.2 |  | 14/15 | 0 |
+| `AON7232` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤100 | –/13/16.5 | –/11/13.5 | –/12/20 | 4.5 |  | 96 |  | 11/15 | 0 |
+| `AON7246` | Alpha & Omega Semiconductor | DFN 3x3 mm | N | ≤60 | –/15/19 | –/12/15 | 7/9/11 | 2.6 |  | 38.5/55.5/72.5 |  | 11/15 | 0 |
+| `AON7254` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤150 | –/52.5/66 | –/45/54 | –/5.5/10 | 2.5 | 24 | 210 |  | 14/15 | 0 |
+| `AON7264E` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤60 | –/10.3/13.3 | –/7.7/9.5 | –/7/13 | 3.5 | 9.42 | 65 | extended C431191 | 14/15 | 1 |
+| `AON7296` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤100 | –/72/90 | –/54/66 | –/3/6 | 1.5 | 4.8 | 44 |  | 14/15 | 0 |
+| `AON7400A` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/8.4/10.5 | –/6.2/7.5 | 7.6/9.5/11.4 | 3/5/7 | 3.93 | 11/13.5/16 | extended C85734 | 14/15 | 1 |
+| `AON7401` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/11/14 |  | –/30/39 | 10 | 8.91 | 35 |  | 13/15 | 0 |
+| `AON7403` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/14/18 |  | –/18/24 | 3.3 | 5.3 | 26 |  | 14/15 | 0 |
+| `AON7405` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | P | ≤30 | –/5.1/6.2 |  | 33/42/51 | 7/12/17 |  | 37/47/57 |  | 11/15 | 0 |
+| `AON7407` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤20 | –/7.6/9.5 |  | 35/44/53 | 11 | 9.52 | 80/100/120 |  | 14/15 | 0 |
+| `AON7408` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/22.7/32 | –/15.3/20 | –/3.5/6 | 1.6 | 1.57 | 4.5 |  | 14/15 | 0 |
+| `AON7410` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/21/26 | –/16/20 | 3.6/4.6/5.5 | 1.3/2.2/3 | 2.6 | 12/15/18 | extended C269266 | 14/15 | 1 |
+| `AON7418` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤30 | –/2.2/2.8 | –/1.4/1.7 | –/23/31 | 10 | 31.2 | 46 |  | 14/15 | 0 |
+| `AON7421` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | P | ≤20 | –/4.5/5.8 | –/3.7/4.6 | –/44/62 | 14 | 13.2 | 75 |  | 14/15 | 0 |
+| `AON7423` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | P | ≤20 | –/3.95/5 |  | –/70/100 | 18.4 | 16.6 | 495 |  | 14/15 | 0 |
+| `AON7430` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | –/13/16 | –/10/12 | 5/6.6/8 | 1.8/3/4.2 | 2.79 | 6.4/8/9.6 |  | 14/15 | 0 |
+| `AON7506` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | N | ≤30 | 10.2/13/15.8 | 6.2/8/9.8 | –/4.3/5.8 | 1.7 | 5.86 | 11.5 |  | 14/15 | 0 |
+| `AON7524` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/3/4 | –/2.6/3.3 | –/16/22 | 5.2 | 20.21 | 23 | extended C431195 | 14/15 | 1 |
+| `AON7528` | Alpha & Omega Semiconductor | DFN 3.3 x 3.3 mm | N | ≤30 | –/2.6/3.4 | –/1.6/2 | –/21.3/29 | 9 | 34.3 | 54 |  | 14/15 | 0 |
+| `AON7534` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/6.7/8.5 | –/4.1/5 | –/6.8/10 | 3.6 | 10.62 | 17.2 | extended C115844 | 14/15 | 1 |
+| `AONR21307` | Alpha & Omega Semiconductor | DFN 3 x 3 mm | P | ≤30 | –/14.7/18.5 | –/9.2/11 | –/17/25 | 8.8 | 6.66 | 20 |  | 14/15 | 0 |
+| `AONR36366` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤30 | –/4.1/5.2 | –/2.8/3.5 | –/11/17 | 2.2 | 13.34 | 24 | extended C541715 | 14/15 | 1 |
+| `AONR66406` | Alpha & Omega Semiconductor | DFN3x3A-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541716 | 14/15 | 1 |
+| `AONS66406` | Alpha & Omega Semiconductor | DFN5x6-8L EP | N | ≤40 | –/7.4/9.4 | –/5/6.1 | –/8.5/14 | 3 | 8.51 | 21 | extended C541717 | 14/15 | 1 |
 | `BSS138-7-F` | Diodes Incorporated | SOT23 | N | ≤50 | –/1400/3500 |  |  |  | 0.13 |  |  | 9/15 | 0 |
 | `BSS138W-7-F` | Diodes Incorporated | SOT323 | N | ≤50 | –/1400/3500 |  |  |  | 0.129 |  |  | 9/15 | 0 |
 | `DMG1012T-7` | Diodes Incorporated | SOT523 | N | ≤20 | –/300/400 |  | 0.7366 | 0.1166 | 0.212 |  |  | 12/15 | 0 |
@@ -3461,44 +3461,44 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `DMP3098L-7` | Diodes Incorporated | SOT23 | P | ≤30 | –/98/120 | –/56/70 | 7.8 | 2.5 | 2.86 |  |  | 13/15 | 0 |
 | `DMP3099L-7` | Diodes Incorporated | SOT23 | P | ≤30 | ≤99 | ≤65 | 11 | 1.9 | 1.92 |  |  | 13/15 | 0 |
 | `DMT3009LDT-7` | Diodes Incorporated | V-DFN3030-8 | N | ≤30 | –/10.5/13.8 | –/7.2/11.1 | –/6.4/9 | –/2.2/5 | 9.18 | –/7.7/15 | extended C155503 | 15/15 | 0 |
-| `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | N | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 15/15 | 1 |
+| `HYG025N06LS1C2` | Huayi Microelectronics Co., Ltd | PDFN8L | N | ≤60 | –/3.2/3.8 | –/2.1/2.5 | 28.2 | 9.6 | 36.04 | 55.3 | extended C2827231 | 14/15 | 1 |
 | `BSS214NW` | Infineon | PG-SOT323 | N | ≤20 | –/106/140 |  | 0.8 | 0.2 | 0.632 | 1.7 |  | 13/15 | 0 |
 | `IRF3205PBF` | Infineon | TO-220AB | N | ≤55 | ≤8 |  | ≤146 | ≤54 |  | –/143/215 |  | 11/15 | 0 |
 | `IRF4905PBF` | Infineon | TO-220AB | P | ≤55 | ≤20 |  | ≤180 | ≤86 |  | –/230/350 |  | 11/15 | 0 |
 | `IRF5305PBF` | Infineon | TO-220AB | P | ≤55 | ≤60 |  | ≤63 | ≤29 |  | –/170/250 |  | 11/15 | 0 |
 | `IRF540NPBF` | Infineon | TO-220AB | N | ≤100 | ≤44 |  | ≤71 | ≤21 |  | –/505/760 |  | 11/15 | 0 |
-| `IRF7458PBF` | Infineon | SO-8 | N | ≤30 | –/7/9 |  | –/39/59 | –/8.7/13 | –/29/44 | –/87/130 |  | 13/15 | 0 |
+| `IRF7458PBF` | Infineon | SO-8 | N | ≤30 | –/7/9 |  | –/39/59 | –/8.7/13 | –/29/44 | –/87/130 |  | 12/15 | 0 |
 | `IRF8721PBF` | Infineon | SO-8 | N | ≤30 | –/6.9/8.5 |  | –/8.3/12 | 3.2 | 5 | –/15/23 |  | 14/15 | 0 |
 | `IRF9540NPBF` | Infineon | TO-220AB | P | ≤100 | ≤117 |  | ≤97 | ≤51 |  | –/830/1200 |  | 11/15 | 0 |
 | `IRFZ44NPBF` | Infineon | TO-220AB | N | ≤55 | ≤17.5 |  | ≤63 | ≤23 |  | –/170/260 |  | 11/15 | 0 |
 | `IRLB8721PBF` | Infineon | TO-220AB | N | ≤30 | –/6.5/8.7 |  | –/7.6/13 | 3.4 | 7.43 | –/14/21 |  | 15/15 | 0 |
-| `IRLML0030TRPBF` | Infineon | Micro3 | N | ≤30 | –/33/40 | –/22/27 | 2.6 | 1.1 | 1.79 | –/4/6 |  | 14/15 | 0 |
-| `IRLML0100TRPBF` | Infineon | Micro3 | N | ≤100 | –/178/220 |  | 2.5 | 1.2 | 1.22 | –/13/20 |  | 14/15 | 0 |
-| `IRLML2060TRPBF` | Infineon | Micro3 | N | ≤60 | –/356/480 |  | 0.67 | 0.4 | 0.47 | –/8.3/12 |  | 14/15 | 0 |
-| `IRLML2244TRPBF` | Infineon | Micro3 | P | ≤20 | –/42/54 |  | 6.9 | 2.9 | 3.67 | –/9/14 |  | 14/15 | 0 |
-| `IRLML2502TRPBF` | Infineon | Micro3 | N | ≤20 | –/35/45 |  | –/8/12 | –/1.7/2.6 | 1.89 | –/8.6/13 |  | 13/15 | 0 |
-| `IRLML2803TRPBF` | Infineon | Micro3 | N | ≤30 | ≤250 |  | –/3.3/5 | –/1.1/1.7 |  | –/22/32 |  | 10/15 | 0 |
-| `IRLML5203TRPBF` | Infineon | Micro3 | P | ≤30 | ≤98 |  | –/9.5/14 | –/1.6/2.4 | 2.34 | –/12/18 |  | 13/15 | 0 |
-| `IRLML6244TRPBF` | Infineon | Micro3 | N | ≤20 | –/16/21 |  | 8.9 | 4.4 | 3.53 | –/5.1/7.7 |  | 14/15 | 0 |
-| `IRLML6346TRPBF` | Infineon | Micro3 | N | ≤30 | –/46/63 |  | 2.9 | 1.1 | 1.33 | –/2.7/4.1 |  | 14/15 | 0 |
-| `IRLML6401TRPBF` | Infineon | Micro3 | P | ≤12 | –/36.5/50 |  | –/10/15 | –/2.6/3.9 | 2.51 | –/8/12 |  | 13/15 | 0 |
-| `IRLML6402TRPBF` | Infineon | Micro3 | P | ≤20 | –/50/65 |  | –/8/12 | –/2.8/4.2 | 1.78 | –/11/17 |  | 13/15 | 0 |
+| `IRLML0030TRPBF` | Infineon | Micro3 | N | ≤30 | –/33/40 | –/22/27 | 2.6 | 1.1 | 1.78 | –/4/6 |  | 13/15 | 0 |
+| `IRLML0100TRPBF` | Infineon | Micro3 | N | ≤100 | –/178/220 |  | 2.5 | 1.2 | 1.22 | –/13/20 |  | 13/15 | 0 |
+| `IRLML2060TRPBF` | Infineon | Micro3 | N | ≤60 | –/356/480 |  | 0.67 | 0.4 | 0.47 | –/8.3/12 |  | 13/15 | 0 |
+| `IRLML2244TRPBF` | Infineon | Micro3 | P | ≤20 | –/42/54 |  | 6.9 | 2.9 | 3.67 | –/9/14 |  | 13/15 | 0 |
+| `IRLML2502TRPBF` | Infineon | Micro3 | N | ≤20 | –/35/45 |  | –/8/12 | –/1.7/2.6 | 1.89 | –/8.6/13 |  | 12/15 | 0 |
+| `IRLML2803TRPBF` | Infineon | Micro3 | N | ≤30 | ≤250 |  | –/3.3/5 | –/1.1/1.7 |  | –/22/32 |  | 9/15 | 0 |
+| `IRLML5203TRPBF` | Infineon | Micro3 | P | ≤30 | ≤98 |  | –/9.5/14 | –/1.6/2.4 | 2.34 | –/12/18 |  | 12/15 | 0 |
+| `IRLML6244TRPBF` | Infineon | Micro3 | N | ≤20 | –/16/21 |  | 8.9 | 4.4 | 3.52 | –/5.1/7.7 |  | 13/15 | 0 |
+| `IRLML6346TRPBF` | Infineon | Micro3 | N | ≤30 | –/46/63 |  | 2.9 | 1.1 | 1.33 | –/2.7/4.1 |  | 13/15 | 0 |
+| `IRLML6401TRPBF` | Infineon | Micro3 | P | ≤12 | –/36.5/50 |  | –/10/15 | –/2.6/3.9 | 2.5 | –/8/12 |  | 12/15 | 0 |
+| `IRLML6402TRPBF` | Infineon | Micro3 | P | ≤20 | –/50/65 |  | –/8/12 | –/2.8/4.2 | 1.78 | –/11/17 |  | 12/15 | 0 |
 | `IRLZ34NPBF` | Infineon | TO-220AB | N | ≤55 | ≤35 |  | ≤25 | ≤14 |  | –/190/290 |  | 11/15 | 0 |
 | `IRLZ44NPBF` | Infineon | TO-220AB | N | ≤55 | ≤22 |  | ≤48 | ≤25 |  | –/210/320 |  | 11/15 | 0 |
 | `BSC010N04LS` | Infineon Technologies | PG-TDSON-8 fused leads | N | ≤40 | –/1/1.3 | –/0.85/1 | –/49/69 | –/15/21 | –/84/118 | 50 | extended C501508 | 15/15 | 1 |
 | `BSC0902NS` | Infineon Technologies | PG-TDSON-8 | N | ≤30 | –/2.8/3.5 | –/2.2/2.6 | –/13/17 | –/4/5.2 | –/16/21 | 15 | extended C153230 | 15/15 | 1 |
 | `BSZ019N03LS` | Infineon Technologies | PG-TSDSON-8 FL | N | ≤30 | –/2/2.5 | –/1.6/1.9 | –/22/29 | –/6.5/8.5 | –/25/33 | 20 | extended C152374 | 15/15 | 1 |
 | `BSZ050N03LSGATMA1` | Infineon Technologies | PG-TSDSON-8 | N | ≤30 | –/6.2/7.8 | –/4.2/5 | –/13/17 | –/2.9/4.8 | –/20/27 | ≤15 | extended C5581620 | 15/15 | 1 |
-| `IRLML6344TRPBF` | Infineon Technologies | Micro3 | N | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 14/15 | 1 |
+| `IRLML6344TRPBF` | Infineon Technologies | Micro3 | N | ≤30 | –/22/29 |  | 6.8 | 2.4 | 2.13 | –/3.8/5.7 | extended C53550 | 13/15 | 1 |
 | `BSH103,215` | Nexperia | SOT23 | N | ≤30 | ≤400 |  | 2.1 | 0.67 |  |  |  | 9/15 | 0 |
-| `PMGD280UN` | Nexperia | SOT363 | N | ≤20 | –/280/340 |  | 0.89 | 0.18 | 0.326 |  |  | 12/15 | 0 |
-| `PMV16XNR` | Nexperia | TO-236AB | N | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 14/15 | 0 |
-| `PMV20XNER` | Nexperia | TO-236AB | N | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 14/15 | 0 |
-| `PMV48XP,215` | Nexperia | SOT23 | P | ≤20 | –/48/55 |  | –/8.5/11 | 1.8 | 1.77 |  |  | 12/15 | 0 |
-| `PMZB200UNEYL` | Nexperia | DFN1006B-3 | N | ≤30 | –/210/250 |  | –/1.6/2.7 | 0.4 | 0.279 |  |  | 12/15 | 0 |
-| `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | N | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 15/15 | 0 |
-| `2N7000` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 0 |
-| `2N7002` | onsemi | SOT-23-3 | N | ≤60 | –/1200/7500 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 1 |
+| `PMGD280UN` | Nexperia | SOT363 | N | ≤20 | –/280/340 |  | 0.89 | 0.18 | 0.323 |  |  | 11/15 | 0 |
+| `PMV16XNR` | Nexperia | TO-236AB | N | ≤20 | –/16/20 |  | –/13.4/20.2 | 2.6 | 2.12 |  | extended C110920 | 13/15 | 0 |
+| `PMV20XNER` | Nexperia | TO-236AB | N | ≤30 | –/19/23 |  | –/12.4/18.6 | 2.1 | 2.21 |  | extended C553085 | 13/15 | 0 |
+| `PMV48XP,215` | Nexperia | SOT23 | P | ≤20 | –/48/55 |  | –/8.5/11 | 1.8 | 1.77 |  |  | 11/15 | 0 |
+| `PMZB200UNEYL` | Nexperia | DFN1006B-3 | N | ≤30 | –/210/250 |  | –/1.6/2.7 | 0.4 | 0.279 |  |  | 11/15 | 0 |
+| `PSMN2R4-30YLDX` | Nexperia | LFPAK56; Power-SO8 | N | ≤30 | –/2.7/3.1 | –/2/2.4 | 16.2 | 4.3 | 24.8 | 20 | extended C478163 | 14/15 | 0 |
+| `2N7000` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  | 1.72 | 0.526 | 0.453 |  |  | 12/15 | 0 |
+| `2N7002` | onsemi | SOT-23-3 | N | ≤60 | –/1200/7500 |  | 1.72 | 0.526 | 0.453 |  |  | 12/15 | 1 |
 | `2N7002KT1G` | onsemi | SOT-23-3 | N | ≤60 | –/1330/2500 | –/1190/1600 | 0.7 | 0.1 | 0.122 |  |  | 12/15 | 0 |
 | `BS170` | onsemi | TO-92-3 | N | ≤60 | –/1200/5000 |  |  |  |  |  |  | 5/15 | 0 |
 | `BSS123` | onsemi | SOT-23-3 | N | ≤100 | –/1200/6000 |  | –/1.8/2.5 | 0.3 | 0.262 | 3 |  | 14/15 | 0 |
@@ -3510,7 +3510,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `FDN308P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/86/125 |  | –/3.8/5.4 | 1 | 1.23 |  |  | 13/15 | 0 |
 | `FDN327N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/40/70 |  | –/4.5/6.3 | 0.95 | 1.32 |  |  | 13/15 | 0 |
 | `FDN335N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/55/70 |  | –/3.5/5 | 0.95 | 1.12 |  |  | 13/15 | 0 |
-| `FDN337N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤30 | –/54/65 |  | –/7/9 | 1.9 | 2.49 |  |  | 13/15 | 1 |
+| `FDN337N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤30 | –/54/65 |  | –/7/9 | 1.9 | 2.43 |  |  | 13/15 | 1 |
 | `FDN338P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/88/115 |  | –/4.4/6.2 | 0.7 | 1.15 |  |  | 13/15 | 0 |
 | `FDN340P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤20 | –/60/70 |  | –/7.2/10 | 1.5 | 1.82 |  |  | 13/15 | 0 |
 | `FDN358P` | onsemi | SOT-23 / SuperSOT-3 | P | ≤30 | –/105/125 |  | –/4/5.6 | 0.8 | 1.23 |  |  | 13/15 | 1 |
@@ -3520,13 +3520,13 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `FDS4435BZ` | onsemi | SOIC-8 | P | ≤30 | –/26/35 | –/16/20 | –/16/23 | 7.4 | 6.46 | –/23/35 |  | 15/15 | 1 |
 | `FDS8449` | onsemi | SOIC-8 | N | ≤40 | –/26/36 | –/21/29 | –/7.7/11 | 2.8 | 3.03 | 7 |  | 15/15 | 1 |
 | `FDS9926A` | onsemi | SOIC-8 | N | ≤20 | –/25/30 |  | –/6.2/9 | 1.7 | 2.11 | 5 |  | 15/15 | 0 |
-| `FDV301N` | onsemi | SOT-23-3 | N | ≤25 | –/3100/4000 |  | –/0.49/0.7 | 0.07 | 0.0881 |  |  | 12/15 | 0 |
+| `FDV301N` | onsemi | SOT-23-3 | N | ≤25 | –/3100/4000 |  | –/0.49/0.7 | 0.07 | 0.0866 |  |  | 12/15 | 0 |
 | `FDV303N` | onsemi | SOT-23-3 | N | ≤25 | –/330/450 |  | –/1.64/2.3 | 0.45 |  |  |  | 10/15 | 0 |
 | `FQP27P06` | onsemi | TO-220-3 | P | ≤60 | –/55/70 |  | –/33/43 | 18 |  | 410 |  | 12/15 | 1 |
 | `FQP30N06L` | onsemi | TO-220 | N | ≤60 | –/27/35 |  | –/15/20 | 8.5 |  | 90 |  | 11/15 | 1 |
 | `MMBF170` | onsemi | SOT-23-3 | N | ≤60 | –/1200/5000 |  |  |  |  |  |  | 5/15 | 0 |
-| `NDS331N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/150/210 |  | –/3.5/5 | 1 | 1.37 |  |  | 13/15 | 0 |
-| `NDS7002A` | onsemi | SOT-23-3 | N | ≤60 | –/1200/2000 |  | 1.72 | 0.526 | 0.454 |  |  | 12/15 | 0 |
+| `NDS331N` | onsemi | SOT-23 / SuperSOT-3 | N | ≤20 | –/150/210 |  | –/3.5/5 | 1 | 1.36 |  |  | 13/15 | 0 |
+| `NDS7002A` | onsemi | SOT-23-3 | N | ≤60 | –/1200/2000 |  | 1.72 | 0.526 | 0.453 |  |  | 12/15 | 0 |
 | `NTD5867NLT4G` | onsemi | DPAK-3 | N | ≤60 | –/33/50 | –/26/39 | 7.6 | 4.3 | 2.71 | 12 |  | 15/15 | 1 |
 | `NTMFS5C430NLT1G` | onsemi | DFN5 5 × 6 | N | ≤40 | –/1.7/2.2 | –/1.2/1.4 | –/32/45 | –/9/16 | 50.7 | –/80/92 | extended C194661 | 14/15 | 0 |
 | `NTMFS5C670NLT1G` | onsemi | DFN5 5 × 6 | N | ≤60 | –/7/8.8 | –/5.1/6.1 | 9 | 2 | 16.7 | 19 | extended C179626 | 14/15 | 0 |
@@ -3534,7 +3534,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NTR4171P` | onsemi | SOT-23-3 | P | ≤30 | –/50/75 |  | 15.6 | 2.6 | 2.15 | 8 |  | 14/15 | 1 |
 | `NTR4501N` | onsemi | SOT-23-3 | N | ≤20 | –/70/80 |  | –/2.4/6 | 0.6 | 1.08 | 3 |  | 13/15 | 0 |
 | `NTTFS4C06NTAG` | onsemi | WDFN8 3.3x3.3 | N | ≤30 | –/4.9/6.1 | –/3.4/4.2 | –/11.6/16.2 | –/4/5.6 | 18.1 | 22 | extended C900350 | 15/15 | 0 |
-| `RQ3E130MNTB1` | ROHM | HSMT8 | N | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 14/15 | 0 |
+| `RQ3E130MNTB1` | ROHM | HSMT8 | N | ≤30 | –/8.3/11.6 | –/5.8/8.1 | 6.6 | 2.4 | 6.72 | 24.3 | extended C308745 | 13/15 | 0 |
 | `CSD16321Q5` | Texas Instruments | Q5 | N | ≤25 | –/2.1/2.6 |  | –/14/19 | 2.5 | 36 | 33 |  | 15/15 | 1 |
 | `CSD16570Q5B` | Texas Instruments | Q5B | N | ≤25 | –/0.68/0.82 | –/0.49/0.59 | –/95/124 | 31 | 35 | 34 |  | 15/15 | 2 |
 | `CSD17313Q2` | Texas Instruments | Q2 | N | ≤30 | –/26/32 |  | –/2.1/2.7 | 0.4 | 3.8 | 6.4 |  | 15/15 | 2 |
@@ -3576,12 +3576,12 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `CSD25310Q2` | Texas Instruments | Q2 | P | ≤20 | –/19.9/23.9 |  | –/3.6/4.7 | 0.5 | 5 | 9.2 |  | 15/15 | 1 |
 | `CSD25402Q3A` | Texas Instruments | Q3A | P | ≤20 | –/7.7/8.9 |  | –/7.5/9.7 | 1.1 | 7.6 | 10.3 |  | 15/15 | 1 |
 | `CSD25404Q3` | Texas Instruments | Q3 | P | ≤20 | –/5.5/6.5 |  | –/10.8/14.1 | 2.2 | 9 | 20.5 |  | 15/15 | 2 |
-| `SSM3J332R,LF` | Toshiba | SOT-23F | P | ≤30 | –/42.5/50 | –/36/42 | 8.2 | 2.2 | 2.04 |  |  | 12/15 | 0 |
-| `SSM3J334R,LF` | Toshiba | SOT-23F | P | ≤30 | –/80/105 | –/54/71 | 5.9 | 1.2 | 1.23 |  |  | 12/15 | 0 |
-| `SSM3J358R,LF` | Toshiba | SOT-23F | P | ≤20 | –/19.3/25.3 |  | 38.5 | 3.6 |  |  |  | 9/15 | 0 |
-| `SSM6N58NU,LF` | Toshiba | UDFN6 | N | ≤30 | –/67/84 |  | 1.8 | 0.8 |  |  |  | 9/15 | 0 |
-| `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 14/15 | 0 |
-| `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 14/15 | 0 |
+| `SSM3J332R,LF` | Toshiba | SOT-23F | P | ≤30 | –/42.5/50 | –/36/42 | 8.2 | 2.2 | 2.03 |  |  | 11/15 | 0 |
+| `SSM3J334R,LF` | Toshiba | SOT-23F | P | ≤30 | –/80/105 | –/54/71 | 5.9 | 1.2 | 1.22 |  |  | 11/15 | 0 |
+| `SSM3J358R,LF` | Toshiba | SOT-23F | P | ≤20 | –/19.3/25.3 |  | 38.5 | 3.6 |  |  |  | 8/15 | 0 |
+| `SSM6N58NU,LF` | Toshiba | UDFN6 | N | ≤30 | –/67/84 |  | 1.8 | 0.8 |  |  |  | 8/15 | 0 |
+| `TPH1R403NL` | Toshiba Electronic Devices & Storage | SOP Advance | N | ≤30 | –/1.7/2.1 | –/1.2/1.4 | 20 | 4.3 | 50.1 |  | extended C83440 | 13/15 | 0 |
+| `TPN2R703NL` | Toshiba Electronic Devices & Storage | TSON Advance | N | ≤30 | –/3.3/4.1 | –/2.2/2.7 | 9.5 | 2.3 | 23.7 |  | extended C5307666 | 13/15 | 0 |
 | `SQS401EN-T1_BE3` | Vishay | PowerPAK 1212-8 | P | ≤40 | –/20/29 |  | –/17.7/21.2 | –/8.1/9.7 | 8.2 |  |  | 14/15 | 0 |
 | `Si1308EDL-T1-GE3` | Vishay | SOT-323 | N | ≤30 | –/120/144 | –/110/132 | –/1.4/2.1 | 0.5 |  | –/3/6 |  | 12/15 | 0 |
 | `Si2301CDS-T1-GE3` | Vishay | SOT-23 | P | ≤20 | –/90/112 |  | –/5.5/10 | 1.3 | 1.34 | –/25/50 |  | 14/15 | 0 |
@@ -3607,8 +3607,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 
 | MPN | Maker | Package | type | VCEO V | IC A | hFE | at A | VCE(sat) V | at A | fT MHz | Cob pF | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `2N2907A` | Blue Rocket | TO-92 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤30 |  | 12/21 | 0 |
-| `DMMT5401-7-F` | Diodes Incorporated | SOT26 | PNP | ≤150 | ≤0.2 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 14/21 | 0 |
+| `2N2907A` | Blue Rocket | TO-92 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤30 |  | 11/21 | 0 |
+| `DMMT5401-7-F` | Diodes Incorporated | SOT-26 | PNP | ≤150 | ≤0.2 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 0 |
 | `2SC1815` | Hottech | SOT-23 | NPN | ≤50 | ≤0.15 | 130/–/400 | 0.002 | ≤0.25 | 0.1 | ≥80 |  |  | 16/21 | 0 |
 | `S8050` | JSCJ | SOT-23 | NPN | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 |  |  | 16/21 | 0 |
 | `S9012` | JSCJ | SOT-23 | PNP | ≤25 | ≤0.5 | 120/–/400 | 0.05 | ≤0.6 | 0.5 | ≥150 | ≤5 |  | 13/21 | 0 |
@@ -3619,9 +3619,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BC549C` | LGE | TO-92 | NPN | ≤30 | ≤0.1 | 420/500/800 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
 | `BC550B` | LGE | TO-92 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
 | `BC550C` | LGE | TO-92 | NPN | ≤45 | ≤0.1 | 420/500/800 | 0.002 | –/0.075/0.25 | 0.01 | 250 | 2.5 |  | 15/21 | 0 |
-| `BC847BS` | Nexperia | TSSOP6 | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤1.5 |  | 18/21 | 0 |
-| `BC857BV` | Nexperia | SOT666 | PNP | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤2.2 |  | 18/21 | 0 |
-| `BCM847BS` | Nexperia | TSSOP6 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/250/– | ≤1.5 |  | 16/21 | 0 |
+| `BC847BS` | Nexperia | TSSOP6 | NPN | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤1.5 |  | 17/21 | 0 |
+| `BC857BV` | Nexperia | SOT666 | PNP | ≤45 | ≤0.1 | 200/–/450 | 0.002 | ≤0.1 | 0.01 | ≥100 | ≤2.2 |  | 17/21 | 0 |
+| `BCM847BS` | Nexperia | TSSOP6 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | –/0.05/0.2 | 0.01 | 100/250/– | ≤1.5 |  | 15/21 | 0 |
 | `2N3903` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 50/–/150 | 0.01 | ≤0.2 | 0.01 | ≥250 | ≤4 |  | 19/21 | 0 |
 | `2N3904` | onsemi | TO-92 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 1 |
 | `2N3906` | onsemi | TO-92 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 19/21 | 1 |
@@ -3636,51 +3636,51 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BC557B` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.3 | 0.01 | 320 | –/3/6 |  | 17/21 | 0 |
 | `BC557C` | onsemi | TO-92 | PNP | ≤45 | ≤0.1 | 420/500/800 | 0.002 | –/0.075/0.3 | 0.01 | 320 | –/3/6 |  | 17/21 | 0 |
 | `BC558B` | onsemi | TO-92 | PNP | ≤30 | ≤0.1 | 180/290/460 | 0.002 | –/0.075/0.3 | 0.01 | 360 | –/3/6 |  | 17/21 | 0 |
-| `BC807-16LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 18/21 | 0 |
-| `BC807-25LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 18/21 | 0 |
-| `BC807-40LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 18/21 | 0 |
-| `BC817-16LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 20/21 | 0 |
-| `BC817-25LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 20/21 | 1 |
-| `BC817-40LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 20/21 | 0 |
-| `BC846ALT1G` | onsemi | SOT-23-3 | NPN | ≤65 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC846BDW1T1G` | onsemi | SC-88 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC846BLT1G` | onsemi | SOT-23-3 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC847ALT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC847BDW1T1G` | onsemi | SC-88 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 1 |
-| `BC847BLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC847CDW1T1G` | onsemi | SC-88 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC847CLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC848ALT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC848BLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC848CDW1T1G` | onsemi | SC-88 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC848CLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC849BLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC849CLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC850BLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC850CLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
-| `BC856ALT1G` | onsemi | SOT-23-3 | PNP | ≤65 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `BC856BDW1T1G` | onsemi | SC-88 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
-| `BC856BLT1G` | onsemi | SOT-23-3 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `BC857ALT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `BC857BDW1T1G` | onsemi | SC-88 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 1 |
-| `BC857BLT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `BC857CDW1T1G` | onsemi | SC-88 | PNP | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
-| `BC857CLT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `BC858ALT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `BC858BLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `BC858CDW1T1G` | onsemi | SC-88 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
-| `BC858CLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 19/21 | 0 |
-| `MBT3904DW1T1G` | onsemi | SC-88 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 0 |
-| `MMBT2222ALT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 20/21 | 1 |
-| `MMBT2222LT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 18/21 | 0 |
-| `MMBT2907ALT1G` | onsemi | SOT-23-3 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 20/21 | 1 |
-| `MMBT3904LT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 20/21 | 1 |
-| `MMBT3906LT1G` | onsemi | SOT-23-3 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 20/21 | 1 |
-| `MMBT4401LT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 20/21 | 1 |
-| `MMBT4403LT1G` | onsemi | SOT-23-3 | PNP | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8.5 |  | 20/21 | 1 |
-| `MMBT5401LT1G` | onsemi | SOT-23-3 | PNP | ≤150 | ≤0.5 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 17/21 | 1 |
-| `MMBT5550LT1G` | onsemi | SOT-23-3 | NPN | ≤140 | ≤0.6 | 60/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 15/21 | 0 |
-| `MMBT5551LT1G` | onsemi | SOT-23-3 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 15/21 | 1 |
+| `BC807-16LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 17/21 | 0 |
+| `BC807-25LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 17/21 | 0 |
+| `BC807-40LT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 17/21 | 0 |
+| `BC817-16LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 19/21 | 0 |
+| `BC817-25LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 19/21 | 1 |
+| `BC817-40LT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.5 | 250/–/600 | 0.1 | ≤0.7 | 0.5 | ≥100 | 10 |  | 19/21 | 0 |
+| `BC846ALT1G` | onsemi | SOT-23-3 | NPN | ≤65 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC846BDW1T1G` | onsemi | SC-88 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC846BLT1G` | onsemi | SOT-23-3 | NPN | ≤65 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC847ALT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC847BDW1T1G` | onsemi | SC-88 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 1 |
+| `BC847BLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC847CDW1T1G` | onsemi | SC-88 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC847CLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC848ALT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 110/180/220 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC848BLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC848CDW1T1G` | onsemi | SC-88 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC848CLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC849BLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC849CLT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC850BLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 200/290/450 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC850CLT1G` | onsemi | SOT-23-3 | NPN | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.25 | 0.01 | ≥100 | ≤4.5 |  | 17/21 | 0 |
+| `BC856ALT1G` | onsemi | SOT-23-3 | PNP | ≤65 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC856BDW1T1G` | onsemi | SC-88 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 16/21 | 0 |
+| `BC856BLT1G` | onsemi | SOT-23-3 | PNP | ≤65 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC857ALT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC857BDW1T1G` | onsemi | SC-88 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 16/21 | 1 |
+| `BC857BLT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC857CDW1T1G` | onsemi | SC-88 | PNP | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 16/21 | 0 |
+| `BC857CLT1G` | onsemi | SOT-23-3 | PNP | ≤45 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC858ALT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 125/180/250 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC858BLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 220/290/475 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `BC858CDW1T1G` | onsemi | SC-88 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 16/21 | 0 |
+| `BC858CLT1G` | onsemi | SOT-23-3 | PNP | ≤30 | ≤0.1 | 420/520/800 | 0.002 | ≤0.3 | 0.01 | ≥100 | ≤4.5 |  | 18/21 | 0 |
+| `MBT3904DW1T1G` | onsemi | SC-88 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 18/21 | 0 |
+| `MMBT2222ALT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 19/21 | 1 |
+| `MMBT2222LT1G` | onsemi | SOT-23-3 | NPN | ≤30 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤8 |  | 17/21 | 0 |
+| `MMBT2907ALT1G` | onsemi | SOT-23-3 | PNP | ≤60 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8 |  | 19/21 | 1 |
+| `MMBT3904LT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.2 | 0.01 | ≥300 | ≤4 |  | 19/21 | 1 |
+| `MMBT3906LT1G` | onsemi | SOT-23-3 | PNP | ≤40 | ≤0.2 | 100/–/300 | 0.01 | ≤0.25 | 0.01 | ≥250 | ≤4.5 |  | 19/21 | 1 |
+| `MMBT4401LT1G` | onsemi | SOT-23-3 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥250 | ≤6.5 |  | 19/21 | 1 |
+| `MMBT4403LT1G` | onsemi | SOT-23-3 | PNP | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.4 | 0.15 | ≥200 | ≤8.5 |  | 19/21 | 1 |
+| `MMBT5401LT1G` | onsemi | SOT-23-3 | PNP | ≤150 | ≤0.5 | 60/–/240 | 0.01 | ≤0.2 | 0.01 | 100/–/300 | ≤6 |  | 16/21 | 1 |
+| `MMBT5550LT1G` | onsemi | SOT-23-3 | NPN | ≤140 | ≤0.6 | 60/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 14/21 | 0 |
+| `MMBT5551LT1G` | onsemi | SOT-23-3 | NPN | ≤160 | ≤0.6 | 80/–/250 | 0.01 | ≤0.15 | 0.01 |  |  |  | 14/21 | 1 |
 | `MPSA42G` | onsemi | TO-92 | NPN | ≤300 | ≤0.5 | ≥40 | 0.01 | ≤0.5 | 0.02 | ≥50 | ≤3 |  | 15/21 | 0 |
 | `MPSA43` | onsemi | TO-92 | NPN | ≤200 | ≤0.5 | ≥40 | 0.01 | ≤0.4 | 0.02 | ≥50 | ≤4 |  | 15/21 | 0 |
 | `P2N2222A` | onsemi | TO-92 | NPN | ≤40 | ≤0.6 | 100/–/300 | 0.15 | ≤0.3 | 0.15 | ≥300 | ≤8 |  | 20/21 | 0 |
@@ -3691,16 +3691,16 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TIP125` | onsemi | TO-220-3 | PNP | ≤60 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 17/21 | 0 |
 | `TIP126` | onsemi | TO-220-3 | PNP | ≤80 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 17/21 | 0 |
 | `TIP127` | onsemi | TO-220-3 | PNP | ≤100 | ≤5 | ≥1000 | 3 | ≤2 | 3 |  | ≤300 |  | 17/21 | 0 |
-| `BC33716TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 14/21 | 0 |
-| `BC33725TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 14/21 | 0 |
-| `BC33740TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 250/–/630 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 14/21 | 0 |
+| `BC33716TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 100/–/250 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 13/21 | 0 |
+| `BC33725TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 160/–/400 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 13/21 | 0 |
+| `BC33740TA` | onsemi | TO-92 | NPN | ≤45 | ≤0.8 | 250/–/630 | 0.1 | ≤0.7 | 0.5 | 100 | 12 |  | 13/21 | 0 |
 
 ### ESD and surge protectors (859)
 
 | MPN | Maker | Package | VRWM V | VBR V | VCL V | at A | IPP A | PPK W | C pF | ESD kV | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `AOZ8846DT-05` | AOS | DFN-5 1.3 x 0.8 x 0.4 mm | ≤5 | 6/9/11 | –/13/15 | 16 | ≤3 |  | –/0.3/0.4 | ≥12 |  | 13/14 | 0 |
-| `PESD5V0S1BBN` | Born Semiconductor | SOD-523 | ≤5 | 6.2/7.2/9.5 | –/12/15 | 5 | ≤5 | ≤75 | –/8/10 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0S1BBN` | Born Semiconductor | SOD-523 | ≤5 | 6.2/7.2/9.5 | –/12/15 | 5 | ≤5 | ≤75 | –/8/10 | ≥30 |  | 11/14 | 0 |
 | `CDSOT23-SM712` | Bourns | SOT-23 | ≤12 | ≥13.3 | ≤26 | 17 | ≤17 | ≤400 | 75 | ≥30 |  | 12/14 | 0 |
 | `DT1042-04SO-7` | Diodes Inc. | SOT-23-6 | ≤5 | ≥6.2 | –/7.7/9 | 6 | ≤6 | ≤55 | –/0.65/0.8 | ≥16 |  | 13/14 | 0 |
 | `CESD3V3AP` | JCET | SOT-23 | ≤3.3 | 5/–/5.9 | ≤13 | 16 | ≤16 | ≤210 | 120 | ≥25 |  | 13/14 | 0 |
@@ -4134,128 +4134,128 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SMF90CA` | MDD | SOD-123FL | ≤90 | 100/–/111 | ≤146 | 1.2 | ≤1.2 | ≤200 |  |  |  | 10/14 | 0 |
 | `IP4220CZ6,125` | Nexperia | SOT457 | ≤5.5 | 6/–/9 |  |  |  |  | 1 | ≥8 |  | 6/14 | 0 |
 | `IP4234CZ6,125` | Nexperia | SOT457 | ≤5.5 | 6/–/9 |  |  | ≤15 | ≤100 | –/3.1/3.8 | ≥15 |  | 8/14 | 0 |
-| `PESD12VL1BA,115` | Nexperia | SOD323 | ≤12 | 14.2/15.9/16.7 | ≤37 | 5 | ≤5 | ≤200 | 19 | ≥30 |  | 13/14 | 0 |
-| `PESD12VS5UD,115` | Nexperia | SOT457 | ≤12 | 12.5/14.5/16 | ≤24 | 10 | ≤10 | ≤200 | –/73/100 | ≥30 |  | 13/14 | 0 |
-| `PESD15VL1BA,115` | Nexperia | SOD323 | ≤15 | 17.1/18.9/20.3 | ≤44 | 5 | ≤5 | ≤200 | 16 | ≥30 |  | 13/14 | 0 |
-| `PESD15VS5UD,115` | Nexperia | SOT457 | ≤15 | 17/18/19 | ≤33 | 6 | ≤6 | ≤200 | –/60/90 | ≥30 |  | 13/14 | 0 |
-| `PESD1CAN,215` | Nexperia | SOT23 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | –/11/17 | ≥23 |  | 13/14 | 0 |
-| `PESD24VL1BA,115` | Nexperia | SOD323 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | 11 | ≥23 |  | 13/14 | 0 |
-| `PESD24VS1UB,115` | Nexperia | SOD523 | ≤24 | 26.5/27/27.5 | ≤70 | 3 | ≤3 | ≤160 | –/23/50 | ≥23 |  | 13/14 | 0 |
-| `PESD24VS5UD,115` | Nexperia | SOT457 | ≤24 | 25.5/27/29 | ≤52 | 4 | ≤4 | ≤200 | –/45/70 | ≥23 |  | 13/14 | 0 |
-| `PESD2CAN,215` | Nexperia | SOT23 | ≤24 | 26.2/28/30.3 | ≤41 | 5 | ≤5 | ≤230 | –/25/30 | ≥30 |  | 13/14 | 0 |
-| `PESD2CANFD24V-TR` | Nexperia | SOT23 | ≤24 | 25.5/30/35.5 | 33 | 1 | ≤2.6 |  | –/5.2/6 | ≥23 |  | 13/14 | 0 |
+| `PESD12VL1BA,115` | Nexperia | SOD323 | ≤12 | 14.2/15.9/16.7 | ≤37 | 5 | ≤5 | ≤200 | 19 | ≥30 |  | 12/14 | 0 |
+| `PESD12VS5UD,115` | Nexperia | SOT457 | ≤12 | 12.5/14.5/16 | ≤24 | 10 | ≤10 | ≤200 | –/73/100 | ≥30 |  | 12/14 | 0 |
+| `PESD15VL1BA,115` | Nexperia | SOD323 | ≤15 | 17.1/18.9/20.3 | ≤44 | 5 | ≤5 | ≤200 | 16 | ≥30 |  | 12/14 | 0 |
+| `PESD15VS5UD,115` | Nexperia | SOT457 | ≤15 | 17/18/19 | ≤33 | 6 | ≤6 | ≤200 | –/60/90 | ≥30 |  | 12/14 | 0 |
+| `PESD1CAN,215` | Nexperia | SOT23 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | –/11/17 | ≥23 |  | 12/14 | 0 |
+| `PESD24VL1BA,115` | Nexperia | SOD323 | ≤24 | 25.4/27.8/30.3 | ≤70 | 3 | ≤3 | ≤200 | 11 | ≥23 |  | 12/14 | 0 |
+| `PESD24VS1UB,115` | Nexperia | SOD523 | ≤24 | 26.5/27/27.5 | ≤70 | 3 | ≤3 | ≤160 | –/23/50 | ≥23 |  | 12/14 | 0 |
+| `PESD24VS5UD,115` | Nexperia | SOT457 | ≤24 | 25.5/27/29 | ≤52 | 4 | ≤4 | ≤200 | –/45/70 | ≥23 |  | 12/14 | 0 |
+| `PESD2CAN,215` | Nexperia | SOT23 | ≤24 | 26.2/28/30.3 | ≤41 | 5 | ≤5 | ≤230 | –/25/30 | ≥30 |  | 12/14 | 0 |
+| `PESD2CANFD24V-TR` | Nexperia | SOT23 | ≤24 | 25.5/30/35.5 | 33 | 1 | ≤2.6 |  | –/5.2/6 | ≥23 |  | 12/14 | 0 |
 | `PESD2ETH-ADX` | Nexperia | SOT457 | ≤5.5 | 6/–/9 | 13.04 | 5 | ≤3.5 |  | –/2/2.3 | ≥12 |  | 12/14 | 0 |
-| `PESD2ETH1G-TR` | Nexperia | SOT23 | ≤24 |  | 38.26 | 8 | ≤2.3 |  | –/1.8/2 | ≥30 |  | 10/14 | 0 |
-| `PESD2IVN24-UX` | Nexperia | SOT323 | ≤24 | 25.5/30.5/35.5 | –/33/42 | 3.5 | ≤3.5 |  | –/14/17 | ≥30 |  | 13/14 | 0 |
-| `PESD3V3L1BA,115` | Nexperia | SOD323 | ≤3.3 | 5.8/6.4/6.9 | ≤26 | 18 | ≤18 | ≤500 | 101 | ≥30 |  | 13/14 | 0 |
-| `PESD3V3L1UB,115` | Nexperia | SOD523 | ≤3.3 | 5.3/5.6/6 | ≤11 | 4.5 | ≤4.5 | ≤45 | –/34/40 | ≥30 |  | 13/14 | 0 |
-| `PESD3V3L4UG,115` | Nexperia | SOT353 | ≤3.3 | 5.32/5.6/5.88 | ≤12 | 3 | ≤3 | ≤30 | –/22/28 | ≥20 |  | 13/14 | 0 |
-| `PESD3V3L5UY,115` | Nexperia | SOT363 | ≤3.3 | 5.3/5.6/5.9 | ≤12 | 2.5 | ≤2.5 | ≤25 | –/22/28 | ≥20 |  | 13/14 | 0 |
-| `PESD3V3S1UB,115` | Nexperia | SOD523 | ≤3.3 | 5.2/5.6/6 | ≤20 | 18 | ≤18 | ≤330 | –/207/300 | ≥30 |  | 13/14 | 0 |
-| `PESD3V3S2UT,215` | Nexperia | SOT23 | ≤3.3 | 5.2/5.6/6 | ≤20 | 18 | ≤18 | ≤330 | –/207/300 | ≥30 |  | 13/14 | 0 |
-| `PESD3V3S5UD,115` | Nexperia | SOT457 | ≤3.3 | 5.3/5.6/5.9 | ≤12 | 20 | ≤20 | ≤200 | –/215/300 | ≥30 |  | 13/14 | 0 |
-| `PESD5V0L1BA,115` | Nexperia | SOD323 | ≤5 | 7/7.6/8.2 | ≤33 | 15 | ≤15 | ≤500 | 75 | ≥30 |  | 13/14 | 0 |
-| `PESD5V0L4UG,115` | Nexperia | SOT353 | ≤5 | 6.46/6.8/7.14 | ≤13 | 2.5 | ≤2.5 | ≤30 | –/16/19 | ≥20 |  | 13/14 | 0 |
-| `PESD5V0L5UY,115` | Nexperia | SOT363 | ≤5 | 6.4/6.8/7.2 | ≤12 | 2.5 | ≤2.5 | ≤25 | –/16/19 | ≥20 |  | 13/14 | 0 |
-| `PESD5V0S1BA,115` | Nexperia | SOD323 | ≤5 | 5.5/–/9.5 | ≤14 | 12 | ≤12 | ≤130 | –/35/45 | ≥30 |  | 13/14 | 0 |
-| `PESD5V0S1UB,115` | Nexperia | SOD523 | ≤5 | 6.4/6.8/7.2 | ≤20 | 15 | ≤15 | ≤260 | –/152/200 | ≥30 |  | 13/14 | 0 |
-| `PESD5V0S1UL,315` | Nexperia | DFN1006-2 | ≤5 | 6.4/6.8/7.2 | ≤20 | 15 | ≤15 | ≤150 | –/152/200 | ≥30 |  | 13/14 | 0 |
-| `PESD5V0S2BT,215` | Nexperia | SOT23 | ≤5 | 5.5/–/9.5 | ≤14 | 12 | ≤12 | ≤130 | –/35/45 | ≥30 |  | 13/14 | 0 |
-| `PESD5V0S5UD,115` | Nexperia | SOT457 | ≤5 | 6.4/6.8/7.2 | ≤13 | 20 | ≤20 | ≤200 | –/165/220 | ≥30 |  | 13/14 | 0 |
-| `PESD5V0V1BB,115` | Nexperia | SOD523 | ≤5 | 5.8/6.8/7.8 | ≤12.5 | 4.8 | ≤4.8 | ≤45 | –/11/13 | ≥30 |  | 14/14 | 0 |
-| `PESD5V0X1UB,135` | Nexperia | SOD523 | ≤5.5 | 5.8/7.5/10 | 8 | 1.5 | ≤1.5 |  | –/0.95/1.1 | ≥8 |  | 13/14 | 0 |
-| `PESD5Z12,115` | Nexperia | SOD523 | ≤12 | ≥14.1 | ≤35 | 6 | ≤6 | ≤200 | –/35/75 | ≥30 |  | 13/14 | 0 |
-| `PESD5Z3.3,115` | Nexperia | SOD523 | ≤3.3 | ≥5 | ≤18 | 20 | ≤20 | ≤260 | –/172/200 | ≥30 |  | 13/14 | 0 |
+| `PESD2ETH1G-TR` | Nexperia | SOT23 | ≤24 |  | 38.26 | 8 | ≤2.3 |  | –/1.8/2 | ≥30 |  | 9/14 | 0 |
+| `PESD2IVN24-UX` | Nexperia | SOT323 | ≤24 | 25.5/30.5/35.5 | –/33/42 | 3.5 | ≤3.5 |  | –/14/17 | ≥30 |  | 12/14 | 0 |
+| `PESD3V3L1BA,115` | Nexperia | SOD323 | ≤3.3 | 5.8/6.4/6.9 | ≤26 | 18 | ≤18 | ≤500 | 101 | ≥30 |  | 12/14 | 0 |
+| `PESD3V3L1UB,115` | Nexperia | SOD523 | ≤3.3 | 5.3/5.6/6 | ≤11 | 4.5 | ≤4.5 | ≤45 | –/34/40 | ≥30 |  | 12/14 | 0 |
+| `PESD3V3L4UG,115` | Nexperia | SOT353 | ≤3.3 | 5.32/5.6/5.88 | ≤12 | 3 | ≤3 | ≤30 | –/22/28 | ≥20 |  | 12/14 | 0 |
+| `PESD3V3L5UY,115` | Nexperia | SOT363 | ≤3.3 | 5.3/5.6/5.9 | ≤12 | 2.5 | ≤2.5 | ≤25 | –/22/28 | ≥20 |  | 12/14 | 0 |
+| `PESD3V3S1UB,115` | Nexperia | SOD523 | ≤3.3 | 5.2/5.6/6 | ≤20 | 18 | ≤18 | ≤330 | –/207/300 | ≥30 |  | 12/14 | 0 |
+| `PESD3V3S2UT,215` | Nexperia | SOT23 | ≤3.3 | 5.2/5.6/6 | ≤20 | 18 | ≤18 | ≤330 | –/207/300 | ≥30 |  | 12/14 | 0 |
+| `PESD3V3S5UD,115` | Nexperia | SOT457 | ≤3.3 | 5.3/5.6/5.9 | ≤12 | 20 | ≤20 | ≤200 | –/215/300 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0L1BA,115` | Nexperia | SOD323 | ≤5 | 7/7.6/8.2 | ≤33 | 15 | ≤15 | ≤500 | 75 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0L4UG,115` | Nexperia | SOT353 | ≤5 | 6.46/6.8/7.14 | ≤13 | 2.5 | ≤2.5 | ≤30 | –/16/19 | ≥20 |  | 12/14 | 0 |
+| `PESD5V0L5UY,115` | Nexperia | SOT363 | ≤5 | 6.4/6.8/7.2 | ≤12 | 2.5 | ≤2.5 | ≤25 | –/16/19 | ≥20 |  | 12/14 | 0 |
+| `PESD5V0S1BA,115` | Nexperia | SOD323 | ≤5 | 5.5/–/9.5 | ≤14 | 12 | ≤12 | ≤130 | –/35/45 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0S1UB,115` | Nexperia | SOD523 | ≤5 | 6.4/6.8/7.2 | ≤20 | 15 | ≤15 | ≤260 | –/152/200 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0S1UL,315` | Nexperia | DFN1006-2 | ≤5 | 6.4/6.8/7.2 | ≤20 | 15 | ≤15 | ≤150 | –/152/200 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0S2BT,215` | Nexperia | SOT23 | ≤5 | 5.5/–/9.5 | ≤14 | 12 | ≤12 | ≤130 | –/35/45 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0S5UD,115` | Nexperia | SOT457 | ≤5 | 6.4/6.8/7.2 | ≤13 | 20 | ≤20 | ≤200 | –/165/220 | ≥30 |  | 12/14 | 0 |
+| `PESD5V0V1BB,115` | Nexperia | SOD523 | ≤5 | 5.8/6.8/7.8 | ≤12.5 | 4.8 | ≤4.8 | ≤45 | –/11/13 | ≥30 |  | 13/14 | 0 |
+| `PESD5V0X1UB,135` | Nexperia | SOD523 | ≤5.5 | 5.8/7.5/10 | 8 | 1.5 | ≤1.5 |  | –/0.95/1.1 | ≥8 |  | 12/14 | 0 |
+| `PESD5Z12,115` | Nexperia | SOD523 | ≤12 | ≥14.1 | ≤35 | 6 | ≤6 | ≤200 | –/35/75 | ≥30 |  | 12/14 | 0 |
+| `PESD5Z3.3,115` | Nexperia | SOD523 | ≤3.3 | ≥5 | ≤18 | 20 | ≤20 | ≤260 | –/172/200 | ≥30 |  | 12/14 | 0 |
 | `PRTR5V0U2F,115` | Nexperia | XSON6 | ≤5.5 | 6/–/9 |  |  |  |  | –/1/1.5 | ≥8 |  | 6/14 | 0 |
 | `PRTR5V0U2X,215` | Nexperia | SOT143B | ≤5.5 | 6/–/9 | 17 | 2.5 |  |  | –/1/1.5 | ≥8 |  | 9/14 | 0 |
-| `PRTR5V0U4D,125` | Nexperia | SOT457 | ≤5.5 | 6/–/9 |  |  |  |  | 1 | ≥8 |  | 7/14 | 0 |
-| `PTVS10VP1UP,115` | Nexperia | SOD128 | ≤10 | 11.1/11.7/12.3 | ≤17 | 35.3 | ≤35.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS10VS1UR,115` | Nexperia | SOD123W | ≤10 | 11.1/11.7/12.3 | ≤17 | 23.5 | ≤23.5 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS11VP1UP,115` | Nexperia | SOD128 | ≤11 | 12.2/12.85/13.5 | ≤18.2 | 33 | ≤33 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS11VS1UR,115` | Nexperia | SOD123W | ≤11 | 12.2/12.85/13.5 | ≤18.2 | 22 | ≤22 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS12VP1UP,115` | Nexperia | SOD128 | ≤12 | 13.3/14/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≤600 |  | ≥30 |  | 12/14 | 0 |
-| `PTVS12VS1UR,115` | Nexperia | SOD123W | ≤12 | 13.3/14/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS13VP1UP,115` | Nexperia | SOD128 | ≤13 | 14.4/15.15/15.9 | ≤21.5 | 27.9 | ≤27.9 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS13VS1UR,115` | Nexperia | SOD123W | ≤13 | 14.4/15.15/15.9 | ≤21.5 | 18.6 | ≤18.6 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS14VP1UP,115` | Nexperia | SOD128 | ≤14 | 15.6/16.4/17.2 | ≤23.2 | 25.9 | ≤25.9 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS14VS1UR,115` | Nexperia | SOD123W | ≤14 | 15.6/16.4/17.2 | ≤23.2 | 17.2 | ≤17.2 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS15VP1UP,115` | Nexperia | SOD128 | ≤15 | 16.7/17.6/18.5 | ≤24.4 | 24.6 | ≤24.6 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS15VS1UR,115` | Nexperia | SOD123W | ≤15 | 16.7/17.6/18.5 | ≤24.4 | 16.4 | ≤16.4 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS16VP1UP,115` | Nexperia | SOD128 | ≤16 | 17.8/18.75/19.7 | ≤26 | 23.1 | ≤23.1 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS16VS1UR,115` | Nexperia | SOD123W | ≤16 | 17.8/18.75/19.7 | ≤26 | 15.4 | ≤15.4 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS17VP1UP,115` | Nexperia | SOD128 | ≤17 | 18.9/19.9/20.9 | ≤27.6 | 21.7 | ≤21.7 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS17VS1UR,115` | Nexperia | SOD123W | ≤17 | 18.9/19.9/20.9 | ≤27.6 | 14.5 | ≤14.5 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS18VP1UP,115` | Nexperia | SOD128 | ≤18 | 20/21/22.1 | ≤29.2 | 20.5 | ≤20.5 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS18VS1UR,115` | Nexperia | SOD123W | ≤18 | 20/21/22.1 | ≤29.2 | 13.7 | ≤13.7 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS20VP1UP,115` | Nexperia | SOD128 | ≤20 | 22.2/23.35/24.5 | ≤32.4 | 18.5 | ≤18.5 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS20VS1UR,115` | Nexperia | SOD123W | ≤20 | 22.2/23.35/24.5 | ≤32.4 | 12.3 | ≤12.3 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS22VP1UP,115` | Nexperia | SOD128 | ≤22 | 24.4/25.6/26.9 | ≤35.5 | 16.9 | ≤16.9 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS22VS1UR,115` | Nexperia | SOD123W | ≤22 | 24.4/25.6/26.9 | ≤35.5 | 11.3 | ≤11.3 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS24VP1UP,115` | Nexperia | SOD128 | ≤24 | 26.7/28.1/29.5 | ≤38.9 | 15.4 | ≤15.4 | ≤600 |  | ≥30 |  | 12/14 | 0 |
-| `PTVS24VS1UR,115` | Nexperia | SOD123W | ≤24 | 26.7/28.1/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS26VP1UP,115` | Nexperia | SOD128 | ≤26 | 28.9/30.4/31.9 | ≤42.1 | 14.3 | ≤14.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS26VS1UR,115` | Nexperia | SOD123W | ≤26 | 28.9/30.4/31.9 | ≤42.1 | 9.5 | ≤9.5 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS28VP1UP,115` | Nexperia | SOD128 | ≤28 | 31.1/32.8/34.4 | ≤45.4 | 13.2 | ≤13.2 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS28VS1UR,115` | Nexperia | SOD123W | ≤28 | 31.1/32.8/34.4 | ≤45.4 | 8.8 | ≤8.8 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS30VP1UP,115` | Nexperia | SOD128 | ≤30 | 33.3/35.1/36.8 | ≤48.4 | 12.4 | ≤12.4 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS30VS1UR,115` | Nexperia | SOD123W | ≤30 | 33.3/35.1/36.8 | ≤48.4 | 8.3 | ≤8.3 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS33VP1UP,115` | Nexperia | SOD128 | ≤33 | 36.7/38.7/40.6 | ≤53.3 | 11.3 | ≤11.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS33VS1UR,115` | Nexperia | SOD123W | ≤33 | 36.7/38.7/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS36VP1UP,115` | Nexperia | SOD128 | ≤36 | 40/42.1/44.2 | ≤58.1 | 10.3 | ≤10.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS36VS1UR,115` | Nexperia | SOD123W | ≤36 | 40/42.1/44.2 | ≤58.1 | 6.9 | ≤6.9 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS3V3P1UP,115` | Nexperia | SOD128 | ≤3.3 | 5.2/5.6/6 | ≤8 | 75 | ≤75 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS3V3S1UR,115` | Nexperia | SOD123W | ≤3.3 | 5.2/5.6/6 | ≤8 | 43.8 | ≤43.8 | ≤350 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS40VP1UP,115` | Nexperia | SOD128 | ≤40 | 44.4/46.8/49.1 | ≤64.5 | 9.3 | ≤9.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS40VS1UR,115` | Nexperia | SOD123W | ≤40 | 44.4/46.8/49.1 | ≤64.5 | 6.2 | ≤6.2 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS43VP1UP,115` | Nexperia | SOD128 | ≤43 | 47.8/50.3/52.8 | ≤69.4 | 8.6 | ≤8.6 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS43VS1UR,115` | Nexperia | SOD123W | ≤43 | 47.8/50.3/52.8 | ≤69.4 | 5.8 | ≤5.8 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS45VP1UP,115` | Nexperia | SOD128 | ≤45 | 50/52.65/55.3 | ≤72.7 | 8.3 | ≤8.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS45VS1UR,115` | Nexperia | SOD123W | ≤45 | 50/52.65/55.3 | ≤72.7 | 5.5 | ≤5.5 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS48VP1UP,115` | Nexperia | SOD128 | ≤48 | 53.3/56.1/58.9 | ≤77.4 | 7.8 | ≤7.8 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS48VS1UR,115` | Nexperia | SOD123W | ≤48 | 53.3/56.1/58.9 | ≤77.4 | 5.2 | ≤5.2 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS51VP1UP,115` | Nexperia | SOD128 | ≤51 | 56.7/59.7/62.7 | ≤82.4 | 7.3 | ≤7.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS51VS1UR,115` | Nexperia | SOD123W | ≤51 | 56.7/59.7/62.7 | ≤82.4 | 4.9 | ≤4.9 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS54VP1UP,115` | Nexperia | SOD128 | ≤54 | 60/63.15/66.3 | ≤87.1 | 6.9 | ≤6.9 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS54VS1UR,115` | Nexperia | SOD123W | ≤54 | 60/63.15/66.3 | ≤87.1 | 4.6 | ≤4.6 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS58VP1UP,115` | Nexperia | SOD128 | ≤58 | 64.4/67.8/71.2 | ≤93.6 | 6.4 | ≤6.4 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS58VS1UR,115` | Nexperia | SOD123W | ≤58 | 64.4/67.8/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS5V0P1UP,115` | Nexperia | SOD128 | ≤5 | 6.4/6.7/7 | ≤9.2 | 65.2 | ≤65.2 | ≤600 |  | ≥30 |  | 12/14 | 0 |
-| `PTVS5V0S1UR,115` | Nexperia | SOD123W | ≤5 | 6.4/6.7/7 | ≤9.2 | 43.5 | ≤43.5 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS60VP1UP,115` | Nexperia | SOD128 | ≤60 | 66.7/70.2/73.7 | ≤96.8 | 6.2 | ≤6.2 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS60VS1UR,115` | Nexperia | SOD123W | ≤60 | 66.7/70.2/73.7 | ≤96.8 | 4.1 | ≤4.1 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS64VP1UP,115` | Nexperia | SOD128 | ≤64 | 71.1/74.85/78.6 | ≤103 | 5.8 | ≤5.8 | ≤600 |  | ≥30 |  | 12/14 | 0 |
-| `PTVS64VS1UR,115` | Nexperia | SOD123W | ≤64 | 71.1/74.85/78.6 | ≤103 | 3.9 | ≤3.9 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS6V0P1UP,115` | Nexperia | SOD128 | ≤6 | 6.67/7.02/7.37 | ≤10.3 | 58.3 | ≤58.3 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS6V0S1UR,115` | Nexperia | SOD123W | ≤6 | 6.67/7.02/7.37 | ≤10.3 | 38.8 | ≤38.8 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS6V5P1UP,115` | Nexperia | SOD128 | ≤6.5 | 7.22/7.6/7.98 | ≤11.2 | 53.6 | ≤53.6 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS6V5S1UR,115` | Nexperia | SOD123W | ≤6.5 | 7.22/7.6/7.98 | ≤11.2 | 35.7 | ≤35.7 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS7V0P1UP,115` | Nexperia | SOD128 | ≤7 | 7.78/8.2/8.6 | ≤12 | 50 | ≤50 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS7V0S1UR,115` | Nexperia | SOD123W | ≤7 | 7.78/8.2/8.6 | ≤12 | 33.3 | ≤33.3 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS7V5P1UP,115` | Nexperia | SOD128 | ≤7.5 | 8.33/8.77/9.21 | ≤12.9 | 46.5 | ≤46.5 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS7V5S1UR,115` | Nexperia | SOD123W | ≤7.5 | 8.33/8.77/9.21 | ≤12.9 | 31 | ≤31 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS8V0P1UP,115` | Nexperia | SOD128 | ≤8 | 8.89/9.36/9.83 | ≤13.6 | 44.1 | ≤44.1 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS8V0S1UR,115` | Nexperia | SOD123W | ≤8 | 8.89/9.36/9.83 | ≤13.6 | 29.4 | ≤29.4 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS8V5P1UP,115` | Nexperia | SOD128 | ≤8.5 | 9.44/9.92/10.4 | ≤14.4 | 41.7 | ≤41.7 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS8V5S1UR,115` | Nexperia | SOD123W | ≤8.5 | 9.44/9.92/10.4 | ≤14.4 | 27.8 | ≤27.8 | ≤400 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS9V0P1UP,115` | Nexperia | SOD128 | ≤9 | 10/10.55/11.1 | ≤15.4 | 39 | ≤39 | ≤600 |  | ≥30 |  | 11/14 | 0 |
-| `PTVS9V0S1UR,115` | Nexperia | SOD123W | ≤9 | 10/10.55/11.1 | ≤15.4 | 26 | ≤26 | ≤400 |  | ≥30 |  | 11/14 | 0 |
+| `PRTR5V0U4D,125` | Nexperia | SOT457 | ≤5.5 | 6/–/9 |  |  |  |  | 1 | ≥8 |  | 6/14 | 0 |
+| `PTVS10VP1UP,115` | Nexperia | SOD128 | ≤10 | 11.1/11.7/12.3 | ≤17 | 35.3 | ≤35.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS10VS1UR,115` | Nexperia | SOD123W | ≤10 | 11.1/11.7/12.3 | ≤17 | 23.5 | ≤23.5 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS11VP1UP,115` | Nexperia | SOD128 | ≤11 | 12.2/12.85/13.5 | ≤18.2 | 33 | ≤33 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS11VS1UR,115` | Nexperia | SOD123W | ≤11 | 12.2/12.85/13.5 | ≤18.2 | 22 | ≤22 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS12VP1UP,115` | Nexperia | SOD128 | ≤12 | 13.3/14/14.7 | ≤19.9 | 30.2 | ≤30.2 | ≤600 |  | ≥30 |  | 11/14 | 0 |
+| `PTVS12VS1UR,115` | Nexperia | SOD123W | ≤12 | 13.3/14/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS13VP1UP,115` | Nexperia | SOD128 | ≤13 | 14.4/15.15/15.9 | ≤21.5 | 27.9 | ≤27.9 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS13VS1UR,115` | Nexperia | SOD123W | ≤13 | 14.4/15.15/15.9 | ≤21.5 | 18.6 | ≤18.6 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS14VP1UP,115` | Nexperia | SOD128 | ≤14 | 15.6/16.4/17.2 | ≤23.2 | 25.9 | ≤25.9 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS14VS1UR,115` | Nexperia | SOD123W | ≤14 | 15.6/16.4/17.2 | ≤23.2 | 17.2 | ≤17.2 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS15VP1UP,115` | Nexperia | SOD128 | ≤15 | 16.7/17.6/18.5 | ≤24.4 | 24.6 | ≤24.6 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS15VS1UR,115` | Nexperia | SOD123W | ≤15 | 16.7/17.6/18.5 | ≤24.4 | 16.4 | ≤16.4 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS16VP1UP,115` | Nexperia | SOD128 | ≤16 | 17.8/18.75/19.7 | ≤26 | 23.1 | ≤23.1 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS16VS1UR,115` | Nexperia | SOD123W | ≤16 | 17.8/18.75/19.7 | ≤26 | 15.4 | ≤15.4 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS17VP1UP,115` | Nexperia | SOD128 | ≤17 | 18.9/19.9/20.9 | ≤27.6 | 21.7 | ≤21.7 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS17VS1UR,115` | Nexperia | SOD123W | ≤17 | 18.9/19.9/20.9 | ≤27.6 | 14.5 | ≤14.5 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS18VP1UP,115` | Nexperia | SOD128 | ≤18 | 20/21/22.1 | ≤29.2 | 20.5 | ≤20.5 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS18VS1UR,115` | Nexperia | SOD123W | ≤18 | 20/21/22.1 | ≤29.2 | 13.7 | ≤13.7 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS20VP1UP,115` | Nexperia | SOD128 | ≤20 | 22.2/23.35/24.5 | ≤32.4 | 18.5 | ≤18.5 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS20VS1UR,115` | Nexperia | SOD123W | ≤20 | 22.2/23.35/24.5 | ≤32.4 | 12.3 | ≤12.3 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS22VP1UP,115` | Nexperia | SOD128 | ≤22 | 24.4/25.6/26.9 | ≤35.5 | 16.9 | ≤16.9 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS22VS1UR,115` | Nexperia | SOD123W | ≤22 | 24.4/25.6/26.9 | ≤35.5 | 11.3 | ≤11.3 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS24VP1UP,115` | Nexperia | SOD128 | ≤24 | 26.7/28.1/29.5 | ≤38.9 | 15.4 | ≤15.4 | ≤600 |  | ≥30 |  | 11/14 | 0 |
+| `PTVS24VS1UR,115` | Nexperia | SOD123W | ≤24 | 26.7/28.1/29.5 | ≤38.9 | 10.3 | ≤10.3 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS26VP1UP,115` | Nexperia | SOD128 | ≤26 | 28.9/30.4/31.9 | ≤42.1 | 14.3 | ≤14.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS26VS1UR,115` | Nexperia | SOD123W | ≤26 | 28.9/30.4/31.9 | ≤42.1 | 9.5 | ≤9.5 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS28VP1UP,115` | Nexperia | SOD128 | ≤28 | 31.1/32.8/34.4 | ≤45.4 | 13.2 | ≤13.2 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS28VS1UR,115` | Nexperia | SOD123W | ≤28 | 31.1/32.8/34.4 | ≤45.4 | 8.8 | ≤8.8 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS30VP1UP,115` | Nexperia | SOD128 | ≤30 | 33.3/35.1/36.8 | ≤48.4 | 12.4 | ≤12.4 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS30VS1UR,115` | Nexperia | SOD123W | ≤30 | 33.3/35.1/36.8 | ≤48.4 | 8.3 | ≤8.3 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS33VP1UP,115` | Nexperia | SOD128 | ≤33 | 36.7/38.7/40.6 | ≤53.3 | 11.3 | ≤11.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS33VS1UR,115` | Nexperia | SOD123W | ≤33 | 36.7/38.7/40.6 | ≤53.3 | 7.5 | ≤7.5 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS36VP1UP,115` | Nexperia | SOD128 | ≤36 | 40/42.1/44.2 | ≤58.1 | 10.3 | ≤10.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS36VS1UR,115` | Nexperia | SOD123W | ≤36 | 40/42.1/44.2 | ≤58.1 | 6.9 | ≤6.9 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS3V3P1UP,115` | Nexperia | SOD128 | ≤3.3 | 5.2/5.6/6 | ≤8 | 75 | ≤75 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS3V3S1UR,115` | Nexperia | SOD123W | ≤3.3 | 5.2/5.6/6 | ≤8 | 43.8 | ≤43.8 | ≤350 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS40VP1UP,115` | Nexperia | SOD128 | ≤40 | 44.4/46.8/49.1 | ≤64.5 | 9.3 | ≤9.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS40VS1UR,115` | Nexperia | SOD123W | ≤40 | 44.4/46.8/49.1 | ≤64.5 | 6.2 | ≤6.2 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS43VP1UP,115` | Nexperia | SOD128 | ≤43 | 47.8/50.3/52.8 | ≤69.4 | 8.6 | ≤8.6 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS43VS1UR,115` | Nexperia | SOD123W | ≤43 | 47.8/50.3/52.8 | ≤69.4 | 5.8 | ≤5.8 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS45VP1UP,115` | Nexperia | SOD128 | ≤45 | 50/52.65/55.3 | ≤72.7 | 8.3 | ≤8.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS45VS1UR,115` | Nexperia | SOD123W | ≤45 | 50/52.65/55.3 | ≤72.7 | 5.5 | ≤5.5 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS48VP1UP,115` | Nexperia | SOD128 | ≤48 | 53.3/56.1/58.9 | ≤77.4 | 7.8 | ≤7.8 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS48VS1UR,115` | Nexperia | SOD123W | ≤48 | 53.3/56.1/58.9 | ≤77.4 | 5.2 | ≤5.2 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS51VP1UP,115` | Nexperia | SOD128 | ≤51 | 56.7/59.7/62.7 | ≤82.4 | 7.3 | ≤7.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS51VS1UR,115` | Nexperia | SOD123W | ≤51 | 56.7/59.7/62.7 | ≤82.4 | 4.9 | ≤4.9 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS54VP1UP,115` | Nexperia | SOD128 | ≤54 | 60/63.15/66.3 | ≤87.1 | 6.9 | ≤6.9 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS54VS1UR,115` | Nexperia | SOD123W | ≤54 | 60/63.15/66.3 | ≤87.1 | 4.6 | ≤4.6 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS58VP1UP,115` | Nexperia | SOD128 | ≤58 | 64.4/67.8/71.2 | ≤93.6 | 6.4 | ≤6.4 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS58VS1UR,115` | Nexperia | SOD123W | ≤58 | 64.4/67.8/71.2 | ≤93.6 | 4.3 | ≤4.3 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS5V0P1UP,115` | Nexperia | SOD128 | ≤5 | 6.4/6.7/7 | ≤9.2 | 65.2 | ≤65.2 | ≤600 |  | ≥30 |  | 11/14 | 0 |
+| `PTVS5V0S1UR,115` | Nexperia | SOD123W | ≤5 | 6.4/6.7/7 | ≤9.2 | 43.5 | ≤43.5 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS60VP1UP,115` | Nexperia | SOD128 | ≤60 | 66.7/70.2/73.7 | ≤96.8 | 6.2 | ≤6.2 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS60VS1UR,115` | Nexperia | SOD123W | ≤60 | 66.7/70.2/73.7 | ≤96.8 | 4.1 | ≤4.1 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS64VP1UP,115` | Nexperia | SOD128 | ≤64 | 71.1/74.85/78.6 | ≤103 | 5.8 | ≤5.8 | ≤600 |  | ≥30 |  | 11/14 | 0 |
+| `PTVS64VS1UR,115` | Nexperia | SOD123W | ≤64 | 71.1/74.85/78.6 | ≤103 | 3.9 | ≤3.9 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS6V0P1UP,115` | Nexperia | SOD128 | ≤6 | 6.67/7.02/7.37 | ≤10.3 | 58.3 | ≤58.3 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS6V0S1UR,115` | Nexperia | SOD123W | ≤6 | 6.67/7.02/7.37 | ≤10.3 | 38.8 | ≤38.8 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS6V5P1UP,115` | Nexperia | SOD128 | ≤6.5 | 7.22/7.6/7.98 | ≤11.2 | 53.6 | ≤53.6 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS6V5S1UR,115` | Nexperia | SOD123W | ≤6.5 | 7.22/7.6/7.98 | ≤11.2 | 35.7 | ≤35.7 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS7V0P1UP,115` | Nexperia | SOD128 | ≤7 | 7.78/8.2/8.6 | ≤12 | 50 | ≤50 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS7V0S1UR,115` | Nexperia | SOD123W | ≤7 | 7.78/8.2/8.6 | ≤12 | 33.3 | ≤33.3 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS7V5P1UP,115` | Nexperia | SOD128 | ≤7.5 | 8.33/8.77/9.21 | ≤12.9 | 46.5 | ≤46.5 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS7V5S1UR,115` | Nexperia | SOD123W | ≤7.5 | 8.33/8.77/9.21 | ≤12.9 | 31 | ≤31 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS8V0P1UP,115` | Nexperia | SOD128 | ≤8 | 8.89/9.36/9.83 | ≤13.6 | 44.1 | ≤44.1 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS8V0S1UR,115` | Nexperia | SOD123W | ≤8 | 8.89/9.36/9.83 | ≤13.6 | 29.4 | ≤29.4 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS8V5P1UP,115` | Nexperia | SOD128 | ≤8.5 | 9.44/9.92/10.4 | ≤14.4 | 41.7 | ≤41.7 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS8V5S1UR,115` | Nexperia | SOD123W | ≤8.5 | 9.44/9.92/10.4 | ≤14.4 | 27.8 | ≤27.8 | ≤400 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS9V0P1UP,115` | Nexperia | SOD128 | ≤9 | 10/10.55/11.1 | ≤15.4 | 39 | ≤39 | ≤600 |  | ≥30 |  | 10/14 | 0 |
+| `PTVS9V0S1UR,115` | Nexperia | SOD123W | ≤9 | 10/10.55/11.1 | ≤15.4 | 26 | ≤26 | ≤400 |  | ≥30 |  | 10/14 | 0 |
 | `PUSB3F96X` | Nexperia | DFN2510A-10 | ≤5.5 | ≥6 | 4.6 | 5.2 |  |  | –/0.5/0.6 | ≥10 |  | 11/14 | 0 |
 | `PUSB3FR4Z` | Nexperia | DFN2510A-10 | ≤3.3 | 5.5/9/– | 2.904 | 5 | ≤7 |  | –/0.29/0.34 | ≥15 |  | 12/14 | 0 |
 | `CM1224-04SO` | onsemi | SOT-23-6 | ≤5.5 |  | 10 | 1 |  |  | 0.6/0.7/0.8 | ≥8 |  | 8/14 | 0 |
-| `ESD5Z12T1G` | onsemi | SOD-523 | ≤12 | ≥14.1 | ≤25 | 9.6 | ≤9.6 | ≤240 | 55 | ≥30 |  | 12/14 | 0 |
-| `ESD5Z2.5T1G` | onsemi | SOD-523 | ≤2.5 | ≥4 | ≤10.9 | 11 | ≤11 | ≤120 | 145 | ≥30 |  | 12/14 | 0 |
-| `ESD5Z3.3T1G` | onsemi | SOD-523 | ≤3.3 | ≥5 | ≤14.1 | 11.2 | ≤11.2 | ≤158 | 105 | ≥30 |  | 12/14 | 0 |
-| `ESD5Z5.0T1G` | onsemi | SOD-523 | ≤5 | ≥6.2 | ≤18.6 | 9.4 | ≤9.4 | ≤174 | 80 | ≥30 |  | 12/14 | 0 |
-| `ESD5Z6.0T1G` | onsemi | SOD-523 | ≤6 | ≥6.8 | ≤20.5 | 8.8 | ≤8.8 | ≤181 | 70 | ≥30 |  | 12/14 | 0 |
-| `ESD5Z7.0T1G` | onsemi | SOD-523 | ≤7 | ≥7.5 | ≤22.7 | 8.8 | ≤8.8 | ≤200 | 65 | ≥30 |  | 12/14 | 0 |
+| `ESD5Z12T1G` | onsemi | SOD-523 | ≤12 | ≥14.1 | ≤25 | 9.6 | ≤9.6 | ≤240 | 55 | ≥30 |  | 11/14 | 0 |
+| `ESD5Z2.5T1G` | onsemi | SOD-523 | ≤2.5 | ≥4 | ≤10.9 | 11 | ≤11 | ≤120 | 145 | ≥30 |  | 11/14 | 0 |
+| `ESD5Z3.3T1G` | onsemi | SOD-523 | ≤3.3 | ≥5 | ≤14.1 | 11.2 | ≤11.2 | ≤158 | 105 | ≥30 |  | 11/14 | 0 |
+| `ESD5Z5.0T1G` | onsemi | SOD-523 | ≤5 | ≥6.2 | ≤18.6 | 9.4 | ≤9.4 | ≤174 | 80 | ≥30 |  | 11/14 | 0 |
+| `ESD5Z6.0T1G` | onsemi | SOD-523 | ≤6 | ≥6.8 | ≤20.5 | 8.8 | ≤8.8 | ≤181 | 70 | ≥30 |  | 11/14 | 0 |
+| `ESD5Z7.0T1G` | onsemi | SOD-523 | ≤7 | ≥7.5 | ≤22.7 | 8.8 | ≤8.8 | ≤200 | 65 | ≥30 |  | 11/14 | 0 |
 | `ESD7004MUTAG` | onsemi | UDFN-10 2.5 x 1.0 | ≤5 | ≥5.5 | 15.6 | 16 |  |  | –/0.4/0.5 | ≥15 |  | 11/14 | 1 |
-| `ESD9B3.3ST5G` | onsemi | SOD-923 | ≤3.3 | 5/–/7 | ≤11.5 | 2 |  |  | 15 | ≥18 |  | 10/14 | 0 |
-| `ESD9B5.0ST5G` | onsemi | SOD-923 | ≤5 | 5.8/–/7.8 | ≤15 | 2 |  |  | 15 | ≥18 |  | 10/14 | 0 |
-| `ESD9X12ST5G` | onsemi | SOD-923 | ≤12 | ≥13.5 | ≤23.7 | 5.9 | ≤5.9 | 140 | 30 | ≥30 |  | 12/14 | 1 |
-| `ESD9X3.3ST5G` | onsemi | SOD-923 | ≤3.3 | ≥5 | ≤10.4 | 9.8 | ≤9.8 | 102 | 80 | ≥30 |  | 12/14 | 1 |
-| `ESD9X5.0ST5G` | onsemi | SOD-923 | ≤5 | ≥6.2 | ≤12.3 | 8.7 | ≤8.7 | 107 | 65 | ≥30 |  | 12/14 | 1 |
-| `ESD9X7.0ST5G` | onsemi | SOD-923 | ≤7 | ≥7.5 | ≤25 | 4 | ≤4 | 100 | 65 | ≥30 |  | 12/14 | 0 |
-| `NUP2105LT1G` | onsemi | SOT-23-3 | ≤24 | 26.2/–/32 | –/37/44 | 8 | ≤8 | ≤350 | –/26/30 | ≥30 |  | 14/14 | 1 |
+| `ESD9B3.3ST5G` | onsemi | SOD-923 | ≤3.3 | 5/–/7 | ≤11.5 | 2 |  |  | 15 | ≥18 |  | 9/14 | 0 |
+| `ESD9B5.0ST5G` | onsemi | SOD-923 | ≤5 | 5.8/–/7.8 | ≤15 | 2 |  |  | 15 | ≥18 |  | 9/14 | 0 |
+| `ESD9X12ST5G` | onsemi | SOD-923 | ≤12 | ≥13.5 | ≤23.7 | 5.9 | ≤5.9 | 140 | 30 | ≥30 |  | 11/14 | 1 |
+| `ESD9X3.3ST5G` | onsemi | SOD-923 | ≤3.3 | ≥5 | ≤10.4 | 9.8 | ≤9.8 | 102 | 80 | ≥30 |  | 11/14 | 1 |
+| `ESD9X5.0ST5G` | onsemi | SOD-923 | ≤5 | ≥6.2 | ≤12.3 | 8.7 | ≤8.7 | 107 | 65 | ≥30 |  | 11/14 | 1 |
+| `ESD9X7.0ST5G` | onsemi | SOD-923 | ≤7 | ≥7.5 | ≤25 | 4 | ≤4 | 100 | 65 | ≥30 |  | 11/14 | 0 |
+| `NUP2105LT1G` | onsemi | SOT-23-3 | ≤24 | 26.2/–/32 | –/37/44 | 8 | ≤8 | ≤350 | –/26/30 | ≥30 |  | 13/14 | 1 |
 | `NUP4114HMR6T1G` | onsemi | TSOP-6 | ≤5.5 | 5.5/6.5/– | 8.3 | 1 | ≤12 |  | ≤0.6 | ≥8 |  | 11/14 | 1 |
 | `NUP4114UPXV6T1G` | onsemi | SOT-563 | ≤5.5 | 5.5/6.5/– | 8.3 | 1 | ≤12 |  | ≤0.6 | ≥8 |  | 11/14 | 1 |
 | `NUP4201MR6T1G` | onsemi | TSOP-6 | ≤5 | ≥6 | ≤16.6 | 1 | ≤25 | ≤500 | –/3/5 | ≥20 |  | 13/14 | 0 |
@@ -4400,10 +4400,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ESD1LIN24DYFR` | TI | SOD-323 | ≤24 | 25.5/–/35.5 | 40 | 16 | ≤4.3 | ≤159.1 | –/2.3/3.8 | ≥30 |  | 13/14 | 0 |
 | `ESD204DQAR` | TI | USON-10 | ≤3.6 | 5/–/7.9 | 11.5 | 16 | ≤5.5 | ≤50 | –/0.55/0.65 | ≥30 |  | 12/14 | 0 |
 | `ESD224DQAR` | TI | USON-10 | ≤3.6 | 5/–/7.9 | 14 | 16 | ≤2 | ≤17 | –/0.5/0.6 | ≥12 |  | 13/14 | 0 |
-| `ESD2CANFD24DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 36 | 16 | ≤3.5 | ≤133 | –/2.5/4.2 | ≥25 |  | 14/14 | 0 |
+| `ESD2CANFD24DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 36 | 16 | ≤3.5 | ≤133 | –/2.5/4.2 | ≥25 |  | 13/14 | 0 |
 | `ESD321DPYR` | TI | X1SON-2 | ≤3.6 | 4.5/–/7.5 | 6.8 | 16 | ≤6 | ≤40 | –/0.9/1.1 | ≥30 |  | 13/14 | 0 |
 | `ESD321DYAR` | TI | SOD-523 | ≤3.6 | 4.5/–/7.5 | 6.8 | 16 | ≤6 | ≤40 | –/0.9/1.1 | ≥30 |  | 13/14 | 0 |
-| `ESD341DPLR` | TI | X2SON-2 | ≤3.6 | 5/6.2/7.2 | 10.2 | 16 | ≤5.4 | ≤54 | 0.66 | ≥30 |  | 14/14 | 0 |
+| `ESD341DPLR` | TI | X2SON-2 | ≤3.6 | 5/6.2/7.2 | 10.2 | 16 | ≤5.4 | ≤54 | 0.66 | ≥30 |  | 13/14 | 0 |
 | `ESD351DPYR` | TI | X1SON-2 | ≤3.6 | 4.5/–/7.5 | 6.5 | 16 | ≤6 | ≤36 | –/1.8/2.2 | ≥30 |  | 13/14 | 0 |
 | `ESD401DPYR` | TI | X1SON-2 | ≤5.5 | 7.5/–/9.1 | 24 | 16 | ≤4.5 | ≤67 | –/0.77/0.95 | ≥24 |  | 13/14 | 0 |
 | `ESD441DPLR` | TI | X2SON-2 | ≤5.5 | 6/7/8 | 7.6 | 16 | ≤6 | ≤45 | 1 | ≥30 |  | 13/14 | 0 |
@@ -4411,13 +4411,13 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ESD451DPLR` | TI | X2SON-2 | ≤5.5 | 7/8/9 | 10.4 | 16 | ≤6 | ≤57 | 0.5 | ≥30 |  | 13/14 | 0 |
 | `ESD451DPYR` | TI | X1SON-2 | ≤5.5 | 7/8/9 | 11.5 | 16 | ≤6 | ≤57 | 0.5 | ≥30 |  | 12/14 | 0 |
 | `ESD501DPYR` | TI | X1SON-2 | ≤12 | 13.2/15/18 | 27 | 16 | ≤3 |  | –/0.3/0.5 | ≥15 |  | 12/14 | 0 |
-| `ESD751DYAR` | TI | SOD-523 | ≤24 | 25.5/–/35.5 | 41.5 | 16 | ≤2.8 | ≤102 | –/1.6/2.7 | ≥22 |  | 14/14 | 0 |
-| `ESD752DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 13/14 | 0 |
-| `ESD752DCKR` | TI | SC-70-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 13/14 | 0 |
-| `ESD752DXAR` | TI | DFN1110-3 | ≤24 | 25.5/–/35.5 | 38 | 16 | ≤4.7 | ≤210 | –/3/5 | ≥30 |  | 14/14 | 0 |
-| `ESD761DPYR` | TI | X1SON-2 | ≤24 | 25.5/–/35.5 | 42.5 | 16 | ≤1.8 | ≤65 | –/1.1/1.8 | ≥15 |  | 14/14 | 0 |
-| `ESD762DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 38 | 16 | ≤2.5 | ≤90 | –/1.7/2.8 | ≥18 |  | 13/14 | 0 |
-| `ESD762DXAR` | TI | DFN1110-3 | ≤24 | 25.5/–/35.5 | 42 | 16 | ≤2.5 | ≤90 | –/1.7/2.8 | ≥18 |  | 13/14 | 0 |
+| `ESD751DYAR` | TI | SOD-523 | ≤24 | 25.5/–/35.5 | 41.5 | 16 | ≤2.8 | ≤102 | –/1.6/2.7 | ≥22 |  | 13/14 | 0 |
+| `ESD752DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 12/14 | 0 |
+| `ESD752DCKR` | TI | SC-70-3 | ≤24 | 25.5/–/35.5 | 35 | 16 | ≤5.7 | ≤210 | –/3/5 | ≥30 |  | 12/14 | 0 |
+| `ESD752DXAR` | TI | DFN1110-3 | ≤24 | 25.5/–/35.5 | 38 | 16 | ≤4.7 | ≤210 | –/3/5 | ≥30 |  | 13/14 | 0 |
+| `ESD761DPYR` | TI | X1SON-2 | ≤24 | 25.5/–/35.5 | 42.5 | 16 | ≤1.8 | ≤65 | –/1.1/1.8 | ≥15 |  | 13/14 | 0 |
+| `ESD762DBZR` | TI | SOT-23-3 | ≤24 | 25.5/–/35.5 | 38 | 16 | ≤2.5 | ≤90 | –/1.7/2.8 | ≥18 |  | 12/14 | 0 |
+| `ESD762DXAR` | TI | DFN1110-3 | ≤24 | 25.5/–/35.5 | 42 | 16 | ≤2.5 | ≤90 | –/1.7/2.8 | ≥18 |  | 12/14 | 0 |
 | `ESDS302DBVR` | TI | SOT-23-5 | ≤3.6 | 4.5/–/7.5 | 6 | 12 | ≤12 | ≤85 | –/2.3/2.8 | ≥30 |  | 12/14 | 0 |
 | `ESDS304DBVR` | TI | SOT-23-5 | ≤3.6 | 4.5/–/7.5 | 6 | 12 | ≤12 | ≤85 | –/2.3/2.8 | ≥30 |  | 12/14 | 0 |
 | `ESDS311DYFR` | TI | SOD-323 | ≤3.6 | 4.5/–/7.5 | 7.7 | 25 | ≤25 | ≤170 | –/4.5/5.5 | ≥30 |  | 12/14 | 0 |
@@ -4429,18 +4429,18 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPD1E0B04DPYR` | TI | X1SON-2 | ≤3.6 | 6.7 | 19 | 16 | ≤1.7 | ≤15 | –/0.15/0.18 | ≥8 |  | 12/14 | 0 |
 | `TPD1E10B06DPYR` | TI | X1SON-2 | ≤5.5 | ≥6 | ≤14 | 5 | ≤6 | ≤90 | 12 | ≥30 |  | 13/14 | 0 |
 | `TPD1E10B06DYAR` | TI | SOD-523 | ≤5.5 | ≥6 | ≤14 | 5 | ≤6 | ≤90 | 12 | ≥30 |  | 13/14 | 0 |
-| `TPD2E001DRLR` | TI | SOT-553 | ≤5.5 | ≥11 | 10.04 | 5 |  |  | 1.5 | ≥8 |  | 11/14 | 0 |
+| `TPD2E001DRLR` | TI | SOT-553 | ≤5.5 | ≥11 | 10.04 | 5 |  |  | 1.5 | ≥8 |  | 10/14 | 0 |
 | `TPD2E009DBZR` | TI | SOT-23-3 | ≤5.5 | ≥7 | ≤8 | 1 | ≤5 | ≤45 | 0.9 | ≥8 |  | 13/14 | 0 |
 | `TPD2E009DRTR` | TI | SOT-9X3 | ≤5.5 | ≥7 | ≤8 | 1 | ≤5 | ≤45 | 0.7 | ≥8 |  | 13/14 | 0 |
 | `TPD2E2U06DCKR` | TI | SC-70-3 | ≤5.5 | 6.5/–/8.5 | 12.4 | 5 | ≤5.5 | ≤75 | –/1.5/1.9 | ≥25 |  | 13/14 | 0 |
 | `TPD2E2U06DRLR` | TI | SOT-553 | ≤5.5 | 6.5/–/8.5 | 12.4 | 5 | ≤5.5 | ≤85 | –/1.5/1.9 | ≥25 |  | 13/14 | 0 |
 | `TPD2EUSB30ADRTR` | TI | SOT-9X3 | ≤3.6 | ≥4.5 | ≤8 | 1 | ≤5 | ≤45 | 0.7 | ≥8 |  | 13/14 | 0 |
 | `TPD2EUSB30DRTR` | TI | SOT-9X3 | ≤5.5 | ≥7 | ≤8 | 1 | ≤5 | ≤45 | 0.7 | ≥8 |  | 13/14 | 0 |
-| `TPD3E001DRLR` | TI | SOT-553 | ≤5.5 | ≥11 |  |  | ≤5.5 | ≤90 | 1.5 | ≥8 |  | 11/14 | 0 |
-| `TPD4E001DBVR` | TI | SOT-23-6 | ≤5.5 | ≥11 | 17 | 5 | ≤5.5 | ≤100 | 1.5 | ≥8 |  | 13/14 | 0 |
-| `TPD4E001DCKR` | TI | SC-70-6 | ≤5.5 | ≥11 | 17 | 5 | ≤5.5 | ≤100 | 1.5 | ≥8 |  | 13/14 | 0 |
-| `TPD4E001DRLR` | TI | SOT-563 | ≤5.5 | ≥11 | 17 | 5 | ≤5.5 | ≤100 | 1.5 | ≥8 |  | 13/14 | 0 |
-| `TPD4E004DRYR` | TI | USON-6 | ≤5.5 | 6/–/8 |  |  |  |  | –/1.6/2 | ≥8 |  | 8/14 | 0 |
+| `TPD3E001DRLR` | TI | SOT-553 | ≤5.5 | ≥11 |  |  | ≤5.5 | ≤90 | 1.5 | ≥8 |  | 10/14 | 0 |
+| `TPD4E001DBVR` | TI | SOT-23-6 | ≤5.5 | ≥11 | 17 | 5 | ≤5.5 | ≤100 | 1.5 | ≥8 |  | 12/14 | 0 |
+| `TPD4E001DCKR` | TI | SC-70-6 | ≤5.5 | ≥11 | 17 | 5 | ≤5.5 | ≤100 | 1.5 | ≥8 |  | 12/14 | 0 |
+| `TPD4E001DRLR` | TI | SOT-563 | ≤5.5 | ≥11 | 17 | 5 | ≤5.5 | ≤100 | 1.5 | ≥8 |  | 12/14 | 0 |
+| `TPD4E004DRYR` | TI | USON-6 | ≤5.5 | 6/–/8 |  |  |  |  | –/1.6/2 | ≥8 |  | 7/14 | 0 |
 | `TPD4E02B04DQAR` | TI | USON-10 | ≤3.6 | 5.5/6.4/7.5 | 8.8 | 5 | ≤2 | ≤17 | –/0.25/0.33 | ≥12 |  | 13/14 | 0 |
 | `TPD4E05U06DQAR` | TI | USON-10 | ≤5.5 | 6.5/–/8.5 | 14 | 5 | ≤2.5 | ≤40 | 0.5 | ≥12 |  | 12/14 | 0 |
 | `TPD4E1U06DBVR` | TI | SOT-23-6 | ≤5.5 | 6.5/–/8.5 | 15 | 3 | ≤3 | ≤45 | –/0.8/1 | ≥15 |  | 13/14 | 0 |
@@ -4473,7 +4473,7 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TVS3300DRVR` | TI | WSON-6 | ≤33 | 34/35.8/39 | –/38/40 | 35 | ≤35 | ≤1330 | 110/130/150 | ≥11 |  | 12/14 | 0 |
 | `TVS3300YZFR` | TI | DSBGA-4 | ≤33 | 34/35.8/39 | –/38/40 | 35 | ≤35 | ≤1330 | 110/130/150 | ≥11 |  | 12/14 | 0 |
 | `TVS3301DRBR` | TI | VSON-8 | ≤33 | 34.4/37.5/– | –/40/42.5 | 27 | ≤27 | ≤1100 | 54 | ≥8 |  | 13/14 | 0 |
-| `PESD1CAN(UMW)` | UMW | SOT-23 | ≤24 | 25.5/27.6/30.3 | ≤70 | 3 | ≤3 | ≤200 | –/12/15 | ≥30 |  | 12/14 | 0 |
+| `PESD1CAN(UMW)` | UMW | SOT-23 | ≤24 | 25.5/27.6/30.3 | ≤70 | 3 | ≤3 | ≤200 | –/12/15 | ≥30 |  | 11/14 | 0 |
 | `SMAJ10A-E3/61` | Vishay | SMA | ≤10 | 11.1/–/12.3 | ≤17 | 23.5 | ≤23.5 | ≤400 | 791 |  |  | 11/14 | 0 |
 | `SMAJ10CA-E3/61` | Vishay | SMA | ≤10 | 11.1/–/12.3 | ≤17 | 23.5 | ≤23.5 | ≤400 | 629 |  |  | 11/14 | 0 |
 | `SMAJ12A-E3/61` | Vishay | SMA | ≤12 | 13.3/–/14.7 | ≤19.9 | 20.1 | ≤20.1 | ≤400 | 638 |  |  | 11/14 | 0 |
@@ -4574,9 +4574,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BAT165E6327` | Infineon | SOD323 | ≤40 | ≤0.5 | 0.44/0.58/0.74 | ≤50 | ≤2.5 |  | 11/11 | 0 |
 | `BAT60AE6327` | Infineon | SOD323 | ≤10 | ≤3 | 0.22/0.3/0.37 | –/300/1000 | ≤5 |  | 10/11 | 0 |
 | `B5819W` | Jiangsu Changjiang Electronics Technology | SOD-123 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 | basic C8598 | 10/11 | 0 |
-| `MBR540-D-AR` | Jilin Sino-Microelectronics | DO-201AD axial | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 11/11 | 0 |
-| `MBR540-XC-AR` | Jilin Sino-Microelectronics | SMB | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 11/11 | 0 |
-| `MBR540-XE-AR` | Jilin Sino-Microelectronics | SMC | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 11/11 | 0 |
+| `MBR540-D-AR` | Jilin Sino-Microelectronics | DO-201AD axial | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 10/11 | 0 |
+| `MBR540-XC-AR` | Jilin Sino-Microelectronics | SMB | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 10/11 | 0 |
+| `MBR540-XE-AR` | Jilin Sino-Microelectronics | SMC | ≤40 | ≤5 | –/0.51/0.58 | ≤50 | ≤120 |  | 10/11 | 0 |
 | `B5817WS` | Jingdao Microelectronics | SOD-323 | ≤20 | ≤1 | ≤0.45 | ≤1000 | ≤9 |  | 10/11 | 0 |
 | `B5818WS` | Jingdao Microelectronics | SOD-323 | ≤30 | ≤1 | ≤0.55 | ≤1000 | ≤9 |  | 10/11 | 0 |
 | `B5819WS` | Jingdao Microelectronics | SOD-323 | ≤40 | ≤1 | ≤0.6 | ≤1000 | ≤9 |  | 10/11 | 0 |
@@ -4594,18 +4594,18 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `SS35` | MDD | SMA | ≤50 | ≤3 | ≤0.7 | ≤500 | ≤80 |  | 11/11 | 0 |
 | `SS36` | MDD | SMA | ≤60 | ≤3 | ≤0.7 | ≤500 | ≤80 |  | 11/11 | 0 |
 | `SS38` | MDD | SMA | ≤80 | ≤3 | ≤0.85 | ≤300 | ≤80 |  | 11/11 | 0 |
-| `BAS316,115` | Nexperia | SOD323 | ≤100 | ≤0.25 | ≤1.25 | ≤0.5 | ≤4 |  | 11/11 | 0 |
-| `BAT46WJ,115` | Nexperia | SC-90 | ≤100 | ≤0.25 | –/0.71/0.85 | –/2/9 | ≤2.5 |  | 11/11 | 0 |
-| `BAT85,133` | Nexperia | DO-34 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤5 |  | 11/11 | 0 |
-| `PMEG2020EH,115` | Nexperia | SOD123F | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 11/11 | 0 |
-| `PMEG2020EJ,115` | Nexperia | SC-90 | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 11/11 | 0 |
-| `PMEG3050EP,115` | Nexperia | CFP5 | ≤30 | ≤5 | –/0.315/0.36 | –/2600/8000 | ≤70 | extended C50603 | 11/11 | 1 |
-| `PMEG4005EH,115` | Nexperia | SOD123F | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 11/11 | 0 |
-| `PMEG4005EJ,115` | Nexperia | SC-90 | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 11/11 | 0 |
-| `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 11/11 | 1 |
-| `PMEG4050EP,115` | Nexperia | CFP5 | ≤40 | ≤5 | –/0.43/0.49 | –/60/300 | ≤70 | extended C96235 | 11/11 | 1 |
-| `PMEG6020AELRX` | Nexperia | SOD123W | ≤60 | ≤2 | –/0.6/0.67 | –/0.235/0.7 | ≤50 |  | 11/11 | 0 |
-| `PMEG6020ER,115` | Nexperia | CFP3 | ≤60 | ≤2 | –/0.46/0.53 | –/60/150 | ≤50 | extended C98663 | 11/11 | 1 |
+| `BAS316,115` | Nexperia | SOD323 | ≤100 | ≤0.25 | ≤1.25 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAT46WJ,115` | Nexperia | SC-90 | ≤100 | ≤0.25 | –/0.71/0.85 | –/2/9 | ≤2.5 |  | 10/11 | 0 |
+| `BAT85,133` | Nexperia | DO-34 | ≤30 | ≤0.2 | ≤0.8 | ≤2 | ≤5 |  | 10/11 | 0 |
+| `PMEG2020EH,115` | Nexperia | SOD123F | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 10/11 | 0 |
+| `PMEG2020EJ,115` | Nexperia | SC-90 | ≤20 | ≤2 | –/0.45/0.525 | –/45/200 | ≤9 |  | 10/11 | 0 |
+| `PMEG3050EP,115` | Nexperia | CFP5 | ≤30 | ≤5 | –/0.315/0.36 | –/2600/8000 | ≤70 | extended C50603 | 10/11 | 1 |
+| `PMEG4005EH,115` | Nexperia | SOD123F | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 10/11 | 0 |
+| `PMEG4005EJ,115` | Nexperia | SC-90 | ≤40 | ≤0.5 | –/0.42/0.47 | –/30/100 | ≤10 |  | 10/11 | 0 |
+| `PMEG4030ER,115` | Nexperia | CFP3 | ≤40 | ≤3 | –/0.46/0.54 | –/25/100 | ≤50 | extended C389355 | 10/11 | 1 |
+| `PMEG4050EP,115` | Nexperia | CFP5 | ≤40 | ≤5 | –/0.43/0.49 | –/60/300 | ≤70 | extended C96235 | 10/11 | 1 |
+| `PMEG6020AELRX` | Nexperia | SOD123W | ≤60 | ≤2 | –/0.6/0.67 | –/0.235/0.7 | ≤50 |  | 10/11 | 0 |
+| `PMEG6020ER,115` | Nexperia | CFP3 | ≤60 | ≤2 | –/0.46/0.53 | –/60/150 | ≤50 | extended C98663 | 10/11 | 1 |
 | `1N4001G` | onsemi | DO-41 axial | ≤50 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
 | `1N4002G` | onsemi | DO-41 axial | ≤100 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
 | `1N4003G` | onsemi | DO-41 axial | ≤200 | ≤1 | –/0.93/1.1 | –/0.05/10 | ≤30 |  | 11/11 | 0 |
@@ -4622,17 +4622,17 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `1N5821G` | onsemi | DO-201AD axial | ≤30 | ≤3 | ≤0.5 | ≤2000 | ≤80 |  | 11/11 | 0 |
 | `1N5822G` | onsemi | DO-201AD axial | ≤40 | ≤3 | ≤0.525 | ≤2000 | ≤80 |  | 11/11 | 0 |
 | `1N914` | onsemi | DO-35 axial | ≤100 | ≤0.2 | ≤1 | ≤5 | ≤1 |  | 11/11 | 1 |
-| `BAS16LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤1.8 |  | 11/11 | 1 |
+| `BAS16LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤1.8 |  | 10/11 | 1 |
 | `BAS40LT1G` | onsemi | SOT-23-3 | ≤40 | ≤0.12 | ≤1 | ≤1 | ≤0.6 |  | 11/11 | 0 |
 | `BAS70-04LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.07 | ≤1 | ≤10 | ≤0.1 |  | 11/11 | 0 |
-| `BAT54ALT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
-| `BAT54CLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.5/2 | ≤0.6 |  | 11/11 | 0 |
-| `BAT54HT1G` | onsemi | SOD-323 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 11/11 | 0 |
-| `BAT54LT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
-| `BAT54SLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.15/2 | ≤0.6 |  | 10/11 | 0 |
-| `BAV199LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.215 | ≤1.25 | ≤0.005 | ≤1 |  | 11/11 | 0 |
-| `BAV70LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤2.5 |  | 11/11 | 0 |
-| `BAV99LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.215 | ≤1.25 | ≤1 | ≤0.5 |  | 11/11 | 1 |
+| `BAT54ALT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 9/11 | 0 |
+| `BAT54CLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.5/2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54HT1G` | onsemi | SOD-323 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 10/11 | 0 |
+| `BAT54LT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.2/2 | ≤0.6 |  | 9/11 | 0 |
+| `BAT54SLT1G` | onsemi | SOT-23-3 | ≤30 | ≤0.2 | –/0.52/0.8 | –/0.15/2 | ≤0.6 |  | 9/11 | 0 |
+| `BAV199LT1G` | onsemi | SOT-23-3 | ≤70 | ≤0.215 | ≤1.25 | ≤0.005 | ≤1 |  | 10/11 | 0 |
+| `BAV70LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.2 | ≤1.25 | ≤1 | ≤2.5 |  | 10/11 | 0 |
+| `BAV99LT1G` | onsemi | SOT-23-3 | ≤100 | ≤0.215 | ≤1.25 | ≤1 | ≤0.5 |  | 10/11 | 1 |
 | `MBR0520LT1G` | onsemi | SOD-123 | ≤20 | ≤0.5 | ≤0.385 | ≤250 | ≤5.5 |  | 11/11 | 1 |
 | `MBR0530T1G` | onsemi | SOD-123 | ≤30 | ≤0.5 | ≤0.43 | ≤130 | ≤5.5 |  | 11/11 | 0 |
 | `MBR0540T1G` | onsemi | SOD-123 | ≤40 | ≤0.5 | ≤0.51 | ≤20 | ≤5.5 | extended C21353 | 11/11 | 0 |
@@ -4644,21 +4644,21 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MBRS340T3G` | onsemi | SMC 2-lead | ≤40 | ≤3 | ≤0.5 | ≤2000 | ≤80 | extended C40326 | 11/11 | 1 |
 | `MBRS540T3G` | onsemi | SMC | ≤40 | ≤5 | ≤0.5 | ≤300 | ≤190 |  | 11/11 | 0 |
 | `MURS120T3G` | onsemi | SMB | ≤200 | ≤1 | ≤0.875 | ≤2 | ≤35 | extended C36610 | 11/11 | 1 |
-| `NSR0320MW2T1G` | onsemi | SOD-323 | ≤23 | ≤1 | –/0.45/0.5 | –/10/50 | ≤5 |  | 11/11 | 1 |
-| `RB521S30T1G` | onsemi | SOD-523 | ≤30 | ≤0.2 | ≤0.5 | ≤30 | ≤1 |  | 11/11 | 1 |
+| `NSR0320MW2T1G` | onsemi | SOD-323 | ≤23 | ≤1 | –/0.45/0.5 | –/10/50 | ≤5 |  | 10/11 | 1 |
+| `RB521S30T1G` | onsemi | SOD-523 | ≤30 | ≤0.2 | ≤0.5 | ≤30 | ≤1 |  | 10/11 | 1 |
 | `S1G` | onsemi | SMA | ≤400 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `S1J` | onsemi | SMA | ≤600 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `S1M` | onsemi | SMA | ≤1000 | ≤1 | ≤1.1 | ≤1 | ≤30 |  | 11/11 | 0 |
 | `SS16T3G` | onsemi | SMA | ≤60 | ≤1 | ≤0.72 | ≤200 | ≤40 |  | 11/11 | 1 |
 | `SS24T3G` | onsemi | SMB | ≤40 | ≤2 | ≤0.5 | ≤400 | ≤75 |  | 11/11 | 0 |
-| `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 11/11 | 1 |
+| `RBR3MM40BTR` | ROHM | SOD-123FL | ≤40 | ≤3 | ≤0.58 | ≤100 | ≤30 | extended C5336650 | 10/11 | 1 |
 | `1N5711` | STMicroelectronics | DO-35 axial | ≤70 | ≤0.015 | ≤1 | ≤0.2 |  |  | 10/11 | 0 |
 | `BAT20JFILM` | STMicroelectronics | SOD-323 | ≤23 | ≤1 | –/0.54/0.62 | –/3/12 | ≤5 |  | 11/11 | 0 |
 | `STPS2L40U` | STMicroelectronics | SMB | ≤40 | ≤2 | ≤0.43 | ≤220 | ≤75 | extended C169095 | 10/11 | 0 |
 | `STPS3L40S` | STMicroelectronics | SMC | ≤40 | ≤3 | ≤0.5 | ≤100 | ≤75 | extended C167445 | 10/11 | 0 |
-| `BAT42` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 11/11 | 0 |
-| `BAT43` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 11/11 | 0 |
-| `LL4148` | Vishay | MiniMELF | ≤100 | ≤0.15 | –/0.86/1 | ≤5 | ≤2 |  | 11/11 | 0 |
+| `BAT42` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `BAT43` | Vishay | DO-35 | ≤30 | ≤0.2 | ≤1 | ≤0.5 | ≤4 |  | 10/11 | 0 |
+| `LL4148` | Vishay | MiniMELF | ≤100 | ≤0.15 | –/0.86/1 | ≤5 | ≤2 |  | 10/11 | 0 |
 | `SS2PH10-M3/84A` | Vishay General Semiconductor | SMP | ≤100 | ≤2 | –/0.77/0.8 | –/0.1/1 | ≤50 |  | 11/11 | 2 |
 | `SS34-E3/57T` | Vishay General Semiconductor | SMC | ≤40 | ≤3 | ≤0.5 | ≤500 | ≤100 | extended C13354 | 11/11 | 1 |
 | `SS36-E3/57T` | Vishay General Semiconductor | SMC | ≤60 | ≤3 | ≤0.75 | ≤500 | ≤100 | preferred C35722 | 11/11 | 2 |
@@ -4742,270 +4742,270 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MMSZ5257B-7-F` | Diodes Incorporated | SOD123 | 31.35/33/34.65 | 3.8 | ≤58 | ≤700 | ≤0.1 | 37.3 | 15 | ≤0.5 |  | 16/17 | 0 |
 | `MMSZ5258B-7-F` | Diodes Incorporated | SOD123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 42.2 | 14.3 | ≤0.5 |  | 16/17 | 0 |
 | `MMSZ5259B-7-F` | Diodes Incorporated | SOD123 | 37.05/39/40.95 | 3.2 | ≤80 | ≤800 | ≤0.1 |  | 13.8 | ≤0.5 |  | 15/17 | 0 |
-| `BZX84-A10` | Nexperia | SOT-23 | 9.9/10/10.1 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | ≤90 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A11` | Nexperia | SOT-23 | 10.89/11/11.11 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | ≤85 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A12` | Nexperia | SOT-23 | 11.88/12/12.12 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A13` | Nexperia | SOT-23 | 12.87/13/13.13 | 5 | ≤30 | ≤170 | ≤0.1 | 7/–/11 | ≤80 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A15` | Nexperia | SOT-23 | 14.85/15/15.15 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | ≤75 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A16` | Nexperia | SOT-23 | 15.84/16/16.16 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | ≤75 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A18` | Nexperia | SOT-23 | 17.82/18/18.18 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A20` | Nexperia | SOT-23 | 19.8/20/20.2 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | ≤60 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A22` | Nexperia | SOT-23 | 21.78/22/22.22 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | ≤60 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A24` | Nexperia | SOT-23 | 23.76/24/24.24 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A27` | Nexperia | SOT-23 | 26.73/27/27.27 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | ≤50 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A2V4` | Nexperia | SOT-23 | 2.37/2.4/2.43 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A2V7` | Nexperia | SOT-23 | 2.67/2.7/2.73 | 5 | ≤100 | ≤600 | ≤20 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A30` | Nexperia | SOT-23 | 29.7/30/30.3 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | ≤50 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A33` | Nexperia | SOT-23 | 32.67/33/33.33 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A36` | Nexperia | SOT-23 | 35.64/36/36.36 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A39` | Nexperia | SOT-23 | 38.61/39/39.39 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A3V0` | Nexperia | SOT-23 | 2.97/3/3.03 | 5 | ≤95 | ≤600 | ≤10 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A3V3` | Nexperia | SOT-23 | 3.26/3.3/3.34 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A3V6` | Nexperia | SOT-23 | 3.56/3.6/3.64 | 5 | ≤90 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A3V9` | Nexperia | SOT-23 | 3.86/3.9/3.94 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A43` | Nexperia | SOT-23 | 42.57/43/43.43 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A4V3` | Nexperia | SOT-23 | 4.25/4.3/4.35 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A4V7` | Nexperia | SOT-23 | 4.65/4.7/4.75 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A51` | Nexperia | SOT-23 | 50.49/51/51.51 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A5V1` | Nexperia | SOT-23 | 5.04/5.1/5.16 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A5V6` | Nexperia | SOT-23 | 5.54/5.6/5.66 | 5 | ≤40 | ≤400 | ≤1 | -2/–/2.5 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A6V2` | Nexperia | SOT-23 | 6.13/6.2/6.27 | 5 | ≤10 | ≤150 | ≤3 | 0.4/–/3.7 | ≤200 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A6V8` | Nexperia | SOT-23 | 6.73/6.8/6.87 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A75` | Nexperia | SOT-23 | 74.25/75/75.75 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A7V5` | Nexperia | SOT-23 | 7.42/7.5/7.58 | 5 | ≤15 | ≤80 | ≤1 | 2.5/–/5.3 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A8V2` | Nexperia | SOT-23 | 8.11/8.2/8.29 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/–/6.2 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-A9V1` | Nexperia | SOT-23 | 9/9.1/9.2 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/–/7 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B10` | Nexperia | SOT-23 | 9.8/10/10.2 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | ≤90 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B11` | Nexperia | SOT-23 | 10.8/11/11.2 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | ≤85 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B12` | Nexperia | SOT-23 | 11.8/12/12.2 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B13` | Nexperia | SOT-23 | 12.7/13/13.3 | 5 | ≤30 | ≤170 | ≤0.1 | 7/–/11 | ≤80 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B15` | Nexperia | SOT-23 | 14.7/15/15.3 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | ≤75 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B16` | Nexperia | SOT-23 | 15.7/16/16.3 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | ≤75 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B18` | Nexperia | SOT-23 | 17.6/18/18.4 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B20` | Nexperia | SOT-23 | 19.6/20/20.4 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | ≤60 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B22` | Nexperia | SOT-23 | 21.6/22/22.4 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | ≤60 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B24` | Nexperia | SOT-23 | 23.5/24/24.5 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B27` | Nexperia | SOT-23 | 26.5/27/27.5 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | ≤50 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B2V4` | Nexperia | SOT-23 | 2.35/2.4/2.45 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B2V7` | Nexperia | SOT-23 | 2.65/2.7/2.75 | 5 | ≤100 | ≤600 | ≤20 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B30` | Nexperia | SOT-23 | 29.4/30/30.6 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | ≤50 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B33` | Nexperia | SOT-23 | 32.3/33/33.7 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B36` | Nexperia | SOT-23 | 35.3/36/36.7 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B39` | Nexperia | SOT-23 | 38.2/39/39.8 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B3V0` | Nexperia | SOT-23 | 2.94/3/3.06 | 5 | ≤95 | ≤600 | ≤10 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B3V3` | Nexperia | SOT-23 | 3.23/3.3/3.37 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B3V6` | Nexperia | SOT-23 | 3.53/3.6/3.67 | 5 | ≤90 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B3V9` | Nexperia | SOT-23 | 3.82/3.9/3.98 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B43` | Nexperia | SOT-23 | 42.1/43/43.9 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B47` | Nexperia | SOT-23 | 46.1/47/47.9 | 2 | ≤170 | ≤375 | ≤0.05 | 42/–/51.8 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B4V3` | Nexperia | SOT-23 | 4.21/4.3/4.39 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B4V7` | Nexperia | SOT-23 | 4.61/4.7/4.79 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B51` | Nexperia | SOT-23 | 50/51/52 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B56` | Nexperia | SOT-23 | 54.9/56/57.1 | 2 | ≤200 | ≤425 | ≤0.05 | 52.2/–/63.8 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B5V1` | Nexperia | SOT-23 | 5/5.1/5.2 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B5V6` | Nexperia | SOT-23 | 5.49/5.6/5.71 | 5 | ≤40 | ≤400 | ≤1 | -2/–/2.5 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B62` | Nexperia | SOT-23 | 60.8/62/63.2 | 2 | ≤215 | ≤450 | ≤0.05 | 58.8/–/71.6 | ≤35 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B68` | Nexperia | SOT-23 | 66.6/68/69.4 | 2 | ≤240 | ≤475 | ≤0.05 | 65.6/–/79.8 | ≤35 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B6V2` | Nexperia | SOT-23 | 6.08/6.2/6.32 | 5 | ≤10 | ≤150 | ≤3 | 0.4/–/3.7 | ≤200 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B6V8` | Nexperia | SOT-23 | 6.66/6.8/6.94 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B75` | Nexperia | SOT-23 | 73.5/75/76.5 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B7V5` | Nexperia | SOT-23 | 7.35/7.5/7.65 | 5 | ≤15 | ≤80 | ≤1 | 2.5/–/5.3 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B8V2` | Nexperia | SOT-23 | 8.04/8.2/8.36 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/–/6.2 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-B9V1` | Nexperia | SOT-23 | 8.92/9.1/9.28 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/–/7 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C10` | Nexperia | SOT-23 | 9.4/10/10.6 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | ≤90 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C11` | Nexperia | SOT-23 | 10.4/11/11.6 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | ≤85 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C12` | Nexperia | SOT-23 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C13` | Nexperia | SOT-23 | 12.4/13/14.1 | 5 | ≤30 | ≤170 | ≤0.1 | 7/–/11 | ≤80 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C15` | Nexperia | SOT-23 | 13.8/15/15.6 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | ≤75 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C16` | Nexperia | SOT-23 | 15.3/16/17.1 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | ≤75 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C18` | Nexperia | SOT-23 | 16.8/18/19.1 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C20` | Nexperia | SOT-23 | 18.8/20/21.2 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | ≤60 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C22` | Nexperia | SOT-23 | 20.8/22/23.3 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | ≤60 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C24` | Nexperia | SOT-23 | 22.8/24/25.6 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C27` | Nexperia | SOT-23 | 25.1/27/28.9 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | ≤50 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C2V4` | Nexperia | SOT-23 | 2.2/2.4/2.6 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C2V7` | Nexperia | SOT-23 | 2.5/2.7/2.9 | 5 | ≤100 | ≤600 | ≤20 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C30` | Nexperia | SOT-23 | 28/30/32 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | ≤50 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C33` | Nexperia | SOT-23 | 31/33/35 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C36` | Nexperia | SOT-23 | 34/36/38 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C39` | Nexperia | SOT-23 | 37/39/41 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | ≤45 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C3V0` | Nexperia | SOT-23 | 2.8/3/3.2 | 5 | ≤95 | ≤600 | ≤10 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C3V3` | Nexperia | SOT-23 | 3.1/3.3/3.5 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C3V6` | Nexperia | SOT-23 | 3.4/3.6/3.8 | 5 | ≤90 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C3V9` | Nexperia | SOT-23 | 3.7/3.9/4.1 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C43` | Nexperia | SOT-23 | 40/43/46 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C47` | Nexperia | SOT-23 | 44/47/50 | 2 | ≤170 | ≤375 | ≤0.05 | 42/–/51.8 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C4V3` | Nexperia | SOT-23 | 4/4.3/4.6 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C4V7` | Nexperia | SOT-23 | 4.4/4.7/5 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C51` | Nexperia | SOT-23 | 48/51/54 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C56` | Nexperia | SOT-23 | 52/56/60 | 2 | ≤200 | ≤425 | ≤0.05 | 52.2/–/63.8 | ≤40 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C5V1` | Nexperia | SOT-23 | 4.8/5.1/5.4 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C5V6` | Nexperia | SOT-23 | 5.2/5.6/6 | 5 | ≤40 | ≤400 | ≤1 | -2/–/2.5 | ≤300 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C62` | Nexperia | SOT-23 | 58/62/66 | 2 | ≤215 | ≤450 | ≤0.05 | 58.8/–/71.6 | ≤35 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C68` | Nexperia | SOT-23 | 64/68/72 | 2 | ≤240 | ≤475 | ≤0.05 | 65.6/–/79.8 | ≤35 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C6V2` | Nexperia | SOT-23 | 5.8/6.2/6.6 | 5 | ≤10 | ≤150 | ≤3 | 0.4/–/3.7 | ≤200 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C6V8` | Nexperia | SOT-23 | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C75` | Nexperia | SOT-23 | 70/75/79 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C7V5` | Nexperia | SOT-23 | 7/7.5/7.9 | 5 | ≤15 | ≤80 | ≤1 | 2.5/–/5.3 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C8V2` | Nexperia | SOT-23 | 7.7/8.2/8.7 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/–/6.2 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84-C9V1` | Nexperia | SOT-23 | 8.5/9.1/9.6 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/–/7 | ≤150 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B10LT1G` | onsemi | SOT-23 | 9.8/10/10.2 | 5 | ≤20 |  | ≤0.2 | 4.5/6.28/8 | –/79.2/130 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B12LT1G` | onsemi | SOT-23 | 11.8/12/12.2 | 5 | ≤25 |  | ≤0.1 | 6/7.62/10 | –/100/130 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B15LT1G` | onsemi | SOT-23 | 14.7/15/15.3 | 5 | ≤30 |  | ≤0.05 | 9.2/–/13 | –/78.8/110 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B16LT1G` | onsemi | SOT-23 | 15.7/16/16.3 | 5 | ≤40 |  | ≤0.05 | 10.4/–/14 | –/72.7/105 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84B18LT1G` | onsemi | SOT-23 | 17.6/18/18.4 | 5 | ≤45 |  | ≤0.05 | 12.4/–/16 | –/62.6/100 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B22LT1G` | onsemi | SOT-23 | 21.6/22/22.4 | 5 | ≤55 |  | ≤0.05 | 16.4/–/20 | –/49.7/85 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B24LT1G` | onsemi | SOT-23 | 23.5/24/24.5 | 5 | ≤70 |  | ≤0.05 | 18.4/–/22 | –/45.8/80 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B27LT1G` | onsemi | SOT-23 | 26.5/27/27.5 | 2 | ≤80 |  | ≤0.05 | 21.4/–/25.3 | –/41.6/70 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B3V3LT1G` | onsemi | SOT-23 | 3.23/3.3/3.37 | 5 | ≤95 |  | ≤5 | -3.5/-1.73/0 | –/270/450 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B4V7LT1G` | onsemi | SOT-23 | 4.61/4.7/4.79 | 5 | ≤80 |  | ≤3 | -3.5/–/0.2 | –/180/260 | ≤0.25 |  | 15/17 | 0 |
-| `BZX84B5V1LT1G` | onsemi | SOT-23 | 5/5.1/5.2 | 5 | ≤60 |  | ≤2 | -2.7/–/1.2 | –/164/225 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84B5V6LT1G` | onsemi | SOT-23 | 5.49/5.6/5.71 | 5 | ≤40 |  | ≤1 | -2/1.98/2.5 | –/147/200 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84B6V2LT1G` | onsemi | SOT-23 | 6.08/6.2/6.32 | 5 | ≤10 |  | ≤3 | 0.4/2.71/3.7 | –/131/185 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84B6V8LT1G` | onsemi | SOT-23 | 6.66/6.8/6.94 | 5 | ≤15 |  | ≤2 | 1.2/3.37/4.5 | –/118/155 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84B7V5LT1G` | onsemi | SOT-23 | 7.35/7.5/7.65 | 5 | ≤15 |  | ≤1 | 2.5/4.12/5.3 | –/105/140 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84B8V2LT1G` | onsemi | SOT-23 | 8.04/8.2/8.36 | 5 | ≤15 |  | ≤0.7 | 3.2/4.78/6.2 | –/95.8/135 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84B9V1LT1G` | onsemi | SOT-23 | 8.92/9.1/9.28 | 5 | ≤15 |  | ≤0.5 | 3.8/5.55/7 | –/85.9/130 | ≤0.25 |  | 15/17 | 1 |
-| `BZX84C10LT1G` | onsemi | SOT-23 | 9.4/10/10.6 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/6.28/8 | –/79.2/130 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C11LT1G` | onsemi | SOT-23 | 10.4/11/11.6 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/7.01/9 | –/78.3/130 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C12LT1G` | onsemi | SOT-23 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 | 6/7.62/10 | –/100/130 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C13LT1G` | onsemi | SOT-23 | 12.4/13/14.1 | 5 | ≤30 | ≤170 | ≤0.1 | 7/7.81/11 | –/92.7/120 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C15LT1G` | onsemi | SOT-23 | 13.8/15/15.6 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | –/78.8/110 | ≤0.25 |  | 17/17 | 1 |
-| `BZX84C16LT1G` | onsemi | SOT-23 | 15.3/16/17.1 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | –/72.7/105 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C18LT1G` | onsemi | SOT-23 | 16.8/18/19.1 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | –/62.6/100 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C20LT1G` | onsemi | SOT-23 | 18.8/20/21.2 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | –/55/85 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C22LT1G` | onsemi | SOT-23 | 20.8/22/23.3 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | –/49.7/85 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C24LT1G` | onsemi | SOT-23 | 22.8/24/25.6 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | –/45.8/80 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C27LT1G` | onsemi | SOT-23 | 25.1/27/28.9 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | –/41.6/70 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C2V4LT1G` | onsemi | SOT-23 | 2.2/2.4/2.6 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | –/345/450 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C2V7LT1G` | onsemi | SOT-23 | 2.5/2.7/2.9 | 5 | ≤100 | ≤600 | ≤20 | -3.5/-1.81/0 | –/331/450 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C30LT1G` | onsemi | SOT-23 | 28/30/32 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | –/38.4/70 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C33LT1G` | onsemi | SOT-23 | 31/33/35 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | –/35.8/70 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C36LT1G` | onsemi | SOT-23 | 34/36/38 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | –/33.6/70 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C39LT1G` | onsemi | SOT-23 | 37/39/41 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | –/31.8/45 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C3V0LT1G` | onsemi | SOT-23 | 2.8/3/3.2 | 5 | ≤95 | ≤600 | ≤10 | -3.5/-1.97/0 | –/299/450 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C3V3LT1G` | onsemi | SOT-23 | 3.1/3.3/3.5 | 5 | ≤95 | ≤600 | ≤5 | -3.5/-1.73/0 | –/270/450 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C3V6LT1G` | onsemi | SOT-23 | 3.4/3.6/3.8 | 5 | ≤90 | ≤600 | ≤5 | -3.5/-1.22/0 | –/245/450 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C3V9LT1G` | onsemi | SOT-23 | 3.7/3.9/4.1 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/-2.5 | –/224/450 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C43LT1G` | onsemi | SOT-23 | 40/43/46 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | –/30.1/40 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C47LT1G` | onsemi | SOT-23 | 44/47/50 | 2 | ≤170 | ≤375 | ≤0.05 | 42/–/51.8 | –/29.2/40 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C4V3LT1G` | onsemi | SOT-23 | 4/4.3/4.6 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | –/200/450 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C4V7LT1G` | onsemi | SOT-23 | 4.4/4.7/5 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | –/180/260 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C51LT1G` | onsemi | SOT-23 | 48/51/54 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | –/29.3/40 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C56LT1G` | onsemi | SOT-23 | 52/56/60 | 2 | ≤200 | ≤425 | ≤0.05 | 52.2/–/63.8 | –/31.3/40 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C5V1LT1G` | onsemi | SOT-23 | 4.8/5.1/5.4 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | –/164/225 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C5V6LT1G` | onsemi | SOT-23 | 5.2/5.6/6 | 5 | ≤40 | ≤400 | ≤1 | -2/1.98/2.5 | –/147/200 | ≤0.25 |  | 17/17 | 1 |
-| `BZX84C62LT1G` | onsemi | SOT-23 | 58/62/66 | 2 | ≤215 | ≤450 | ≤0.05 | 58.8/–/71.6 | –/34.4/35 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C68LT1G` | onsemi | SOT-23 | 64/68/72 | 2 | ≤240 | ≤475 | ≤0.05 | 65.6/66.7/79.8 | ≤35 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C6V2LT1G` | onsemi | SOT-23 | 5.8/6.2/6.6 | 5 | ≤10 | ≤150 | ≤3 | 0.4/2.71/3.7 | –/131/185 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C6V8LT1G` | onsemi | SOT-23 | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 | 1.2/3.37/4.5 | –/118/155 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C75LT1G` | onsemi | SOT-23 | 70/75/79 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/74.7/88.6 | ≤35 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C7V5LT1G` | onsemi | SOT-23 | 7/7.5/7.9 | 5 | ≤15 | ≤80 | ≤1 | 2.5/4.12/5.3 | –/105/140 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C8V2LT1G` | onsemi | SOT-23 | 7.7/8.2/8.7 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/4.78/6.2 | –/95.8/135 | ≤0.25 |  | 17/17 | 0 |
-| `BZX84C9V1LT1G` | onsemi | SOT-23 | 8.5/9.1/9.6 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/5.55/7 | –/85.9/130 | ≤0.25 |  | 17/17 | 0 |
-| `MM3Z10VT1G` | onsemi | SOD-323 | 9.4/10/10.6 | 5 | ≤20 | ≤160 | ≤0.1 | 4.5/–/8 | –/77.6/130 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z11VT1G` | onsemi | SOD-323 | 10.4/11/11.6 | 5 | ≤20 | ≤160 | ≤0.1 | 5.4/–/9 | –/78/130 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z12VT1G` | onsemi | SOD-323 | 11.4/12/12.7 | 5 | ≤25 | ≤80 | ≤0.1 | 6/–/10 | –/101/130 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z13VT1G` | onsemi | SOD-323 | 12.4/13.25/14.1 | 5 | ≤30 | ≤80 | ≤0.1 | 7/–/11 | –/92.2/120 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z15VT1G` | onsemi | SOD-323 | 14.3/15/15.8 | 5 | ≤30 | ≤80 | ≤0.05 | 9.2/–/13 | –/79/110 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z16VT1G` | onsemi | SOD-323 | 15.3/16.2/17.1 | 5 | ≤40 | ≤80 | ≤0.05 | 10.4/–/14 | –/70.9/105 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z18VT1G` | onsemi | SOD-323 | 16.8/18/19.1 | 5 | ≤45 | ≤80 | ≤0.05 | 12.4/–/16 | –/61.7/100 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z20VT1G` | onsemi | SOD-323 | 18.8/20/21.2 | 5 | ≤55 | ≤100 | ≤0.05 | 14.4/–/18 | –/54.9/85 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z22VT1G` | onsemi | SOD-323 | 20.8/22/23.3 | 5 | ≤55 | ≤100 | ≤0.05 | 16.4/–/20 | –/49.8/85 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z24VT1G` | onsemi | SOD-323 | 22.8/24.2/25.6 | 5 | ≤70 | ≤120 | ≤0.05 | 18.4/–/22 | –/45.6/80 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z27VT1G` | onsemi | SOD-323 | 25.1/27/28.9 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | –/41.5/70 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z2V4T1G` | onsemi | SOD-323 | 2.2/2.4/2.6 | 5 | ≤100 | ≤1000 | ≤50 | -3.5/–/0 | ≤450 | ≤0.3 |  | 14/17 | 0 |
-| `MM3Z2V7T1G` | onsemi | SOD-323 | 2.5/2.7/2.9 | 5 | ≤100 | ≤1000 | ≤20 | -3.5/–/0 | ≤450 | ≤0.3 |  | 14/17 | 0 |
-| `MM3Z30VT1G` | onsemi | SOD-323 | 28/30/32 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | –/38.1/70 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z33VT1G` | onsemi | SOD-323 | 31/33/35 | 2 | ≤80 | ≤300 | ≤0.05 | 27.4/–/33.4 | –/35.5/70 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z36VT1G` | onsemi | SOD-323 | 34/36/38 | 2 | ≤90 | ≤500 | ≤0.05 | 30.4/–/37.4 | –/33.2/70 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z39VT1G` | onsemi | SOD-323 | 37/39/41 | 2 | ≤130 | ≤500 | ≤0.05 | 33.4/–/41.2 | –/31.7/45 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z3V0T1G` | onsemi | SOD-323 | 2.8/3/3.2 | 5 | ≤100 | ≤1000 | ≤10 | -3.5/–/0 | ≤450 | ≤0.3 |  | 16/17 | 0 |
-| `MM3Z3V3T1G` | onsemi | SOD-323 | 3.1/3.3/3.5 | 5 | ≤95 | ≤1000 | ≤5 | -3.5/–/0 | ≤450 | ≤0.3 |  | 16/17 | 0 |
-| `MM3Z3V6T1G` | onsemi | SOD-323 | 3.4/3.6/3.8 | 5 | ≤90 | ≤1000 | ≤5 | -3.5/–/0 | ≤450 | ≤0.3 |  | 16/17 | 0 |
-| `MM3Z3V9T1G` | onsemi | SOD-323 | 3.7/3.9/4.1 | 5 | ≤90 | ≤1000 | ≤3 | -3.5/–/-2.5 | –/217/450 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z43VT1G` | onsemi | SOD-323 | 40/43/46 | 2 | ≤150 | ≤500 | ≤0.05 | 37.6/–/46.6 | –/30.3/40 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z47VT1G` | onsemi | SOD-323 | 44/47/50 | 2 | ≤170 | ≤500 | ≤0.05 | 42/–/51.8 | –/29.4/40 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z4V3T1G` | onsemi | SOD-323 | 4/4.3/4.6 | 5 | ≤90 | ≤1000 | ≤3 | -3.5/–/0 | –/200/450 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z4V7T1G` | onsemi | SOD-323 | 4.4/4.7/5 | 5 | ≤80 | ≤800 | ≤3 | -3.5/–/0.2 | –/180/260 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z51VT1G` | onsemi | SOD-323 | 48/51/54 | 2 | ≤180 | ≤500 | ≤0.05 | 46.6/–/57.2 | –/29.3/40 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z56VT1G` | onsemi | SOD-323 | 52/56/60 | 2 | ≤200 | ≤500 | ≤0.05 | 52.2/–/63.8 | –/30.9/40 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z5V1T1G` | onsemi | SOD-323 | 4.8/5.1/5.4 | 5 | ≤60 | ≤500 | ≤2 | -2.7/–/1.2 | –/163/225 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z5V6T1G` | onsemi | SOD-323 | 5.2/5.6/6 | 5 | ≤40 | ≤200 | ≤1 | -2/–/2.5 | –/146/200 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z62VT1G` | onsemi | SOD-323 | 58/62/66 | 2 | ≤215 | ≤500 | ≤0.05 | 58.9/–/71.8 | –/33.7/35 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z68VT1G` | onsemi | SOD-323 | 64/68/72 | 2 | ≤240 | ≤500 | ≤0.05 | 65.6/–/79.8 | ≤35 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z6V2T1G` | onsemi | SOD-323 | 5.8/6.2/6.6 | 5 | ≤10 | ≤100 | ≤3 | 0.4/–/3.7 | –/130/185 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z6V8T1G` | onsemi | SOD-323 | 6.4/6.8/7.2 | 5 | ≤15 | ≤160 | ≤2 | 1.2/–/4.5 | –/117/155 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z75VT1G` | onsemi | SOD-323 | 70/75/79 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.3 |  | 16/17 | 0 |
-| `MM3Z7V5T1G` | onsemi | SOD-323 | 7/7.5/7.9 | 5 | ≤15 | ≤160 | ≤1 | 2.5/–/5.3 | –/104/140 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z8V2T1G` | onsemi | SOD-323 | 7.7/8.2/8.7 | 5 | ≤15 | ≤160 | ≤0.7 | 3.2/–/6.2 | –/94/135 | ≤0.3 |  | 17/17 | 0 |
-| `MM3Z9V1T1G` | onsemi | SOD-323 | 8.5/9.1/9.6 | 5 | ≤15 | ≤160 | ≤0.2 | 3.8/–/7 | –/84.3/130 | ≤0.3 |  | 17/17 | 0 |
-| `MMSZ5221BT1G` | onsemi | SOD-123 | 2.28/2.4/2.52 | 20 | ≤30 | ≤1200 | ≤100 |  | 344 | ≤0.5 |  | 16/17 | 0 |
-| `MMSZ5222BT1G` | onsemi | SOD-123 | 2.38/2.5/2.63 | 20 | ≤30 | ≤1250 | ≤100 | -1.66 | 340 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5223BT1G` | onsemi | SOD-123 | 2.57/2.7/2.84 | 20 | ≤30 | ≤1300 | ≤75 | -1.82 | 331 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5224BT1G` | onsemi | SOD-123 | 2.66/2.8/2.94 | 20 | ≤30 | ≤1400 | ≤75 | -1.9 | 320 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5225BT1G` | onsemi | SOD-123 | 2.85/3/3.15 | 20 | ≤29 | ≤1600 | ≤50 | -1.97 | 299 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5226BT1G` | onsemi | SOD-123 | 3.14/3.3/3.47 | 20 | ≤28 | ≤1600 | ≤25 | -1.73 | 269 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5226CT1G` | onsemi | SOD-123 | 3.234/3.3/3.366 | 20 | ≤28 | ≤1600 | ≤25 | -1.73 | 269 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5227BT1G` | onsemi | SOD-123 | 3.42/3.6/3.78 | 20 | ≤24 | ≤1700 | ≤15 | -1.23 | 245 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5228BT1G` | onsemi | SOD-123 | 3.71/3.9/4.1 | 20 | ≤23 | ≤1900 | ≤10 | -0.646 | 223 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5229BT1G` | onsemi | SOD-123 | 4.09/4.3/4.52 | 20 | ≤22 | ≤2000 | ≤5 | 0.0676 | 200 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5230BT1G` | onsemi | SOD-123 | 4.47/4.7/4.94 | 20 | ≤19 | ≤1900 | ≤5 | 0.757 | 180 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5231BT1G` | onsemi | SOD-123 | 4.85/5.1/5.36 | 20 | ≤17 | ≤1600 | ≤5 | 1.33 | 164 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5231CT1G` | onsemi | SOD-123 | 4.998/5.1/5.202 | 20 | ≤17 | ≤1600 | ≤5 | 1.33 | 164 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5232BT1G` | onsemi | SOD-123 | 5.32/5.6/5.88 | 20 | ≤11 | ≤1600 | ≤5 | 1.97 | 147 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5232CT1G` | onsemi | SOD-123 | 5.488/5.6/5.712 | 20 | ≤11 | ≤1600 | ≤5 | 1.97 | 147 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5233BT1G` | onsemi | SOD-123 | 5.7/6/6.3 | 20 | ≤7 | ≤1600 | ≤5 | 2.47 | 136 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5234BT1G` | onsemi | SOD-123 | 5.89/6.2/6.51 | 20 | ≤7 | ≤1000 | ≤5 | 2.7 | 131 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5235BT1G` | onsemi | SOD-123 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | 3.37 | 118 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5236BT1G` | onsemi | SOD-123 | 7.13/7.5/7.88 | 20 | ≤6 | ≤500 | ≤3 | 4.12 | 105 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5237BT1G` | onsemi | SOD-123 | 7.79/8.2/8.61 | 20 | ≤8 | ≤500 | ≤3 | 4.78 | 95.8 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5238BT1G` | onsemi | SOD-123 | 8.27/8.7/9.14 | 20 | ≤8 | ≤600 | ≤3 | 5.21 | 90.1 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5239BT1G` | onsemi | SOD-123 | 8.65/9.1/9.56 | 20 | ≤10 | ≤600 | ≤3 | 5.55 | 86.1 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5240BT1G` | onsemi | SOD-123 | 9.5/10/10.5 | 20 | ≤17 | ≤600 | ≤3 | 6.28 | 78.7 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5241BT1G` | onsemi | SOD-123 | 10.45/11/11.55 | 20 | ≤22 | ≤600 | ≤2 | 7.01 | 78.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5242BT1G` | onsemi | SOD-123 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | 7.62 | 99.8 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5243BT1G` | onsemi | SOD-123 | 12.35/13/13.65 | 9.5 | ≤13 | ≤600 | ≤0.5 | 7.78 | 92.6 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5244BT1G` | onsemi | SOD-123 | 13.3/14/14.7 | 9 | ≤15 | ≤600 | ≤0.1 | 8.03 | 85.7 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5245BT1G` | onsemi | SOD-123 | 14.25/15/15.75 | 8.5 | ≤16 | ≤600 | ≤0.1 | 8.29 | 78.7 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5245CT1G` | onsemi | SOD-123 | 14.7/15/15.3 | 8.5 | ≤16 | ≤600 | ≤0.1 | 8.29 | 78.7 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5246BT1G` | onsemi | SOD-123 | 15.2/16/16.8 | 7.8 | ≤17 | ≤600 | ≤0.1 | 8.59 | 72.7 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5247BT1G` | onsemi | SOD-123 | 16.15/17/17.85 | 7.4 | ≤19 | ≤600 | ≤0.1 | 8.9 | 67.1 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5248BT1G` | onsemi | SOD-123 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 9.23 | 62.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5248CT1G` | onsemi | SOD-123 | 17.64/18/18.36 | 7 | ≤21 | ≤600 | ≤0.1 | 9.23 | 62.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5249BT1G` | onsemi | SOD-123 | 18.05/19/19.95 | 6.6 | ≤23 | ≤600 | ≤0.1 | 9.6 | 58.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5250BT1G` | onsemi | SOD-123 | 19/20/21 | 6.2 | ≤25 | ≤600 | ≤0.1 | 9.97 | 55.1 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5250CT1G` | onsemi | SOD-123 | 19.6/20/20.4 | 6.2 | ≤25 | ≤600 | ≤0.1 | 9.97 | 55.1 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5251BT1G` | onsemi | SOD-123 | 20.9/22/23.1 | 5.6 | ≤29 | ≤600 | ≤0.1 | 10.9 | 49.8 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5252BT1G` | onsemi | SOD-123 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12 | 45.8 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5252CT1G` | onsemi | SOD-123 | 23.52/24/24.48 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12 | 45.8 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5253BT1G` | onsemi | SOD-123 | 23.75/25/26.25 | 5 | ≤35 | ≤600 | ≤0.1 | 12.7 | 44.2 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5254BT1G` | onsemi | SOD-123 | 25.65/27/28.35 | 4.6 | ≤41 | ≤600 | ≤0.1 | 14.3 | 41.6 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5255BT1G` | onsemi | SOD-123 | 26.6/28/29.4 | 4.5 | ≤44 | ≤600 | ≤0.1 | 15.2 | 40.5 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5256BT1G` | onsemi | SOD-123 | 28.5/30/31.5 | 4.2 | ≤49 | ≤600 | ≤0.1 | 17.3 | 38.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5256CT1G` | onsemi | SOD-123 | 29.4/30/30.6 | 4.2 | ≤49 | ≤600 | ≤0.1 | 17.3 | 38.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5257BT1G` | onsemi | SOD-123 | 31.35/33/34.65 | 3.8 | ≤58 | ≤700 | ≤0.1 | 20.8 | 35.8 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5258BT1G` | onsemi | SOD-123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 24.4 | 33.6 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5258CT1G` | onsemi | SOD-123 | 35.28/36/36.72 | 3.4 | ≤70 | ≤700 | ≤0.1 | 24.4 | 33.6 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5259BT1G` | onsemi | SOD-123 | 37.05/39/40.95 | 3.2 | ≤80 | ≤800 | ≤0.1 | 28.1 | 31.9 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5260BT1G` | onsemi | SOD-123 | 40.85/43/45.15 | 3 | ≤93 | ≤900 | ≤0.1 | 33 | 30.1 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5261BT1G` | onsemi | SOD-123 | 44.65/47/49.35 | 2.7 | ≤105 | ≤1000 | ≤0.1 | 37.8 | 29.2 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5262BT1G` | onsemi | SOD-123 | 48.45/51/53.55 | 2.5 | ≤125 | ≤1100 | ≤0.1 | 42.4 | 29.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5263BT1G` | onsemi | SOD-123 | 53.2/56/58.8 | 2.2 | ≤150 | ≤1300 | ≤0.1 | 47.9 | 31.2 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5264BT1G` | onsemi | SOD-123 | 57/60/63 | 2.1 | ≤170 | ≤1400 | ≤0.1 | 52 | 33.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5265BT1G` | onsemi | SOD-123 | 58.9/62/65.1 | 2 | ≤185 | ≤1400 | ≤0.1 | 54 | 34.5 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5266BT1G` | onsemi | SOD-123 | 64.6/68/71.4 | 1.8 | ≤230 | ≤1600 | ≤0.1 | 60 | 37.2 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5267BT1G` | onsemi | SOD-123 | 71.25/75/78.75 | 1.7 | ≤270 | ≤1700 | ≤0.1 | 67.1 | 37.4 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5268BT1G` | onsemi | SOD-123 | 77.9/82/86.1 | 1.5 | ≤330 | ≤2000 | ≤0.1 | 74.7 | 34.9 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5269BT1G` | onsemi | SOD-123 | 82.65/87/91.35 | 1.4 | ≤370 | ≤2200 | ≤0.1 | 80.2 | 32.9 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5270BT1G` | onsemi | SOD-123 | 86.45/91/95.55 | 1.4 | ≤400 | ≤2300 | ≤0.1 | 84.7 | 31.5 | ≤0.5 |  | 17/17 | 0 |
-| `MMSZ5272BT1G` | onsemi | SOD-123 | 104.5/110/115.5 | 1.1 | ≤750 | ≤3000 | ≤0.1 | 107 |  | ≤0.5 |  | 13/17 | 0 |
+| `BZX84-A10` | Nexperia | SOT-23 | 9.9/10/10.1 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | ≤90 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A11` | Nexperia | SOT-23 | 10.89/11/11.11 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | ≤85 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A12` | Nexperia | SOT-23 | 11.88/12/12.12 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A13` | Nexperia | SOT-23 | 12.87/13/13.13 | 5 | ≤30 | ≤170 | ≤0.1 | 7/–/11 | ≤80 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A15` | Nexperia | SOT-23 | 14.85/15/15.15 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | ≤75 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A16` | Nexperia | SOT-23 | 15.84/16/16.16 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | ≤75 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A18` | Nexperia | SOT-23 | 17.82/18/18.18 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A20` | Nexperia | SOT-23 | 19.8/20/20.2 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | ≤60 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A22` | Nexperia | SOT-23 | 21.78/22/22.22 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | ≤60 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A24` | Nexperia | SOT-23 | 23.76/24/24.24 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A27` | Nexperia | SOT-23 | 26.73/27/27.27 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | ≤50 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A2V4` | Nexperia | SOT-23 | 2.37/2.4/2.43 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A2V7` | Nexperia | SOT-23 | 2.67/2.7/2.73 | 5 | ≤100 | ≤600 | ≤20 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A30` | Nexperia | SOT-23 | 29.7/30/30.3 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | ≤50 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A33` | Nexperia | SOT-23 | 32.67/33/33.33 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A36` | Nexperia | SOT-23 | 35.64/36/36.36 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A39` | Nexperia | SOT-23 | 38.61/39/39.39 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A3V0` | Nexperia | SOT-23 | 2.97/3/3.03 | 5 | ≤95 | ≤600 | ≤10 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A3V3` | Nexperia | SOT-23 | 3.26/3.3/3.34 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A3V6` | Nexperia | SOT-23 | 3.56/3.6/3.64 | 5 | ≤90 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A3V9` | Nexperia | SOT-23 | 3.86/3.9/3.94 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A43` | Nexperia | SOT-23 | 42.57/43/43.43 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A4V3` | Nexperia | SOT-23 | 4.25/4.3/4.35 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A4V7` | Nexperia | SOT-23 | 4.65/4.7/4.75 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A51` | Nexperia | SOT-23 | 50.49/51/51.51 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A5V1` | Nexperia | SOT-23 | 5.04/5.1/5.16 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A5V6` | Nexperia | SOT-23 | 5.54/5.6/5.66 | 5 | ≤40 | ≤400 | ≤1 | -2/–/2.5 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A6V2` | Nexperia | SOT-23 | 6.13/6.2/6.27 | 5 | ≤10 | ≤150 | ≤3 | 0.4/–/3.7 | ≤200 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A6V8` | Nexperia | SOT-23 | 6.73/6.8/6.87 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A75` | Nexperia | SOT-23 | 74.25/75/75.75 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A7V5` | Nexperia | SOT-23 | 7.42/7.5/7.58 | 5 | ≤15 | ≤80 | ≤1 | 2.5/–/5.3 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A8V2` | Nexperia | SOT-23 | 8.11/8.2/8.29 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/–/6.2 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-A9V1` | Nexperia | SOT-23 | 9/9.1/9.2 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/–/7 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B10` | Nexperia | SOT-23 | 9.8/10/10.2 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | ≤90 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B11` | Nexperia | SOT-23 | 10.8/11/11.2 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | ≤85 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B12` | Nexperia | SOT-23 | 11.8/12/12.2 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B13` | Nexperia | SOT-23 | 12.7/13/13.3 | 5 | ≤30 | ≤170 | ≤0.1 | 7/–/11 | ≤80 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B15` | Nexperia | SOT-23 | 14.7/15/15.3 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | ≤75 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B16` | Nexperia | SOT-23 | 15.7/16/16.3 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | ≤75 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B18` | Nexperia | SOT-23 | 17.6/18/18.4 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B20` | Nexperia | SOT-23 | 19.6/20/20.4 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | ≤60 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B22` | Nexperia | SOT-23 | 21.6/22/22.4 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | ≤60 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B24` | Nexperia | SOT-23 | 23.5/24/24.5 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B27` | Nexperia | SOT-23 | 26.5/27/27.5 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | ≤50 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B2V4` | Nexperia | SOT-23 | 2.35/2.4/2.45 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B2V7` | Nexperia | SOT-23 | 2.65/2.7/2.75 | 5 | ≤100 | ≤600 | ≤20 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B30` | Nexperia | SOT-23 | 29.4/30/30.6 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | ≤50 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B33` | Nexperia | SOT-23 | 32.3/33/33.7 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B36` | Nexperia | SOT-23 | 35.3/36/36.7 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B39` | Nexperia | SOT-23 | 38.2/39/39.8 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B3V0` | Nexperia | SOT-23 | 2.94/3/3.06 | 5 | ≤95 | ≤600 | ≤10 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B3V3` | Nexperia | SOT-23 | 3.23/3.3/3.37 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B3V6` | Nexperia | SOT-23 | 3.53/3.6/3.67 | 5 | ≤90 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B3V9` | Nexperia | SOT-23 | 3.82/3.9/3.98 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B43` | Nexperia | SOT-23 | 42.1/43/43.9 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B47` | Nexperia | SOT-23 | 46.1/47/47.9 | 2 | ≤170 | ≤375 | ≤0.05 | 42/–/51.8 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B4V3` | Nexperia | SOT-23 | 4.21/4.3/4.39 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B4V7` | Nexperia | SOT-23 | 4.61/4.7/4.79 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B51` | Nexperia | SOT-23 | 50/51/52 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B56` | Nexperia | SOT-23 | 54.9/56/57.1 | 2 | ≤200 | ≤425 | ≤0.05 | 52.2/–/63.8 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B5V1` | Nexperia | SOT-23 | 5/5.1/5.2 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B5V6` | Nexperia | SOT-23 | 5.49/5.6/5.71 | 5 | ≤40 | ≤400 | ≤1 | -2/–/2.5 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B62` | Nexperia | SOT-23 | 60.8/62/63.2 | 2 | ≤215 | ≤450 | ≤0.05 | 58.8/–/71.6 | ≤35 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B68` | Nexperia | SOT-23 | 66.6/68/69.4 | 2 | ≤240 | ≤475 | ≤0.05 | 65.6/–/79.8 | ≤35 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B6V2` | Nexperia | SOT-23 | 6.08/6.2/6.32 | 5 | ≤10 | ≤150 | ≤3 | 0.4/–/3.7 | ≤200 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B6V8` | Nexperia | SOT-23 | 6.66/6.8/6.94 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B75` | Nexperia | SOT-23 | 73.5/75/76.5 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B7V5` | Nexperia | SOT-23 | 7.35/7.5/7.65 | 5 | ≤15 | ≤80 | ≤1 | 2.5/–/5.3 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B8V2` | Nexperia | SOT-23 | 8.04/8.2/8.36 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/–/6.2 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-B9V1` | Nexperia | SOT-23 | 8.92/9.1/9.28 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/–/7 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C10` | Nexperia | SOT-23 | 9.4/10/10.6 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/–/8 | ≤90 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C11` | Nexperia | SOT-23 | 10.4/11/11.6 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/–/9 | ≤85 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C12` | Nexperia | SOT-23 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 | 6/–/10 | ≤85 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C13` | Nexperia | SOT-23 | 12.4/13/14.1 | 5 | ≤30 | ≤170 | ≤0.1 | 7/–/11 | ≤80 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C15` | Nexperia | SOT-23 | 13.8/15/15.6 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | ≤75 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C16` | Nexperia | SOT-23 | 15.3/16/17.1 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | ≤75 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C18` | Nexperia | SOT-23 | 16.8/18/19.1 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | ≤70 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C20` | Nexperia | SOT-23 | 18.8/20/21.2 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | ≤60 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C22` | Nexperia | SOT-23 | 20.8/22/23.3 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | ≤60 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C24` | Nexperia | SOT-23 | 22.8/24/25.6 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | ≤55 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C27` | Nexperia | SOT-23 | 25.1/27/28.9 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | ≤50 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C2V4` | Nexperia | SOT-23 | 2.2/2.4/2.6 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C2V7` | Nexperia | SOT-23 | 2.5/2.7/2.9 | 5 | ≤100 | ≤600 | ≤20 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C30` | Nexperia | SOT-23 | 28/30/32 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | ≤50 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C33` | Nexperia | SOT-23 | 31/33/35 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C36` | Nexperia | SOT-23 | 34/36/38 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C39` | Nexperia | SOT-23 | 37/39/41 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | ≤45 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C3V0` | Nexperia | SOT-23 | 2.8/3/3.2 | 5 | ≤95 | ≤600 | ≤10 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C3V3` | Nexperia | SOT-23 | 3.1/3.3/3.5 | 5 | ≤95 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C3V6` | Nexperia | SOT-23 | 3.4/3.6/3.8 | 5 | ≤90 | ≤600 | ≤5 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C3V9` | Nexperia | SOT-23 | 3.7/3.9/4.1 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C43` | Nexperia | SOT-23 | 40/43/46 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C47` | Nexperia | SOT-23 | 44/47/50 | 2 | ≤170 | ≤375 | ≤0.05 | 42/–/51.8 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C4V3` | Nexperia | SOT-23 | 4/4.3/4.6 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | ≤450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C4V7` | Nexperia | SOT-23 | 4.4/4.7/5 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C51` | Nexperia | SOT-23 | 48/51/54 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C56` | Nexperia | SOT-23 | 52/56/60 | 2 | ≤200 | ≤425 | ≤0.05 | 52.2/–/63.8 | ≤40 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C5V1` | Nexperia | SOT-23 | 4.8/5.1/5.4 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C5V6` | Nexperia | SOT-23 | 5.2/5.6/6 | 5 | ≤40 | ≤400 | ≤1 | -2/–/2.5 | ≤300 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C62` | Nexperia | SOT-23 | 58/62/66 | 2 | ≤215 | ≤450 | ≤0.05 | 58.8/–/71.6 | ≤35 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C68` | Nexperia | SOT-23 | 64/68/72 | 2 | ≤240 | ≤475 | ≤0.05 | 65.6/–/79.8 | ≤35 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C6V2` | Nexperia | SOT-23 | 5.8/6.2/6.6 | 5 | ≤10 | ≤150 | ≤3 | 0.4/–/3.7 | ≤200 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C6V8` | Nexperia | SOT-23 | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 | 1.2/–/4.5 | ≤200 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C75` | Nexperia | SOT-23 | 70/75/79 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C7V5` | Nexperia | SOT-23 | 7/7.5/7.9 | 5 | ≤15 | ≤80 | ≤1 | 2.5/–/5.3 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C8V2` | Nexperia | SOT-23 | 7.7/8.2/8.7 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/–/6.2 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84-C9V1` | Nexperia | SOT-23 | 8.5/9.1/9.6 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/–/7 | ≤150 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B10LT1G` | onsemi | SOT-23 | 9.8/10/10.2 | 5 | ≤20 |  | ≤0.2 | 4.5/6.28/8 | –/79.2/130 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B12LT1G` | onsemi | SOT-23 | 11.8/12/12.2 | 5 | ≤25 |  | ≤0.1 | 6/7.62/10 | –/100/130 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B15LT1G` | onsemi | SOT-23 | 14.7/15/15.3 | 5 | ≤30 |  | ≤0.05 | 9.2/–/13 | –/78.8/110 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B16LT1G` | onsemi | SOT-23 | 15.7/16/16.3 | 5 | ≤40 |  | ≤0.05 | 10.4/–/14 | –/72.7/105 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84B18LT1G` | onsemi | SOT-23 | 17.6/18/18.4 | 5 | ≤45 |  | ≤0.05 | 12.4/–/16 | –/62.6/100 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B22LT1G` | onsemi | SOT-23 | 21.6/22/22.4 | 5 | ≤55 |  | ≤0.05 | 16.4/–/20 | –/49.7/85 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B24LT1G` | onsemi | SOT-23 | 23.5/24/24.5 | 5 | ≤70 |  | ≤0.05 | 18.4/–/22 | –/45.8/80 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B27LT1G` | onsemi | SOT-23 | 26.5/27/27.5 | 2 | ≤80 |  | ≤0.05 | 21.4/–/25.3 | –/41.6/70 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B3V3LT1G` | onsemi | SOT-23 | 3.23/3.3/3.37 | 5 | ≤95 |  | ≤5 | -3.5/-1.73/0 | –/270/450 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B4V7LT1G` | onsemi | SOT-23 | 4.61/4.7/4.79 | 5 | ≤80 |  | ≤3 | -3.5/–/0.2 | –/180/260 | ≤0.25 |  | 14/17 | 0 |
+| `BZX84B5V1LT1G` | onsemi | SOT-23 | 5/5.1/5.2 | 5 | ≤60 |  | ≤2 | -2.7/–/1.2 | –/164/225 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84B5V6LT1G` | onsemi | SOT-23 | 5.49/5.6/5.71 | 5 | ≤40 |  | ≤1 | -2/1.98/2.5 | –/147/200 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84B6V2LT1G` | onsemi | SOT-23 | 6.08/6.2/6.32 | 5 | ≤10 |  | ≤3 | 0.4/2.71/3.7 | –/131/185 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84B6V8LT1G` | onsemi | SOT-23 | 6.66/6.8/6.94 | 5 | ≤15 |  | ≤2 | 1.2/3.37/4.5 | –/118/155 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84B7V5LT1G` | onsemi | SOT-23 | 7.35/7.5/7.65 | 5 | ≤15 |  | ≤1 | 2.5/4.12/5.3 | –/105/140 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84B8V2LT1G` | onsemi | SOT-23 | 8.04/8.2/8.36 | 5 | ≤15 |  | ≤0.7 | 3.2/4.78/6.2 | –/95.8/135 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84B9V1LT1G` | onsemi | SOT-23 | 8.92/9.1/9.28 | 5 | ≤15 |  | ≤0.5 | 3.8/5.55/7 | –/85.9/130 | ≤0.25 |  | 14/17 | 1 |
+| `BZX84C10LT1G` | onsemi | SOT-23 | 9.4/10/10.6 | 5 | ≤20 | ≤150 | ≤0.2 | 4.5/6.28/8 | –/79.2/130 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C11LT1G` | onsemi | SOT-23 | 10.4/11/11.6 | 5 | ≤20 | ≤150 | ≤0.1 | 5.4/7.01/9 | –/78.3/130 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C12LT1G` | onsemi | SOT-23 | 11.4/12/12.7 | 5 | ≤25 | ≤150 | ≤0.1 | 6/7.62/10 | –/100/130 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C13LT1G` | onsemi | SOT-23 | 12.4/13/14.1 | 5 | ≤30 | ≤170 | ≤0.1 | 7/7.81/11 | –/92.7/120 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C15LT1G` | onsemi | SOT-23 | 13.8/15/15.6 | 5 | ≤30 | ≤200 | ≤0.05 | 9.2/–/13 | –/78.8/110 | ≤0.25 |  | 16/17 | 1 |
+| `BZX84C16LT1G` | onsemi | SOT-23 | 15.3/16/17.1 | 5 | ≤40 | ≤200 | ≤0.05 | 10.4/–/14 | –/72.7/105 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C18LT1G` | onsemi | SOT-23 | 16.8/18/19.1 | 5 | ≤45 | ≤225 | ≤0.05 | 12.4/–/16 | –/62.6/100 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C20LT1G` | onsemi | SOT-23 | 18.8/20/21.2 | 5 | ≤55 | ≤225 | ≤0.05 | 14.4/–/18 | –/55/85 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C22LT1G` | onsemi | SOT-23 | 20.8/22/23.3 | 5 | ≤55 | ≤250 | ≤0.05 | 16.4/–/20 | –/49.7/85 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C24LT1G` | onsemi | SOT-23 | 22.8/24/25.6 | 5 | ≤70 | ≤250 | ≤0.05 | 18.4/–/22 | –/45.8/80 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C27LT1G` | onsemi | SOT-23 | 25.1/27/28.9 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | –/41.6/70 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C2V4LT1G` | onsemi | SOT-23 | 2.2/2.4/2.6 | 5 | ≤100 | ≤600 | ≤50 | -3.5/–/0 | –/345/450 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C2V7LT1G` | onsemi | SOT-23 | 2.5/2.7/2.9 | 5 | ≤100 | ≤600 | ≤20 | -3.5/-1.81/0 | –/331/450 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C30LT1G` | onsemi | SOT-23 | 28/30/32 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | –/38.4/70 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C33LT1G` | onsemi | SOT-23 | 31/33/35 | 2 | ≤80 | ≤325 | ≤0.05 | 27.4/–/33.4 | –/35.8/70 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C36LT1G` | onsemi | SOT-23 | 34/36/38 | 2 | ≤90 | ≤350 | ≤0.05 | 30.4/–/37.4 | –/33.6/70 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C39LT1G` | onsemi | SOT-23 | 37/39/41 | 2 | ≤130 | ≤350 | ≤0.05 | 33.4/–/41.2 | –/31.8/45 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C3V0LT1G` | onsemi | SOT-23 | 2.8/3/3.2 | 5 | ≤95 | ≤600 | ≤10 | -3.5/-1.97/0 | –/299/450 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C3V3LT1G` | onsemi | SOT-23 | 3.1/3.3/3.5 | 5 | ≤95 | ≤600 | ≤5 | -3.5/-1.73/0 | –/270/450 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C3V6LT1G` | onsemi | SOT-23 | 3.4/3.6/3.8 | 5 | ≤90 | ≤600 | ≤5 | -3.5/-1.22/0 | –/245/450 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C3V9LT1G` | onsemi | SOT-23 | 3.7/3.9/4.1 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/-2.5 | –/224/450 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C43LT1G` | onsemi | SOT-23 | 40/43/46 | 2 | ≤150 | ≤375 | ≤0.05 | 37.6/–/46.6 | –/30.1/40 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C47LT1G` | onsemi | SOT-23 | 44/47/50 | 2 | ≤170 | ≤375 | ≤0.05 | 42/–/51.8 | –/29.2/40 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C4V3LT1G` | onsemi | SOT-23 | 4/4.3/4.6 | 5 | ≤90 | ≤600 | ≤3 | -3.5/–/0 | –/200/450 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C4V7LT1G` | onsemi | SOT-23 | 4.4/4.7/5 | 5 | ≤80 | ≤500 | ≤3 | -3.5/–/0.2 | –/180/260 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C51LT1G` | onsemi | SOT-23 | 48/51/54 | 2 | ≤180 | ≤400 | ≤0.05 | 46.6/–/57.2 | –/29.3/40 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C56LT1G` | onsemi | SOT-23 | 52/56/60 | 2 | ≤200 | ≤425 | ≤0.05 | 52.2/–/63.8 | –/31.3/40 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C5V1LT1G` | onsemi | SOT-23 | 4.8/5.1/5.4 | 5 | ≤60 | ≤480 | ≤2 | -2.7/–/1.2 | –/164/225 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C5V6LT1G` | onsemi | SOT-23 | 5.2/5.6/6 | 5 | ≤40 | ≤400 | ≤1 | -2/1.98/2.5 | –/147/200 | ≤0.25 |  | 16/17 | 1 |
+| `BZX84C62LT1G` | onsemi | SOT-23 | 58/62/66 | 2 | ≤215 | ≤450 | ≤0.05 | 58.8/–/71.6 | –/34.4/35 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C68LT1G` | onsemi | SOT-23 | 64/68/72 | 2 | ≤240 | ≤475 | ≤0.05 | 65.6/66.7/79.8 | ≤35 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C6V2LT1G` | onsemi | SOT-23 | 5.8/6.2/6.6 | 5 | ≤10 | ≤150 | ≤3 | 0.4/2.71/3.7 | –/131/185 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C6V8LT1G` | onsemi | SOT-23 | 6.4/6.8/7.2 | 5 | ≤15 | ≤80 | ≤2 | 1.2/3.37/4.5 | –/118/155 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C75LT1G` | onsemi | SOT-23 | 70/75/79 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/74.7/88.6 | ≤35 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C7V5LT1G` | onsemi | SOT-23 | 7/7.5/7.9 | 5 | ≤15 | ≤80 | ≤1 | 2.5/4.12/5.3 | –/105/140 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C8V2LT1G` | onsemi | SOT-23 | 7.7/8.2/8.7 | 5 | ≤15 | ≤80 | ≤0.7 | 3.2/4.78/6.2 | –/95.8/135 | ≤0.25 |  | 16/17 | 0 |
+| `BZX84C9V1LT1G` | onsemi | SOT-23 | 8.5/9.1/9.6 | 5 | ≤15 | ≤100 | ≤0.5 | 3.8/5.55/7 | –/85.9/130 | ≤0.25 |  | 16/17 | 0 |
+| `MM3Z10VT1G` | onsemi | SOD-323 | 9.4/10/10.6 | 5 | ≤20 | ≤160 | ≤0.1 | 4.5/–/8 | –/77.6/130 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z11VT1G` | onsemi | SOD-323 | 10.4/11/11.6 | 5 | ≤20 | ≤160 | ≤0.1 | 5.4/–/9 | –/78/130 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z12VT1G` | onsemi | SOD-323 | 11.4/12/12.7 | 5 | ≤25 | ≤80 | ≤0.1 | 6/–/10 | –/101/130 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z13VT1G` | onsemi | SOD-323 | 12.4/13.25/14.1 | 5 | ≤30 | ≤80 | ≤0.1 | 7/–/11 | –/92.2/120 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z15VT1G` | onsemi | SOD-323 | 14.3/15/15.8 | 5 | ≤30 | ≤80 | ≤0.05 | 9.2/–/13 | –/79/110 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z16VT1G` | onsemi | SOD-323 | 15.3/16.2/17.1 | 5 | ≤40 | ≤80 | ≤0.05 | 10.4/–/14 | –/70.9/105 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z18VT1G` | onsemi | SOD-323 | 16.8/18/19.1 | 5 | ≤45 | ≤80 | ≤0.05 | 12.4/–/16 | –/61.7/100 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z20VT1G` | onsemi | SOD-323 | 18.8/20/21.2 | 5 | ≤55 | ≤100 | ≤0.05 | 14.4/–/18 | –/54.9/85 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z22VT1G` | onsemi | SOD-323 | 20.8/22/23.3 | 5 | ≤55 | ≤100 | ≤0.05 | 16.4/–/20 | –/49.8/85 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z24VT1G` | onsemi | SOD-323 | 22.8/24.2/25.6 | 5 | ≤70 | ≤120 | ≤0.05 | 18.4/–/22 | –/45.6/80 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z27VT1G` | onsemi | SOD-323 | 25.1/27/28.9 | 2 | ≤80 | ≤300 | ≤0.05 | 21.4/–/25.3 | –/41.5/70 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z2V4T1G` | onsemi | SOD-323 | 2.2/2.4/2.6 | 5 | ≤100 | ≤1000 | ≤50 | -3.5/–/0 | ≤450 | ≤0.3 |  | 13/17 | 0 |
+| `MM3Z2V7T1G` | onsemi | SOD-323 | 2.5/2.7/2.9 | 5 | ≤100 | ≤1000 | ≤20 | -3.5/–/0 | ≤450 | ≤0.3 |  | 13/17 | 0 |
+| `MM3Z30VT1G` | onsemi | SOD-323 | 28/30/32 | 2 | ≤80 | ≤300 | ≤0.05 | 24.4/–/29.4 | –/38.1/70 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z33VT1G` | onsemi | SOD-323 | 31/33/35 | 2 | ≤80 | ≤300 | ≤0.05 | 27.4/–/33.4 | –/35.5/70 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z36VT1G` | onsemi | SOD-323 | 34/36/38 | 2 | ≤90 | ≤500 | ≤0.05 | 30.4/–/37.4 | –/33.2/70 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z39VT1G` | onsemi | SOD-323 | 37/39/41 | 2 | ≤130 | ≤500 | ≤0.05 | 33.4/–/41.2 | –/31.7/45 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z3V0T1G` | onsemi | SOD-323 | 2.8/3/3.2 | 5 | ≤100 | ≤1000 | ≤10 | -3.5/–/0 | ≤450 | ≤0.3 |  | 15/17 | 0 |
+| `MM3Z3V3T1G` | onsemi | SOD-323 | 3.1/3.3/3.5 | 5 | ≤95 | ≤1000 | ≤5 | -3.5/–/0 | ≤450 | ≤0.3 |  | 15/17 | 0 |
+| `MM3Z3V6T1G` | onsemi | SOD-323 | 3.4/3.6/3.8 | 5 | ≤90 | ≤1000 | ≤5 | -3.5/–/0 | ≤450 | ≤0.3 |  | 15/17 | 0 |
+| `MM3Z3V9T1G` | onsemi | SOD-323 | 3.7/3.9/4.1 | 5 | ≤90 | ≤1000 | ≤3 | -3.5/–/-2.5 | –/217/450 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z43VT1G` | onsemi | SOD-323 | 40/43/46 | 2 | ≤150 | ≤500 | ≤0.05 | 37.6/–/46.6 | –/30.3/40 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z47VT1G` | onsemi | SOD-323 | 44/47/50 | 2 | ≤170 | ≤500 | ≤0.05 | 42/–/51.8 | –/29.4/40 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z4V3T1G` | onsemi | SOD-323 | 4/4.3/4.6 | 5 | ≤90 | ≤1000 | ≤3 | -3.5/–/0 | –/200/450 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z4V7T1G` | onsemi | SOD-323 | 4.4/4.7/5 | 5 | ≤80 | ≤800 | ≤3 | -3.5/–/0.2 | –/180/260 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z51VT1G` | onsemi | SOD-323 | 48/51/54 | 2 | ≤180 | ≤500 | ≤0.05 | 46.6/–/57.2 | –/29.3/40 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z56VT1G` | onsemi | SOD-323 | 52/56/60 | 2 | ≤200 | ≤500 | ≤0.05 | 52.2/–/63.8 | –/30.9/40 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z5V1T1G` | onsemi | SOD-323 | 4.8/5.1/5.4 | 5 | ≤60 | ≤500 | ≤2 | -2.7/–/1.2 | –/163/225 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z5V6T1G` | onsemi | SOD-323 | 5.2/5.6/6 | 5 | ≤40 | ≤200 | ≤1 | -2/–/2.5 | –/146/200 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z62VT1G` | onsemi | SOD-323 | 58/62/66 | 2 | ≤215 | ≤500 | ≤0.05 | 58.9/–/71.8 | –/33.7/35 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z68VT1G` | onsemi | SOD-323 | 64/68/72 | 2 | ≤240 | ≤500 | ≤0.05 | 65.6/–/79.8 | ≤35 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z6V2T1G` | onsemi | SOD-323 | 5.8/6.2/6.6 | 5 | ≤10 | ≤100 | ≤3 | 0.4/–/3.7 | –/130/185 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z6V8T1G` | onsemi | SOD-323 | 6.4/6.8/7.2 | 5 | ≤15 | ≤160 | ≤2 | 1.2/–/4.5 | –/117/155 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z75VT1G` | onsemi | SOD-323 | 70/75/79 | 2 | ≤255 | ≤500 | ≤0.05 | 73.4/–/88.6 | ≤35 | ≤0.3 |  | 15/17 | 0 |
+| `MM3Z7V5T1G` | onsemi | SOD-323 | 7/7.5/7.9 | 5 | ≤15 | ≤160 | ≤1 | 2.5/–/5.3 | –/104/140 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z8V2T1G` | onsemi | SOD-323 | 7.7/8.2/8.7 | 5 | ≤15 | ≤160 | ≤0.7 | 3.2/–/6.2 | –/94/135 | ≤0.3 |  | 16/17 | 0 |
+| `MM3Z9V1T1G` | onsemi | SOD-323 | 8.5/9.1/9.6 | 5 | ≤15 | ≤160 | ≤0.2 | 3.8/–/7 | –/84.3/130 | ≤0.3 |  | 16/17 | 0 |
+| `MMSZ5221BT1G` | onsemi | SOD-123 | 2.28/2.4/2.52 | 20 | ≤30 | ≤1200 | ≤100 |  | 344 | ≤0.5 |  | 15/17 | 0 |
+| `MMSZ5222BT1G` | onsemi | SOD-123 | 2.38/2.5/2.63 | 20 | ≤30 | ≤1250 | ≤100 | -1.66 | 340 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5223BT1G` | onsemi | SOD-123 | 2.57/2.7/2.84 | 20 | ≤30 | ≤1300 | ≤75 | -1.82 | 331 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5224BT1G` | onsemi | SOD-123 | 2.66/2.8/2.94 | 20 | ≤30 | ≤1400 | ≤75 | -1.9 | 320 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5225BT1G` | onsemi | SOD-123 | 2.85/3/3.15 | 20 | ≤29 | ≤1600 | ≤50 | -1.97 | 299 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5226BT1G` | onsemi | SOD-123 | 3.14/3.3/3.47 | 20 | ≤28 | ≤1600 | ≤25 | -1.73 | 269 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5226CT1G` | onsemi | SOD-123 | 3.234/3.3/3.366 | 20 | ≤28 | ≤1600 | ≤25 | -1.73 | 269 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5227BT1G` | onsemi | SOD-123 | 3.42/3.6/3.78 | 20 | ≤24 | ≤1700 | ≤15 | -1.23 | 245 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5228BT1G` | onsemi | SOD-123 | 3.71/3.9/4.1 | 20 | ≤23 | ≤1900 | ≤10 | -0.646 | 223 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5229BT1G` | onsemi | SOD-123 | 4.09/4.3/4.52 | 20 | ≤22 | ≤2000 | ≤5 | 0.0676 | 200 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5230BT1G` | onsemi | SOD-123 | 4.47/4.7/4.94 | 20 | ≤19 | ≤1900 | ≤5 | 0.757 | 180 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5231BT1G` | onsemi | SOD-123 | 4.85/5.1/5.36 | 20 | ≤17 | ≤1600 | ≤5 | 1.33 | 164 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5231CT1G` | onsemi | SOD-123 | 4.998/5.1/5.202 | 20 | ≤17 | ≤1600 | ≤5 | 1.33 | 164 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5232BT1G` | onsemi | SOD-123 | 5.32/5.6/5.88 | 20 | ≤11 | ≤1600 | ≤5 | 1.97 | 147 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5232CT1G` | onsemi | SOD-123 | 5.488/5.6/5.712 | 20 | ≤11 | ≤1600 | ≤5 | 1.97 | 147 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5233BT1G` | onsemi | SOD-123 | 5.7/6/6.3 | 20 | ≤7 | ≤1600 | ≤5 | 2.47 | 136 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5234BT1G` | onsemi | SOD-123 | 5.89/6.2/6.51 | 20 | ≤7 | ≤1000 | ≤5 | 2.7 | 131 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5235BT1G` | onsemi | SOD-123 | 6.46/6.8/7.14 | 20 | ≤5 | ≤750 | ≤3 | 3.37 | 118 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5236BT1G` | onsemi | SOD-123 | 7.13/7.5/7.88 | 20 | ≤6 | ≤500 | ≤3 | 4.12 | 105 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5237BT1G` | onsemi | SOD-123 | 7.79/8.2/8.61 | 20 | ≤8 | ≤500 | ≤3 | 4.78 | 95.8 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5238BT1G` | onsemi | SOD-123 | 8.27/8.7/9.14 | 20 | ≤8 | ≤600 | ≤3 | 5.21 | 90.1 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5239BT1G` | onsemi | SOD-123 | 8.65/9.1/9.56 | 20 | ≤10 | ≤600 | ≤3 | 5.55 | 86.1 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5240BT1G` | onsemi | SOD-123 | 9.5/10/10.5 | 20 | ≤17 | ≤600 | ≤3 | 6.28 | 78.7 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5241BT1G` | onsemi | SOD-123 | 10.45/11/11.55 | 20 | ≤22 | ≤600 | ≤2 | 7.01 | 78.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5242BT1G` | onsemi | SOD-123 | 11.4/12/12.6 | 20 | ≤30 | ≤600 | ≤1 | 7.62 | 99.8 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5243BT1G` | onsemi | SOD-123 | 12.35/13/13.65 | 9.5 | ≤13 | ≤600 | ≤0.5 | 7.78 | 92.6 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5244BT1G` | onsemi | SOD-123 | 13.3/14/14.7 | 9 | ≤15 | ≤600 | ≤0.1 | 8.03 | 85.7 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5245BT1G` | onsemi | SOD-123 | 14.25/15/15.75 | 8.5 | ≤16 | ≤600 | ≤0.1 | 8.29 | 78.7 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5245CT1G` | onsemi | SOD-123 | 14.7/15/15.3 | 8.5 | ≤16 | ≤600 | ≤0.1 | 8.29 | 78.7 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5246BT1G` | onsemi | SOD-123 | 15.2/16/16.8 | 7.8 | ≤17 | ≤600 | ≤0.1 | 8.59 | 72.7 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5247BT1G` | onsemi | SOD-123 | 16.15/17/17.85 | 7.4 | ≤19 | ≤600 | ≤0.1 | 8.9 | 67.1 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5248BT1G` | onsemi | SOD-123 | 17.1/18/18.9 | 7 | ≤21 | ≤600 | ≤0.1 | 9.23 | 62.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5248CT1G` | onsemi | SOD-123 | 17.64/18/18.36 | 7 | ≤21 | ≤600 | ≤0.1 | 9.23 | 62.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5249BT1G` | onsemi | SOD-123 | 18.05/19/19.95 | 6.6 | ≤23 | ≤600 | ≤0.1 | 9.6 | 58.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5250BT1G` | onsemi | SOD-123 | 19/20/21 | 6.2 | ≤25 | ≤600 | ≤0.1 | 9.97 | 55.1 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5250CT1G` | onsemi | SOD-123 | 19.6/20/20.4 | 6.2 | ≤25 | ≤600 | ≤0.1 | 9.97 | 55.1 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5251BT1G` | onsemi | SOD-123 | 20.9/22/23.1 | 5.6 | ≤29 | ≤600 | ≤0.1 | 10.9 | 49.8 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5252BT1G` | onsemi | SOD-123 | 22.8/24/25.2 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12 | 45.8 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5252CT1G` | onsemi | SOD-123 | 23.52/24/24.48 | 5.2 | ≤33 | ≤600 | ≤0.1 | 12 | 45.8 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5253BT1G` | onsemi | SOD-123 | 23.75/25/26.25 | 5 | ≤35 | ≤600 | ≤0.1 | 12.7 | 44.2 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5254BT1G` | onsemi | SOD-123 | 25.65/27/28.35 | 4.6 | ≤41 | ≤600 | ≤0.1 | 14.3 | 41.6 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5255BT1G` | onsemi | SOD-123 | 26.6/28/29.4 | 4.5 | ≤44 | ≤600 | ≤0.1 | 15.2 | 40.5 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5256BT1G` | onsemi | SOD-123 | 28.5/30/31.5 | 4.2 | ≤49 | ≤600 | ≤0.1 | 17.3 | 38.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5256CT1G` | onsemi | SOD-123 | 29.4/30/30.6 | 4.2 | ≤49 | ≤600 | ≤0.1 | 17.3 | 38.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5257BT1G` | onsemi | SOD-123 | 31.35/33/34.65 | 3.8 | ≤58 | ≤700 | ≤0.1 | 20.8 | 35.8 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5258BT1G` | onsemi | SOD-123 | 34.2/36/37.8 | 3.4 | ≤70 | ≤700 | ≤0.1 | 24.4 | 33.6 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5258CT1G` | onsemi | SOD-123 | 35.28/36/36.72 | 3.4 | ≤70 | ≤700 | ≤0.1 | 24.4 | 33.6 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5259BT1G` | onsemi | SOD-123 | 37.05/39/40.95 | 3.2 | ≤80 | ≤800 | ≤0.1 | 28.1 | 31.9 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5260BT1G` | onsemi | SOD-123 | 40.85/43/45.15 | 3 | ≤93 | ≤900 | ≤0.1 | 33 | 30.1 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5261BT1G` | onsemi | SOD-123 | 44.65/47/49.35 | 2.7 | ≤105 | ≤1000 | ≤0.1 | 37.8 | 29.2 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5262BT1G` | onsemi | SOD-123 | 48.45/51/53.55 | 2.5 | ≤125 | ≤1100 | ≤0.1 | 42.4 | 29.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5263BT1G` | onsemi | SOD-123 | 53.2/56/58.8 | 2.2 | ≤150 | ≤1300 | ≤0.1 | 47.9 | 31.2 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5264BT1G` | onsemi | SOD-123 | 57/60/63 | 2.1 | ≤170 | ≤1400 | ≤0.1 | 52 | 33.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5265BT1G` | onsemi | SOD-123 | 58.9/62/65.1 | 2 | ≤185 | ≤1400 | ≤0.1 | 54 | 34.5 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5266BT1G` | onsemi | SOD-123 | 64.6/68/71.4 | 1.8 | ≤230 | ≤1600 | ≤0.1 | 60 | 37.2 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5267BT1G` | onsemi | SOD-123 | 71.25/75/78.75 | 1.7 | ≤270 | ≤1700 | ≤0.1 | 67.1 | 37.4 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5268BT1G` | onsemi | SOD-123 | 77.9/82/86.1 | 1.5 | ≤330 | ≤2000 | ≤0.1 | 74.7 | 34.9 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5269BT1G` | onsemi | SOD-123 | 82.65/87/91.35 | 1.4 | ≤370 | ≤2200 | ≤0.1 | 80.2 | 32.9 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5270BT1G` | onsemi | SOD-123 | 86.45/91/95.55 | 1.4 | ≤400 | ≤2300 | ≤0.1 | 84.7 | 31.5 | ≤0.5 |  | 16/17 | 0 |
+| `MMSZ5272BT1G` | onsemi | SOD-123 | 104.5/110/115.5 | 1.1 | ≤750 | ≤3000 | ≤0.1 | 107 |  | ≤0.5 |  | 12/17 | 0 |
 
 ### Chargers (44)
 
 | MPN | Maker | Package | VIN V | VREG V | ICHG,max A | I·RPROG V | Iterm/I | Rds mΩ | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `LTC4054ES5-4.2#TRPBF` | Analog Devices | TSOT-23-5 | 4.25/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 80/–/150 |  | 16/17 | 0 |
+| `LTC4054ES5-4.2#TRPBF` | Analog Devices | TSOT-23-5 | 4.25/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 80/–/150 |  | 15/17 | 0 |
 | `MCP73831T-2ACI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 76 |  | 16/17 | 0 |
 | `MCP73831T-2ACI/OT` | Microchip | SOT-23-5 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.056/0.075/0.094 | 350 | 230 |  | 16/17 | 0 |
 | `MCP73831T-2ATI/MC` | Microchip | DFN-8 | 3.75/–/6 | 4.168/4.2/4.232 | 0.45/0.505/0.55 | 1000 | 0.15/0.2/0.25 | 350 | 76 |  | 16/17 | 0 |
@@ -5036,8 +5036,8 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `MCP73871T-2AAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
 | `MCP73871T-2CAI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
 | `MCP73871T-2CCI/ML` | Microchip | QFN-20 | 4.5/–/6 | 4.179/4.2/4.221 | ≤1 | 1000 | 0.075/0.1/0.125 | 200 | 50 |  | 15/17 | 0 |
-| `BL4054B-42TPRN` | Shanghai Belling | SOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 250 |  | 16/17 | 0 |
-| `BL4054B-42TPTRN` | Shanghai Belling | TSOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 220 |  | 16/17 | 0 |
+| `BL4054B-42TPRN` | Shanghai Belling | SOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 250 |  | 15/17 | 0 |
+| `BL4054B-42TPTRN` | Shanghai Belling | TSOT-23-5 | 4.5/–/6.5 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.085/0.1/0.115 | 600 | 220 |  | 15/17 | 0 |
 | `BQ21040DBVR` | Texas Instruments | SOT-23-6 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤0.8 | 490/540/590 | 0.09/0.1/0.11 | –/650/1100 | 130.8 |  | 16/17 | 0 |
 | `BQ24040DSQR` | Texas Instruments | WSON-10 | 4.45/–/6.45 | 4.16/4.2/4.23 | ≤1 | 510/540/570 | 0.09/0.1/0.11 | –/650/1000 | 63.5 |  | 16/17 | 0 |
 | `BQ24045DSQR` | Texas Instruments | WSON-10 | 4.45/–/6.45 | 4.3/4.35/4.4 | ≤1 | 510/560/585 | 0.09/0.1/0.11 | –/650/1000 | 63.5 |  | 16/17 | 0 |
@@ -5045,9 +5045,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `BQ24074RGTR` | Texas Instruments | VQFN-16 | 4.35/–/10.5 | 4.16/4.2/4.23 | ≤1.5 | 797/890/975 | 0.09/0.1/0.11 | –/350/575 | 44.5 |  | 16/17 | 0 |
 | `BQ24075RGTR` | Texas Instruments | VQFN-16 | 4.35/–/6.6 | 4.16/4.2/4.23 | ≤1.5 | 797/890/975 | 0.09/0.1/0.11 | –/350/575 | 44.5 |  | 16/17 | 0 |
 | `BQ25185DLHR` | Texas Instruments | WSON-10 | 3.6/–/18 | 4.18/4.2/4.22 | ≤1 | 285/300/315 | 0.1 | –/445/610 | 68.3 |  | 16/17 | 0 |
-| `TP4054-42-SOT25-R` | Top Power ASIC | SOT-23-5 | 4/5/9 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.08/0.1/0.12 | 650 | 150 |  | 16/17 | 0 |
-| `TP4056-42-ESOP8` | Top Power ASIC | ESOP-8 with thermal pad | 4/5/8 | 4.158/4.2/4.242 | 0.85/1/1.15 | 1100 | 0.12/0.13/0.14 | 650 | 125 |  | 16/17 | 0 |
-| `TP4057-42-SOT26-R` | Top Power ASIC | SOT-23-6 | 4/5/9 | 4.158/4.2/4.242 | 0.48/0.5/0.52 | 1000 | 0.08/0.1/0.12 | 650 | 150 |  | 16/17 | 0 |
+| `TP4054-42-SOT25-R` | Top Power ASIC | SOT-23-5 | 4/5/9 | 4.158/4.2/4.242 | ≤0.8 | 1000 | 0.08/0.1/0.12 | 650 | 150 |  | 15/17 | 0 |
+| `TP4056-42-ESOP8` | Top Power ASIC | ESOP-8 with thermal pad | 4/5/8 | 4.158/4.2/4.242 | 0.85/1/1.15 | 1100 | 0.12/0.13/0.14 | 650 | 125 |  | 15/17 | 0 |
+| `TP4057-42-SOT26-R` | Top Power ASIC | SOT-23-6 | 4/5/9 | 4.158/4.2/4.242 | 0.48/0.5/0.52 | 1000 | 0.08/0.1/0.12 | 650 | 150 |  | 15/17 | 0 |
 | `TP4056` | UMW | ESOP-8 with thermal pad | 4/–/6.5 | 4.17/4.2/4.263 | 0.93/1/1.07 | 1200 | 0.085/0.1/0.115 |  |  |  | 13/17 | 0 |
 
 ### Gate drivers (155)
@@ -5096,10 +5096,10 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `NCP5106BDR2G` | onsemi | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.9 | 0.25 | 0.5 | –/100/170 | –/85/160 | 1 | -1/–/600 |  |  | 16/17 | 0 |
 | `NCP51530ADR2G` | onsemi | SOIC-8 | 2 | 10/–/17 | 8.6/9.1/9.6 | 3.5 | 3 | –/60/100 | –/8/15 | 1 | -1/–/700 |  |  | 17/17 | 0 |
 | `NCP51530BDR2G` | onsemi | SOIC-8 | 2 | 10/–/17 | 8.6/9.1/9.6 | 3.5 | 3 | –/25/40 | –/8/15 | 1 | -1/–/700 |  |  | 17/17 | 0 |
-| `NCP51561BADWR2G` | onsemi | SOIC-16 wide | 2 | 9.5/–/30 | 8.3/8.7/9.2 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | 5 |  | 17/17 | 0 |
-| `NCP51561BBDWR2G` | onsemi | SOIC-16 wide | 2 | 9.5/–/30 | 8.3/8.7/9.2 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | 5 |  | 17/17 | 0 |
-| `NCP51561DADWR2G` | onsemi | SOIC-16 wide | 2 | 18.5/–/30 | 16/17/18 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | 5 |  | 17/17 | 0 |
-| `NCP51561DBDWR2G` | onsemi | SOIC-16 wide | 2 | 18.5/–/30 | 16/17/18 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | 5 |  | 17/17 | 0 |
+| `NCP51561BADWR2G` | onsemi | SOIC-16 wide | 2 | 9.5/–/30 | 8.3/8.7/9.2 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | ≥5 |  | 17/17 | 0 |
+| `NCP51561BBDWR2G` | onsemi | SOIC-16 wide | 2 | 9.5/–/30 | 8.3/8.7/9.2 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | ≥5 |  | 17/17 | 0 |
+| `NCP51561DADWR2G` | onsemi | SOIC-16 wide | 2 | 18.5/–/30 | 16/17/18 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | ≥5 |  | 17/17 | 0 |
+| `NCP51561DBDWR2G` | onsemi | SOIC-16 wide | 2 | 18.5/–/30 | 16/17/18 | 2.6/4.5/– | 7/9/– | 22/36/55 | –/9/16 | 1.8 |  | ≥5 |  | 17/17 | 0 |
 | `NCP5181DR2G` | onsemi | SOIC-8 | 2 | 10/–/20 | 7.9/8.9/9.8 | 1.4 | 2.2 | –/100/170 | –/40/60 | 1 | -1/–/600 |  |  | 16/17 | 0 |
 | `NCP5183DR2G` | onsemi | SOIC-8 | 2 | 10/–/17 | 7.8/8.8/9.8 | 4.3 | 4.3 | –/120/200 | –/12/40 | 1 | -1/–/580 |  |  | 17/17 | 0 |
 | `NCP5304DR2G` | onsemi | SOIC-8 | 2 | 10/–/20 | 8/8.9/9.9 | 0.25 | 0.5 | –/100/170 | –/85/160 | 1 | -1/–/600 |  |  | 16/17 | 0 |
@@ -5142,22 +5142,22 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM5114AMF/NOPB` | Texas Instruments | SOT-23-6 | 1 | 4/–/12.6 | 3.25/3.6/4 | 1.3 | 7.6 | 5/12/30 | 8 | 1 |  |  |  | 17/17 | 1 |
 | `LM5114BMF/NOPB` | Texas Instruments | SOT-23-6 | 1 | 4/–/12.6 | 3.25/3.6/4 | 1.3 | 7.6 | 6/12/25 | 8 | 1 |  |  |  | 17/17 | 1 |
 | `LMG1205YFXR` | Texas Instruments | DSBGA-12 | 2 | 4.5/–/5.5 | 3.2/3.8/4.5 | 1.2 | 5 | –/35/50 | 7 | 1 | -5/–/90 |  |  | 17/17 | 0 |
-| `UCC21222DR` | Texas Instruments | SOIC-16 | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | 3 |  | 17/17 | 1 |
-| `UCC21330ADR` | Texas Instruments | SOIC-16 | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | 3 |  | 17/17 | 0 |
-| `UCC21330BDR` | Texas Instruments | SOIC-16 | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | 3 |  | 17/17 | 0 |
-| `UCC21330CDR` | Texas Instruments | SOIC-16 | 2 | 13.5/–/25 | 11.7/12.5/13.3 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | 3 |  | 17/17 | 0 |
-| `UCC21520ADWR` | Texas Instruments | SOIC-16 wide | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/6/16 | 1.8 |  | 5.7 |  | 17/17 | 1 |
-| `UCC21520DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/6/16 | 1.8 |  | 5.7 |  | 17/17 | 1 |
-| `UCC21540ADWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | 5.7 |  | 17/17 | 1 |
-| `UCC21540ADWR` | Texas Instruments | SOIC-16 wide | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | 5.7 |  | 17/17 | 1 |
-| `UCC21540DWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | 5.7 |  | 17/17 | 1 |
-| `UCC21540DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | 5.7 |  | 17/17 | 1 |
-| `UCC21541DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 1/1.5/– | 1.5/2.5/– | 26/33/45 | –/8/20 | 1.8 |  | 5.7 |  | 17/17 | 1 |
-| `UCC21542ADWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | 5.7 |  | 17/17 | 0 |
-| `UCC21542DWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | 5.7 |  | 17/17 | 0 |
-| `UCC21542DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | 5.7 |  | 17/17 | 0 |
-| `UCC23513BDWYR` | Texas Instruments | SOIC-6 wide | 1 | 10/–/33 | 7.8/8.5/9.2 | 3/4.5/– | 3.5/5.3/– | –/70/105 | ≤28 | 1 |  | 5.7 |  | 16/17 | 1 |
-| `UCC23513DWYR` | Texas Instruments | SOIC-6 wide | 1 | 14/–/33 | 11/12.5/13.5 | 3/4.5/– | 3.5/5.3/– | –/70/105 | ≤28 | 1 |  | 5.7 |  | 16/17 | 1 |
+| `UCC21222DR` | Texas Instruments | SOIC-16 | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | ≥3 |  | 17/17 | 1 |
+| `UCC21330ADR` | Texas Instruments | SOIC-16 | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | ≥3 |  | 17/17 | 0 |
+| `UCC21330BDR` | Texas Instruments | SOIC-16 | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | ≥3 |  | 17/17 | 0 |
+| `UCC21330CDR` | Texas Instruments | SOIC-16 | 2 | 13.5/–/25 | 11.7/12.5/13.3 | 4 | 6 | 26/33/45 | 8 | 1.8 |  | ≥3 |  | 17/17 | 0 |
+| `UCC21520ADWR` | Texas Instruments | SOIC-16 wide | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/6/16 | 1.8 |  | ≥5.7 |  | 17/17 | 1 |
+| `UCC21520DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/6/16 | 1.8 |  | ≥5.7 |  | 17/17 | 1 |
+| `UCC21540ADWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 1 |
+| `UCC21540ADWR` | Texas Instruments | SOIC-16 wide | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 1 |
+| `UCC21540DWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 1 |
+| `UCC21540DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 1 |
+| `UCC21541DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 1/1.5/– | 1.5/2.5/– | 26/33/45 | –/8/20 | 1.8 |  | ≥5.7 |  | 17/17 | 1 |
+| `UCC21542ADWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 6.5/–/25 | 5.7/6/6.3 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `UCC21542DWKR` | Texas Instruments | SOIC-14 wide on a 16-pin out | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `UCC21542DWR` | Texas Instruments | SOIC-16 wide | 2 | 9.2/–/25 | 7.7/8.5/8.9 | 4 | 6 | 26/33/45 | –/5/16 | 1.8 |  | ≥5.7 |  | 17/17 | 0 |
+| `UCC23513BDWYR` | Texas Instruments | SOIC-6 wide | 1 | 10/–/33 | 7.8/8.5/9.2 | 3/4.5/– | 3.5/5.3/– | –/70/105 | ≤28 | 1 |  | ≥5.7 |  | 16/17 | 1 |
+| `UCC23513DWYR` | Texas Instruments | SOIC-6 wide | 1 | 14/–/33 | 11/12.5/13.5 | 3/4.5/– | 3.5/5.3/– | –/70/105 | ≤28 | 1 |  | ≥5.7 |  | 16/17 | 1 |
 | `UCC27200ADDAR` | Texas Instruments | HSOIC-8 with pad | 2 | 8/12/17 | 6.2/7.1/7.8 | 3 | 3 | –/22/50 | 8 | 1 | -1/–/105 |  |  | 17/17 | 1 |
 | `UCC27200ADR` | Texas Instruments | SOIC-8 | 2 | 8/12/17 | 6.2/7.1/7.8 | 3 | 3 | –/22/50 | 8 | 1 | -1/–/105 |  |  | 17/17 | 1 |
 | `UCC27200ADRMR` | Texas Instruments | VSON-8 | 2 | 8/12/17 | 6.2/7.1/7.8 | 3 | 3 | –/22/50 | 8 | 1 | -1/–/105 |  |  | 17/17 | 1 |
@@ -5197,38 +5197,38 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `UCC27710DR` | Texas Instruments | SOIC-8 | 2 | 10/–/17 | 8/8.9/9.8 | 0.5 | 1 | 100/140/190 | –/35/75 | 1 | -11/–/600 |  |  | 16/17 | 1 |
 | `UCC27712DR` | Texas Instruments | SOIC-8 | 2 | 10/–/17 | 8/8.9/9.8 | 1.8 | 2.8 | –/100/160 | –/16/50 | 1 | -11/–/600 |  |  | 16/17 | 1 |
 | `UCC27714DR` | Texas Instruments | SOIC-14 | 2 | 10/–/17 | 8.4/9.1/9.8 | 4 | 4 | –/90/125 | –/15/30 | 1 | -8/–/600 |  |  | 17/17 | 1 |
-| `UCC5304DWVR` | Texas Instruments | SOIC-8 wide | 1 | 6/–/18 | 5/5.5/5.9 | 4 | 6 | –/28/40 | –/5/16 | 1.8 |  | 5 |  | 17/17 | 0 |
-| `UCC5310MCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 1.1/2.2/– | –/60/75 | –/12/28 | 1 |  | 3 |  | 16/17 | 1 |
-| `UCC5310MCDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 1.1/2.2/– | –/60/75 | –/12/28 | 1 |  | 5 |  | 16/17 | 1 |
-| `UCC5320ECDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 2.2/4.4/– | –/60/72 | –/12/28 | 1 |  | 3 |  | 16/17 | 1 |
-| `UCC5320SCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 2.2/4.4/– | –/60/72 | –/12/28 | 1 |  | 3 |  | 16/17 | 1 |
-| `UCC5320SCDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 2.2/4.4/– | –/60/72 | –/12/28 | 1 |  | 5 |  | 16/17 | 1 |
-| `UCC5350MCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 5/10/– | 5/10/– | –/65/100 | –/10/26 | 1 |  | 3 |  | 16/17 | 1 |
-| `UCC5350MCDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 5/10/– | 5/10/– | –/65/100 | –/10/26 | 1 |  | 5 |  | 16/17 | 1 |
-| `UCC5350SBDR` | Texas Instruments | SOIC-8 | 1 | 9.5/–/33 | –/8.7/9.4 | 5/8.5/– | 5/10/– | –/65/100 | –/10/26 | 1 |  | 3 |  | 16/17 | 1 |
-| `UCC5390ECDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | 3 |  | 16/17 | 1 |
-| `UCC5390ECDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | 5 |  | 16/17 | 1 |
-| `UCC5390SCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | 3 |  | 16/17 | 1 |
+| `UCC5304DWVR` | Texas Instruments | SOIC-8 wide | 1 | 6/–/18 | 5/5.5/5.9 | 4 | 6 | –/28/40 | –/5/16 | 1.8 |  | ≥5 |  | 17/17 | 0 |
+| `UCC5310MCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 1.1/2.2/– | –/60/75 | –/12/28 | 1 |  | ≥3 |  | 16/17 | 1 |
+| `UCC5310MCDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 1.1/2.2/– | –/60/75 | –/12/28 | 1 |  | ≥5 |  | 16/17 | 1 |
+| `UCC5320ECDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 2.2/4.4/– | –/60/72 | –/12/28 | 1 |  | ≥3 |  | 16/17 | 1 |
+| `UCC5320SCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 2.2/4.4/– | –/60/72 | –/12/28 | 1 |  | ≥3 |  | 16/17 | 1 |
+| `UCC5320SCDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 2.4/4.3/– | 2.2/4.4/– | –/60/72 | –/12/28 | 1 |  | ≥5 |  | 16/17 | 1 |
+| `UCC5350MCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 5/10/– | 5/10/– | –/65/100 | –/10/26 | 1 |  | ≥3 |  | 16/17 | 1 |
+| `UCC5350MCDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 5/10/– | 5/10/– | –/65/100 | –/10/26 | 1 |  | ≥5 |  | 16/17 | 1 |
+| `UCC5350SBDR` | Texas Instruments | SOIC-8 | 1 | 9.5/–/33 | –/8.7/9.4 | 5/8.5/– | 5/10/– | –/65/100 | –/10/26 | 1 |  | ≥3 |  | 16/17 | 1 |
+| `UCC5390ECDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | ≥3 |  | 16/17 | 1 |
+| `UCC5390ECDWVR` | Texas Instruments | SOIC-8 wide | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | ≥5 |  | 16/17 | 1 |
+| `UCC5390SCDR` | Texas Instruments | SOIC-8 | 1 | 13.2/–/33 | –/12/13 | 10/17/– | 10/17/– | –/65/100 | –/10/26 | 1 |  | ≥3 |  | 16/17 | 1 |
 
 ### Load switchs (106)
 
 | MPN | Maker | Package | ch | VIN V | IOUT A | Rds mΩ | at V | limit A | IQ µA | ISD µA | tr µs | Rdis Ω | θJA K/W | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `AP2161MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 13/15 | 0 |
-| `AP2161SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 13/15 | 0 |
-| `AP2161WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 13/15 | 0 |
-| `AP2171MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 13/15 | 0 |
-| `AP2171SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 13/15 | 0 |
-| `AP2171WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 13/15 | 0 |
-| `AP22811AM8-13` | Diodes Incorporated | MSOP-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 165 |  | 14/15 | 0 |
-| `AP22811AW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 123 |  | 14/15 | 0 |
-| `AP22811BM8-13` | Diodes Incorporated | MSOP-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 165 |  | 14/15 | 0 |
-| `AP22811BW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 123 |  | 14/15 | 0 |
-| `AP22913CN4-7` | Diodes Incorporated | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/54/70 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 136 |  | 13/15 | 0 |
-| `AP22913W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 1.4/–/5.5 | ≤2 | –/84/100 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 165 |  | 13/15 | 0 |
+| `AP2161MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 12/15 | 0 |
+| `AP2161SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 12/15 | 0 |
+| `AP2161WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 12/15 | 0 |
+| `AP2171MPG-13` | Diodes Incorporated | MSOP-8 with pad | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 60 |  | 12/15 | 0 |
+| `AP2171SG-13` | Diodes Incorporated | SOIC-8 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 110 |  | 12/15 | 0 |
+| `AP2171WG-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/1 | –/95/115 | 5 | 1.1/1.5/1.9 | –/45/70 | –/0.5/1 | –/600/1500 |  | 157 |  | 12/15 | 0 |
+| `AP22811AM8-13` | Diodes Incorporated | MSOP-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 165 |  | 13/15 | 0 |
+| `AP22811AW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 123 |  | 13/15 | 0 |
+| `AP22811BM8-13` | Diodes Incorporated | MSOP-8 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 165 |  | 13/15 | 0 |
+| `AP22811BW5-7` | Diodes Incorporated | SOT-23-5 | 1 | 2.7/–/5.5 | 0/–/2 | –/50/65 | 5 | 2.2/2.7/3.2 | 80 | –/0.1/1 | 1000/2100/3500 | –/90/130 | 123 |  | 13/15 | 0 |
+| `AP22913CN4-7` | Diodes Incorporated | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/54/70 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 136 |  | 12/15 | 0 |
+| `AP22913W6-7` | Diodes Incorporated | SOT-23-6 | 1 | 1.4/–/5.5 | ≤2 | –/84/100 | 5 |  | –/1.4/7 | –/0.1/1 | 660 | –/150/200 | 165 |  | 12/15 | 0 |
 | `AP22966DC8-7` | Diodes Incorporated | DFN-14 | 2 | 0.8/–/5.5 | ≤6 | –/17/24 | 5 |  | –/60/110 | ≤2 | 1720 | –/220/300 | 47 |  | 12/15 | 0 |
 | `AP22980FCF10-7` | Diodes Incorporated | QFN-10 | 1 | 0.285/–/5.5 | ≤6 | 5.1 | 5 |  | 60 | ≤3.5 | 350 | 40/50/60 | 55 |  | 13/15 | 0 |
-| `LM66100DCKR` | Texas Instruments | SC70-6 | 1 | 1.5/–/5.5 | ≤1.5 | –/79/95 | 5 |  | –/0.15/0.3 | –/0.12/0.3 |  |  | 192 |  | 12/15 | 1 |
+| `LM66100DCKR` | Texas Instruments | SC70-6 | 1 | 1.5/–/5.5 | ≤1.5 | –/79/95 | 5 |  | –/0.15/0.3 | –/0.12/0.3 |  |  | 192 |  | 11/15 | 1 |
 | `LM66200DRLR` | Texas Instruments | SOT-563-8 | 2 | 1.6/–/5.5 | ≤2.5 | –/37/46 | 5 |  | 1.32 | 0.1 | 1700 |  | 111.5 |  | 11/15 | 1 |
 | `LM74700QDBVRQ1` | Texas Instruments | SOT-23-6 | 1 | 4/–/60 |  |  |  |  | –/80/130 | –/0.9/1.5 |  |  | 189.8 |  | 8/15 | 0 |
 | `LM74700QDDFRQ1` | Texas Instruments | SOT-23-8 thin | 1 | 4/–/60 |  |  |  |  | –/80/130 | –/0.9/1.5 |  |  | 133.8 |  | 8/15 | 0 |
@@ -5240,20 +5240,20 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS2051CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤0.5 | –/97/110 | 5 | 0.67/0.85/1.01 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 224.9 |  | 14/15 | 1 |
 | `TPS2061CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1 | –/96/110 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 224.9 |  | 14/15 | 0 |
 | `TPS2061CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1 | –/86/100 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 72.1 |  | 14/15 | 0 |
-| `TPS2061DBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1 | –/95/140 | 5 | 1.1/1.5/1.9 | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 13/15 | 0 |
-| `TPS2061DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
-| `TPS2061DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
-| `TPS2062DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
-| `TPS2062DR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
+| `TPS2061DBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1 | –/95/140 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 12/15 | 0 |
+| `TPS2061DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
+| `TPS2061DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
+| `TPS2062DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
+| `TPS2062DR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
 | `TPS2065CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1 | –/96/110 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 224.9 |  | 14/15 | 1 |
 | `TPS2065CDBVR-2` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1 | –/96/110 | 5 | 1.18/1.53/1.88 | –/60/70 | –/0.01/1 | 400/550/700 |  | 224.9 |  | 13/15 | 0 |
 | `TPS2065CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1 | –/86/100 | 5 | 1.3/1.55/1.8 | –/60/70 | –/0.01/1 | 400/550/700 | 400/470/600 | 72.1 |  | 14/15 | 1 |
 | `TPS2065CDGNR-2` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1 | –/86/100 | 5 | 1.18/1.53/1.88 | –/60/70 | –/0.01/1 | 400/550/700 |  | 72.1 |  | 13/15 | 0 |
-| `TPS2065DBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1 | –/95/140 | 5 | 1.1/1.5/1.9 | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 13/15 | 0 |
-| `TPS2065DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
-| `TPS2065DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
-| `TPS2066DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 13/15 | 0 |
-| `TPS2066DR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 | 1.1/1.5/1.9 | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 13/15 | 0 |
+| `TPS2065DBVR` | Texas Instruments | SOT-23-5 | 1 | 2.7/–/5.5 | ≤1 | –/95/140 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 208.6 |  | 12/15 | 0 |
+| `TPS2065DGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
+| `TPS2065DR` | Texas Instruments | SOIC-8 | 1 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/75/95 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
+| `TPS2066DGNR` | Texas Instruments | HVSSOP-8 with pad | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 53.6 |  | 12/15 | 0 |
+| `TPS2066DR` | Texas Instruments | SOIC-8 | 2 | 2.7/–/5.5 | ≤1 | –/70/135 | 5 |  | –/95/120 | –/0.5/1 | –/600/1500 |  | 119.3 |  | 12/15 | 0 |
 | `TPS2068CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1.5 | –/69/84 | 5 | 1.7/2.15/2.5 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 67.1 |  | 14/15 | 0 |
 | `TPS2069CDBVR` | Texas Instruments | SOT-23-5 | 1 | 4.5/–/5.5 | ≤1.5 | –/76/91 | 5 | 1.7/2.15/2.5 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 220.4 |  | 14/15 | 0 |
 | `TPS2069CDGNR` | Texas Instruments | HVSSOP-8 with pad | 1 | 4.5/–/5.5 | ≤1.5 | –/69/84 | 5 | 1.7/2.15/2.5 | –/60/70 | –/0.01/1 | 500/700/1000 | 400/470/600 | 67.1 |  | 14/15 | 0 |
@@ -5265,21 +5265,21 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS2121RUXR` | Texas Instruments | VQFN-HR-12 | 2 | 2.8/–/22 | ≤4.5 | –/56/70 | 5 | 4/4.5/5 | –/300/400 |  |  |  | 72.2 |  | 11/15 | 1 |
 | `TPS22810DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.7/–/18 | ≤2 | –/79/86 | 12 |  | –/62/80 | –/0.5/2.3 | 460 | –/265/350 | 182 |  | 13/15 | 1 |
 | `TPS22810DRVR` | Texas Instruments | WSON-6 | 1 | 2.7/–/18 | ≤3 | –/79/86 | 12 |  | –/62/80 | –/0.5/2.3 | 460 | –/265/350 | 74.6 |  | 13/15 | 1 |
-| `TPS22910AYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 1 |  | 189.1 |  | 13/15 | 0 |
-| `TPS22912CYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 912 |  | 189.1 |  | 13/15 | 0 |
-| `TPS22913BYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 82 | –/153/200 | 189.1 |  | 14/15 | 1 |
-| `TPS22913CYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 838 | –/153/200 | 189.1 |  | 14/15 | 1 |
-| `TPS22916BLYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.1/0.3 | 70 | 150 | 193 |  | 14/15 | 0 |
-| `TPS22916BYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.01/0.1 | 70 | 150 | 193 |  | 14/15 | 1 |
-| `TPS22916CLYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.1/0.3 | 800 | 150 | 193 |  | 14/15 | 1 |
-| `TPS22916CNLYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.1/0.3 | 800 |  | 193 |  | 13/15 | 0 |
-| `TPS22916CNYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.01/0.1 | 800 |  | 193 |  | 13/15 | 1 |
-| `TPS22916CYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.01/0.1 | 800 | 150 | 193 |  | 14/15 | 1 |
-| `TPS22917DBVR` | Texas Instruments | SOT-23-6 | 1 | 1/–/5.5 | ≤2 | –/80/100 | 5 |  | –/0.5/1 | –/0.01/0.1 | 55 | 150 | 183 |  | 14/15 | 1 |
-| `TPS22917LDBVR` | Texas Instruments | SOT-23-6 | 1 | 1/–/5.5 | ≤2 | –/80/100 | 5 |  | –/0.5/1 | –/0.175/0.3 | 55 | 150 | 183 |  | 14/15 | 0 |
+| `TPS22910AYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 1 |  | 189.1 |  | 12/15 | 0 |
+| `TPS22912CYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 912 |  | 189.1 |  | 12/15 | 0 |
+| `TPS22913BYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 82 | –/153/200 | 189.1 |  | 13/15 | 1 |
+| `TPS22913CYZVR` | Texas Instruments | DSBGA-4 | 1 | 1.4/–/5.5 | ≤2 | –/60/80 | 5 |  | –/2/10 | –/1.2/10 | 838 | –/153/200 | 189.1 |  | 13/15 | 1 |
+| `TPS22916BLYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.1/0.3 | 70 | 150 | 193 |  | 13/15 | 0 |
+| `TPS22916BYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.01/0.1 | 70 | 150 | 193 |  | 13/15 | 1 |
+| `TPS22916CLYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.1/0.3 | 800 | 150 | 193 |  | 13/15 | 1 |
+| `TPS22916CNLYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.1/0.3 | 800 |  | 193 |  | 12/15 | 0 |
+| `TPS22916CNYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.01/0.1 | 800 |  | 193 |  | 12/15 | 1 |
+| `TPS22916CYFPR` | Texas Instruments | DSBGA-4 | 1 | 1/–/5.5 | ≤2 | –/60/80 | 5 |  | –/0.5/1 | –/0.01/0.1 | 800 | 150 | 193 |  | 13/15 | 1 |
+| `TPS22917DBVR` | Texas Instruments | SOT-23-6 | 1 | 1/–/5.5 | ≤2 | –/80/100 | 5 |  | –/0.5/1 | –/0.01/0.1 | 55 | 150 | 183 |  | 13/15 | 1 |
+| `TPS22917LDBVR` | Texas Instruments | SOT-23-6 | 1 | 1/–/5.5 | ≤2 | –/80/100 | 5 |  | –/0.5/1 | –/0.175/0.3 | 55 | 150 | 183 |  | 13/15 | 0 |
 | `TPS22918DBVR` | Texas Instruments | SOT-23-6 | 1 | 1/–/5.5 | ≤2 | –/52/59 | 5 |  | –/8.7/16 | –/0.5/4.5 | 2540 | 24 | 183.2 |  | 13/15 | 1 |
 | `TPS22919DCKR` | Texas Instruments | SC70-6 | 1 | 1.6/–/5.5 | ≤1.5 | –/89/125 | 5 | 3 | –/8/15 | –/0.002/0.02 | 1280 | 24 | 210.7 |  | 13/15 | 1 |
-| `TPS22929DDBVR` | Texas Instruments | SOT-23-6 | 1 | 1.4/–/5.5 | ≤2 | –/115/150 | 5 |  | –/2.2/10 | –/0.8/10 | 3660 | –/150/200 | 216 |  | 12/15 | 1 |
+| `TPS22929DDBVR` | Texas Instruments | SOT-23-6 | 1 | 1.4/–/5.5 | ≤2 | –/115/150 | 5 |  | –/2.2/10 | –/0.8/10 | 3660 | –/150/200 | 216 |  | 11/15 | 1 |
 | `TPS22948DCKR` | Texas Instruments | SC70-6 | 1 | 2.5/–/5.5 | ≤0.13 | –/300/350 | 5 | 0.13/0.24/0.35 | –/50/85 | –/0.3/5 | 600 |  | 213.5 |  | 10/15 | 1 |
 | `TPS22953DQCR` | Texas Instruments | WSON-10 | 1 | 0.7/–/5.7 | ≤5 | –/14/20 | 5 |  | –/34/45 | –/5/7 | 1492 |  | 65.2 |  | 13/15 | 1 |
 | `TPS22953DSQR` | Texas Instruments | WSON-10 | 1 | 0.7/–/5.7 | ≤5 | –/14/20 | 5 |  | –/34/45 | –/5/7 | 1492 |  | 63.5 |  | 13/15 | 1 |
@@ -5290,9 +5290,9 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `TPS22966DPUR` | Texas Instruments | WSON-14 | 2 | 0.8/–/5.5 | ≤6 | –/16/19 | 5 |  | –/80/120 | ≤2 | 1720 | –/220/300 | 52.3 |  | 13/15 | 1 |
 | `TPS22975DSGR` | Texas Instruments | WSON-8 | 1 | 0.6/–/5.7 | ≤6 | –/16/19 | 5 |  | –/37/45 | ≤2.3 | 1750 | –/230/300 | 74.8 |  | 13/15 | 0 |
 | `TPS22975NDSGR` | Texas Instruments | WSON-8 | 1 | 0.6/–/5.7 | ≤6 | –/16/19 | 5 |  | –/37/45 | ≤2.3 | 1750 |  | 74.8 |  | 12/15 | 1 |
-| `TPS22976ADPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/14/18 | 5 |  | –/85/106 | –/1.37/2.3 | 263 | –/230/280 | 50.8 |  | 13/15 | 0 |
-| `TPS22976DPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/16/18 | 5 |  | –/37/49 | –/1.37/2.3 | 1770 | –/230/280 | 50.8 |  | 12/15 | 1 |
-| `TPS22976NDPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/14/18 | 5 |  | –/37/48 | –/1.37/2.3 | 1770 |  | 50.8 |  | 12/15 | 1 |
+| `TPS22976ADPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/14/18 | 5 |  | –/85/106 | –/1.37/2.3 | 263 | –/230/280 | 50.8 |  | 12/15 | 0 |
+| `TPS22976DPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/16/18 | 5 |  | –/37/49 | –/1.37/2.3 | 1770 | –/230/280 | 50.8 |  | 11/15 | 1 |
+| `TPS22976NDPUR` | Texas Instruments | WSON-14 | 2 | 0.6/–/5.7 | ≤6 | –/14/18 | 5 |  | –/37/48 | –/1.37/2.3 | 1770 |  | 50.8 |  | 11/15 | 1 |
 | `TPS25200DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | ≤2.6 | –/60/70 | 5 | 2.773/2.952/3.127 | –/143/200 | –/0.8/5 | –/2050/3200 | –/480/625 | 66.5 |  | 14/15 | 1 |
 | `TPS2552DBVR` | Texas Instruments | SOT-23-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/85/95 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 182.6 |  | 13/15 | 0 |
 | `TPS2552DRVR` | Texas Instruments | WSON-6 | 1 | 2.5/–/6.5 | ≤1.5 | –/100/115 |  | 1.215/1.295/1.375 | –/120/150 | –/0.1/1 | –/1100/1500 | 33 | 72 |  | 13/15 | 0 |
@@ -5379,24 +5379,24 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `ATL432LIBIDBZR` | Texas Instruments | SOT-23-3 | 2.487/2.5/2.512 | ≤0.52 |  | –/6/17 | –/0.065/0.08 | ≤15 | –/0.3/0.65 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `ATL432LIBQDBZR` | Texas Instruments | SOT-23-3 | 2.487/2.5/2.512 | ≤0.52 |  | –/10/27 | –/0.065/0.08 | ≤15 | –/0.3/0.65 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `LM236DR-2-5` | Texas Instruments | SOIC-8 | 2.44/2.49/2.54 | ≤2.008 |  | –/3.5/9 | ≤0.4 | ≤10 | –/0.2/0.6 |  |  |  |  |  | 4/6 | 0 |
-| `LM285D-2-5` | Texas Instruments | SOIC-8 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.2/0.6 |  |  |  |  |  | 5/6 | 0 |
+| `LM285D-2-5` | Texas Instruments | SOIC-8 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.2/0.6 |  |  |  |  |  | 4/6 | 0 |
 | `LM285DR-1-2` | Texas Instruments | SOIC-8 | 1.223/1.235/1.247 | ≤0.972 | 20 |  | –/0.008/0.01 | ≤20 | –/0.2/0.6 |  |  |  |  |  | 5/6 | 0 |
 | `LM336BDR-2-5` | Texas Instruments | SOIC-8 | 2.44/2.49/2.54 | ≤2.008 |  | –/1.8/6 | ≤0.4 | ≤10 | –/0.2/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM336BLPR-2-5` | Texas Instruments | TO-92 | 2.44/2.49/2.54 | ≤2.008 |  | –/1.8/6 | ≤0.4 | ≤10 | –/0.2/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM336DR-2-5` | Texas Instruments | SOIC-8 | 2.39/2.49/2.59 | ≤4.016 |  | –/1.8/6 | ≤0.4 | ≤10 | –/0.2/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM336LPR-2-5` | Texas Instruments | TO-92 | 2.39/2.49/2.59 | ≤4.016 |  | –/1.8/6 | ≤0.4 | ≤10 | –/0.2/1 |  |  |  |  |  | 4/6 | 0 |
-| `LM385BD-2-5` | Texas Instruments | SOIC-8 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
+| `LM385BD-2-5` | Texas Instruments | SOIC-8 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM385BDR-1-2` | Texas Instruments | SOIC-8 | 1.223/1.235/1.247 | ≤0.972 | 20 |  | –/0.008/0.015 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
 | `LM385BLPR-1-2` | Texas Instruments | TO-92 | 1.223/1.235/1.247 | ≤0.972 | 20 |  | –/0.008/0.015 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
-| `LM385BLPR-2-5` | Texas Instruments | TO-92 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
+| `LM385BLPR-2-5` | Texas Instruments | TO-92 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM385BPWR-1-2` | Texas Instruments | TSSOP-8 | 1.223/1.235/1.247 | ≤0.972 | 20 |  | –/0.008/0.015 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
-| `LM385BPWR-2-5` | Texas Instruments | TSSOP-8 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
+| `LM385BPWR-2-5` | Texas Instruments | TSSOP-8 | 2.462/2.5/2.538 | ≤1.52 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM385DR-1-2` | Texas Instruments | SOIC-8 | 1.21/1.235/1.26 | ≤2.024 | 20 |  | –/0.008/0.015 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
-| `LM385DR-2-5` | Texas Instruments | SOIC-8 | 2.425/2.5/2.575 | ≤3 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
+| `LM385DR-2-5` | Texas Instruments | SOIC-8 | 2.425/2.5/2.575 | ≤3 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM385LPR-1-2` | Texas Instruments | TO-92 | 1.21/1.235/1.26 | ≤2.024 | 20 |  | –/0.008/0.015 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
-| `LM385LPR-2-5` | Texas Instruments | TO-92 | 2.425/2.5/2.575 | ≤3 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
+| `LM385LPR-2-5` | Texas Instruments | TO-92 | 2.425/2.5/2.575 | ≤3 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM385PWR-1-2` | Texas Instruments | TSSOP-8 | 1.21/1.235/1.26 | ≤2.024 | 20 |  | –/0.008/0.015 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
-| `LM385PWR-2-5` | Texas Instruments | TSSOP-8 | 2.425/2.5/2.575 | ≤3 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 5/6 | 0 |
+| `LM385PWR-2-5` | Texas Instruments | TSSOP-8 | 2.425/2.5/2.575 | ≤3 | 20 |  | –/0.008/0.02 | ≤20 | –/0.4/1 |  |  |  |  |  | 4/6 | 0 |
 | `LM4040A10IDBZR` | Texas Instruments | SOT-23-3 | 10 | ≤0.1 | –/20/100 |  | –/0.075/0.12 | ≤15 | –/0.7/1.7 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040A20IDBZR` | Texas Instruments | SOT-23-3 | 2.048 | ≤0.098 | –/15/100 |  | –/0.045/0.075 | ≤15 | –/0.3/0.8 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040A25IDBZR` | Texas Instruments | SOT-23-3 | 2.5 | ≤0.1 | –/15/100 |  | –/0.045/0.075 | ≤15 | –/0.3/0.8 |  |  |  |  |  | 5/6 | 0 |
@@ -5443,44 +5443,44 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `LM4040D50IDCKR` | Texas Instruments | SC70-5 | 5 | ≤1 | –/20/150 |  | –/0.065/0.089 | ≤15 | –/0.5/1.5 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040D50QDBZR` | Texas Instruments | SOT-23-3 | 5 | ≤1 | –/20/150 |  | –/0.065/0.089 | ≤15 | –/0.5/1.1 |  |  |  |  |  | 5/6 | 0 |
 | `LM4040D82IDBZR` | Texas Instruments | SOT-23-3 | 8.192 | ≤1.001 | –/20/150 |  | –/0.067/0.111 | ≤15 | –/0.6/1.9 |  |  |  |  |  | 5/6 | 0 |
-| `REF2025AIDDCR` | Texas Instruments | SOT-23-5 thin | 2.5 | ≤0.05 | –/3/8 |  |  |  |  |  | 2.52/–/5.5 | –/360/430 | ≤20 |  | 5/6 | 0 |
-| `REF2030AIDDCR` | Texas Instruments | SOT-23-5 thin | 3 | ≤0.05 | –/3/8 |  |  |  |  |  | 3.02/–/5.5 | –/360/430 | ≤20 |  | 5/6 | 0 |
-| `REF2033AIDDCR` | Texas Instruments | SOT-23-5 thin | 3.3 | ≤0.05 | –/3/8 |  |  |  |  |  | 3.32/–/5.5 | –/360/430 | ≤20 |  | 5/6 | 0 |
-| `REF2041AIDDCR` | Texas Instruments | SOT-23-5 thin | 4.096 | ≤0.05 | –/3/8 |  |  |  |  |  | 4.116/–/5.5 | –/360/430 | ≤20 |  | 5/6 | 0 |
-| `REF3012AIDBZR` | Texas Instruments | SOT-23-3 | 1.2475/1.25/1.2525 | ≤0.2 | –/35/75 |  |  |  |  |  | 1.8/–/5.5 | –/42/50 | ≤25 |  | 5/6 | 0 |
-| `REF3012EAIDBZR` | Texas Instruments | SOT-23-3 | 1.24875/1.25/1.25125 | ≤0.1 | –/5/15 |  |  |  |  |  | 1.8/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3016EAIDBZR` | Texas Instruments | SOT-23-3 | 1.64835/1.65/1.65165 | ≤0.1 | –/5/15 |  |  |  |  |  | 1.85/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3018EAIDBZR` | Texas Instruments | SOT-23-3 | 1.7982/1.8/1.8018 | ≤0.1 | –/5/15 |  |  |  |  |  | 2/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3020AIDBZR` | Texas Instruments | SOT-23-3 | 2.044/2.048/2.052 | ≤0.2 | –/35/75 |  |  |  |  |  | 2.098/–/5.5 | –/42/50 | ≤25 |  | 5/6 | 0 |
-| `REF3020EAIDBZR` | Texas Instruments | SOT-23-3 | 2.04595/2.048/2.05005 | ≤0.1 | –/5/15 |  |  |  |  |  | 2.248/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3025AIDBZR` | Texas Instruments | SOT-23-3 | 2.495/2.5/2.505 | ≤0.2 | –/35/75 |  |  |  |  |  | 2.55/–/5.5 | –/42/50 | ≤25 |  | 5/6 | 0 |
-| `REF3025EAIDBZR` | Texas Instruments | SOT-23-3 | 2.4975/2.5/2.5025 | ≤0.1 | –/5/15 |  |  |  |  |  | 2.7/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3030AIDBZR` | Texas Instruments | SOT-23-3 | 2.994/3/– | ≤0.2 | –/35/75 |  |  |  |  |  | 3.05/–/5.5 | –/42/50 | ≤25 |  | 5/6 | 0 |
-| `REF3030EAIDBZR` | Texas Instruments | SOT-23-3 | 2.997/3/3.003 | ≤0.1 | –/5/15 |  |  |  |  |  | 3.2/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3033AIDBZR` | Texas Instruments | SOT-23-3 | 3.294/3.3/3.306 | ≤0.2 | –/35/75 |  |  |  |  |  | 3.35/–/5.5 | –/42/50 | ≤25 |  | 5/6 | 0 |
-| `REF3033EAIDBZR` | Texas Instruments | SOT-23-3 | 3.2967/3.3/3.3033 | ≤0.1 | –/5/15 |  |  |  |  |  | 3.5/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3040AIDBZR` | Texas Instruments | SOT-23-3 | 4.088/4.096/4.104 | ≤0.2 | –/35/75 |  |  |  |  |  | 4.146/–/5.5 | –/42/50 | ≤25 |  | 5/6 | 0 |
-| `REF3040EAIDBZR` | Texas Instruments | SOT-23-3 | 4.0919/4.096/4.1001 | ≤0.1 | –/5/15 |  |  |  |  |  | 4.296/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3045EAIDBZR` | Texas Instruments | SOT-23-3 | 4.4955/4.5/4.5045 | ≤0.1 | –/5/15 |  |  |  |  |  | 4.7/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3050EAIDBZR` | Texas Instruments | SOT-23-3 | 4.995/5/5.005 | ≤0.1 | –/5/15 |  |  |  |  |  | 5.2/–/5.75 | 27 | -10/–/10 |  | 5/6 | 0 |
-| `REF3112AIDBZR` | Texas Instruments | SOT-23-3 | 1.2475/1.25/1.2525 | ≤0.2 | –/10/20 |  |  |  |  |  | 1.8/–/5.5 | –/100/115 | -10/–/10 |  | 5/6 | 0 |
-| `REF3120AIDBZR` | Texas Instruments | SOT-23-3 | 2.0439/2.048/2.0521 | ≤0.2 | –/10/20 |  |  |  |  |  | 2.098/–/5.5 | –/100/115 | -10/–/10 |  | 5/6 | 0 |
-| `REF3125AIDBZR` | Texas Instruments | SOT-23-3 | 2.495/2.5/2.505 | ≤0.2 | –/10/20 |  |  |  |  |  | 2.55/–/5.5 | –/100/115 | -10/–/10 |  | 5/6 | 0 |
-| `REF3130AIDBZR` | Texas Instruments | SOT-23-3 | 2.994/3/3.006 | ≤0.2 | –/10/20 |  |  |  |  |  | 3.05/–/5.5 | –/100/115 | -10/–/10 |  | 5/6 | 0 |
-| `REF3133AIDBZR` | Texas Instruments | SOT-23-3 | 3.2934/3.3/3.3066 | ≤0.2 | –/10/20 |  |  |  |  |  | 3.35/–/5.5 | –/100/115 | -10/–/10 |  | 5/6 | 0 |
-| `REF3140AIDBZR` | Texas Instruments | SOT-23-3 | 4.0878/4.096/4.1042 | ≤0.2 | –/10/20 |  |  |  |  |  | 4.146/–/5.5 | –/100/115 | -10/–/10 |  | 5/6 | 0 |
-| `REF3312AIDBZR` | Texas Instruments | SOT-23-3 | 1.25 | ≤0.15 | –/8/30 |  |  |  |  |  | 1.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3312AIDCKR` | Texas Instruments | SC70-3 | 1.25 | ≤0.15 | –/8/30 |  |  |  |  |  | 1.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3318AIDBZR` | Texas Instruments | SOT-23-3 | 1.8 | ≤0.15 | –/8/30 |  |  |  |  |  | 2/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3318AIDCKR` | Texas Instruments | SC70-3 | 1.8 | ≤0.15 | –/8/30 |  |  |  |  |  | 2/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3320AIDBZR` | Texas Instruments | SOT-23-3 | 2.048 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.248/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3320AIDCKR` | Texas Instruments | SC70-3 | 2.048 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.248/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3325AIDBZR` | Texas Instruments | SOT-23-3 | 2.5 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3325AIDCKR` | Texas Instruments | SC70-3 | 2.5 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3330AIDBZR` | Texas Instruments | SOT-23-3 | 3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.2/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3330AIDCKR` | Texas Instruments | SC70-3 | 3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.2/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3333AIDBZR` | Texas Instruments | SOT-23-3 | 3.3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.5/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
-| `REF3333AIDCKR` | Texas Instruments | SC70-3 | 3.3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.5/–/5.5 | –/3.9/5 | -5/–/5 |  | 5/6 | 0 |
+| `REF2025AIDDCR` | Texas Instruments | SOT-23-5 thin | 2.5 | ≤0.05 | –/3/8 |  |  |  |  |  | 2.52/–/5.5 | –/360/430 | ≤20 |  | 4/6 | 0 |
+| `REF2030AIDDCR` | Texas Instruments | SOT-23-5 thin | 3 | ≤0.05 | –/3/8 |  |  |  |  |  | 3.02/–/5.5 | –/360/430 | ≤20 |  | 4/6 | 0 |
+| `REF2033AIDDCR` | Texas Instruments | SOT-23-5 thin | 3.3 | ≤0.05 | –/3/8 |  |  |  |  |  | 3.32/–/5.5 | –/360/430 | ≤20 |  | 4/6 | 0 |
+| `REF2041AIDDCR` | Texas Instruments | SOT-23-5 thin | 4.096 | ≤0.05 | –/3/8 |  |  |  |  |  | 4.116/–/5.5 | –/360/430 | ≤20 |  | 4/6 | 0 |
+| `REF3012AIDBZR` | Texas Instruments | SOT-23-3 | 1.2475/1.25/1.2525 | ≤0.2 | –/35/75 |  |  |  |  |  | 1.8/–/5.5 | –/42/50 | ≤25 |  | 4/6 | 0 |
+| `REF3012EAIDBZR` | Texas Instruments | SOT-23-3 | 1.24875/1.25/1.25125 | ≤0.1 | –/5/15 |  |  |  |  |  | 1.8/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3016EAIDBZR` | Texas Instruments | SOT-23-3 | 1.64835/1.65/1.65165 | ≤0.1 | –/5/15 |  |  |  |  |  | 1.85/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3018EAIDBZR` | Texas Instruments | SOT-23-3 | 1.7982/1.8/1.8018 | ≤0.1 | –/5/15 |  |  |  |  |  | 2/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3020AIDBZR` | Texas Instruments | SOT-23-3 | 2.044/2.048/2.052 | ≤0.2 | –/35/75 |  |  |  |  |  | 2.098/–/5.5 | –/42/50 | ≤25 |  | 4/6 | 0 |
+| `REF3020EAIDBZR` | Texas Instruments | SOT-23-3 | 2.04595/2.048/2.05005 | ≤0.1 | –/5/15 |  |  |  |  |  | 2.248/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3025AIDBZR` | Texas Instruments | SOT-23-3 | 2.495/2.5/2.505 | ≤0.2 | –/35/75 |  |  |  |  |  | 2.55/–/5.5 | –/42/50 | ≤25 |  | 4/6 | 0 |
+| `REF3025EAIDBZR` | Texas Instruments | SOT-23-3 | 2.4975/2.5/2.5025 | ≤0.1 | –/5/15 |  |  |  |  |  | 2.7/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3030AIDBZR` | Texas Instruments | SOT-23-3 | 2.994/3/– | ≤0.2 | –/35/75 |  |  |  |  |  | 3.05/–/5.5 | –/42/50 | ≤25 |  | 4/6 | 0 |
+| `REF3030EAIDBZR` | Texas Instruments | SOT-23-3 | 2.997/3/3.003 | ≤0.1 | –/5/15 |  |  |  |  |  | 3.2/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3033AIDBZR` | Texas Instruments | SOT-23-3 | 3.294/3.3/3.306 | ≤0.2 | –/35/75 |  |  |  |  |  | 3.35/–/5.5 | –/42/50 | ≤25 |  | 4/6 | 0 |
+| `REF3033EAIDBZR` | Texas Instruments | SOT-23-3 | 3.2967/3.3/3.3033 | ≤0.1 | –/5/15 |  |  |  |  |  | 3.5/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3040AIDBZR` | Texas Instruments | SOT-23-3 | 4.088/4.096/4.104 | ≤0.2 | –/35/75 |  |  |  |  |  | 4.146/–/5.5 | –/42/50 | ≤25 |  | 4/6 | 0 |
+| `REF3040EAIDBZR` | Texas Instruments | SOT-23-3 | 4.0919/4.096/4.1001 | ≤0.1 | –/5/15 |  |  |  |  |  | 4.296/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3045EAIDBZR` | Texas Instruments | SOT-23-3 | 4.4955/4.5/4.5045 | ≤0.1 | –/5/15 |  |  |  |  |  | 4.7/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3050EAIDBZR` | Texas Instruments | SOT-23-3 | 4.995/5/5.005 | ≤0.1 | –/5/15 |  |  |  |  |  | 5.2/–/5.75 | 27 | -10/–/10 |  | 4/6 | 0 |
+| `REF3112AIDBZR` | Texas Instruments | SOT-23-3 | 1.2475/1.25/1.2525 | ≤0.2 | –/10/20 |  |  |  |  |  | 1.8/–/5.5 | –/100/115 | -10/–/10 |  | 4/6 | 0 |
+| `REF3120AIDBZR` | Texas Instruments | SOT-23-3 | 2.0439/2.048/2.0521 | ≤0.2 | –/10/20 |  |  |  |  |  | 2.098/–/5.5 | –/100/115 | -10/–/10 |  | 4/6 | 0 |
+| `REF3125AIDBZR` | Texas Instruments | SOT-23-3 | 2.495/2.5/2.505 | ≤0.2 | –/10/20 |  |  |  |  |  | 2.55/–/5.5 | –/100/115 | -10/–/10 |  | 4/6 | 0 |
+| `REF3130AIDBZR` | Texas Instruments | SOT-23-3 | 2.994/3/3.006 | ≤0.2 | –/10/20 |  |  |  |  |  | 3.05/–/5.5 | –/100/115 | -10/–/10 |  | 4/6 | 0 |
+| `REF3133AIDBZR` | Texas Instruments | SOT-23-3 | 3.2934/3.3/3.3066 | ≤0.2 | –/10/20 |  |  |  |  |  | 3.35/–/5.5 | –/100/115 | -10/–/10 |  | 4/6 | 0 |
+| `REF3140AIDBZR` | Texas Instruments | SOT-23-3 | 4.0878/4.096/4.1042 | ≤0.2 | –/10/20 |  |  |  |  |  | 4.146/–/5.5 | –/100/115 | -10/–/10 |  | 4/6 | 0 |
+| `REF3312AIDBZR` | Texas Instruments | SOT-23-3 | 1.25 | ≤0.15 | –/8/30 |  |  |  |  |  | 1.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3312AIDCKR` | Texas Instruments | SC70-3 | 1.25 | ≤0.15 | –/8/30 |  |  |  |  |  | 1.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3318AIDBZR` | Texas Instruments | SOT-23-3 | 1.8 | ≤0.15 | –/8/30 |  |  |  |  |  | 2/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3318AIDCKR` | Texas Instruments | SC70-3 | 1.8 | ≤0.15 | –/8/30 |  |  |  |  |  | 2/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3320AIDBZR` | Texas Instruments | SOT-23-3 | 2.048 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.248/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3320AIDCKR` | Texas Instruments | SC70-3 | 2.048 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.248/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3325AIDBZR` | Texas Instruments | SOT-23-3 | 2.5 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3325AIDCKR` | Texas Instruments | SC70-3 | 2.5 | ≤0.15 | –/8/30 |  |  |  |  |  | 2.7/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3330AIDBZR` | Texas Instruments | SOT-23-3 | 3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.2/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3330AIDCKR` | Texas Instruments | SC70-3 | 3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.2/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3333AIDBZR` | Texas Instruments | SOT-23-3 | 3.3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.5/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
+| `REF3333AIDCKR` | Texas Instruments | SC70-3 | 3.3 | ≤0.15 | –/8/30 |  |  |  |  |  | 3.5/–/5.5 | –/3.9/5 | -5/–/5 |  | 4/6 | 0 |
 | `REF3425IDBVR` | Texas Instruments | SOT-23-6 | 2.5 | ≤0.05 | –/2.5/6 |  |  |  |  |  | 2.6/–/12 | –/72/95 | -10/–/10 |  | 4/6 | 0 |
 | `REF3425TIDBVR` | Texas Instruments | SOT-23-6 | 2.5 | ≤0.05 | –/2.5/6 |  |  |  |  |  | 2.6/–/12 | –/72/95 | -10/–/10 |  | 4/6 | 0 |
 | `REF3430IDBVR` | Texas Instruments | SOT-23-6 | 3 | ≤0.05 | –/2.5/6 |  |  |  |  |  | 3.1/–/12 | –/72/95 | -10/–/10 |  | 4/6 | 0 |
@@ -5504,31 +5504,31 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `REF35360QDBVR` | Texas Instruments | SOT-23-6 | 3.6 | ≤0.05 | ≤12 |  |  |  |  |  | 3.85/–/6 | –/0.65/0.9 | -5/–/10 |  | 4/6 | 0 |
 | `REF35409QDBVR` | Texas Instruments | SOT-23-6 | 4.096 | ≤0.05 | ≤12 |  |  |  |  |  | 4.346/–/6 | –/0.65/0.9 | -5/–/10 |  | 4/6 | 0 |
 | `REF35500QDBVR` | Texas Instruments | SOT-23-6 | 5 | ≤0.05 | ≤12 |  |  |  |  |  | 5.25/–/6 | –/0.65/0.9 | -5/–/10 |  | 4/6 | 0 |
-| `REF5010AIDGKR` | Texas Instruments | VSSOP-8 | 10 | ≤0.1 | –/3/8 |  |  |  |  |  | 10.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5010AIDR` | Texas Instruments | SOIC-8 | 10 | ≤0.1 | –/3/8 |  |  |  |  |  | 10.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5020AIDGKR` | Texas Instruments | VSSOP-8 | 2.048 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5020AIDR` | Texas Instruments | SOIC-8 | 2.048 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5020IDR` | Texas Instruments | SOIC-8 | 2.048 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5025AIDGKR` | Texas Instruments | VSSOP-8 | 2.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5025AIDR` | Texas Instruments | SOIC-8 | 2.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5025EIDR` | Texas Instruments | SOIC-8 | 2.5 | ≤0.025 | ≤2.5 |  |  |  |  |  | 2.7/–/42 | 340 | -10/–/10 |  | 5/6 | 0 |
-| `REF5025IDR` | Texas Instruments | SOIC-8 | 2.5 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5030AIDGKR` | Texas Instruments | VSSOP-8 | 3 | ≤0.1 | –/3/8 |  |  |  |  |  | 3.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5030AIDR` | Texas Instruments | SOIC-8 | 3 | ≤0.1 | –/3/8 |  |  |  |  |  | 3.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5030EIDR` | Texas Instruments | SOIC-8 | 3 | ≤0.025 | ≤2.5 |  |  |  |  |  | 3.2/–/42 | 340 | -10/–/10 |  | 5/6 | 0 |
-| `REF5030IDR` | Texas Instruments | SOIC-8 | 3 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 3.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5040AIDGKR` | Texas Instruments | VSSOP-8 | 4.096 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.296/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5040AIDR` | Texas Instruments | SOIC-8 | 4.096 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.296/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5040EIDR` | Texas Instruments | SOIC-8 | 4.096 | ≤0.025 | ≤2.5 |  |  |  |  |  | 4.296/–/42 | 340 | -10/–/10 |  | 5/6 | 0 |
-| `REF5040IDR` | Texas Instruments | SOIC-8 | 4.096 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 4.296/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5045AIDGKR` | Texas Instruments | VSSOP-8 | 4.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5045AIDR` | Texas Instruments | SOIC-8 | 4.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5045EIDR` | Texas Instruments | SOIC-8 | 4.5 | ≤0.025 | ≤2.5 |  |  |  |  |  | 4.7/–/42 | 340 | -10/–/10 |  | 5/6 | 0 |
-| `REF5045IDR` | Texas Instruments | SOIC-8 | 4.5 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 4.7/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5050AIDGKR` | Texas Instruments | VSSOP-8 | 5 | ≤0.1 | –/3/8 |  |  |  |  |  | 5.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5050AIDR` | Texas Instruments | SOIC-8 | 5 | ≤0.1 | –/3/8 |  |  |  |  |  | 5.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
-| `REF5050EIDR` | Texas Instruments | SOIC-8 | 5 | ≤0.025 | ≤2.5 |  |  |  |  |  | 5.2/–/42 | 340 | -10/–/10 |  | 5/6 | 0 |
-| `REF5050IDR` | Texas Instruments | SOIC-8 | 5 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 5.2/–/18 | –/800/1000 | -10/–/10 |  | 5/6 | 0 |
+| `REF5010AIDGKR` | Texas Instruments | VSSOP-8 | 10 | ≤0.1 | –/3/8 |  |  |  |  |  | 10.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5010AIDR` | Texas Instruments | SOIC-8 | 10 | ≤0.1 | –/3/8 |  |  |  |  |  | 10.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5020AIDGKR` | Texas Instruments | VSSOP-8 | 2.048 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5020AIDR` | Texas Instruments | SOIC-8 | 2.048 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5020IDR` | Texas Instruments | SOIC-8 | 2.048 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5025AIDGKR` | Texas Instruments | VSSOP-8 | 2.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5025AIDR` | Texas Instruments | SOIC-8 | 2.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5025EIDR` | Texas Instruments | SOIC-8 | 2.5 | ≤0.025 | ≤2.5 |  |  |  |  |  | 2.7/–/42 | 340 | -10/–/10 |  | 4/6 | 0 |
+| `REF5025IDR` | Texas Instruments | SOIC-8 | 2.5 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 2.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5030AIDGKR` | Texas Instruments | VSSOP-8 | 3 | ≤0.1 | –/3/8 |  |  |  |  |  | 3.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5030AIDR` | Texas Instruments | SOIC-8 | 3 | ≤0.1 | –/3/8 |  |  |  |  |  | 3.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5030EIDR` | Texas Instruments | SOIC-8 | 3 | ≤0.025 | ≤2.5 |  |  |  |  |  | 3.2/–/42 | 340 | -10/–/10 |  | 4/6 | 0 |
+| `REF5030IDR` | Texas Instruments | SOIC-8 | 3 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 3.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5040AIDGKR` | Texas Instruments | VSSOP-8 | 4.096 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.296/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5040AIDR` | Texas Instruments | SOIC-8 | 4.096 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.296/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5040EIDR` | Texas Instruments | SOIC-8 | 4.096 | ≤0.025 | ≤2.5 |  |  |  |  |  | 4.296/–/42 | 340 | -10/–/10 |  | 4/6 | 0 |
+| `REF5040IDR` | Texas Instruments | SOIC-8 | 4.096 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 4.296/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5045AIDGKR` | Texas Instruments | VSSOP-8 | 4.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5045AIDR` | Texas Instruments | SOIC-8 | 4.5 | ≤0.1 | –/3/8 |  |  |  |  |  | 4.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5045EIDR` | Texas Instruments | SOIC-8 | 4.5 | ≤0.025 | ≤2.5 |  |  |  |  |  | 4.7/–/42 | 340 | -10/–/10 |  | 4/6 | 0 |
+| `REF5045IDR` | Texas Instruments | SOIC-8 | 4.5 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 4.7/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5050AIDGKR` | Texas Instruments | VSSOP-8 | 5 | ≤0.1 | –/3/8 |  |  |  |  |  | 5.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5050AIDR` | Texas Instruments | SOIC-8 | 5 | ≤0.1 | –/3/8 |  |  |  |  |  | 5.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
+| `REF5050EIDR` | Texas Instruments | SOIC-8 | 5 | ≤0.025 | ≤2.5 |  |  |  |  |  | 5.2/–/42 | 340 | -10/–/10 |  | 4/6 | 0 |
+| `REF5050IDR` | Texas Instruments | SOIC-8 | 5 | ≤0.05 | –/2.5/3 |  |  |  |  |  | 5.2/–/18 | –/800/1000 | -10/–/10 |  | 4/6 | 0 |
 | `TL431ACDBZR` | Texas Instruments | SOT-23-3 | 2.47/2.495/2.52 | ≤1.002 |  | –/6/16 | –/0.4/0.6 | ≤100 | –/0.2/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `TL431ACDR` | Texas Instruments | SOIC-8 | 2.47/2.495/2.52 | ≤1.002 |  | –/4/25 | –/0.4/0.6 | ≤100 | –/0.2/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
 | `TL431ACLPR` | Texas Instruments | TO-92 | 2.47/2.495/2.52 | ≤1.002 |  | –/4/25 | –/0.4/0.6 | ≤100 | –/0.2/0.5 | ≤36 |  |  |  |  | 5/6 | 0 |
@@ -5622,47 +5622,47 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 
 | MPN | Maker | Package | CTR % | at mA | VCEO V | IF on mA | VCC V | fc kHz | Viso kV | JLC | req | models |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `6N137S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | 5 |  | 5/7 | 0 |
-| `EL2601S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | 5 |  | 5/7 | 0 |
-| `EL2611S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | 5 |  | 5/7 | 0 |
-| `EL357N(A)(TA)-G` | Everlight Electronics | SOP-4 | 80/–/160 | 5 | ≤80 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `EL357N(B)(TA)-G` | Everlight Electronics | SOP-4 | 130/–/260 | 5 | ≤80 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `EL357N(C)(TA)-G` | Everlight Electronics | SOP-4 | 200/–/400 | 5 | ≤80 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `EL357N(D)(TA)-G` | Everlight Electronics | SOP-4 | 300/–/600 | 5 | ≤80 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `EL357N(E)(TA)-G` | Everlight Electronics | SOP-4 | 100/–/200 | 5 | ≤80 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `EL357N(F)(TA)-G` | Everlight Electronics | SOP-4 | 150/–/300 | 5 | ≤80 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `EL817(A)` | Everlight Electronics | DIP-4 | 80/–/160 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817(B)` | Everlight Electronics | DIP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817(C)` | Everlight Electronics | DIP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817(D)` | Everlight Electronics | DIP-4 | 300/–/600 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817S1(A)(TU)` | Everlight Electronics | DIP-4 gull wing | 80/–/160 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817S1(B)(TU)` | Everlight Electronics | DIP-4 gull wing | 130/–/260 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817S1(C)(TU)` | Everlight Electronics | DIP-4 gull wing | 200/–/400 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817S1(D)(TU)` | Everlight Electronics | DIP-4 gull wing | 300/–/600 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817S1(X)(TU)` | Everlight Electronics | DIP-4 gull wing | 100/–/200 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `EL817S1(Y)(TU)` | Everlight Electronics | DIP-4 gull wing | 150/–/300 | 5 | ≤35 |  |  | 80 | 5 |  | 7/7 | 0 |
-| `H11L1S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤1.6 | 3/–/15 |  | 5 |  | 5/7 | 0 |
-| `H11L2S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤10 | 3/–/15 |  | 5 |  | 5/7 | 0 |
-| `H11L3S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤5 | 3/–/15 |  | 5 |  | 5/7 | 0 |
-| `6N138S-TA1-L` | Lite-On Technology | DIP-8 gull wing | 300/1600/2600 | 1.6 |  |  | 4.5/–/5.5 |  | 5 |  | 5/7 | 0 |
-| `6N139S-TA1-L` | Lite-On Technology | DIP-8 gull wing | 400/2000/5000 | 0.5 |  |  | 4.5/–/5.5 |  | 5 |  | 5/7 | 0 |
-| `LTV-217-A-G` | Lite-On Technology | SSOP-4 | 80/–/160 | 5 | ≤70 |  |  |  | 3 |  | 6/7 | 0 |
-| `LTV-217-B-G` | Lite-On Technology | SSOP-4 | 130/–/260 | 5 | ≤70 |  |  |  | 3 |  | 6/7 | 0 |
-| `LTV-217-C-G` | Lite-On Technology | SSOP-4 | 200/–/400 | 5 | ≤70 |  |  |  | 3 |  | 6/7 | 0 |
-| `LTV-217-D-G` | Lite-On Technology | SSOP-4 | 300/–/600 | 5 | ≤70 |  |  |  | 3 |  | 6/7 | 0 |
-| `LTV-352T` | Lite-On Technology | SOP-4 | 1000/5000/– | 1 | ≤300 |  |  | 1/7/– | 3.75 |  | 6/7 | 0 |
-| `LTV-357T-TP-A-G` | Lite-On Technology | SOP-4 | 80/–/160 | 5 | ≤35 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `LTV-357T-TP-B-G` | Lite-On Technology | SOP-4 | 130/–/260 | 5 | ≤35 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `LTV-357T-TP-C-G` | Lite-On Technology | SOP-4 | 200/–/400 | 5 | ≤35 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `LTV-357T-TP-D-G` | Lite-On Technology | SOP-4 | 300/–/600 | 5 | ≤35 |  |  |  | 3.75 |  | 6/7 | 0 |
-| `LTV-817-A` | Lite-On Technology | DIP-4 | 80/–/160 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `LTV-817-B` | Lite-On Technology | DIP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `LTV-817-C` | Lite-On Technology | DIP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `LTV-817-D` | Lite-On Technology | DIP-4 | 300/–/600 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `LTV-817S-TA1-A` | Lite-On Technology | DIP-4 gull wing | 80/–/160 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `LTV-817S-TA1-B` | Lite-On Technology | DIP-4 gull wing | 130/–/260 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `LTV-817S-TA1-C` | Lite-On Technology | DIP-4 gull wing | 200/–/400 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `LTV-817S-TA1-D` | Lite-On Technology | DIP-4 gull wing | 300/–/600 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
+| `6N137S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | ≥5 |  | 5/7 | 0 |
+| `EL2601S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | ≥5 |  | 5/7 | 0 |
+| `EL2611S1(TA)` | Everlight Electronics | DIP-8 gull wing |  |  |  | –/2.5/5 |  |  | ≥5 |  | 5/7 | 0 |
+| `EL357N(A)(TA)-G` | Everlight Electronics | SOP-4 | 80/–/160 | 5 | ≤80 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `EL357N(B)(TA)-G` | Everlight Electronics | SOP-4 | 130/–/260 | 5 | ≤80 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `EL357N(C)(TA)-G` | Everlight Electronics | SOP-4 | 200/–/400 | 5 | ≤80 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `EL357N(D)(TA)-G` | Everlight Electronics | SOP-4 | 300/–/600 | 5 | ≤80 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `EL357N(E)(TA)-G` | Everlight Electronics | SOP-4 | 100/–/200 | 5 | ≤80 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `EL357N(F)(TA)-G` | Everlight Electronics | SOP-4 | 150/–/300 | 5 | ≤80 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `EL817(A)` | Everlight Electronics | DIP-4 | 80/–/160 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817(B)` | Everlight Electronics | DIP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817(C)` | Everlight Electronics | DIP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817(D)` | Everlight Electronics | DIP-4 | 300/–/600 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817S1(A)(TU)` | Everlight Electronics | DIP-4 gull wing | 80/–/160 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817S1(B)(TU)` | Everlight Electronics | DIP-4 gull wing | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817S1(C)(TU)` | Everlight Electronics | DIP-4 gull wing | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817S1(D)(TU)` | Everlight Electronics | DIP-4 gull wing | 300/–/600 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817S1(X)(TU)` | Everlight Electronics | DIP-4 gull wing | 100/–/200 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `EL817S1(Y)(TU)` | Everlight Electronics | DIP-4 gull wing | 150/–/300 | 5 | ≤35 |  |  | 80 | ≥5 |  | 7/7 | 0 |
+| `H11L1S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤1.6 | 3/–/15 |  | ≥5 |  | 5/7 | 0 |
+| `H11L2S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤10 | 3/–/15 |  | ≥5 |  | 5/7 | 0 |
+| `H11L3S1(TA)` | Everlight Electronics | DIP-6 gull wing |  |  |  | ≤5 | 3/–/15 |  | ≥5 |  | 5/7 | 0 |
+| `6N138S-TA1-L` | Lite-On Technology | DIP-8 gull wing | 300/1600/2600 | 1.6 |  |  | 4.5/–/5.5 |  | ≥5 |  | 5/7 | 0 |
+| `6N139S-TA1-L` | Lite-On Technology | DIP-8 gull wing | 400/2000/5000 | 0.5 |  |  | 4.5/–/5.5 |  | ≥5 |  | 5/7 | 0 |
+| `LTV-217-A-G` | Lite-On Technology | SSOP-4 | 80/–/160 | 5 | ≤70 |  |  |  | ≥3 |  | 6/7 | 0 |
+| `LTV-217-B-G` | Lite-On Technology | SSOP-4 | 130/–/260 | 5 | ≤70 |  |  |  | ≥3 |  | 6/7 | 0 |
+| `LTV-217-C-G` | Lite-On Technology | SSOP-4 | 200/–/400 | 5 | ≤70 |  |  |  | ≥3 |  | 6/7 | 0 |
+| `LTV-217-D-G` | Lite-On Technology | SSOP-4 | 300/–/600 | 5 | ≤70 |  |  |  | ≥3 |  | 6/7 | 0 |
+| `LTV-352T` | Lite-On Technology | SOP-4 | 1000/5000/– | 1 | ≤300 |  |  | 1/7/– | ≥3.75 |  | 6/7 | 0 |
+| `LTV-357T-TP-A-G` | Lite-On Technology | SOP-4 | 80/–/160 | 5 | ≤35 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `LTV-357T-TP-B-G` | Lite-On Technology | SOP-4 | 130/–/260 | 5 | ≤35 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `LTV-357T-TP-C-G` | Lite-On Technology | SOP-4 | 200/–/400 | 5 | ≤35 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `LTV-357T-TP-D-G` | Lite-On Technology | SOP-4 | 300/–/600 | 5 | ≤35 |  |  |  | ≥3.75 |  | 6/7 | 0 |
+| `LTV-817-A` | Lite-On Technology | DIP-4 | 80/–/160 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-817-B` | Lite-On Technology | DIP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-817-C` | Lite-On Technology | DIP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-817-D` | Lite-On Technology | DIP-4 | 300/–/600 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-817S-TA1-A` | Lite-On Technology | DIP-4 gull wing | 80/–/160 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-817S-TA1-B` | Lite-On Technology | DIP-4 gull wing | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-817S-TA1-C` | Lite-On Technology | DIP-4 gull wing | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `LTV-817S-TA1-D` | Lite-On Technology | DIP-4 gull wing | 300/–/600 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
 | `CNY171SR2M` | onsemi | DIP-6 gull wing | 40/–/80 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
 | `CNY172SR2M` | onsemi | DIP-6 gull wing | 63/–/125 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
 | `CNY173SR2M` | onsemi | DIP-6 gull wing | 100/–/200 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
@@ -5681,18 +5681,18 @@ Keys: parts index, part list, JLCPCB basic parts, JLC extended parts, JLC prefer
 | `FODM8801BR2` | onsemi | SSOP-4 | 130/195/260 | 1 | ≤75 |  |  |  | ≥3.75 |  | 7/7 | 0 |
 | `FODM8801CR2` | onsemi | SSOP-4 | 200/300/400 | 1 | ≤75 |  |  |  | ≥3.75 |  | 7/7 | 0 |
 | `H11A1SR2M` | onsemi | DIP-6 gull wing | ≥50 | 10 | ≤30 |  |  |  | ≥4.17 |  | 7/7 | 0 |
-| `H11L1SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤1.6 | 3/–/15 |  | 4.17 |  | 7/7 | 0 |
-| `H11L2SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 | 3/–/15 |  | 4.17 |  | 7/7 | 0 |
-| `H11L3SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 | 3/–/15 |  | 4.17 |  | 7/7 | 0 |
+| `H11L1SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤1.6 | 3/–/15 |  | ≥4.17 |  | 7/7 | 0 |
+| `H11L2SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤10 | 3/–/15 |  | ≥4.17 |  | 7/7 | 0 |
+| `H11L3SR2M` | onsemi | DIP-6 gull wing |  |  |  | ≤5 | 3/–/15 |  | ≥4.17 |  | 7/7 | 0 |
 | `MOC8106SR2M` | onsemi | DIP-6 gull wing | 50/–/150 | 10 | ≤70 |  |  |  | ≥4.17 |  | 7/7 | 0 |
-| `PC817X1CSP9F` | Sharp | DIP-4 gull wing | 80/–/160 | 5 | ≤80 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `PC817X2CSP9F` | Sharp | DIP-4 gull wing | 130/–/260 | 5 | ≤80 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `PC817X3CSP9F` | Sharp | DIP-4 gull wing | 200/–/400 | 5 | ≤80 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `PC817X4CSP9F` | Sharp | DIP-4 gull wing | 300/–/600 | 5 | ≤80 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `PC817XNCSP9F` | Sharp | DIP-4 gull wing | 50/–/600 | 5 | ≤80 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `TLP2361(TPL,E` | Toshiba | SOP-6 |  |  |  | –/0.5/1.6 | 2.7/–/5.5 |  | 3.75 |  | 7/7 | 0 |
-| `TLP291-4(GB-TP,E)` | Toshiba | SOP-16 | 100/–/400 | 5 | ≤80 |  |  |  | 2.5 |  | 7/7 | 0 |
-| `TLP291-4(TP,E)` | Toshiba | SOP-16 | 50/–/400 | 5 | ≤80 |  |  |  | 2.5 |  | 7/7 | 0 |
-| `UMW PC817B-S` | UMW | SOP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `UMW PC817C-S` | UMW | SOP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
-| `UMW PC817D-S` | UMW | SOP-4 | 300/–/600 | 5 | ≤35 |  |  | 80 | 5 |  | 6/7 | 0 |
+| `PC817X1CSP9F` | Sharp | DIP-4 gull wing | 80/–/160 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `PC817X2CSP9F` | Sharp | DIP-4 gull wing | 130/–/260 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `PC817X3CSP9F` | Sharp | DIP-4 gull wing | 200/–/400 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `PC817X4CSP9F` | Sharp | DIP-4 gull wing | 300/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `PC817XNCSP9F` | Sharp | DIP-4 gull wing | 50/–/600 | 5 | ≤80 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `TLP2361(TPL,E` | Toshiba | SOP-6 |  |  |  | –/0.5/1.6 | 2.7/–/5.5 |  | ≥3.75 |  | 7/7 | 0 |
+| `TLP291-4(GB-TP,E)` | Toshiba | SOP-16 | 100/–/400 | 5 | ≤80 |  |  |  | ≥2.5 |  | 7/7 | 0 |
+| `TLP291-4(TP,E)` | Toshiba | SOP-16 | 50/–/400 | 5 | ≤80 |  |  |  | ≥2.5 |  | 7/7 | 0 |
+| `UMW PC817B-S` | UMW | SOP-4 | 130/–/260 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `UMW PC817C-S` | UMW | SOP-4 | 200/–/400 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |
+| `UMW PC817D-S` | UMW | SOP-4 | 300/–/600 | 5 | ≤35 |  |  | 80 | ≥5 |  | 6/7 | 0 |

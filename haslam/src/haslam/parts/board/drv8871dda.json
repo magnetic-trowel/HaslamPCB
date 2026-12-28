@@ -3,8 +3,9 @@
  "mpn": "DRV8871DDA",
  "manufacturer": "Texas Instruments",
  "class": "driver",
+ "function": "motor driver",
  "status": "board record",
- "match": "(?i)^DRV8871",
+ "match": "DRV8871(?![0-9])",
  "library": "drv8871.pdf",
  "sources": [
   {
@@ -29,9 +30,15 @@
    "src": "ds",
    "loc": "p. 4, 6.4 Thermal Information"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 53.1,
    "cond": "RthetaJC(top); RthetaJC(bot) = 2.7",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.7,
+   "cond": "RthetaJC(bottom)",
    "src": "ds",
    "loc": "p. 4, 6.4 Thermal Information"
   },
@@ -50,15 +57,15 @@
   },
   "supply_A": {
    "typ": 0.003,
-   "cond": "VM operating supply current, VM = 12 V (excludes motor current)",
+   "cond": "IVM VM operating supply current, VM = 12 V: typ 3 mA",
    "src": "ds",
-   "loc": "p. 5, 6.5 Electrical Characteristics"
+   "loc": "p. 5, electrical characteristics"
   },
   "supply_max_A": {
-   "max": 3.5,
-   "cond": "Output current (100% duty cycle) absolute max; peak up to 3.6 A in features; OCP trip 3.7/4.5/6.4 A min/typ/max",
+   "max": 0.01,
+   "cond": "IVM VM operating supply current, VM = 12 V: max 10 mA",
    "src": "ds",
-   "loc": "p. 3, 6.1 Absolute Maximum Ratings"
+   "loc": "p. 5, electrical characteristics"
   },
   "switch_high_side_mohm": {
    "typ": 307.0,
@@ -81,6 +88,17 @@
    "loc": "p. 3, 6.1 Absolute Maximum Ratings"
   }
  },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own."
+  }
+ ],
  "notes": [
   "I_supply_max_A is the output current rating, since motor current is load-defined; the driver's own supply current is the 3 mA typ / 10 mA max row. The row labels high/low for the two RDS(ON) lines were inferred from their order (text extraction dropped the labels)."
  ]

@@ -79,9 +79,15 @@
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 16.1,
    "cond": "NDE, case top; 1.1 at the tab",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.1,
+   "cond": "NDE, at the tab",
    "src": "ds",
    "loc": "p. 5 thermal data"
   },
@@ -224,7 +230,8 @@
    "cond": "typ 25 C, max over temperature",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2940IMP-10/NOPB"
   },
   "dropout_max_vs_current": {
    "x": "iout_A",
@@ -242,7 +249,8 @@
    "cond": "typ 25 C, max over temperature",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2940IMP-10/NOPB"
   },
   "ground_current_vs_current": {
    "x": "iout_A",
@@ -260,7 +268,8 @@
    "cond": "0.005: VIN VOUT + 2 V to 26 V, typ 25 C, max over temperature; 1: VIN VOUT + 5 V, typ 25 C, max over temperature",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2940IMP-10/NOPB"
   },
   "ground_current_max_vs_current": {
    "x": "iout_A",
@@ -278,14 +287,15 @@
    "cond": "0.005: VIN VOUT + 2 V to 26 V, typ 25 C, max over temperature; 1: VIN VOUT + 5 V, typ 25 C, max over temperature",
    "src": "ds",
    "loc": "p. 5 electrical characteristics table",
-   "method": "table"
+   "method": "table",
+   "same_as": "LM2940IMP-10/NOPB"
   },
   "esr_max_vs_current": {
    "x": "iout_A",
    "y": "esr_ohm",
    "points": [
     [
-     0,
+     0.0,
      1.0
     ],
     [
@@ -293,11 +303,19 @@
      1.0
     ],
     [
+     0.152,
+     1.552
+    ],
+    [
+     0.1733,
+     2.08
+    ],
+    [
      0.2,
      3.0
     ],
     [
-     1,
+     1.0,
      3.0
     ]
    ],
@@ -305,14 +323,15 @@
    "src": "ds",
    "loc": "p. 16 Figure 27 output capacitor ESR limits",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "LM2940IMP-10/NOPB"
   },
   "esr_min_vs_current": {
    "x": "iout_A",
    "y": "esr_ohm",
    "points": [
     [
-     0,
+     0.0,
      0.1
     ],
     [
@@ -320,11 +339,23 @@
      0.1
     ],
     [
+     0.1487,
+     0.05991
+    ],
+    [
+     0.1692,
+     0.04155
+    ],
+    [
+     0.1856,
+     0.03101
+    ],
+    [
      0.2,
      0.024
     ],
     [
-     1,
+     1.0,
      0.024
     ]
    ],
@@ -332,7 +363,8 @@
    "src": "ds",
    "loc": "p. 16 Figure 27 output capacitor ESR limits",
    "method": "digitized",
-   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "LM2940IMP-10/NOPB"
   },
   "psrr_vs_frequency_model": {
    "x": "frequency_Hz",
@@ -378,7 +410,8 @@
    "cond": "closed form of the two RC sections of the model, no load dependence; the model input filter and output network, which matter above 10 kHz, are left out",
    "src": "model",
    "loc": "LM2940-N_12P0_TRANS.LIB: RINP, C_C1, PSRR*RINP, C_C2",
-   "method": "computed"
+   "method": "computed",
+   "same_as": "LM2940IMP-12/NOPB"
   }
  },
  "models": [

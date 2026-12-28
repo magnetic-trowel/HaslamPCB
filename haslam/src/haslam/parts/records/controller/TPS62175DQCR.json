@@ -4,12 +4,16 @@
  "manufacturer": "Texas Instruments",
  "class": "controller",
  "status": "research record",
- "summary": "TPS62175DQCR: 4.75-28 V input, 500 mA synchronous step-down converter with integrated 850/320 mohm switches, 1 MHz on time that follows VOUT/VIN (DCS-Control), power save and 4.8 uA sleep mode, 0.8 V reference, internal compensation, WSON-10 (DQC), 2 x 3 mm, exposed pad.",
+ "summary": "TPS62175DQCR: 4.75-28 V input, 500 mA synchronous step-down converter with integrated 850/320 mohm switches, 1 MHz on time that follows VOUT/VIN (DCS-Control), power save and 4.8 uA sleep mode, 0.8 V reference, internal compensation, WSON-10 (DQC0010A).",
  "family": "TPS62175 (adjustable) and TPS62177 (fixed 3.3 V), one data sheet",
  "variants": [
   {
    "mpn": "TPS62175DQCR",
    "note": "this record"
+  },
+  {
+   "mpn": "TPS62177DQCR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -62,25 +66,25 @@
   },
   "theta_ja_K_W": {
    "typ": 61.6,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 65.5,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 22.5,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
-  "theta_jc_bot_K_W": {
+  "theta_jc_K_W": {
    "typ": 5.3,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
@@ -188,6 +192,13 @@
    "src": "ds",
    "loc": "p. 5 Specifications"
   },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
   "inductor_uH": {
    "typ": 10.0,
    "cond": "condition of the output accuracy and the typical application",
@@ -208,7 +219,19 @@
    "method": "computed",
    "note": "no tolerance in the data sheet; the electrical table has no switching frequency"
   },
-  "on_time_min_ns": {
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "SW to ground, DC; the upper limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "model_on_time_min_ns": {
    "typ": 90.6,
    "cond": "one-shot of 638.3 pF charged to 667 mV by 4.7 mA",
    "src": "model",
@@ -276,16 +299,16 @@
  ],
  "gaps": [
   {
-   "key": "stock",
-   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet; the vendor model has 90.6 ns, see model_on_time_min_ns"
   },
   {
-   "key": "package.lands_mm",
-   "reason": "the data sheet has no land drawing of the DQC package"
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
   }
  ],
  "package": {
-  "name": "WSON-10 (DQC), 2 x 3 mm, exposed pad",
+  "name": "WSON-10 (DQC0010A)",
   "body_mm": [
    3,
    2,
@@ -302,10 +325,89 @@
    "8": "SLEEP",
    "9": "SW",
    "10": "VOS",
-   "11": "EP"
+   "11": "AGND and PGND (exposed pad)"
   },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    0.0,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -0.95,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    0.95,
+    1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    0.0,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0.95,
+    -0.5,
+    0.5,
+    0.25
+   ],
+   [
+    "10",
+    0.95,
+    -1.0,
+    0.5,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    0.84,
+    2.4
+   ]
+  ],
   "src": "ds",
-  "loc": "pin functions table"
+  "loc": "p. 32 DQC0010A land pattern"
  },
  "ambiguities": [
   {

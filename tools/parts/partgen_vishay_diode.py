@@ -25,7 +25,9 @@ from pathlib import Path
 
 import numpy as np
 
+import figcurves
 import figvec
+from diode_order import VOLTS,misplaced
 import modelcheck
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
@@ -105,7 +107,7 @@ PARTS = {
     models=[('pspice','98299/p_v8pm10.txt','p_v8pm10.txt','PSpice .MODEL cards V8DM10 (25 C) and V8DM10-125 (125 C behaviour with .temp 27), Vishay, Mar 29, 2021')],
     what='100 V 8 A trench MOS barrier Schottky rectifier in SMPC (TO-277A)',family='Vishay V8PM10 (SMPC, TMBS); marking 8M10',
     variants=['V8PM10-M3/I: same part on a 6500-piece 13" reel','V8PM10HM3/H, V8PM10HM3/I: AEC-Q101 qualified'],
-    package=dict(name='SMPC (TO-277A), Vishay outline',body_mm=[4.35,6.15,1.2],pins={'1':'A (anode, right lead)','2':'A (anode, left lead)','3':'K (cathode, large pad)'},
+    package=dict(name='SMPC (TO-277A), Vishay outline',body_mm=[6.15,4.35,1.2],pins={'1':'A (anode, right lead)','2':'A (anode, left lead)','3':'K (cathode, large pad)'},
         lands_mm=[[1,1.04,2.765,1.4,1.27],[2,-1.04,2.765,1.4,1.27],[3,0,-1.04,4.8,4.72]],
         loc='p.4 Mounting Pad Layout: cathode pad 4.80 x 4.72 mm MIN, anode pads 1.40 x 1.27 mm MIN with centres 1.04 mm either side of the centre line, overall 6.80 mm; outline body 4.25-4.35 x 6.05-6.15 x 1.00-1.20 mm',
         note='Drawn as in the data sheet: cathode up, pins 2 and 1 left and right at the bottom. Origin at the centre of the land pattern extent (6.80 mm). The sheet labels the cathode K; 3 is assigned here. Join both anode leads on the board. body_mm lists outline maxima.'),
@@ -239,6 +241,23 @@ def interp(points,xs,logx,logy,span):
     return out
 
 
+def filled(points,drawn,tol):
+    """The curve at round values of x, and between them the points of the line drawn that straight lines from one to the next need to
+    stay within tol of it (figcurves.chords)."""
+    line = []
+    lo,hi = points[0][0],points[-1][0]
+    for q in sorted([tuple(p) for p in points]+[q for q in drawn if lo<q[0]<hi]):
+        if not line or q[0]>line[-1][0]:
+            line.append(q)
+    fixed = {p[0]:p[1] for p in points}
+    line = [(x,fixed.get(x,y)) for x,y in line]
+    at = [k for k,q in enumerate(line) if q[0] in fixed]
+    out = [line[0]]
+    for a,b in zip(at,at[1:]):
+        out += figcurves.chords(line[a:b+1],tol)[1:]
+    return [[sig(x),sig(y)] for x,y in out]
+
+
 def record(mpn,cache):
     f = PARTS[mpn]
     pdf,small = cache/f['pdf'],f.get('small',False)
@@ -277,23 +296,23 @@ def record(mpn,cache):
     grid = [a*10**e for e in range(-5,2) for a in (1,2,3,5)]+[.8,1.5,4,8]
     raw = {}
     for c,t in zip(temps,ts):
-        inv = [(i*unit,v) for v,i in t]
+        inv = [(i*unit,v) for v,i in figcurves.dense(t,figs[n][0])]
         raw[c] = lambda i,inv=inv:interp(inv,[i],True,False,3)[0][1]
         pts = interp(inv,sorted({sig(g,3) for g in grid}),True,False,3)
-        curve('vf_vs_if'+TAG(c),'if_A','vf_V',pts,f'TJ {c} C, typical',place(n,'Typical Forward Characteristics'),read+'about +/- 5 mV')
+        curve('vf_vs_if'+TAG(c),'if_A','vf_V',filled(pts,inv,figcurves.slack(figs[n][0],0,lambda v:VOLTS)),f'TJ {c} C, typical',place(n,'Typical Forward Characteristics'),read+'about +/- 5 mV')
     n,temps,k = f['ir']
     ts = sorted(traces(n,len(temps)),key=lambda t:min(q[1] for q in t))
     vr = p['vrrm_V']['max']
     for c,t in zip(temps,ts):
-        t = [(x if small else x*vr/100,y*k) for x,y in t]
+        t = [(x if small else x*vr/100,y*k) for x,y in figcurves.dense(t,figs[n][0])]
         xs = [v for v in ([1,5,10,20,30,40,50,60,75,80,100] if small else [vr*q/100 for q in range(10,101,10)])]
-        curve('ir_vs_vr'+TAG(c),'vr_V','ir_uA',interp(t,xs,False,True,max(q[0] for q in t)),f'TJ {c} C, typical'+('' if small else f'; x converted from percent of rated VRRM, 100 % = {vr:g} V'),
+        curve('ir_vs_vr'+TAG(c),'vr_V','ir_uA',filled(interp(t,xs,False,True,max(q[0] for q in t)),t,figcurves.slack(figs[n][0],1,lambda y:.03*y,k)),f'TJ {c} C, typical'+('' if small else f'; x converted from percent of rated VRRM, 100 % = {vr:g} V'),
             place(n,'Typical Reverse Characteristics'),read+'about +/- 3 %')
     n = f['cj']
     t, = traces(n,1)
     lin = figs[n][0]['x']=='linear'
     xs = ([0]if lin else [.1,.2,.5])+[1,2,4,5,10,20,30,40,50,60,80,100]
-    pts = interp(t,xs,not lin,not lin,100 if lin else 3)
+    pts = filled(interp(t,xs,not lin,not lin,100 if lin else 3),figcurves.dense(t,figs[n][0]),figcurves.slack(figs[n][0],1,lambda y:.02*y))
     curve('cj_vs_vr','vr_V','cj_pF',pts,'TJ 25 C, 1 MHz, typical',place(n,'Typical Junction Capacitance'),read+'about +/- 2 %')
     fig4 = dict(map(tuple,pts)).get(4)
     if 'cj_pF' not in p:
@@ -309,12 +328,12 @@ def record(mpn,cache):
         n = f['zth']
         ts = [t for t in (x['points'] for x in figs[n][0]['traces'] if x['width']>1)]
         t, = ts
-        pts = interp(t,[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100],True,True,4)
+        pts = filled(interp(t,[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100],True,True,4),figcurves.dense(t,figs[n][0]),figcurves.slack(figs[n][0],1,lambda y:.03*y))
         curve('zth_vs_time','time_s','zth_K_W',pts,'typical transient thermal impedance, junction to ambient',place(n,'Typical Transient Thermal Impedance'),read+'about +/- 3 %')
     if 'surge' in f:
         n,_ = f['surge']
         t = max((x['points'] for x in figs[n][0]['traces']),key=len)
-        curve('ifsm_vs_cycles','cycles_count','ifsm_A',interp(t,[1,2,5,10,20,50,100],True,False,2),'maximum non-repetitive peak forward surge current, 50 Hz',place(n,'Maximum Non-Repetitive Peak Forward Surge Current'),read+'about +/- 1 %')
+        curve('ifsm_vs_cycles','cycles_count','ifsm_A',filled(interp(t,[1,2,5,10,20,50,100],True,False,2),figcurves.dense(t,figs[n][0]),figcurves.slack(figs[n][0],1,lambda y:.01*y)),'maximum non-repetitive peak forward surge current, 50 Hz',place(n,'Maximum Non-Repetitive Peak Forward Surge Current'),read+'about +/- 1 %')
     # the straight-line forward model the converter solver wants
     lo,hi = f['fit']
     hot = max((c for c in raw if 25<c<=125),default=None)
@@ -429,7 +448,7 @@ def main(argv=None):
     for mpn in PARTS if 'all' in a.part else a.part:
         rec = record(mpn,a.cache)
         path = a.out/partlib.filename(mpn)
-        problems = partlib.check(modelcheck.state(rec),path)
+        problems = partlib.check(modelcheck.state(rec),path)+misplaced(rec['curves'])
         if problems:
             raise SystemExit(f'{mpn}: {problems}')
         partlib.write(path,rec)

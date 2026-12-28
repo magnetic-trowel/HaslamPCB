@@ -232,7 +232,7 @@ def _sync_evidence(s, parts, intent):
         if value[1] <= 0:
             raise ValueError(f"parts.{ref}.R_on_ohm must be positive")
         return value[0], f"parts.{ref}.R_on_ohm nominal"
-    table = lookup(" ".join(str(part.get(k) or "") for k in ("value", "lib_id")))
+    table = lookup(" ".join(str(part.get(k) or "") for k in ("value", "lib_id")), value=str(part.get("value") or ""))
     if "r_on_ohm" in table:
         return table["r_on_ohm"][0], f"{ref} part table nominal"
     return None

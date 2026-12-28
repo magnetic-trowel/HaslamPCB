@@ -14,6 +14,38 @@
   {
    "mpn": "TPS62A02ADRLR",
    "note": "own record"
+  },
+  {
+   "mpn": "TPS62A01DRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A01PDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A02PDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A02NDRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A01ADRLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A01APDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A02APDDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62A02NADRLR",
+   "note": "own record"
   }
  ],
  "sources": [
@@ -176,6 +208,13 @@
    "src": "ds",
    "loc": "p. 6 Specifications"
   },
+  "sw_abs_max_V": {
+   "min": -3.0,
+   "max": 10.0,
+   "cond": "SW, AC, less than 10 ns while switching; DC -0.3 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
   "current_limit_valley_A": {
    "typ": 4.2,
    "cond": "low side, DRL version",
@@ -185,31 +224,31 @@
   },
   "theta_ja_K_W": {
    "typ": 157.3,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jc_top_K_W": {
    "typ": 92.2,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "theta_jb_K_W": {
    "typ": 45.6,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "psi_jt_K_W": {
    "typ": 4.0,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 4 Thermal Information"
   },
   "psi_jb_K_W": {
    "typ": 45.0,
-   "cond": "JEDEC board",
+   "cond": "board not stated in the sheet",
    "src": "ds",
    "loc": "p. 5 Thermal Information"
   },
@@ -224,6 +263,12 @@
    "cond": "VOUT 1.8 V or more; 22 uF from 1.2 V, 44 uF below 1.2 V",
    "src": "ds",
    "loc": "p. 4 Specifications"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
   },
   "model_reference_V": {
    "typ": 0.6,
@@ -323,8 +368,8 @@
    "src": "ds",
    "loc": "p. 5 fSW; p. 8 overview",
    "method": "text",
-   "check": "2400 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 150 ns without the switch and diode drops (computed)",
-   "set_by": "fixed"
+   "set_by": "fixed",
+   "check": "2400 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 150 ns without the switch and diode drops (computed)"
   },
   "output_setting": {
    "expr": "V_OUT = 0.6 V*(1 + R1/R2); R2 at most 100 kohm (R1 from V_OUT to FB, R2 from FB to ground)",

@@ -4,7 +4,7 @@
  "manufacturer": "onsemi",
  "class": "controller",
  "status": "board record",
- "match": "(?i)^LM2576",
+ "match": "(?i)^LM2576(?!HV)",
  "library": "lm2576.pdf",
  "sources": [
   {
@@ -29,9 +29,15 @@
    "src": "ds",
    "loc": "p. 4, Thermal Information"
   },
-  "theta_jc_K_W": {
+  "theta_jc_top_K_W": {
    "typ": 41.2,
    "cond": "junction-to-case (top), KC TO-220; 0.4 C/W bottom",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.4,
+   "cond": "junction-to-case (bottom), KC TO-220",
    "src": "ds",
    "loc": "p. 4, Thermal Information"
   },
@@ -42,6 +48,12 @@
    "loc": "p. 4, 6.4 Thermal Information"
   },
   "vin_max_V": {
+   "max": 40,
+   "cond": "supply voltage, LM2576: max 40 V",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "vin_abs_max_V": {
    "max": 45,
    "cond": "maximum supply voltage, LM2576 (LM2576HV 63 V); recommended operating max 40 V",
    "src": "ds",
@@ -93,6 +105,23 @@
    ],
    "says": "theta_jb_K_W: this record holds typ 17.6 (RthetaJB, KC (TO-220) 5 pins, JEDEC board (KTT TO-263: 22.4)); the full record of LM2576S-12_NOPB, LM2576S-3.3_NOPB, LM2576S-5.0_NOPB, LM2576S-ADJ_NOPB holds typ 22.4 (TO-263).",
    "used": "the value of the version or package its condition names; the full record of the ordered part is exact."
+  },
+  {
+   "kind": "variant",
+   "keys": [
+    "vout_V"
+   ],
+   "says": "vout_V: this record holds the 5 V version; the full records of LM2576D2TR4-3.3G, LM2576D2TR4-012G and LM2576D2T-15G hold 3.3, 12 and 15 V.",
+   "used": "the 5 V version; the full record of each order code holds its own."
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "theta_jc_top_K_W",
+    "theta_jc_K_W"
+   ],
+   "says": "theta_jc_top_K_W: this record holds 41.2 (to the top of the case, TO-220, Texas Instruments sheet); onsemi's own sheet for the LM2576 gives 5.0 to the case for TO-220 and D2PAK (LM2576/D Rev. 11 p. 2), without saying which side. theta_jc_K_W: this record holds 0.4 (junction-to-case (bottom), KC TO-220).",
+   "used": "the value to the top of the case; the full records of the onsemi order codes hold 5.0."
   }
  ],
  "notes": [

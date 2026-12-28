@@ -388,10 +388,10 @@
    "src": "ds",
    "loc": "p.1, PDSM"
   },
-  "tj_max_C": {
+  "tj_abs_max_C": {
    "min": -55,
    "max": 150,
-   "cond": "junction and storage temperature range",
+   "cond": "junction temperature and storage temperature range, maximum ratings",
    "src": "ds",
    "loc": "p.1, TJ, TSTG"
   },
@@ -522,7 +522,8 @@
    "src": "ds",
    "loc": "p.3 Figure 4: On-Resistance vs. Junction Temperature",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "the 4.5 V and 10 V traces lie within 0.022 of each other; the 4.5 V label arrow comes from below, so this is taken as the lower trace (assignment uncertain)"
+   "note": "the 4.5 V and 10 V traces lie within 0.022 of each other; the 4.5 V label arrow comes from below, so this is taken as the lower trace (assignment uncertain); the sheet of AON6264E (for ID 20 A) prints the same drawing; at most one of these conditions belongs to it",
+   "same_as": "AON6264E"
   },
   "rds_on_vs_temperature_10V": {
    "x": "temperature_C",
@@ -558,7 +559,8 @@
    "src": "ds",
    "loc": "p.3 Figure 4: On-Resistance vs. Junction Temperature",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "upper trace (the 10 V label arrow comes from above). EC 10 V: 12.5/7.7 = 1.623 at 125 °C (typ), 15.5/9.5 = 1.632 (max)"
+   "note": "upper trace (the 10 V label arrow comes from above). EC 10 V: 12.5/7.7 = 1.623 at 125 °C (typ), 15.5/9.5 = 1.632 (max); the sheet of AON6264E (for ID 20 A) prints the same drawing; at most one of these conditions belongs to it",
+   "same_as": "AON6264E"
   },
   "rds_on_vs_id_4V5": {
    "x": "id_A",
@@ -812,7 +814,8 @@
    "src": "ds",
    "loc": "p.3 Figure 5: On-Resistance vs. Gate-Source Voltage",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "trace points outside the frame omitted"
+   "note": "trace points outside the frame omitted",
+   "same_as": "AON6264E"
   },
   "rds_on_vs_vgs_125C": {
    "x": "vgs_V",
@@ -924,7 +927,8 @@
    "src": "ds",
    "loc": "p.3 Figure 5: On-Resistance vs. Gate-Source Voltage",
    "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
-   "note": "trace points outside the frame omitted"
+   "note": "trace points outside the frame omitted",
+   "same_as": "AO4264E"
   },
   "body_diode_25C": {
    "x": "vsd_V",
@@ -935,80 +939,216 @@
      1e-05
     ],
     [
-     0.440978,
-     3e-05
+     0.4141,
+     1.049e-05
     ],
     [
-     0.472942,
-     0.0001
+     0.4189,
+     1.264e-05
     ],
     [
-     0.500977,
-     0.0003
+     0.4246,
+     1.584e-05
     ],
     [
-     0.532941,
-     0.000999
+     0.4314,
+     2.072e-05
     ],
     [
-     0.561976,
-     0.002999
+     0.4397,
+     2.861e-05
     ],
     [
-     0.592964,
-     0.010002
+     0.4448,
+     3.471e-05
     ],
     [
-     0.621951,
-     0.02998
+     0.4515,
+     4.463e-05
     ],
     [
-     0.65394,
-     0.09996
+     0.4583,
+     5.763e-05
     ],
     [
-     0.672923,
-     0.19986
+     0.4664,
+     7.817e-05
     ],
     [
-     0.684975,
-     0.299743
+     0.4716,
+     9.522e-05
     ],
     [
-     0.721942,
-     0.999395
+     0.4766,
+     0.0001152
     ],
     [
-     0.747952,
-     1.998201
+     0.4835,
+     0.0001514
     ],
     [
-     0.763958,
-     2.999245
+     0.4915,
+     0.0002071
     ],
     [
-     0.775962,
-     4.000062
+     0.4961,
+     0.0002485
     ],
     [
-     0.785942,
-     4.997441
+     0.5022,
+     0.0003147
     ],
     [
-     0.793921,
-     5.996723
+     0.5101,
+     0.0004242
     ],
     [
-     0.800924,
-     6.9927
+     0.5183,
+     0.0005762
     ],
     [
-     0.807927,
-     7.997767
+     0.5237,
+     0.0007065
     ],
     [
-     0.813953,
-     8.993659
+     0.5291,
+     0.0008634
+    ],
+    [
+     0.5367,
+     0.001151
+    ],
+    [
+     0.5451,
+     0.001583
+    ],
+    [
+     0.5499,
+     0.001893
+    ],
+    [
+     0.5558,
+     0.002374
+    ],
+    [
+     0.562,
+     0.002998
+    ],
+    [
+     0.5709,
+     0.00424
+    ],
+    [
+     0.5762,
+     0.005199
+    ],
+    [
+     0.5814,
+     0.006381
+    ],
+    [
+     0.5879,
+     0.008214
+    ],
+    [
+     0.5967,
+     0.01152
+    ],
+    [
+     0.6015,
+     0.01383
+    ],
+    [
+     0.6074,
+     0.01731
+    ],
+    [
+     0.6145,
+     0.02266
+    ],
+    [
+     0.6233,
+     0.03149
+    ],
+    [
+     0.6287,
+     0.0386
+    ],
+    [
+     0.6343,
+     0.04775
+    ],
+    [
+     0.6414,
+     0.06233
+    ],
+    [
+     0.6493,
+     0.08394
+    ],
+    [
+     0.655,
+     0.1037
+    ],
+    [
+     0.6611,
+     0.1299
+    ],
+    [
+     0.668,
+     0.167
+    ],
+    [
+     0.6768,
+     0.2288
+    ],
+    [
+     0.6885,
+     0.3363
+    ],
+    [
+     0.6959,
+     0.4304
+    ],
+    [
+     0.7039,
+     0.5605
+    ],
+    [
+     0.7161,
+     0.8319
+    ],
+    [
+     0.7245,
+     1.076
+    ],
+    [
+     0.7346,
+     1.422
+    ],
+    [
+     0.7453,
+     1.862
+    ],
+    [
+     0.7605,
+     2.748
+    ],
+    [
+     0.7704,
+     3.498
+    ],
+    [
+     0.7837,
+     4.741
+    ],
+    [
+     0.7958,
+     6.238
+    ],
+    [
+     0.8188,
+     9.806
     ],
     [
      0.819931,
@@ -1019,7 +1159,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.3 Figure 6: Body-Diode Characteristics (log IS 1e-5 to 10 A)",
-   "uncertainty": "trace vertices on the log current axis; about ±0.005 V"
+   "uncertainty": "line read from the vector drawing (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.7 % of the frame height; straight lines between the points stay within 2 % of the value",
+   "same_as": "AO4264E"
   },
   "body_diode_125C": {
    "x": "vsd_V",
@@ -1030,80 +1171,212 @@
      1e-05
     ],
     [
-     0.201982,
-     3e-05
+     0.1655,
+     1.049e-05
     ],
     [
-     0.24295,
-     0.0001
+     0.1719,
+     1.264e-05
     ],
     [
-     0.280964,
-     0.0003
+     0.1797,
+     1.584e-05
     ],
     [
-     0.320956,
-     0.000999
+     0.1891,
+     2.072e-05
     ],
     [
-     0.35897,
-     0.002999
+     0.2003,
+     2.861e-05
     ],
     [
-     0.400986,
-     0.010002
+     0.2069,
+     3.471e-05
     ],
     [
-     0.438977,
-     0.02998
+     0.2137,
+     4.242e-05
     ],
     [
-     0.480993,
-     0.09996
+     0.2224,
+     5.476e-05
     ],
     [
-     0.505955,
-     0.19986
+     0.2345,
+     7.817e-05
     ],
     [
-     0.520937,
-     0.299743
+     0.2412,
+     9.522e-05
     ],
     [
-     0.569955,
-     0.999395
+     0.2494,
+     0.0001206
     ],
     [
-     0.600943,
-     1.998201
+     0.2589,
+     0.0001583
     ],
     [
-     0.621951,
-     2.999245
+     0.2698,
+     0.0002167
     ],
     [
-     0.637981,
-     4.000062
+     0.2761,
+     0.0002602
     ],
     [
-     0.649962,
-     4.997441
+     0.2842,
+     0.0003305
     ],
     [
-     0.661966,
-     5.996723
+     0.2925,
+     0.0004242
     ],
     [
-     0.67097,
-     6.9927
+     0.3026,
+     0.0005762
     ],
     [
-     0.679926,
-     7.997767
+     0.316,
+     0.0008634
     ],
     [
-     0.687976,
-     8.993659
+     0.3257,
+     0.001151
+    ],
+    [
+     0.3367,
+     0.001583
+    ],
+    [
+     0.3429,
+     0.001893
+    ],
+    [
+     0.3508,
+     0.002374
+    ],
+    [
+     0.3606,
+     0.003148
+    ],
+    [
+     0.371,
+     0.00424
+    ],
+    [
+     0.3781,
+     0.005199
+    ],
+    [
+     0.3853,
+     0.006381
+    ],
+    [
+     0.3941,
+     0.008214
+    ],
+    [
+     0.4059,
+     0.01152
+    ],
+    [
+     0.4122,
+     0.01383
+    ],
+    [
+     0.42,
+     0.01731
+    ],
+    [
+     0.4293,
+     0.02266
+    ],
+    [
+     0.4407,
+     0.03149
+    ],
+    [
+     0.4478,
+     0.0386
+    ],
+    [
+     0.4552,
+     0.04775
+    ],
+    [
+     0.4644,
+     0.06233
+    ],
+    [
+     0.4749,
+     0.08394
+    ],
+    [
+     0.4886,
+     0.1239
+    ],
+    [
+     0.4981,
+     0.1608
+    ],
+    [
+     0.5093,
+     0.219
+    ],
+    [
+     0.5256,
+     0.3363
+    ],
+    [
+     0.5355,
+     0.4304
+    ],
+    [
+     0.5462,
+     0.5605
+    ],
+    [
+     0.5603,
+     0.7907
+    ],
+    [
+     0.5699,
+     0.9982
+    ],
+    [
+     0.5813,
+     1.299
+    ],
+    [
+     0.596,
+     1.797
+    ],
+    [
+     0.6173,
+     2.748
+    ],
+    [
+     0.6305,
+     3.498
+    ],
+    [
+     0.6412,
+     4.245
+    ],
+    [
+     0.662,
+     5.988
+    ],
+    [
+     0.6789,
+     7.86
+    ],
+    [
+     0.6936,
+     9.814
     ],
     [
      0.694979,
@@ -1114,7 +1387,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.3 Figure 6: Body-Diode Characteristics (log IS 1e-5 to 10 A)",
-   "uncertainty": "trace vertices on the log current axis; about ±0.005 V"
+   "uncertainty": "line read from the vector drawing (tools/parts/figvec.py), axes fitted to the grid lines; linear x, logarithmic y; read to 0.7 % of the frame height; straight lines between the points stay within 2 % of the value",
+   "same_as": "AO4264E"
   },
   "gate_charge": {
    "x": "gate_charge_nC",
@@ -1357,7 +1631,9 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.4 Figure 7: Gate-Charge Characteristics; sampled from the trace at fixed charge steps",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "note": "the sheet of AO4264E (for ID 13.5 A) prints the same drawing; at most one of these conditions belongs to it",
+   "same_as": "AO4264E"
   },
   "capacitance_vs_vds": {
    "x": "vds_V",
@@ -1528,7 +1804,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.4 Figure 8: Capacitance Characteristics (linear 0–1500 pF, 0–60 V), Coss trace",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "same_as": "AO4264E"
   },
   "ciss_vs_vds": {
    "x": "vds_V",
@@ -1699,7 +1976,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.4 Figure 8: Capacitance Characteristics (linear 0–1500 pF, 0–60 V), Ciss trace",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "same_as": "AO4264E"
   },
   "crss_vs_vds": {
    "x": "vds_V",
@@ -1870,7 +2148,8 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p.4 Figure 8: Capacitance Characteristics (linear 0–1500 pF, 0–60 V), Crss trace",
-   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale"
+   "uncertainty": "vector path vertices from the PDF figure (pdftocairo SVG) mapped through the plot frame (frame edges = first and last axis ticks); AOS traces are measured data with visible point-to-point noise; reading error about ±0.3 % of full scale",
+   "same_as": "AO4264E"
   }
  },
  "loss_model": {
@@ -1908,6 +2187,10 @@
   {
    "key": "qrr_vs_di_dt",
    "reason": "Qrr and trr only at the single tabulated condition."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
   }
  ],
  "notes": [

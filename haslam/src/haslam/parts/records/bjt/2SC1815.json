@@ -97,7 +97,7 @@
   "tj_max_C": {
    "min": -55.0,
    "max": 150.0,
-   "cond": "",
+   "cond": "junction temperature, maximum ratings; the sheet says neither operating nor absolute maximum",
    "src": "ds",
    "loc": "p. 1 Maximum ratings"
   },
@@ -170,20 +170,24 @@
      363.2
     ],
     [
-     0.0002893,
-     373.9
-    ],
-    [
      0.0004923,
      378.2
     ],
     [
-     0.001426,
-     385.3
+     0.00164,
+     386.1
+    ],
+    [
+     0.007027,
+     394.4
     ],
     [
      0.009305,
      394.3
+    ],
+    [
+     0.03581,
+     387.3
     ],
     [
      0.0463,
@@ -198,24 +202,32 @@
      352.8
     ],
     [
+     0.07669,
+     325.8
+    ],
+    [
      0.08519,
      294.0
     ],
     [
-     0.1085,
-     202.4
+     0.09333,
+     261.2
     ],
     [
-     0.1157,
-     179.1
+     0.1095,
+     198.9
+    ],
+    [
+     0.1204,
+     166.6
     ],
     [
      0.1229,
      160.6
     ],
     [
-     0.1365,
-     130.3
+     0.1376,
+     128.0
     ],
     [
      0.1517,
@@ -226,7 +238,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 hFE - IC",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "hfe_vs_ic": {
    "x": "ic_A",
@@ -237,44 +249,64 @@
      285.1
     ],
     [
-     0.0002894,
-     295.5
+     0.0005506,
+     300.5
     ],
     [
-     0.0004923,
-     299.8
+     0.002051,
+     308.6
     ],
     [
-     0.002426,
-     309.5
+     0.007027,
+     314.3
     ],
     [
-     0.01195,
+     0.01227,
      314.8
+    ],
+    [
+     0.02664,
+     314.6
     ],
     [
      0.05903,
      308.5
     ],
     [
+     0.0638,
+     305.8
+    ],
+    [
      0.07744,
      291.0
+    ],
+    [
+     0.08001,
+     286.2
     ],
     [
      0.09132,
      258.2
     ],
     [
-     0.1135,
-     191.8
+     0.09704,
+     241.2
     ],
     [
-     0.1229,
-     167.3
+     0.1159,
+     185.0
     ],
     [
-     0.1371,
-     136.5
+     0.1184,
+     178.4
+    ],
+    [
+     0.1286,
+     153.7
+    ],
+    [
+     0.141,
+     129.5
     ],
     [
      0.1517,
@@ -285,7 +317,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 hFE - IC",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "vce_sat_vs_ic_100C": {
    "x": "ic_A",
@@ -304,12 +336,32 @@
      0.03939
     ],
     [
+     0.003936,
+     0.03971
+    ],
+    [
      0.008116,
      0.04402
     ],
     [
-     0.02158,
-     0.0624
+     0.01246,
+     0.04976
+    ],
+    [
+     0.02038,
+     0.06086
+    ],
+    [
+     0.02464,
+     0.06617
+    ],
+    [
+     0.04098,
+     0.08619
+    ],
+    [
+     0.07281,
+     0.1267
     ],
     [
      0.1512,
@@ -320,7 +372,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 VCEsat - IC",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "vce_sat_vs_ic": {
    "x": "ic_A",
@@ -339,16 +391,36 @@
      0.03642
     ],
     [
+     0.003938,
+     0.03669
+    ],
+    [
+     0.00812,
+     0.04054
+    ],
+    [
      0.009377,
      0.04188
     ],
     [
-     0.01887,
-     0.05438
+     0.01246,
+     0.04586
+    ],
+    [
+     0.0185,
+     0.05393
+    ],
+    [
+     0.02808,
+     0.06515
     ],
     [
      0.04642,
      0.08615
+    ],
+    [
+     0.08988,
+     0.1407
     ],
     [
      0.1512,
@@ -359,7 +431,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 VCEsat - IC",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "vbe_sat_vs_ic": {
    "x": "ic_A",
@@ -370,48 +442,40 @@
      0.5675
     ],
     [
-     0.0001704,
-     0.5827
+     0.0003336,
+     0.6027
     ],
     [
-     0.0002901,
-     0.5985
-    ],
-    [
-     0.0004936,
-     0.6149
-    ],
-    [
-     0.0008397,
-     0.6322
-    ],
-    [
-     0.001428,
-     0.6505
+     0.0008166,
+     0.6312
     ],
     [
      0.002429,
      0.67
     ],
     [
-     0.004131,
-     0.6909
+     0.003037,
+     0.6787
     ],
     [
-     0.007027,
-     0.7135
+     0.008458,
+     0.7228
     ],
     [
-     0.01563,
-     0.7547
+     0.01649,
+     0.7577
     ],
     [
-     0.02671,
-     0.7863
+     0.02044,
+     0.7699
     ],
     [
-     0.04543,
-     0.8245
+     0.05104,
+     0.8346
+    ],
+    [
+     0.07243,
+     0.8683
     ],
     [
      0.1517,
@@ -422,7 +486,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 VBEsat - IC",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "vbe_sat_vs_ic_100C": {
    "x": "ic_A",
@@ -433,52 +497,48 @@
      0.475
     ],
     [
-     0.0001705,
-     0.4912
+     0.0003247,
+     0.5122
     ],
     [
-     0.0002903,
-     0.5084
+     0.0007727,
+     0.5433
     ],
     [
-     0.0004941,
-     0.5268
-    ],
-    [
-     0.0008404,
-     0.5465
-    ],
-    [
-     0.001429,
-     0.5676
+     0.001598,
+     0.5723
     ],
     [
      0.002429,
      0.5902
     ],
     [
-     0.004131,
-     0.6146
+     0.002794,
+     0.5965
     ],
     [
-     0.007027,
-     0.641
+     0.00761,
+     0.6454
     ],
     [
-     0.01564,
-     0.6869
+     0.01523,
+     0.6853
     ],
     [
-     0.02672,
-     0.7217
+     0.02045,
+     0.7037
     ],
     [
-     0.04542,
-     0.7632
+     0.02972,
+     0.7295
     ],
     [
-     0.08946,
-     0.8379
+     0.05103,
+     0.7739
+    ],
+    [
+     0.05903,
+     0.7875
     ],
     [
      0.1517,
@@ -489,7 +549,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 VBEsat - IC",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "vbe_on_vs_ic_100C": {
    "x": "ic_A",
@@ -500,52 +560,60 @@
      0.4587
     ],
     [
-     0.0001703,
-     0.4746
+     0.0002072,
+     0.4805
     ],
     [
-     0.0002901,
-     0.4906
+     0.0003735,
+     0.4982
     ],
     [
-     0.0004945,
-     0.5066
+     0.0009427,
+     0.5263
     ],
     [
-     0.0008427,
-     0.5228
+     0.001898,
+     0.5483
     ],
     [
-     0.001435,
-     0.5394
-    ],
-    [
-     0.00244,
-     0.5563
+     0.003409,
+     0.5673
     ],
     [
      0.004143,
      0.5737
     ],
     [
-     0.007018,
-     0.5916
+     0.009204,
+     0.6024
     ],
     [
-     0.01208,
-     0.6133
+     0.01766,
+     0.6294
     ],
     [
-     0.01585,
-     0.6246
+     0.02714,
+     0.6492
     ],
     [
-     0.03533,
-     0.6629
+     0.03851,
+     0.6679
+    ],
+    [
+     0.05888,
+     0.6944
+    ],
+    [
+     0.08201,
+     0.7235
     ],
     [
      0.08949,
      0.7342
+    ],
+    [
+     0.1049,
+     0.7586
     ],
     [
      0.1525,
@@ -556,7 +624,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 IC - VBE",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "vbe_on_vs_ic": {
    "x": "ic_A",
@@ -567,52 +635,60 @@
      0.5563
     ],
     [
-     0.0001703,
-     0.5702
+     0.0002131,
+     0.5761
     ],
     [
-     0.0002902,
-     0.5842
+     0.0003841,
+     0.5917
     ],
     [
-     0.0004943,
-     0.5983
+     0.0009684,
+     0.6165
     ],
     [
-     0.0008419,
-     0.6127
+     0.001949,
+     0.636
     ],
     [
-     0.001433,
-     0.6273
-    ],
-    [
-     0.002437,
-     0.6423
+     0.003501,
+     0.6529
     ],
     [
      0.004139,
      0.6578
     ],
     [
-     0.007018,
-     0.6739
+     0.009459,
+     0.6846
     ],
     [
-     0.01208,
-     0.6935
+     0.01863,
+     0.7104
     ],
     [
-     0.02075,
-     0.7148
+     0.0271,
+     0.7266
+    ],
+    [
+     0.04073,
+     0.7473
     ],
     [
      0.0457,
      0.7536
     ],
     [
+     0.0813,
+     0.7938
+    ],
+    [
      0.08869,
      0.8029
+    ],
+    [
+     0.1042,
+     0.8237
     ],
     [
      0.1525,
@@ -623,7 +699,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 IC - VBE",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "ft_vs_ic": {
    "x": "ic_A",
@@ -634,44 +710,32 @@
      50.02
     ],
     [
-     0.0001438,
-     57.4
+     0.0001964,
+     64.59
     ],
     [
-     0.0002068,
-     65.87
+     0.0003488,
+     79.62
     ],
     [
-     0.000298,
-     75.33
+     0.0007192,
+     101.9
     ],
     [
-     0.0003581,
-     80.36
-    ],
-    [
-     0.0004696,
-     88.03
-    ],
-    [
-     0.0008491,
-     109.6
+     0.0009177,
+     113.5
     ],
     [
      0.001426,
      139.0
     ],
     [
-     0.001849,
-     156.7
-    ],
-    [
      0.002402,
      176.2
     ],
     [
-     0.003126,
-     197.4
+     0.003668,
+     210.5
     ],
     [
      0.00408,
@@ -686,36 +750,56 @@
      265.1
     ],
     [
-     0.008644,
-     280.7
+     0.008205,
+     276.9
     ],
     [
      0.01067,
      294.6
     ],
     [
-     0.01469,
-     312.6
+     0.0132,
+     306.9
+    ],
+    [
+     0.01794,
+     322.2
     ],
     [
      0.02163,
      328.0
     ],
     [
+     0.02374,
+     329.3
+    ],
+    [
      0.0286,
      327.9
+    ],
+    [
+     0.0314,
+     325.0
+    ],
+    [
+     0.0477,
+     305.0
     ],
     [
      0.04886,
      303.2
     ],
     [
-     0.05511,
-     286.1
+     0.05234,
+     295.0
     ],
     [
      0.05771,
      274.9
+    ],
+    [
+     0.06237,
+     248.8
     ],
     [
      0.07005,
@@ -726,7 +810,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 fT - IC",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "cib_vs_veb": {
    "x": "veb_V",
@@ -737,28 +821,32 @@
      13.24
     ],
     [
-     0.2232,
-     12.48
+     0.3821,
+     11.83
     ],
     [
-     0.4996,
-     11.44
+     0.5536,
+     11.26
     ],
     [
-     1.108,
-     9.864
+     0.8502,
+     10.49
     ],
     [
-     1.88,
-     8.669
+     1.251,
+     9.58
     ],
     [
-     2.45,
-     8.088
+     2.711,
+     7.863
     ],
     [
-     4.149,
-     6.948
+     3.19,
+     7.515
+    ],
+    [
+     4.682,
+     6.683
     ],
     [
      6.996,
@@ -769,7 +857,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 Cob/Cib - VCB/VEB",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   },
   "cob_vs_vcb": {
    "x": "vcb_V",
@@ -780,40 +868,40 @@
      5.059
     ],
     [
-     0.242,
-     4.655
+     0.3017,
+     4.529
     ],
     [
-     0.4689,
-     4.251
+     0.4881,
+     4.223
     ],
     [
      0.8588,
      3.788
     ],
     [
-     1.263,
-     3.439
+     1.125,
+     3.543
     ],
     [
-     1.857,
-     3.096
+     1.753,
+     3.146
     ],
     [
-     2.723,
-     2.791
+     2.428,
+     2.878
     ],
     [
-     4.486,
-     2.411
+     4.303,
+     2.441
     ],
     [
-     7.381,
-     2.079
+     6.654,
+     2.144
     ],
     [
-     12.14,
-     1.795
+     12.4,
+     1.784
     ],
     [
      20.0,
@@ -824,7 +912,7 @@
    "method": "digitized",
    "src": "ds",
    "loc": "p. 2 Cob/Cib - VCB/VEB",
-   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
   }
  },
  "models": [],

@@ -96,10 +96,10 @@
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
-  "current_limit_A": {
+  "current_short_A": {
    "min": 0.36,
    "typ": 0.4,
-   "cond": "load of 1 ohm",
+   "cond": "into a load of 1 ohm",
    "src": "ds",
    "loc": "p. 3 electrical characteristics table"
   },
@@ -118,7 +118,7 @@
   },
   "theta_jc_K_W": {
    "typ": 25.0,
-   "cond": "SOT-23-5",
+   "cond": "junction to case, SOT-23-5, face not stated",
    "src": "ds",
    "loc": "p. 3 thermal data"
   },
@@ -185,8 +185,24 @@
    "y": "esr_ohm",
    "points": [
     [
-     0,
-     100
+     0.0,
+     100.0
+    ],
+    [
+     0.0125,
+     55.52
+    ],
+    [
+     0.02115,
+     36.94
+    ],
+    [
+     0.03365,
+     20.51
+    ],
+    [
+     0.04327,
+     13.04
     ],
     [
      0.05,
@@ -266,6 +282,10 @@
   {
    "key": "stock",
    "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only current_short_A"
   }
  ]
 }

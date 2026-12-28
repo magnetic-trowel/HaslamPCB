@@ -95,7 +95,7 @@
     1.0
    ]
   ],
-  "loc": "p. 12 \"Suggested Pad Layout\": X 0.35, Y 0.5, C 0.5, X1 1.8, Y1 1.0, Y2 2.3. Pins from p. 2; the pad has no connection inside",
+  "loc": "p. 12 \"Suggested Pad Layout\": X 0.35, Y 0.5, C 0.5, X1 1.8, Y1 1.0, Y2 2.3. Pins from p. 2; the pad has no connection inside; exposed pad: not connected inside, ground plane recommended",
   "pins": {
    "1": "FB",
    "2": "PG",
@@ -105,7 +105,7 @@
    "6": "LX",
    "7": "EN",
    "8": "SGND",
-   "EP": "no connection inside, to the ground plane for heat (exposed pad)"
+   "EP": "GND"
   },
   "src": "ds"
  },
@@ -122,7 +122,7 @@
    "max": 6.0,
    "cond": "input voltage",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics"
+   "loc": "p. 4 absolute maximum ratings"
   },
   "uvlo_V": {
    "typ": 2.4,
@@ -234,7 +234,7 @@
    "max": 150.0,
    "cond": "absolute maximum",
    "src": "ds",
-   "loc": "p. 4 electrical characteristics"
+   "loc": "p. 4 absolute maximum ratings"
   },
   "theta_ja_K_W": {
    "typ": 70.0,
@@ -244,7 +244,7 @@
   },
   "theta_jc_K_W": {
    "typ": 8.2,
-   "cond": "simulated",
+   "cond": "junction to case, simulated",
    "src": "ds",
    "loc": "p. 4 thermal characteristics"
   },
@@ -253,6 +253,24 @@
    "cond": "maximum output current",
    "src": "ds",
    "loc": "p. 1 electrical characteristics"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "cond": "LX, below 20 ns",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 3.0,
+   "cond": "LX, below 20 ns, above the input",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
   }
  },
  "equations": {
@@ -281,6 +299,10 @@
   {
    "key": "efficiency",
    "reason": "The efficiency figure is drawn with markers on a logarithmic axis and was not read."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
   },
   {
    "key": "spice_model",
