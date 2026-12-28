@@ -5,7 +5,7 @@
 Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
-Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time
+Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate, neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru, plane continuum, gnd-fill, fill_layers, router_costs, strip_own, plane_choice, ROOM_SIGMA, first-pass bound, connection share, ConnectionNeed, share by need, censored need, frneed, need-width retry out of time, egress, launches, joint fan-out, CP-SAT launches
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -312,3 +312,24 @@ router current-width change (supply and return current laid at the neck width).
 - **Code:** tag `dead-end/fr-share-by-need` in the fork (b2bf3bd: v4; its parents are v3 486165d, v2 6a06f9f and v1
   8898f96, on branch haslam/first-pass-share-by-need, kept). Host-only: `~/haslam-baselines/experiments/frneed*/`
   (PLAN.md, REPORT.md).
+
+## 7. Pin launches of a converter stage chosen jointly
+
+**No gain (dropped)**, 2026-12-27.
+
+- **Tried:** `stage/egress.py` gives each pin of the controller its launch one after another, so an early pin can take
+  the only way out of a later one. A CP-SAT model chose the launches of all pins at once.
+- **Evidence** (reference charger, one joint attempt per run, placement seeds 1000 / 1001 / 2000 / 3000; connections
+  left open):
+
+| Offers to the joint run | Open | Sum | Errors |
+|---|---|---|---|
+| Stage layouts, launches one by one (as in the tree) | 5 / 7 / 8 / 6 | 26 | 0 |
+| Stage layouts, launches chosen jointly | 7 / 6 / 6 / 7 | 26 | 0 |
+| Stage layouts without the fan-out variants | 6 / 9 / 7 / 7 | 29 | 8 |
+| No stage layout | 7 / 10 / 8 / 7 | 32 | 0 |
+
+- **Why it stopped:** the same sum as the greedy order, on one board. The open connections are not decided by the order
+  of the launches.
+- **Reopen if:** a board is found whose stage loses a pin to an earlier pin's launch and a joint choice frees it.
+- **Code:** tag `dead-end/egress-joint-fanout`.

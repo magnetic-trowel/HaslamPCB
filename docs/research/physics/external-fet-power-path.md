@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # External-FET converters: the power path in the brief, the DC plan, the heat model and the copper widths (2026-12)
 
-**Status:** §§ 1-5 merged (#354). The follow-ups in § 7 are on branch `fix/power-path-followups`; their routing effect is not measured yet.
+**Status:** §§ 1-5 merged (#354). The follow-ups in § 7 are on branch `fix/power-path-followups`; routing and copper results are in § 7. The router's per-pad widths need a fork change that is not in the pinned build.
 **First published:** 2026-12-25 on that branch.
 Scope: four faults found on a 15 A solar charger (a buck charger controller with four external FETs, a blocking FET, a charge shunt and an output fuse), and their general fixes. Not here: the plan's earlier bugs -> [evaluator-dc-heat-fixes](evaluator-dc-heat-fixes.md); the converter equations -> [converter-currents](../../topics/physics/converter-currents.md#1-equations-ccm-steady-state); the width post-pass itself -> [haslam-power-copper](../routing/haslam-power-copper.md#idea-and-how-it-works).
 Keys: external FET, discrete FET, controller, high-side FET drain, blocking FET, charge shunt, sense pin, R_on_ohm, switch_fets, fet_on_resistance, pass_transistor, far_rail, stated_net_currents, nets I_A, switch node width, thermal runaway, FUSE_V, charger, MPPT, power path, light pad, autorouter.pad_current_shares, rail behind a fuse, controller own draw, gate charge, FOM_RQ, assumed stage load, loop inductance mesh
@@ -85,11 +85,22 @@ Not settled: three seeds per arm on one board show the width gain, not whether c
 
 - **Vias for the current** (`route/copper_opt.py` `_arrays`, `barrels_for`, `_bearers`). On two of three layouts of the reference charger the 15 A rail changed layer through one 0.3 mm via. Rows of parallel vias were tried only where exactly two track ends met, at most four, not at all on a net with two vias close together, and no site was allowed through another net's plane when that net could not be solved. Now the sites come from the copper that both layers share around a loaded via, the count from its current (`critical_physics.vias_needed`), and the sheet solve prices each row with the holes it cuts. A rejected via takes along only the widened tracks its land needs.
 - **Repeated pad numbers** (`physics/copper_sheet.py`). The lands of one driven terminal (a fuse clip, a battery terminal, a transistor's tab) share a node; they left the net unsolved, so the heaviest nets got no copper search.
+- **Widening in runs of least resistance** (`route/power_copper.py` `runs`). A track's free room varies along it. The widths are now the split into runs with the least total resistance, found exactly. Before, a corridor that opens gradually kept the width of its narrowest point.
+- **Ground needs no extra gap from a switch node** (`power_copper.py` `_extra`). The gap protects a victim. A ground net is none, so it widens up to the clearance rule there. Clocks, high-speed, analog and antenna nets keep their gap.
+- **Sheet meshes of any size** (`physics/copper_sheet.py`). A net above 80,000 triangles or 100,000 nodes was refused, and all its widening was dropped with it. Both limits are gone. Cells are clipped against tiles of the copper, not the whole plane: the same mesh, 175 s to 16 s on a plane with 8,100 holes. Open: a polygon still gets about 12,000 cells however wide it is, so the loss of a large perforated plane reads low (6 % on a 60 mm plane with 2,025 holes).
 - **A solder mask aperture is no copper** (`stage/converter.py` `layout_pads`). A footprint's mask-only pads (no number, no net, no drill, no copper layer) over a FET's drain tab counted as foreign copper on the tab, and the converter stage found no switching layout at all: 0 of 8 seeds on the reference charger, 6 of 8 without them.
 
 Corpus, plan only (1500 boards, 32 with an external-FET cell), main 8ecb35f0 against this branch at 1acc5c09: 123 boards changed (rails on 96, planned currents on 98, width need on 87); boards without a plan 5 → 1, none new.
 
 Corpus, copper search on finished boards (49 boards, the same routed input; 1acc5c09 with the two crash fixes against 7c269fb7): 10 nets with less loss, none with more, 321 unchanged; copper loss 13.7 → 12.8 W; DRC unchanged on every board; nets over a limit 46 → 46. On the charger the 15 A rail falls from 837 to 279 mW on one layout, which now meets its limits, and from 1023 to 744 mW on another, which does not yet.
+
+Copper search on the 8 of 60 finished boards where a net had met the old mesh limit, or that varied between runs: loss unchanged in sum (3.58 W), layout errors 939 → 938. On one, a ground net reached the limit only with the new widths and lost all its widening (269 → 894 mW); without the limit it falls to 245 mW.
+
+Routing, 33 boards × 2 seeds, all finished (main / this branch with the pinned router / with the fork's per-pad widths): connections left open 195 / 171 / 169, errors 398 on each, clean boards 33 on each. Connections that must neck down at a pad: 313 / 314 / 191. The per-pad widths need the fork change, which is not in the pinned build.
+
+**Cost of the realistic converter load.** On stack-light (6 seeds) main leaves nothing open and this branch leaves one connection open on three seeds. Main took the 3.3 V converter's unstated load as 0.05 A; it is now 0.4 A, so the rail is routed at 0.25 mm instead of 0.03 mm and crowds one chip pin. The load is marked as assumed; stating the real one settles it.
+
+**Tried and dropped:** choosing all pin launches of a fine-pitch chip jointly ([dead ends 2612 § 7](../dead-ends-2612.md)).
 
 ### Loop inductance: two solvers, one value
 

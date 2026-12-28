@@ -1252,6 +1252,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - CP-Bench: [solvers/cp-sat-milp-smt#llms-writing-constraint-models](topics/solvers/cp-sat-milp-smt.md#llms-writing-constraint-models)
 - CP-SAT: [solvers/benchmarks#c-hierarchical-cp-sat--lns](topics/solvers/benchmarks.md#c-hierarchical-cp-sat--lns); [solvers/cp-sat-milp-smt#cp-sat-core-facts](topics/solvers/cp-sat-milp-smt.md#cp-sat-core-facts); [ideas/physics-first/joint-place-route#c-search-operators](ideas/physics-first/joint-place-route.md#c-search-operators); [ideas/inventory-algorithms#w-solvers-and-infrastructure](ideas/inventory-algorithms.md#w-solvers-and-infrastructure)
 - CP-SAT floorplan: [research/placement/haslam-placer#idea-and-how-it-works](research/placement/haslam-placer.md#idea-and-how-it-works) (worked, 2026-12); [placement/haslam-place#pipeline](topics/placement/haslam-place.md#pipeline)
+- CP-SAT launches: [research/dead-ends-2612](research/dead-ends-2612.md) (2026-12)
 - CP-SAT legalizer: [placement/strategy-candidates](topics/placement/strategy-candidates.md)
 - CP-SAT min-displacement: [placement/legalization#use-in-haslam](topics/placement/legalization.md#use-in-haslam)
 - CP-SAT scaling: [digests/algorithms](digests/algorithms.md)
@@ -1821,7 +1822,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - efficiency: [physics/converter-currents#1-equations-ccm-steady-state](topics/physics/converter-currents.md#1-equations-ccm-steady-state)
 - eGaN: [rules/power/gate-drive-bootstrap#gate-drive-evidence-by-source](topics/rules/power/gate-drive-bootstrap.md#gate-drive-evidence-by-source)
 - egate: [research/dead-ends-2612#1-electrical-gate-around-finishing-on-every-board-egate-default](research/dead-ends-2612.md#1-electrical-gate-around-finishing-on-every-board-egate-default) (2026-12)
-- egress: [code stage/egress.py](../haslam/src/haslam/stage/egress.py) Reserve the first stretch of a host connection inside a moving stage
+- egress: [research/dead-ends-2612#7-pin-launches-of-a-converter-stage-chosen-jointly](research/dead-ends-2612.md#7-pin-launches-of-a-converter-stage-chosen-jointly) (2026-12); [code stage/egress.py](../haslam/src/haslam/stage/egress.py) Reserve the first stretch of a host connection inside a moving stage
 - eigenmodes: [physics/cross-workstream-synthesis#1-the-nine-mathematical-objects-underneath-everything](topics/physics/cross-workstream-synthesis.md#1-the-nine-mathematical-objects-underneath-everything)
 - elastic band: [research/joint/untested-ideas](research/joint/untested-ideas.md) (untested idea, 2026-10); [ideas/original/joint-pnr#d-continuous-and-physics-models](ideas/original/joint-pnr.md#d-continuous-and-physics-models)
 - elastic bands: [physics/physics-in-the-loop-optimization#routing-as-current-flow](topics/physics/physics-in-the-loop-optimization.md#routing-as-current-flow)
@@ -3225,6 +3226,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - join_salvage: [code route/join_salvage.py](../haslam/src/haslam/route/join_salvage.py) Keep independent joins when part of an additive batch spoils a host
 - joint collapse: [placement/joint-pnr-experiments](topics/placement/joint-pnr-experiments.md)
 - joint collapse by continuation: [ideas/original/layer-collapse#joint-collapse-by-continuation-parts-and-nets-together](ideas/original/layer-collapse.md#joint-collapse-by-continuation-parts-and-nets-together)
+- joint fan-out: [research/dead-ends-2612](research/dead-ends-2612.md) (2026-12)
 - joint layer collapse: [research/joint/jc](research/joint/jc.md) (worked, 2026-10)
 - joint loop: [research/joint/window-budget-2611#compute-matched-windows-against-restarts-loop-compute-matched-2026-11-10](research/joint/window-budget-2611.md#compute-matched-windows-against-restarts-loop-compute-matched-2026-11-10) (2026-11); [research/joint/window-choice-2611#test](research/joint/window-choice-2611.md#test) (undecided, 2026-11); [research/joint/window-outcomes-2611](research/joint/window-outcomes-2611.md) (did not work, 2026-11)
 - joint optimizer: [architecture/system-design#product-surfaces](topics/architecture/system-design.md#product-surfaces)
@@ -3484,6 +3486,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - lateral vs vertical loop: [physics/pdn-and-commutation](topics/physics/pdn-and-commutation.md)
 - lattice: [STATE#switches-ground_grid](STATE.md#switches-ground_grid)
 - lattice stitching: [ideas/physics-first/si-emi-rf#d-cavities-stitching-fences-shields](ideas/physics-first/si-emi-rf.md#d-cavities-stitching-fences-shields)
+- launches: [research/dead-ends-2612#7-pin-launches-of-a-converter-stage-chosen-jointly](research/dead-ends-2612.md#7-pin-launches-of-a-converter-stage-chosen-jointly) (2026-12)
 - layer assignment: [routing/layer-assignment-and-vias#methods-and-tool-settings](topics/routing/layer-assignment-and-vias.md#methods-and-tool-settings); [research/joint/layer-collapse-analysis#exact-layer-assignment-as-a-router-lifted-cost-as-a-placement-measure-collapse_assign](research/joint/layer-collapse-analysis.md#exact-layer-assignment-as-a-router-lifted-cost-as-a-placement-measure-collapse_assign) (did not work, 2026-10); [ideas/inventory-algorithms#o-layer-assignment-and-vias](ideas/inventory-algorithms.md#o-layer-assignment-and-vias)
 - layer clause: [kicad/drc-rule-language-reference](topics/kicad/drc-rule-language-reference.md)
 - layer collapse: [ideas/original/layer-collapse](ideas/original/layer-collapse.md); [research/joint/layer-collapse-analysis](research/joint/layer-collapse-analysis.md) (did not work, 2026-10); [ideas/original/README#layer-collapse--layer-collapsemdlayer-collapsemd](ideas/original/README.md#layer-collapse--layer-collapsemdlayer-collapsemd)
@@ -5056,7 +5059,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - power/signal ratio: [data/measured-priors](topics/data/measured-priors.md)
 - power_approach: [STATE#switches-limits](STATE.md#switches-limits); [research/routing/power-net-track-width#w4-placement-and-the-joint-loop-frictionmd-54-55](research/routing/power-net-track-width.md#w4-placement-and-the-joint-loop-frictionmd-54-55)
 - power_boards: [STATE#switches-bridge](STATE.md#switches-bridge); [research/routing/power-net-necking-2611#3-results](research/routing/power-net-necking-2611.md#3-results) (2026-11)
-- power_copper: [STATE#switches-bridge](STATE.md#switches-bridge); [research/routing/haslam-power-copper#code](research/routing/haslam-power-copper.md#code) (not finished, 2026-12); [research/routing/haslam-pad-edge-entry#tracks-wider-than-the-land-2026-11-04](research/routing/haslam-pad-edge-entry.md#tracks-wider-than-the-land-2026-11-04) (partial, 2026-12); [research/physics/evaluator-audit-2611#11-pin-pad-and-current-allocation-a](research/physics/evaluator-audit-2611.md#11-pin-pad-and-current-allocation-a) (2026-12); [research/routing/power-net-track-width#w7-changes-made-and-pending](research/routing/power-net-track-width.md#w7-changes-made-and-pending); [code route/power_copper.py](../haslam/src/haslam/route/power_copper.py) Power copper: a post-pass that gives power and ground nets the free space a routed board leaves
+- power_copper: [STATE#switches-bridge](STATE.md#switches-bridge); [research/routing/haslam-power-copper#code](research/routing/haslam-power-copper.md#code) (not finished, 2026-12); [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12); [research/routing/haslam-pad-edge-entry#tracks-wider-than-the-land-2026-11-04](research/routing/haslam-pad-edge-entry.md#tracks-wider-than-the-land-2026-11-04) (partial, 2026-12); [research/routing/power-net-track-width#w7-changes-made-and-pending](research/routing/power-net-track-width.md#w7-changes-made-and-pending); [code route/power_copper.py](../haslam/src/haslam/route/power_copper.py) Power copper: a post-pass that gives power and ground nets the free space a routed board leaves
 - power_module: [agents/power-converters#add-a-converter-to-a-host-design](agents/power-converters.md#add-a-converter-to-a-host-design)
 - power_path: [physics/comprehension#1-interface](topics/physics/comprehension.md#1-interface)
 - power_pull: [STATE#switches-limits](STATE.md#switches-limits)
